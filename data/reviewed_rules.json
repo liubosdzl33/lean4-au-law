@@ -159486,6 +159486,132 @@
       "excerpt_sha256": "93861d7da8ee5b631cbe08a70e274ba2951e1cfc1eac389dea5ebda37be304ea",
       "reviewed_on": "2026-12-18",
       "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DG Bait advertising / subsection (3)"
+    },
+    {
+      "id": "asic_12db_representation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) prohibits false or misleading representations in the specified trade or commerce and financial-services context. Listed kinds are in paragraphs (a)–(j).",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "financialServicesConnection",
+        "falseOrMisleading",
+        "listedKind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "financialServicesConnection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "listedKind"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DB",
+      "provision_key": "v3:8b212372f875f2673503bed5dbf1074469b088887969f805eaa9dbe6862841dd",
+      "extractor_version": 5,
+      "excerpt_sha256": "f1229681dd7485af41b2a85e608bf6816d60a061387e912431add161f25f4084",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DB False or misleading representations / subsection (1)"
+    },
+    {
+      "id": "asic_12db_contractual_right",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(j) concerns a requirement to pay for a contractual right wholly or partly equivalent to a specified right a person has under Commonwealth, State or Territory written law.",
+      "boolean_inputs": [
+        "requirementToPayContractualRight",
+        "whollyOrPartlyEquivalent",
+        "writtenStatutoryRight"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requirementToPayContractualRight"
+          },
+          {
+            "var": "whollyOrPartlyEquivalent"
+          },
+          {
+            "var": "writtenStatutoryRight"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DB",
+      "provision_key": "v3:8b212372f875f2673503bed5dbf1074469b088887969f805eaa9dbe6862841dd",
+      "extractor_version": 5,
+      "excerpt_sha256": "f1229681dd7485af41b2a85e608bf6816d60a061387e912431add161f25f4084",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DB False or misleading representations / subsection (1)"
+    },
+    {
+      "id": "asic_12db_testimonial_presumption",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1A) takes a paragraph (1)(c) or (d) representation to be misleading in the relevant proceeding unless contrary evidence is adduced. Under (1B), contrary evidence alone does not establish non-misleading conduct or place an onus of proving it on any person.",
+      "boolean_inputs": [
+        "relevantProceeding",
+        "testimonialKind",
+        "contraryEvidenceAdduced"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantProceeding"
+          },
+          {
+            "var": "testimonialKind"
+          },
+          {
+            "not": {
+              "var": "contraryEvidenceAdduced"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DB",
+      "provision_key": "v3:8b212372f875f2673503bed5dbf1074469b088887969f805eaa9dbe6862841dd",
+      "extractor_version": 5,
+      "excerpt_sha256": "f1229681dd7485af41b2a85e608bf6816d60a061387e912431add161f25f4084",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DB False or misleading representations / subsection (1A)"
+    },
+    {
+      "id": "asic_12db_document_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) excludes specified Corporations Act contraventions and disclosures from subsection (1), including contraventions subject to a defence.",
+      "boolean_inputs": [
+        "listedContraventionIgnoringDefence",
+        "disclosure953A",
+        "disclosure1022A"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "listedContraventionIgnoringDefence"
+          },
+          {
+            "var": "disclosure953A"
+          },
+          {
+            "var": "disclosure1022A"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12DB",
+      "provision_key": "v3:8b212372f875f2673503bed5dbf1074469b088887969f805eaa9dbe6862841dd",
+      "extractor_version": 5,
+      "excerpt_sha256": "f1229681dd7485af41b2a85e608bf6816d60a061387e912431add161f25f4084",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DB False or misleading representations / subsection (2)"
     }
   ]
 }

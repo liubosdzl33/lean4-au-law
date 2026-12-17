@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "5f20e519fe934e4086d0707daf96e2c755849bfe503a8d8a6fab4c1696d81665",
+  "scenarios_sha256": "eeb5fc4b240805dd429bdc9c5ff590c729099b09eb6c4b416b8787ea3e0cc09f",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -17177,6 +17177,100 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "12DG",
           "sha256": "22866887cdb9e3149d3a8507761d519e2bb8c29de6b51ca185c3f7f674471877"
+        }
+      ]
+    },
+    {
+      "id": "asic-12db-presumption-contrary",
+      "interpretation": "Contrary evidence removes the subsection (1A) presumption. It does not establish that the representation is not misleading.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12db_testimonial_presumption",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DB",
+          "sha256": "6bd746077d7053c28bf72c0c931ba1f3f63053f7624701d6d20ec425bbab51ac"
+        }
+      ]
+    },
+    {
+      "id": "asic-12db-effective-document-exception",
+      "interpretation": "The effective subsection (1) screen excludes conduct within subsection (2).",
+      "expect": "disjoint",
+      "assignments": 1024,
+      "enabled": 9,
+      "barred": 896,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12db_document_exception",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DB",
+          "sha256": "e69321e9eeefeea73e30d9584b7d2bf808118bd4248d962225e1007989876563"
+        },
+        {
+          "id": "asic_12db_representation",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DB",
+          "sha256": "9ca7f09a7904614a267151b1b194a23ab52f9974a75a5e37a9abfe5b99ced85c"
+        },
+        {
+          "id": "asic_12db_testimonial_presumption",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DB",
+          "sha256": "6bd746077d7053c28bf72c0c931ba1f3f63053f7624701d6d20ec425bbab51ac"
+        }
+      ]
+    },
+    {
+      "id": "asic-12db-contrary-independent-finding",
+      "interpretation": "An independent finding of misleading conduct can coexist with contrary evidence under subsection (1B).",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 9,
+      "barred": 8,
+      "overlap": 4,
+      "witnesses": [
+        {
+          "proceeding": false,
+          "testimonial": false,
+          "contrary": true,
+          "actual": true
+        },
+        {
+          "proceeding": false,
+          "testimonial": true,
+          "contrary": true,
+          "actual": true
+        },
+        {
+          "proceeding": true,
+          "testimonial": false,
+          "contrary": true,
+          "actual": true
+        },
+        {
+          "proceeding": true,
+          "testimonial": true,
+          "contrary": true,
+          "actual": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12db_testimonial_presumption",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12DB",
+          "sha256": "6bd746077d7053c28bf72c0c931ba1f3f63053f7624701d6d20ec425bbab51ac"
         }
       ]
     }

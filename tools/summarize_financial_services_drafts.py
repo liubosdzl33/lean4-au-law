@@ -4,12 +4,15 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 OUT = ROOT / "reports/financial_services_local_drafts.json"
-LABELS = ("12DA", "12DD", "12DF", "12DG")
+LABELS = ("12DA", "12DB", "12DD", "12DF", "12DG")
 NOTES = {
     "12DA": "The draft identifies the general prohibition and document exception. The reviewed screen also records the hypothetical continuous-disclosure exceptions.",
+    "12DB": "The draft describes misleading as a default unless proven otherwise. The presumption applies to testimonial categories in proceedings and subsection (1B) rejects an onus of proving non-misleading conduct. The reviewed screen also distinguishes the listed categories and document exceptions.",
     "12DD": "The draft identifies the cash-price requirement and securities exclusion. The reviewed screen retains the trade and financial-services context.",
     "12DF": "The draft omits the listed subject matters of public misleading conduct. The reviewed screen requires one of those aspects.",
     "12DG": "The draft compresses the knowledge and availability test and the defence. The reviewed screen separates the advertising prohibition, supply duty and prosecution defence.",
@@ -35,13 +38,24 @@ def build(path):
         p = matches[0]
         spec_path = ROOT / f"data/review_specs/asic_financial_conduct_{label}.json"
         spec = read(spec_path)
-        if (p["source_key"], p["version_id"], p["source_sha256"], p["provision_key"], p["excerpt_sha256"]) != (
-                spec["source_key"], spec["version_id"], spec["source_sha256"], spec["provision_key"], spec["provision_sha256"]):
+        if (p["source_key"], p["version_id"], p["source_sha256"], p["provision_key"]) != (
+                spec["source_key"], spec["version_id"], spec["source_sha256"], spec["provision_key"]):
             raise ValueError(f"draft source binding differs for {label}")
+        if p["excerpt_truncated"]:
+            from tools.plan_review_worklist import load_provisions
+            manifest = read(ROOT / "data/manifest_reviewed_rules.json")
+            pin = next(s for s in manifest["sources"] if s["key"] == spec["source_key"])
+            provision = next(x for x in load_provisions(pin) if x["provision_key"] == spec["provision_key"])
+            if (len(provision["text"]) != p["source_section_chars"]
+                    or digest(provision["text"][:p["excerpt_chars"]].encode()) != p["excerpt_sha256"]
+                    or digest(provision["text"].encode()) != spec["provision_sha256"]):
+                raise ValueError(f"truncated draft prefix differs for {label}")
+        elif p["excerpt_sha256"] != spec["provision_sha256"]:
+            raise ValueError(f"draft text differs for {label}")
         rows.append({k: p[k] for k in ("provision", "source_key", "version_id", "source_sha256",
-                    "provision_key", "excerpt_sha256", "excerpt_truncated", "prompt_tokens",
+                    "provision_key", "excerpt_sha256", "excerpt_truncated", "excerpt_chars", "source_section_chars", "prompt_tokens",
                     "prompt_cached_tokens", "generated_tokens", "elapsed_ms", "response_json_valid", "response")}
-                    | {"spec_sha256": digest(spec_path.read_bytes()), "review_note": NOTES[label]})
+                    | {"provision_sha256": spec["provision_sha256"], "spec_sha256": digest(spec_path.read_bytes()), "review_note": NOTES[label]})
     return {"source_report_sha256": digest(raw), "model": source["model"], "rows": rows,
             "limits": "Selected single local proposals. Review notes compare the proposals to the source. Usage is per recorded attempt and does not include all campaign costs."}
 
@@ -54,12 +68,18 @@ def check(report):
         path = ROOT / f"data/review_specs/asic_financial_conduct_{label}.json"
         spec = read(path)
         if (row["source_key"], row["version_id"], row["source_sha256"], row["provision_key"],
-                row["excerpt_sha256"], row["spec_sha256"]) != (
+                row["provision_sha256"], row["spec_sha256"]) != (
                 spec["source_key"], spec["version_id"], spec["source_sha256"], spec["provision_key"],
                 spec["provision_sha256"], digest(path.read_bytes())):
             raise ValueError(f"recorded draft binding differs for {label}")
-        if row["review_note"] != NOTES[label] or row["excerpt_truncated"]:
-            raise ValueError(f"invalid review note or truncated draft for {label}")
+        if row["review_note"] != NOTES[label]:
+            raise ValueError(f"invalid review note for {label}")
+        if row["excerpt_truncated"]:
+            if not 0 < row["excerpt_chars"] < row["source_section_chars"]:
+                raise ValueError(f"invalid truncated length for {label}")
+        elif (row["excerpt_sha256"] != row["provision_sha256"]
+              or row["excerpt_chars"] != row["source_section_chars"]):
+            raise ValueError(f"invalid full draft binding for {label}")
 
 
 def main():

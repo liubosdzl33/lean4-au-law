@@ -78,4 +78,59 @@ theorem defence_can_coexist_with_supply_failure :
     supplyFailure ⟨true, true, false, false, false, false, true, true⟩ = true := by
   decide
 
+-- The constructors correspond to section 12DB(1)(a)–(j).
+inductive RepresentationKind where
+  | standard | agreed | testimonial | concerningTestimonial | serviceBenefits
+  | makerAffiliation | price | need | rights | contractualRight | other
+  deriving DecidableEq, Repr
+
+def testimonialKind : RepresentationKind → Bool
+  | .testimonial | .concerningTestimonial => true
+  | _ => false
+
+structure Representation where
+  kind : RepresentationKind
+  tradeCommerce : Bool
+  financialServicesConnection : Bool
+  independentlyFalseOrMisleading : Bool
+  whollyOrPartlyEquivalent : Bool
+  writtenStatutoryRight : Bool
+  relevantProceeding : Bool
+  contraryEvidenceAdduced : Bool
+  listedContraventionIgnoringDefence : Bool
+  disclosure953A : Bool
+  disclosure1022A : Bool
+  deriving DecidableEq, Repr
+
+def listedRepresentation (r : Representation) : Bool :=
+  match r.kind with
+  | .other => false
+  | .contractualRight => asic_12db_contractual_right true r.whollyOrPartlyEquivalent r.writtenStatutoryRight
+  | _ => true
+
+def testimonialPresumption (r : Representation) : Bool :=
+  asic_12db_testimonial_presumption r.relevantProceeding (testimonialKind r.kind) r.contraryEvidenceAdduced
+
+def representationScreen (r : Representation) : Bool :=
+  asic_12db_representation r.tradeCommerce r.financialServicesConnection
+    (r.independentlyFalseOrMisleading || testimonialPresumption r) (listedRepresentation r) &&
+    !(asic_12db_document_exception r.listedContraventionIgnoringDefence r.disclosure953A r.disclosure1022A)
+
+theorem contrary_evidence_removes_presumption (r : Representation)
+    (h : r.contraryEvidenceAdduced = true) : testimonialPresumption r = false := by
+  simp [testimonialPresumption, asic_12db_testimonial_presumption, h]
+
+theorem contrary_evidence_does_not_disprove (r : Representation)
+    (kind : r.kind = .testimonial) (falseOrMisleading : r.independentlyFalseOrMisleading = true)
+    (trade : r.tradeCommerce = true) (connection : r.financialServicesConnection = true)
+    (listed : r.listedContraventionIgnoringDefence = false)
+    (d953 : r.disclosure953A = false) (d1022 : r.disclosure1022A = false) :
+    representationScreen r = true := by
+  simp [representationScreen, asic_12db_representation, listedRepresentation, kind,
+    falseOrMisleading, trade, connection, asic_12db_document_exception, listed, d953, d1022]
+
+theorem document_exception_excludes_representation (r : Representation)
+    (h : r.disclosure953A = true) : representationScreen r = false := by
+  simp [representationScreen, asic_12db_document_exception, h]
+
 end LeanAuLaw.Commonwealth.FinancialServicesConduct

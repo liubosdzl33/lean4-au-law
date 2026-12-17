@@ -12,7 +12,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT / "LeanAuLaw/Commonwealth/FinancialServicesConduct.lean"
 OUT = ROOT / "reports/financial_services_conduct_checks.json"
-LABELS = ("12DA", "12DD", "12DF", "12DG")
+LABELS = ("12DA", "12DB", "12DD", "12DF", "12DG")
 
 
 def main():
@@ -46,6 +46,26 @@ def main():
         trade, ad, period, quantity, price = xs
         record("supply-failure", f"supplyFailure {fields((trade, ad, False, False, False, period, quantity, price))}",
                trade and ad and not (period and quantity and price))
+    kinds = ("standard", "agreed", "testimonial", "concerningTestimonial", "serviceBenefits",
+             "makerAffiliation", "price", "need", "rights", "contractualRight", "other")
+    def representation(kind, xs):
+        return "⟨." + kind + ", " + ", ".join(map(b, xs)) + "⟩"
+    for kind in kinds:
+        for equivalent, written in product((False, True), repeat=2):
+            r = representation(kind, (False, False, False, equivalent, written, False, False, False, False, False))
+            expected = kind != "other" and (kind != "contractualRight" or equivalent and written)
+            record("listed-representation", f"listedRepresentation {r}", expected)
+        for proceeding, contrary in product((False, True), repeat=2):
+            r = representation(kind, (False, False, False, False, False, proceeding, contrary, False, False, False))
+            record("testimonial-presumption", f"testimonialPresumption {r}",
+                   proceeding and kind in ("testimonial", "concerningTestimonial") and not contrary)
+    for kind in ("standard", "testimonial", "contractualRight"):
+        for xs in product((False, True), repeat=8):
+            trade, connection, actual, proceeding, contrary, listed, d953, d1022 = xs
+            r = representation(kind, (trade, connection, actual, True, True, proceeding, contrary, listed, d953, d1022))
+            presumed = kind == "testimonial" and proceeding and not contrary
+            record("representation-screen", f"representationScreen {r}",
+                   trade and connection and (actual or presumed) and not (listed or d953 or d1022))
     if args.verify_lean:
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean") as f:
             f.write("import LeanAuLaw.Commonwealth.FinancialServicesConduct\n"

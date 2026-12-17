@@ -1,7 +1,8 @@
 {
-  "model_sha256": "9277e1ec5d0fe4fd4c983f982b5a0f3bc672d95dacdb5ef74c01a35388d5faca",
+  "model_sha256": "a6df0cf6c411aa7e632762c858992e5f025c33b77502b12f9a3ce0123ed3a22d",
   "spec_sha256": {
     "12DA": "5c7750edf61d67f4ede55980de92f6e1e14aa4854be090efdaf12d5a275a00e1",
+    "12DB": "b0a5f2c544a78ab65458ab8d9fa3a65e205bceb35e1b26fb5117c441181b38cb",
     "12DD": "c1f3ea853415a252a38ea71c526dee8ebd71cb3206dfebf3113300bbe9c2c30d",
     "12DF": "87203ef63d8528c7e8bbac7ce858a7a815ec5108e4ec4adbaeac24031b56c449",
     "12DG": "d16546c4243f09c7fe84a307beaec8b770f52c599873a3547afc814234971a25"
@@ -31,6 +32,18 @@
     {
       "scenario": "supply-failure",
       "assignments": 32
+    },
+    {
+      "scenario": "listed-representation",
+      "assignments": 44
+    },
+    {
+      "scenario": "testimonial-presumption",
+      "assignments": 44
+    },
+    {
+      "scenario": "representation-screen",
+      "assignments": 768
     }
   ]
 }

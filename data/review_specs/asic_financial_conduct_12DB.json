@@ -1,0 +1,159 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12DB",
+  "provision_key": "v3:8b212372f875f2673503bed5dbf1074469b088887969f805eaa9dbe6862841dd",
+  "provision_sha256": "f1229681dd7485af41b2a85e608bf6816d60a061387e912431add161f25f4084",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12DB": {
+      "start": 0,
+      "end": 3334,
+      "sha256": "f1229681dd7485af41b2a85e608bf6816d60a061387e912431add161f25f4084"
+    },
+    "12DB(1)": {
+      "start": 41,
+      "end": 1862,
+      "sha256": "5110624e39c6ecd97afe9cda966731bff72016e55fa991aa4ddbeac1b5660319"
+    },
+    "12DB(1A)": {
+      "start": 1863,
+      "end": 2106,
+      "sha256": "7ac06b5d23678cc9b23216a9976614be8395cf17097c57583223202f7579b095"
+    },
+    "12DB(1B)": {
+      "start": 2107,
+      "end": 2384,
+      "sha256": "d7b6f0b875258a4521393e24bfbb1f1c2f06c67bf32d489ba9524d91ae2f909e"
+    },
+    "12DB(2)": {
+      "start": 2385,
+      "end": 3148,
+      "sha256": "1f5673afbb4cddb46f5b144971265a722c993644a92c12c1848e5b23255a0d3e"
+    },
+    "12DB(3)": {
+      "start": 3149,
+      "end": 3334,
+      "sha256": "602ffceab410f6c0d8e213f0365f7e8a46237267381cb6148940eabbf1aba382"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12db_representation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "tradeCommerce",
+        "financialServicesConnection",
+        "falseOrMisleading",
+        "listedKind"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerce"
+          },
+          {
+            "var": "financialServicesConnection"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "listedKind"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) prohibits false or misleading representations in the specified trade or commerce and financial-services context. Listed kinds are in paragraphs (a)–(j).",
+      "passage_ids": [
+        "12DB(1)"
+      ]
+    },
+    {
+      "id": "asic_12db_contractual_right",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "requirementToPayContractualRight",
+        "whollyOrPartlyEquivalent",
+        "writtenStatutoryRight"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requirementToPayContractualRight"
+          },
+          {
+            "var": "whollyOrPartlyEquivalent"
+          },
+          {
+            "var": "writtenStatutoryRight"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(j) concerns a requirement to pay for a contractual right wholly or partly equivalent to a specified right a person has under Commonwealth, State or Territory written law.",
+      "passage_ids": [
+        "12DB(1)"
+      ]
+    },
+    {
+      "id": "asic_12db_testimonial_presumption",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "relevantProceeding",
+        "testimonialKind",
+        "contraryEvidenceAdduced"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantProceeding"
+          },
+          {
+            "var": "testimonialKind"
+          },
+          {
+            "not": {
+              "var": "contraryEvidenceAdduced"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (1A) takes a paragraph (1)(c) or (d) representation to be misleading in the relevant proceeding unless contrary evidence is adduced. Under (1B), contrary evidence alone does not establish non-misleading conduct or place an onus of proving it on any person.",
+      "passage_ids": [
+        "12DB(1A)",
+        "12DB(1B)"
+      ]
+    },
+    {
+      "id": "asic_12db_document_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "listedContraventionIgnoringDefence",
+        "disclosure953A",
+        "disclosure1022A"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "listedContraventionIgnoringDefence"
+          },
+          {
+            "var": "disclosure953A"
+          },
+          {
+            "var": "disclosure1022A"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) excludes specified Corporations Act contraventions and disclosures from subsection (1), including contraventions subject to a defence.",
+      "passage_ids": [
+        "12DB(2)"
+      ]
+    }
+  ]
+}

@@ -205,6 +205,93 @@ theorem asic_12dg_defence_depends_on_suppliedAsOffered :
 theorem asic_12dg_defence_rejecting_assignment :
     asic_12dg_defence false false false false false = false := rfl
 
+/- Reviewed on 2026-12-18. Subsection (1) prohibits false or misleading representations in the specified trade or commerce and financial-services context. Listed kinds are in paragraphs (a)–(j).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DB False or misleading representations / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f1229681dd7485af41b2a85e608bf6816d60a061387e912431add161f25f4084. -/
+def asic_12db_representation (tradeCommerce financialServicesConnection falseOrMisleading listedKind : Bool) : Bool :=
+  (tradeCommerce && financialServicesConnection && falseOrMisleading && listedKind)
+theorem asic_12db_representation_satisfying_assignment :
+    asic_12db_representation true true true true = true := rfl
+theorem asic_12db_representation_depends_on_tradeCommerce :
+    (asic_12db_representation false true true true = false) ∧
+      asic_12db_representation true true true true = true := by constructor <;> rfl
+theorem asic_12db_representation_depends_on_financialServicesConnection :
+    (asic_12db_representation true false true true = false) ∧
+      asic_12db_representation true true true true = true := by constructor <;> rfl
+theorem asic_12db_representation_depends_on_falseOrMisleading :
+    (asic_12db_representation true true false true = false) ∧
+      asic_12db_representation true true true true = true := by constructor <;> rfl
+theorem asic_12db_representation_depends_on_listedKind :
+    (asic_12db_representation true true true false = false) ∧
+      asic_12db_representation true true true true = true := by constructor <;> rfl
+theorem asic_12db_representation_rejecting_assignment :
+    asic_12db_representation false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (1)(j) concerns a requirement to pay for a contractual right wholly or partly equivalent to a specified right a person has under Commonwealth, State or Territory written law.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DB False or misleading representations / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f1229681dd7485af41b2a85e608bf6816d60a061387e912431add161f25f4084. -/
+def asic_12db_contractual_right (requirementToPayContractualRight whollyOrPartlyEquivalent writtenStatutoryRight : Bool) : Bool :=
+  (requirementToPayContractualRight && whollyOrPartlyEquivalent && writtenStatutoryRight)
+theorem asic_12db_contractual_right_satisfying_assignment :
+    asic_12db_contractual_right true true true = true := rfl
+theorem asic_12db_contractual_right_depends_on_requirementToPayContractualRight :
+    (asic_12db_contractual_right false true true = false) ∧
+      asic_12db_contractual_right true true true = true := by constructor <;> rfl
+theorem asic_12db_contractual_right_depends_on_whollyOrPartlyEquivalent :
+    (asic_12db_contractual_right true false true = false) ∧
+      asic_12db_contractual_right true true true = true := by constructor <;> rfl
+theorem asic_12db_contractual_right_depends_on_writtenStatutoryRight :
+    (asic_12db_contractual_right true true false = false) ∧
+      asic_12db_contractual_right true true true = true := by constructor <;> rfl
+theorem asic_12db_contractual_right_rejecting_assignment :
+    asic_12db_contractual_right false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1A) takes a paragraph (1)(c) or (d) representation to be misleading in the relevant proceeding unless contrary evidence is adduced. Under (1B), contrary evidence alone does not establish non-misleading conduct or place an onus of proving it on any person.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DB False or misleading representations / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f1229681dd7485af41b2a85e608bf6816d60a061387e912431add161f25f4084. -/
+def asic_12db_testimonial_presumption (relevantProceeding testimonialKind contraryEvidenceAdduced : Bool) : Bool :=
+  (relevantProceeding && testimonialKind && (!contraryEvidenceAdduced))
+theorem asic_12db_testimonial_presumption_satisfying_assignment :
+    asic_12db_testimonial_presumption true true false = true := rfl
+theorem asic_12db_testimonial_presumption_depends_on_relevantProceeding :
+    (asic_12db_testimonial_presumption false true false = false) ∧
+      asic_12db_testimonial_presumption true true false = true := by constructor <;> rfl
+theorem asic_12db_testimonial_presumption_depends_on_testimonialKind :
+    (asic_12db_testimonial_presumption true false false = false) ∧
+      asic_12db_testimonial_presumption true true false = true := by constructor <;> rfl
+theorem asic_12db_testimonial_presumption_depends_on_contraryEvidenceAdduced :
+    (asic_12db_testimonial_presumption true true false = true) ∧
+      asic_12db_testimonial_presumption true true true = false := by constructor <;> rfl
+theorem asic_12db_testimonial_presumption_rejecting_assignment :
+    asic_12db_testimonial_presumption false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2) excludes specified Corporations Act contraventions and disclosures from subsection (1), including contraventions subject to a defence.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DB False or misleading representations / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f1229681dd7485af41b2a85e608bf6816d60a061387e912431add161f25f4084. -/
+def asic_12db_document_exception (listedContraventionIgnoringDefence disclosure953A disclosure1022A : Bool) : Bool :=
+  (listedContraventionIgnoringDefence || disclosure953A || disclosure1022A)
+theorem asic_12db_document_exception_satisfying_assignment :
+    asic_12db_document_exception false false true = true := rfl
+theorem asic_12db_document_exception_depends_on_listedContraventionIgnoringDefence :
+    (asic_12db_document_exception false false false = false) ∧
+      asic_12db_document_exception true false false = true := by constructor <;> rfl
+theorem asic_12db_document_exception_depends_on_disclosure953A :
+    (asic_12db_document_exception false false false = false) ∧
+      asic_12db_document_exception false true false = true := by constructor <;> rfl
+theorem asic_12db_document_exception_depends_on_disclosure1022A :
+    (asic_12db_document_exception false false false = false) ∧
+      asic_12db_document_exception false false true = true := by constructor <;> rfl
+theorem asic_12db_document_exception_rejecting_assignment :
+    asic_12db_document_exception false false false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -312,5 +399,53 @@ theorem asic_12dg_defence_input_assignments_are_distinct : (booleanAssignments 5
 theorem asic_12dg_defence_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
 theorem asic_12dg_defence_truth_table_true_count : booleanTrueCount asic_12dg_defence_truth_table = 9 := by decide
 theorem asic_12dg_defence_truth_table_false_count : booleanFalseCount asic_12dg_defence_truth_table = 23 := by decide
+
+def asic_12db_representation_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [tradeCommerce, financialServicesConnection, falseOrMisleading, listedKind] =>
+        asic_12db_representation tradeCommerce financialServicesConnection falseOrMisleading listedKind
+    | _ => false)
+theorem asic_12db_representation_truth_table_row_count : asic_12db_representation_truth_table.length = 16 := by simp [asic_12db_representation_truth_table, booleanAssignments_length]
+theorem asic_12db_representation_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12db_representation_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12db_representation_truth_table_true_count : booleanTrueCount asic_12db_representation_truth_table = 1 := by decide
+theorem asic_12db_representation_truth_table_false_count : booleanFalseCount asic_12db_representation_truth_table = 15 := by decide
+
+def asic_12db_contractual_right_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [requirementToPayContractualRight, whollyOrPartlyEquivalent, writtenStatutoryRight] =>
+        asic_12db_contractual_right requirementToPayContractualRight whollyOrPartlyEquivalent writtenStatutoryRight
+    | _ => false)
+theorem asic_12db_contractual_right_truth_table_row_count : asic_12db_contractual_right_truth_table.length = 8 := by simp [asic_12db_contractual_right_truth_table, booleanAssignments_length]
+theorem asic_12db_contractual_right_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12db_contractual_right_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12db_contractual_right_truth_table_true_count : booleanTrueCount asic_12db_contractual_right_truth_table = 1 := by decide
+theorem asic_12db_contractual_right_truth_table_false_count : booleanFalseCount asic_12db_contractual_right_truth_table = 7 := by decide
+
+def asic_12db_testimonial_presumption_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [relevantProceeding, testimonialKind, contraryEvidenceAdduced] =>
+        asic_12db_testimonial_presumption relevantProceeding testimonialKind contraryEvidenceAdduced
+    | _ => false)
+theorem asic_12db_testimonial_presumption_truth_table_row_count : asic_12db_testimonial_presumption_truth_table.length = 8 := by simp [asic_12db_testimonial_presumption_truth_table, booleanAssignments_length]
+theorem asic_12db_testimonial_presumption_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12db_testimonial_presumption_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12db_testimonial_presumption_truth_table_true_count : booleanTrueCount asic_12db_testimonial_presumption_truth_table = 1 := by decide
+theorem asic_12db_testimonial_presumption_truth_table_false_count : booleanFalseCount asic_12db_testimonial_presumption_truth_table = 7 := by decide
+
+def asic_12db_document_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [listedContraventionIgnoringDefence, disclosure953A, disclosure1022A] =>
+        asic_12db_document_exception listedContraventionIgnoringDefence disclosure953A disclosure1022A
+    | _ => false)
+theorem asic_12db_document_exception_truth_table_row_count : asic_12db_document_exception_truth_table.length = 8 := by simp [asic_12db_document_exception_truth_table, booleanAssignments_length]
+theorem asic_12db_document_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12db_document_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12db_document_exception_truth_table_true_count : booleanTrueCount asic_12db_document_exception_truth_table = 7 := by decide
+theorem asic_12db_document_exception_truth_table_false_count : booleanFalseCount asic_12db_document_exception_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

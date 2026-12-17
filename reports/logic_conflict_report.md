@@ -4942,3 +4942,11 @@ A section 12DG prosecution defence can coexist with a failure of the
 general supply duty. The defence concerns a qualifying offer to a customer.
 These findings use supplied legal classifications and do not establish a
 contradiction in the Act.
+
+Section 12DB adds three interaction checks. The testimonial presumption
+applies only in the specified proceeding when contrary evidence has not been
+adduced. Contrary evidence can coexist with an independent finding of
+misleading conduct. The document exception excludes the effective screen.
+The [local draft](financial_services_local_drafts.json) overstates the
+presumption and received a truncated source prefix. The reviewed model uses
+the full pinned provision.

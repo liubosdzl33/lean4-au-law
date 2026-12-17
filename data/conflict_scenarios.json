@@ -28690,6 +28690,166 @@
       },
       "expect": "overlap",
       "interpretation": "A prosecution defence concerning an offer to a customer can coexist with a general supply failure. The defence does not erase the duty."
+    },
+    {
+      "id": "asic-12db-presumption-contrary",
+      "variables": [
+        "proceeding",
+        "testimonial",
+        "contrary"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12db_testimonial_presumption",
+          "inputs": {
+            "relevantProceeding": {
+              "var": "proceeding"
+            },
+            "testimonialKind": {
+              "var": "testimonial"
+            },
+            "contraryEvidenceAdduced": {
+              "var": "contrary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "contrary"
+      },
+      "expect": "disjoint",
+      "interpretation": "Contrary evidence removes the subsection (1A) presumption. It does not establish that the representation is not misleading."
+    },
+    {
+      "id": "asic-12db-effective-document-exception",
+      "variables": [
+        "trade",
+        "financial",
+        "actual",
+        "proceeding",
+        "testimonial",
+        "contrary",
+        "listed",
+        "contravention",
+        "d953",
+        "d1022"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_12db_representation",
+              "inputs": {
+                "tradeCommerce": {
+                  "var": "trade"
+                },
+                "financialServicesConnection": {
+                  "var": "financial"
+                },
+                "falseOrMisleading": {
+                  "or": [
+                    {
+                      "var": "actual"
+                    },
+                    {
+                      "rule": {
+                        "id": "asic_12db_testimonial_presumption",
+                        "inputs": {
+                          "relevantProceeding": {
+                            "var": "proceeding"
+                          },
+                          "testimonialKind": {
+                            "var": "testimonial"
+                          },
+                          "contraryEvidenceAdduced": {
+                            "var": "contrary"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "listedKind": {
+                  "var": "listed"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "asic_12db_document_exception",
+                "inputs": {
+                  "listedContraventionIgnoringDefence": {
+                    "var": "contravention"
+                  },
+                  "disclosure953A": {
+                    "var": "d953"
+                  },
+                  "disclosure1022A": {
+                    "var": "d1022"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12db_document_exception",
+          "inputs": {
+            "listedContraventionIgnoringDefence": {
+              "var": "contravention"
+            },
+            "disclosure953A": {
+              "var": "d953"
+            },
+            "disclosure1022A": {
+              "var": "d1022"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The effective subsection (1) screen excludes conduct within subsection (2)."
+    },
+    {
+      "id": "asic-12db-contrary-independent-finding",
+      "variables": [
+        "proceeding",
+        "testimonial",
+        "contrary",
+        "actual"
+      ],
+      "enabled": {
+        "or": [
+          {
+            "var": "actual"
+          },
+          {
+            "rule": {
+              "id": "asic_12db_testimonial_presumption",
+              "inputs": {
+                "relevantProceeding": {
+                  "var": "proceeding"
+                },
+                "testimonialKind": {
+                  "var": "testimonial"
+                },
+                "contraryEvidenceAdduced": {
+                  "var": "contrary"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "var": "contrary"
+      },
+      "expect": "overlap",
+      "interpretation": "An independent finding of misleading conduct can coexist with contrary evidence under subsection (1B)."
     }
   ]
 }

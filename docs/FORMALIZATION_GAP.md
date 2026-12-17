@@ -6,8 +6,8 @@ hashes and matches section text hashes and labels. For version 5 rules it also
 requires the provision key.
 
 The current manifest contains 24 Commonwealth sources and 25,180 extracted
-heading candidates. **1,321** have at least one matching rule and **23,859**
-have none. All **4,835** ledger rules match a heading. These counts describe
+heading candidates. **1,322** have at least one matching rule and **23,858**
+have none. All **4,839** ledger rules match a heading. These counts describe
 the parser and the ledger. A heading with a rule can still contain many
 unmodeled conditions. The figures do not measure the proportion of Australian
 law verified in Lean.
@@ -33,9 +33,9 @@ compares pinned versions with dated federal metadata.
 
 ## Financial services conduct
 
-The [ASIC Act conduct model](FINANCIAL_SERVICES_CONDUCT.md) adds nine
-source-bound rules across four headings. Its [finite checks](../reports/financial_services_conduct_checks.json)
-exercise 392 assignments. Four configured interactions check exceptions,
+The [ASIC Act conduct model](FINANCIAL_SERVICES_CONDUCT.md) adds thirteen
+source-bound rules across five headings. Its [finite checks](../reports/financial_services_conduct_checks.json)
+exercise 1,248 assignments. Seven configured interactions check exceptions,
 scope and the distinction between a prosecution defence and a supply duty.
 
 

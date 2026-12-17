@@ -38178,6 +38178,42 @@
               "sha256": "b9ad7de5021b6aad0d3a41abd4cd455756a6c2ae60017b7f9208b93211d8ff5a"
             }
           }
+        },
+        "12DB": {
+          "provision_key": "v3:8b212372f875f2673503bed5dbf1074469b088887969f805eaa9dbe6862841dd",
+          "text_sha256": "f1229681dd7485af41b2a85e608bf6816d60a061387e912431add161f25f4084",
+          "passages": {
+            "12DB": {
+              "start": 0,
+              "end": 3334,
+              "sha256": "f1229681dd7485af41b2a85e608bf6816d60a061387e912431add161f25f4084"
+            },
+            "12DB(1)": {
+              "start": 41,
+              "end": 1862,
+              "sha256": "5110624e39c6ecd97afe9cda966731bff72016e55fa991aa4ddbeac1b5660319"
+            },
+            "12DB(1A)": {
+              "start": 1863,
+              "end": 2106,
+              "sha256": "7ac06b5d23678cc9b23216a9976614be8395cf17097c57583223202f7579b095"
+            },
+            "12DB(1B)": {
+              "start": 2107,
+              "end": 2384,
+              "sha256": "d7b6f0b875258a4521393e24bfbb1f1c2f06c67bf32d489ba9524d91ae2f909e"
+            },
+            "12DB(2)": {
+              "start": 2385,
+              "end": 3148,
+              "sha256": "1f5673afbb4cddb46f5b144971265a722c993644a92c12c1848e5b23255a0d3e"
+            },
+            "12DB(3)": {
+              "start": 3149,
+              "end": 3334,
+              "sha256": "602ffceab410f6c0d8e213f0365f7e8a46237267381cb6148940eabbf1aba382"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -38208,6 +38244,19 @@
         ],
         "asic_12dg_defence": [
           "12DG(3)"
+        ],
+        "asic_12db_representation": [
+          "12DB(1)"
+        ],
+        "asic_12db_contractual_right": [
+          "12DB(1)"
+        ],
+        "asic_12db_testimonial_presumption": [
+          "12DB(1A)",
+          "12DB(1B)"
+        ],
+        "asic_12db_document_exception": [
+          "12DB(2)"
         ]
       }
     }

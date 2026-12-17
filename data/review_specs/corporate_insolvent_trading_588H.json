@@ -1,0 +1,283 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "588H",
+  "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+  "provision_sha256": "7d9109124270129c39571dd7dfff7fc082eb82240beaa160e03a4a701d510dbe",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "588H": {
+      "start": 0,
+      "end": 2929,
+      "sha256": "7d9109124270129c39571dd7dfff7fc082eb82240beaa160e03a4a701d510dbe"
+    },
+    "588H(1)": {
+      "start": 80,
+      "end": 567,
+      "sha256": "c6dcf53d491c3e233ba2fa3979dec4edddf97eca43c47d56bd1358a4277def07"
+    },
+    "588H(2)": {
+      "start": 568,
+      "end": 839,
+      "sha256": "ff56c4af05a7586c723f7887aea6a97f91e93db9a5469e9ac5c5786cfc889889"
+    },
+    "588H(3)": {
+      "start": 840,
+      "end": 1527,
+      "sha256": "de617453ca2c006505cbff48dd7ffe9b003d37208f1511c9cb2f5ed961b4a26d"
+    },
+    "588H(3A)": {
+      "start": 1528,
+      "end": 2008,
+      "sha256": "cf8fe36dbf591fd46f017721c3b27d4072fc2ab4fabdbbe2f1696dcb35af78e3"
+    },
+    "588H(4)": {
+      "start": 2009,
+      "end": 2290,
+      "sha256": "43407b4035c80e3a60f252b5ceadc6b9bd4aa844cf014eec751954986f962b9b"
+    },
+    "588H(5)": {
+      "start": 2291,
+      "end": 2458,
+      "sha256": "827e210a4efbc078605c2ae8d044394a5d9934ce02355252e7efa9670e1325b3"
+    },
+    "588H(6)": {
+      "start": 2459,
+      "end": 2929,
+      "sha256": "4dc715daf0b0bf5e8cb37b02ced9d40bc69efc96f73b12b23986be3b862571f6"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_insolvent_defence_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "civilG2",
+        "civilGAB2",
+        "civilGAC2",
+        "proceeding588M"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "civilG2"
+          },
+          {
+            "var": "civilGAB2"
+          },
+          {
+            "var": "civilGAC2"
+          },
+          {
+            "var": "proceeding588M"
+          }
+        ]
+      },
+      "review_note": "The defences apply to the listed civil contravention or compensation proceedings.",
+      "passage_ids": [
+        "588H(1)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_solvency_expectation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "proved",
+        "reasonableGroundsExpect",
+        "actuallyExpectedSolventAndRemaining"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proved"
+          },
+          {
+            "var": "reasonableGroundsExpect"
+          },
+          {
+            "var": "actuallyExpectedSolventAndRemaining"
+          }
+        ]
+      },
+      "review_note": "The person must prove reasonable grounds and actual expectation of continuing solvency despite all relevant debts and dispositions at the key time.",
+      "passage_ids": [
+        "588H(2)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_information_defence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "proved",
+        "reasonableGroundsBelief",
+        "actualBelief",
+        "believedCompetentReliableResponsibleForAdequateInformation",
+        "believedFulfillingResponsibility",
+        "expectedSolventOnProvidedInformation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proved"
+          },
+          {
+            "var": "reasonableGroundsBelief"
+          },
+          {
+            "var": "actualBelief"
+          },
+          {
+            "var": "believedCompetentReliableResponsibleForAdequateInformation"
+          },
+          {
+            "var": "believedFulfillingResponsibility"
+          },
+          {
+            "var": "expectedSolventOnProvidedInformation"
+          }
+        ]
+      },
+      "review_note": "The information-provider defence requires reasonable grounds, actual belief in the provider\u2019s responsibility and performance, and the resulting solvency expectation.",
+      "passage_ids": [
+        "588H(3)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_solvency_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3A",
+      "boolean_inputs": [
+        "dispositionProceeding",
+        "keyTimeLessThan12MonthsBefore",
+        "adminResultOfDisposition",
+        "cessationResultOfDisposition"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dispositionProceeding"
+          },
+          {
+            "var": "keyTimeLessThan12MonthsBefore"
+          },
+          {
+            "or": [
+              {
+                "var": "adminResultOfDisposition"
+              },
+              {
+                "var": "cessationResultOfDisposition"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsections 2 and 3 do not apply to the specified disposition proceedings within the 12-month period before the resulting event.",
+      "passage_ids": [
+        "588H(3A)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_nonparticipation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "directorAtKeyTime",
+        "proved",
+        "didNotManageAtTime",
+        "illness",
+        "otherGoodReason"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorAtKeyTime"
+          },
+          {
+            "var": "proved"
+          },
+          {
+            "var": "didNotManageAtTime"
+          },
+          {
+            "or": [
+              {
+                "var": "illness"
+              },
+              {
+                "var": "otherGoodReason"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A director may prove nonparticipation at the key time because of illness or another good reason.",
+      "passage_ids": [
+        "588H(4)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_reasonable_steps",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "proved",
+        "allReasonableStepsToPrevent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proved"
+          },
+          {
+            "var": "allReasonableStepsToPrevent"
+          }
+        ]
+      },
+      "review_note": "The person may prove all reasonable steps to prevent the debt or disposition.",
+      "passage_ids": [
+        "588H(5)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_steps_considerations",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "debtProceeding",
+        "appointmentAction",
+        "actionTiming",
+        "actionResults"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "debtProceeding"
+          },
+          {
+            "or": [
+              {
+                "var": "appointmentAction"
+              },
+              {
+                "var": "actionTiming"
+              },
+              {
+                "var": "actionResults"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For debt proceedings the non-exhaustive considerations include steps toward administration or restructuring appointment, timing and results. Subsection 6 excludes disposition defences.",
+      "passage_ids": [
+        "588H(6)"
+      ]
+    }
+  ]
+}

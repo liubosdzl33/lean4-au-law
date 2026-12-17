@@ -5551,6 +5551,190 @@
               "sha256": "f30e2ab8eefd82b037bf0f1b870ad5ad42a55291e75f76c2ec57bc88d0db2360"
             }
           }
+        },
+        "588G": {
+          "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+          "text_sha256": "51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f",
+          "passages": {
+            "588G": {
+              "start": 0,
+              "end": 3429,
+              "sha256": "51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f"
+            },
+            "588G(1)": {
+              "start": 61,
+              "end": 531,
+              "sha256": "d9d0f5dfd5b3977a3f97e59fbdb892ca6553d3950d1f82fd6bc19e079825de81"
+            },
+            "588G(1A)": {
+              "start": 532,
+              "end": 1943,
+              "sha256": "f3486b3d33f027927530085717377ff01a6e2d6d72e9f0a70f8d9b91aab8b481"
+            },
+            "588G(2)": {
+              "start": 1944,
+              "end": 2311,
+              "sha256": "5383cdd6574c1d73daae05e807117eb9730791de84b7f057b8f4e825a81b9f73"
+            },
+            "588G(3)": {
+              "start": 2312,
+              "end": 2902,
+              "sha256": "2d4fa9732af1b370a42b972da8551c9820231bda9f10cfe0ea23517c03f70a8c"
+            },
+            "588G(3A)": {
+              "start": 2903,
+              "end": 3081,
+              "sha256": "6690379288aa60875f9a0a6813910f2d16808821665e614751bd6cc9237a5648"
+            },
+            "588G(3B)": {
+              "start": 3082,
+              "end": 3266,
+              "sha256": "67124a31e85f7c6ff66256d7383b7c6f56966e84cbb5727a39975e18801f1d94"
+            },
+            "588G(4)": {
+              "start": 3267,
+              "end": 3429,
+              "sha256": "b4f9a4e6aeeeaa8134a153a96447e3ce9dfb5bca934d760f675b18821df03740"
+            }
+          }
+        },
+        "588GA": {
+          "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+          "text_sha256": "32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0",
+          "passages": {
+            "588GA": {
+              "start": 0,
+              "end": 4816,
+              "sha256": "32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0"
+            },
+            "588GA(1)": {
+              "start": 118,
+              "end": 1534,
+              "sha256": "2b77c328f195f02d44160aeb0e90906ec7c071d7417abf5d13f807dac6254012"
+            },
+            "588GA(2)": {
+              "start": 1535,
+              "end": 2455,
+              "sha256": "971f4480f766d39b04ae30992c0b61c26b46cb5ec53bbda912269ae2cf1d94b1"
+            },
+            "588GA(3)": {
+              "start": 2456,
+              "end": 2716,
+              "sha256": "8f5c893cd9287beba9f43e4ed067ed2d581f912d4cd427b104fe777ec42077ea"
+            },
+            "588GA(4)": {
+              "start": 2717,
+              "end": 3623,
+              "sha256": "d744b5e4a1773f1b500bb4eff5159ad2aa47685bec1615339517135bd3c5fb47"
+            },
+            "588GA(5)": {
+              "start": 3624,
+              "end": 4118,
+              "sha256": "5b1913ba44b60e940d601a1c5e4eff5f5bfa174303f509390210365ec62edc5b"
+            },
+            "588GA(6)": {
+              "start": 4119,
+              "end": 4451,
+              "sha256": "5fdb4b9cf624e11f4fb3add6ec79dbad1c6133378bffe96e79e72a52f80c1a70"
+            },
+            "588GA(7)": {
+              "start": 4452,
+              "end": 4816,
+              "sha256": "8670d966e6a066e6a0401ba44438c125773834d8fe8c2115da02e53399585229"
+            }
+          }
+        },
+        "588GB": {
+          "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+          "text_sha256": "6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd",
+          "passages": {
+            "588GB": {
+              "start": 0,
+              "end": 3641,
+              "sha256": "6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd"
+            },
+            "588GB(1)": {
+              "start": 169,
+              "end": 1028,
+              "sha256": "fa6d033dc089c16f152aea0aca5d4e2ec31a3d2b6bc01d5df98a029b4b2b3953"
+            },
+            "588GB(2)": {
+              "start": 1029,
+              "end": 1410,
+              "sha256": "e94bd1ff5aa53183d8fab5477b39dd4823ecc83f5430f34ee5fdef1a5ca72f26"
+            },
+            "588GB(3)": {
+              "start": 1411,
+              "end": 2021,
+              "sha256": "326f1051dbe2bfa67ec0e94f1c9d789093f124f09be10f0486e5c4bc06c5ce49"
+            },
+            "588GB(4)": {
+              "start": 2022,
+              "end": 2438,
+              "sha256": "b7111b3526060673050697aadac25fa84d5a776d2925e625d4ab0bbb24f510ec"
+            },
+            "588GB(5)": {
+              "start": 2439,
+              "end": 3196,
+              "sha256": "a9fa1ed33957c307a35495556fedf614c595ba56c0fcde6637c46b9d769b3905"
+            },
+            "588GB(6)": {
+              "start": 3197,
+              "end": 3356,
+              "sha256": "8920a9fcc701cd5c87c9947aed331105d59c1f1b35d3102db35dadbd2d60ba7b"
+            },
+            "588GB(7)": {
+              "start": 3357,
+              "end": 3641,
+              "sha256": "7c785e0785bc4c4e72601a43e88ad5fc4bbd8d001647f924419a9d5e483d04f7"
+            }
+          }
+        },
+        "588H": {
+          "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+          "text_sha256": "7d9109124270129c39571dd7dfff7fc082eb82240beaa160e03a4a701d510dbe",
+          "passages": {
+            "588H": {
+              "start": 0,
+              "end": 2929,
+              "sha256": "7d9109124270129c39571dd7dfff7fc082eb82240beaa160e03a4a701d510dbe"
+            },
+            "588H(1)": {
+              "start": 80,
+              "end": 567,
+              "sha256": "c6dcf53d491c3e233ba2fa3979dec4edddf97eca43c47d56bd1358a4277def07"
+            },
+            "588H(2)": {
+              "start": 568,
+              "end": 839,
+              "sha256": "ff56c4af05a7586c723f7887aea6a97f91e93db9a5469e9ac5c5786cfc889889"
+            },
+            "588H(3)": {
+              "start": 840,
+              "end": 1527,
+              "sha256": "de617453ca2c006505cbff48dd7ffe9b003d37208f1511c9cb2f5ed961b4a26d"
+            },
+            "588H(3A)": {
+              "start": 1528,
+              "end": 2008,
+              "sha256": "cf8fe36dbf591fd46f017721c3b27d4072fc2ab4fabdbbe2f1696dcb35af78e3"
+            },
+            "588H(4)": {
+              "start": 2009,
+              "end": 2290,
+              "sha256": "43407b4035c80e3a60f252b5ceadc6b9bd4aa844cf014eec751954986f962b9b"
+            },
+            "588H(5)": {
+              "start": 2291,
+              "end": 2458,
+              "sha256": "827e210a4efbc078605c2ae8d044394a5d9934ce02355252e7efa9670e1325b3"
+            },
+            "588H(6)": {
+              "start": 2459,
+              "end": 2929,
+              "sha256": "4dc715daf0b0bf5e8cb37b02ced9d40bc69efc96f73b12b23986be3b862571f6"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -7234,6 +7418,129 @@
         ],
         "corp_books_admin_penalty_units": [
           "198G(2)"
+        ],
+        "corp_insolvent_scope": [
+          "588G(1)"
+        ],
+        "corp_insolvent_dividend_debt": [
+          "588G(1A)"
+        ],
+        "corp_insolvent_reduction_debt": [
+          "588G(1A)"
+        ],
+        "corp_insolvent_buyback_debt": [
+          "588G(1A)"
+        ],
+        "corp_insolvent_option_redemption_debt": [
+          "588G(1A)"
+        ],
+        "corp_insolvent_issue_redemption_debt": [
+          "588G(1A)"
+        ],
+        "corp_insolvent_assistance_debt": [
+          "588G(1A)"
+        ],
+        "corp_insolvent_uncommercial_debt": [
+          "588G(1A)"
+        ],
+        "corp_insolvent_civil": [
+          "588G(2)"
+        ],
+        "corp_insolvent_criminal": [
+          "588G(3)"
+        ],
+        "corp_insolvent_absolute_debt": [
+          "588G(3A)"
+        ],
+        "corp_insolvent_strict_director_insolvency": [
+          "588G(3B)"
+        ],
+        "corp_insolvent_other_provisions": [
+          "588G(4)"
+        ],
+        "corp_insolvent_better_course": [
+          "588GA(1)"
+        ],
+        "corp_insolvent_connection": [
+          "588GA(1)"
+        ],
+        "corp_insolvent_period": [
+          "588GA(1)"
+        ],
+        "corp_insolvent_end_event": [
+          "588GA(1)"
+        ],
+        "corp_insolvent_better_factors": [
+          "588GA(2)"
+        ],
+        "corp_insolvent_evidential_burden": [
+          "588GA(3)"
+        ],
+        "corp_insolvent_compliance_failure": [
+          "588GA(4)"
+        ],
+        "corp_insolvent_retrospective_failure": [
+          "588GA(5)"
+        ],
+        "corp_insolvent_order_available": [
+          "588GA(6)"
+        ],
+        "corp_insolvent_order_effect": [
+          "588GA(6)"
+        ],
+        "corp_insolvent_books_trigger": [
+          "588GB(1)"
+        ],
+        "corp_insolvent_books_excluded": [
+          "588GB(1)"
+        ],
+        "corp_insolvent_information_trigger": [
+          "588GB(2)"
+        ],
+        "corp_insolvent_information_excluded": [
+          "588GB(2)"
+        ],
+        "corp_insolvent_no_possession": [
+          "588GB(3)"
+        ],
+        "corp_insolvent_notice_exception": [
+          "588GB(3)"
+        ],
+        "corp_insolvent_order_exception": [
+          "588GB(3)"
+        ],
+        "corp_insolvent_evidence_order_available": [
+          "588GB(4)"
+        ],
+        "corp_insolvent_notice_required": [
+          "588GB(5)"
+        ],
+        "corp_insolvent_validity_preserved": [
+          "588GB(6)"
+        ],
+        "corp_insolvent_relevant_proceeding": [
+          "588GB(7)"
+        ],
+        "corp_insolvent_defence_scope": [
+          "588H(1)"
+        ],
+        "corp_insolvent_solvency_expectation": [
+          "588H(2)"
+        ],
+        "corp_insolvent_information_defence": [
+          "588H(3)"
+        ],
+        "corp_insolvent_solvency_exclusion": [
+          "588H(3A)"
+        ],
+        "corp_insolvent_nonparticipation": [
+          "588H(4)"
+        ],
+        "corp_insolvent_reasonable_steps": [
+          "588H(5)"
+        ],
+        "corp_insolvent_steps_considerations": [
+          "588H(6)"
         ]
       }
     },

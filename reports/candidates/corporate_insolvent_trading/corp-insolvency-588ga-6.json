@@ -1,0 +1,109 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:04:32.383450+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "588GA",
+  "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+  "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company",
+  "extractor_version": 5,
+  "provision_sha256": "32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0",
+  "focus": "6",
+  "focus_span": {
+    "start": 4119,
+    "end": 4452,
+    "sha256": "904d58d82ec283bd4f64c2ed9fd8c5b23e3b2437b1ec7aeeb753de4d0ae8f8c2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the court order exception to the compliance exclusions.",
+  "usage": {
+    "elapsed_ms": 2198.43,
+    "prompt_sha256": "3b49fae6e30b171a42bdf1f40d7de330428b14ac6a0c712706249141f506fa9b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 429,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 186,
+    "load_duration_ns": 137902922
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2198.43,
+        "prompt_sha256": "3b49fae6e30b171a42bdf1f40d7de330428b14ac6a0c712706249141f506fa9b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 429,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 186,
+        "load_duration_ns": 137902922
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "court_order_exception",
+    "meaning": "true means the court has ordered that subsection (4) or (5) does not apply",
+    "inputs": [
+      "exception_circumstances",
+      "interests_of_justice",
+      "application_made"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "exception_circumstances",
+          "value": true
+        },
+        {
+          "input": "interests_of_justice",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "application_made",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific nature of the failures",
+      "does not model the legal threshold for 'exceptional circumstances'",
+      "does not model the legal threshold for 'interests of justice'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "exception_circumstances"
+          },
+          {
+            "var": "interests_of_justice"
+          }
+        ]
+      },
+      {
+        "var": "application_made"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 4119,
+    "end": 4225,
+    "sha256": "d8fdb536aaf6be97cea08a738305e791584d538da4bb970673252df9d08c9fb0"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,32 @@
+{
+  "jobs": [
+    {
+      "name": "corp-insolvency-588g-1a",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "focus": "1A",
+      "task": "Identify the dividend timing rule where the constitution provides for declaration."
+    },
+    {
+      "name": "corp-insolvency-588ga-1",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+      "focus": "1",
+      "task": "Identify the connection of the debt with the course of action."
+    },
+    {
+      "name": "corp-insolvency-588ga-4",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+      "focus": "4",
+      "task": "Identify the employee entitlement compliance condition."
+    },
+    {
+      "name": "corp-insolvency-588gb-2",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+      "focus": "2",
+      "task": "Identify the exception for lack of possession and reasonable steps."
+    }
+  ]
+}

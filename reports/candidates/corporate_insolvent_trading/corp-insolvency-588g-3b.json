@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:02:26.674748+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "588G",
+  "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+  "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company",
+  "extractor_version": 5,
+  "provision_sha256": "51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f",
+  "focus": "3B",
+  "focus_span": {
+    "start": 3082,
+    "end": 3267,
+    "sha256": "35f8514254eb7d8294282b478fb5152725267dcb2af40b16c7b3ef2dc3aac1f9"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify strict liability for the specified elements.",
+  "usage": {
+    "elapsed_ms": 2303.09,
+    "prompt_sha256": "b8a1bce484e3179383c29ee36ea552a5bce099877f3556474260f91f85df70f5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 385,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 196,
+    "load_duration_ns": 133643127
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2303.09,
+        "prompt_sha256": "b8a1bce484e3179383c29ee36ea552a5bce099877f3556474260f91f85df70f5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 385,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 196,
+        "load_duration_ns": 133643127
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "strict_liability_for_insolvent_trading",
+    "meaning": "true means the company is strictly liable for the act of trading while insolvent, without requiring proof of fault or negligence.",
+    "inputs": [
+      "insolvent_status_confirmed",
+      "trading_occurred",
+      "director_responsibility"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "insolvent_status_confirmed",
+          "value": true
+        },
+        {
+          "input": "trading_occurred",
+          "value": true
+        },
+        {
+          "input": "director_responsibility",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "no evidence of fault or negligence is required",
+      "only applies to paragraphs (3)(aa) and (b) of subsection (3)",
+      "does not cover other elements of the offence"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "insolvent_status_confirmed"
+      },
+      {
+        "var": "trading_occurred"
+      },
+      {
+        "var": "director_responsibility"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3082,
+    "end": 3198,
+    "sha256": "ceef9125d18a7c92ed0f89f42ac6db7ce6ed545d391856fe7e11feac1fdaed39"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

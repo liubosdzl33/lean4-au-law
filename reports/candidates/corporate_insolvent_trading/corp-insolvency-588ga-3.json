@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:03:42.066979+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "588GA",
+  "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+  "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company",
+  "extractor_version": 5,
+  "provision_sha256": "32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0",
+  "focus": "3",
+  "focus_span": {
+    "start": 2456,
+    "end": 2717,
+    "sha256": "c06746b91a3a6d68552826154fc2cbc48b176fc04c551f5372e0b0c5011c690b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify who bears the evidential burden.",
+  "usage": {
+    "elapsed_ms": 1748.3,
+    "prompt_sha256": "9eae145b07a86091322e992302e9dd045e9331907f2a256241ed4249e4b3bec7",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 602,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 141,
+    "load_duration_ns": 129605842
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2156.99,
+        "prompt_sha256": "fa28688c752245f5f51d06ced157c62d735ea0e6c9dea18c8225b5eb75fa76b4",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 428,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 176,
+        "load_duration_ns": 129840775
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1748.3,
+        "prompt_sha256": "9eae145b07a86091322e992302e9dd045e9331907f2a256241ed4249e4b3bec7",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 602,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 141,
+        "load_duration_ns": 129605842
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "evidential_burden_bearer",
+    "meaning": "true means the person who wishes to rely on subsection (1) bears the evidential burden",
+    "inputs": [
+      "wishes_to_rely_on_subsection_1"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "wishes_to_rely_on_subsection_1",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the subsection does not specify what constitutes 'evidence' or 'better outcome'",
+      "the burden is not explicitly tied to specific factors or outcomes",
+      "the legal interpretation of 'reasonably likely' is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "wishes_to_rely_on_subsection_1"
+  },
+  "evidence_span": {
+    "start": 2456,
+    "end": 2673,
+    "sha256": "79b797b885eb144627d1150a1cab85c89e8b79d4c52387ff484794ce9005b13b"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

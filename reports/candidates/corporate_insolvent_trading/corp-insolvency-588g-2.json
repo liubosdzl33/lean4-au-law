@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:01:55.831767+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "588G",
+  "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+  "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company",
+  "extractor_version": 5,
+  "provision_sha256": "51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f",
+  "focus": "2",
+  "focus_span": {
+    "start": 1944,
+    "end": 2312,
+    "sha256": "9926532307c203128bc79027f5fd4ad0bcbdd2619b8770f139ba89b5d4cc5325"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the civil contravention awareness alternatives.",
+  "usage": {
+    "elapsed_ms": 1615.37,
+    "prompt_sha256": "78692be0670a38d4e4199c7377cb146143920e49e0e7e397897788d22aaf62dc",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 432,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 123,
+    "load_duration_ns": 129108419
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1615.37,
+        "prompt_sha256": "78692be0670a38d4e4199c7377cb146143920e49e0e7e397897788d22aaf62dc",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 432,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 123,
+        "load_duration_ns": 129108419
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "civil_contravention_awareness_alternatives",
+    "meaning": "true means the person is aware or a reasonable person would be aware",
+    "inputs": [
+      "aware_at_time",
+      "reasonable_person_aware"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "aware_at_time",
+          "value": true
+        },
+        {
+          "input": "reasonable_person_aware",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the specific circumstances of the company are not modeled",
+      "the definition of 'reasonable person' is not quantified"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "aware_at_time"
+      },
+      {
+        "var": "reasonable_person_aware"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1944,
+    "end": 2239,
+    "sha256": "bed1db3652044c9723cac6981867de4be18e4c7ba14c2369d6ab17b09d76ae67"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

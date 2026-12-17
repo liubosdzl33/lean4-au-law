@@ -1,0 +1,132 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:07:30.712530+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "588H",
+  "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+  "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588H Defences about reasonable grounds, illness or reasonable steps",
+  "extractor_version": 5,
+  "provision_sha256": "7d9109124270129c39571dd7dfff7fc082eb82240beaa160e03a4a701d510dbe",
+  "focus": "2",
+  "focus_span": {
+    "start": 568,
+    "end": 840,
+    "sha256": "75673d1dce254e5337b5f7c8b899da3fd9ff9e12a7aaa30410d8a3ff1889ba44"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the reasonable grounds and actual solvency expectation defence.",
+  "usage": {
+    "elapsed_ms": 2086.15,
+    "prompt_sha256": "346dd02fc4f772d53ab47ef90acd9a1bf0270d1c068cceca70af2f667d0bdc93",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 615,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 154,
+    "load_duration_ns": 129950617
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2155.44,
+        "prompt_sha256": "c21ab3a72f8eb99abb55ef5529ed030d2babd8fdb8b178a1aa41e97883c9a55d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 396,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 198,
+        "load_duration_ns": 133147542
+      },
+      "validation_error": "name must be a short lowercase identifier"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2305.99,
+        "prompt_sha256": "b59ea926882864bedbbd4becfbfcc1ac127aec290dbbd145833777be2377185d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 586,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 198,
+        "load_duration_ns": 134900638
+      },
+      "validation_error": "name must be a short lowercase identifier"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2086.15,
+        "prompt_sha256": "346dd02fc4f772d53ab47ef90acd9a1bf0270d1c068cceca70af2f667d0bdc93",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 615,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 154,
+        "load_duration_ns": 129950617
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "reasonable_grounds_solvency_defence",
+    "meaning": "true means the person had reasonable grounds to expect the company was solvent at the key time and expected it would remain solvent",
+    "inputs": [
+      "reasonable_grounds_to_expect_solvent",
+      "expected_company_will_remain_solvent",
+      "key_time"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reasonable_grounds_to_expect_solvent",
+          "value": true
+        },
+        {
+          "input": "expected_company_will_remain_solvent",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "key_time",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the legal definition of 'reasonable grounds'",
+      "does not model the legal definition of 'solvent'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "reasonable_grounds_to_expect_solvent"
+          },
+          {
+            "var": "expected_company_will_remain_solvent"
+          }
+        ]
+      },
+      {
+        "var": "key_time"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 568,
+    "end": 839,
+    "sha256": "ff56c4af05a7586c723f7887aea6a97f91e93db9a5469e9ac5c5786cfc889889"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

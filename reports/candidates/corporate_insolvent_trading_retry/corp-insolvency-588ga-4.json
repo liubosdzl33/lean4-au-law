@@ -1,0 +1,137 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:09:25.705564+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "588GA",
+  "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+  "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company",
+  "extractor_version": 5,
+  "provision_sha256": "32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0",
+  "focus": "4",
+  "focus_span": {
+    "start": 2717,
+    "end": 3624,
+    "sha256": "485be56dc5bb109451c1fe5dc9b7fab56104554611eca4aff834e2e69732d745"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the employee entitlement compliance condition.",
+  "usage": {
+    "elapsed_ms": 3121.06,
+    "prompt_sha256": "801f798e69bc2c20619813043146eb3528923cbdc0b15d47d745d9df75ef97bf",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 572,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 260,
+    "load_duration_ns": 130707329
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3121.06,
+        "prompt_sha256": "801f798e69bc2c20619813043146eb3528923cbdc0b15d47d745d9df75ef97bf",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 572,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 260,
+        "load_duration_ns": 130707329
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "employee_entitlement_compliance",
+    "meaning": "true means the company is paying the entitlements of its employees that are payable",
+    "inputs": [
+      "notice_given",
+      "entitlements_paid",
+      "tax_documents_submitted",
+      "failure_substantial",
+      "multiple_failures",
+      "order_in_force"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "entitlements_paid",
+          "value": true
+        },
+        {
+          "input": "failure_substantial",
+          "value": true
+        },
+        {
+          "input": "multiple_failures",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "tax_documents_submitted",
+          "value": true
+        },
+        {
+          "input": "order_in_force",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3, L9",
+    "limitations": [
+      "does not model the definition of 'employee entitlements' from subsection 596AA(2)",
+      "does not model the interaction between 'failure_substantial' and 'multiple_failures'",
+      "does not model the effect of 'order_in_force' on the condition"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "entitlements_paid"
+          },
+          {
+            "var": "failure_substantial"
+          },
+          {
+            "var": "multiple_failures"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "tax_documents_submitted"
+          },
+          {
+            "var": "order_in_force"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2940,
+    "end": 3623,
+    "sha256": "636aaadfc9a7b8d9b39869abefd4c5e89f0516e2cea4a9592e246434c96e6bfd"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 15,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

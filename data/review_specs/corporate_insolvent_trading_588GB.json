@@ -1,0 +1,325 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "588GB",
+  "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+  "provision_sha256": "6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "588GB": {
+      "start": 0,
+      "end": 3641,
+      "sha256": "6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd"
+    },
+    "588GB(1)": {
+      "start": 169,
+      "end": 1028,
+      "sha256": "fa6d033dc089c16f152aea0aca5d4e2ec31a3d2b6bc01d5df98a029b4b2b3953"
+    },
+    "588GB(2)": {
+      "start": 1029,
+      "end": 1410,
+      "sha256": "e94bd1ff5aa53183d8fab5477b39dd4823ecc83f5430f34ee5fdef1a5ca72f26"
+    },
+    "588GB(3)": {
+      "start": 1411,
+      "end": 2021,
+      "sha256": "326f1051dbe2bfa67ec0e94f1c9d789093f124f09be10f0486e5c4bc06c5ce49"
+    },
+    "588GB(4)": {
+      "start": 2022,
+      "end": 2438,
+      "sha256": "b7111b3526060673050697aadac25fa84d5a776d2925e625d4ab0bbb24f510ec"
+    },
+    "588GB(5)": {
+      "start": 2439,
+      "end": 3196,
+      "sha256": "a9fa1ed33957c307a35495556fedf614c595ba56c0fcde6637c46b9d769b3905"
+    },
+    "588GB(6)": {
+      "start": 3197,
+      "end": 3356,
+      "sha256": "8920a9fcc701cd5c87c9947aed331105d59c1f1b35d3102db35dadbd2d60ba7b"
+    },
+    "588GB(7)": {
+      "start": 3357,
+      "end": 3641,
+      "sha256": "7c785e0785bc4c4e72601a43e88ad5fc4bbd8d001647f924419a9d5e483d04f7"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_insolvent_books_trigger",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "failedToPermitOrDeliver",
+        "qualifyingBooksRequirement",
+        "warrantIssuedForConcealmentDestructionRemovalOrImminence"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "failedToPermitOrDeliver"
+              },
+              {
+                "var": "qualifyingBooksRequirement"
+              }
+            ]
+          },
+          {
+            "var": "warrantIssuedForConcealmentDestructionRemovalOrImminence"
+          }
+        ]
+      },
+      "review_note": "Failure under a specified requirement or the specified warrant triggers the books rule.",
+      "passage_ids": [
+        "588GB(1)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_books_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "booksTrigger",
+        "relevantProceeding",
+        "exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "booksTrigger"
+          },
+          {
+            "var": "relevantProceeding"
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "review_note": "Books and secondary evidence are inadmissible for the person in a relevant proceeding, subject to subsection 3.",
+      "passage_ids": [
+        "588GB(1)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_information_trigger",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "failedToGiveInformation",
+        "qualifyingInformationRequirement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "failedToGiveInformation"
+          },
+          {
+            "var": "qualifyingInformationRequirement"
+          }
+        ]
+      },
+      "review_note": "Failure to give company information under a specified requirement triggers subsection 2.",
+      "passage_ids": [
+        "588GB(2)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_information_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "informationTrigger",
+        "relevantProceeding",
+        "exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "informationTrigger"
+          },
+          {
+            "var": "relevantProceeding"
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "review_note": "The information is inadmissible for the person in a relevant proceeding, subject to subsection 3.",
+      "passage_ids": [
+        "588GB(2)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_no_possession",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "provedNoPossessionAtRelevantTime",
+        "noReasonableStepsToObtain"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "provedNoPossessionAtRelevantTime"
+          },
+          {
+            "var": "noReasonableStepsToObtain"
+          }
+        ]
+      },
+      "review_note": "The person may prove both lack of possession at the relevant time and no reasonable means to obtain the material.",
+      "passage_ids": [
+        "588GB(3)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_notice_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "eachReliantEntityFailsNoticeDuty"
+      ],
+      "formula": {
+        "var": "eachReliantEntityFailsNoticeDuty"
+      },
+      "review_note": "Failure by each relying entity to comply with subsection 5 disapplies the exclusion for the person and material.",
+      "passage_ids": [
+        "588GB(3)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_order_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "orderInForceForPersonAndMaterial"
+      ],
+      "formula": {
+        "var": "orderInForceForPersonAndMaterial"
+      },
+      "review_note": "An order applying to the person and material disapplies the exclusion.",
+      "passage_ids": [
+        "588GB(3)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_evidence_order_available",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "personApplied",
+        "exceptionalCircumstances",
+        "interestsOfJustice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personApplied"
+          },
+          {
+            "or": [
+              {
+                "var": "exceptionalCircumstances"
+              },
+              {
+                "var": "interestsOfJustice"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The Court may order nonapplication on application and the specified grounds.",
+      "passage_ids": [
+        "588GB(4)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_notice_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "entityRelies",
+        "noticeDutyApplies",
+        "exemptSource"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entityRelies"
+          },
+          {
+            "var": "noticeDutyApplies"
+          },
+          {
+            "not": {
+              "var": "exemptSource"
+            }
+          }
+        ]
+      },
+      "review_note": "A relying entity must set out the section\u2019s effect in the required notice, subject to the listed source exceptions.",
+      "passage_ids": [
+        "588GB(5)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_validity_preserved",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "failureToComplyWithNoticeDuty",
+        "instrumentWithinSubsection5"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "failureToComplyWithNoticeDuty"
+          },
+          {
+            "var": "instrumentWithinSubsection5"
+          }
+        ]
+      },
+      "review_note": "Failure to comply with subsection 5 does not invalidate the notice, order, subsection or warrant.",
+      "passage_ids": [
+        "588GB(6)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_relevant_proceeding",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "specifiedContraventionProceeding",
+        "seeksSafeHarbour"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedContraventionProceeding"
+          },
+          {
+            "var": "seeksSafeHarbour"
+          }
+        ]
+      },
+      "review_note": "A relevant proceeding must concern a specified contravention and involve reliance on subsection 588GA(1) or 588GAAA(1).",
+      "passage_ids": [
+        "588GB(7)"
+      ]
+    }
+  ]
+}

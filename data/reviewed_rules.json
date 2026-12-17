@@ -154006,6 +154006,1330 @@
       "excerpt_sha256": "2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (2)"
+    },
+    {
+      "id": "corp_insolvent_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The civil duty scope includes the director, debt, insolvency, reasonable suspicion grounds and commencement conditions.",
+      "boolean_inputs": [
+        "directorAtDebtTime",
+        "debtIncurred",
+        "insolventAtOrByDebt",
+        "reasonableGroundsSuspect",
+        "afterCommencement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorAtDebtTime"
+          },
+          {
+            "var": "debtIncurred"
+          },
+          {
+            "var": "insolventAtOrByDebt"
+          },
+          {
+            "var": "reasonableGroundsSuspect"
+          },
+          {
+            "var": "afterCommencement"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588G",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "extractor_version": 5,
+      "excerpt_sha256": "51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (1)"
+    },
+    {
+      "id": "corp_insolvent_dividend_debt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a dividend, the time is declaration if the constitution provides for it, otherwise payment.",
+      "boolean_inputs": [
+        "payingDividend",
+        "constitutionProvidesDeclaration",
+        "declared",
+        "paid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payingDividend"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "constitutionProvidesDeclaration"
+                  },
+                  {
+                    "var": "declared"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "constitutionProvidesDeclaration"
+                    }
+                  },
+                  {
+                    "var": "paid"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588G",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "extractor_version": 5,
+      "excerpt_sha256": "51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (1A)"
+    },
+    {
+      "id": "corp_insolvent_reduction_debt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A covered capital reduction incurs the debt when it takes effect, excluding cancellation only for no consideration.",
+      "boolean_inputs": [
+        "coveredCapitalReduction",
+        "cancellationOnlyNoConsideration",
+        "reductionEffective"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredCapitalReduction"
+          },
+          {
+            "not": {
+              "var": "cancellationOnlyNoConsideration"
+            }
+          },
+          {
+            "var": "reductionEffective"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588G",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "extractor_version": 5,
+      "excerpt_sha256": "51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (1A)"
+    },
+    {
+      "id": "corp_insolvent_buyback_debt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A buy-back incurs the debt when its agreement is entered into.",
+      "boolean_inputs": [
+        "buyback",
+        "agreementEntered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "buyback"
+          },
+          {
+            "var": "agreementEntered"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588G",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "extractor_version": 5,
+      "excerpt_sha256": "51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (1A)"
+    },
+    {
+      "id": "corp_insolvent_option_redemption_debt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An option-redeemable preference share incurs the debt when the option is exercised.",
+      "boolean_inputs": [
+        "optionRedeemablePreferenceShares",
+        "optionExercised"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "optionRedeemablePreferenceShares"
+          },
+          {
+            "var": "optionExercised"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588G",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "extractor_version": 5,
+      "excerpt_sha256": "51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (1A)"
+    },
+    {
+      "id": "corp_insolvent_issue_redemption_debt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Preference shares redeemable otherwise than at the company’s option incur the debt on issue.",
+      "boolean_inputs": [
+        "otherwiseRedeemablePreferenceShares",
+        "sharesIssued"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwiseRedeemablePreferenceShares"
+          },
+          {
+            "var": "sharesIssued"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588G",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "extractor_version": 5,
+      "excerpt_sha256": "51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (1A)"
+    },
+    {
+      "id": "corp_insolvent_assistance_debt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Financial assistance incurs the debt at agreement, or at provision if no agreement exists.",
+      "boolean_inputs": [
+        "assistanceToAcquireOwnOrHoldingShares",
+        "agreementExists",
+        "agreementEntered",
+        "assistanceProvided"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "assistanceToAcquireOwnOrHoldingShares"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "agreementExists"
+                  },
+                  {
+                    "var": "agreementEntered"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "agreementExists"
+                    }
+                  },
+                  {
+                    "var": "assistanceProvided"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588G",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "extractor_version": 5,
+      "excerpt_sha256": "51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (1A)"
+    },
+    {
+      "id": "corp_insolvent_uncommercial_debt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An uncommercial transaction incurs the debt on entry unless ordered by a court or directed by a prescribed agency.",
+      "boolean_inputs": [
+        "uncommercialTransaction",
+        "courtOrders",
+        "agencyDirects",
+        "transactionEntered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "uncommercialTransaction"
+          },
+          {
+            "not": {
+              "var": "courtOrders"
+            }
+          },
+          {
+            "not": {
+              "var": "agencyDirects"
+            }
+          },
+          {
+            "var": "transactionEntered"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588G",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "extractor_version": 5,
+      "excerpt_sha256": "51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (1A)"
+    },
+    {
+      "id": "corp_insolvent_civil",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Civil contravention requires failure to prevent and actual or reasonable director awareness of the grounds.",
+      "boolean_inputs": [
+        "scope",
+        "failedToPrevent",
+        "actuallyAwareOfGrounds",
+        "reasonableDirectorAwareOfGrounds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "failedToPrevent"
+          },
+          {
+            "or": [
+              {
+                "var": "actuallyAwareOfGrounds"
+              },
+              {
+                "var": "reasonableDirectorAwareOfGrounds"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588G",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "extractor_version": 5,
+      "excerpt_sha256": "51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (2)"
+    },
+    {
+      "id": "corp_insolvent_criminal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence has its own debt, director, insolvency, actual suspicion and dishonesty elements.",
+      "boolean_inputs": [
+        "debtIncurred",
+        "directorAtDebtTime",
+        "insolventAtOrByDebt",
+        "actuallySuspectedInsolvency",
+        "dishonestFailureToPrevent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "debtIncurred"
+          },
+          {
+            "var": "directorAtDebtTime"
+          },
+          {
+            "var": "insolventAtOrByDebt"
+          },
+          {
+            "var": "actuallySuspectedInsolvency"
+          },
+          {
+            "var": "dishonestFailureToPrevent"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588G",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "extractor_version": 5,
+      "excerpt_sha256": "51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (3)"
+    },
+    {
+      "id": "corp_insolvent_absolute_debt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Absolute liability applies to the debt-incurring element of an offence under subsection 3.",
+      "boolean_inputs": [
+        "offenceUnderSubsection3",
+        "debtElement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offenceUnderSubsection3"
+          },
+          {
+            "var": "debtElement"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588G",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "extractor_version": 5,
+      "excerpt_sha256": "51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (3A)"
+    },
+    {
+      "id": "corp_insolvent_strict_director_insolvency",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Strict liability applies to the director and insolvency elements of the offence.",
+      "boolean_inputs": [
+        "offenceUnderSubsection3",
+        "directorElement",
+        "insolvencyElement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offenceUnderSubsection3"
+          },
+          {
+            "or": [
+              {
+                "var": "directorElement"
+              },
+              {
+                "var": "insolvencyElement"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588G",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "extractor_version": 5,
+      "excerpt_sha256": "51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (3B)"
+    },
+    {
+      "id": "corp_insolvent_other_provisions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Division 4 is additional to, and does not derogate from, Part 9.4B.",
+      "boolean_inputs": [
+        "contraventionOfSection"
+      ],
+      "formula": {
+        "var": "contraventionOfSection"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588G",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "extractor_version": 5,
+      "excerpt_sha256": "51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (4)"
+    },
+    {
+      "id": "corp_insolvent_better_course",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The course must be developed after suspicion starts and be reasonably likely to improve the outcome against immediate administration or liquidation.",
+      "boolean_inputs": [
+        "startedAfterSuspicion",
+        "developingCourse",
+        "reasonablyLikelyBetter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "startedAfterSuspicion"
+          },
+          {
+            "var": "developingCourse"
+          },
+          {
+            "var": "reasonablyLikelyBetter"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588GA",
+      "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+      "extractor_version": 5,
+      "excerpt_sha256": "32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company / subsection (1)"
+    },
+    {
+      "id": "corp_insolvent_connection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The debt or disposition must be connected with the course or in the ordinary course of business.",
+      "boolean_inputs": [
+        "directOrIndirectConnection",
+        "ordinaryCourse"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "directOrIndirectConnection"
+          },
+          {
+            "var": "ordinaryCourse"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588GA",
+      "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+      "extractor_version": 5,
+      "excerpt_sha256": "32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company / subsection (1)"
+    },
+    {
+      "id": "corp_insolvent_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The debt or disposition must occur during the statutory period ending at the earliest applicable event.",
+      "boolean_inputs": [
+        "atOrAfterStart",
+        "beforeEarliestEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "atOrAfterStart"
+          },
+          {
+            "var": "beforeEarliestEnd"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588GA",
+      "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+      "extractor_version": 5,
+      "excerpt_sha256": "32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company / subsection (1)"
+    },
+    {
+      "id": "corp_insolvent_end_event",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed events can end the safe-harbour period.",
+      "boolean_inputs": [
+        "reasonablePeriodExpiredWithoutTaking",
+        "ceasedTaking",
+        "ceasedLikelyBetter",
+        "administratorOrLiquidatorAppointed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "reasonablePeriodExpiredWithoutTaking"
+          },
+          {
+            "var": "ceasedTaking"
+          },
+          {
+            "var": "ceasedLikelyBetter"
+          },
+          {
+            "var": "administratorOrLiquidatorAppointed"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588GA",
+      "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+      "extractor_version": 5,
+      "excerpt_sha256": "32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company / subsection (1)"
+    },
+    {
+      "id": "corp_insolvent_better_factors",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed matters may inform the better-outcome assessment without being exhaustive or conclusive.",
+      "boolean_inputs": [
+        "properlyInforming",
+        "preventingMisconduct",
+        "maintainingRecords",
+        "qualifiedAdviceWithInformation",
+        "restructuringPlan"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "properlyInforming"
+          },
+          {
+            "var": "preventingMisconduct"
+          },
+          {
+            "var": "maintainingRecords"
+          },
+          {
+            "var": "qualifiedAdviceWithInformation"
+          },
+          {
+            "var": "restructuringPlan"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588GA",
+      "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+      "extractor_version": 5,
+      "excerpt_sha256": "32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company / subsection (2)"
+    },
+    {
+      "id": "corp_insolvent_evidential_burden",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person relying on subsection 1 bears an evidential burden in the specified proceedings.",
+      "boolean_inputs": [
+        "personSeeksToRely",
+        "relevantProceeding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personSeeksToRely"
+          },
+          {
+            "var": "relevantProceeding"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588GA",
+      "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+      "extractor_version": 5,
+      "excerpt_sha256": "32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company / subsection (3)"
+    },
+    {
+      "id": "corp_insolvent_compliance_failure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified compliance failures exclude subsection 1 unless a subsection 6 order applies.",
+      "boolean_inputs": [
+        "failingAtEvent",
+        "employeeEntitlements",
+        "taxDocuments",
+        "lessThanSubstantial",
+        "repeatedWithin12Months",
+        "orderInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "failingAtEvent"
+          },
+          {
+            "or": [
+              {
+                "var": "employeeEntitlements"
+              },
+              {
+                "var": "taxDocuments"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "lessThanSubstantial"
+              },
+              {
+                "var": "repeatedWithin12Months"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "orderInForce"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588GA",
+      "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+      "extractor_version": 5,
+      "excerpt_sha256": "32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company / subsection (4)"
+    },
+    {
+      "id": "corp_insolvent_retrospective_failure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Specified later failures cause subsection 1 to be taken never to have applied unless an order applies.",
+      "boolean_inputs": [
+        "failureAfterEvent",
+        "specifiedProvision",
+        "lessThanSubstantial",
+        "orderInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "failureAfterEvent"
+          },
+          {
+            "var": "specifiedProvision"
+          },
+          {
+            "var": "lessThanSubstantial"
+          },
+          {
+            "not": {
+              "var": "orderInForce"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588GA",
+      "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+      "extractor_version": 5,
+      "excerpt_sha256": "32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company / subsection (5)"
+    },
+    {
+      "id": "corp_insolvent_order_available",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court may order the compliance exclusion not to apply on application and the stated grounds.",
+      "boolean_inputs": [
+        "personApplied",
+        "exceptionalCircumstances",
+        "interestsOfJustice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personApplied"
+          },
+          {
+            "or": [
+              {
+                "var": "exceptionalCircumstances"
+              },
+              {
+                "var": "interestsOfJustice"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588GA",
+      "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+      "extractor_version": 5,
+      "excerpt_sha256": "32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company / subsection (6)"
+    },
+    {
+      "id": "corp_insolvent_order_effect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An operative order can disapply subsection 4 or 5 for the specified person and failures.",
+      "boolean_inputs": [
+        "orderInForce",
+        "orderAppliesToPersonAndFailure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderInForce"
+          },
+          {
+            "var": "orderAppliesToPersonAndFailure"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588GA",
+      "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+      "extractor_version": 5,
+      "excerpt_sha256": "32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company / subsection (6)"
+    },
+    {
+      "id": "corp_insolvent_books_trigger",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Failure under a specified requirement or the specified warrant triggers the books rule.",
+      "boolean_inputs": [
+        "failedToPermitOrDeliver",
+        "qualifyingBooksRequirement",
+        "warrantIssuedForConcealmentDestructionRemovalOrImminence"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "failedToPermitOrDeliver"
+              },
+              {
+                "var": "qualifyingBooksRequirement"
+              }
+            ]
+          },
+          {
+            "var": "warrantIssuedForConcealmentDestructionRemovalOrImminence"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588GB",
+      "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (1)"
+    },
+    {
+      "id": "corp_insolvent_books_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Books and secondary evidence are inadmissible for the person in a relevant proceeding, subject to subsection 3.",
+      "boolean_inputs": [
+        "booksTrigger",
+        "relevantProceeding",
+        "exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "booksTrigger"
+          },
+          {
+            "var": "relevantProceeding"
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588GB",
+      "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (1)"
+    },
+    {
+      "id": "corp_insolvent_information_trigger",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Failure to give company information under a specified requirement triggers subsection 2.",
+      "boolean_inputs": [
+        "failedToGiveInformation",
+        "qualifyingInformationRequirement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "failedToGiveInformation"
+          },
+          {
+            "var": "qualifyingInformationRequirement"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588GB",
+      "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (2)"
+    },
+    {
+      "id": "corp_insolvent_information_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The information is inadmissible for the person in a relevant proceeding, subject to subsection 3.",
+      "boolean_inputs": [
+        "informationTrigger",
+        "relevantProceeding",
+        "exception"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "informationTrigger"
+          },
+          {
+            "var": "relevantProceeding"
+          },
+          {
+            "not": {
+              "var": "exception"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588GB",
+      "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (2)"
+    },
+    {
+      "id": "corp_insolvent_no_possession",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person may prove both lack of possession at the relevant time and no reasonable means to obtain the material.",
+      "boolean_inputs": [
+        "provedNoPossessionAtRelevantTime",
+        "noReasonableStepsToObtain"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "provedNoPossessionAtRelevantTime"
+          },
+          {
+            "var": "noReasonableStepsToObtain"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588GB",
+      "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (3)"
+    },
+    {
+      "id": "corp_insolvent_notice_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Failure by each relying entity to comply with subsection 5 disapplies the exclusion for the person and material.",
+      "boolean_inputs": [
+        "eachReliantEntityFailsNoticeDuty"
+      ],
+      "formula": {
+        "var": "eachReliantEntityFailsNoticeDuty"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588GB",
+      "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (3)"
+    },
+    {
+      "id": "corp_insolvent_order_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order applying to the person and material disapplies the exclusion.",
+      "boolean_inputs": [
+        "orderInForceForPersonAndMaterial"
+      ],
+      "formula": {
+        "var": "orderInForceForPersonAndMaterial"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588GB",
+      "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (3)"
+    },
+    {
+      "id": "corp_insolvent_evidence_order_available",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court may order nonapplication on application and the specified grounds.",
+      "boolean_inputs": [
+        "personApplied",
+        "exceptionalCircumstances",
+        "interestsOfJustice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personApplied"
+          },
+          {
+            "or": [
+              {
+                "var": "exceptionalCircumstances"
+              },
+              {
+                "var": "interestsOfJustice"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588GB",
+      "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (4)"
+    },
+    {
+      "id": "corp_insolvent_notice_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A relying entity must set out the section’s effect in the required notice, subject to the listed source exceptions.",
+      "boolean_inputs": [
+        "entityRelies",
+        "noticeDutyApplies",
+        "exemptSource"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entityRelies"
+          },
+          {
+            "var": "noticeDutyApplies"
+          },
+          {
+            "not": {
+              "var": "exemptSource"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588GB",
+      "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (5)"
+    },
+    {
+      "id": "corp_insolvent_validity_preserved",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Failure to comply with subsection 5 does not invalidate the notice, order, subsection or warrant.",
+      "boolean_inputs": [
+        "failureToComplyWithNoticeDuty",
+        "instrumentWithinSubsection5"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "failureToComplyWithNoticeDuty"
+          },
+          {
+            "var": "instrumentWithinSubsection5"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588GB",
+      "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (6)"
+    },
+    {
+      "id": "corp_insolvent_relevant_proceeding",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A relevant proceeding must concern a specified contravention and involve reliance on subsection 588GA(1) or 588GAAA(1).",
+      "boolean_inputs": [
+        "specifiedContraventionProceeding",
+        "seeksSafeHarbour"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedContraventionProceeding"
+          },
+          {
+            "var": "seeksSafeHarbour"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588GB",
+      "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+      "extractor_version": 5,
+      "excerpt_sha256": "6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (7)"
+    },
+    {
+      "id": "corp_insolvent_defence_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The defences apply to the listed civil contravention or compensation proceedings.",
+      "boolean_inputs": [
+        "civilG2",
+        "civilGAB2",
+        "civilGAC2",
+        "proceeding588M"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "civilG2"
+          },
+          {
+            "var": "civilGAB2"
+          },
+          {
+            "var": "civilGAC2"
+          },
+          {
+            "var": "proceeding588M"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588H",
+      "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d9109124270129c39571dd7dfff7fc082eb82240beaa160e03a4a701d510dbe",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588H Defences about reasonable grounds, illness or reasonable steps / subsection (1)"
+    },
+    {
+      "id": "corp_insolvent_solvency_expectation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person must prove reasonable grounds and actual expectation of continuing solvency despite all relevant debts and dispositions at the key time.",
+      "boolean_inputs": [
+        "proved",
+        "reasonableGroundsExpect",
+        "actuallyExpectedSolventAndRemaining"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proved"
+          },
+          {
+            "var": "reasonableGroundsExpect"
+          },
+          {
+            "var": "actuallyExpectedSolventAndRemaining"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588H",
+      "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d9109124270129c39571dd7dfff7fc082eb82240beaa160e03a4a701d510dbe",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588H Defences about reasonable grounds, illness or reasonable steps / subsection (2)"
+    },
+    {
+      "id": "corp_insolvent_information_defence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The information-provider defence requires reasonable grounds, actual belief in the provider’s responsibility and performance, and the resulting solvency expectation.",
+      "boolean_inputs": [
+        "proved",
+        "reasonableGroundsBelief",
+        "actualBelief",
+        "believedCompetentReliableResponsibleForAdequateInformation",
+        "believedFulfillingResponsibility",
+        "expectedSolventOnProvidedInformation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proved"
+          },
+          {
+            "var": "reasonableGroundsBelief"
+          },
+          {
+            "var": "actualBelief"
+          },
+          {
+            "var": "believedCompetentReliableResponsibleForAdequateInformation"
+          },
+          {
+            "var": "believedFulfillingResponsibility"
+          },
+          {
+            "var": "expectedSolventOnProvidedInformation"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588H",
+      "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d9109124270129c39571dd7dfff7fc082eb82240beaa160e03a4a701d510dbe",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588H Defences about reasonable grounds, illness or reasonable steps / subsection (3)"
+    },
+    {
+      "id": "corp_insolvent_solvency_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 2 and 3 do not apply to the specified disposition proceedings within the 12-month period before the resulting event.",
+      "boolean_inputs": [
+        "dispositionProceeding",
+        "keyTimeLessThan12MonthsBefore",
+        "adminResultOfDisposition",
+        "cessationResultOfDisposition"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dispositionProceeding"
+          },
+          {
+            "var": "keyTimeLessThan12MonthsBefore"
+          },
+          {
+            "or": [
+              {
+                "var": "adminResultOfDisposition"
+              },
+              {
+                "var": "cessationResultOfDisposition"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588H",
+      "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d9109124270129c39571dd7dfff7fc082eb82240beaa160e03a4a701d510dbe",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588H Defences about reasonable grounds, illness or reasonable steps / subsection (3A)"
+    },
+    {
+      "id": "corp_insolvent_nonparticipation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A director may prove nonparticipation at the key time because of illness or another good reason.",
+      "boolean_inputs": [
+        "directorAtKeyTime",
+        "proved",
+        "didNotManageAtTime",
+        "illness",
+        "otherGoodReason"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorAtKeyTime"
+          },
+          {
+            "var": "proved"
+          },
+          {
+            "var": "didNotManageAtTime"
+          },
+          {
+            "or": [
+              {
+                "var": "illness"
+              },
+              {
+                "var": "otherGoodReason"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588H",
+      "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d9109124270129c39571dd7dfff7fc082eb82240beaa160e03a4a701d510dbe",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588H Defences about reasonable grounds, illness or reasonable steps / subsection (4)"
+    },
+    {
+      "id": "corp_insolvent_reasonable_steps",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person may prove all reasonable steps to prevent the debt or disposition.",
+      "boolean_inputs": [
+        "proved",
+        "allReasonableStepsToPrevent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proved"
+          },
+          {
+            "var": "allReasonableStepsToPrevent"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588H",
+      "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d9109124270129c39571dd7dfff7fc082eb82240beaa160e03a4a701d510dbe",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588H Defences about reasonable grounds, illness or reasonable steps / subsection (5)"
+    },
+    {
+      "id": "corp_insolvent_steps_considerations",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For debt proceedings the non-exhaustive considerations include steps toward administration or restructuring appointment, timing and results. Subsection 6 excludes disposition defences.",
+      "boolean_inputs": [
+        "debtProceeding",
+        "appointmentAction",
+        "actionTiming",
+        "actionResults"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "debtProceeding"
+          },
+          {
+            "or": [
+              {
+                "var": "appointmentAction"
+              },
+              {
+                "var": "actionTiming"
+              },
+              {
+                "var": "actionResults"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "588H",
+      "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d9109124270129c39571dd7dfff7fc082eb82240beaa160e03a4a701d510dbe",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588H Defences about reasonable grounds, illness or reasonable steps / subsection (6)"
     }
   ]
 }

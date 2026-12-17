@@ -1,0 +1,845 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/corporate_insolvent_trading_checkpoint.json",
+      "sha256": "2ef7dd5c35689b338839b20ac94db9d630551def8265fde271e05946c4f792dd",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "corp-insolvency-588g-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 6113.15,
+                "prompt_sha256": "95304065325b2e2c124f11e911b7533401c20adbb4fb70d589ffb1d39d9766d1",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 470,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 435,
+                "load_duration_ns": 128263045
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 5574.22,
+                "prompt_sha256": "2931cac6f9f8a0c02d73b2a6e1dd5a7bceb2617122ce1c6cd70163e5a9c097b9",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 927,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 433,
+                "load_duration_ns": 126531537
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588g-1a",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 7273.7,
+                "prompt_sha256": "0b84a96286374c8a6d2de826b34732a2f7bc7f29d52ce9d80fac0cbf4364ed76",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 743,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 542,
+                "load_duration_ns": 128441474
+              },
+              "validation_error": "evidence must be supplied line IDs"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 5164.32,
+                "prompt_sha256": "2bb9943f7444451cc860d3e81cb96472a07a7441164a79156379aeb221b00bb4",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 1236,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 404,
+                "load_duration_ns": 138396981
+              },
+              "validation_error": "evidence must be supplied line IDs"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 5192.12,
+                "prompt_sha256": "6b19e0a2c1cc8d433552897d592589b1a20869998ae6dc62bec6540417c8b626",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 1137,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 404,
+                "load_duration_ns": 135341553
+              },
+              "validation_error": "evidence must be supplied line IDs"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588g-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1615.37,
+                "prompt_sha256": "78692be0670a38d4e4199c7377cb146143920e49e0e7e397897788d22aaf62dc",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 432,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 123,
+                "load_duration_ns": 129108419
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588g-3",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2660.64,
+                "prompt_sha256": "f6ad51fdeea89e3a87fc2ad91a6a96fcfd523d8febfbd6ea698a0233a87bfebe",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 495,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 207,
+                "load_duration_ns": 131744168
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588g-3a",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2243.94,
+                "prompt_sha256": "f4c622612dabc74648099eab38443475f9a5d6567a94053480e47524f10cd5ff",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 383,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 189,
+                "load_duration_ns": 133598821
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588g-3b",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2303.09,
+                "prompt_sha256": "b8a1bce484e3179383c29ee36ea552a5bce099877f3556474260f91f85df70f5",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 385,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 196,
+                "load_duration_ns": 133643127
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588ga-1",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3986.52,
+                "prompt_sha256": "2ff6062c0292331143f0e439e4a941d6286a185aeabc8c9f6b9afabae3a2d747",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 725,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 304,
+                "load_duration_ns": 132511104
+              },
+              "validation_error": "evidence must be supplied line IDs"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3660.41,
+                "prompt_sha256": "091d7ac1c1031f1ddf09db1d1fd0bdd2fd785ab43dd5f989416b0e8b1d665b9f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 1047,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 303,
+                "load_duration_ns": 133082955
+              },
+              "validation_error": "evidence must be supplied line IDs"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3756.47,
+                "prompt_sha256": "9b82244aabeb50ee8869a983b760d0e50a025e4f943c89cda5bfe9d1ddda9f8b",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 1048,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 302,
+                "load_duration_ns": 138635823
+              },
+              "validation_error": "evidence must be supplied line IDs"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588ga-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2660.23,
+                "prompt_sha256": "1d53da994532e7c10d20b9a49ce43a935081d850823ad6d813a86569084ef214",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 538,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 221,
+                "load_duration_ns": 140027509
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588ga-3",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2156.99,
+                "prompt_sha256": "fa28688c752245f5f51d06ced157c62d735ea0e6c9dea18c8225b5eb75fa76b4",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 428,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 176,
+                "load_duration_ns": 129840775
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1748.3,
+                "prompt_sha256": "9eae145b07a86091322e992302e9dd045e9331907f2a256241ed4249e4b3bec7",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 602,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 141,
+                "load_duration_ns": 129605842
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588ga-4",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 4615.11,
+                "prompt_sha256": "b3bff61503eeb99c406814b37bf3753489045c2e5ac210c315986ed9d0a1e96c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 574,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 338,
+                "load_duration_ns": 148805684
+              },
+              "validation_error": "input does not affect the predicate: substantial_compliance_attained"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3508.79,
+                "prompt_sha256": "449fdad7bb61b00ae1a2e4965936e0dcc93c97cbde295c1408b4a6b083c32fb7",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 897,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 295,
+                "load_duration_ns": 132814134
+              },
+              "validation_error": "input does not affect the predicate: substantial_compliance_attained"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3804.11,
+                "prompt_sha256": "81e673bed438becaff075b272850e07d9e400a747f9768963e111eb3bc28534f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 895,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 295,
+                "load_duration_ns": 246488085
+              },
+              "validation_error": "input does not affect the predicate: substantial_compliance_attained"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588ga-5",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2634.53,
+                "prompt_sha256": "62ebd49af3f032ea120db8f56ed046b6ba28b616dbadf4aa64361d5e45404394",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 484,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 243,
+                "load_duration_ns": 131229840
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588ga-6",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2198.43,
+                "prompt_sha256": "3b49fae6e30b171a42bdf1f40d7de330428b14ac6a0c712706249141f506fa9b",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 429,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 186,
+                "load_duration_ns": 137902922
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588gb-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2399.73,
+                "prompt_sha256": "1840107447476c42e75b91a3a05e7f2adc4cfdc2200beba08f76f5a1bdec3528",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 609,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 213,
+                "load_duration_ns": 137470752
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588gb-2",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 5374.83,
+                "prompt_sha256": "06fa81f35ee0b129d647aff8fa455d8703b9ada5fcce5e6b2434cece12a1581a",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 478,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 361,
+                "load_duration_ns": 134133792
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3882.71,
+                "prompt_sha256": "ae843410080b4622430e89cdd31c0cc5002f5723b20a367fe3960e67515146ca",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 820,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 321,
+                "load_duration_ns": 131120311
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 4626.75,
+                "prompt_sha256": "ae843410080b4622430e89cdd31c0cc5002f5723b20a367fe3960e67515146ca",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 820,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 321,
+                "load_duration_ns": 129348048
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588gb-3",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3269.99,
+                "prompt_sha256": "5f4b6669327429b10f742c167e25b4b678d333d409b5fadf5ac74f90b8812d57",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 499,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 256,
+                "load_duration_ns": 131587164
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588gb-4",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2194.02,
+                "prompt_sha256": "cdf95544ed2efb548ef82866b302a907176d0d23f02657b41f41df9a21f27001",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 441,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 177,
+                "load_duration_ns": 133471187
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588gb-5",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3600.21,
+                "prompt_sha256": "20fcb1fe033b8a43053c1fbf9027fbc4c34589ab5f90e9fd5750f51f4b7bda6f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 602,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 266,
+                "load_duration_ns": 131951513
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588gb-6",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1245.75,
+                "prompt_sha256": "cd9e8abc6542595cc84ce2e54b4deaac9c6d847223d051a5b93f6d04ade197ec",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 378,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 87,
+                "load_duration_ns": 134680712
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 958.66,
+                "prompt_sha256": "ea108ad4b4096736ff8c4a7001972f97aff928e022294c0a0e48f6cd40d384ec",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 489,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 86,
+                "load_duration_ns": 130728675
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588gb-7",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3982.87,
+                "prompt_sha256": "3f92c4ca1f39ec9f378bc8d70abc39eb7e8f6be662309eb5a838aa8c683c3c06",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 456,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 346,
+                "load_duration_ns": 137561112
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 4981.39,
+                "prompt_sha256": "543f44ae7659c030ad8dbe97cf20d2b4550b9cda6c11bf9e06ddaa8cb5ae2540",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 821,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 377,
+                "load_duration_ns": 136219114
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588h-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2143.18,
+                "prompt_sha256": "b79fe551baad872f4c8eb5b2f7d378b87cf83d17f0df4bf05fcf4f4b3f0e234f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 481,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 177,
+                "load_duration_ns": 128460768
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2145.73,
+                "prompt_sha256": "76f4affac5f93cf11d476c26391a7b26a7673acf9e72d451a01dc004a8523a39",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 680,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 161,
+                "load_duration_ns": 131487813
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588h-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2155.44,
+                "prompt_sha256": "c21ab3a72f8eb99abb55ef5529ed030d2babd8fdb8b178a1aa41e97883c9a55d",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 396,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 198,
+                "load_duration_ns": 133147542
+              },
+              "validation_error": "name must be a short lowercase identifier"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2305.99,
+                "prompt_sha256": "b59ea926882864bedbbd4becfbfcc1ac127aec290dbbd145833777be2377185d",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 586,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 198,
+                "load_duration_ns": 134900638
+              },
+              "validation_error": "name must be a short lowercase identifier"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2086.15,
+                "prompt_sha256": "346dd02fc4f772d53ab47ef90acd9a1bf0270d1c068cceca70af2f667d0bdc93",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 615,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 154,
+                "load_duration_ns": 129950617
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588h-3",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2931.04,
+                "prompt_sha256": "cb2b942ff59d8d5fa01a0724b07f99f46663c5ed7c1f9124f3ea15e7375551a5",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 489,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 233,
+                "load_duration_ns": 138750500
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2462.18,
+                "prompt_sha256": "83fc3c17b9671e82e916e4290cf5237459af6be4dd11228cc93a8014d451944b",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 714,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 194,
+                "load_duration_ns": 136914245
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588h-3a",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2714.6,
+                "prompt_sha256": "fbeaf4331d3704efe89b7d530ec77ed0448fd9e0439b2fb79079e7e37338338a",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 454,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 233,
+                "load_duration_ns": 129539059
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588h-4",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1684.29,
+                "prompt_sha256": "118bede2e50778623942eaaeb96dc8e825e5dbd5b6d8a412d5de40d761c458d0",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 400,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 156,
+                "load_duration_ns": 133242927
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588h-5",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1748.17,
+                "prompt_sha256": "7e96196173eea20771bdc2e2626f608d970694d97b69d4d302849779a1714efb",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 366,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 155,
+                "load_duration_ns": 137948078
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588h-6",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2948.15,
+                "prompt_sha256": "f88fdbf455224a0f61fac003219f2f09f774676ba54f3ed136fde2f6958cf573",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 449,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 217,
+                "load_duration_ns": 137800749
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    },
+    {
+      "checkpoint": "reports/corporate_insolvent_trading_retry_checkpoint.json",
+      "sha256": "d384a15ad23f26a804cf0e5891f74d296f29477b6d983713fe1ab83ea114aa5b",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "corp-insolvency-588g-1a",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1712.58,
+                "prompt_sha256": "b3050c79d40923b4bebd534e995832fcefa1c2b8c66d48c887949a9a815093e9",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 746,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 112,
+                "load_duration_ns": 132796943
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588ga-1",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2275.55,
+                "prompt_sha256": "9f156fdfe91812e0c06bea695cb7062a3c678758fb732383e5ba8ef6ace992a0",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 726,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 188,
+                "load_duration_ns": 132757815
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2295.92,
+                "prompt_sha256": "4b020e19940ee8d9b6894dbd8c9119bd2a1fcd7a35edae770f8eaab2f44b5868",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 933,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 188,
+                "load_duration_ns": 129469618
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2578.24,
+                "prompt_sha256": "b04a31d09ad95c2095a941e0ca820ac136abdffcc7fa59555a390d38f396e338",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 935,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 200,
+                "load_duration_ns": 127640902
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588ga-4",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3121.06,
+                "prompt_sha256": "801f798e69bc2c20619813043146eb3528923cbdc0b15d47d745d9df75ef97bf",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 572,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 260,
+                "load_duration_ns": 130707329
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-insolvency-588gb-2",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 5887.14,
+                "prompt_sha256": "89365ab5ac45c5c2066a96c978d0a2ffefaad78938fec6ad8725fcf321f2bfd0",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 480,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 414,
+                "load_duration_ns": 131411063
+              },
+              "validation_error": "name must be a short lowercase identifier"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 5735.06,
+                "prompt_sha256": "41be9e31225e7ca4e32c075001042f0116e4ed5eeb5fdb215f84ec1e39b9f7bb",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 914,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 424,
+                "load_duration_ns": 137066898
+              },
+              "validation_error": "name must be a short lowercase identifier"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 5428.92,
+                "prompt_sha256": "41be9e31225e7ca4e32c075001042f0116e4ed5eeb5fdb215f84ec1e39b9f7bb",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 914,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 424,
+                "load_duration_ns": 142997327
+              },
+              "validation_error": "name must be a short lowercase identifier"
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 50,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 32138,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 12834,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 163746.74,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

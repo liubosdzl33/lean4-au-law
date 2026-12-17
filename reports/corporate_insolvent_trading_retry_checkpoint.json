@@ -1,0 +1,31 @@
+{
+  "updated_at_utc": "2026-12-17T21:09:52.074516+00:00",
+  "jobs_sha256": "66c987568461a8cf54ef04a09202e9d6e0f19421fd748ac9192f8ecb67085cfc",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "corp-insolvency-588g-1a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e4199ef044d820663cf79975a4a8b6bb877715d2be6ef106c0e8166e26270953"
+    },
+    {
+      "name": "corp-insolvency-588ga-1",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 391, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/corporate_insolvent_trading_retry/corp-insolvency-588ga-1.corporate_insolvent_trading_retry_checkpoint.66c987568461.failure.json",
+      "failure_report_sha256": "98628b2401c2f39b7f0d34644328de4f24a975cb29ece4eda8b609b0d9e1a530"
+    },
+    {
+      "name": "corp-insolvency-588ga-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "86fe4f40c08307b2861a5d64a8cd9f6770b82e17b61615749fdcbf364fad1f8b"
+    },
+    {
+      "name": "corp-insolvency-588gb-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 391, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/corporate_insolvent_trading_retry/corp-insolvency-588gb-2.corporate_insolvent_trading_retry_checkpoint.66c987568461.failure.json",
+      "failure_report_sha256": "101fb1a37e10b008e33e21d8962a74d9da3cd0da8b87c826162cd0bea4dc44eb"
+    }
+  ]
+}

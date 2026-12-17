@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:03:28.257605+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "588GA",
+  "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+  "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company",
+  "extractor_version": 5,
+  "provision_sha256": "32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0",
+  "focus": "2",
+  "focus_span": {
+    "start": 1535,
+    "end": 2456,
+    "sha256": "91664f92d0d127fa67403462cddb50bec989fbabe4c521c9520992f51895c788"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the non-exhaustive better-outcome considerations.",
+  "usage": {
+    "elapsed_ms": 2660.23,
+    "prompt_sha256": "1d53da994532e7c10d20b9a49ce43a935081d850823ad6d813a86569084ef214",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 538,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 221,
+    "load_duration_ns": 140027509
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2660.23,
+        "prompt_sha256": "1d53da994532e7c10d20b9a49ce43a935081d850823ad6d813a86569084ef214",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 538,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 221,
+        "load_duration_ns": 140027509
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "better_outcome_considerations",
+    "meaning": "true means the course of action is reasonably likely to lead to a better outcome for the company",
+    "inputs": [
+      "informing_self",
+      "preventing_misconduct",
+      "financial_records",
+      "obtaining_advice",
+      "restructuring_plan"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "informing_self",
+          "value": true
+        },
+        {
+          "input": "preventing_misconduct",
+          "value": true
+        },
+        {
+          "input": "financial_records",
+          "value": true
+        },
+        {
+          "input": "obtaining_advice",
+          "value": true
+        },
+        {
+          "input": "restructuring_plan",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not include all possible considerations for a better outcome",
+      "does not account for the actual outcome, only the likelihood",
+      "does not specify the nature of the better outcome"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "informing_self"
+      },
+      {
+        "var": "preventing_misconduct"
+      },
+      {
+        "var": "financial_records"
+      },
+      {
+        "var": "obtaining_advice"
+      },
+      {
+        "var": "restructuring_plan"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1535,
+    "end": 1735,
+    "sha256": "cb8fd588b27e8ff01af09ae6a52c13b49998bf394fd87f6867bd5316540b9f8e"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

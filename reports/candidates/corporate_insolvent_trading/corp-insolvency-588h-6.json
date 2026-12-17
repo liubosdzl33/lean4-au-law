@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:08:29.157116+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "588H",
+  "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+  "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588H Defences about reasonable grounds, illness or reasonable steps",
+  "extractor_version": 5,
+  "provision_sha256": "7d9109124270129c39571dd7dfff7fc082eb82240beaa160e03a4a701d510dbe",
+  "focus": "6",
+  "focus_span": {
+    "start": 2459,
+    "end": 2929,
+    "sha256": "4dc715daf0b0bf5e8cb37b02ced9d40bc69efc96f73b12b23986be3b862571f6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the considerations for reasonable steps and scope limit.",
+  "usage": {
+    "elapsed_ms": 2948.15,
+    "prompt_sha256": "f88fdbf455224a0f61fac003219f2f09f774676ba54f3ed136fde2f6958cf573",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 449,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 217,
+    "load_duration_ns": 137800749
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2948.15,
+        "prompt_sha256": "f88fdbf455224a0f61fac003219f2f09f774676ba54f3ed136fde2f6958cf573",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 449,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 217,
+        "load_duration_ns": 137800749
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "reasonable_steps_scope",
+    "meaning": "true means the person took action with a view to appointing an administrator or restructuring practitioner, the timing of that action was reasonable, and the results of that action were within the scope of preventing insolvent trading or creditor-defeating disposition",
+    "inputs": [
+      "action_taken",
+      "timing_reasonable",
+      "results_within_scope"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "action_taken",
+          "value": true
+        },
+        {
+          "input": "timing_reasonable",
+          "value": true
+        },
+        {
+          "input": "results_within_scope",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "does not model the legal definition of 'reasonable steps' in full",
+      "does not model the interaction with other subsections of section 588H",
+      "does not model the burden of proof or standard of reasonableness"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "action_taken"
+      },
+      {
+        "var": "timing_reasonable"
+      },
+      {
+        "var": "results_within_scope"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2459,
+    "end": 2817,
+    "sha256": "0b4fcff1413438d50ae1c253c922600cf946a5d49847f7b0fbd322e6dd80353a"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

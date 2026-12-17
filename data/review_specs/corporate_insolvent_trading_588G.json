@@ -1,0 +1,457 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "588G",
+  "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+  "provision_sha256": "51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "588G": {
+      "start": 0,
+      "end": 3429,
+      "sha256": "51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f"
+    },
+    "588G(1)": {
+      "start": 61,
+      "end": 531,
+      "sha256": "d9d0f5dfd5b3977a3f97e59fbdb892ca6553d3950d1f82fd6bc19e079825de81"
+    },
+    "588G(1A)": {
+      "start": 532,
+      "end": 1943,
+      "sha256": "f3486b3d33f027927530085717377ff01a6e2d6d72e9f0a70f8d9b91aab8b481"
+    },
+    "588G(2)": {
+      "start": 1944,
+      "end": 2311,
+      "sha256": "5383cdd6574c1d73daae05e807117eb9730791de84b7f057b8f4e825a81b9f73"
+    },
+    "588G(3)": {
+      "start": 2312,
+      "end": 2902,
+      "sha256": "2d4fa9732af1b370a42b972da8551c9820231bda9f10cfe0ea23517c03f70a8c"
+    },
+    "588G(3A)": {
+      "start": 2903,
+      "end": 3081,
+      "sha256": "6690379288aa60875f9a0a6813910f2d16808821665e614751bd6cc9237a5648"
+    },
+    "588G(3B)": {
+      "start": 3082,
+      "end": 3266,
+      "sha256": "67124a31e85f7c6ff66256d7383b7c6f56966e84cbb5727a39975e18801f1d94"
+    },
+    "588G(4)": {
+      "start": 3267,
+      "end": 3429,
+      "sha256": "b4f9a4e6aeeeaa8134a153a96447e3ce9dfb5bca934d760f675b18821df03740"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_insolvent_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "directorAtDebtTime",
+        "debtIncurred",
+        "insolventAtOrByDebt",
+        "reasonableGroundsSuspect",
+        "afterCommencement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directorAtDebtTime"
+          },
+          {
+            "var": "debtIncurred"
+          },
+          {
+            "var": "insolventAtOrByDebt"
+          },
+          {
+            "var": "reasonableGroundsSuspect"
+          },
+          {
+            "var": "afterCommencement"
+          }
+        ]
+      },
+      "review_note": "The civil duty scope includes the director, debt, insolvency, reasonable suspicion grounds and commencement conditions.",
+      "passage_ids": [
+        "588G(1)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_dividend_debt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "payingDividend",
+        "constitutionProvidesDeclaration",
+        "declared",
+        "paid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payingDividend"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "constitutionProvidesDeclaration"
+                  },
+                  {
+                    "var": "declared"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "constitutionProvidesDeclaration"
+                    }
+                  },
+                  {
+                    "var": "paid"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For a dividend, the time is declaration if the constitution provides for it, otherwise payment.",
+      "passage_ids": [
+        "588G(1A)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_reduction_debt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "coveredCapitalReduction",
+        "cancellationOnlyNoConsideration",
+        "reductionEffective"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredCapitalReduction"
+          },
+          {
+            "not": {
+              "var": "cancellationOnlyNoConsideration"
+            }
+          },
+          {
+            "var": "reductionEffective"
+          }
+        ]
+      },
+      "review_note": "A covered capital reduction incurs the debt when it takes effect, excluding cancellation only for no consideration.",
+      "passage_ids": [
+        "588G(1A)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_buyback_debt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "buyback",
+        "agreementEntered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "buyback"
+          },
+          {
+            "var": "agreementEntered"
+          }
+        ]
+      },
+      "review_note": "A buy-back incurs the debt when its agreement is entered into.",
+      "passage_ids": [
+        "588G(1A)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_option_redemption_debt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "optionRedeemablePreferenceShares",
+        "optionExercised"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "optionRedeemablePreferenceShares"
+          },
+          {
+            "var": "optionExercised"
+          }
+        ]
+      },
+      "review_note": "An option-redeemable preference share incurs the debt when the option is exercised.",
+      "passage_ids": [
+        "588G(1A)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_issue_redemption_debt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "otherwiseRedeemablePreferenceShares",
+        "sharesIssued"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwiseRedeemablePreferenceShares"
+          },
+          {
+            "var": "sharesIssued"
+          }
+        ]
+      },
+      "review_note": "Preference shares redeemable otherwise than at the company\u2019s option incur the debt on issue.",
+      "passage_ids": [
+        "588G(1A)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_assistance_debt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "assistanceToAcquireOwnOrHoldingShares",
+        "agreementExists",
+        "agreementEntered",
+        "assistanceProvided"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "assistanceToAcquireOwnOrHoldingShares"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "agreementExists"
+                  },
+                  {
+                    "var": "agreementEntered"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "agreementExists"
+                    }
+                  },
+                  {
+                    "var": "assistanceProvided"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Financial assistance incurs the debt at agreement, or at provision if no agreement exists.",
+      "passage_ids": [
+        "588G(1A)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_uncommercial_debt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "uncommercialTransaction",
+        "courtOrders",
+        "agencyDirects",
+        "transactionEntered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "uncommercialTransaction"
+          },
+          {
+            "not": {
+              "var": "courtOrders"
+            }
+          },
+          {
+            "not": {
+              "var": "agencyDirects"
+            }
+          },
+          {
+            "var": "transactionEntered"
+          }
+        ]
+      },
+      "review_note": "An uncommercial transaction incurs the debt on entry unless ordered by a court or directed by a prescribed agency.",
+      "passage_ids": [
+        "588G(1A)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_civil",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "scope",
+        "failedToPrevent",
+        "actuallyAwareOfGrounds",
+        "reasonableDirectorAwareOfGrounds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "failedToPrevent"
+          },
+          {
+            "or": [
+              {
+                "var": "actuallyAwareOfGrounds"
+              },
+              {
+                "var": "reasonableDirectorAwareOfGrounds"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Civil contravention requires failure to prevent and actual or reasonable director awareness of the grounds.",
+      "passage_ids": [
+        "588G(2)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_criminal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "debtIncurred",
+        "directorAtDebtTime",
+        "insolventAtOrByDebt",
+        "actuallySuspectedInsolvency",
+        "dishonestFailureToPrevent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "debtIncurred"
+          },
+          {
+            "var": "directorAtDebtTime"
+          },
+          {
+            "var": "insolventAtOrByDebt"
+          },
+          {
+            "var": "actuallySuspectedInsolvency"
+          },
+          {
+            "var": "dishonestFailureToPrevent"
+          }
+        ]
+      },
+      "review_note": "The offence has its own debt, director, insolvency, actual suspicion and dishonesty elements.",
+      "passage_ids": [
+        "588G(3)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_absolute_debt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3A",
+      "boolean_inputs": [
+        "offenceUnderSubsection3",
+        "debtElement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offenceUnderSubsection3"
+          },
+          {
+            "var": "debtElement"
+          }
+        ]
+      },
+      "review_note": "Absolute liability applies to the debt-incurring element of an offence under subsection 3.",
+      "passage_ids": [
+        "588G(3A)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_strict_director_insolvency",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3B",
+      "boolean_inputs": [
+        "offenceUnderSubsection3",
+        "directorElement",
+        "insolvencyElement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offenceUnderSubsection3"
+          },
+          {
+            "or": [
+              {
+                "var": "directorElement"
+              },
+              {
+                "var": "insolvencyElement"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Strict liability applies to the director and insolvency elements of the offence.",
+      "passage_ids": [
+        "588G(3B)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_other_provisions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "contraventionOfSection"
+      ],
+      "formula": {
+        "var": "contraventionOfSection"
+      },
+      "review_note": "Division 4 is additional to, and does not derogate from, Part 9.4B.",
+      "passage_ids": [
+        "588G(4)"
+      ]
+    }
+  ]
+}

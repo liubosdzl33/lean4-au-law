@@ -1,0 +1,139 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:06:54.118657+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "588GB",
+  "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+  "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc.",
+  "extractor_version": 5,
+  "provision_sha256": "6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd",
+  "focus": "7",
+  "focus_span": {
+    "start": 3357,
+    "end": 3641,
+    "sha256": "7c785e0785bc4c4e72601a43e88ad5fc4bbd8d001647f924419a9d5e483d04f7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify a relevant proceeding.",
+  "usage": {
+    "elapsed_ms": 4981.39,
+    "prompt_sha256": "543f44ae7659c030ad8dbe97cf20d2b4550b9cda6c11bf9e06ddaa8cb5ae2540",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 821,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 377,
+    "load_duration_ns": 136219114
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3982.87,
+        "prompt_sha256": "3f92c4ca1f39ec9f378bc8d70abc39eb7e8f6be662309eb5a838aa8c683c3c06",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 456,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 346,
+        "load_duration_ns": 137561112
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 4981.39,
+        "prompt_sha256": "543f44ae7659c030ad8dbe97cf20d2b4550b9cda6c11bf9e06ddaa8cb5ae2540",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 821,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 377,
+        "load_duration_ns": 136219114
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "relevant_proceeding",
+    "meaning": "true if the proceeding is for or relates to a contravention of subsections 588G(2), 588GAB(1)-(2), 588GAC(1)-(2), or if a person seeks to rely on subsections 588GA(1) or 588GAAA(1)",
+    "inputs": [
+      "proceeding_for_588g_2",
+      "proceeding_for_588gab_1_2",
+      "proceeding_for_588gac_1_2",
+      "person_seeks_to_rely_on_588ga_1",
+      "person_seeks_to_rely_on_588gaaa_1"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "proceeding_for_588g_2",
+          "value": true
+        },
+        {
+          "input": "proceeding_for_588gab_1_2",
+          "value": true
+        },
+        {
+          "input": "proceeding_for_588gac_1_2",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "person_seeks_to_rely_on_588ga_1",
+          "value": true
+        },
+        {
+          "input": "person_seeks_to_rely_on_588gaaa_1",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3, L4",
+    "limitations": [
+      "the definition does not cover proceedings not related to contraventions or reliance on subsections 588GA(1) or 588GAAA(1)"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "proceeding_for_588g_2"
+          },
+          {
+            "var": "proceeding_for_588gab_1_2"
+          },
+          {
+            "var": "proceeding_for_588gac_1_2"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "person_seeks_to_rely_on_588ga_1"
+          },
+          {
+            "var": "person_seeks_to_rely_on_588gaaa_1"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3418,
+    "end": 3599,
+    "sha256": "b07711f752fe3d06cc1cd7a6068f0f251b35f9651bc02176dd72dc325db7687e"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 11,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

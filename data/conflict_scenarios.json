@@ -27107,6 +27107,366 @@
       },
       "expect": "overlap",
       "interpretation": "An unterminated restructuring plan can switch off the restriction even without current restructuring."
+    },
+    {
+      "id": "insolvent-civil-without-scope",
+      "variables": [
+        "scope",
+        "failed",
+        "aware",
+        "reasonable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_insolvent_civil",
+          "inputs": {
+            "scope": {
+              "var": "scope"
+            },
+            "failedToPrevent": {
+              "var": "failed"
+            },
+            "actuallyAwareOfGrounds": {
+              "var": "aware"
+            },
+            "reasonableDirectorAwareOfGrounds": {
+              "var": "reasonable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "scope"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Civil contravention requires subsection 588G(1) scope."
+    },
+    {
+      "id": "insolvent-criminal-with-harbour-course",
+      "variables": [
+        "debt",
+        "director",
+        "insolvent",
+        "suspected",
+        "dishonest",
+        "started",
+        "developing",
+        "better"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_insolvent_criminal",
+          "inputs": {
+            "debtIncurred": {
+              "var": "debt"
+            },
+            "directorAtDebtTime": {
+              "var": "director"
+            },
+            "insolventAtOrByDebt": {
+              "var": "insolvent"
+            },
+            "actuallySuspectedInsolvency": {
+              "var": "suspected"
+            },
+            "dishonestFailureToPrevent": {
+              "var": "dishonest"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_insolvent_better_course",
+          "inputs": {
+            "startedAfterSuspicion": {
+              "var": "started"
+            },
+            "developingCourse": {
+              "var": "developing"
+            },
+            "reasonablyLikelyBetter": {
+              "var": "better"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A better course alone does not remove criminal elements under 588G(3). Other harbour conditions are separate."
+    },
+    {
+      "id": "insolvent-current-order-exception",
+      "variables": [
+        "failing",
+        "employee",
+        "tax",
+        "less",
+        "repeated",
+        "order"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_insolvent_compliance_failure",
+          "inputs": {
+            "failingAtEvent": {
+              "var": "failing"
+            },
+            "employeeEntitlements": {
+              "var": "employee"
+            },
+            "taxDocuments": {
+              "var": "tax"
+            },
+            "lessThanSubstantial": {
+              "var": "less"
+            },
+            "repeatedWithin12Months": {
+              "var": "repeated"
+            },
+            "orderInForce": {
+              "var": "order"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "order"
+      },
+      "expect": "disjoint",
+      "interpretation": "An applicable order removes the subsection 588GA(4) exclusion for that failure."
+    },
+    {
+      "id": "insolvent-later-order-exception",
+      "variables": [
+        "after",
+        "specified",
+        "less",
+        "order"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_insolvent_retrospective_failure",
+          "inputs": {
+            "failureAfterEvent": {
+              "var": "after"
+            },
+            "specifiedProvision": {
+              "var": "specified"
+            },
+            "lessThanSubstantial": {
+              "var": "less"
+            },
+            "orderInForce": {
+              "var": "order"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "order"
+      },
+      "expect": "disjoint",
+      "interpretation": "A relevant order removes the retrospective exclusion for that failure."
+    },
+    {
+      "id": "insolvent-books-order-exception",
+      "variables": [
+        "trigger",
+        "relevant",
+        "order"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_insolvent_books_excluded",
+          "inputs": {
+            "booksTrigger": {
+              "var": "trigger"
+            },
+            "relevantProceeding": {
+              "var": "relevant"
+            },
+            "exception": {
+              "var": "order"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "order"
+      },
+      "expect": "disjoint",
+      "interpretation": "An order in force for the person and material prevents the books exclusion."
+    },
+    {
+      "id": "insolvent-information-order-exception",
+      "variables": [
+        "trigger",
+        "relevant",
+        "order"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_insolvent_information_excluded",
+          "inputs": {
+            "informationTrigger": {
+              "var": "trigger"
+            },
+            "relevantProceeding": {
+              "var": "relevant"
+            },
+            "exception": {
+              "var": "order"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "order"
+      },
+      "expect": "disjoint",
+      "interpretation": "An order in force for the person and material prevents the information exclusion."
+    },
+    {
+      "id": "insolvent-solvency-exclusion",
+      "variables": [
+        "disposition",
+        "within",
+        "admin",
+        "cessation",
+        "proved",
+        "grounds",
+        "expected"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "corp_insolvent_solvency_exclusion",
+              "inputs": {
+                "dispositionProceeding": {
+                  "var": "disposition"
+                },
+                "keyTimeLessThan12MonthsBefore": {
+                  "var": "within"
+                },
+                "adminResultOfDisposition": {
+                  "var": "admin"
+                },
+                "cessationResultOfDisposition": {
+                  "var": "cessation"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "corp_insolvent_solvency_expectation",
+              "inputs": {
+                "proved": {
+                  "var": "proved"
+                },
+                "reasonableGroundsExpect": {
+                  "var": "grounds"
+                },
+                "actuallyExpectedSolventAndRemaining": {
+                  "var": "expected"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_insolvent_solvency_exclusion",
+          "inputs": {
+            "dispositionProceeding": {
+              "var": "disposition"
+            },
+            "keyTimeLessThan12MonthsBefore": {
+              "var": "within"
+            },
+            "adminResultOfDisposition": {
+              "var": "admin"
+            },
+            "cessationResultOfDisposition": {
+              "var": "cessation"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The evidence can satisfy the solvency test while subsection 588H(3A) excludes reliance on it."
+    },
+    {
+      "id": "insolvent-steps-remain",
+      "variables": [
+        "disposition",
+        "within",
+        "admin",
+        "cessation",
+        "proved",
+        "steps"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "corp_insolvent_solvency_exclusion",
+              "inputs": {
+                "dispositionProceeding": {
+                  "var": "disposition"
+                },
+                "keyTimeLessThan12MonthsBefore": {
+                  "var": "within"
+                },
+                "adminResultOfDisposition": {
+                  "var": "admin"
+                },
+                "cessationResultOfDisposition": {
+                  "var": "cessation"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "corp_insolvent_reasonable_steps",
+              "inputs": {
+                "proved": {
+                  "var": "proved"
+                },
+                "allReasonableStepsToPrevent": {
+                  "var": "steps"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_insolvent_solvency_exclusion",
+          "inputs": {
+            "dispositionProceeding": {
+              "var": "disposition"
+            },
+            "keyTimeLessThan12MonthsBefore": {
+              "var": "within"
+            },
+            "adminResultOfDisposition": {
+              "var": "admin"
+            },
+            "cessationResultOfDisposition": {
+              "var": "cessation"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Subsection 588H(3A) excludes the solvency and information defences, leaving reasonable steps available for consideration."
     }
   ]
 }

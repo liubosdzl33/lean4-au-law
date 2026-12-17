@@ -1,0 +1,258 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:01:15.257960+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "588G",
+  "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+  "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company",
+  "extractor_version": 5,
+  "provision_sha256": "51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f",
+  "focus": "1",
+  "focus_span": {
+    "start": 61,
+    "end": 532,
+    "sha256": "19a42f1e79749d042194a1e38d609b122770d62ae3e3e8cfd080cbdac51b2924"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the director, debt, insolvency and reasonable suspicion scope.",
+  "usage": {
+    "elapsed_ms": 5574.22,
+    "prompt_sha256": "2931cac6f9f8a0c02d73b2a6e1dd5a7bceb2617122ce1c6cd70163e5a9c097b9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 927,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 433,
+    "load_duration_ns": 126531537
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 6113.15,
+        "prompt_sha256": "95304065325b2e2c124f11e911b7533401c20adbb4fb70d589ffb1d39d9766d1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 470,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 435,
+        "load_duration_ns": 128263045
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 5574.22,
+        "prompt_sha256": "2931cac6f9f8a0c02d73b2a6e1dd5a7bceb2617122ce1c6cd70163e5a9c097b9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 927,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 433,
+        "load_duration_ns": 126531537
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "director_duty_applies",
+    "meaning": "the director has a duty to prevent insolvent trading",
+    "inputs": [
+      "director_present",
+      "company_insolvent",
+      "insolvency_by_debt",
+      "reasonable_suspicion",
+      "after_act_commencement"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "director_present",
+          "value": true
+        },
+        {
+          "input": "company_insolvent",
+          "value": true
+        },
+        {
+          "input": "insolvency_by_debt",
+          "value": true
+        },
+        {
+          "input": "reasonable_suspicion",
+          "value": true
+        },
+        {
+          "input": "after_act_commencement",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "director_present",
+          "value": true
+        },
+        {
+          "input": "company_insolvent",
+          "value": true
+        },
+        {
+          "input": "insolvency_by_debt",
+          "value": true
+        },
+        {
+          "input": "reasonable_suspicion",
+          "value": true
+        },
+        {
+          "input": "after_act_commencement",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "director_present",
+          "value": true
+        },
+        {
+          "input": "company_insolvent",
+          "value": true
+        },
+        {
+          "input": "insolvency_by_debt",
+          "value": true
+        },
+        {
+          "input": "reasonable_suspicion",
+          "value": true
+        },
+        {
+          "input": "after_act_commencement",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "director_present",
+          "value": true
+        },
+        {
+          "input": "company_insolvent",
+          "value": true
+        },
+        {
+          "input": "insolvency_by_debt",
+          "value": true
+        },
+        {
+          "input": "reasonable_suspicion",
+          "value": true
+        },
+        {
+          "input": "after_act_commencement",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "the duty is not triggered if the debt was incurred before the commencement of the Act",
+      "the duty applies only to directors at the time of debt incurrence",
+      "the duty is not triggered if the company was not insolvent at the time of debt incurrence or would not become insolvent by incurring the debt"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "director_present"
+          },
+          {
+            "var": "company_insolvent"
+          },
+          {
+            "var": "insolvency_by_debt"
+          },
+          {
+            "var": "reasonable_suspicion"
+          },
+          {
+            "var": "after_act_commencement"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "director_present"
+          },
+          {
+            "var": "company_insolvent"
+          },
+          {
+            "var": "insolvency_by_debt"
+          },
+          {
+            "var": "reasonable_suspicion"
+          },
+          {
+            "var": "after_act_commencement"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "director_present"
+          },
+          {
+            "var": "company_insolvent"
+          },
+          {
+            "var": "insolvency_by_debt"
+          },
+          {
+            "var": "reasonable_suspicion"
+          },
+          {
+            "var": "after_act_commencement"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "director_present"
+          },
+          {
+            "var": "company_insolvent"
+          },
+          {
+            "var": "insolvency_by_debt"
+          },
+          {
+            "var": "reasonable_suspicion"
+          },
+          {
+            "var": "after_act_commencement"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 61,
+    "end": 531,
+    "sha256": "d9d0f5dfd5b3977a3f97e59fbdb892ca6553d3950d1f82fd6bc19e079825de81"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

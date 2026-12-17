@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:07:51.289166+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "588H",
+  "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+  "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588H Defences about reasonable grounds, illness or reasonable steps",
+  "extractor_version": 5,
+  "provision_sha256": "7d9109124270129c39571dd7dfff7fc082eb82240beaa160e03a4a701d510dbe",
+  "focus": "3",
+  "focus_span": {
+    "start": 840,
+    "end": 1528,
+    "sha256": "178f0df05d690c02d9873700c99d538eb40cf6b3512171911ce71349d6cbdd8d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the information-provider defence.",
+  "usage": {
+    "elapsed_ms": 2462.18,
+    "prompt_sha256": "83fc3c17b9671e82e916e4290cf5237459af6be4dd11228cc93a8014d451944b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 714,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 194,
+    "load_duration_ns": 136914245
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2931.04,
+        "prompt_sha256": "cb2b942ff59d8d5fa01a0724b07f99f46663c5ed7c1f9124f3ea15e7375551a5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 489,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 233,
+        "load_duration_ns": 138750500
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2462.18,
+        "prompt_sha256": "83fc3c17b9671e82e916e4290cf5237459af6be4dd11228cc93a8014d451944b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 714,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 194,
+        "load_duration_ns": 136914245
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "information_provider_defence",
+    "meaning": "true means the person had reasonable grounds to believe and did believe the other person was responsible for providing information about the company's solvency and was fulfilling that responsibility, and expected the company to remain solvent based on that information.",
+    "inputs": [
+      "reasonable_grounds_to_believe_responsible",
+      "believed_responsible",
+      "expected_solvent_based_on_info"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reasonable_grounds_to_believe_responsible",
+          "value": true
+        },
+        {
+          "input": "believed_responsible",
+          "value": true
+        },
+        {
+          "input": "expected_solvent_based_on_info",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3, L4",
+    "limitations": [
+      "does not model the definition of 'competent and reliable person'",
+      "does not model the definition of 'key time'",
+      "does not model the definition of 'solvent'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "reasonable_grounds_to_believe_responsible"
+      },
+      {
+        "var": "believed_responsible"
+      },
+      {
+        "var": "expected_solvent_based_on_info"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 840,
+    "end": 1271,
+    "sha256": "a8270a41b58c8900d777f15a78a0cb7cad0c3405ac0965338cb2b96827019f97"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

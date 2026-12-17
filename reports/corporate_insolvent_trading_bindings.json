@@ -1,0 +1,2374 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588g-1.json",
+      "candidate_sha256": "6b0d10e3565108e2644a2912986cd0aff18a7a894643ed651bbc3acdf4248283",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "reviewed_rule": "corp_insolvent_scope",
+      "reviewed_formula_sha256": "3bf86ff4c00590851b60f89765f331deab6c5451c9c8bb92b901cbe87000d15d",
+      "assumptions": "At-time and by-debt insolvency are alternatives. The draft additionally requires both and omits the debt gate.",
+      "assignments": 64,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "director": true,
+            "atTime": false,
+            "byDebt": true,
+            "grounds": true,
+            "commenced": true,
+            "debt": true
+          },
+          "candidate_inputs": {
+            "director_present": true,
+            "company_insolvent": false,
+            "insolvency_by_debt": true,
+            "reasonable_suspicion": true,
+            "after_act_commencement": true
+          },
+          "reviewed_inputs": {
+            "directorAtDebtTime": true,
+            "debtIncurred": true,
+            "insolventAtOrByDebt": true,
+            "reasonableGroundsSuspect": true,
+            "afterCommencement": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "director": true,
+            "atTime": true,
+            "byDebt": false,
+            "grounds": true,
+            "commenced": true,
+            "debt": true
+          },
+          "candidate_inputs": {
+            "director_present": true,
+            "company_insolvent": true,
+            "insolvency_by_debt": false,
+            "reasonable_suspicion": true,
+            "after_act_commencement": true
+          },
+          "reviewed_inputs": {
+            "directorAtDebtTime": true,
+            "debtIncurred": true,
+            "insolventAtOrByDebt": true,
+            "reasonableGroundsSuspect": true,
+            "afterCommencement": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "director": true,
+            "atTime": true,
+            "byDebt": true,
+            "grounds": true,
+            "commenced": true,
+            "debt": false
+          },
+          "candidate_inputs": {
+            "director_present": true,
+            "company_insolvent": true,
+            "insolvency_by_debt": true,
+            "reasonable_suspicion": true,
+            "after_act_commencement": true
+          },
+          "reviewed_inputs": {
+            "directorAtDebtTime": true,
+            "debtIncurred": false,
+            "insolventAtOrByDebt": true,
+            "reasonableGroundsSuspect": true,
+            "afterCommencement": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588g-2.json",
+      "candidate_sha256": "61c118882988d3d70388e766f97ae475a5f19cbad7e56a046daf5e24160a6e7b",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "reviewed_rule": "corp_insolvent_civil",
+      "reviewed_formula_sha256": "3e1a68fed39beb21382eb2317170dff66d492c99bdde2bf2d504ffa870624f4f",
+      "assumptions": "The draft omits scope and failure and conjoins the awareness alternatives.",
+      "assignments": 16,
+      "differences": 5,
+      "counterexamples": [
+        {
+          "assignment": {
+            "scope": false,
+            "failed": false,
+            "aware": true,
+            "reasonable": true
+          },
+          "candidate_inputs": {
+            "aware_at_time": true,
+            "reasonable_person_aware": true
+          },
+          "reviewed_inputs": {
+            "scope": false,
+            "failedToPrevent": false,
+            "actuallyAwareOfGrounds": true,
+            "reasonableDirectorAwareOfGrounds": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "scope": false,
+            "failed": true,
+            "aware": true,
+            "reasonable": true
+          },
+          "candidate_inputs": {
+            "aware_at_time": true,
+            "reasonable_person_aware": true
+          },
+          "reviewed_inputs": {
+            "scope": false,
+            "failedToPrevent": true,
+            "actuallyAwareOfGrounds": true,
+            "reasonableDirectorAwareOfGrounds": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "scope": true,
+            "failed": false,
+            "aware": true,
+            "reasonable": true
+          },
+          "candidate_inputs": {
+            "aware_at_time": true,
+            "reasonable_person_aware": true
+          },
+          "reviewed_inputs": {
+            "scope": true,
+            "failedToPrevent": false,
+            "actuallyAwareOfGrounds": true,
+            "reasonableDirectorAwareOfGrounds": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "scope": true,
+            "failed": true,
+            "aware": false,
+            "reasonable": true
+          },
+          "candidate_inputs": {
+            "aware_at_time": false,
+            "reasonable_person_aware": true
+          },
+          "reviewed_inputs": {
+            "scope": true,
+            "failedToPrevent": true,
+            "actuallyAwareOfGrounds": false,
+            "reasonableDirectorAwareOfGrounds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "scope": true,
+            "failed": true,
+            "aware": true,
+            "reasonable": false
+          },
+          "candidate_inputs": {
+            "aware_at_time": true,
+            "reasonable_person_aware": false
+          },
+          "reviewed_inputs": {
+            "scope": true,
+            "failedToPrevent": true,
+            "actuallyAwareOfGrounds": true,
+            "reasonableDirectorAwareOfGrounds": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588g-3.json",
+      "candidate_sha256": "41d842481c6b454dd2616d25a18f691f18acffbec992686783c4e2d14ebd0f0b",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "reviewed_rule": "corp_insolvent_criminal",
+      "reviewed_formula_sha256": "e95aa824cb72bc0467acb517ee93f34b739e209ec40855166c3f21dc6933fd58",
+      "assumptions": "The draft omits dishonesty and permits routes without every criminal element.",
+      "assignments": 64,
+      "differences": 19,
+      "counterexamples": [
+        {
+          "assignment": {
+            "debt": false,
+            "atTime": false,
+            "byDebt": false,
+            "suspected": true,
+            "director": true,
+            "dishonest": false
+          },
+          "candidate_inputs": {
+            "debt_incurred": false,
+            "insolvent_at_time": false,
+            "insolvent_becomes_by_debt": false,
+            "suspected_insolvency": true,
+            "director_at_time": true
+          },
+          "reviewed_inputs": {
+            "debtIncurred": false,
+            "directorAtDebtTime": true,
+            "insolventAtOrByDebt": false,
+            "actuallySuspectedInsolvency": true,
+            "dishonestFailureToPrevent": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "debt": false,
+            "atTime": false,
+            "byDebt": false,
+            "suspected": true,
+            "director": true,
+            "dishonest": true
+          },
+          "candidate_inputs": {
+            "debt_incurred": false,
+            "insolvent_at_time": false,
+            "insolvent_becomes_by_debt": false,
+            "suspected_insolvency": true,
+            "director_at_time": true
+          },
+          "reviewed_inputs": {
+            "debtIncurred": false,
+            "directorAtDebtTime": true,
+            "insolventAtOrByDebt": false,
+            "actuallySuspectedInsolvency": true,
+            "dishonestFailureToPrevent": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "debt": false,
+            "atTime": false,
+            "byDebt": true,
+            "suspected": true,
+            "director": true,
+            "dishonest": false
+          },
+          "candidate_inputs": {
+            "debt_incurred": false,
+            "insolvent_at_time": false,
+            "insolvent_becomes_by_debt": true,
+            "suspected_insolvency": true,
+            "director_at_time": true
+          },
+          "reviewed_inputs": {
+            "debtIncurred": false,
+            "directorAtDebtTime": true,
+            "insolventAtOrByDebt": true,
+            "actuallySuspectedInsolvency": true,
+            "dishonestFailureToPrevent": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "debt": false,
+            "atTime": false,
+            "byDebt": true,
+            "suspected": true,
+            "director": true,
+            "dishonest": true
+          },
+          "candidate_inputs": {
+            "debt_incurred": false,
+            "insolvent_at_time": false,
+            "insolvent_becomes_by_debt": true,
+            "suspected_insolvency": true,
+            "director_at_time": true
+          },
+          "reviewed_inputs": {
+            "debtIncurred": false,
+            "directorAtDebtTime": true,
+            "insolventAtOrByDebt": true,
+            "actuallySuspectedInsolvency": true,
+            "dishonestFailureToPrevent": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "debt": false,
+            "atTime": true,
+            "byDebt": false,
+            "suspected": true,
+            "director": true,
+            "dishonest": false
+          },
+          "candidate_inputs": {
+            "debt_incurred": false,
+            "insolvent_at_time": true,
+            "insolvent_becomes_by_debt": false,
+            "suspected_insolvency": true,
+            "director_at_time": true
+          },
+          "reviewed_inputs": {
+            "debtIncurred": false,
+            "directorAtDebtTime": true,
+            "insolventAtOrByDebt": true,
+            "actuallySuspectedInsolvency": true,
+            "dishonestFailureToPrevent": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "debt": false,
+            "atTime": true,
+            "byDebt": false,
+            "suspected": true,
+            "director": true,
+            "dishonest": true
+          },
+          "candidate_inputs": {
+            "debt_incurred": false,
+            "insolvent_at_time": true,
+            "insolvent_becomes_by_debt": false,
+            "suspected_insolvency": true,
+            "director_at_time": true
+          },
+          "reviewed_inputs": {
+            "debtIncurred": false,
+            "directorAtDebtTime": true,
+            "insolventAtOrByDebt": true,
+            "actuallySuspectedInsolvency": true,
+            "dishonestFailureToPrevent": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "debt": false,
+            "atTime": true,
+            "byDebt": true,
+            "suspected": true,
+            "director": true,
+            "dishonest": false
+          },
+          "candidate_inputs": {
+            "debt_incurred": false,
+            "insolvent_at_time": true,
+            "insolvent_becomes_by_debt": true,
+            "suspected_insolvency": true,
+            "director_at_time": true
+          },
+          "reviewed_inputs": {
+            "debtIncurred": false,
+            "directorAtDebtTime": true,
+            "insolventAtOrByDebt": true,
+            "actuallySuspectedInsolvency": true,
+            "dishonestFailureToPrevent": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "debt": false,
+            "atTime": true,
+            "byDebt": true,
+            "suspected": true,
+            "director": true,
+            "dishonest": true
+          },
+          "candidate_inputs": {
+            "debt_incurred": false,
+            "insolvent_at_time": true,
+            "insolvent_becomes_by_debt": true,
+            "suspected_insolvency": true,
+            "director_at_time": true
+          },
+          "reviewed_inputs": {
+            "debtIncurred": false,
+            "directorAtDebtTime": true,
+            "insolventAtOrByDebt": true,
+            "actuallySuspectedInsolvency": true,
+            "dishonestFailureToPrevent": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "debt": true,
+            "atTime": false,
+            "byDebt": false,
+            "suspected": true,
+            "director": true,
+            "dishonest": false
+          },
+          "candidate_inputs": {
+            "debt_incurred": true,
+            "insolvent_at_time": false,
+            "insolvent_becomes_by_debt": false,
+            "suspected_insolvency": true,
+            "director_at_time": true
+          },
+          "reviewed_inputs": {
+            "debtIncurred": true,
+            "directorAtDebtTime": true,
+            "insolventAtOrByDebt": false,
+            "actuallySuspectedInsolvency": true,
+            "dishonestFailureToPrevent": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "debt": true,
+            "atTime": false,
+            "byDebt": false,
+            "suspected": true,
+            "director": true,
+            "dishonest": true
+          },
+          "candidate_inputs": {
+            "debt_incurred": true,
+            "insolvent_at_time": false,
+            "insolvent_becomes_by_debt": false,
+            "suspected_insolvency": true,
+            "director_at_time": true
+          },
+          "reviewed_inputs": {
+            "debtIncurred": true,
+            "directorAtDebtTime": true,
+            "insolventAtOrByDebt": false,
+            "actuallySuspectedInsolvency": true,
+            "dishonestFailureToPrevent": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "debt": true,
+            "atTime": false,
+            "byDebt": true,
+            "suspected": true,
+            "director": true,
+            "dishonest": false
+          },
+          "candidate_inputs": {
+            "debt_incurred": true,
+            "insolvent_at_time": false,
+            "insolvent_becomes_by_debt": true,
+            "suspected_insolvency": true,
+            "director_at_time": true
+          },
+          "reviewed_inputs": {
+            "debtIncurred": true,
+            "directorAtDebtTime": true,
+            "insolventAtOrByDebt": true,
+            "actuallySuspectedInsolvency": true,
+            "dishonestFailureToPrevent": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "debt": true,
+            "atTime": true,
+            "byDebt": false,
+            "suspected": true,
+            "director": true,
+            "dishonest": false
+          },
+          "candidate_inputs": {
+            "debt_incurred": true,
+            "insolvent_at_time": true,
+            "insolvent_becomes_by_debt": false,
+            "suspected_insolvency": true,
+            "director_at_time": true
+          },
+          "reviewed_inputs": {
+            "debtIncurred": true,
+            "directorAtDebtTime": true,
+            "insolventAtOrByDebt": true,
+            "actuallySuspectedInsolvency": true,
+            "dishonestFailureToPrevent": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "debt": true,
+            "atTime": true,
+            "byDebt": true,
+            "suspected": false,
+            "director": false,
+            "dishonest": false
+          },
+          "candidate_inputs": {
+            "debt_incurred": true,
+            "insolvent_at_time": true,
+            "insolvent_becomes_by_debt": true,
+            "suspected_insolvency": false,
+            "director_at_time": false
+          },
+          "reviewed_inputs": {
+            "debtIncurred": true,
+            "directorAtDebtTime": false,
+            "insolventAtOrByDebt": true,
+            "actuallySuspectedInsolvency": false,
+            "dishonestFailureToPrevent": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "debt": true,
+            "atTime": true,
+            "byDebt": true,
+            "suspected": false,
+            "director": false,
+            "dishonest": true
+          },
+          "candidate_inputs": {
+            "debt_incurred": true,
+            "insolvent_at_time": true,
+            "insolvent_becomes_by_debt": true,
+            "suspected_insolvency": false,
+            "director_at_time": false
+          },
+          "reviewed_inputs": {
+            "debtIncurred": true,
+            "directorAtDebtTime": false,
+            "insolventAtOrByDebt": true,
+            "actuallySuspectedInsolvency": false,
+            "dishonestFailureToPrevent": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "debt": true,
+            "atTime": true,
+            "byDebt": true,
+            "suspected": false,
+            "director": true,
+            "dishonest": false
+          },
+          "candidate_inputs": {
+            "debt_incurred": true,
+            "insolvent_at_time": true,
+            "insolvent_becomes_by_debt": true,
+            "suspected_insolvency": false,
+            "director_at_time": true
+          },
+          "reviewed_inputs": {
+            "debtIncurred": true,
+            "directorAtDebtTime": true,
+            "insolventAtOrByDebt": true,
+            "actuallySuspectedInsolvency": false,
+            "dishonestFailureToPrevent": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "debt": true,
+            "atTime": true,
+            "byDebt": true,
+            "suspected": false,
+            "director": true,
+            "dishonest": true
+          },
+          "candidate_inputs": {
+            "debt_incurred": true,
+            "insolvent_at_time": true,
+            "insolvent_becomes_by_debt": true,
+            "suspected_insolvency": false,
+            "director_at_time": true
+          },
+          "reviewed_inputs": {
+            "debtIncurred": true,
+            "directorAtDebtTime": true,
+            "insolventAtOrByDebt": true,
+            "actuallySuspectedInsolvency": false,
+            "dishonestFailureToPrevent": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "debt": true,
+            "atTime": true,
+            "byDebt": true,
+            "suspected": true,
+            "director": false,
+            "dishonest": false
+          },
+          "candidate_inputs": {
+            "debt_incurred": true,
+            "insolvent_at_time": true,
+            "insolvent_becomes_by_debt": true,
+            "suspected_insolvency": true,
+            "director_at_time": false
+          },
+          "reviewed_inputs": {
+            "debtIncurred": true,
+            "directorAtDebtTime": false,
+            "insolventAtOrByDebt": true,
+            "actuallySuspectedInsolvency": true,
+            "dishonestFailureToPrevent": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "debt": true,
+            "atTime": true,
+            "byDebt": true,
+            "suspected": true,
+            "director": false,
+            "dishonest": true
+          },
+          "candidate_inputs": {
+            "debt_incurred": true,
+            "insolvent_at_time": true,
+            "insolvent_becomes_by_debt": true,
+            "suspected_insolvency": true,
+            "director_at_time": false
+          },
+          "reviewed_inputs": {
+            "debtIncurred": true,
+            "directorAtDebtTime": false,
+            "insolventAtOrByDebt": true,
+            "actuallySuspectedInsolvency": true,
+            "dishonestFailureToPrevent": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "debt": true,
+            "atTime": true,
+            "byDebt": true,
+            "suspected": true,
+            "director": true,
+            "dishonest": false
+          },
+          "candidate_inputs": {
+            "debt_incurred": true,
+            "insolvent_at_time": true,
+            "insolvent_becomes_by_debt": true,
+            "suspected_insolvency": true,
+            "director_at_time": true
+          },
+          "reviewed_inputs": {
+            "debtIncurred": true,
+            "directorAtDebtTime": true,
+            "insolventAtOrByDebt": true,
+            "actuallySuspectedInsolvency": true,
+            "dishonestFailureToPrevent": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588ga-5.json",
+      "candidate_sha256": "731af0995ba0c8310d888d2e5daffcb280b7864d8e5534b0ad4304abfc44d11e",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+      "reviewed_rule": "corp_insolvent_retrospective_failure",
+      "reviewed_formula_sha256": "a2680e668df03059dfb60b1b1067de5bc178bb654e7baca5eff56373088b5df0",
+      "assumptions": "Failure is assumed to occur after the event; specified provision remains an independent requirement.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "failure": true,
+            "specified": false,
+            "less": true,
+            "order": false
+          },
+          "candidate_inputs": {
+            "failure_to_comply_with_provision": true,
+            "non_substantial_compliance": true,
+            "order_in_force": false
+          },
+          "reviewed_inputs": {
+            "failureAfterEvent": true,
+            "specifiedProvision": false,
+            "lessThanSubstantial": true,
+            "orderInForce": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588ga-6.json",
+      "candidate_sha256": "3294345baff6def79166da651ff3f68787d984d3466536ecb9a2b034bd0a50cd",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+      "reviewed_rule": "corp_insolvent_order_available",
+      "reviewed_formula_sha256": "72ccb9c2b2f746d6d33102c65e788c10953dcc4b67cc7e27925c9f8f42f113a6",
+      "assumptions": "The statute requires application and either exceptional circumstances or the interests of justice.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "exceptional": false,
+            "justice": false,
+            "applied": true
+          },
+          "candidate_inputs": {
+            "exception_circumstances": false,
+            "interests_of_justice": false,
+            "application_made": true
+          },
+          "reviewed_inputs": {
+            "personApplied": true,
+            "exceptionalCircumstances": false,
+            "interestsOfJustice": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "exceptional": true,
+            "justice": true,
+            "applied": false
+          },
+          "candidate_inputs": {
+            "exception_circumstances": true,
+            "interests_of_justice": true,
+            "application_made": false
+          },
+          "reviewed_inputs": {
+            "personApplied": false,
+            "exceptionalCircumstances": true,
+            "interestsOfJustice": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588gb-1.json",
+      "candidate_sha256": "1d2022e1cefa56c3914fee594e1b4605763bf25dc845bb11f8b26b621ef74cb8",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+      "reviewed_rule": "corp_insolvent_books_trigger",
+      "reviewed_formula_sha256": "520b33d93beba71557295a2ff9d1c6bb19e09280b6fc29e222d354bed01492e5",
+      "assumptions": "Notice, order and statutory requirements are alternative qualifying routes. The draft omits failure and does not qualify the warrant.",
+      "assignments": 32,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "assignment": {
+            "failed": false,
+            "notice": true,
+            "order": true,
+            "subsections": true,
+            "warrant": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "order_made": true,
+            "subsections_applied": true,
+            "warrant_issued": false
+          },
+          "reviewed_inputs": {
+            "failedToPermitOrDeliver": false,
+            "qualifyingBooksRequirement": true,
+            "warrantIssuedForConcealmentDestructionRemovalOrImminence": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "failed": true,
+            "notice": false,
+            "order": false,
+            "subsections": true,
+            "warrant": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "order_made": false,
+            "subsections_applied": true,
+            "warrant_issued": false
+          },
+          "reviewed_inputs": {
+            "failedToPermitOrDeliver": true,
+            "qualifyingBooksRequirement": true,
+            "warrantIssuedForConcealmentDestructionRemovalOrImminence": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "failed": true,
+            "notice": false,
+            "order": true,
+            "subsections": false,
+            "warrant": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "order_made": true,
+            "subsections_applied": false,
+            "warrant_issued": false
+          },
+          "reviewed_inputs": {
+            "failedToPermitOrDeliver": true,
+            "qualifyingBooksRequirement": true,
+            "warrantIssuedForConcealmentDestructionRemovalOrImminence": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "failed": true,
+            "notice": false,
+            "order": true,
+            "subsections": true,
+            "warrant": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "order_made": true,
+            "subsections_applied": true,
+            "warrant_issued": false
+          },
+          "reviewed_inputs": {
+            "failedToPermitOrDeliver": true,
+            "qualifyingBooksRequirement": true,
+            "warrantIssuedForConcealmentDestructionRemovalOrImminence": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "failed": true,
+            "notice": true,
+            "order": false,
+            "subsections": false,
+            "warrant": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "order_made": false,
+            "subsections_applied": false,
+            "warrant_issued": false
+          },
+          "reviewed_inputs": {
+            "failedToPermitOrDeliver": true,
+            "qualifyingBooksRequirement": true,
+            "warrantIssuedForConcealmentDestructionRemovalOrImminence": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "failed": true,
+            "notice": true,
+            "order": false,
+            "subsections": true,
+            "warrant": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "order_made": false,
+            "subsections_applied": true,
+            "warrant_issued": false
+          },
+          "reviewed_inputs": {
+            "failedToPermitOrDeliver": true,
+            "qualifyingBooksRequirement": true,
+            "warrantIssuedForConcealmentDestructionRemovalOrImminence": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "failed": true,
+            "notice": true,
+            "order": true,
+            "subsections": false,
+            "warrant": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "order_made": true,
+            "subsections_applied": false,
+            "warrant_issued": false
+          },
+          "reviewed_inputs": {
+            "failedToPermitOrDeliver": true,
+            "qualifyingBooksRequirement": true,
+            "warrantIssuedForConcealmentDestructionRemovalOrImminence": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588gb-4.json",
+      "candidate_sha256": "a376f0e8c6c2eb16ace73c087fab2814e0dd1e7a2c33c12038cde21cc7888267",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+      "reviewed_rule": "corp_insolvent_evidence_order_available",
+      "reviewed_formula_sha256": "72ccb9c2b2f746d6d33102c65e788c10953dcc4b67cc7e27925c9f8f42f113a6",
+      "assumptions": "The statute requires a person’s application and either of the two grounds.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "exceptional": false,
+            "justice": false,
+            "applied": true
+          },
+          "candidate_inputs": {
+            "exceptional_circumstances": false,
+            "interests_of_justice": false,
+            "application_made_by_person": true
+          },
+          "reviewed_inputs": {
+            "personApplied": true,
+            "exceptionalCircumstances": false,
+            "interestsOfJustice": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "exceptional": true,
+            "justice": true,
+            "applied": false
+          },
+          "candidate_inputs": {
+            "exceptional_circumstances": true,
+            "interests_of_justice": true,
+            "application_made_by_person": false
+          },
+          "reviewed_inputs": {
+            "personApplied": false,
+            "exceptionalCircumstances": true,
+            "interestsOfJustice": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588h-2.json",
+      "candidate_sha256": "6780d17483f934a4486fe914b4768af3d1278ac547dae0ca26d059a1c960c7f7",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+      "reviewed_rule": "corp_insolvent_solvency_expectation",
+      "reviewed_formula_sha256": "eda961efbc62c8e214b67178191f095a5ec464d943ec03ac8359cb5ef03f0ded",
+      "assumptions": "The key time is supplied separately. The draft does not require proof and treats key time as an alternative.",
+      "assignments": 32,
+      "differences": 16,
+      "counterexamples": [
+        {
+          "assignment": {
+            "proved": false,
+            "grounds": false,
+            "expected": false,
+            "remaining": false,
+            "key": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_expect_solvent": false,
+            "expected_company_will_remain_solvent": false,
+            "key_time": true
+          },
+          "reviewed_inputs": {
+            "proved": false,
+            "reasonableGroundsExpect": false,
+            "actuallyExpectedSolventAndRemaining": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": false,
+            "grounds": false,
+            "expected": false,
+            "remaining": true,
+            "key": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_expect_solvent": false,
+            "expected_company_will_remain_solvent": false,
+            "key_time": true
+          },
+          "reviewed_inputs": {
+            "proved": false,
+            "reasonableGroundsExpect": false,
+            "actuallyExpectedSolventAndRemaining": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": false,
+            "grounds": false,
+            "expected": true,
+            "remaining": false,
+            "key": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_expect_solvent": false,
+            "expected_company_will_remain_solvent": false,
+            "key_time": true
+          },
+          "reviewed_inputs": {
+            "proved": false,
+            "reasonableGroundsExpect": false,
+            "actuallyExpectedSolventAndRemaining": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": false,
+            "grounds": false,
+            "expected": true,
+            "remaining": true,
+            "key": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_expect_solvent": false,
+            "expected_company_will_remain_solvent": true,
+            "key_time": true
+          },
+          "reviewed_inputs": {
+            "proved": false,
+            "reasonableGroundsExpect": false,
+            "actuallyExpectedSolventAndRemaining": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": false,
+            "grounds": true,
+            "expected": false,
+            "remaining": false,
+            "key": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_expect_solvent": true,
+            "expected_company_will_remain_solvent": false,
+            "key_time": true
+          },
+          "reviewed_inputs": {
+            "proved": false,
+            "reasonableGroundsExpect": true,
+            "actuallyExpectedSolventAndRemaining": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": false,
+            "grounds": true,
+            "expected": false,
+            "remaining": true,
+            "key": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_expect_solvent": true,
+            "expected_company_will_remain_solvent": false,
+            "key_time": true
+          },
+          "reviewed_inputs": {
+            "proved": false,
+            "reasonableGroundsExpect": true,
+            "actuallyExpectedSolventAndRemaining": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": false,
+            "grounds": true,
+            "expected": true,
+            "remaining": false,
+            "key": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_expect_solvent": true,
+            "expected_company_will_remain_solvent": false,
+            "key_time": true
+          },
+          "reviewed_inputs": {
+            "proved": false,
+            "reasonableGroundsExpect": true,
+            "actuallyExpectedSolventAndRemaining": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": false,
+            "grounds": true,
+            "expected": true,
+            "remaining": true,
+            "key": false
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_expect_solvent": true,
+            "expected_company_will_remain_solvent": true,
+            "key_time": false
+          },
+          "reviewed_inputs": {
+            "proved": false,
+            "reasonableGroundsExpect": true,
+            "actuallyExpectedSolventAndRemaining": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": false,
+            "grounds": true,
+            "expected": true,
+            "remaining": true,
+            "key": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_expect_solvent": true,
+            "expected_company_will_remain_solvent": true,
+            "key_time": true
+          },
+          "reviewed_inputs": {
+            "proved": false,
+            "reasonableGroundsExpect": true,
+            "actuallyExpectedSolventAndRemaining": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": true,
+            "grounds": false,
+            "expected": false,
+            "remaining": false,
+            "key": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_expect_solvent": false,
+            "expected_company_will_remain_solvent": false,
+            "key_time": true
+          },
+          "reviewed_inputs": {
+            "proved": true,
+            "reasonableGroundsExpect": false,
+            "actuallyExpectedSolventAndRemaining": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": true,
+            "grounds": false,
+            "expected": false,
+            "remaining": true,
+            "key": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_expect_solvent": false,
+            "expected_company_will_remain_solvent": false,
+            "key_time": true
+          },
+          "reviewed_inputs": {
+            "proved": true,
+            "reasonableGroundsExpect": false,
+            "actuallyExpectedSolventAndRemaining": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": true,
+            "grounds": false,
+            "expected": true,
+            "remaining": false,
+            "key": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_expect_solvent": false,
+            "expected_company_will_remain_solvent": false,
+            "key_time": true
+          },
+          "reviewed_inputs": {
+            "proved": true,
+            "reasonableGroundsExpect": false,
+            "actuallyExpectedSolventAndRemaining": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": true,
+            "grounds": false,
+            "expected": true,
+            "remaining": true,
+            "key": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_expect_solvent": false,
+            "expected_company_will_remain_solvent": true,
+            "key_time": true
+          },
+          "reviewed_inputs": {
+            "proved": true,
+            "reasonableGroundsExpect": false,
+            "actuallyExpectedSolventAndRemaining": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": true,
+            "grounds": true,
+            "expected": false,
+            "remaining": false,
+            "key": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_expect_solvent": true,
+            "expected_company_will_remain_solvent": false,
+            "key_time": true
+          },
+          "reviewed_inputs": {
+            "proved": true,
+            "reasonableGroundsExpect": true,
+            "actuallyExpectedSolventAndRemaining": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": true,
+            "grounds": true,
+            "expected": false,
+            "remaining": true,
+            "key": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_expect_solvent": true,
+            "expected_company_will_remain_solvent": false,
+            "key_time": true
+          },
+          "reviewed_inputs": {
+            "proved": true,
+            "reasonableGroundsExpect": true,
+            "actuallyExpectedSolventAndRemaining": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": true,
+            "grounds": true,
+            "expected": true,
+            "remaining": false,
+            "key": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_expect_solvent": true,
+            "expected_company_will_remain_solvent": false,
+            "key_time": true
+          },
+          "reviewed_inputs": {
+            "proved": true,
+            "reasonableGroundsExpect": true,
+            "actuallyExpectedSolventAndRemaining": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588h-3.json",
+      "candidate_sha256": "a5595d2f14e40dc72705a19bef11d3c394a39c822eb92a31f3c17405c5845085",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+      "reviewed_rule": "corp_insolvent_information_defence",
+      "reviewed_formula_sha256": "c53263815163f1ad35930a9529243f8af5b81a87ee7dfbd656c09ea393979c6e",
+      "assumptions": "The draft compresses provider qualifications and omits separate proof and belief requirements.",
+      "assignments": 128,
+      "differences": 16,
+      "counterexamples": [
+        {
+          "assignment": {
+            "proved": false,
+            "grounds": true,
+            "actual": false,
+            "competent": false,
+            "responsibility": true,
+            "fulfilling": false,
+            "solvent": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_believe_responsible": true,
+            "believed_responsible": true,
+            "expected_solvent_based_on_info": true
+          },
+          "reviewed_inputs": {
+            "proved": false,
+            "reasonableGroundsBelief": true,
+            "actualBelief": false,
+            "believedCompetentReliableResponsibleForAdequateInformation": false,
+            "believedFulfillingResponsibility": false,
+            "expectedSolventOnProvidedInformation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": false,
+            "grounds": true,
+            "actual": false,
+            "competent": false,
+            "responsibility": true,
+            "fulfilling": true,
+            "solvent": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_believe_responsible": true,
+            "believed_responsible": true,
+            "expected_solvent_based_on_info": true
+          },
+          "reviewed_inputs": {
+            "proved": false,
+            "reasonableGroundsBelief": true,
+            "actualBelief": false,
+            "believedCompetentReliableResponsibleForAdequateInformation": false,
+            "believedFulfillingResponsibility": true,
+            "expectedSolventOnProvidedInformation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": false,
+            "grounds": true,
+            "actual": false,
+            "competent": true,
+            "responsibility": true,
+            "fulfilling": false,
+            "solvent": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_believe_responsible": true,
+            "believed_responsible": true,
+            "expected_solvent_based_on_info": true
+          },
+          "reviewed_inputs": {
+            "proved": false,
+            "reasonableGroundsBelief": true,
+            "actualBelief": false,
+            "believedCompetentReliableResponsibleForAdequateInformation": true,
+            "believedFulfillingResponsibility": false,
+            "expectedSolventOnProvidedInformation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": false,
+            "grounds": true,
+            "actual": false,
+            "competent": true,
+            "responsibility": true,
+            "fulfilling": true,
+            "solvent": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_believe_responsible": true,
+            "believed_responsible": true,
+            "expected_solvent_based_on_info": true
+          },
+          "reviewed_inputs": {
+            "proved": false,
+            "reasonableGroundsBelief": true,
+            "actualBelief": false,
+            "believedCompetentReliableResponsibleForAdequateInformation": true,
+            "believedFulfillingResponsibility": true,
+            "expectedSolventOnProvidedInformation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": false,
+            "grounds": true,
+            "actual": true,
+            "competent": false,
+            "responsibility": true,
+            "fulfilling": false,
+            "solvent": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_believe_responsible": true,
+            "believed_responsible": true,
+            "expected_solvent_based_on_info": true
+          },
+          "reviewed_inputs": {
+            "proved": false,
+            "reasonableGroundsBelief": true,
+            "actualBelief": true,
+            "believedCompetentReliableResponsibleForAdequateInformation": false,
+            "believedFulfillingResponsibility": false,
+            "expectedSolventOnProvidedInformation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": false,
+            "grounds": true,
+            "actual": true,
+            "competent": false,
+            "responsibility": true,
+            "fulfilling": true,
+            "solvent": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_believe_responsible": true,
+            "believed_responsible": true,
+            "expected_solvent_based_on_info": true
+          },
+          "reviewed_inputs": {
+            "proved": false,
+            "reasonableGroundsBelief": true,
+            "actualBelief": true,
+            "believedCompetentReliableResponsibleForAdequateInformation": false,
+            "believedFulfillingResponsibility": true,
+            "expectedSolventOnProvidedInformation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": false,
+            "grounds": true,
+            "actual": true,
+            "competent": true,
+            "responsibility": true,
+            "fulfilling": false,
+            "solvent": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_believe_responsible": true,
+            "believed_responsible": true,
+            "expected_solvent_based_on_info": true
+          },
+          "reviewed_inputs": {
+            "proved": false,
+            "reasonableGroundsBelief": true,
+            "actualBelief": true,
+            "believedCompetentReliableResponsibleForAdequateInformation": true,
+            "believedFulfillingResponsibility": false,
+            "expectedSolventOnProvidedInformation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": false,
+            "grounds": true,
+            "actual": true,
+            "competent": true,
+            "responsibility": true,
+            "fulfilling": true,
+            "solvent": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_believe_responsible": true,
+            "believed_responsible": true,
+            "expected_solvent_based_on_info": true
+          },
+          "reviewed_inputs": {
+            "proved": false,
+            "reasonableGroundsBelief": true,
+            "actualBelief": true,
+            "believedCompetentReliableResponsibleForAdequateInformation": true,
+            "believedFulfillingResponsibility": true,
+            "expectedSolventOnProvidedInformation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": true,
+            "grounds": true,
+            "actual": false,
+            "competent": false,
+            "responsibility": true,
+            "fulfilling": false,
+            "solvent": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_believe_responsible": true,
+            "believed_responsible": true,
+            "expected_solvent_based_on_info": true
+          },
+          "reviewed_inputs": {
+            "proved": true,
+            "reasonableGroundsBelief": true,
+            "actualBelief": false,
+            "believedCompetentReliableResponsibleForAdequateInformation": false,
+            "believedFulfillingResponsibility": false,
+            "expectedSolventOnProvidedInformation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": true,
+            "grounds": true,
+            "actual": false,
+            "competent": false,
+            "responsibility": true,
+            "fulfilling": true,
+            "solvent": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_believe_responsible": true,
+            "believed_responsible": true,
+            "expected_solvent_based_on_info": true
+          },
+          "reviewed_inputs": {
+            "proved": true,
+            "reasonableGroundsBelief": true,
+            "actualBelief": false,
+            "believedCompetentReliableResponsibleForAdequateInformation": false,
+            "believedFulfillingResponsibility": true,
+            "expectedSolventOnProvidedInformation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": true,
+            "grounds": true,
+            "actual": false,
+            "competent": true,
+            "responsibility": true,
+            "fulfilling": false,
+            "solvent": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_believe_responsible": true,
+            "believed_responsible": true,
+            "expected_solvent_based_on_info": true
+          },
+          "reviewed_inputs": {
+            "proved": true,
+            "reasonableGroundsBelief": true,
+            "actualBelief": false,
+            "believedCompetentReliableResponsibleForAdequateInformation": true,
+            "believedFulfillingResponsibility": false,
+            "expectedSolventOnProvidedInformation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": true,
+            "grounds": true,
+            "actual": false,
+            "competent": true,
+            "responsibility": true,
+            "fulfilling": true,
+            "solvent": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_believe_responsible": true,
+            "believed_responsible": true,
+            "expected_solvent_based_on_info": true
+          },
+          "reviewed_inputs": {
+            "proved": true,
+            "reasonableGroundsBelief": true,
+            "actualBelief": false,
+            "believedCompetentReliableResponsibleForAdequateInformation": true,
+            "believedFulfillingResponsibility": true,
+            "expectedSolventOnProvidedInformation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": true,
+            "grounds": true,
+            "actual": true,
+            "competent": false,
+            "responsibility": true,
+            "fulfilling": false,
+            "solvent": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_believe_responsible": true,
+            "believed_responsible": true,
+            "expected_solvent_based_on_info": true
+          },
+          "reviewed_inputs": {
+            "proved": true,
+            "reasonableGroundsBelief": true,
+            "actualBelief": true,
+            "believedCompetentReliableResponsibleForAdequateInformation": false,
+            "believedFulfillingResponsibility": false,
+            "expectedSolventOnProvidedInformation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": true,
+            "grounds": true,
+            "actual": true,
+            "competent": false,
+            "responsibility": true,
+            "fulfilling": true,
+            "solvent": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_believe_responsible": true,
+            "believed_responsible": true,
+            "expected_solvent_based_on_info": true
+          },
+          "reviewed_inputs": {
+            "proved": true,
+            "reasonableGroundsBelief": true,
+            "actualBelief": true,
+            "believedCompetentReliableResponsibleForAdequateInformation": false,
+            "believedFulfillingResponsibility": true,
+            "expectedSolventOnProvidedInformation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "proved": true,
+            "grounds": true,
+            "actual": true,
+            "competent": true,
+            "responsibility": false,
+            "fulfilling": true,
+            "solvent": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_believe_responsible": true,
+            "believed_responsible": false,
+            "expected_solvent_based_on_info": true
+          },
+          "reviewed_inputs": {
+            "proved": true,
+            "reasonableGroundsBelief": true,
+            "actualBelief": true,
+            "believedCompetentReliableResponsibleForAdequateInformation": true,
+            "believedFulfillingResponsibility": true,
+            "expectedSolventOnProvidedInformation": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "proved": true,
+            "grounds": true,
+            "actual": true,
+            "competent": true,
+            "responsibility": true,
+            "fulfilling": false,
+            "solvent": true
+          },
+          "candidate_inputs": {
+            "reasonable_grounds_to_believe_responsible": true,
+            "believed_responsible": true,
+            "expected_solvent_based_on_info": true
+          },
+          "reviewed_inputs": {
+            "proved": true,
+            "reasonableGroundsBelief": true,
+            "actualBelief": true,
+            "believedCompetentReliableResponsibleForAdequateInformation": true,
+            "believedFulfillingResponsibility": false,
+            "expectedSolventOnProvidedInformation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588h-3a.json",
+      "candidate_sha256": "733db36c2421d28236910fdcd6818f687abe60b93a98fe132098378518c11a05",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+      "reviewed_rule": "corp_insolvent_solvency_exclusion",
+      "reviewed_formula_sha256": "f6db0ff4a81d1889ccd3fc8864a64b2d5c39318c7d3aa01ff2a63ac1bc561887",
+      "assumptions": "The draft omits the disposition-proceeding gate.",
+      "assignments": 16,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "disposition": false,
+            "within": true,
+            "admin": false,
+            "cessation": true
+          },
+          "candidate_inputs": {
+            "key_time_less_than_12_months_before": true,
+            "external_administration_started_as_result": false,
+            "company_ceased_business_as_result": true
+          },
+          "reviewed_inputs": {
+            "dispositionProceeding": false,
+            "keyTimeLessThan12MonthsBefore": true,
+            "adminResultOfDisposition": false,
+            "cessationResultOfDisposition": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "disposition": false,
+            "within": true,
+            "admin": true,
+            "cessation": false
+          },
+          "candidate_inputs": {
+            "key_time_less_than_12_months_before": true,
+            "external_administration_started_as_result": true,
+            "company_ceased_business_as_result": false
+          },
+          "reviewed_inputs": {
+            "dispositionProceeding": false,
+            "keyTimeLessThan12MonthsBefore": true,
+            "adminResultOfDisposition": true,
+            "cessationResultOfDisposition": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "disposition": false,
+            "within": true,
+            "admin": true,
+            "cessation": true
+          },
+          "candidate_inputs": {
+            "key_time_less_than_12_months_before": true,
+            "external_administration_started_as_result": true,
+            "company_ceased_business_as_result": true
+          },
+          "reviewed_inputs": {
+            "dispositionProceeding": false,
+            "keyTimeLessThan12MonthsBefore": true,
+            "adminResultOfDisposition": true,
+            "cessationResultOfDisposition": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588h-4.json",
+      "candidate_sha256": "b6aaf420deeb1d16d76835313a1a3cf5341937d1c328e4c107ef2665d298aa10",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+      "reviewed_rule": "corp_insolvent_nonparticipation",
+      "reviewed_formula_sha256": "e8dd18cef0197b9df0bd2f86b4ac63eea66048d030084e03bb36db540af81d56",
+      "assumptions": "The draft combines the reasons but omits the director and nonparticipation requirements.",
+      "assignments": 32,
+      "differences": 21,
+      "counterexamples": [
+        {
+          "assignment": {
+            "director": false,
+            "proved": false,
+            "didNotManage": false,
+            "illness": false,
+            "reason": true
+          },
+          "candidate_inputs": {
+            "illness_or_good_reason_proved": true
+          },
+          "reviewed_inputs": {
+            "directorAtKeyTime": false,
+            "proved": false,
+            "didNotManageAtTime": false,
+            "illness": false,
+            "otherGoodReason": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": false,
+            "proved": false,
+            "didNotManage": false,
+            "illness": true,
+            "reason": false
+          },
+          "candidate_inputs": {
+            "illness_or_good_reason_proved": true
+          },
+          "reviewed_inputs": {
+            "directorAtKeyTime": false,
+            "proved": false,
+            "didNotManageAtTime": false,
+            "illness": true,
+            "otherGoodReason": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": false,
+            "proved": false,
+            "didNotManage": false,
+            "illness": true,
+            "reason": true
+          },
+          "candidate_inputs": {
+            "illness_or_good_reason_proved": true
+          },
+          "reviewed_inputs": {
+            "directorAtKeyTime": false,
+            "proved": false,
+            "didNotManageAtTime": false,
+            "illness": true,
+            "otherGoodReason": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": false,
+            "proved": false,
+            "didNotManage": true,
+            "illness": false,
+            "reason": true
+          },
+          "candidate_inputs": {
+            "illness_or_good_reason_proved": true
+          },
+          "reviewed_inputs": {
+            "directorAtKeyTime": false,
+            "proved": false,
+            "didNotManageAtTime": true,
+            "illness": false,
+            "otherGoodReason": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": false,
+            "proved": false,
+            "didNotManage": true,
+            "illness": true,
+            "reason": false
+          },
+          "candidate_inputs": {
+            "illness_or_good_reason_proved": true
+          },
+          "reviewed_inputs": {
+            "directorAtKeyTime": false,
+            "proved": false,
+            "didNotManageAtTime": true,
+            "illness": true,
+            "otherGoodReason": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": false,
+            "proved": false,
+            "didNotManage": true,
+            "illness": true,
+            "reason": true
+          },
+          "candidate_inputs": {
+            "illness_or_good_reason_proved": true
+          },
+          "reviewed_inputs": {
+            "directorAtKeyTime": false,
+            "proved": false,
+            "didNotManageAtTime": true,
+            "illness": true,
+            "otherGoodReason": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": false,
+            "proved": true,
+            "didNotManage": false,
+            "illness": false,
+            "reason": true
+          },
+          "candidate_inputs": {
+            "illness_or_good_reason_proved": true
+          },
+          "reviewed_inputs": {
+            "directorAtKeyTime": false,
+            "proved": true,
+            "didNotManageAtTime": false,
+            "illness": false,
+            "otherGoodReason": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": false,
+            "proved": true,
+            "didNotManage": false,
+            "illness": true,
+            "reason": false
+          },
+          "candidate_inputs": {
+            "illness_or_good_reason_proved": true
+          },
+          "reviewed_inputs": {
+            "directorAtKeyTime": false,
+            "proved": true,
+            "didNotManageAtTime": false,
+            "illness": true,
+            "otherGoodReason": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": false,
+            "proved": true,
+            "didNotManage": false,
+            "illness": true,
+            "reason": true
+          },
+          "candidate_inputs": {
+            "illness_or_good_reason_proved": true
+          },
+          "reviewed_inputs": {
+            "directorAtKeyTime": false,
+            "proved": true,
+            "didNotManageAtTime": false,
+            "illness": true,
+            "otherGoodReason": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": false,
+            "proved": true,
+            "didNotManage": true,
+            "illness": false,
+            "reason": true
+          },
+          "candidate_inputs": {
+            "illness_or_good_reason_proved": true
+          },
+          "reviewed_inputs": {
+            "directorAtKeyTime": false,
+            "proved": true,
+            "didNotManageAtTime": true,
+            "illness": false,
+            "otherGoodReason": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": false,
+            "proved": true,
+            "didNotManage": true,
+            "illness": true,
+            "reason": false
+          },
+          "candidate_inputs": {
+            "illness_or_good_reason_proved": true
+          },
+          "reviewed_inputs": {
+            "directorAtKeyTime": false,
+            "proved": true,
+            "didNotManageAtTime": true,
+            "illness": true,
+            "otherGoodReason": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": false,
+            "proved": true,
+            "didNotManage": true,
+            "illness": true,
+            "reason": true
+          },
+          "candidate_inputs": {
+            "illness_or_good_reason_proved": true
+          },
+          "reviewed_inputs": {
+            "directorAtKeyTime": false,
+            "proved": true,
+            "didNotManageAtTime": true,
+            "illness": true,
+            "otherGoodReason": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": true,
+            "proved": false,
+            "didNotManage": false,
+            "illness": false,
+            "reason": true
+          },
+          "candidate_inputs": {
+            "illness_or_good_reason_proved": true
+          },
+          "reviewed_inputs": {
+            "directorAtKeyTime": true,
+            "proved": false,
+            "didNotManageAtTime": false,
+            "illness": false,
+            "otherGoodReason": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": true,
+            "proved": false,
+            "didNotManage": false,
+            "illness": true,
+            "reason": false
+          },
+          "candidate_inputs": {
+            "illness_or_good_reason_proved": true
+          },
+          "reviewed_inputs": {
+            "directorAtKeyTime": true,
+            "proved": false,
+            "didNotManageAtTime": false,
+            "illness": true,
+            "otherGoodReason": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": true,
+            "proved": false,
+            "didNotManage": false,
+            "illness": true,
+            "reason": true
+          },
+          "candidate_inputs": {
+            "illness_or_good_reason_proved": true
+          },
+          "reviewed_inputs": {
+            "directorAtKeyTime": true,
+            "proved": false,
+            "didNotManageAtTime": false,
+            "illness": true,
+            "otherGoodReason": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": true,
+            "proved": false,
+            "didNotManage": true,
+            "illness": false,
+            "reason": true
+          },
+          "candidate_inputs": {
+            "illness_or_good_reason_proved": true
+          },
+          "reviewed_inputs": {
+            "directorAtKeyTime": true,
+            "proved": false,
+            "didNotManageAtTime": true,
+            "illness": false,
+            "otherGoodReason": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": true,
+            "proved": false,
+            "didNotManage": true,
+            "illness": true,
+            "reason": false
+          },
+          "candidate_inputs": {
+            "illness_or_good_reason_proved": true
+          },
+          "reviewed_inputs": {
+            "directorAtKeyTime": true,
+            "proved": false,
+            "didNotManageAtTime": true,
+            "illness": true,
+            "otherGoodReason": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": true,
+            "proved": false,
+            "didNotManage": true,
+            "illness": true,
+            "reason": true
+          },
+          "candidate_inputs": {
+            "illness_or_good_reason_proved": true
+          },
+          "reviewed_inputs": {
+            "directorAtKeyTime": true,
+            "proved": false,
+            "didNotManageAtTime": true,
+            "illness": true,
+            "otherGoodReason": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": true,
+            "proved": true,
+            "didNotManage": false,
+            "illness": false,
+            "reason": true
+          },
+          "candidate_inputs": {
+            "illness_or_good_reason_proved": true
+          },
+          "reviewed_inputs": {
+            "directorAtKeyTime": true,
+            "proved": true,
+            "didNotManageAtTime": false,
+            "illness": false,
+            "otherGoodReason": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "director": true,
+            "proved": true,
+            "didNotManage": false,
+            "illness": true,
+            "reason": false
+          },
+          "candidate_inputs": {
+            "illness_or_good_reason_proved": true
+          },
+          "reviewed_inputs": {
+            "directorAtKeyTime": true,
+            "proved": true,
+            "didNotManageAtTime": false,
+            "illness": true,
+            "otherGoodReason": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588h-5.json",
+      "candidate_sha256": "a941108a8b376e32b1ca072236aec2fd86110f4915c1a25d87c225dc73ba8303",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+      "reviewed_rule": "corp_insolvent_reasonable_steps",
+      "reviewed_formula_sha256": "5b9a96175838f4e059d081579edca042ab49164028225c42c2a7d4fee6e22753",
+      "assumptions": "The draft does not explicitly require proof of all reasonable steps.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "proved": false,
+            "steps": true,
+            "allSteps": true
+          },
+          "candidate_inputs": {
+            "steps_taken": true,
+            "reasonableness": true
+          },
+          "reviewed_inputs": {
+            "proved": false,
+            "allReasonableStepsToPrevent": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "32d2586385f0e2bcdca097b587ab7121e62e4f1d0e9cd450750d822029653248"
+}

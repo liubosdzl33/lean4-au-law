@@ -1,0 +1,105 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:04:15.391486+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "588GA",
+  "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+  "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company",
+  "extractor_version": 5,
+  "provision_sha256": "32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0",
+  "focus": "5",
+  "focus_span": {
+    "start": 3624,
+    "end": 4119,
+    "sha256": "3ab9d79201f78fe46b77f623a6e2a7418a08e44d44a0d4047f751f658e1623d9"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the retrospective noncompliance exclusion.",
+  "usage": {
+    "elapsed_ms": 2634.53,
+    "prompt_sha256": "62ebd49af3f032ea120db8f56ed046b6ba28b616dbadf4aa64361d5e45404394",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 484,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 243,
+    "load_duration_ns": 131229840
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2634.53,
+        "prompt_sha256": "62ebd49af3f032ea120db8f56ed046b6ba28b616dbadf4aa64361d5e45404394",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 484,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 243,
+        "load_duration_ns": 131229840
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "retrospective_noncompliance_exclusion",
+    "meaning": "true means the failure to comply with a provision is not substantial and the person is excluded from the application of subsection (1)",
+    "inputs": [
+      "failure_to_comply_with_provision",
+      "non_substantial_compliance",
+      "order_in_force"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "failure_to_comply_with_provision",
+          "value": true
+        },
+        {
+          "input": "non_substantial_compliance",
+          "value": true
+        },
+        {
+          "input": "order_in_force",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "does not model the specific provisions referenced (429(2)(b), 438B(2), 475(1), 497(4), 530A(1))",
+      "does not model the legal interpretation of 'substantial compliance'",
+      "does not model the effect of an order under subsection (6)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "failure_to_comply_with_provision"
+      },
+      {
+        "var": "non_substantial_compliance"
+      },
+      {
+        "not": {
+          "var": "order_in_force"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3624,
+    "end": 4118,
+    "sha256": "5b1913ba44b60e940d601a1c5e4eff5f5bfa174303f509390210365ec62edc5b"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

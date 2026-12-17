@@ -1,0 +1,117 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:04:46.419781+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "588GB",
+  "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+  "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc.",
+  "extractor_version": 5,
+  "provision_sha256": "6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd",
+  "focus": "1",
+  "focus_span": {
+    "start": 169,
+    "end": 1029,
+    "sha256": "35b933b57473bb2c0d4276acb89783fb34eb0c3ae96be3c37bdfd91dc825419f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify when books and secondary evidence are inadmissible.",
+  "usage": {
+    "elapsed_ms": 2399.73,
+    "prompt_sha256": "1840107447476c42e75b91a3a05e7f2adc4cfdc2200beba08f76f5a1bdec3528",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 609,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 213,
+    "load_duration_ns": 137470752
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2399.73,
+        "prompt_sha256": "1840107447476c42e75b91a3a05e7f2adc4cfdc2200beba08f76f5a1bdec3528",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 609,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 213,
+        "load_duration_ns": 137470752
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "books_secondary_evidence_inadmissible",
+    "meaning": "true means books and secondary evidence are not admissible in evidence for the person in a relevant proceeding",
+    "inputs": [
+      "notice_given",
+      "order_made",
+      "subsections_applied",
+      "warrant_issued"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "order_made",
+          "value": true
+        },
+        {
+          "input": "subsections_applied",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "warrant_issued",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L7",
+    "limitations": [
+      "does not model the specific subsections referenced in (a)(i), (a)(ii), (a)(iii)",
+      "does not model the note about liquidator giving notice",
+      "does not model the definition of 'relevant proceeding'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "order_made"
+          },
+          {
+            "var": "subsections_applied"
+          }
+        ]
+      },
+      {
+        "var": "warrant_issued"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 712,
+    "end": 839,
+    "sha256": "c0c98e111ae78dd8c3a73c7bea039983a919aa68be8ee12ae9352065751211e1"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 9,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

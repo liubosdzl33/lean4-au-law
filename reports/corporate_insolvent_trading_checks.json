@@ -1,0 +1,56 @@
+{
+  "model_sha256": "358397322522fc59f9464427607b4f539026db1561d4cd4a10b975b5c251b88d",
+  "spec_sha256": {
+    "588G": "48dec681284ae6e398f6834387060564b13e1424abab372ace948902b95058dc",
+    "588GA": "27d5bcc560889c169c77b9b7962c5b2213a39c41100d3ff6df235e271c2b46e1",
+    "588GB": "6acbc1861b34f303045544451455c088a09efa357a801886429518399d5acfac",
+    "588H": "e6c02faffff93d98f76e63d6050d3531e33c1bbc391b7ba3b9c8abf9aa419b4c"
+  },
+  "scope": "Sections 588G, 588GA, 588GB and 588H. Legal findings and time boundaries are supplied.",
+  "checks": [
+    {
+      "scenario": "civil",
+      "assignments": 1024
+    },
+    {
+      "scenario": "criminal-elements",
+      "assignments": 1024
+    },
+    {
+      "scenario": "period-boundaries",
+      "assignments": 648
+    },
+    {
+      "scenario": "course",
+      "assignments": 32
+    },
+    {
+      "scenario": "compliance-and-orders",
+      "assignments": 1024
+    },
+    {
+      "scenario": "books-evidence",
+      "assignments": 1024
+    },
+    {
+      "scenario": "information-evidence",
+      "assignments": 1024
+    },
+    {
+      "scenario": "solvency-exclusion",
+      "assignments": 64
+    },
+    {
+      "scenario": "solvency-defence",
+      "assignments": 16
+    },
+    {
+      "scenario": "information-defence",
+      "assignments": 64
+    },
+    {
+      "scenario": "nonparticipation",
+      "assignments": 32
+    }
+  ]
+}

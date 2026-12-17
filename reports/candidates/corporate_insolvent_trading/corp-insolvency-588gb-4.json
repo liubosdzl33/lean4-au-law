@@ -1,0 +1,108 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:05:37.878935+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "588GB",
+  "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+  "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc.",
+  "extractor_version": 5,
+  "provision_sha256": "6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd",
+  "focus": "4",
+  "focus_span": {
+    "start": 2022,
+    "end": 2439,
+    "sha256": "474db02b5e74be9fdda6617a0239537471cebb9b9a7676d2b8b84286935c9a46"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the court order power.",
+  "usage": {
+    "elapsed_ms": 2194.02,
+    "prompt_sha256": "cdf95544ed2efb548ef82866b302a907176d0d23f02657b41f41df9a21f27001",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 441,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 177,
+    "load_duration_ns": 133471187
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2194.02,
+        "prompt_sha256": "cdf95544ed2efb548ef82866b302a907176d0d23f02657b41f41df9a21f27001",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 441,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 177,
+        "load_duration_ns": 133471187
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "court_order_power",
+    "meaning": "true means the court may order that subsection (1) or (2) does not apply to a person, and a book or information",
+    "inputs": [
+      "exceptional_circumstances",
+      "interests_of_justice",
+      "application_made_by_person"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "exceptional_circumstances",
+          "value": true
+        },
+        {
+          "input": "interests_of_justice",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "application_made_by_person",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "notice_of_effect_not_given",
+      "failure_to_permit_inspection"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "exceptional_circumstances"
+          },
+          {
+            "var": "interests_of_justice"
+          }
+        ]
+      },
+      {
+        "var": "application_made_by_person"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2022,
+    "end": 2131,
+    "sha256": "1d162422d3e26b432dc7d912c25a7613b990a74089c7faa1b90a3e2b25631aea"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

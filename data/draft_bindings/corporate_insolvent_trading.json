@@ -1,0 +1,495 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588g-1.json",
+      "reviewed_rule": "corp_insolvent_scope",
+      "variables": [
+        "director",
+        "atTime",
+        "byDebt",
+        "grounds",
+        "commenced",
+        "debt"
+      ],
+      "candidate_bindings": {
+        "director_present": {
+          "var": "director"
+        },
+        "company_insolvent": {
+          "var": "atTime"
+        },
+        "insolvency_by_debt": {
+          "var": "byDebt"
+        },
+        "reasonable_suspicion": {
+          "var": "grounds"
+        },
+        "after_act_commencement": {
+          "var": "commenced"
+        }
+      },
+      "reviewed_bindings": {
+        "directorAtDebtTime": {
+          "var": "director"
+        },
+        "debtIncurred": {
+          "var": "debt"
+        },
+        "insolventAtOrByDebt": {
+          "or": [
+            {
+              "var": "atTime"
+            },
+            {
+              "var": "byDebt"
+            }
+          ]
+        },
+        "reasonableGroundsSuspect": {
+          "var": "grounds"
+        },
+        "afterCommencement": {
+          "var": "commenced"
+        }
+      },
+      "assumptions": "At-time and by-debt insolvency are alternatives. The draft additionally requires both and omits the debt gate."
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588g-2.json",
+      "reviewed_rule": "corp_insolvent_civil",
+      "variables": [
+        "scope",
+        "failed",
+        "aware",
+        "reasonable"
+      ],
+      "candidate_bindings": {
+        "aware_at_time": {
+          "var": "aware"
+        },
+        "reasonable_person_aware": {
+          "var": "reasonable"
+        }
+      },
+      "reviewed_bindings": {
+        "scope": {
+          "var": "scope"
+        },
+        "failedToPrevent": {
+          "var": "failed"
+        },
+        "actuallyAwareOfGrounds": {
+          "var": "aware"
+        },
+        "reasonableDirectorAwareOfGrounds": {
+          "var": "reasonable"
+        }
+      },
+      "assumptions": "The draft omits scope and failure and conjoins the awareness alternatives."
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588g-3.json",
+      "reviewed_rule": "corp_insolvent_criminal",
+      "variables": [
+        "debt",
+        "atTime",
+        "byDebt",
+        "suspected",
+        "director",
+        "dishonest"
+      ],
+      "candidate_bindings": {
+        "debt_incurred": {
+          "var": "debt"
+        },
+        "insolvent_at_time": {
+          "var": "atTime"
+        },
+        "insolvent_becomes_by_debt": {
+          "var": "byDebt"
+        },
+        "suspected_insolvency": {
+          "var": "suspected"
+        },
+        "director_at_time": {
+          "var": "director"
+        }
+      },
+      "reviewed_bindings": {
+        "debtIncurred": {
+          "var": "debt"
+        },
+        "directorAtDebtTime": {
+          "var": "director"
+        },
+        "insolventAtOrByDebt": {
+          "or": [
+            {
+              "var": "atTime"
+            },
+            {
+              "var": "byDebt"
+            }
+          ]
+        },
+        "actuallySuspectedInsolvency": {
+          "var": "suspected"
+        },
+        "dishonestFailureToPrevent": {
+          "var": "dishonest"
+        }
+      },
+      "assumptions": "The draft omits dishonesty and permits routes without every criminal element."
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588ga-5.json",
+      "reviewed_rule": "corp_insolvent_retrospective_failure",
+      "variables": [
+        "failure",
+        "specified",
+        "less",
+        "order"
+      ],
+      "candidate_bindings": {
+        "failure_to_comply_with_provision": {
+          "var": "failure"
+        },
+        "non_substantial_compliance": {
+          "var": "less"
+        },
+        "order_in_force": {
+          "var": "order"
+        }
+      },
+      "reviewed_bindings": {
+        "failureAfterEvent": {
+          "var": "failure"
+        },
+        "specifiedProvision": {
+          "var": "specified"
+        },
+        "lessThanSubstantial": {
+          "var": "less"
+        },
+        "orderInForce": {
+          "var": "order"
+        }
+      },
+      "assumptions": "Failure is assumed to occur after the event; specified provision remains an independent requirement."
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588ga-6.json",
+      "reviewed_rule": "corp_insolvent_order_available",
+      "variables": [
+        "exceptional",
+        "justice",
+        "applied"
+      ],
+      "candidate_bindings": {
+        "exception_circumstances": {
+          "var": "exceptional"
+        },
+        "interests_of_justice": {
+          "var": "justice"
+        },
+        "application_made": {
+          "var": "applied"
+        }
+      },
+      "reviewed_bindings": {
+        "personApplied": {
+          "var": "applied"
+        },
+        "exceptionalCircumstances": {
+          "var": "exceptional"
+        },
+        "interestsOfJustice": {
+          "var": "justice"
+        }
+      },
+      "assumptions": "The statute requires application and either exceptional circumstances or the interests of justice."
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588gb-1.json",
+      "reviewed_rule": "corp_insolvent_books_trigger",
+      "variables": [
+        "failed",
+        "notice",
+        "order",
+        "subsections",
+        "warrant"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "order_made": {
+          "var": "order"
+        },
+        "subsections_applied": {
+          "var": "subsections"
+        },
+        "warrant_issued": {
+          "var": "warrant"
+        }
+      },
+      "reviewed_bindings": {
+        "failedToPermitOrDeliver": {
+          "var": "failed"
+        },
+        "qualifyingBooksRequirement": {
+          "or": [
+            {
+              "var": "notice"
+            },
+            {
+              "var": "order"
+            },
+            {
+              "var": "subsections"
+            }
+          ]
+        },
+        "warrantIssuedForConcealmentDestructionRemovalOrImminence": {
+          "var": "warrant"
+        }
+      },
+      "assumptions": "Notice, order and statutory requirements are alternative qualifying routes. The draft omits failure and does not qualify the warrant."
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588gb-4.json",
+      "reviewed_rule": "corp_insolvent_evidence_order_available",
+      "variables": [
+        "exceptional",
+        "justice",
+        "applied"
+      ],
+      "candidate_bindings": {
+        "exceptional_circumstances": {
+          "var": "exceptional"
+        },
+        "interests_of_justice": {
+          "var": "justice"
+        },
+        "application_made_by_person": {
+          "var": "applied"
+        }
+      },
+      "reviewed_bindings": {
+        "personApplied": {
+          "var": "applied"
+        },
+        "exceptionalCircumstances": {
+          "var": "exceptional"
+        },
+        "interestsOfJustice": {
+          "var": "justice"
+        }
+      },
+      "assumptions": "The statute requires a person\u2019s application and either of the two grounds."
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588h-2.json",
+      "reviewed_rule": "corp_insolvent_solvency_expectation",
+      "variables": [
+        "proved",
+        "grounds",
+        "expected",
+        "remaining",
+        "key"
+      ],
+      "candidate_bindings": {
+        "reasonable_grounds_to_expect_solvent": {
+          "var": "grounds"
+        },
+        "expected_company_will_remain_solvent": {
+          "and": [
+            {
+              "var": "expected"
+            },
+            {
+              "var": "remaining"
+            }
+          ]
+        },
+        "key_time": {
+          "var": "key"
+        }
+      },
+      "reviewed_bindings": {
+        "proved": {
+          "var": "proved"
+        },
+        "reasonableGroundsExpect": {
+          "var": "grounds"
+        },
+        "actuallyExpectedSolventAndRemaining": {
+          "and": [
+            {
+              "var": "expected"
+            },
+            {
+              "var": "remaining"
+            }
+          ]
+        }
+      },
+      "assumptions": "The key time is supplied separately. The draft does not require proof and treats key time as an alternative."
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588h-3.json",
+      "reviewed_rule": "corp_insolvent_information_defence",
+      "variables": [
+        "proved",
+        "grounds",
+        "actual",
+        "competent",
+        "responsibility",
+        "fulfilling",
+        "solvent"
+      ],
+      "candidate_bindings": {
+        "reasonable_grounds_to_believe_responsible": {
+          "var": "grounds"
+        },
+        "believed_responsible": {
+          "var": "responsibility"
+        },
+        "expected_solvent_based_on_info": {
+          "var": "solvent"
+        }
+      },
+      "reviewed_bindings": {
+        "proved": {
+          "var": "proved"
+        },
+        "reasonableGroundsBelief": {
+          "var": "grounds"
+        },
+        "actualBelief": {
+          "var": "actual"
+        },
+        "believedCompetentReliableResponsibleForAdequateInformation": {
+          "var": "competent"
+        },
+        "believedFulfillingResponsibility": {
+          "var": "fulfilling"
+        },
+        "expectedSolventOnProvidedInformation": {
+          "var": "solvent"
+        }
+      },
+      "assumptions": "The draft compresses provider qualifications and omits separate proof and belief requirements."
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588h-3a.json",
+      "reviewed_rule": "corp_insolvent_solvency_exclusion",
+      "variables": [
+        "disposition",
+        "within",
+        "admin",
+        "cessation"
+      ],
+      "candidate_bindings": {
+        "key_time_less_than_12_months_before": {
+          "var": "within"
+        },
+        "external_administration_started_as_result": {
+          "var": "admin"
+        },
+        "company_ceased_business_as_result": {
+          "var": "cessation"
+        }
+      },
+      "reviewed_bindings": {
+        "dispositionProceeding": {
+          "var": "disposition"
+        },
+        "keyTimeLessThan12MonthsBefore": {
+          "var": "within"
+        },
+        "adminResultOfDisposition": {
+          "var": "admin"
+        },
+        "cessationResultOfDisposition": {
+          "var": "cessation"
+        }
+      },
+      "assumptions": "The draft omits the disposition-proceeding gate."
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588h-4.json",
+      "reviewed_rule": "corp_insolvent_nonparticipation",
+      "variables": [
+        "director",
+        "proved",
+        "didNotManage",
+        "illness",
+        "reason"
+      ],
+      "candidate_bindings": {
+        "illness_or_good_reason_proved": {
+          "or": [
+            {
+              "var": "illness"
+            },
+            {
+              "var": "reason"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "directorAtKeyTime": {
+          "var": "director"
+        },
+        "proved": {
+          "var": "proved"
+        },
+        "didNotManageAtTime": {
+          "var": "didNotManage"
+        },
+        "illness": {
+          "var": "illness"
+        },
+        "otherGoodReason": {
+          "var": "reason"
+        }
+      },
+      "assumptions": "The draft combines the reasons but omits the director and nonparticipation requirements."
+    },
+    {
+      "candidate": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588h-5.json",
+      "reviewed_rule": "corp_insolvent_reasonable_steps",
+      "variables": [
+        "proved",
+        "steps",
+        "allSteps"
+      ],
+      "candidate_bindings": {
+        "steps_taken": {
+          "var": "steps"
+        },
+        "reasonableness": {
+          "var": "allSteps"
+        }
+      },
+      "reviewed_bindings": {
+        "proved": {
+          "var": "proved"
+        },
+        "allReasonableStepsToPrevent": {
+          "and": [
+            {
+              "var": "steps"
+            },
+            {
+              "var": "allSteps"
+            }
+          ]
+        }
+      },
+      "assumptions": "The draft does not explicitly require proof of all reasonable steps."
+    }
+  ]
+}

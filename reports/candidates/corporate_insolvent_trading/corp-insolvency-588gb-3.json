@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:05:22.855662+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "588GB",
+  "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+  "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc.",
+  "extractor_version": 5,
+  "provision_sha256": "6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd",
+  "focus": "3",
+  "focus_span": {
+    "start": 1411,
+    "end": 2022,
+    "sha256": "cba60c3152795283ffa039f881e29d2d0d0d14d61c23ea2f37d73be067a0e19a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify exceptions to inadmissibility.",
+  "usage": {
+    "elapsed_ms": 3269.99,
+    "prompt_sha256": "5f4b6669327429b10f742c167e25b4b678d333d409b5fadf5ac74f90b8812d57",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 499,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 256,
+    "load_duration_ns": 131587164
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3269.99,
+        "prompt_sha256": "5f4b6669327429b10f742c167e25b4b678d333d409b5fadf5ac74f90b8812d57",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 499,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 256,
+        "load_duration_ns": 131587164
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exception_to_inadmissibility",
+    "meaning": "true means the book or information is not admissible to support the safe harbour if the condition in subsection (3) is met",
+    "inputs": [
+      "did_not_possess",
+      "no_reasonable_steps",
+      "failed_to_comply",
+      "order_in_force"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "did_not_possess",
+          "value": true
+        },
+        {
+          "input": "no_reasonable_steps",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "failed_to_comply",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "order_in_force",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3, L4, L5, L6",
+    "limitations": [
+      "does not model the specific content of subsection (1) or (2) that is being overridden",
+      "does not model the exact nature of the 'notice, order, subsection, paragraph or warrant' referenced in subsection (5)",
+      "does not model the exact conditions under which subsection (5) applies"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "did_not_possess"
+          },
+          {
+            "var": "no_reasonable_steps"
+          }
+        ]
+      },
+      {
+        "var": "failed_to_comply"
+      },
+      {
+        "var": "order_in_force"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1411,
+    "end": 2021,
+    "sha256": "326f1051dbe2bfa67ec0e94f1c9d789093f124f09be10f0486e5c4bc06c5ce49"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 13,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

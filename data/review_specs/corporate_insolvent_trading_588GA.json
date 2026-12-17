@@ -1,0 +1,352 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "588GA",
+  "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+  "provision_sha256": "32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "588GA": {
+      "start": 0,
+      "end": 4816,
+      "sha256": "32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0"
+    },
+    "588GA(1)": {
+      "start": 118,
+      "end": 1534,
+      "sha256": "2b77c328f195f02d44160aeb0e90906ec7c071d7417abf5d13f807dac6254012"
+    },
+    "588GA(2)": {
+      "start": 1535,
+      "end": 2455,
+      "sha256": "971f4480f766d39b04ae30992c0b61c26b46cb5ec53bbda912269ae2cf1d94b1"
+    },
+    "588GA(3)": {
+      "start": 2456,
+      "end": 2716,
+      "sha256": "8f5c893cd9287beba9f43e4ed067ed2d581f912d4cd427b104fe777ec42077ea"
+    },
+    "588GA(4)": {
+      "start": 2717,
+      "end": 3623,
+      "sha256": "d744b5e4a1773f1b500bb4eff5159ad2aa47685bec1615339517135bd3c5fb47"
+    },
+    "588GA(5)": {
+      "start": 3624,
+      "end": 4118,
+      "sha256": "5b1913ba44b60e940d601a1c5e4eff5f5bfa174303f509390210365ec62edc5b"
+    },
+    "588GA(6)": {
+      "start": 4119,
+      "end": 4451,
+      "sha256": "5fdb4b9cf624e11f4fb3add6ec79dbad1c6133378bffe96e79e72a52f80c1a70"
+    },
+    "588GA(7)": {
+      "start": 4452,
+      "end": 4816,
+      "sha256": "8670d966e6a066e6a0401ba44438c125773834d8fe8c2115da02e53399585229"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_insolvent_better_course",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "startedAfterSuspicion",
+        "developingCourse",
+        "reasonablyLikelyBetter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "startedAfterSuspicion"
+          },
+          {
+            "var": "developingCourse"
+          },
+          {
+            "var": "reasonablyLikelyBetter"
+          }
+        ]
+      },
+      "review_note": "The course must be developed after suspicion starts and be reasonably likely to improve the outcome against immediate administration or liquidation.",
+      "passage_ids": [
+        "588GA(1)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_connection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "directOrIndirectConnection",
+        "ordinaryCourse"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "directOrIndirectConnection"
+          },
+          {
+            "var": "ordinaryCourse"
+          }
+        ]
+      },
+      "review_note": "The debt or disposition must be connected with the course or in the ordinary course of business.",
+      "passage_ids": [
+        "588GA(1)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_period",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "atOrAfterStart",
+        "beforeEarliestEnd"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "atOrAfterStart"
+          },
+          {
+            "var": "beforeEarliestEnd"
+          }
+        ]
+      },
+      "review_note": "The debt or disposition must occur during the statutory period ending at the earliest applicable event.",
+      "passage_ids": [
+        "588GA(1)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_end_event",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "reasonablePeriodExpiredWithoutTaking",
+        "ceasedTaking",
+        "ceasedLikelyBetter",
+        "administratorOrLiquidatorAppointed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "reasonablePeriodExpiredWithoutTaking"
+          },
+          {
+            "var": "ceasedTaking"
+          },
+          {
+            "var": "ceasedLikelyBetter"
+          },
+          {
+            "var": "administratorOrLiquidatorAppointed"
+          }
+        ]
+      },
+      "review_note": "The listed events can end the safe-harbour period.",
+      "passage_ids": [
+        "588GA(1)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_better_factors",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "properlyInforming",
+        "preventingMisconduct",
+        "maintainingRecords",
+        "qualifiedAdviceWithInformation",
+        "restructuringPlan"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "properlyInforming"
+          },
+          {
+            "var": "preventingMisconduct"
+          },
+          {
+            "var": "maintainingRecords"
+          },
+          {
+            "var": "qualifiedAdviceWithInformation"
+          },
+          {
+            "var": "restructuringPlan"
+          }
+        ]
+      },
+      "review_note": "The listed matters may inform the better-outcome assessment without being exhaustive or conclusive.",
+      "passage_ids": [
+        "588GA(2)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_evidential_burden",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "personSeeksToRely",
+        "relevantProceeding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personSeeksToRely"
+          },
+          {
+            "var": "relevantProceeding"
+          }
+        ]
+      },
+      "review_note": "The person relying on subsection 1 bears an evidential burden in the specified proceedings.",
+      "passage_ids": [
+        "588GA(3)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_compliance_failure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "failingAtEvent",
+        "employeeEntitlements",
+        "taxDocuments",
+        "lessThanSubstantial",
+        "repeatedWithin12Months",
+        "orderInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "failingAtEvent"
+          },
+          {
+            "or": [
+              {
+                "var": "employeeEntitlements"
+              },
+              {
+                "var": "taxDocuments"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "lessThanSubstantial"
+              },
+              {
+                "var": "repeatedWithin12Months"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "orderInForce"
+            }
+          }
+        ]
+      },
+      "review_note": "The specified compliance failures exclude subsection 1 unless a subsection 6 order applies.",
+      "passage_ids": [
+        "588GA(4)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_retrospective_failure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "failureAfterEvent",
+        "specifiedProvision",
+        "lessThanSubstantial",
+        "orderInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "failureAfterEvent"
+          },
+          {
+            "var": "specifiedProvision"
+          },
+          {
+            "var": "lessThanSubstantial"
+          },
+          {
+            "not": {
+              "var": "orderInForce"
+            }
+          }
+        ]
+      },
+      "review_note": "Specified later failures cause subsection 1 to be taken never to have applied unless an order applies.",
+      "passage_ids": [
+        "588GA(5)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_order_available",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "personApplied",
+        "exceptionalCircumstances",
+        "interestsOfJustice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personApplied"
+          },
+          {
+            "or": [
+              {
+                "var": "exceptionalCircumstances"
+              },
+              {
+                "var": "interestsOfJustice"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The Court may order the compliance exclusion not to apply on application and the stated grounds.",
+      "passage_ids": [
+        "588GA(6)"
+      ]
+    },
+    {
+      "id": "corp_insolvent_order_effect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "orderInForce",
+        "orderAppliesToPersonAndFailure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderInForce"
+          },
+          {
+            "var": "orderAppliesToPersonAndFailure"
+          }
+        ]
+      },
+      "review_note": "An operative order can disapply subsection 4 or 5 for the specified person and failures.",
+      "passage_ids": [
+        "588GA(6)"
+      ]
+    }
+  ]
+}

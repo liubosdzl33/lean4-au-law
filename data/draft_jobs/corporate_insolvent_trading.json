@@ -1,0 +1,186 @@
+{
+  "jobs": [
+    {
+      "name": "corp-insolvency-588g-1",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "focus": "1",
+      "task": "Identify the director, debt, insolvency and reasonable suspicion scope."
+    },
+    {
+      "name": "corp-insolvency-588g-1a",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "focus": "1A",
+      "task": "Identify when the specified company actions incur debts."
+    },
+    {
+      "name": "corp-insolvency-588g-2",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "focus": "2",
+      "task": "Identify the civil contravention awareness alternatives."
+    },
+    {
+      "name": "corp-insolvency-588g-3",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "focus": "3",
+      "task": "Identify the offence elements including dishonesty."
+    },
+    {
+      "name": "corp-insolvency-588g-3a",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "focus": "3A",
+      "task": "Identify absolute liability for the debt-incurring element."
+    },
+    {
+      "name": "corp-insolvency-588g-3b",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:5f21d50844c8f8c9fb02fccaab98391ef6b7462aca75b4bf677a59fbc746c069",
+      "focus": "3B",
+      "task": "Identify strict liability for the specified elements."
+    },
+    {
+      "name": "corp-insolvency-588ga-1",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+      "focus": "1",
+      "task": "Identify the safe harbour start, connection and end conditions."
+    },
+    {
+      "name": "corp-insolvency-588ga-2",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+      "focus": "2",
+      "task": "Identify the non-exhaustive better-outcome considerations."
+    },
+    {
+      "name": "corp-insolvency-588ga-3",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+      "focus": "3",
+      "task": "Identify who bears the evidential burden."
+    },
+    {
+      "name": "corp-insolvency-588ga-4",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+      "focus": "4",
+      "task": "Identify the employee entitlement and tax compliance limits."
+    },
+    {
+      "name": "corp-insolvency-588ga-5",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+      "focus": "5",
+      "task": "Identify the retrospective noncompliance exclusion."
+    },
+    {
+      "name": "corp-insolvency-588ga-6",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:01c56762ba8010e36cddc388109d8f566d69389373ce00836a20ffb1defc2fd1",
+      "focus": "6",
+      "task": "Identify the court order exception to the compliance exclusions."
+    },
+    {
+      "name": "corp-insolvency-588gb-1",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+      "focus": "1",
+      "task": "Identify when books and secondary evidence are inadmissible."
+    },
+    {
+      "name": "corp-insolvency-588gb-2",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+      "focus": "2",
+      "task": "Identify the information inadmissibility rule."
+    },
+    {
+      "name": "corp-insolvency-588gb-3",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+      "focus": "3",
+      "task": "Identify exceptions to inadmissibility."
+    },
+    {
+      "name": "corp-insolvency-588gb-4",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+      "focus": "4",
+      "task": "Identify the court order power."
+    },
+    {
+      "name": "corp-insolvency-588gb-5",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+      "focus": "5",
+      "task": "Identify notice of the effect of this section and exceptions."
+    },
+    {
+      "name": "corp-insolvency-588gb-6",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+      "focus": "6",
+      "task": "Identify effect of failure to give the notice."
+    },
+    {
+      "name": "corp-insolvency-588gb-7",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+      "focus": "7",
+      "task": "Identify a relevant proceeding."
+    },
+    {
+      "name": "corp-insolvency-588h-1",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+      "focus": "1",
+      "task": "Identify the proceedings to which the defences apply."
+    },
+    {
+      "name": "corp-insolvency-588h-2",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+      "focus": "2",
+      "task": "Identify the reasonable grounds and actual solvency expectation defence."
+    },
+    {
+      "name": "corp-insolvency-588h-3",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+      "focus": "3",
+      "task": "Identify the information-provider defence."
+    },
+    {
+      "name": "corp-insolvency-588h-3a",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+      "focus": "3A",
+      "task": "Identify the disposition-related exclusion of the solvency defences."
+    },
+    {
+      "name": "corp-insolvency-588h-4",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+      "focus": "4",
+      "task": "Identify the illness or other good reason defence."
+    },
+    {
+      "name": "corp-insolvency-588h-5",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+      "focus": "5",
+      "task": "Identify the all reasonable steps defence."
+    },
+    {
+      "name": "corp-insolvency-588h-6",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:0da556fc1cb28ab14b37c324f9bff62156462ee5adbb5e1b9d064ed3011e68d3",
+      "focus": "6",
+      "task": "Identify the considerations for reasonable steps and scope limit."
+    }
+  ]
+}

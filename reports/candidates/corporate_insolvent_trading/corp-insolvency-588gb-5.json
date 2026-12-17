@@ -1,0 +1,148 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:05:57.851589+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "588GB",
+  "provision_key": "v3:f0f60d690c0e87b6aebd4542075243d5aac2fc4f04d6d3d8d61b30cbe2b83ff2",
+  "locator": "Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc.",
+  "extractor_version": 5,
+  "provision_sha256": "6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd",
+  "focus": "5",
+  "focus_span": {
+    "start": 2439,
+    "end": 3197,
+    "sha256": "15f432a38e67f19b6250b7e86eb01736bc1e03e18ab5dc115cd7764e15b8c452"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify notice of the effect of this section and exceptions.",
+  "usage": {
+    "elapsed_ms": 3600.21,
+    "prompt_sha256": "20fcb1fe033b8a43053c1fbf9027fbc4c34589ab5f90e9fd5750f51f4b7bda6f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 602,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 266,
+    "load_duration_ns": 131951513
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3600.21,
+        "prompt_sha256": "20fcb1fe033b8a43053c1fbf9027fbc4c34589ab5f90e9fd5750f51f4b7bda6f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 602,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 266,
+        "load_duration_ns": 131951513
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "notice_of_effect",
+    "meaning": "true means the entity must set out the effect of this section in the required notice as specified in subsection (5) for the relevant notice, order, subsection or warrant",
+    "inputs": [
+      "notice_given",
+      "order_received",
+      "warrant_received",
+      "exception_applies"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "order_received",
+          "value": true
+        },
+        {
+          "input": "warrant_received",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "exception_applies",
+          "value": true
+        },
+        {
+          "input": "notice_given",
+          "value": false
+        },
+        {
+          "input": "order_received",
+          "value": false
+        },
+        {
+          "input": "warrant_received",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "does not model the content of the notice or the specific effect of the section",
+      "does not model the exact legal consequences of failing to provide the notice",
+      "does not model the determination of what constitutes a valid notice"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "order_received"
+          },
+          {
+            "var": "warrant_received"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "exception_applies"
+          },
+          {
+            "not": {
+              "var": "notice_given"
+            }
+          },
+          {
+            "not": {
+              "var": "order_received"
+            }
+          },
+          {
+            "not": {
+              "var": "warrant_received"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2439,
+    "end": 3196,
+    "sha256": "a9fa1ed33957c307a35495556fedf614c595ba56c0fcde6637c46b9d769b3905"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

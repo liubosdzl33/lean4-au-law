@@ -10686,6 +10686,879 @@ theorem corp_books_admin_administration_definition_rejecting_assignment :
 def corp_books_admin_penalty_units : Nat := 30
 theorem corp_books_admin_penalty_units_equals_30 : corp_books_admin_penalty_units = 30 := rfl
 
+/- Reviewed on 2026-12-18. The civil duty scope includes the director, debt, insolvency, reasonable suspicion grounds and commencement conditions.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f. -/
+def corp_insolvent_scope (directorAtDebtTime debtIncurred insolventAtOrByDebt reasonableGroundsSuspect afterCommencement : Bool) : Bool :=
+  (directorAtDebtTime && debtIncurred && insolventAtOrByDebt && reasonableGroundsSuspect && afterCommencement)
+theorem corp_insolvent_scope_satisfying_assignment :
+    corp_insolvent_scope true true true true true = true := rfl
+theorem corp_insolvent_scope_depends_on_directorAtDebtTime :
+    (corp_insolvent_scope false true true true true = false) ∧
+      corp_insolvent_scope true true true true true = true := by constructor <;> rfl
+theorem corp_insolvent_scope_depends_on_debtIncurred :
+    (corp_insolvent_scope true false true true true = false) ∧
+      corp_insolvent_scope true true true true true = true := by constructor <;> rfl
+theorem corp_insolvent_scope_depends_on_insolventAtOrByDebt :
+    (corp_insolvent_scope true true false true true = false) ∧
+      corp_insolvent_scope true true true true true = true := by constructor <;> rfl
+theorem corp_insolvent_scope_depends_on_reasonableGroundsSuspect :
+    (corp_insolvent_scope true true true false true = false) ∧
+      corp_insolvent_scope true true true true true = true := by constructor <;> rfl
+theorem corp_insolvent_scope_depends_on_afterCommencement :
+    (corp_insolvent_scope true true true true false = false) ∧
+      corp_insolvent_scope true true true true true = true := by constructor <;> rfl
+theorem corp_insolvent_scope_rejecting_assignment :
+    corp_insolvent_scope false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For a dividend, the time is declaration if the constitution provides for it, otherwise payment.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f. -/
+def corp_insolvent_dividend_debt (payingDividend constitutionProvidesDeclaration declared paid : Bool) : Bool :=
+  (payingDividend && ((constitutionProvidesDeclaration && declared) || ((!constitutionProvidesDeclaration) && paid)))
+theorem corp_insolvent_dividend_debt_satisfying_assignment :
+    corp_insolvent_dividend_debt true false false true = true := rfl
+theorem corp_insolvent_dividend_debt_depends_on_payingDividend :
+    (corp_insolvent_dividend_debt false false false true = false) ∧
+      corp_insolvent_dividend_debt true false false true = true := by constructor <;> rfl
+theorem corp_insolvent_dividend_debt_depends_on_constitutionProvidesDeclaration :
+    (corp_insolvent_dividend_debt true false false true = true) ∧
+      corp_insolvent_dividend_debt true true false true = false := by constructor <;> rfl
+theorem corp_insolvent_dividend_debt_depends_on_declared :
+    (corp_insolvent_dividend_debt true true false false = false) ∧
+      corp_insolvent_dividend_debt true true true false = true := by constructor <;> rfl
+theorem corp_insolvent_dividend_debt_depends_on_paid :
+    (corp_insolvent_dividend_debt true false false false = false) ∧
+      corp_insolvent_dividend_debt true false false true = true := by constructor <;> rfl
+theorem corp_insolvent_dividend_debt_rejecting_assignment :
+    corp_insolvent_dividend_debt false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A covered capital reduction incurs the debt when it takes effect, excluding cancellation only for no consideration.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f. -/
+def corp_insolvent_reduction_debt (coveredCapitalReduction cancellationOnlyNoConsideration reductionEffective : Bool) : Bool :=
+  (coveredCapitalReduction && (!cancellationOnlyNoConsideration) && reductionEffective)
+theorem corp_insolvent_reduction_debt_satisfying_assignment :
+    corp_insolvent_reduction_debt true false true = true := rfl
+theorem corp_insolvent_reduction_debt_depends_on_coveredCapitalReduction :
+    (corp_insolvent_reduction_debt false false true = false) ∧
+      corp_insolvent_reduction_debt true false true = true := by constructor <;> rfl
+theorem corp_insolvent_reduction_debt_depends_on_cancellationOnlyNoConsideration :
+    (corp_insolvent_reduction_debt true false true = true) ∧
+      corp_insolvent_reduction_debt true true true = false := by constructor <;> rfl
+theorem corp_insolvent_reduction_debt_depends_on_reductionEffective :
+    (corp_insolvent_reduction_debt true false false = false) ∧
+      corp_insolvent_reduction_debt true false true = true := by constructor <;> rfl
+theorem corp_insolvent_reduction_debt_rejecting_assignment :
+    corp_insolvent_reduction_debt false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A buy-back incurs the debt when its agreement is entered into.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f. -/
+def corp_insolvent_buyback_debt (buyback agreementEntered : Bool) : Bool :=
+  (buyback && agreementEntered)
+theorem corp_insolvent_buyback_debt_satisfying_assignment :
+    corp_insolvent_buyback_debt true true = true := rfl
+theorem corp_insolvent_buyback_debt_depends_on_buyback :
+    (corp_insolvent_buyback_debt false true = false) ∧
+      corp_insolvent_buyback_debt true true = true := by constructor <;> rfl
+theorem corp_insolvent_buyback_debt_depends_on_agreementEntered :
+    (corp_insolvent_buyback_debt true false = false) ∧
+      corp_insolvent_buyback_debt true true = true := by constructor <;> rfl
+theorem corp_insolvent_buyback_debt_rejecting_assignment :
+    corp_insolvent_buyback_debt false false = false := rfl
+
+/- Reviewed on 2026-12-18. An option-redeemable preference share incurs the debt when the option is exercised.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f. -/
+def corp_insolvent_option_redemption_debt (optionRedeemablePreferenceShares optionExercised : Bool) : Bool :=
+  (optionRedeemablePreferenceShares && optionExercised)
+theorem corp_insolvent_option_redemption_debt_satisfying_assignment :
+    corp_insolvent_option_redemption_debt true true = true := rfl
+theorem corp_insolvent_option_redemption_debt_depends_on_optionRedeemablePreferenceShares :
+    (corp_insolvent_option_redemption_debt false true = false) ∧
+      corp_insolvent_option_redemption_debt true true = true := by constructor <;> rfl
+theorem corp_insolvent_option_redemption_debt_depends_on_optionExercised :
+    (corp_insolvent_option_redemption_debt true false = false) ∧
+      corp_insolvent_option_redemption_debt true true = true := by constructor <;> rfl
+theorem corp_insolvent_option_redemption_debt_rejecting_assignment :
+    corp_insolvent_option_redemption_debt false false = false := rfl
+
+/- Reviewed on 2026-12-18. Preference shares redeemable otherwise than at the company’s option incur the debt on issue.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f. -/
+def corp_insolvent_issue_redemption_debt (otherwiseRedeemablePreferenceShares sharesIssued : Bool) : Bool :=
+  (otherwiseRedeemablePreferenceShares && sharesIssued)
+theorem corp_insolvent_issue_redemption_debt_satisfying_assignment :
+    corp_insolvent_issue_redemption_debt true true = true := rfl
+theorem corp_insolvent_issue_redemption_debt_depends_on_otherwiseRedeemablePreferenceShares :
+    (corp_insolvent_issue_redemption_debt false true = false) ∧
+      corp_insolvent_issue_redemption_debt true true = true := by constructor <;> rfl
+theorem corp_insolvent_issue_redemption_debt_depends_on_sharesIssued :
+    (corp_insolvent_issue_redemption_debt true false = false) ∧
+      corp_insolvent_issue_redemption_debt true true = true := by constructor <;> rfl
+theorem corp_insolvent_issue_redemption_debt_rejecting_assignment :
+    corp_insolvent_issue_redemption_debt false false = false := rfl
+
+/- Reviewed on 2026-12-18. Financial assistance incurs the debt at agreement, or at provision if no agreement exists.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f. -/
+def corp_insolvent_assistance_debt (assistanceToAcquireOwnOrHoldingShares agreementExists agreementEntered assistanceProvided : Bool) : Bool :=
+  (assistanceToAcquireOwnOrHoldingShares && ((agreementExists && agreementEntered) || ((!agreementExists) && assistanceProvided)))
+theorem corp_insolvent_assistance_debt_satisfying_assignment :
+    corp_insolvent_assistance_debt true false false true = true := rfl
+theorem corp_insolvent_assistance_debt_depends_on_assistanceToAcquireOwnOrHoldingShares :
+    (corp_insolvent_assistance_debt false false false true = false) ∧
+      corp_insolvent_assistance_debt true false false true = true := by constructor <;> rfl
+theorem corp_insolvent_assistance_debt_depends_on_agreementExists :
+    (corp_insolvent_assistance_debt true false false true = true) ∧
+      corp_insolvent_assistance_debt true true false true = false := by constructor <;> rfl
+theorem corp_insolvent_assistance_debt_depends_on_agreementEntered :
+    (corp_insolvent_assistance_debt true true false false = false) ∧
+      corp_insolvent_assistance_debt true true true false = true := by constructor <;> rfl
+theorem corp_insolvent_assistance_debt_depends_on_assistanceProvided :
+    (corp_insolvent_assistance_debt true false false false = false) ∧
+      corp_insolvent_assistance_debt true false false true = true := by constructor <;> rfl
+theorem corp_insolvent_assistance_debt_rejecting_assignment :
+    corp_insolvent_assistance_debt false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An uncommercial transaction incurs the debt on entry unless ordered by a court or directed by a prescribed agency.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f. -/
+def corp_insolvent_uncommercial_debt (uncommercialTransaction courtOrders agencyDirects transactionEntered : Bool) : Bool :=
+  (uncommercialTransaction && (!courtOrders) && (!agencyDirects) && transactionEntered)
+theorem corp_insolvent_uncommercial_debt_satisfying_assignment :
+    corp_insolvent_uncommercial_debt true false false true = true := rfl
+theorem corp_insolvent_uncommercial_debt_depends_on_uncommercialTransaction :
+    (corp_insolvent_uncommercial_debt false false false true = false) ∧
+      corp_insolvent_uncommercial_debt true false false true = true := by constructor <;> rfl
+theorem corp_insolvent_uncommercial_debt_depends_on_courtOrders :
+    (corp_insolvent_uncommercial_debt true false false true = true) ∧
+      corp_insolvent_uncommercial_debt true true false true = false := by constructor <;> rfl
+theorem corp_insolvent_uncommercial_debt_depends_on_agencyDirects :
+    (corp_insolvent_uncommercial_debt true false false true = true) ∧
+      corp_insolvent_uncommercial_debt true false true true = false := by constructor <;> rfl
+theorem corp_insolvent_uncommercial_debt_depends_on_transactionEntered :
+    (corp_insolvent_uncommercial_debt true false false false = false) ∧
+      corp_insolvent_uncommercial_debt true false false true = true := by constructor <;> rfl
+theorem corp_insolvent_uncommercial_debt_rejecting_assignment :
+    corp_insolvent_uncommercial_debt false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Civil contravention requires failure to prevent and actual or reasonable director awareness of the grounds.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f. -/
+def corp_insolvent_civil (scope failedToPrevent actuallyAwareOfGrounds reasonableDirectorAwareOfGrounds : Bool) : Bool :=
+  (scope && failedToPrevent && (actuallyAwareOfGrounds || reasonableDirectorAwareOfGrounds))
+theorem corp_insolvent_civil_satisfying_assignment :
+    corp_insolvent_civil true true false true = true := rfl
+theorem corp_insolvent_civil_depends_on_scope :
+    (corp_insolvent_civil false true false true = false) ∧
+      corp_insolvent_civil true true false true = true := by constructor <;> rfl
+theorem corp_insolvent_civil_depends_on_failedToPrevent :
+    (corp_insolvent_civil true false false true = false) ∧
+      corp_insolvent_civil true true false true = true := by constructor <;> rfl
+theorem corp_insolvent_civil_depends_on_actuallyAwareOfGrounds :
+    (corp_insolvent_civil true true false false = false) ∧
+      corp_insolvent_civil true true true false = true := by constructor <;> rfl
+theorem corp_insolvent_civil_depends_on_reasonableDirectorAwareOfGrounds :
+    (corp_insolvent_civil true true false false = false) ∧
+      corp_insolvent_civil true true false true = true := by constructor <;> rfl
+theorem corp_insolvent_civil_rejecting_assignment :
+    corp_insolvent_civil false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The offence has its own debt, director, insolvency, actual suspicion and dishonesty elements.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f. -/
+def corp_insolvent_criminal (debtIncurred directorAtDebtTime insolventAtOrByDebt actuallySuspectedInsolvency dishonestFailureToPrevent : Bool) : Bool :=
+  (debtIncurred && directorAtDebtTime && insolventAtOrByDebt && actuallySuspectedInsolvency && dishonestFailureToPrevent)
+theorem corp_insolvent_criminal_satisfying_assignment :
+    corp_insolvent_criminal true true true true true = true := rfl
+theorem corp_insolvent_criminal_depends_on_debtIncurred :
+    (corp_insolvent_criminal false true true true true = false) ∧
+      corp_insolvent_criminal true true true true true = true := by constructor <;> rfl
+theorem corp_insolvent_criminal_depends_on_directorAtDebtTime :
+    (corp_insolvent_criminal true false true true true = false) ∧
+      corp_insolvent_criminal true true true true true = true := by constructor <;> rfl
+theorem corp_insolvent_criminal_depends_on_insolventAtOrByDebt :
+    (corp_insolvent_criminal true true false true true = false) ∧
+      corp_insolvent_criminal true true true true true = true := by constructor <;> rfl
+theorem corp_insolvent_criminal_depends_on_actuallySuspectedInsolvency :
+    (corp_insolvent_criminal true true true false true = false) ∧
+      corp_insolvent_criminal true true true true true = true := by constructor <;> rfl
+theorem corp_insolvent_criminal_depends_on_dishonestFailureToPrevent :
+    (corp_insolvent_criminal true true true true false = false) ∧
+      corp_insolvent_criminal true true true true true = true := by constructor <;> rfl
+theorem corp_insolvent_criminal_rejecting_assignment :
+    corp_insolvent_criminal false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Absolute liability applies to the debt-incurring element of an offence under subsection 3.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f. -/
+def corp_insolvent_absolute_debt (offenceUnderSubsection3 debtElement : Bool) : Bool :=
+  (offenceUnderSubsection3 && debtElement)
+theorem corp_insolvent_absolute_debt_satisfying_assignment :
+    corp_insolvent_absolute_debt true true = true := rfl
+theorem corp_insolvent_absolute_debt_depends_on_offenceUnderSubsection3 :
+    (corp_insolvent_absolute_debt false true = false) ∧
+      corp_insolvent_absolute_debt true true = true := by constructor <;> rfl
+theorem corp_insolvent_absolute_debt_depends_on_debtElement :
+    (corp_insolvent_absolute_debt true false = false) ∧
+      corp_insolvent_absolute_debt true true = true := by constructor <;> rfl
+theorem corp_insolvent_absolute_debt_rejecting_assignment :
+    corp_insolvent_absolute_debt false false = false := rfl
+
+/- Reviewed on 2026-12-18. Strict liability applies to the director and insolvency elements of the offence.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (3B).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f. -/
+def corp_insolvent_strict_director_insolvency (offenceUnderSubsection3 directorElement insolvencyElement : Bool) : Bool :=
+  (offenceUnderSubsection3 && (directorElement || insolvencyElement))
+theorem corp_insolvent_strict_director_insolvency_satisfying_assignment :
+    corp_insolvent_strict_director_insolvency true false true = true := rfl
+theorem corp_insolvent_strict_director_insolvency_depends_on_offenceUnderSubsection3 :
+    (corp_insolvent_strict_director_insolvency false false true = false) ∧
+      corp_insolvent_strict_director_insolvency true false true = true := by constructor <;> rfl
+theorem corp_insolvent_strict_director_insolvency_depends_on_directorElement :
+    (corp_insolvent_strict_director_insolvency true false false = false) ∧
+      corp_insolvent_strict_director_insolvency true true false = true := by constructor <;> rfl
+theorem corp_insolvent_strict_director_insolvency_depends_on_insolvencyElement :
+    (corp_insolvent_strict_director_insolvency true false false = false) ∧
+      corp_insolvent_strict_director_insolvency true false true = true := by constructor <;> rfl
+theorem corp_insolvent_strict_director_insolvency_rejecting_assignment :
+    corp_insolvent_strict_director_insolvency false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Division 4 is additional to, and does not derogate from, Part 9.4B.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision A — Director’s duty to prevent insolvent trading / section 588G Director’s duty to prevent insolvent trading by company / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 51ad729a0788fc97295cda4bdc8623a015c5e370bdca97cb69d4dad70eaff41f. -/
+def corp_insolvent_other_provisions (contraventionOfSection : Bool) : Bool :=
+  contraventionOfSection
+theorem corp_insolvent_other_provisions_satisfying_assignment :
+    corp_insolvent_other_provisions true = true := rfl
+theorem corp_insolvent_other_provisions_depends_on_contraventionOfSection :
+    (corp_insolvent_other_provisions false = false) ∧
+      corp_insolvent_other_provisions true = true := by constructor <;> rfl
+theorem corp_insolvent_other_provisions_rejecting_assignment :
+    corp_insolvent_other_provisions false = false := rfl
+
+/- Reviewed on 2026-12-18. The course must be developed after suspicion starts and be reasonably likely to improve the outcome against immediate administration or liquidation.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0. -/
+def corp_insolvent_better_course (startedAfterSuspicion developingCourse reasonablyLikelyBetter : Bool) : Bool :=
+  (startedAfterSuspicion && developingCourse && reasonablyLikelyBetter)
+theorem corp_insolvent_better_course_satisfying_assignment :
+    corp_insolvent_better_course true true true = true := rfl
+theorem corp_insolvent_better_course_depends_on_startedAfterSuspicion :
+    (corp_insolvent_better_course false true true = false) ∧
+      corp_insolvent_better_course true true true = true := by constructor <;> rfl
+theorem corp_insolvent_better_course_depends_on_developingCourse :
+    (corp_insolvent_better_course true false true = false) ∧
+      corp_insolvent_better_course true true true = true := by constructor <;> rfl
+theorem corp_insolvent_better_course_depends_on_reasonablyLikelyBetter :
+    (corp_insolvent_better_course true true false = false) ∧
+      corp_insolvent_better_course true true true = true := by constructor <;> rfl
+theorem corp_insolvent_better_course_rejecting_assignment :
+    corp_insolvent_better_course false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The debt or disposition must be connected with the course or in the ordinary course of business.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0. -/
+def corp_insolvent_connection (directOrIndirectConnection ordinaryCourse : Bool) : Bool :=
+  (directOrIndirectConnection || ordinaryCourse)
+theorem corp_insolvent_connection_satisfying_assignment :
+    corp_insolvent_connection false true = true := rfl
+theorem corp_insolvent_connection_depends_on_directOrIndirectConnection :
+    (corp_insolvent_connection false false = false) ∧
+      corp_insolvent_connection true false = true := by constructor <;> rfl
+theorem corp_insolvent_connection_depends_on_ordinaryCourse :
+    (corp_insolvent_connection false false = false) ∧
+      corp_insolvent_connection false true = true := by constructor <;> rfl
+theorem corp_insolvent_connection_rejecting_assignment :
+    corp_insolvent_connection false false = false := rfl
+
+/- Reviewed on 2026-12-18. The debt or disposition must occur during the statutory period ending at the earliest applicable event.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0. -/
+def corp_insolvent_period (atOrAfterStart beforeEarliestEnd : Bool) : Bool :=
+  (atOrAfterStart && beforeEarliestEnd)
+theorem corp_insolvent_period_satisfying_assignment :
+    corp_insolvent_period true true = true := rfl
+theorem corp_insolvent_period_depends_on_atOrAfterStart :
+    (corp_insolvent_period false true = false) ∧
+      corp_insolvent_period true true = true := by constructor <;> rfl
+theorem corp_insolvent_period_depends_on_beforeEarliestEnd :
+    (corp_insolvent_period true false = false) ∧
+      corp_insolvent_period true true = true := by constructor <;> rfl
+theorem corp_insolvent_period_rejecting_assignment :
+    corp_insolvent_period false false = false := rfl
+
+/- Reviewed on 2026-12-18. The listed events can end the safe-harbour period.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0. -/
+def corp_insolvent_end_event (reasonablePeriodExpiredWithoutTaking ceasedTaking ceasedLikelyBetter administratorOrLiquidatorAppointed : Bool) : Bool :=
+  (reasonablePeriodExpiredWithoutTaking || ceasedTaking || ceasedLikelyBetter || administratorOrLiquidatorAppointed)
+theorem corp_insolvent_end_event_satisfying_assignment :
+    corp_insolvent_end_event false false false true = true := rfl
+theorem corp_insolvent_end_event_depends_on_reasonablePeriodExpiredWithoutTaking :
+    (corp_insolvent_end_event false false false false = false) ∧
+      corp_insolvent_end_event true false false false = true := by constructor <;> rfl
+theorem corp_insolvent_end_event_depends_on_ceasedTaking :
+    (corp_insolvent_end_event false false false false = false) ∧
+      corp_insolvent_end_event false true false false = true := by constructor <;> rfl
+theorem corp_insolvent_end_event_depends_on_ceasedLikelyBetter :
+    (corp_insolvent_end_event false false false false = false) ∧
+      corp_insolvent_end_event false false true false = true := by constructor <;> rfl
+theorem corp_insolvent_end_event_depends_on_administratorOrLiquidatorAppointed :
+    (corp_insolvent_end_event false false false false = false) ∧
+      corp_insolvent_end_event false false false true = true := by constructor <;> rfl
+theorem corp_insolvent_end_event_rejecting_assignment :
+    corp_insolvent_end_event false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The listed matters may inform the better-outcome assessment without being exhaustive or conclusive.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0. -/
+def corp_insolvent_better_factors (properlyInforming preventingMisconduct maintainingRecords qualifiedAdviceWithInformation restructuringPlan : Bool) : Bool :=
+  (properlyInforming || preventingMisconduct || maintainingRecords || qualifiedAdviceWithInformation || restructuringPlan)
+theorem corp_insolvent_better_factors_satisfying_assignment :
+    corp_insolvent_better_factors false false false false true = true := rfl
+theorem corp_insolvent_better_factors_depends_on_properlyInforming :
+    (corp_insolvent_better_factors false false false false false = false) ∧
+      corp_insolvent_better_factors true false false false false = true := by constructor <;> rfl
+theorem corp_insolvent_better_factors_depends_on_preventingMisconduct :
+    (corp_insolvent_better_factors false false false false false = false) ∧
+      corp_insolvent_better_factors false true false false false = true := by constructor <;> rfl
+theorem corp_insolvent_better_factors_depends_on_maintainingRecords :
+    (corp_insolvent_better_factors false false false false false = false) ∧
+      corp_insolvent_better_factors false false true false false = true := by constructor <;> rfl
+theorem corp_insolvent_better_factors_depends_on_qualifiedAdviceWithInformation :
+    (corp_insolvent_better_factors false false false false false = false) ∧
+      corp_insolvent_better_factors false false false true false = true := by constructor <;> rfl
+theorem corp_insolvent_better_factors_depends_on_restructuringPlan :
+    (corp_insolvent_better_factors false false false false false = false) ∧
+      corp_insolvent_better_factors false false false false true = true := by constructor <;> rfl
+theorem corp_insolvent_better_factors_rejecting_assignment :
+    corp_insolvent_better_factors false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The person relying on subsection 1 bears an evidential burden in the specified proceedings.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0. -/
+def corp_insolvent_evidential_burden (personSeeksToRely relevantProceeding : Bool) : Bool :=
+  (personSeeksToRely && relevantProceeding)
+theorem corp_insolvent_evidential_burden_satisfying_assignment :
+    corp_insolvent_evidential_burden true true = true := rfl
+theorem corp_insolvent_evidential_burden_depends_on_personSeeksToRely :
+    (corp_insolvent_evidential_burden false true = false) ∧
+      corp_insolvent_evidential_burden true true = true := by constructor <;> rfl
+theorem corp_insolvent_evidential_burden_depends_on_relevantProceeding :
+    (corp_insolvent_evidential_burden true false = false) ∧
+      corp_insolvent_evidential_burden true true = true := by constructor <;> rfl
+theorem corp_insolvent_evidential_burden_rejecting_assignment :
+    corp_insolvent_evidential_burden false false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified compliance failures exclude subsection 1 unless a subsection 6 order applies.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0. -/
+def corp_insolvent_compliance_failure (failingAtEvent employeeEntitlements taxDocuments lessThanSubstantial repeatedWithin12Months orderInForce : Bool) : Bool :=
+  (failingAtEvent && (employeeEntitlements || taxDocuments) && (lessThanSubstantial || repeatedWithin12Months) && (!orderInForce))
+theorem corp_insolvent_compliance_failure_satisfying_assignment :
+    corp_insolvent_compliance_failure true false true false true false = true := rfl
+theorem corp_insolvent_compliance_failure_depends_on_failingAtEvent :
+    (corp_insolvent_compliance_failure false false true false true false = false) ∧
+      corp_insolvent_compliance_failure true false true false true false = true := by constructor <;> rfl
+theorem corp_insolvent_compliance_failure_depends_on_employeeEntitlements :
+    (corp_insolvent_compliance_failure true false false false true false = false) ∧
+      corp_insolvent_compliance_failure true true false false true false = true := by constructor <;> rfl
+theorem corp_insolvent_compliance_failure_depends_on_taxDocuments :
+    (corp_insolvent_compliance_failure true false false false true false = false) ∧
+      corp_insolvent_compliance_failure true false true false true false = true := by constructor <;> rfl
+theorem corp_insolvent_compliance_failure_depends_on_lessThanSubstantial :
+    (corp_insolvent_compliance_failure true false true false false false = false) ∧
+      corp_insolvent_compliance_failure true false true true false false = true := by constructor <;> rfl
+theorem corp_insolvent_compliance_failure_depends_on_repeatedWithin12Months :
+    (corp_insolvent_compliance_failure true false true false false false = false) ∧
+      corp_insolvent_compliance_failure true false true false true false = true := by constructor <;> rfl
+theorem corp_insolvent_compliance_failure_depends_on_orderInForce :
+    (corp_insolvent_compliance_failure true false true false true false = true) ∧
+      corp_insolvent_compliance_failure true false true false true true = false := by constructor <;> rfl
+theorem corp_insolvent_compliance_failure_rejecting_assignment :
+    corp_insolvent_compliance_failure false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Specified later failures cause subsection 1 to be taken never to have applied unless an order applies.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0. -/
+def corp_insolvent_retrospective_failure (failureAfterEvent specifiedProvision lessThanSubstantial orderInForce : Bool) : Bool :=
+  (failureAfterEvent && specifiedProvision && lessThanSubstantial && (!orderInForce))
+theorem corp_insolvent_retrospective_failure_satisfying_assignment :
+    corp_insolvent_retrospective_failure true true true false = true := rfl
+theorem corp_insolvent_retrospective_failure_depends_on_failureAfterEvent :
+    (corp_insolvent_retrospective_failure false true true false = false) ∧
+      corp_insolvent_retrospective_failure true true true false = true := by constructor <;> rfl
+theorem corp_insolvent_retrospective_failure_depends_on_specifiedProvision :
+    (corp_insolvent_retrospective_failure true false true false = false) ∧
+      corp_insolvent_retrospective_failure true true true false = true := by constructor <;> rfl
+theorem corp_insolvent_retrospective_failure_depends_on_lessThanSubstantial :
+    (corp_insolvent_retrospective_failure true true false false = false) ∧
+      corp_insolvent_retrospective_failure true true true false = true := by constructor <;> rfl
+theorem corp_insolvent_retrospective_failure_depends_on_orderInForce :
+    (corp_insolvent_retrospective_failure true true true false = true) ∧
+      corp_insolvent_retrospective_failure true true true true = false := by constructor <;> rfl
+theorem corp_insolvent_retrospective_failure_rejecting_assignment :
+    corp_insolvent_retrospective_failure false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Court may order the compliance exclusion not to apply on application and the stated grounds.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0. -/
+def corp_insolvent_order_available (personApplied exceptionalCircumstances interestsOfJustice : Bool) : Bool :=
+  (personApplied && (exceptionalCircumstances || interestsOfJustice))
+theorem corp_insolvent_order_available_satisfying_assignment :
+    corp_insolvent_order_available true false true = true := rfl
+theorem corp_insolvent_order_available_depends_on_personApplied :
+    (corp_insolvent_order_available false false true = false) ∧
+      corp_insolvent_order_available true false true = true := by constructor <;> rfl
+theorem corp_insolvent_order_available_depends_on_exceptionalCircumstances :
+    (corp_insolvent_order_available true false false = false) ∧
+      corp_insolvent_order_available true true false = true := by constructor <;> rfl
+theorem corp_insolvent_order_available_depends_on_interestsOfJustice :
+    (corp_insolvent_order_available true false false = false) ∧
+      corp_insolvent_order_available true false true = true := by constructor <;> rfl
+theorem corp_insolvent_order_available_rejecting_assignment :
+    corp_insolvent_order_available false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An operative order can disapply subsection 4 or 5 for the specified person and failures.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GA Safe harbour—taking course of action reasonably likely to lead to a better outcome for the company / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 32e474bb82e85ae724988c5f83962d6b29deebf9db45121a3b19afa31d1bd8a0. -/
+def corp_insolvent_order_effect (orderInForce orderAppliesToPersonAndFailure : Bool) : Bool :=
+  (orderInForce && orderAppliesToPersonAndFailure)
+theorem corp_insolvent_order_effect_satisfying_assignment :
+    corp_insolvent_order_effect true true = true := rfl
+theorem corp_insolvent_order_effect_depends_on_orderInForce :
+    (corp_insolvent_order_effect false true = false) ∧
+      corp_insolvent_order_effect true true = true := by constructor <;> rfl
+theorem corp_insolvent_order_effect_depends_on_orderAppliesToPersonAndFailure :
+    (corp_insolvent_order_effect true false = false) ∧
+      corp_insolvent_order_effect true true = true := by constructor <;> rfl
+theorem corp_insolvent_order_effect_rejecting_assignment :
+    corp_insolvent_order_effect false false = false := rfl
+
+/- Reviewed on 2026-12-18. Failure under a specified requirement or the specified warrant triggers the books rule.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd. -/
+def corp_insolvent_books_trigger (failedToPermitOrDeliver qualifyingBooksRequirement warrantIssuedForConcealmentDestructionRemovalOrImminence : Bool) : Bool :=
+  ((failedToPermitOrDeliver && qualifyingBooksRequirement) || warrantIssuedForConcealmentDestructionRemovalOrImminence)
+theorem corp_insolvent_books_trigger_satisfying_assignment :
+    corp_insolvent_books_trigger false false true = true := rfl
+theorem corp_insolvent_books_trigger_depends_on_failedToPermitOrDeliver :
+    (corp_insolvent_books_trigger false true false = false) ∧
+      corp_insolvent_books_trigger true true false = true := by constructor <;> rfl
+theorem corp_insolvent_books_trigger_depends_on_qualifyingBooksRequirement :
+    (corp_insolvent_books_trigger true false false = false) ∧
+      corp_insolvent_books_trigger true true false = true := by constructor <;> rfl
+theorem corp_insolvent_books_trigger_depends_on_warrantIssuedForConcealmentDestructionRemovalOrImminence :
+    (corp_insolvent_books_trigger false false false = false) ∧
+      corp_insolvent_books_trigger false false true = true := by constructor <;> rfl
+theorem corp_insolvent_books_trigger_rejecting_assignment :
+    corp_insolvent_books_trigger false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Books and secondary evidence are inadmissible for the person in a relevant proceeding, subject to subsection 3.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd. -/
+def corp_insolvent_books_excluded (booksTrigger relevantProceeding exception : Bool) : Bool :=
+  (booksTrigger && relevantProceeding && (!exception))
+theorem corp_insolvent_books_excluded_satisfying_assignment :
+    corp_insolvent_books_excluded true true false = true := rfl
+theorem corp_insolvent_books_excluded_depends_on_booksTrigger :
+    (corp_insolvent_books_excluded false true false = false) ∧
+      corp_insolvent_books_excluded true true false = true := by constructor <;> rfl
+theorem corp_insolvent_books_excluded_depends_on_relevantProceeding :
+    (corp_insolvent_books_excluded true false false = false) ∧
+      corp_insolvent_books_excluded true true false = true := by constructor <;> rfl
+theorem corp_insolvent_books_excluded_depends_on_exception :
+    (corp_insolvent_books_excluded true true false = true) ∧
+      corp_insolvent_books_excluded true true true = false := by constructor <;> rfl
+theorem corp_insolvent_books_excluded_rejecting_assignment :
+    corp_insolvent_books_excluded false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Failure to give company information under a specified requirement triggers subsection 2.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd. -/
+def corp_insolvent_information_trigger (failedToGiveInformation qualifyingInformationRequirement : Bool) : Bool :=
+  (failedToGiveInformation && qualifyingInformationRequirement)
+theorem corp_insolvent_information_trigger_satisfying_assignment :
+    corp_insolvent_information_trigger true true = true := rfl
+theorem corp_insolvent_information_trigger_depends_on_failedToGiveInformation :
+    (corp_insolvent_information_trigger false true = false) ∧
+      corp_insolvent_information_trigger true true = true := by constructor <;> rfl
+theorem corp_insolvent_information_trigger_depends_on_qualifyingInformationRequirement :
+    (corp_insolvent_information_trigger true false = false) ∧
+      corp_insolvent_information_trigger true true = true := by constructor <;> rfl
+theorem corp_insolvent_information_trigger_rejecting_assignment :
+    corp_insolvent_information_trigger false false = false := rfl
+
+/- Reviewed on 2026-12-18. The information is inadmissible for the person in a relevant proceeding, subject to subsection 3.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd. -/
+def corp_insolvent_information_excluded (informationTrigger relevantProceeding exception : Bool) : Bool :=
+  (informationTrigger && relevantProceeding && (!exception))
+theorem corp_insolvent_information_excluded_satisfying_assignment :
+    corp_insolvent_information_excluded true true false = true := rfl
+theorem corp_insolvent_information_excluded_depends_on_informationTrigger :
+    (corp_insolvent_information_excluded false true false = false) ∧
+      corp_insolvent_information_excluded true true false = true := by constructor <;> rfl
+theorem corp_insolvent_information_excluded_depends_on_relevantProceeding :
+    (corp_insolvent_information_excluded true false false = false) ∧
+      corp_insolvent_information_excluded true true false = true := by constructor <;> rfl
+theorem corp_insolvent_information_excluded_depends_on_exception :
+    (corp_insolvent_information_excluded true true false = true) ∧
+      corp_insolvent_information_excluded true true true = false := by constructor <;> rfl
+theorem corp_insolvent_information_excluded_rejecting_assignment :
+    corp_insolvent_information_excluded false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The person may prove both lack of possession at the relevant time and no reasonable means to obtain the material.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd. -/
+def corp_insolvent_no_possession (provedNoPossessionAtRelevantTime noReasonableStepsToObtain : Bool) : Bool :=
+  (provedNoPossessionAtRelevantTime && noReasonableStepsToObtain)
+theorem corp_insolvent_no_possession_satisfying_assignment :
+    corp_insolvent_no_possession true true = true := rfl
+theorem corp_insolvent_no_possession_depends_on_provedNoPossessionAtRelevantTime :
+    (corp_insolvent_no_possession false true = false) ∧
+      corp_insolvent_no_possession true true = true := by constructor <;> rfl
+theorem corp_insolvent_no_possession_depends_on_noReasonableStepsToObtain :
+    (corp_insolvent_no_possession true false = false) ∧
+      corp_insolvent_no_possession true true = true := by constructor <;> rfl
+theorem corp_insolvent_no_possession_rejecting_assignment :
+    corp_insolvent_no_possession false false = false := rfl
+
+/- Reviewed on 2026-12-18. Failure by each relying entity to comply with subsection 5 disapplies the exclusion for the person and material.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd. -/
+def corp_insolvent_notice_exception (eachReliantEntityFailsNoticeDuty : Bool) : Bool :=
+  eachReliantEntityFailsNoticeDuty
+theorem corp_insolvent_notice_exception_satisfying_assignment :
+    corp_insolvent_notice_exception true = true := rfl
+theorem corp_insolvent_notice_exception_depends_on_eachReliantEntityFailsNoticeDuty :
+    (corp_insolvent_notice_exception false = false) ∧
+      corp_insolvent_notice_exception true = true := by constructor <;> rfl
+theorem corp_insolvent_notice_exception_rejecting_assignment :
+    corp_insolvent_notice_exception false = false := rfl
+
+/- Reviewed on 2026-12-18. An order applying to the person and material disapplies the exclusion.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd. -/
+def corp_insolvent_order_exception (orderInForceForPersonAndMaterial : Bool) : Bool :=
+  orderInForceForPersonAndMaterial
+theorem corp_insolvent_order_exception_satisfying_assignment :
+    corp_insolvent_order_exception true = true := rfl
+theorem corp_insolvent_order_exception_depends_on_orderInForceForPersonAndMaterial :
+    (corp_insolvent_order_exception false = false) ∧
+      corp_insolvent_order_exception true = true := by constructor <;> rfl
+theorem corp_insolvent_order_exception_rejecting_assignment :
+    corp_insolvent_order_exception false = false := rfl
+
+/- Reviewed on 2026-12-18. The Court may order nonapplication on application and the specified grounds.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd. -/
+def corp_insolvent_evidence_order_available (personApplied exceptionalCircumstances interestsOfJustice : Bool) : Bool :=
+  (personApplied && (exceptionalCircumstances || interestsOfJustice))
+theorem corp_insolvent_evidence_order_available_satisfying_assignment :
+    corp_insolvent_evidence_order_available true false true = true := rfl
+theorem corp_insolvent_evidence_order_available_depends_on_personApplied :
+    (corp_insolvent_evidence_order_available false false true = false) ∧
+      corp_insolvent_evidence_order_available true false true = true := by constructor <;> rfl
+theorem corp_insolvent_evidence_order_available_depends_on_exceptionalCircumstances :
+    (corp_insolvent_evidence_order_available true false false = false) ∧
+      corp_insolvent_evidence_order_available true true false = true := by constructor <;> rfl
+theorem corp_insolvent_evidence_order_available_depends_on_interestsOfJustice :
+    (corp_insolvent_evidence_order_available true false false = false) ∧
+      corp_insolvent_evidence_order_available true false true = true := by constructor <;> rfl
+theorem corp_insolvent_evidence_order_available_rejecting_assignment :
+    corp_insolvent_evidence_order_available false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A relying entity must set out the section’s effect in the required notice, subject to the listed source exceptions.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd. -/
+def corp_insolvent_notice_required (entityRelies noticeDutyApplies exemptSource : Bool) : Bool :=
+  (entityRelies && noticeDutyApplies && (!exemptSource))
+theorem corp_insolvent_notice_required_satisfying_assignment :
+    corp_insolvent_notice_required true true false = true := rfl
+theorem corp_insolvent_notice_required_depends_on_entityRelies :
+    (corp_insolvent_notice_required false true false = false) ∧
+      corp_insolvent_notice_required true true false = true := by constructor <;> rfl
+theorem corp_insolvent_notice_required_depends_on_noticeDutyApplies :
+    (corp_insolvent_notice_required true false false = false) ∧
+      corp_insolvent_notice_required true true false = true := by constructor <;> rfl
+theorem corp_insolvent_notice_required_depends_on_exemptSource :
+    (corp_insolvent_notice_required true true false = true) ∧
+      corp_insolvent_notice_required true true true = false := by constructor <;> rfl
+theorem corp_insolvent_notice_required_rejecting_assignment :
+    corp_insolvent_notice_required false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Failure to comply with subsection 5 does not invalidate the notice, order, subsection or warrant.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd. -/
+def corp_insolvent_validity_preserved (failureToComplyWithNoticeDuty instrumentWithinSubsection5 : Bool) : Bool :=
+  (failureToComplyWithNoticeDuty && instrumentWithinSubsection5)
+theorem corp_insolvent_validity_preserved_satisfying_assignment :
+    corp_insolvent_validity_preserved true true = true := rfl
+theorem corp_insolvent_validity_preserved_depends_on_failureToComplyWithNoticeDuty :
+    (corp_insolvent_validity_preserved false true = false) ∧
+      corp_insolvent_validity_preserved true true = true := by constructor <;> rfl
+theorem corp_insolvent_validity_preserved_depends_on_instrumentWithinSubsection5 :
+    (corp_insolvent_validity_preserved true false = false) ∧
+      corp_insolvent_validity_preserved true true = true := by constructor <;> rfl
+theorem corp_insolvent_validity_preserved_rejecting_assignment :
+    corp_insolvent_validity_preserved false false = false := rfl
+
+/- Reviewed on 2026-12-18. A relevant proceeding must concern a specified contravention and involve reliance on subsection 588GA(1) or 588GAAA(1).
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588GB Information or books not admissible to support the safe harbour if failure to permit inspection etc. / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6f1f53acf6cfa15c2f381dc0e43e3e4ecb2febbc0378812cba275888ad9ae7cd. -/
+def corp_insolvent_relevant_proceeding (specifiedContraventionProceeding seeksSafeHarbour : Bool) : Bool :=
+  (specifiedContraventionProceeding && seeksSafeHarbour)
+theorem corp_insolvent_relevant_proceeding_satisfying_assignment :
+    corp_insolvent_relevant_proceeding true true = true := rfl
+theorem corp_insolvent_relevant_proceeding_depends_on_specifiedContraventionProceeding :
+    (corp_insolvent_relevant_proceeding false true = false) ∧
+      corp_insolvent_relevant_proceeding true true = true := by constructor <;> rfl
+theorem corp_insolvent_relevant_proceeding_depends_on_seeksSafeHarbour :
+    (corp_insolvent_relevant_proceeding true false = false) ∧
+      corp_insolvent_relevant_proceeding true true = true := by constructor <;> rfl
+theorem corp_insolvent_relevant_proceeding_rejecting_assignment :
+    corp_insolvent_relevant_proceeding false false = false := rfl
+
+/- Reviewed on 2026-12-18. The defences apply to the listed civil contravention or compensation proceedings.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588H Defences about reasonable grounds, illness or reasonable steps / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7d9109124270129c39571dd7dfff7fc082eb82240beaa160e03a4a701d510dbe. -/
+def corp_insolvent_defence_scope (civilG2 civilGAB2 civilGAC2 proceeding588M : Bool) : Bool :=
+  (civilG2 || civilGAB2 || civilGAC2 || proceeding588M)
+theorem corp_insolvent_defence_scope_satisfying_assignment :
+    corp_insolvent_defence_scope false false false true = true := rfl
+theorem corp_insolvent_defence_scope_depends_on_civilG2 :
+    (corp_insolvent_defence_scope false false false false = false) ∧
+      corp_insolvent_defence_scope true false false false = true := by constructor <;> rfl
+theorem corp_insolvent_defence_scope_depends_on_civilGAB2 :
+    (corp_insolvent_defence_scope false false false false = false) ∧
+      corp_insolvent_defence_scope false true false false = true := by constructor <;> rfl
+theorem corp_insolvent_defence_scope_depends_on_civilGAC2 :
+    (corp_insolvent_defence_scope false false false false = false) ∧
+      corp_insolvent_defence_scope false false true false = true := by constructor <;> rfl
+theorem corp_insolvent_defence_scope_depends_on_proceeding588M :
+    (corp_insolvent_defence_scope false false false false = false) ∧
+      corp_insolvent_defence_scope false false false true = true := by constructor <;> rfl
+theorem corp_insolvent_defence_scope_rejecting_assignment :
+    corp_insolvent_defence_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The person must prove reasonable grounds and actual expectation of continuing solvency despite all relevant debts and dispositions at the key time.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588H Defences about reasonable grounds, illness or reasonable steps / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7d9109124270129c39571dd7dfff7fc082eb82240beaa160e03a4a701d510dbe. -/
+def corp_insolvent_solvency_expectation (proved reasonableGroundsExpect actuallyExpectedSolventAndRemaining : Bool) : Bool :=
+  (proved && reasonableGroundsExpect && actuallyExpectedSolventAndRemaining)
+theorem corp_insolvent_solvency_expectation_satisfying_assignment :
+    corp_insolvent_solvency_expectation true true true = true := rfl
+theorem corp_insolvent_solvency_expectation_depends_on_proved :
+    (corp_insolvent_solvency_expectation false true true = false) ∧
+      corp_insolvent_solvency_expectation true true true = true := by constructor <;> rfl
+theorem corp_insolvent_solvency_expectation_depends_on_reasonableGroundsExpect :
+    (corp_insolvent_solvency_expectation true false true = false) ∧
+      corp_insolvent_solvency_expectation true true true = true := by constructor <;> rfl
+theorem corp_insolvent_solvency_expectation_depends_on_actuallyExpectedSolventAndRemaining :
+    (corp_insolvent_solvency_expectation true true false = false) ∧
+      corp_insolvent_solvency_expectation true true true = true := by constructor <;> rfl
+theorem corp_insolvent_solvency_expectation_rejecting_assignment :
+    corp_insolvent_solvency_expectation false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The information-provider defence requires reasonable grounds, actual belief in the provider’s responsibility and performance, and the resulting solvency expectation.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588H Defences about reasonable grounds, illness or reasonable steps / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7d9109124270129c39571dd7dfff7fc082eb82240beaa160e03a4a701d510dbe. -/
+def corp_insolvent_information_defence (proved reasonableGroundsBelief actualBelief believedCompetentReliableResponsibleForAdequateInformation believedFulfillingResponsibility expectedSolventOnProvidedInformation : Bool) : Bool :=
+  (proved && reasonableGroundsBelief && actualBelief && believedCompetentReliableResponsibleForAdequateInformation && believedFulfillingResponsibility && expectedSolventOnProvidedInformation)
+theorem corp_insolvent_information_defence_satisfying_assignment :
+    corp_insolvent_information_defence true true true true true true = true := rfl
+theorem corp_insolvent_information_defence_depends_on_proved :
+    (corp_insolvent_information_defence false true true true true true = false) ∧
+      corp_insolvent_information_defence true true true true true true = true := by constructor <;> rfl
+theorem corp_insolvent_information_defence_depends_on_reasonableGroundsBelief :
+    (corp_insolvent_information_defence true false true true true true = false) ∧
+      corp_insolvent_information_defence true true true true true true = true := by constructor <;> rfl
+theorem corp_insolvent_information_defence_depends_on_actualBelief :
+    (corp_insolvent_information_defence true true false true true true = false) ∧
+      corp_insolvent_information_defence true true true true true true = true := by constructor <;> rfl
+theorem corp_insolvent_information_defence_depends_on_believedCompetentReliableResponsibleForAdequateInformation :
+    (corp_insolvent_information_defence true true true false true true = false) ∧
+      corp_insolvent_information_defence true true true true true true = true := by constructor <;> rfl
+theorem corp_insolvent_information_defence_depends_on_believedFulfillingResponsibility :
+    (corp_insolvent_information_defence true true true true false true = false) ∧
+      corp_insolvent_information_defence true true true true true true = true := by constructor <;> rfl
+theorem corp_insolvent_information_defence_depends_on_expectedSolventOnProvidedInformation :
+    (corp_insolvent_information_defence true true true true true false = false) ∧
+      corp_insolvent_information_defence true true true true true true = true := by constructor <;> rfl
+theorem corp_insolvent_information_defence_rejecting_assignment :
+    corp_insolvent_information_defence false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 2 and 3 do not apply to the specified disposition proceedings within the 12-month period before the resulting event.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588H Defences about reasonable grounds, illness or reasonable steps / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7d9109124270129c39571dd7dfff7fc082eb82240beaa160e03a4a701d510dbe. -/
+def corp_insolvent_solvency_exclusion (dispositionProceeding keyTimeLessThan12MonthsBefore adminResultOfDisposition cessationResultOfDisposition : Bool) : Bool :=
+  (dispositionProceeding && keyTimeLessThan12MonthsBefore && (adminResultOfDisposition || cessationResultOfDisposition))
+theorem corp_insolvent_solvency_exclusion_satisfying_assignment :
+    corp_insolvent_solvency_exclusion true true false true = true := rfl
+theorem corp_insolvent_solvency_exclusion_depends_on_dispositionProceeding :
+    (corp_insolvent_solvency_exclusion false true false true = false) ∧
+      corp_insolvent_solvency_exclusion true true false true = true := by constructor <;> rfl
+theorem corp_insolvent_solvency_exclusion_depends_on_keyTimeLessThan12MonthsBefore :
+    (corp_insolvent_solvency_exclusion true false false true = false) ∧
+      corp_insolvent_solvency_exclusion true true false true = true := by constructor <;> rfl
+theorem corp_insolvent_solvency_exclusion_depends_on_adminResultOfDisposition :
+    (corp_insolvent_solvency_exclusion true true false false = false) ∧
+      corp_insolvent_solvency_exclusion true true true false = true := by constructor <;> rfl
+theorem corp_insolvent_solvency_exclusion_depends_on_cessationResultOfDisposition :
+    (corp_insolvent_solvency_exclusion true true false false = false) ∧
+      corp_insolvent_solvency_exclusion true true false true = true := by constructor <;> rfl
+theorem corp_insolvent_solvency_exclusion_rejecting_assignment :
+    corp_insolvent_solvency_exclusion false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A director may prove nonparticipation at the key time because of illness or another good reason.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588H Defences about reasonable grounds, illness or reasonable steps / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7d9109124270129c39571dd7dfff7fc082eb82240beaa160e03a4a701d510dbe. -/
+def corp_insolvent_nonparticipation (directorAtKeyTime proved didNotManageAtTime illness otherGoodReason : Bool) : Bool :=
+  (directorAtKeyTime && proved && didNotManageAtTime && (illness || otherGoodReason))
+theorem corp_insolvent_nonparticipation_satisfying_assignment :
+    corp_insolvent_nonparticipation true true true false true = true := rfl
+theorem corp_insolvent_nonparticipation_depends_on_directorAtKeyTime :
+    (corp_insolvent_nonparticipation false true true false true = false) ∧
+      corp_insolvent_nonparticipation true true true false true = true := by constructor <;> rfl
+theorem corp_insolvent_nonparticipation_depends_on_proved :
+    (corp_insolvent_nonparticipation true false true false true = false) ∧
+      corp_insolvent_nonparticipation true true true false true = true := by constructor <;> rfl
+theorem corp_insolvent_nonparticipation_depends_on_didNotManageAtTime :
+    (corp_insolvent_nonparticipation true true false false true = false) ∧
+      corp_insolvent_nonparticipation true true true false true = true := by constructor <;> rfl
+theorem corp_insolvent_nonparticipation_depends_on_illness :
+    (corp_insolvent_nonparticipation true true true false false = false) ∧
+      corp_insolvent_nonparticipation true true true true false = true := by constructor <;> rfl
+theorem corp_insolvent_nonparticipation_depends_on_otherGoodReason :
+    (corp_insolvent_nonparticipation true true true false false = false) ∧
+      corp_insolvent_nonparticipation true true true false true = true := by constructor <;> rfl
+theorem corp_insolvent_nonparticipation_rejecting_assignment :
+    corp_insolvent_nonparticipation false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The person may prove all reasonable steps to prevent the debt or disposition.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588H Defences about reasonable grounds, illness or reasonable steps / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7d9109124270129c39571dd7dfff7fc082eb82240beaa160e03a4a701d510dbe. -/
+def corp_insolvent_reasonable_steps (proved allReasonableStepsToPrevent : Bool) : Bool :=
+  (proved && allReasonableStepsToPrevent)
+theorem corp_insolvent_reasonable_steps_satisfying_assignment :
+    corp_insolvent_reasonable_steps true true = true := rfl
+theorem corp_insolvent_reasonable_steps_depends_on_proved :
+    (corp_insolvent_reasonable_steps false true = false) ∧
+      corp_insolvent_reasonable_steps true true = true := by constructor <;> rfl
+theorem corp_insolvent_reasonable_steps_depends_on_allReasonableStepsToPrevent :
+    (corp_insolvent_reasonable_steps true false = false) ∧
+      corp_insolvent_reasonable_steps true true = true := by constructor <;> rfl
+theorem corp_insolvent_reasonable_steps_rejecting_assignment :
+    corp_insolvent_reasonable_steps false false = false := rfl
+
+/- Reviewed on 2026-12-18. For debt proceedings the non-exhaustive considerations include steps toward administration or restructuring appointment, timing and results. Subsection 6 excludes disposition defences.
+   Source: Corporations Act 2001, C2026C00545, Chapter 5 — External administration / Part 5.7B — Recovering property or compensation for the benefit of creditors of insolvent company / Division 3 — Duties to prevent insolvent trading and creditor ‑ defeating dispositions / Subdivision C — Safe harbour from breach of duties / section 588H Defences about reasonable grounds, illness or reasonable steps / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7d9109124270129c39571dd7dfff7fc082eb82240beaa160e03a4a701d510dbe. -/
+def corp_insolvent_steps_considerations (debtProceeding appointmentAction actionTiming actionResults : Bool) : Bool :=
+  (debtProceeding && (appointmentAction || actionTiming || actionResults))
+theorem corp_insolvent_steps_considerations_satisfying_assignment :
+    corp_insolvent_steps_considerations true false false true = true := rfl
+theorem corp_insolvent_steps_considerations_depends_on_debtProceeding :
+    (corp_insolvent_steps_considerations false false false true = false) ∧
+      corp_insolvent_steps_considerations true false false true = true := by constructor <;> rfl
+theorem corp_insolvent_steps_considerations_depends_on_appointmentAction :
+    (corp_insolvent_steps_considerations true false false false = false) ∧
+      corp_insolvent_steps_considerations true true false false = true := by constructor <;> rfl
+theorem corp_insolvent_steps_considerations_depends_on_actionTiming :
+    (corp_insolvent_steps_considerations true false false false = false) ∧
+      corp_insolvent_steps_considerations true false true false = true := by constructor <;> rfl
+theorem corp_insolvent_steps_considerations_depends_on_actionResults :
+    (corp_insolvent_steps_considerations true false false false = false) ∧
+      corp_insolvent_steps_considerations true false false true = true := by constructor <;> rfl
+theorem corp_insolvent_steps_considerations_rejecting_assignment :
+    corp_insolvent_steps_considerations false false false false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -17417,5 +18290,497 @@ theorem corp_books_admin_administration_definition_input_assignments_are_distinc
 theorem corp_books_admin_administration_definition_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem corp_books_admin_administration_definition_truth_table_true_count : booleanTrueCount corp_books_admin_administration_definition_truth_table = 1 := by decide
 theorem corp_books_admin_administration_definition_truth_table_false_count : booleanFalseCount corp_books_admin_administration_definition_truth_table = 1 := by decide
+
+def corp_insolvent_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [directorAtDebtTime, debtIncurred, insolventAtOrByDebt, reasonableGroundsSuspect, afterCommencement] =>
+        corp_insolvent_scope directorAtDebtTime debtIncurred insolventAtOrByDebt reasonableGroundsSuspect afterCommencement
+    | _ => false)
+theorem corp_insolvent_scope_truth_table_row_count : corp_insolvent_scope_truth_table.length = 32 := by simp [corp_insolvent_scope_truth_table, booleanAssignments_length]
+theorem corp_insolvent_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corp_insolvent_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corp_insolvent_scope_truth_table_true_count : booleanTrueCount corp_insolvent_scope_truth_table = 1 := by decide
+theorem corp_insolvent_scope_truth_table_false_count : booleanFalseCount corp_insolvent_scope_truth_table = 31 := by decide
+
+def corp_insolvent_dividend_debt_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [payingDividend, constitutionProvidesDeclaration, declared, paid] =>
+        corp_insolvent_dividend_debt payingDividend constitutionProvidesDeclaration declared paid
+    | _ => false)
+theorem corp_insolvent_dividend_debt_truth_table_row_count : corp_insolvent_dividend_debt_truth_table.length = 16 := by simp [corp_insolvent_dividend_debt_truth_table, booleanAssignments_length]
+theorem corp_insolvent_dividend_debt_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_insolvent_dividend_debt_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_insolvent_dividend_debt_truth_table_true_count : booleanTrueCount corp_insolvent_dividend_debt_truth_table = 4 := by decide
+theorem corp_insolvent_dividend_debt_truth_table_false_count : booleanFalseCount corp_insolvent_dividend_debt_truth_table = 12 := by decide
+
+def corp_insolvent_reduction_debt_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [coveredCapitalReduction, cancellationOnlyNoConsideration, reductionEffective] =>
+        corp_insolvent_reduction_debt coveredCapitalReduction cancellationOnlyNoConsideration reductionEffective
+    | _ => false)
+theorem corp_insolvent_reduction_debt_truth_table_row_count : corp_insolvent_reduction_debt_truth_table.length = 8 := by simp [corp_insolvent_reduction_debt_truth_table, booleanAssignments_length]
+theorem corp_insolvent_reduction_debt_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_insolvent_reduction_debt_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_insolvent_reduction_debt_truth_table_true_count : booleanTrueCount corp_insolvent_reduction_debt_truth_table = 1 := by decide
+theorem corp_insolvent_reduction_debt_truth_table_false_count : booleanFalseCount corp_insolvent_reduction_debt_truth_table = 7 := by decide
+
+def corp_insolvent_buyback_debt_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [buyback, agreementEntered] =>
+        corp_insolvent_buyback_debt buyback agreementEntered
+    | _ => false)
+theorem corp_insolvent_buyback_debt_truth_table_row_count : corp_insolvent_buyback_debt_truth_table.length = 4 := by simp [corp_insolvent_buyback_debt_truth_table, booleanAssignments_length]
+theorem corp_insolvent_buyback_debt_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_insolvent_buyback_debt_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_insolvent_buyback_debt_truth_table_true_count : booleanTrueCount corp_insolvent_buyback_debt_truth_table = 1 := by decide
+theorem corp_insolvent_buyback_debt_truth_table_false_count : booleanFalseCount corp_insolvent_buyback_debt_truth_table = 3 := by decide
+
+def corp_insolvent_option_redemption_debt_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [optionRedeemablePreferenceShares, optionExercised] =>
+        corp_insolvent_option_redemption_debt optionRedeemablePreferenceShares optionExercised
+    | _ => false)
+theorem corp_insolvent_option_redemption_debt_truth_table_row_count : corp_insolvent_option_redemption_debt_truth_table.length = 4 := by simp [corp_insolvent_option_redemption_debt_truth_table, booleanAssignments_length]
+theorem corp_insolvent_option_redemption_debt_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_insolvent_option_redemption_debt_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_insolvent_option_redemption_debt_truth_table_true_count : booleanTrueCount corp_insolvent_option_redemption_debt_truth_table = 1 := by decide
+theorem corp_insolvent_option_redemption_debt_truth_table_false_count : booleanFalseCount corp_insolvent_option_redemption_debt_truth_table = 3 := by decide
+
+def corp_insolvent_issue_redemption_debt_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [otherwiseRedeemablePreferenceShares, sharesIssued] =>
+        corp_insolvent_issue_redemption_debt otherwiseRedeemablePreferenceShares sharesIssued
+    | _ => false)
+theorem corp_insolvent_issue_redemption_debt_truth_table_row_count : corp_insolvent_issue_redemption_debt_truth_table.length = 4 := by simp [corp_insolvent_issue_redemption_debt_truth_table, booleanAssignments_length]
+theorem corp_insolvent_issue_redemption_debt_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_insolvent_issue_redemption_debt_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_insolvent_issue_redemption_debt_truth_table_true_count : booleanTrueCount corp_insolvent_issue_redemption_debt_truth_table = 1 := by decide
+theorem corp_insolvent_issue_redemption_debt_truth_table_false_count : booleanFalseCount corp_insolvent_issue_redemption_debt_truth_table = 3 := by decide
+
+def corp_insolvent_assistance_debt_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [assistanceToAcquireOwnOrHoldingShares, agreementExists, agreementEntered, assistanceProvided] =>
+        corp_insolvent_assistance_debt assistanceToAcquireOwnOrHoldingShares agreementExists agreementEntered assistanceProvided
+    | _ => false)
+theorem corp_insolvent_assistance_debt_truth_table_row_count : corp_insolvent_assistance_debt_truth_table.length = 16 := by simp [corp_insolvent_assistance_debt_truth_table, booleanAssignments_length]
+theorem corp_insolvent_assistance_debt_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_insolvent_assistance_debt_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_insolvent_assistance_debt_truth_table_true_count : booleanTrueCount corp_insolvent_assistance_debt_truth_table = 4 := by decide
+theorem corp_insolvent_assistance_debt_truth_table_false_count : booleanFalseCount corp_insolvent_assistance_debt_truth_table = 12 := by decide
+
+def corp_insolvent_uncommercial_debt_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [uncommercialTransaction, courtOrders, agencyDirects, transactionEntered] =>
+        corp_insolvent_uncommercial_debt uncommercialTransaction courtOrders agencyDirects transactionEntered
+    | _ => false)
+theorem corp_insolvent_uncommercial_debt_truth_table_row_count : corp_insolvent_uncommercial_debt_truth_table.length = 16 := by simp [corp_insolvent_uncommercial_debt_truth_table, booleanAssignments_length]
+theorem corp_insolvent_uncommercial_debt_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_insolvent_uncommercial_debt_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_insolvent_uncommercial_debt_truth_table_true_count : booleanTrueCount corp_insolvent_uncommercial_debt_truth_table = 1 := by decide
+theorem corp_insolvent_uncommercial_debt_truth_table_false_count : booleanFalseCount corp_insolvent_uncommercial_debt_truth_table = 15 := by decide
+
+def corp_insolvent_civil_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [scope, failedToPrevent, actuallyAwareOfGrounds, reasonableDirectorAwareOfGrounds] =>
+        corp_insolvent_civil scope failedToPrevent actuallyAwareOfGrounds reasonableDirectorAwareOfGrounds
+    | _ => false)
+theorem corp_insolvent_civil_truth_table_row_count : corp_insolvent_civil_truth_table.length = 16 := by simp [corp_insolvent_civil_truth_table, booleanAssignments_length]
+theorem corp_insolvent_civil_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_insolvent_civil_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_insolvent_civil_truth_table_true_count : booleanTrueCount corp_insolvent_civil_truth_table = 3 := by decide
+theorem corp_insolvent_civil_truth_table_false_count : booleanFalseCount corp_insolvent_civil_truth_table = 13 := by decide
+
+def corp_insolvent_criminal_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [debtIncurred, directorAtDebtTime, insolventAtOrByDebt, actuallySuspectedInsolvency, dishonestFailureToPrevent] =>
+        corp_insolvent_criminal debtIncurred directorAtDebtTime insolventAtOrByDebt actuallySuspectedInsolvency dishonestFailureToPrevent
+    | _ => false)
+theorem corp_insolvent_criminal_truth_table_row_count : corp_insolvent_criminal_truth_table.length = 32 := by simp [corp_insolvent_criminal_truth_table, booleanAssignments_length]
+theorem corp_insolvent_criminal_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corp_insolvent_criminal_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corp_insolvent_criminal_truth_table_true_count : booleanTrueCount corp_insolvent_criminal_truth_table = 1 := by decide
+theorem corp_insolvent_criminal_truth_table_false_count : booleanFalseCount corp_insolvent_criminal_truth_table = 31 := by decide
+
+def corp_insolvent_absolute_debt_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [offenceUnderSubsection3, debtElement] =>
+        corp_insolvent_absolute_debt offenceUnderSubsection3 debtElement
+    | _ => false)
+theorem corp_insolvent_absolute_debt_truth_table_row_count : corp_insolvent_absolute_debt_truth_table.length = 4 := by simp [corp_insolvent_absolute_debt_truth_table, booleanAssignments_length]
+theorem corp_insolvent_absolute_debt_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_insolvent_absolute_debt_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_insolvent_absolute_debt_truth_table_true_count : booleanTrueCount corp_insolvent_absolute_debt_truth_table = 1 := by decide
+theorem corp_insolvent_absolute_debt_truth_table_false_count : booleanFalseCount corp_insolvent_absolute_debt_truth_table = 3 := by decide
+
+def corp_insolvent_strict_director_insolvency_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [offenceUnderSubsection3, directorElement, insolvencyElement] =>
+        corp_insolvent_strict_director_insolvency offenceUnderSubsection3 directorElement insolvencyElement
+    | _ => false)
+theorem corp_insolvent_strict_director_insolvency_truth_table_row_count : corp_insolvent_strict_director_insolvency_truth_table.length = 8 := by simp [corp_insolvent_strict_director_insolvency_truth_table, booleanAssignments_length]
+theorem corp_insolvent_strict_director_insolvency_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_insolvent_strict_director_insolvency_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_insolvent_strict_director_insolvency_truth_table_true_count : booleanTrueCount corp_insolvent_strict_director_insolvency_truth_table = 3 := by decide
+theorem corp_insolvent_strict_director_insolvency_truth_table_false_count : booleanFalseCount corp_insolvent_strict_director_insolvency_truth_table = 5 := by decide
+
+def corp_insolvent_other_provisions_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [contraventionOfSection] =>
+        corp_insolvent_other_provisions contraventionOfSection
+    | _ => false)
+theorem corp_insolvent_other_provisions_truth_table_row_count : corp_insolvent_other_provisions_truth_table.length = 2 := by simp [corp_insolvent_other_provisions_truth_table, booleanAssignments_length]
+theorem corp_insolvent_other_provisions_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_insolvent_other_provisions_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_insolvent_other_provisions_truth_table_true_count : booleanTrueCount corp_insolvent_other_provisions_truth_table = 1 := by decide
+theorem corp_insolvent_other_provisions_truth_table_false_count : booleanFalseCount corp_insolvent_other_provisions_truth_table = 1 := by decide
+
+def corp_insolvent_better_course_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [startedAfterSuspicion, developingCourse, reasonablyLikelyBetter] =>
+        corp_insolvent_better_course startedAfterSuspicion developingCourse reasonablyLikelyBetter
+    | _ => false)
+theorem corp_insolvent_better_course_truth_table_row_count : corp_insolvent_better_course_truth_table.length = 8 := by simp [corp_insolvent_better_course_truth_table, booleanAssignments_length]
+theorem corp_insolvent_better_course_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_insolvent_better_course_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_insolvent_better_course_truth_table_true_count : booleanTrueCount corp_insolvent_better_course_truth_table = 1 := by decide
+theorem corp_insolvent_better_course_truth_table_false_count : booleanFalseCount corp_insolvent_better_course_truth_table = 7 := by decide
+
+def corp_insolvent_connection_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [directOrIndirectConnection, ordinaryCourse] =>
+        corp_insolvent_connection directOrIndirectConnection ordinaryCourse
+    | _ => false)
+theorem corp_insolvent_connection_truth_table_row_count : corp_insolvent_connection_truth_table.length = 4 := by simp [corp_insolvent_connection_truth_table, booleanAssignments_length]
+theorem corp_insolvent_connection_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_insolvent_connection_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_insolvent_connection_truth_table_true_count : booleanTrueCount corp_insolvent_connection_truth_table = 3 := by decide
+theorem corp_insolvent_connection_truth_table_false_count : booleanFalseCount corp_insolvent_connection_truth_table = 1 := by decide
+
+def corp_insolvent_period_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [atOrAfterStart, beforeEarliestEnd] =>
+        corp_insolvent_period atOrAfterStart beforeEarliestEnd
+    | _ => false)
+theorem corp_insolvent_period_truth_table_row_count : corp_insolvent_period_truth_table.length = 4 := by simp [corp_insolvent_period_truth_table, booleanAssignments_length]
+theorem corp_insolvent_period_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_insolvent_period_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_insolvent_period_truth_table_true_count : booleanTrueCount corp_insolvent_period_truth_table = 1 := by decide
+theorem corp_insolvent_period_truth_table_false_count : booleanFalseCount corp_insolvent_period_truth_table = 3 := by decide
+
+def corp_insolvent_end_event_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [reasonablePeriodExpiredWithoutTaking, ceasedTaking, ceasedLikelyBetter, administratorOrLiquidatorAppointed] =>
+        corp_insolvent_end_event reasonablePeriodExpiredWithoutTaking ceasedTaking ceasedLikelyBetter administratorOrLiquidatorAppointed
+    | _ => false)
+theorem corp_insolvent_end_event_truth_table_row_count : corp_insolvent_end_event_truth_table.length = 16 := by simp [corp_insolvent_end_event_truth_table, booleanAssignments_length]
+theorem corp_insolvent_end_event_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_insolvent_end_event_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_insolvent_end_event_truth_table_true_count : booleanTrueCount corp_insolvent_end_event_truth_table = 15 := by decide
+theorem corp_insolvent_end_event_truth_table_false_count : booleanFalseCount corp_insolvent_end_event_truth_table = 1 := by decide
+
+def corp_insolvent_better_factors_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [properlyInforming, preventingMisconduct, maintainingRecords, qualifiedAdviceWithInformation, restructuringPlan] =>
+        corp_insolvent_better_factors properlyInforming preventingMisconduct maintainingRecords qualifiedAdviceWithInformation restructuringPlan
+    | _ => false)
+theorem corp_insolvent_better_factors_truth_table_row_count : corp_insolvent_better_factors_truth_table.length = 32 := by simp [corp_insolvent_better_factors_truth_table, booleanAssignments_length]
+theorem corp_insolvent_better_factors_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corp_insolvent_better_factors_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corp_insolvent_better_factors_truth_table_true_count : booleanTrueCount corp_insolvent_better_factors_truth_table = 31 := by decide
+theorem corp_insolvent_better_factors_truth_table_false_count : booleanFalseCount corp_insolvent_better_factors_truth_table = 1 := by decide
+
+def corp_insolvent_evidential_burden_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [personSeeksToRely, relevantProceeding] =>
+        corp_insolvent_evidential_burden personSeeksToRely relevantProceeding
+    | _ => false)
+theorem corp_insolvent_evidential_burden_truth_table_row_count : corp_insolvent_evidential_burden_truth_table.length = 4 := by simp [corp_insolvent_evidential_burden_truth_table, booleanAssignments_length]
+theorem corp_insolvent_evidential_burden_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_insolvent_evidential_burden_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_insolvent_evidential_burden_truth_table_true_count : booleanTrueCount corp_insolvent_evidential_burden_truth_table = 1 := by decide
+theorem corp_insolvent_evidential_burden_truth_table_false_count : booleanFalseCount corp_insolvent_evidential_burden_truth_table = 3 := by decide
+
+def corp_insolvent_compliance_failure_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [failingAtEvent, employeeEntitlements, taxDocuments, lessThanSubstantial, repeatedWithin12Months, orderInForce] =>
+        corp_insolvent_compliance_failure failingAtEvent employeeEntitlements taxDocuments lessThanSubstantial repeatedWithin12Months orderInForce
+    | _ => false)
+theorem corp_insolvent_compliance_failure_truth_table_row_count : corp_insolvent_compliance_failure_truth_table.length = 64 := by simp [corp_insolvent_compliance_failure_truth_table, booleanAssignments_length]
+theorem corp_insolvent_compliance_failure_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem corp_insolvent_compliance_failure_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem corp_insolvent_compliance_failure_truth_table_true_count : booleanTrueCount corp_insolvent_compliance_failure_truth_table = 9 := by decide
+theorem corp_insolvent_compliance_failure_truth_table_false_count : booleanFalseCount corp_insolvent_compliance_failure_truth_table = 55 := by decide
+
+def corp_insolvent_retrospective_failure_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [failureAfterEvent, specifiedProvision, lessThanSubstantial, orderInForce] =>
+        corp_insolvent_retrospective_failure failureAfterEvent specifiedProvision lessThanSubstantial orderInForce
+    | _ => false)
+theorem corp_insolvent_retrospective_failure_truth_table_row_count : corp_insolvent_retrospective_failure_truth_table.length = 16 := by simp [corp_insolvent_retrospective_failure_truth_table, booleanAssignments_length]
+theorem corp_insolvent_retrospective_failure_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_insolvent_retrospective_failure_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_insolvent_retrospective_failure_truth_table_true_count : booleanTrueCount corp_insolvent_retrospective_failure_truth_table = 1 := by decide
+theorem corp_insolvent_retrospective_failure_truth_table_false_count : booleanFalseCount corp_insolvent_retrospective_failure_truth_table = 15 := by decide
+
+def corp_insolvent_order_available_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [personApplied, exceptionalCircumstances, interestsOfJustice] =>
+        corp_insolvent_order_available personApplied exceptionalCircumstances interestsOfJustice
+    | _ => false)
+theorem corp_insolvent_order_available_truth_table_row_count : corp_insolvent_order_available_truth_table.length = 8 := by simp [corp_insolvent_order_available_truth_table, booleanAssignments_length]
+theorem corp_insolvent_order_available_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_insolvent_order_available_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_insolvent_order_available_truth_table_true_count : booleanTrueCount corp_insolvent_order_available_truth_table = 3 := by decide
+theorem corp_insolvent_order_available_truth_table_false_count : booleanFalseCount corp_insolvent_order_available_truth_table = 5 := by decide
+
+def corp_insolvent_order_effect_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [orderInForce, orderAppliesToPersonAndFailure] =>
+        corp_insolvent_order_effect orderInForce orderAppliesToPersonAndFailure
+    | _ => false)
+theorem corp_insolvent_order_effect_truth_table_row_count : corp_insolvent_order_effect_truth_table.length = 4 := by simp [corp_insolvent_order_effect_truth_table, booleanAssignments_length]
+theorem corp_insolvent_order_effect_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_insolvent_order_effect_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_insolvent_order_effect_truth_table_true_count : booleanTrueCount corp_insolvent_order_effect_truth_table = 1 := by decide
+theorem corp_insolvent_order_effect_truth_table_false_count : booleanFalseCount corp_insolvent_order_effect_truth_table = 3 := by decide
+
+def corp_insolvent_books_trigger_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [failedToPermitOrDeliver, qualifyingBooksRequirement, warrantIssuedForConcealmentDestructionRemovalOrImminence] =>
+        corp_insolvent_books_trigger failedToPermitOrDeliver qualifyingBooksRequirement warrantIssuedForConcealmentDestructionRemovalOrImminence
+    | _ => false)
+theorem corp_insolvent_books_trigger_truth_table_row_count : corp_insolvent_books_trigger_truth_table.length = 8 := by simp [corp_insolvent_books_trigger_truth_table, booleanAssignments_length]
+theorem corp_insolvent_books_trigger_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_insolvent_books_trigger_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_insolvent_books_trigger_truth_table_true_count : booleanTrueCount corp_insolvent_books_trigger_truth_table = 5 := by decide
+theorem corp_insolvent_books_trigger_truth_table_false_count : booleanFalseCount corp_insolvent_books_trigger_truth_table = 3 := by decide
+
+def corp_insolvent_books_excluded_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [booksTrigger, relevantProceeding, exception] =>
+        corp_insolvent_books_excluded booksTrigger relevantProceeding exception
+    | _ => false)
+theorem corp_insolvent_books_excluded_truth_table_row_count : corp_insolvent_books_excluded_truth_table.length = 8 := by simp [corp_insolvent_books_excluded_truth_table, booleanAssignments_length]
+theorem corp_insolvent_books_excluded_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_insolvent_books_excluded_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_insolvent_books_excluded_truth_table_true_count : booleanTrueCount corp_insolvent_books_excluded_truth_table = 1 := by decide
+theorem corp_insolvent_books_excluded_truth_table_false_count : booleanFalseCount corp_insolvent_books_excluded_truth_table = 7 := by decide
+
+def corp_insolvent_information_trigger_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [failedToGiveInformation, qualifyingInformationRequirement] =>
+        corp_insolvent_information_trigger failedToGiveInformation qualifyingInformationRequirement
+    | _ => false)
+theorem corp_insolvent_information_trigger_truth_table_row_count : corp_insolvent_information_trigger_truth_table.length = 4 := by simp [corp_insolvent_information_trigger_truth_table, booleanAssignments_length]
+theorem corp_insolvent_information_trigger_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_insolvent_information_trigger_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_insolvent_information_trigger_truth_table_true_count : booleanTrueCount corp_insolvent_information_trigger_truth_table = 1 := by decide
+theorem corp_insolvent_information_trigger_truth_table_false_count : booleanFalseCount corp_insolvent_information_trigger_truth_table = 3 := by decide
+
+def corp_insolvent_information_excluded_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [informationTrigger, relevantProceeding, exception] =>
+        corp_insolvent_information_excluded informationTrigger relevantProceeding exception
+    | _ => false)
+theorem corp_insolvent_information_excluded_truth_table_row_count : corp_insolvent_information_excluded_truth_table.length = 8 := by simp [corp_insolvent_information_excluded_truth_table, booleanAssignments_length]
+theorem corp_insolvent_information_excluded_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_insolvent_information_excluded_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_insolvent_information_excluded_truth_table_true_count : booleanTrueCount corp_insolvent_information_excluded_truth_table = 1 := by decide
+theorem corp_insolvent_information_excluded_truth_table_false_count : booleanFalseCount corp_insolvent_information_excluded_truth_table = 7 := by decide
+
+def corp_insolvent_no_possession_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [provedNoPossessionAtRelevantTime, noReasonableStepsToObtain] =>
+        corp_insolvent_no_possession provedNoPossessionAtRelevantTime noReasonableStepsToObtain
+    | _ => false)
+theorem corp_insolvent_no_possession_truth_table_row_count : corp_insolvent_no_possession_truth_table.length = 4 := by simp [corp_insolvent_no_possession_truth_table, booleanAssignments_length]
+theorem corp_insolvent_no_possession_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_insolvent_no_possession_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_insolvent_no_possession_truth_table_true_count : booleanTrueCount corp_insolvent_no_possession_truth_table = 1 := by decide
+theorem corp_insolvent_no_possession_truth_table_false_count : booleanFalseCount corp_insolvent_no_possession_truth_table = 3 := by decide
+
+def corp_insolvent_notice_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [eachReliantEntityFailsNoticeDuty] =>
+        corp_insolvent_notice_exception eachReliantEntityFailsNoticeDuty
+    | _ => false)
+theorem corp_insolvent_notice_exception_truth_table_row_count : corp_insolvent_notice_exception_truth_table.length = 2 := by simp [corp_insolvent_notice_exception_truth_table, booleanAssignments_length]
+theorem corp_insolvent_notice_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_insolvent_notice_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_insolvent_notice_exception_truth_table_true_count : booleanTrueCount corp_insolvent_notice_exception_truth_table = 1 := by decide
+theorem corp_insolvent_notice_exception_truth_table_false_count : booleanFalseCount corp_insolvent_notice_exception_truth_table = 1 := by decide
+
+def corp_insolvent_order_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [orderInForceForPersonAndMaterial] =>
+        corp_insolvent_order_exception orderInForceForPersonAndMaterial
+    | _ => false)
+theorem corp_insolvent_order_exception_truth_table_row_count : corp_insolvent_order_exception_truth_table.length = 2 := by simp [corp_insolvent_order_exception_truth_table, booleanAssignments_length]
+theorem corp_insolvent_order_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_insolvent_order_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_insolvent_order_exception_truth_table_true_count : booleanTrueCount corp_insolvent_order_exception_truth_table = 1 := by decide
+theorem corp_insolvent_order_exception_truth_table_false_count : booleanFalseCount corp_insolvent_order_exception_truth_table = 1 := by decide
+
+def corp_insolvent_evidence_order_available_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [personApplied, exceptionalCircumstances, interestsOfJustice] =>
+        corp_insolvent_evidence_order_available personApplied exceptionalCircumstances interestsOfJustice
+    | _ => false)
+theorem corp_insolvent_evidence_order_available_truth_table_row_count : corp_insolvent_evidence_order_available_truth_table.length = 8 := by simp [corp_insolvent_evidence_order_available_truth_table, booleanAssignments_length]
+theorem corp_insolvent_evidence_order_available_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_insolvent_evidence_order_available_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_insolvent_evidence_order_available_truth_table_true_count : booleanTrueCount corp_insolvent_evidence_order_available_truth_table = 3 := by decide
+theorem corp_insolvent_evidence_order_available_truth_table_false_count : booleanFalseCount corp_insolvent_evidence_order_available_truth_table = 5 := by decide
+
+def corp_insolvent_notice_required_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [entityRelies, noticeDutyApplies, exemptSource] =>
+        corp_insolvent_notice_required entityRelies noticeDutyApplies exemptSource
+    | _ => false)
+theorem corp_insolvent_notice_required_truth_table_row_count : corp_insolvent_notice_required_truth_table.length = 8 := by simp [corp_insolvent_notice_required_truth_table, booleanAssignments_length]
+theorem corp_insolvent_notice_required_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_insolvent_notice_required_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_insolvent_notice_required_truth_table_true_count : booleanTrueCount corp_insolvent_notice_required_truth_table = 1 := by decide
+theorem corp_insolvent_notice_required_truth_table_false_count : booleanFalseCount corp_insolvent_notice_required_truth_table = 7 := by decide
+
+def corp_insolvent_validity_preserved_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [failureToComplyWithNoticeDuty, instrumentWithinSubsection5] =>
+        corp_insolvent_validity_preserved failureToComplyWithNoticeDuty instrumentWithinSubsection5
+    | _ => false)
+theorem corp_insolvent_validity_preserved_truth_table_row_count : corp_insolvent_validity_preserved_truth_table.length = 4 := by simp [corp_insolvent_validity_preserved_truth_table, booleanAssignments_length]
+theorem corp_insolvent_validity_preserved_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_insolvent_validity_preserved_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_insolvent_validity_preserved_truth_table_true_count : booleanTrueCount corp_insolvent_validity_preserved_truth_table = 1 := by decide
+theorem corp_insolvent_validity_preserved_truth_table_false_count : booleanFalseCount corp_insolvent_validity_preserved_truth_table = 3 := by decide
+
+def corp_insolvent_relevant_proceeding_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specifiedContraventionProceeding, seeksSafeHarbour] =>
+        corp_insolvent_relevant_proceeding specifiedContraventionProceeding seeksSafeHarbour
+    | _ => false)
+theorem corp_insolvent_relevant_proceeding_truth_table_row_count : corp_insolvent_relevant_proceeding_truth_table.length = 4 := by simp [corp_insolvent_relevant_proceeding_truth_table, booleanAssignments_length]
+theorem corp_insolvent_relevant_proceeding_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_insolvent_relevant_proceeding_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_insolvent_relevant_proceeding_truth_table_true_count : booleanTrueCount corp_insolvent_relevant_proceeding_truth_table = 1 := by decide
+theorem corp_insolvent_relevant_proceeding_truth_table_false_count : booleanFalseCount corp_insolvent_relevant_proceeding_truth_table = 3 := by decide
+
+def corp_insolvent_defence_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [civilG2, civilGAB2, civilGAC2, proceeding588M] =>
+        corp_insolvent_defence_scope civilG2 civilGAB2 civilGAC2 proceeding588M
+    | _ => false)
+theorem corp_insolvent_defence_scope_truth_table_row_count : corp_insolvent_defence_scope_truth_table.length = 16 := by simp [corp_insolvent_defence_scope_truth_table, booleanAssignments_length]
+theorem corp_insolvent_defence_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_insolvent_defence_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_insolvent_defence_scope_truth_table_true_count : booleanTrueCount corp_insolvent_defence_scope_truth_table = 15 := by decide
+theorem corp_insolvent_defence_scope_truth_table_false_count : booleanFalseCount corp_insolvent_defence_scope_truth_table = 1 := by decide
+
+def corp_insolvent_solvency_expectation_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [proved, reasonableGroundsExpect, actuallyExpectedSolventAndRemaining] =>
+        corp_insolvent_solvency_expectation proved reasonableGroundsExpect actuallyExpectedSolventAndRemaining
+    | _ => false)
+theorem corp_insolvent_solvency_expectation_truth_table_row_count : corp_insolvent_solvency_expectation_truth_table.length = 8 := by simp [corp_insolvent_solvency_expectation_truth_table, booleanAssignments_length]
+theorem corp_insolvent_solvency_expectation_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_insolvent_solvency_expectation_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_insolvent_solvency_expectation_truth_table_true_count : booleanTrueCount corp_insolvent_solvency_expectation_truth_table = 1 := by decide
+theorem corp_insolvent_solvency_expectation_truth_table_false_count : booleanFalseCount corp_insolvent_solvency_expectation_truth_table = 7 := by decide
+
+def corp_insolvent_information_defence_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [proved, reasonableGroundsBelief, actualBelief, believedCompetentReliableResponsibleForAdequateInformation, believedFulfillingResponsibility, expectedSolventOnProvidedInformation] =>
+        corp_insolvent_information_defence proved reasonableGroundsBelief actualBelief believedCompetentReliableResponsibleForAdequateInformation believedFulfillingResponsibility expectedSolventOnProvidedInformation
+    | _ => false)
+theorem corp_insolvent_information_defence_truth_table_row_count : corp_insolvent_information_defence_truth_table.length = 64 := by simp [corp_insolvent_information_defence_truth_table, booleanAssignments_length]
+theorem corp_insolvent_information_defence_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem corp_insolvent_information_defence_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem corp_insolvent_information_defence_truth_table_true_count : booleanTrueCount corp_insolvent_information_defence_truth_table = 1 := by decide
+theorem corp_insolvent_information_defence_truth_table_false_count : booleanFalseCount corp_insolvent_information_defence_truth_table = 63 := by decide
+
+def corp_insolvent_solvency_exclusion_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [dispositionProceeding, keyTimeLessThan12MonthsBefore, adminResultOfDisposition, cessationResultOfDisposition] =>
+        corp_insolvent_solvency_exclusion dispositionProceeding keyTimeLessThan12MonthsBefore adminResultOfDisposition cessationResultOfDisposition
+    | _ => false)
+theorem corp_insolvent_solvency_exclusion_truth_table_row_count : corp_insolvent_solvency_exclusion_truth_table.length = 16 := by simp [corp_insolvent_solvency_exclusion_truth_table, booleanAssignments_length]
+theorem corp_insolvent_solvency_exclusion_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_insolvent_solvency_exclusion_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_insolvent_solvency_exclusion_truth_table_true_count : booleanTrueCount corp_insolvent_solvency_exclusion_truth_table = 3 := by decide
+theorem corp_insolvent_solvency_exclusion_truth_table_false_count : booleanFalseCount corp_insolvent_solvency_exclusion_truth_table = 13 := by decide
+
+def corp_insolvent_nonparticipation_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [directorAtKeyTime, proved, didNotManageAtTime, illness, otherGoodReason] =>
+        corp_insolvent_nonparticipation directorAtKeyTime proved didNotManageAtTime illness otherGoodReason
+    | _ => false)
+theorem corp_insolvent_nonparticipation_truth_table_row_count : corp_insolvent_nonparticipation_truth_table.length = 32 := by simp [corp_insolvent_nonparticipation_truth_table, booleanAssignments_length]
+theorem corp_insolvent_nonparticipation_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corp_insolvent_nonparticipation_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corp_insolvent_nonparticipation_truth_table_true_count : booleanTrueCount corp_insolvent_nonparticipation_truth_table = 3 := by decide
+theorem corp_insolvent_nonparticipation_truth_table_false_count : booleanFalseCount corp_insolvent_nonparticipation_truth_table = 29 := by decide
+
+def corp_insolvent_reasonable_steps_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [proved, allReasonableStepsToPrevent] =>
+        corp_insolvent_reasonable_steps proved allReasonableStepsToPrevent
+    | _ => false)
+theorem corp_insolvent_reasonable_steps_truth_table_row_count : corp_insolvent_reasonable_steps_truth_table.length = 4 := by simp [corp_insolvent_reasonable_steps_truth_table, booleanAssignments_length]
+theorem corp_insolvent_reasonable_steps_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_insolvent_reasonable_steps_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_insolvent_reasonable_steps_truth_table_true_count : booleanTrueCount corp_insolvent_reasonable_steps_truth_table = 1 := by decide
+theorem corp_insolvent_reasonable_steps_truth_table_false_count : booleanFalseCount corp_insolvent_reasonable_steps_truth_table = 3 := by decide
+
+def corp_insolvent_steps_considerations_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [debtProceeding, appointmentAction, actionTiming, actionResults] =>
+        corp_insolvent_steps_considerations debtProceeding appointmentAction actionTiming actionResults
+    | _ => false)
+theorem corp_insolvent_steps_considerations_truth_table_row_count : corp_insolvent_steps_considerations_truth_table.length = 16 := by simp [corp_insolvent_steps_considerations_truth_table, booleanAssignments_length]
+theorem corp_insolvent_steps_considerations_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_insolvent_steps_considerations_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_insolvent_steps_considerations_truth_table_true_count : booleanTrueCount corp_insolvent_steps_considerations_truth_table = 7 := by decide
+theorem corp_insolvent_steps_considerations_truth_table_false_count : booleanFalseCount corp_insolvent_steps_considerations_truth_table = 9 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

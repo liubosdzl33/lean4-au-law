@@ -6,8 +6,8 @@ hashes and matches section text hashes and labels. For version 5 rules it also
 requires the provision key.
 
 The current manifest contains 21 Commonwealth sources and 23,783 extracted
-heading candidates. **1,287** have at least one matching rule and **22,496**
-have none. All **4,646** ledger rules match a heading. These counts describe
+heading candidates. **1,291** have at least one matching rule and **22,492**
+have none. All **4,687** ledger rules match a heading. These counts describe
 the parser and the ledger. A heading with a rule can still contain many
 unmodeled conditions. The figures do not measure the proportion of Australian
 law verified in Lean.
@@ -74,3 +74,13 @@ exercise 1,856 assignments and six configured interactions extend the
 show four matching and eight differing encodings. Two drafts remain unbound.
 The [version comparison](../reports/corporate_books_admin_version_comparison.json)
 finds identical extracted text in the newer pinned compilation.
+
+
+## Corporate insolvent trading
+
+The [model](CORPORATE_INSOLVENT_TRADING.md) adds 41 source-bound rules
+across sections 588G, 588GA, 588GB and 588H. Its
+[finite checks](../reports/corporate_insolvent_trading_checks.json) exercise
+5,976 assignments and eight interactions extend the conflict checks.
+The newer compilation differs in the extracted section 588GA definition.
+The rules remain pinned to the earlier compilation.

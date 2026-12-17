@@ -1,0 +1,145 @@
+{
+  "updated_at_utc": "2026-12-17T21:08:29.174024+00:00",
+  "jobs_sha256": "0f701382acf4bca1482a0e32ae0c536e4774b6f30fd9b3568c5090dc40d264cd",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "corp-insolvency-588g-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6b0d10e3565108e2644a2912986cd0aff18a7a894643ed651bbc3acdf4248283"
+    },
+    {
+      "name": "corp-insolvency-588g-1a",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 391, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be supplied line IDs\n",
+      "failure_report": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588g-1a.corporate_insolvent_trading_checkpoint.0f701382acf4.failure.json",
+      "failure_report_sha256": "f978cfa56f499e8fa14d99f12ce7d2ab3db414772889c25a9eb3b2aa6738a093"
+    },
+    {
+      "name": "corp-insolvency-588g-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "61c118882988d3d70388e766f97ae475a5f19cbad7e56a046daf5e24160a6e7b"
+    },
+    {
+      "name": "corp-insolvency-588g-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "41d842481c6b454dd2616d25a18f691f18acffbec992686783c4e2d14ebd0f0b"
+    },
+    {
+      "name": "corp-insolvency-588g-3a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "86de96de069ef66d6d02d256b4384550eda70598ec2c5de08867ef69b2e39586"
+    },
+    {
+      "name": "corp-insolvency-588g-3b",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "80c113209844cbb3c9699535624f01741df39b890505113ca54bb092c53c12e9"
+    },
+    {
+      "name": "corp-insolvency-588ga-1",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 391, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be supplied line IDs\n",
+      "failure_report": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588ga-1.corporate_insolvent_trading_checkpoint.0f701382acf4.failure.json",
+      "failure_report_sha256": "0a1d0f8044fd99d3c7a988a1c86b1a52629843873118fe18390b0992eea062e1"
+    },
+    {
+      "name": "corp-insolvency-588ga-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "31922f4e67ef2b3ef48b1e2a2dce443f390de812e8cd9c8194f5b28282c96d82"
+    },
+    {
+      "name": "corp-insolvency-588ga-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c67396cff2cfbcb190ad7d671b90448d0ac2efd3e96b8f9a1b7a47415dba65dd"
+    },
+    {
+      "name": "corp-insolvency-588ga-4",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 391, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: input does not affect the predicate: substantial_compliance_attained\n",
+      "failure_report": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588ga-4.corporate_insolvent_trading_checkpoint.0f701382acf4.failure.json",
+      "failure_report_sha256": "5556b8a6795ac6385246ff635c6412ca5a0c3286e4d3223c57862ca5af8fa356"
+    },
+    {
+      "name": "corp-insolvency-588ga-5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "731af0995ba0c8310d888d2e5daffcb280b7864d8e5534b0ad4304abfc44d11e"
+    },
+    {
+      "name": "corp-insolvency-588ga-6",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3294345baff6def79166da651ff3f68787d984d3466536ecb9a2b034bd0a50cd"
+    },
+    {
+      "name": "corp-insolvency-588gb-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1d2022e1cefa56c3914fee594e1b4605763bf25dc845bb11f8b26b621ef74cb8"
+    },
+    {
+      "name": "corp-insolvency-588gb-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 391, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/corporate_insolvent_trading/corp-insolvency-588gb-2.corporate_insolvent_trading_checkpoint.0f701382acf4.failure.json",
+      "failure_report_sha256": "4d55bfde46cde6c2b1e8a9ea56e4b63ca5134b19ea7bca4d77849ad49815ff1d"
+    },
+    {
+      "name": "corp-insolvency-588gb-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f0db00335f54397b97b7505cfaa9fd8b840746be2c6cd3179959fd183d5b4bca"
+    },
+    {
+      "name": "corp-insolvency-588gb-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a376f0e8c6c2eb16ace73c087fab2814e0dd1e7a2c33c12038cde21cc7888267"
+    },
+    {
+      "name": "corp-insolvency-588gb-5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "77e8952b6afaf575aa8e5410077c2f563f3adac658d5c96664cdf92b7ed2d27c"
+    },
+    {
+      "name": "corp-insolvency-588gb-6",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "28e4236244bb89482f45147724771e0a7f453cb01d0aba08b9c8356fcda08211"
+    },
+    {
+      "name": "corp-insolvency-588gb-7",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "45ee88afd78d66fb85c5f48abafd1410ccfcb89d2c181a8f7ab0be56343bf51a"
+    },
+    {
+      "name": "corp-insolvency-588h-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "03e601a42b9d4aa8b71cc870c7a89d278c3cb9dcf7b1e058428a3141089b984c"
+    },
+    {
+      "name": "corp-insolvency-588h-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6780d17483f934a4486fe914b4768af3d1278ac547dae0ca26d059a1c960c7f7"
+    },
+    {
+      "name": "corp-insolvency-588h-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a5595d2f14e40dc72705a19bef11d3c394a39c822eb92a31f3c17405c5845085"
+    },
+    {
+      "name": "corp-insolvency-588h-3a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "733db36c2421d28236910fdcd6818f687abe60b93a98fe132098378518c11a05"
+    },
+    {
+      "name": "corp-insolvency-588h-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b6aaf420deeb1d16d76835313a1a3cf5341937d1c328e4c107ef2665d298aa10"
+    },
+    {
+      "name": "corp-insolvency-588h-5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a941108a8b376e32b1ca072236aec2fd86110f4915c1a25d87c225dc73ba8303"
+    },
+    {
+      "name": "corp-insolvency-588h-6",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "cf5a547bb316629b33bd433b46026e3244c5724af3f0f00f2b3ea0fe09a7afdd"
+    }
+  ]
+}

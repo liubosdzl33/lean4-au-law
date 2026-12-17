@@ -4830,3 +4830,18 @@ Conduct elements may coexist with an exception or an unterminated deed.
 These intended overlaps do not establish a statutory contradiction.
 The [local comparisons](corporate_books_admin_bindings.json) record
 differences under the supplied mappings.
+
+
+## Corporate insolvent trading
+
+The [model](../docs/CORPORATE_INSOLVENT_TRADING.md) connects sections
+588G, 588GA, 588GB and 588H. Eight configured checks test the civil scope
+gate, criminal elements alongside a better course, orders preventing
+compliance or evidence exclusions, and the limited effect of the disposition
+exclusion. Solvency evidence can coexist with an exclusion of the defence.
+Reasonable steps remain a separate defence for consideration.
+
+The [local comparisons](corporate_insolvent_trading_bindings.json) show
+differences under the supplied mappings. The checks do not establish a
+statutory contradiction. The newer compilation differs in the extracted
+588GA definition and needs separate review.

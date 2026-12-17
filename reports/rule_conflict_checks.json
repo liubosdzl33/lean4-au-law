@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "958231405d1d628a837daf5e8bd2d6866b8144cdf333ac9561459363671c0942",
+  "scenarios_sha256": "63a4711ac5224af7fe1d5a1e87d3eae3edfdd521c3ec4d4458a381b3e993975b",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -16098,6 +16098,240 @@
           "source_key": "corporations-act-2001",
           "provision": "198G",
           "sha256": "de9695967db5d11e15987ea65e9d916e1492d44104dfdcbd23dc054dd861203e"
+        }
+      ]
+    },
+    {
+      "id": "insolvent-civil-without-scope",
+      "interpretation": "Civil contravention requires subsection 588G(1) scope.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_insolvent_civil",
+          "source_key": "corporations-act-2001",
+          "provision": "588G",
+          "sha256": "7bfc674d790d001ca39d3a18af986ec49833c1aa7be88496c9550c7b88ea3130"
+        }
+      ]
+    },
+    {
+      "id": "insolvent-criminal-with-harbour-course",
+      "interpretation": "A better course alone does not remove criminal elements under 588G(3). Other harbour conditions are separate.",
+      "expect": "overlap",
+      "assignments": 256,
+      "enabled": 8,
+      "barred": 32,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "debt": true,
+          "director": true,
+          "insolvent": true,
+          "suspected": true,
+          "dishonest": true,
+          "started": true,
+          "developing": true,
+          "better": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_insolvent_better_course",
+          "source_key": "corporations-act-2001",
+          "provision": "588GA",
+          "sha256": "e5615fd418fdb82c83fb4dbfd2d94cfd672b44fb429a39ed5c713f4b86801f4e"
+        },
+        {
+          "id": "corp_insolvent_criminal",
+          "source_key": "corporations-act-2001",
+          "provision": "588G",
+          "sha256": "ceb0e3c45c7efc861fc7a53c280d429c5903667bbc1215cdc852fc1b492c187c"
+        }
+      ]
+    },
+    {
+      "id": "insolvent-current-order-exception",
+      "interpretation": "An applicable order removes the subsection 588GA(4) exclusion for that failure.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 9,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_insolvent_compliance_failure",
+          "source_key": "corporations-act-2001",
+          "provision": "588GA",
+          "sha256": "248f18b05ecbd2e53e1a6d325f7995fe11cd505be61bef6a8b0740d931546f27"
+        }
+      ]
+    },
+    {
+      "id": "insolvent-later-order-exception",
+      "interpretation": "A relevant order removes the retrospective exclusion for that failure.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_insolvent_retrospective_failure",
+          "source_key": "corporations-act-2001",
+          "provision": "588GA",
+          "sha256": "53aff5b4bd33995fe4dbe61fb570fb95c349d2d3783026a84bea2f9039a1667d"
+        }
+      ]
+    },
+    {
+      "id": "insolvent-books-order-exception",
+      "interpretation": "An order in force for the person and material prevents the books exclusion.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_insolvent_books_excluded",
+          "source_key": "corporations-act-2001",
+          "provision": "588GB",
+          "sha256": "9203056b5930b91600ddfd60a70a3a4aec3c04315d06a5b2fef502a157c5c12d"
+        }
+      ]
+    },
+    {
+      "id": "insolvent-information-order-exception",
+      "interpretation": "An order in force for the person and material prevents the information exclusion.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_insolvent_information_excluded",
+          "source_key": "corporations-act-2001",
+          "provision": "588GB",
+          "sha256": "e62d177175f00f907e6a3a3cb06d58c5115d836848cafa5935773458f277f7ff"
+        }
+      ]
+    },
+    {
+      "id": "insolvent-solvency-exclusion",
+      "interpretation": "The evidence can satisfy the solvency test while subsection 588H(3A) excludes reliance on it.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 3,
+      "barred": 24,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "disposition": true,
+          "within": true,
+          "admin": false,
+          "cessation": true,
+          "proved": true,
+          "grounds": true,
+          "expected": true
+        },
+        {
+          "disposition": true,
+          "within": true,
+          "admin": true,
+          "cessation": false,
+          "proved": true,
+          "grounds": true,
+          "expected": true
+        },
+        {
+          "disposition": true,
+          "within": true,
+          "admin": true,
+          "cessation": true,
+          "proved": true,
+          "grounds": true,
+          "expected": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_insolvent_solvency_exclusion",
+          "source_key": "corporations-act-2001",
+          "provision": "588H",
+          "sha256": "cccec39aafa9c965a44142ed2abc68b5e1e707bced30d4e6de741e69e3b2cf12"
+        },
+        {
+          "id": "corp_insolvent_solvency_expectation",
+          "source_key": "corporations-act-2001",
+          "provision": "588H",
+          "sha256": "4fde7c14f58a1361c78fe595834c53192f00689521d33b8bf3098167872fdbc5"
+        }
+      ]
+    },
+    {
+      "id": "insolvent-steps-remain",
+      "interpretation": "Subsection 588H(3A) excludes the solvency and information defences, leaving reasonable steps available for consideration.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 3,
+      "barred": 12,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "disposition": true,
+          "within": true,
+          "admin": false,
+          "cessation": true,
+          "proved": true,
+          "steps": true
+        },
+        {
+          "disposition": true,
+          "within": true,
+          "admin": true,
+          "cessation": false,
+          "proved": true,
+          "steps": true
+        },
+        {
+          "disposition": true,
+          "within": true,
+          "admin": true,
+          "cessation": true,
+          "proved": true,
+          "steps": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_insolvent_reasonable_steps",
+          "source_key": "corporations-act-2001",
+          "provision": "588H",
+          "sha256": "ba685e1e34bdde417880e8e8712e5b09aa82197a0411b8df86702c2cbdb086a9"
+        },
+        {
+          "id": "corp_insolvent_solvency_exclusion",
+          "source_key": "corporations-act-2001",
+          "provision": "588H",
+          "sha256": "cccec39aafa9c965a44142ed2abc68b5e1e707bced30d4e6de741e69e3b2cf12"
         }
       ]
     }

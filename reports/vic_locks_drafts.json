@@ -1,0 +1,437 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "70": "When does section 70(1) require a functioning deadlock for an external door? Include the reasonable exception in (1A).",
+      "70A": "When does section 70A(1) apply? Focus only on the scope of the section.",
+      "70B": "When does section 70B(1) allow the specified person to change a lock?",
+      "71": "When may a renter apply to the Tribunal under section 71(1)?"
+    }
+  },
+  "drafts": {
+    "70": {
+      "binding": {
+        "section": "70",
+        "text_sha256": "2df36d61de7a40bbe3465ad33c983016053a68e85400d60621118c5c3aad551e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2294.2,
+            "prompt_sha256": "7b729278e93b56008128f936a157b93720ef2b3a0dddaa6d6ca9843f04a0e037",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1299,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 180,
+            "load_duration_ns": 130163981
+          }
+        }
+      ],
+      "candidate": {
+        "name": "deadlock_required",
+        "meaning": "A functioning deadlock is required for an external door unless a reasonable exception applies.",
+        "inputs": [
+          "external_door",
+          "not_screen_door_attached",
+          "not_excluded_by_another_act",
+          "not_blocked_by_security_barrier"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "external_door",
+              "value": true
+            },
+            {
+              "input": "not_screen_door_attached",
+              "value": true
+            },
+            {
+              "input": "not_excluded_by_another_act",
+              "value": true
+            },
+            {
+              "input": "not_blocked_by_security_barrier",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L17, L19, L21",
+        "limitations": [
+          "The definition of 'external door' and 'security barrier' are not modeled",
+          "The reasonableness of exceptions is not quantified in the model"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "external_door"
+          },
+          {
+            "var": "not_screen_door_attached"
+          },
+          {
+            "var": "not_excluded_by_another_act"
+          },
+          {
+            "var": "not_blocked_by_security_barrier"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 415,
+        "end": 1449,
+        "sha256": "bcfcab483eac5e90aa10d34c4cad72c6ea2cbb1ec08d100021d76eda4bb0ebd1",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L7",
+          "L17",
+          "L19",
+          "L21"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_deadlock_required (arg_external_door arg_not_screen_door_attached arg_not_excluded_by_another_act arg_not_blocked_by_security_barrier : Bool) : Bool :=\n  (arg_external_door && arg_not_screen_door_attached && arg_not_excluded_by_another_act && arg_not_blocked_by_security_barrier)\ntheorem candidate_deadlock_required_has_true_case : candidate_deadlock_required true true true true = true := by decide\ntheorem candidate_deadlock_required_has_false_case : candidate_deadlock_required false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "70A": {
+      "binding": {
+        "section": "70A",
+        "text_sha256": "7d115a8661fcb0845d5e0174ef279883f3135e5c5a06f94e8f16c16ea418a352"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 14012.86,
+            "prompt_sha256": "0ad466dbc797b7b1a3c95e3d56ce8000241ed0bfaaf959257e7d6d6e8a495658",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 2851,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 884,
+            "load_duration_ns": 131739438
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 11865.01,
+            "prompt_sha256": "5811f6ca7b5fc24fc0919e4d730703e36699ff86a96e9c1a5bbfca7b2464c250",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 2868,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 827,
+            "load_duration_ns": 133593878
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 11722.78,
+            "prompt_sha256": "91d8ddc81fa384f63e1eed6305b3e0608ce1a8fbd6d48cb0e888eba09a7c7dfe",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 2867,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 836,
+            "load_duration_ns": 133501778
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 13227.09,
+            "prompt_sha256": "ae066097acdcde955d68647b59d8cd26da5cd202d7793ffb2b08bbc6afd687eb",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 2876,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 836,
+            "load_duration_ns": 137090420
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 11355.93,
+            "prompt_sha256": "c8aad3ac25da0d7f5a9feee31daf33f2cbfe8f2e1df74e4efd307398b76cc7e2",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 2892,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 836,
+            "load_duration_ns": 142254785
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 10733.48,
+            "prompt_sha256": "c8aad3ac25da0d7f5a9feee31daf33f2cbfe8f2e1df74e4efd307398b76cc7e2",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 2892,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 836,
+            "load_duration_ns": 133550044
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3906.74,
+            "prompt_sha256": "ae066097acdcde955d68647b59d8cd26da5cd202d7793ffb2b08bbc6afd687eb",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 2876,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 307,
+            "load_duration_ns": 132322155
+          }
+        }
+      ],
+      "candidate": {
+        "name": "section_70a_1_applies",
+        "meaning": "true means the conditions in subsection (1) are satisfied",
+        "inputs": [
+          "exclusion_condition_in_order",
+          "protected_person_party_to_agreement",
+          "protected_person_residing_in_prems",
+          "tribunal_order_not_made"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "exclusion_condition_in_order",
+              "value": true
+            },
+            {
+              "input": "protected_person_party_to_agreement",
+              "value": true
+            },
+            {
+              "input": "protected_person_residing_in_prems",
+              "value": true
+            },
+            {
+              "input": "tribunal_order_not_made",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L14, L15, L16",
+        "limitations": [
+          "exclusion_condition_in_order refers to the presence of an exclusion condition in a family violence intervention order, family violence safety notice, or recognised non-local DVO or personal safety intervention order",
+          "protected_person_party_to_agreement refers to the protected person being a party to the residential rental agreement",
+          "protected_person_residing_in_prems refers to the protected person residing in the rented premises as their principal place of residence",
+          "tribunal_order_not_made refers to the Tribunal not having made an order under section 91W(1)(b) in relation to the protected person"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "exclusion_condition_in_order"
+          },
+          {
+            "var": "protected_person_party_to_agreement"
+          },
+          {
+            "var": "protected_person_residing_in_prems"
+          },
+          {
+            "var": "tribunal_order_not_made"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1024,
+        "end": 1263,
+        "sha256": "b166cecd6a79fa53be80968e4afe64d0fb39b929a8e3022d4ee90c7231e64565",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L14",
+          "L15",
+          "L16"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_section_70a_1_applies (arg_exclusion_condition_in_order arg_protected_person_party_to_agreement arg_protected_person_residing_in_prems arg_tribunal_order_not_made : Bool) : Bool :=\n  (arg_exclusion_condition_in_order && arg_protected_person_party_to_agreement && arg_protected_person_residing_in_prems && arg_tribunal_order_not_made)\ntheorem candidate_section_70a_1_applies_has_true_case : candidate_section_70a_1_applies true true true true = true := by decide\ntheorem candidate_section_70a_1_applies_has_false_case : candidate_section_70a_1_applies false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "70B": {
+      "binding": {
+        "section": "70B",
+        "text_sha256": "501179ddbd6429695440b9f41750e5d70ebb6003836df29c4c7275c9cc30dbe6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3422.99,
+            "prompt_sha256": "e1660c87455fd26b52619395e4e499d6dbb71990e1981e3aa41b3ed271e90234",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 713,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 292,
+            "load_duration_ns": 131793851
+          }
+        }
+      ],
+      "candidate": {
+        "name": "lock_change_allowed",
+        "meaning": "true means the specified person is permitted to change any external door or window lock of the rented premises",
+        "inputs": [
+          "order_made_by_tribunal",
+          "order_under_91w_1b_or_1a_b",
+          "order_terminating_rental_agreement",
+          "order_requiring_new_agreement",
+          "specified_person_in_new_agreement"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "order_made_by_tribunal",
+              "value": true
+            },
+            {
+              "input": "order_under_91w_1b_or_1a_b",
+              "value": true
+            },
+            {
+              "input": "order_terminating_rental_agreement",
+              "value": true
+            },
+            {
+              "input": "order_requiring_new_agreement",
+              "value": true
+            },
+            {
+              "input": "specified_person_in_new_agreement",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11",
+        "limitations": [
+          "does not model the requirement to give keys to the residential rental provider and other parties",
+          "does not model the prohibition on giving keys to former parties to the existing agreement",
+          "does not model the duty provision nature of the section",
+          "does not model the consequences of contravention"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "order_made_by_tribunal"
+          },
+          {
+            "var": "order_under_91w_1b_or_1a_b"
+          },
+          {
+            "var": "order_terminating_rental_agreement"
+          },
+          {
+            "var": "order_requiring_new_agreement"
+          },
+          {
+            "var": "specified_person_in_new_agreement"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 511,
+        "end": 657,
+        "sha256": "641b13812dea2b285329b6d70510d61f96cc0edba2b32b7f1f63cc4d8ab37d35",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L11"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_lock_change_allowed (arg_order_made_by_tribunal arg_order_under_91w_1b_or_1a_b arg_order_terminating_rental_agreement arg_order_requiring_new_agreement arg_specified_person_in_new_agreement : Bool) : Bool :=\n  (arg_order_made_by_tribunal && arg_order_under_91w_1b_or_1a_b && arg_order_terminating_rental_agreement && arg_order_requiring_new_agreement && arg_specified_person_in_new_agreement)\ntheorem candidate_lock_change_allowed_has_true_case : candidate_lock_change_allowed true true true true true = true := by decide\ntheorem candidate_lock_change_allowed_has_false_case : candidate_lock_change_allowed false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "71": {
+      "binding": {
+        "section": "71",
+        "text_sha256": "f34843ee6041911623ede93a87124cd9a5d32f3ee2c89b6f4730e849c1a5f9c8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2316.43,
+            "prompt_sha256": "40b5b6d110b021b2e333b8a211343f2e1225f6d045d25f775751788d2a6e6f41",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 812,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 178,
+            "load_duration_ns": 130315418
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_apply_to_tribunal",
+        "meaning": "true means the renter is entitled to apply to the Tribunal under section 71(1) based on the stated condition",
+        "inputs": [
+          "consent_withheld",
+          "belief_unreasonable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "consent_withheld",
+              "value": true
+            },
+            {
+              "input": "belief_unreasonable",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8, L17, L20",
+        "limitations": [
+          "does not model the procedural requirements for making an application",
+          "does not model the Tribunal's determination process",
+          "does not model the consequences of the Tribunal's decision"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "consent_withheld"
+          },
+          {
+            "var": "belief_unreasonable"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 347,
+        "end": 1118,
+        "sha256": "c4588d23233874d1941ae18afafe686634e2975b8470fe4115c657d09eaa4ac9",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L8",
+          "L17",
+          "L20"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_apply_to_tribunal (arg_consent_withheld arg_belief_unreasonable : Bool) : Bool :=\n  (arg_consent_withheld && arg_belief_unreasonable)\ntheorem candidate_may_apply_to_tribunal_has_true_case : candidate_may_apply_to_tribunal true true = true := by decide\ntheorem candidate_may_apply_to_tribunal_has_false_case : candidate_may_apply_to_tribunal false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

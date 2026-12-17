@@ -1,0 +1,87 @@
+{
+  "model_sha256": "a01ae653c1d6dc3e48322c61b539995f89ab2339baa90a89b8f5aa347aadcaf9",
+  "pins_sha256": "ccb270475efdc58b81fe500e4ec8ec6e72f6beee38e83558e642c11bd310cda9",
+  "scope": "Selected sections 70\u201371. Legal classifications and timing are supplied findings.",
+  "checks": [
+    {
+      "scenario": "door-scope",
+      "assignments": 8
+    },
+    {
+      "scenario": "reasonable-exception",
+      "assignments": 4
+    },
+    {
+      "scenario": "deadlock-duty",
+      "assignments": 8
+    },
+    {
+      "scenario": "window-duty",
+      "assignments": 4
+    },
+    {
+      "scenario": "ordinary-key",
+      "assignments": 16
+    },
+    {
+      "scenario": "master-consent",
+      "assignments": 8
+    },
+    {
+      "scenario": "withholding",
+      "assignments": 4
+    },
+    {
+      "scenario": "protected-scope",
+      "assignments": 64
+    },
+    {
+      "scenario": "protected-change",
+      "assignments": 4
+    },
+    {
+      "scenario": "protected-giving",
+      "assignments": 64
+    },
+    {
+      "scenario": "knowledge",
+      "assignments": 4
+    },
+    {
+      "scenario": "excluded-supply",
+      "assignments": 8
+    },
+    {
+      "scenario": "specific-override",
+      "assignments": 4
+    },
+    {
+      "scenario": "effective-key-duty",
+      "assignments": 32
+    },
+    {
+      "scenario": "new-order",
+      "assignments": 8
+    },
+    {
+      "scenario": "new-key",
+      "assignments": 32
+    },
+    {
+      "scenario": "old-party",
+      "assignments": 8
+    },
+    {
+      "scenario": "application",
+      "assignments": 8
+    },
+    {
+      "scenario": "tribunal-change",
+      "assignments": 4
+    },
+    {
+      "scenario": "instrument-end-and-disclosure",
+      "assignments": 26
+    }
+  ]
+}

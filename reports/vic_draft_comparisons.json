@@ -55,6 +55,13 @@
       "generated_tokens": 1567,
       "model_elapsed_ms": 20724.36,
       "missing_usage_attempts": 0
+    },
+    "locks": {
+      "recorded_attempts": 10,
+      "prompt_tokens": 22946,
+      "generated_tokens": 6012,
+      "model_elapsed_ms": 84857.51,
+      "missing_usage_attempts": 0
     }
   },
   "uncompared": [
@@ -89,7 +96,8 @@
     "duties": "cea196ae4cb6b04b908393e4d6e7920b1bf05b41c5f38609bb73771369b7fc68",
     "provision": "3571a8035dca3d9604c28a121df77d33050825b75d87a5b05b25540546c8a4d6",
     "maintenance": "0e2911d3b7f9a202b94ffe43291336cb22794571878097f4d630fa51fd13c446",
-    "safety_records": "08ea23f68e77f03a636a2df98eac7cb8babaabc07432f3b91864d1de068affe0"
+    "safety_records": "08ea23f68e77f03a636a2df98eac7cb8babaabc07432f3b91864d1de068affe0",
+    "locks": "b2a6d8fb11ffdbef86fff9dfa1cdbc30abd13eae3fe026d14c86c42b5bb59581"
   },
   "lean_sha256": {
     "InterpretationOfLegislationAct1984": "4dda4c3c86a06d5eefa6cd2aca00438e122607b6473e8d9fe12c310060488b32",
@@ -99,7 +107,8 @@
     "ResidentialTenancyDuties": "5e17ca82f6cf6526d1d238ebb8ea62c4109ac64e2a5ea338cc87e7e70424e921",
     "ResidentialTenancyProvision": "bd09dc9f106c8dc284649e3ca32c158183310c35b3315288cb698be08f6f355b",
     "ResidentialTenancyMaintenance": "20aa9036b2cab2a6791143b5c48318f110280648e829829715052ddba6f2ce56",
-    "ResidentialTenancySafetyRecords": "17323b9f492d5e0073a1356721458a5443b1eff0bd2c40416746bc4fc0378544"
+    "ResidentialTenancySafetyRecords": "17323b9f492d5e0073a1356721458a5443b1eff0bd2c40416746bc4fc0378544",
+    "ResidentialTenancyLocks": "a01ae653c1d6dc3e48322c61b539995f89ab2339baa90a89b8f5aa347aadcaf9"
   },
   "comparisons": [
     {
@@ -1290,6 +1299,75 @@
           "lean_reference": true
         }
       ]
+    },
+    {
+      "source": "locks",
+      "section": "70",
+      "assumptions": "Compare a deadlock requirement per door. A different law is mapped to the draft's Act input. Reasonableness and capability require review.",
+      "assignments": 32,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "external": true,
+            "capable": false,
+            "screen": false,
+            "otherLaw": false,
+            "barrier": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "locks",
+      "section": "70A",
+      "assumptions": "The order input means a section 91W(1)(b) order for this person. Party status and principal residence are alternatives.",
+      "assignments": 64,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "excluded": true,
+            "instrument": true,
+            "protected": true,
+            "party": false,
+            "principal": true,
+            "order": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "excluded": true,
+            "instrument": true,
+            "protected": true,
+            "party": true,
+            "principal": false,
+            "order": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "locks",
+      "section": "70B",
+      "assumptions": "Compare the order conditions for the specified person's lock change; subsequent duties are outside this draft.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "locks",
+      "section": "71",
+      "assumptions": "Assume the applicant is a renter. A belief supports application only.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
     }
   ]
 }

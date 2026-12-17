@@ -23,6 +23,7 @@ MODELS = {
     "provision": ROOT / "reports/vic_provision_drafts.json",
     "maintenance": ROOT / "reports/vic_maintenance_drafts.json",
     "safety_records": ROOT / "reports/vic_safety_records_drafts.json",
+    "locks": ROOT / "reports/vic_locks_drafts.json",
 }
 OUT = ROOT / "reports/vic_draft_comparisons.json"
 
@@ -300,6 +301,39 @@ def cases():
            "Assume a utility appliance supplied by the provider. Treat the provider finding as referring to the original appliance. Compare the trigger, independent of the replacement rating.")
 
 
+    yield ("locks", "70", ["external", "capable", "screen", "otherLaw", "barrier"],
+           lambda x: {"external_door": x["external"], "not_screen_door_attached": not x["screen"],
+                      "not_excluded_by_another_act": not x["otherLaw"],
+                      "not_blocked_by_security_barrier": not x["barrier"]},
+           lambda x: x["external"] and x["capable"] and not x["screen"] and not (x["otherLaw"] or x["barrier"]),
+           lambda x: f"(deadlockRuleApplies {b(x['external'])} {b(x['capable'])} {b(x['screen'])} && "
+                     f"! (reasonableNotToDeadlock {b(x['otherLaw'])} {b(x['barrier'])}))",
+           "Compare a deadlock requirement per door. A different law is mapped to the draft's Act input. Reasonableness and capability require review.")
+    yield ("locks", "70A", ["excluded", "instrument", "protected", "party", "principal", "order"],
+           lambda x: {"exclusion_condition_in_order": x["excluded"] and x["instrument"],
+                      "protected_person_party_to_agreement": x["protected"] and x["party"],
+                      "protected_person_residing_in_prems": x["protected"] and x["principal"],
+                      "tribunal_order_not_made": not x["order"]},
+           lambda x: x["excluded"] and x["instrument"] and x["protected"] and
+                     (x["party"] or (x["principal"] and not x["party"])) and not x["order"],
+           lambda x: f"protectedPersonRuleApplies {b(x['excluded'])} {b(x['instrument'])} "
+                     f"{b(x['protected'])} {b(x['party'])} {b(x['principal'] and not x['party'])} {b(x['order'])}",
+           "The order input means a section 91W(1)(b) order for this person. Party status and principal residence are alternatives.")
+    yield ("locks", "70B", ["tribunal", "correctOrder", "terminates", "new", "specified"],
+           lambda x: {"order_made_by_tribunal": x["tribunal"], "order_under_91w_1b_or_1a_b": x["correctOrder"],
+                      "order_terminating_rental_agreement": x["terminates"], "order_requiring_new_agreement": x["new"],
+                      "specified_person_in_new_agreement": x["specified"]},
+           lambda x: all(x.values()),
+           lambda x: f"newAgreementLockRuleApplies {b(x['tribunal'] and x['correctOrder'])} "
+                     f"{b(x['terminates'])} {b(x['new'] and x['specified'])}",
+           "Compare the order conditions for the specified person's lock change; subsequent duties are outside this draft.")
+    yield ("locks", "71", ["withheld", "belief"],
+           lambda x: {"consent_withheld": x["withheld"], "belief_unreasonable": x["belief"]},
+           lambda x: x["withheld"] and x["belief"],
+           lambda x: f"lockApplicationPermitted true {b(x['withheld'])} {b(x['belief'])}",
+           "Assume the applicant is a renter. A belief supports application only.")
+
+
 def digest(path: Path) -> str:
     return sha256(path.read_bytes()).hexdigest()
 
@@ -327,7 +361,8 @@ def compare(verify_lean: bool) -> dict:
                          "duties": "ResidentialTenancyDuties",
                          "provision": "ResidentialTenancyProvision",
                          "maintenance": "ResidentialTenancyMaintenance",
-                         "safety_records": "ResidentialTenancySafetyRecords"}[source]
+                         "safety_records": "ResidentialTenancySafetyRecords",
+                         "locks": "ResidentialTenancyLocks"}[source]
             assertions.append(f"example : ({lean(values)}) = {b(expected)} := by decide")
             # Each assertion is scoped to the correct source namespace below.
             assertions[-1] = f"open {VIC}.{namespace} in\n{assertions[-1]}"
@@ -345,7 +380,8 @@ def compare(verify_lean: bool) -> dict:
                   "import LeanAuLaw.Victoria.ResidentialTenancyDuties\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyProvision\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyMaintenance\n"
-                  "import LeanAuLaw.Victoria.ResidentialTenancySafetyRecords\n")
+                  "import LeanAuLaw.Victoria.ResidentialTenancySafetyRecords\n"
+                  "import LeanAuLaw.Victoria.ResidentialTenancyLocks\n")
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
             f.write(header + "\n".join(assertions) + "\n")
             f.flush()
@@ -368,7 +404,7 @@ def compare(verify_lean: bool) -> dict:
             "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
             "draft_sha256": {k: digest(p) for k, p in MODELS.items()},
             "lean_sha256": {n: digest(ROOT / f"LeanAuLaw/Victoria/{n}.lean") for n in
-                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords")},
+                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks")},
             "comparisons": rows}
 
 

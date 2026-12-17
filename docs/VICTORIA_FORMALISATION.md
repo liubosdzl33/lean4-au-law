@@ -97,6 +97,27 @@ Section fingerprints use whitespace-normalised `pdftotext -layout` output.
 A different Poppler version may require inspection of extraction differences.
 The draft check revalidates saved candidates and does not call a model.
 
+The [locks model](../LeanAuLaw/Victoria/ResidentialTenancyLocks.lean)
+covers selected rules in sections 70–71. It distinguishes ordinary deadlock,
+window and key duties from the protected-person rules in section 70A and
+the new-agreement rules in section 70B. Section 70A can displace ordinary
+key sharing. The model also distinguishes a renter's belief supporting an
+application from the Tribunal's determination. Instrument classification,
+knowledge, practicability and party status are supplied findings. Disclosure
+permissions are modeled for documents received under section 70A(3)(a)(ii).
+
+The [finite checks](../reports/vic_lock_checks.json) compare 318 assignments
+across 20 scenarios with Lean. They check the supplied Boolean and categorical
+interpretations and cannot establish that a real order or person qualifies.
+
+The [draft comparisons](../reports/vic_draft_comparisons.json) record
+differences for sections 70 and 70A. The section 70 draft omits door
+capability. The section 70A draft requires both party status and residence
+under the supplied bindings, while the model allows either route. Sections
+70B and 71 agree on the tested domains. None of these drafts is approved.
+The local attempts, including failures, used 22,946 prompt tokens and
+6,012 generated tokens in 84.86 seconds of model-call time.
+
 ## Local drafting
 
 Run `python3 tools/draft_victoria.py --source interpretation` or use
@@ -110,3 +131,12 @@ used 11,386 prompt tokens and 2,408 generated tokens across 12 attempts,
 taking 29.68 seconds of model-call time. The tenancies batch used 7,478
 prompt tokens and 1,405 generated tokens across 8 attempts, taking 17.14
 seconds. These times exclude waiting, parsing and compilation.
+
+For sections 70–71, run `python3 -m tools.draft_victoria --source locks`.
+The saved candidates are unreviewed and cover the specific questions in
+`LOCK_JOBS`. Run with `--check` to validate saved candidates without inference.
+
+```sh
+python3 -m tools.verify_victoria_tenancies
+python3 tools/check_victoria_locks.py --check --verify-lean
+```

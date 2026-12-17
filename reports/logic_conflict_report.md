@@ -4427,3 +4427,19 @@ restrictions. Relevance and independent exclusions remain separate.
 The local drafts overstated the general cross-examination condition and
 omitted some section 66 conditions. No contradiction was found in the encoded
 properties. The court's legal and factual findings remain supplied inputs.
+
+## Victorian tenancy locks
+
+The [lock checks](vic_lock_checks.json) cover 318 assignments in 20 scenarios.
+Section 70A(8) gives the protected-person provisions priority over section 70.
+The model proves that a key supply prohibited under section 70A(5) cannot
+also be required by the modeled ordinary duty for the same excluded
+recipient. Section 70B separately restricts supply to former parties who
+are outside the new agreement. The section 71 application threshold and
+Tribunal determination are separate findings. These checks use supplied
+classifications and do not resolve the status of a particular order.
+
+The [local draft comparisons](vic_draft_comparisons.json) found one
+difference in 32 assignments for section 70 and two in 64 for section
+70A. The differences concern door capability and alternative eligibility
+routes. They are draft encoding errors under the supplied bindings.

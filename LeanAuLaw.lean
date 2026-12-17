@@ -422,3 +422,5 @@ import LeanAuLaw.Commonwealth.DataBreachDirections
 import LeanAuLaw.Commonwealth.FairWorkWageDeductions
 
 import LeanAuLaw.Commonwealth.CriminalHearsay
+
+import LeanAuLaw.Victoria.ResidentialTenancyLocks

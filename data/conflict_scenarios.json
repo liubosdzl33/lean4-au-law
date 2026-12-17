@@ -22315,6 +22315,226 @@
       },
       "expect": "disjoint",
       "interpretation": "The later detention route requires a deadline no later than the four-hour endpoint."
+    },
+    {
+      "id": "migration-127-review-time",
+      "variables": [
+        "ground",
+        "right",
+        "art",
+        "time",
+        "who",
+        "where"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_cancel_notice_contents_s127",
+          "inputs": {
+            "groundSpecified": {
+              "var": "ground"
+            },
+            "reviewRight": {
+              "var": "right"
+            },
+            "artReviewStated": {
+              "var": "art"
+            },
+            "timeStated": {
+              "var": "time"
+            },
+            "whoStated": {
+              "var": "who"
+            },
+            "whereStated": {
+              "var": "where"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "right"
+          },
+          {
+            "not": {
+              "var": "time"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A notice cannot comply with section 127(2) when review is available and the time is omitted."
+    },
+    {
+      "id": "migration-131-prescribed-bar",
+      "variables": [
+        "considered",
+        "noGround",
+        "otherReason",
+        "prescribed"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "migration_revoke_required_s131",
+              "inputs": {
+                "responsesConsidered": {
+                  "var": "considered"
+                },
+                "notSatisfiedGround": {
+                  "var": "noGround"
+                },
+                "satisfiedOtherReason": {
+                  "var": "otherReason"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "migration_revoke_bar_s131",
+                "inputs": {
+                  "prescribedMandatoryCancellation": {
+                    "var": "prescribed"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_revoke_bar_s131",
+          "inputs": {
+            "prescribedMandatoryCancellation": {
+              "var": "prescribed"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Prescribed mandatory cancellation circumstances override the section 131(1) revocation requirement."
+    },
+    {
+      "id": "migration-128-inside-australia",
+      "variables": [
+        "ground",
+        "appropriate",
+        "outside"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_cancel_outside_s128",
+          "inputs": {
+            "ministerSatisfiedGround116": {
+              "var": "ground"
+            },
+            "ministerSatisfiedAppropriateUnderSubdivision": {
+              "var": "appropriate"
+            },
+            "outsideAustralia": {
+              "var": "outside"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "outside"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 128 requires the non-citizen to be outside Australia."
+    },
+    {
+      "id": "migration-133-variation-without-revocation",
+      "variables": [
+        "revoked",
+        "subject"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_revoke_variation_s133",
+          "inputs": {
+            "cancellationRevoked": {
+              "var": "revoked"
+            },
+            "subjectToSubsection1": {
+              "var": "subject"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "revoked"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 133(2) variation requires revocation and is subject to subsection (1)."
+    },
+    {
+      "id": "migration-129-missing-revocation-statement",
+      "variables": [
+        "written",
+        "ground",
+        "particulars",
+        "info",
+        "time",
+        "prescribed",
+        "absent",
+        "reason",
+        "will",
+        "might"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_cancel_outside_notice_contents_s129",
+          "inputs": {
+            "writtenToFormerHolder": {
+              "var": "written"
+            },
+            "groundStated": {
+              "var": "ground"
+            },
+            "groundParticulars": {
+              "var": "particulars"
+            },
+            "informationParticularsDisclosable": {
+              "var": "info"
+            },
+            "invitationWithinSpecifiedTime": {
+              "var": "time"
+            },
+            "prescribedTime": {
+              "var": "prescribed"
+            },
+            "groundAbsenceOption": {
+              "var": "absent"
+            },
+            "reasonAgainstOption": {
+              "var": "reason"
+            },
+            "mandatoryRevocationStatement": {
+              "var": "will"
+            },
+            "possibleRevocationStatement": {
+              "var": "might"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "will"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 129 notice must state that cancellation will be revoked if absence of the ground is shown in time."
     }
   ]
 }

@@ -1,0 +1,132 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:49:58.154016+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "131",
+  "provision_key": "v3:a97ba83f5c4ff3ecbb472cc8b2da4c7ffebf108f39353966e5fcc76ff5bf915c",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision F — Other procedure for cancelling visas under Subdivision D outside Australia / section 131 Decision about revocation of cancellation",
+  "extractor_version": 5,
+  "provision_sha256": "538788aeaa0be170aa120443433310b2a83e440b15308bcfc0a9ca634630935f",
+  "focus": "1",
+  "focus_span": {
+    "start": 46,
+    "end": 370,
+    "sha256": "485b2d8be03b1fb929c864f5352649d5db7fc621bd478599beebe0472e0c6a98"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must the Minister revoke a cancellation after considering the response? Name the rule draft_migration_revocation_131_1.",
+  "usage": {
+    "elapsed_ms": 2877.64,
+    "prompt_sha256": "7224b4bb728af1c4002da3194273dc210b40e83cea92ae6c36526a1fc85bb369",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 623,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 204,
+    "load_duration_ns": 128883624
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2367.1,
+        "prompt_sha256": "b36e97711d58376859866a250d5f566d822e0d9d13c7eb9f11a65cd54873ed31",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 405,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 227,
+        "load_duration_ns": 137740607
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['notice_given']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2877.64,
+        "prompt_sha256": "7224b4bb728af1c4002da3194273dc210b40e83cea92ae6c36526a1fc85bb369",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 623,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 204,
+        "load_duration_ns": 128883624
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_revocation_131_1",
+    "meaning": "true means the Minister must revoke the cancellation",
+    "inputs": [
+      "response_considered",
+      "ground_for_cancellation_not_satisfied",
+      "another_reason_for_revocation"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "response_considered",
+          "value": true
+        },
+        {
+          "input": "ground_for_cancellation_not_satisfied",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "response_considered",
+          "value": true
+        },
+        {
+          "input": "another_reason_for_revocation",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "does not model the application of subsection (2) which may limit revocation",
+      "does not model the Minister's satisfaction or dissatisfaction with the ground for cancellation",
+      "does not model the legal effect of revocation under the Act"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "response_considered"
+          },
+          {
+            "var": "ground_for_cancellation_not_satisfied"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "response_considered"
+          },
+          {
+            "var": "another_reason_for_revocation"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 46,
+    "end": 369,
+    "sha256": "66203c02879ed06180f87f3486b13c4c217f23fdbd4caf004b11cdc6300ac353"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

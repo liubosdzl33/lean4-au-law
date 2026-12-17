@@ -1,0 +1,127 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:49:21.023181+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "127",
+  "provision_key": "v3:cf0321130f8a8348b1d29d6c71d0624255793ea93a01b63660d2a832f9c2a8fb",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 127 Notification of decision",
+  "extractor_version": 5,
+  "provision_sha256": "7f98753fa920dc0c4e6443a89e0f67086a9348bd2b51e754fc023ebe9e816dad",
+  "focus": "2",
+  "focus_span": {
+    "start": 144,
+    "end": 566,
+    "sha256": "f95664eb1e7f70b522e072a5f294b08f9c9b55033e9be00aace2527cb38a9615"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What must a cancellation notice state when Part 5 review is available? Name the rule draft_migration_revocation_127_2.",
+  "usage": {
+    "elapsed_ms": 2908.96,
+    "prompt_sha256": "3b7c1c19d91718ad5358ce424bdccc58f03100268da0dc373b7c63f046b2a70f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 448,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 270,
+    "load_duration_ns": 136700377
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2908.96,
+        "prompt_sha256": "3b7c1c19d91718ad5358ce424bdccc58f03100268da0dc373b7c63f046b2a70f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 448,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 270,
+        "load_duration_ns": 136700377
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_revocation_127_2",
+    "meaning": "true means the cancellation notice must state the grounds for cancellation and, if review is available, include the review process details",
+    "inputs": [
+      "notice_given",
+      "review_available",
+      "art_review_stated",
+      "time_limit_stated",
+      "applicant_eligibility_stated",
+      "application_location_stated"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "review_available",
+          "value": true
+        },
+        {
+          "input": "art_review_stated",
+          "value": true
+        },
+        {
+          "input": "time_limit_stated",
+          "value": true
+        },
+        {
+          "input": "applicant_eligibility_stated",
+          "value": true
+        },
+        {
+          "input": "application_location_stated",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6, L7",
+    "limitations": [
+      "does not model the content of the review application",
+      "does not model the actual review process beyond stating it is available",
+      "does not model the consequences of the review decision"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "review_available"
+      },
+      {
+        "var": "art_review_stated"
+      },
+      {
+        "var": "time_limit_stated"
+      },
+      {
+        "var": "applicant_eligibility_stated"
+      },
+      {
+        "var": "application_location_stated"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 144,
+    "end": 565,
+    "sha256": "7c1733f0c76eb34d40915ce4694c3ced15b7fe921026943eb989471d24a8804d"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,45 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "128",
+  "provision_key": "v3:90bdb71040e2f26042a226bbb14931b562328fc39d61e9f23cfad0f241385983",
+  "provision_sha256": "aec8308744eeecdb95fcbb2c0b079809e60855af59c7e20c881bd99ee4547779",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "128": {
+      "start": 0,
+      "end": 355,
+      "sha256": "aec8308744eeecdb95fcbb2c0b079809e60855af59c7e20c881bd99ee4547779"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_cancel_outside_s128",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "ministerSatisfiedGround116",
+        "ministerSatisfiedAppropriateUnderSubdivision",
+        "outsideAustralia"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ministerSatisfiedGround116"
+          },
+          {
+            "var": "ministerSatisfiedAppropriateUnderSubdivision"
+          },
+          {
+            "var": "outsideAustralia"
+          }
+        ]
+      },
+      "review_note": "The Minister may cancel without prior notice if satisfied of a section 116 ground and appropriateness under this Subdivision and the non-citizen is outside Australia.",
+      "passage_ids": [
+        "128"
+      ]
+    }
+  ]
+}

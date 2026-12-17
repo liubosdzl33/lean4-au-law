@@ -130511,6 +130511,480 @@
       "excerpt_sha256": "47771692ce6d87a92708086c43436d79ada63cec07871e0bde1a9966bab0bfb6",
       "reviewed_on": "2026-12-17",
       "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 125 Application of Subdivision to non ‑ citizen in immigration clearance"
+    },
+    {
+      "id": "migration_cancel_notify_s127",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A decision to cancel triggers written notification to the visa holder.",
+      "boolean_inputs": [
+        "decisionToCancel"
+      ],
+      "formula": {
+        "var": "decisionToCancel"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "127",
+      "provision_key": "v3:cf0321130f8a8348b1d29d6c71d0624255793ea93a01b63660d2a832f9c2a8fb",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f98753fa920dc0c4e6443a89e0f67086a9348bd2b51e754fc023ebe9e816dad",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 127 Notification of decision / subsection (1)"
+    },
+    {
+      "id": "migration_cancel_notice_contents_s127",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The ground must be specified. If Part 5 review by application is available, the notice must state ART review, time, eligible applicants and place.",
+      "boolean_inputs": [
+        "groundSpecified",
+        "reviewRight",
+        "artReviewStated",
+        "timeStated",
+        "whoStated",
+        "whereStated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundSpecified"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "reviewRight"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "artReviewStated"
+                  },
+                  {
+                    "var": "timeStated"
+                  },
+                  {
+                    "var": "whoStated"
+                  },
+                  {
+                    "var": "whereStated"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "127",
+      "provision_key": "v3:cf0321130f8a8348b1d29d6c71d0624255793ea93a01b63660d2a832f9c2a8fb",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f98753fa920dc0c4e6443a89e0f67086a9348bd2b51e754fc023ebe9e816dad",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 127 Notification of decision / subsection (2)"
+    },
+    {
+      "id": "migration_cancel_notice_method_s127",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notification under subsection (1) must be given in the prescribed way.",
+      "boolean_inputs": [
+        "prescribedMethod"
+      ],
+      "formula": {
+        "var": "prescribedMethod"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "127",
+      "provision_key": "v3:cf0321130f8a8348b1d29d6c71d0624255793ea93a01b63660d2a832f9c2a8fb",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f98753fa920dc0c4e6443a89e0f67086a9348bd2b51e754fc023ebe9e816dad",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 127 Notification of decision / subsection (2A)"
+    },
+    {
+      "id": "migration_cancel_notice_validity_s127",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Failure to notify does not affect validity. The input is validity independently of this notification failure.",
+      "boolean_inputs": [
+        "notificationFailed",
+        "decisionOtherwiseValid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notificationFailed"
+          },
+          {
+            "var": "decisionOtherwiseValid"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "127",
+      "provision_key": "v3:cf0321130f8a8348b1d29d6c71d0624255793ea93a01b63660d2a832f9c2a8fb",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f98753fa920dc0c4e6443a89e0f67086a9348bd2b51e754fc023ebe9e816dad",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 127 Notification of decision / subsection (3)"
+    },
+    {
+      "id": "migration_cancel_art267_excluded_s127",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 267 of the ART Act does not apply to notifications given under section 127.",
+      "boolean_inputs": [
+        "notificationUnder127"
+      ],
+      "formula": {
+        "var": "notificationUnder127"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "127",
+      "provision_key": "v3:cf0321130f8a8348b1d29d6c71d0624255793ea93a01b63660d2a832f9c2a8fb",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f98753fa920dc0c4e6443a89e0f67086a9348bd2b51e754fc023ebe9e816dad",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 127 Notification of decision / subsection (4)"
+    },
+    {
+      "id": "migration_cancel_art268_excluded_s127",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 268 of the ART Act does not apply to decisions to cancel a visa.",
+      "boolean_inputs": [
+        "decisionToCancel"
+      ],
+      "formula": {
+        "var": "decisionToCancel"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "127",
+      "provision_key": "v3:cf0321130f8a8348b1d29d6c71d0624255793ea93a01b63660d2a832f9c2a8fb",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f98753fa920dc0c4e6443a89e0f67086a9348bd2b51e754fc023ebe9e816dad",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 127 Notification of decision / subsection (5)"
+    },
+    {
+      "id": "migration_cancel_outside_s128",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may cancel without prior notice if satisfied of a section 116 ground and appropriateness under this Subdivision and the non-citizen is outside Australia.",
+      "boolean_inputs": [
+        "ministerSatisfiedGround116",
+        "ministerSatisfiedAppropriateUnderSubdivision",
+        "outsideAustralia"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ministerSatisfiedGround116"
+          },
+          {
+            "var": "ministerSatisfiedAppropriateUnderSubdivision"
+          },
+          {
+            "var": "outsideAustralia"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "128",
+      "provision_key": "v3:90bdb71040e2f26042a226bbb14931b562328fc39d61e9f23cfad0f241385983",
+      "extractor_version": 5,
+      "excerpt_sha256": "aec8308744eeecdb95fcbb2c0b079809e60855af59c7e20c881bd99ee4547779",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision F — Other procedure for cancelling visas under Subdivision D outside Australia / section 128 Cancellation of visas of people outside Australia"
+    },
+    {
+      "id": "migration_cancel_outside_notice_required_s129",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Cancellation under section 128 requires a written notice to the former holder.",
+      "boolean_inputs": [
+        "cancelledUnder128"
+      ],
+      "formula": {
+        "var": "cancelledUnder128"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "129",
+      "provision_key": "v3:30b516a366e9ce1e60504e0167d991ad673054efa0d3f248652d711aee457df7",
+      "extractor_version": 5,
+      "excerpt_sha256": "42b688f1f3b9f79b3ce4c835ed711d2ab8399e8693074fc92bebfa0359544e08",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision F — Other procedure for cancelling visas under Subdivision D outside Australia / section 129 Notice of cancellation / subsection (1)"
+    },
+    {
+      "id": "migration_cancel_outside_notice_contents_s129",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice states the ground and particulars, invites both grounds-absent and other-reason responses within a prescribed time, and distinguishes will from might revoke.",
+      "boolean_inputs": [
+        "writtenToFormerHolder",
+        "groundStated",
+        "groundParticulars",
+        "informationParticularsDisclosable",
+        "invitationWithinSpecifiedTime",
+        "prescribedTime",
+        "groundAbsenceOption",
+        "reasonAgainstOption",
+        "mandatoryRevocationStatement",
+        "possibleRevocationStatement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenToFormerHolder"
+          },
+          {
+            "var": "groundStated"
+          },
+          {
+            "var": "groundParticulars"
+          },
+          {
+            "var": "informationParticularsDisclosable"
+          },
+          {
+            "var": "invitationWithinSpecifiedTime"
+          },
+          {
+            "var": "prescribedTime"
+          },
+          {
+            "var": "groundAbsenceOption"
+          },
+          {
+            "var": "reasonAgainstOption"
+          },
+          {
+            "var": "mandatoryRevocationStatement"
+          },
+          {
+            "var": "possibleRevocationStatement"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "129",
+      "provision_key": "v3:30b516a366e9ce1e60504e0167d991ad673054efa0d3f248652d711aee457df7",
+      "extractor_version": 5,
+      "excerpt_sha256": "42b688f1f3b9f79b3ce4c835ed711d2ab8399e8693074fc92bebfa0359544e08",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision F — Other procedure for cancelling visas under Subdivision D outside Australia / section 129 Notice of cancellation / subsection (1)"
+    },
+    {
+      "id": "migration_cancel_outside_notice_method_s129",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice must be given in the prescribed way.",
+      "boolean_inputs": [
+        "prescribedMethod"
+      ],
+      "formula": {
+        "var": "prescribedMethod"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "129",
+      "provision_key": "v3:30b516a366e9ce1e60504e0167d991ad673054efa0d3f248652d711aee457df7",
+      "extractor_version": 5,
+      "excerpt_sha256": "42b688f1f3b9f79b3ce4c835ed711d2ab8399e8693074fc92bebfa0359544e08",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision F — Other procedure for cancelling visas under Subdivision D outside Australia / section 129 Notice of cancellation / subsection (2)"
+    },
+    {
+      "id": "migration_cancel_outside_notice_validity_s129",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Failure to notify does not affect validity of the decision. The input supplies validity independently of that failure.",
+      "boolean_inputs": [
+        "notificationFailed",
+        "decisionOtherwiseValid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notificationFailed"
+          },
+          {
+            "var": "decisionOtherwiseValid"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "129",
+      "provision_key": "v3:30b516a366e9ce1e60504e0167d991ad673054efa0d3f248652d711aee457df7",
+      "extractor_version": 5,
+      "excerpt_sha256": "42b688f1f3b9f79b3ce4c835ed711d2ab8399e8693074fc92bebfa0359544e08",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision F — Other procedure for cancelling visas under Subdivision D outside Australia / section 129 Notice of cancellation / subsection (3)"
+    },
+    {
+      "id": "migration_cancel_period_scope_s130",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A prescribed period under paragraph 129(1)(c) is selected according to its specified application. The listed classes and circumstances do not exhaust the regulation-making power.",
+      "boolean_inputs": [
+        "prescribedFor129",
+        "periodAppliesToCase"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribedFor129"
+          },
+          {
+            "var": "periodAppliesToCase"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "130",
+      "provision_key": "v3:76adec12845b42d61bbab5a23adf909457889c1c9b17e4d5b2c0c7dbc9d11bac",
+      "extractor_version": 5,
+      "excerpt_sha256": "88b375298cdd8807fca8b3210488411bf402de920da2110860d8db887a20d8d7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision F — Other procedure for cancelling visas under Subdivision D outside Australia / section 130 Prescribed periods"
+    },
+    {
+      "id": "migration_revoke_required_s131",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After considering any response, revocation is required on either ground, subject to subsection (2).",
+      "boolean_inputs": [
+        "responsesConsidered",
+        "notSatisfiedGround",
+        "satisfiedOtherReason"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "responsesConsidered"
+          },
+          {
+            "or": [
+              {
+                "var": "notSatisfiedGround"
+              },
+              {
+                "var": "satisfiedOtherReason"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "131",
+      "provision_key": "v3:a97ba83f5c4ff3ecbb472cc8b2da4c7ffebf108f39353966e5fcc76ff5bf915c",
+      "extractor_version": 5,
+      "excerpt_sha256": "538788aeaa0be170aa120443433310b2a83e440b15308bcfc0a9ca634630935f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision F — Other procedure for cancelling visas under Subdivision D outside Australia / section 131 Decision about revocation of cancellation / subsection (1)"
+    },
+    {
+      "id": "migration_revoke_bar_s131",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Prescribed circumstances requiring cancellation prohibit revocation.",
+      "boolean_inputs": [
+        "prescribedMandatoryCancellation"
+      ],
+      "formula": {
+        "var": "prescribedMandatoryCancellation"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "131",
+      "provision_key": "v3:a97ba83f5c4ff3ecbb472cc8b2da4c7ffebf108f39353966e5fcc76ff5bf915c",
+      "extractor_version": 5,
+      "excerpt_sha256": "538788aeaa0be170aa120443433310b2a83e440b15308bcfc0a9ca634630935f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision F — Other procedure for cancelling visas under Subdivision D outside Australia / section 131 Decision about revocation of cancellation / subsection (2)"
+    },
+    {
+      "id": "migration_revoke_notice_required_s132",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A decision to revoke or not revoke under section 131 requires written notice to the holder or former holder.",
+      "boolean_inputs": [
+        "revoked",
+        "didNotRevoke"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "revoked"
+          },
+          {
+            "var": "didNotRevoke"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "132",
+      "provision_key": "v3:bee8a961da790b9aae329cadc4b705a7874cfad5e74e55444ed8c9948f39ea12",
+      "extractor_version": 5,
+      "excerpt_sha256": "cfbc038eee8ad151596954d0a23b35af73f785c9ff2c1df8aed9c0df789901b9",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision F — Other procedure for cancelling visas under Subdivision D outside Australia / section 132 Notification of decision about revocation of cancellation / subsection (1)"
+    },
+    {
+      "id": "migration_revoke_notice_contents_s132",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notification under section 132 must be written to the holder or former holder and given in the prescribed way.",
+      "boolean_inputs": [
+        "writtenToHolderOrFormerHolder",
+        "prescribedMethod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenToHolderOrFormerHolder"
+          },
+          {
+            "var": "prescribedMethod"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "132",
+      "provision_key": "v3:bee8a961da790b9aae329cadc4b705a7874cfad5e74e55444ed8c9948f39ea12",
+      "extractor_version": 5,
+      "excerpt_sha256": "cfbc038eee8ad151596954d0a23b35af73f785c9ff2c1df8aed9c0df789901b9",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision F — Other procedure for cancelling visas under Subdivision D outside Australia / section 132 Notification of decision about revocation of cancellation"
+    },
+    {
+      "id": "migration_revoke_effect_s133",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On revocation the visa has effect as if granted on revocation, without limiting its operation before cancellation.",
+      "boolean_inputs": [
+        "cancellationRevoked"
+      ],
+      "formula": {
+        "var": "cancellationRevoked"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "133",
+      "provision_key": "v3:9a5ac520c70bc9fb2d47d89c8c581d33edcace29e5e59a05b02de1fcf4269b5f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e7a6ce1380944810a5c053692ad57bdd845f9741e10f6a73e06953676f1c5947",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision F — Other procedure for cancelling visas under Subdivision D outside Australia / section 133 Effect of revocation of cancellation / subsection (1)"
+    },
+    {
+      "id": "migration_revoke_variation_s133",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to subsection (1), the Minister may vary the time in effect or travel, entry and stay periods or dates.",
+      "boolean_inputs": [
+        "cancellationRevoked",
+        "subjectToSubsection1"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "cancellationRevoked"
+          },
+          {
+            "var": "subjectToSubsection1"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "133",
+      "provision_key": "v3:9a5ac520c70bc9fb2d47d89c8c581d33edcace29e5e59a05b02de1fcf4269b5f",
+      "extractor_version": 5,
+      "excerpt_sha256": "e7a6ce1380944810a5c053692ad57bdd845f9741e10f6a73e06953676f1c5947",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision F — Other procedure for cancelling visas under Subdivision D outside Australia / section 133 Effect of revocation of cancellation / subsection (2)"
     }
   ]
 }

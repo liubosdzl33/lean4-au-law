@@ -1,0 +1,42 @@
+{
+  "updated_at_utc": "2026-12-17T06:50:16.194076+00:00",
+  "jobs_sha256": "f268747d38001ef035cabba00f77bb919dee13a48cbfa5df9c0bd16eb2e96722",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "migration-revocation-127-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c231bcb83880d96d4be2ade5eb0d51485fbf370ca0e521b761671b52bb185851"
+    },
+    {
+      "name": "migration-revocation-128",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6114b9510d50902bd7f9f0b1e604bef5ad7a7d82e2bb2127c67bbe6e777e7786"
+    },
+    {
+      "name": "migration-revocation-129-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "292f21135837173fa1eabf5a460487aeb12dee7abe4a9150f2d3f89742940760"
+    },
+    {
+      "name": "migration-revocation-131-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9d90bcf6570a5bdf41a62e9d4c1969a6be3cc916c1992f9bd3e0004233eb33c4"
+    },
+    {
+      "name": "migration-revocation-131-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f9afb2bc2eae8124b3182a6cbcbc2839755dd81e7afb0ad6806976929d80a8a5"
+    },
+    {
+      "name": "migration-revocation-132-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3b0a792668fbc0cffd6be585621a97ddaa5243ac02f5b71076f3a9060aa4983e"
+    },
+    {
+      "name": "migration-revocation-133-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a8c3ea72a0ea299c8de9546b7d541bf9141f14d4882a95d2bd61da23730597da"
+    }
+  ]
+}

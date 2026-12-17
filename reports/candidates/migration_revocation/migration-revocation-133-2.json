@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:50:16.180552+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "133",
+  "provision_key": "v3:9a5ac520c70bc9fb2d47d89c8c581d33edcace29e5e59a05b02de1fcf4269b5f",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision F — Other procedure for cancelling visas under Subdivision D outside Australia / section 133 Effect of revocation of cancellation",
+  "extractor_version": 5,
+  "provision_sha256": "e7a6ce1380944810a5c053692ad57bdd845f9741e10f6a73e06953676f1c5947",
+  "focus": "2",
+  "focus_span": {
+    "start": 200,
+    "end": 476,
+    "sha256": "cea38f1bda14c9e6327883c70e8740d8899c6dd760147f63c672f5b99cafc933"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may the Minister vary the visa period after revocation? Name the rule draft_migration_revocation_133_2.",
+  "usage": {
+    "elapsed_ms": 1539.82,
+    "prompt_sha256": "f2b5905b1426ccc74834287853948f277d2cc4c3c692668997031e1e8e670ac4",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 387,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 138,
+    "load_duration_ns": 131854566
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1539.82,
+        "prompt_sha256": "f2b5905b1426ccc74834287853948f277d2cc4c3c692668997031e1e8e670ac4",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 387,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 138,
+        "load_duration_ns": 131854566
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_revocation_133_2",
+    "meaning": "true means the Minister may vary the visa period after revocation",
+    "inputs": [
+      "cancellation_revoked"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "cancellation_revoked",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the application of subsection (1)",
+      "does not model the conditions under which revocation occurs",
+      "does not model the scope of 'vary' in terms of permissible changes"
+    ]
+  },
+  "formula": {
+    "var": "cancellation_revoked"
+  },
+  "evidence_span": {
+    "start": 200,
+    "end": 476,
+    "sha256": "cea38f1bda14c9e6327883c70e8740d8899c6dd760147f63c672f5b99cafc933"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "a7c6e70327e325b41834dddbff78a7f83edaef5c414808ac13451496d6d173d1",
+  "scenarios_sha256": "1775328cae2da7a0c086597715d51016b74062097fc2adb89ef939a6f97faed7",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -13532,6 +13532,107 @@
           "source_key": "migration-act-1958",
           "provision": "126",
           "sha256": "94c8b6c86356ae9708b541f57df3a583b01b606a7ce3f55d1033241a99504e84"
+        }
+      ]
+    },
+    {
+      "id": "migration-127-review-time",
+      "interpretation": "A notice cannot comply with section 127(2) when review is available and the time is omitted.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 17,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_cancel_notice_contents_s127",
+          "source_key": "migration-act-1958",
+          "provision": "127",
+          "sha256": "cc27db03dcf845dcfec98e23f6e86e07dff30e7851f331a67c22764ff8d426ed"
+        }
+      ]
+    },
+    {
+      "id": "migration-131-prescribed-bar",
+      "interpretation": "Prescribed mandatory cancellation circumstances override the section 131(1) revocation requirement.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_revoke_bar_s131",
+          "source_key": "migration-act-1958",
+          "provision": "131",
+          "sha256": "1be9d24a302bf48dbdff3dd5a0e69c957371c56c1b07207442cedcaf5b52def4"
+        },
+        {
+          "id": "migration_revoke_required_s131",
+          "source_key": "migration-act-1958",
+          "provision": "131",
+          "sha256": "f31820d536c7edf6901c078e5690dc21933db46bca993779cec5223b2e2cb87a"
+        }
+      ]
+    },
+    {
+      "id": "migration-128-inside-australia",
+      "interpretation": "Section 128 requires the non-citizen to be outside Australia.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_cancel_outside_s128",
+          "source_key": "migration-act-1958",
+          "provision": "128",
+          "sha256": "f4a1e68b6217b712abcc5a4e3a869bda9e25e5e02fe53de2822a9a4d26dfca5d"
+        }
+      ]
+    },
+    {
+      "id": "migration-133-variation-without-revocation",
+      "interpretation": "Section 133(2) variation requires revocation and is subject to subsection (1).",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_revoke_variation_s133",
+          "source_key": "migration-act-1958",
+          "provision": "133",
+          "sha256": "736a60424ee1a186083b230a0dc4ca4c1d189def81af4c54850bf5d8b52f1846"
+        }
+      ]
+    },
+    {
+      "id": "migration-129-missing-revocation-statement",
+      "interpretation": "The section 129 notice must state that cancellation will be revoked if absence of the ground is shown in time.",
+      "expect": "disjoint",
+      "assignments": 1024,
+      "enabled": 1,
+      "barred": 512,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_cancel_outside_notice_contents_s129",
+          "source_key": "migration-act-1958",
+          "provision": "129",
+          "sha256": "a1fdecb7c28e5e839edf0981b231cf250043a160783103512f20fe7bf90d3033"
         }
       ]
     }

@@ -1,0 +1,74 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "132",
+  "provision_key": "v3:bee8a961da790b9aae329cadc4b705a7874cfad5e74e55444ed8c9948f39ea12",
+  "provision_sha256": "cfbc038eee8ad151596954d0a23b35af73f785c9ff2c1df8aed9c0df789901b9",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "132": {
+      "start": 0,
+      "end": 326,
+      "sha256": "cfbc038eee8ad151596954d0a23b35af73f785c9ff2c1df8aed9c0df789901b9"
+    },
+    "132(1)": {
+      "start": 62,
+      "end": 248,
+      "sha256": "9bbe90978a0352c58400d69741f0b94f68cd148a8e396ded6cce31ca850f8bbb"
+    },
+    "132(2)": {
+      "start": 248,
+      "end": 326,
+      "sha256": "f331239832eede4522ab7844d1c36ff0b9af4dcd5dff0390f23b821d44f7ab83"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_revoke_notice_required_s132",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "revoked",
+        "didNotRevoke"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "revoked"
+          },
+          {
+            "var": "didNotRevoke"
+          }
+        ]
+      },
+      "review_note": "A decision to revoke or not revoke under section 131 requires written notice to the holder or former holder.",
+      "passage_ids": [
+        "132(1)"
+      ]
+    },
+    {
+      "id": "migration_revoke_notice_contents_s132",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "writtenToHolderOrFormerHolder",
+        "prescribedMethod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenToHolderOrFormerHolder"
+          },
+          {
+            "var": "prescribedMethod"
+          }
+        ]
+      },
+      "review_note": "Notification under section 132 must be written to the holder or former holder and given in the prescribed way.",
+      "passage_ids": [
+        "132"
+      ]
+    }
+  ]
+}

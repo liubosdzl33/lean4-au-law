@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:50:11.142615+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "132",
+  "provision_key": "v3:bee8a961da790b9aae329cadc4b705a7874cfad5e74e55444ed8c9948f39ea12",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision F — Other procedure for cancelling visas under Subdivision D outside Australia / section 132 Notification of decision about revocation of cancellation",
+  "extractor_version": 5,
+  "provision_sha256": "cfbc038eee8ad151596954d0a23b35af73f785c9ff2c1df8aed9c0df789901b9",
+  "focus": "1",
+  "focus_span": {
+    "start": 62,
+    "end": 248,
+    "sha256": "9bbe90978a0352c58400d69741f0b94f68cd148a8e396ded6cce31ca850f8bbb"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must the holder or former holder be notified of a revocation decision? Name the rule draft_migration_revocation_132_1.",
+  "usage": {
+    "elapsed_ms": 1118.38,
+    "prompt_sha256": "31fe8ba9c57a46667c36e8b26cd0c4a752f428439767486a67cda99910a775ce",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 506,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 102,
+    "load_duration_ns": 128636932
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1262.37,
+        "prompt_sha256": "089fd9988e2f87cdaa1be2ad1bb241cf21f3bb0537a545bd6b56119d963667ce",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 374,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 110,
+        "load_duration_ns": 132919373
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1118.38,
+        "prompt_sha256": "31fe8ba9c57a46667c36e8b26cd0c4a752f428439767486a67cda99910a775ce",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 506,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 102,
+        "load_duration_ns": 128636932
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_revocation_132_1",
+    "meaning": "the holder or former holder must be notified of a revocation decision",
+    "inputs": [
+      "revocation_decision_made"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "revocation_decision_made",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the notification method is not modeled",
+      "the timing of notification is not modeled",
+      "the responsibility to notify is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "revocation_decision_made"
+  },
+  "evidence_span": {
+    "start": 62,
+    "end": 247,
+    "sha256": "b6b3f9caefb17cbefc1d57e43124ead468a941de840f01a1da228459f551a0ed"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,121 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:49:48.024618+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "129",
+  "provision_key": "v3:30b516a366e9ce1e60504e0167d991ad673054efa0d3f248652d711aee457df7",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision F — Other procedure for cancelling visas under Subdivision D outside Australia / section 129 Notice of cancellation",
+  "extractor_version": 5,
+  "provision_sha256": "42b688f1f3b9f79b3ce4c835ed711d2ab8399e8693074fc92bebfa0359544e08",
+  "focus": "1",
+  "focus_span": {
+    "start": 27,
+    "end": 857,
+    "sha256": "725b2f99724e3070008bc861b115cb9f2f0db791a16fccf81721f9c9c74d1f72"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What must the written notice after section 128 cancellation contain? Name the rule draft_migration_revocation_129_1.",
+  "usage": {
+    "elapsed_ms": 2730.72,
+    "prompt_sha256": "12093721f5cf1861159026f22ceb2ac748f59eda68f3478330ba30e8b7d24d6f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 539,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 260,
+    "load_duration_ns": 130399090
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2730.72,
+        "prompt_sha256": "12093721f5cf1861159026f22ceb2ac748f59eda68f3478330ba30e8b7d24d6f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 539,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 260,
+        "load_duration_ns": 130399090
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_revocation_129_1",
+    "meaning": "true means the written notice contains all the required elements as specified in the subsection.",
+    "inputs": [
+      "notice_given",
+      "ground_stated",
+      "particulars_given",
+      "time_specified",
+      "revocation_possible"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "ground_stated",
+          "value": true
+        },
+        {
+          "input": "particulars_given",
+          "value": true
+        },
+        {
+          "input": "time_specified",
+          "value": true
+        },
+        {
+          "input": "revocation_possible",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6, L7, L8",
+    "limitations": [
+      "the notice must be given by the Minister",
+      "the notice must be in writing",
+      "the notice must be given to the former holder of the visa",
+      "the notice must include the specified elements",
+      "the notice must be given after the cancellation under section 128"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "ground_stated"
+      },
+      {
+        "var": "particulars_given"
+      },
+      {
+        "var": "time_specified"
+      },
+      {
+        "var": "revocation_possible"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 27,
+    "end": 856,
+    "sha256": "9bfd8380b982194a5ac0b7516fedb342b95abb6590fe029c647339b7cc1c0173"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

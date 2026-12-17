@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [Migration revocation increment](MIGRATION_REVOCATION.md) adds 18 source-bound screens and five interaction checks.
+
 The [Migration decision timing increment](MIGRATION_DECISION_TIMING.md) adds six source-bound screens and three interaction checks.
 
 The [Migration cancellation increment](MIGRATION_CANCELLATION.md) adds 27 source-bound screens and five interaction checks.

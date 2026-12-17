@@ -1,0 +1,53 @@
+{
+  "jobs": [
+    {
+      "name": "migration-revocation-127-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:cf0321130f8a8348b1d29d6c71d0624255793ea93a01b63660d2a832f9c2a8fb",
+      "focus": "2",
+      "task": "What must a cancellation notice state when Part 5 review is available? Name the rule draft_migration_revocation_127_2."
+    },
+    {
+      "name": "migration-revocation-128",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:90bdb71040e2f26042a226bbb14931b562328fc39d61e9f23cfad0f241385983",
+      "focus": "",
+      "task": "When may the Minister cancel a visa without prior notice outside Australia? Name the rule draft_migration_revocation_128."
+    },
+    {
+      "name": "migration-revocation-129-1",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:30b516a366e9ce1e60504e0167d991ad673054efa0d3f248652d711aee457df7",
+      "focus": "1",
+      "task": "What must the written notice after section 128 cancellation contain? Name the rule draft_migration_revocation_129_1."
+    },
+    {
+      "name": "migration-revocation-131-1",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:a97ba83f5c4ff3ecbb472cc8b2da4c7ffebf108f39353966e5fcc76ff5bf915c",
+      "focus": "1",
+      "task": "When must the Minister revoke a cancellation after considering the response? Name the rule draft_migration_revocation_131_1."
+    },
+    {
+      "name": "migration-revocation-131-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:a97ba83f5c4ff3ecbb472cc8b2da4c7ffebf108f39353966e5fcc76ff5bf915c",
+      "focus": "2",
+      "task": "When is revocation prohibited? Name the rule draft_migration_revocation_131_2."
+    },
+    {
+      "name": "migration-revocation-132-1",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:bee8a961da790b9aae329cadc4b705a7874cfad5e74e55444ed8c9948f39ea12",
+      "focus": "1",
+      "task": "When must the holder or former holder be notified of a revocation decision? Name the rule draft_migration_revocation_132_1."
+    },
+    {
+      "name": "migration-revocation-133-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:9a5ac520c70bc9fb2d47d89c8c581d33edcace29e5e59a05b02de1fcf4269b5f",
+      "focus": "2",
+      "task": "When may the Minister vary the visa period after revocation? Name the rule draft_migration_revocation_133_2."
+    }
+  ]
+}

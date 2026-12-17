@@ -1,0 +1,545 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/migration_revocation/migration-revocation-127-2.json",
+      "candidate_sha256": "c231bcb83880d96d4be2ade5eb0d51485fbf370ca0e521b761671b52bb185851",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:cf0321130f8a8348b1d29d6c71d0624255793ea93a01b63660d2a832f9c2a8fb",
+      "reviewed_rule": "migration_cancel_notice_contents_s127",
+      "reviewed_formula_sha256": "7f53907356bec5f0702e04989be6b4b59cf4f22a27ae80e48c36449db3fc1ff8",
+      "assumptions": "A written notice specifying the ground is supplied. Section 127(2) makes review details conditional on the Part 5 review right.",
+      "assignments": 32,
+      "differences": 16,
+      "counterexamples": [
+        {
+          "assignment": {
+            "right": false,
+            "art": false,
+            "time": false,
+            "who": false,
+            "where": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "review_available": false,
+            "art_review_stated": false,
+            "time_limit_stated": false,
+            "applicant_eligibility_stated": false,
+            "application_location_stated": false
+          },
+          "reviewed_inputs": {
+            "groundSpecified": true,
+            "reviewRight": false,
+            "artReviewStated": false,
+            "timeStated": false,
+            "whoStated": false,
+            "whereStated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "right": false,
+            "art": false,
+            "time": false,
+            "who": false,
+            "where": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "review_available": false,
+            "art_review_stated": false,
+            "time_limit_stated": false,
+            "applicant_eligibility_stated": false,
+            "application_location_stated": true
+          },
+          "reviewed_inputs": {
+            "groundSpecified": true,
+            "reviewRight": false,
+            "artReviewStated": false,
+            "timeStated": false,
+            "whoStated": false,
+            "whereStated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "right": false,
+            "art": false,
+            "time": false,
+            "who": true,
+            "where": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "review_available": false,
+            "art_review_stated": false,
+            "time_limit_stated": false,
+            "applicant_eligibility_stated": true,
+            "application_location_stated": false
+          },
+          "reviewed_inputs": {
+            "groundSpecified": true,
+            "reviewRight": false,
+            "artReviewStated": false,
+            "timeStated": false,
+            "whoStated": true,
+            "whereStated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "right": false,
+            "art": false,
+            "time": false,
+            "who": true,
+            "where": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "review_available": false,
+            "art_review_stated": false,
+            "time_limit_stated": false,
+            "applicant_eligibility_stated": true,
+            "application_location_stated": true
+          },
+          "reviewed_inputs": {
+            "groundSpecified": true,
+            "reviewRight": false,
+            "artReviewStated": false,
+            "timeStated": false,
+            "whoStated": true,
+            "whereStated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "right": false,
+            "art": false,
+            "time": true,
+            "who": false,
+            "where": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "review_available": false,
+            "art_review_stated": false,
+            "time_limit_stated": true,
+            "applicant_eligibility_stated": false,
+            "application_location_stated": false
+          },
+          "reviewed_inputs": {
+            "groundSpecified": true,
+            "reviewRight": false,
+            "artReviewStated": false,
+            "timeStated": true,
+            "whoStated": false,
+            "whereStated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "right": false,
+            "art": false,
+            "time": true,
+            "who": false,
+            "where": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "review_available": false,
+            "art_review_stated": false,
+            "time_limit_stated": true,
+            "applicant_eligibility_stated": false,
+            "application_location_stated": true
+          },
+          "reviewed_inputs": {
+            "groundSpecified": true,
+            "reviewRight": false,
+            "artReviewStated": false,
+            "timeStated": true,
+            "whoStated": false,
+            "whereStated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "right": false,
+            "art": false,
+            "time": true,
+            "who": true,
+            "where": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "review_available": false,
+            "art_review_stated": false,
+            "time_limit_stated": true,
+            "applicant_eligibility_stated": true,
+            "application_location_stated": false
+          },
+          "reviewed_inputs": {
+            "groundSpecified": true,
+            "reviewRight": false,
+            "artReviewStated": false,
+            "timeStated": true,
+            "whoStated": true,
+            "whereStated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "right": false,
+            "art": false,
+            "time": true,
+            "who": true,
+            "where": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "review_available": false,
+            "art_review_stated": false,
+            "time_limit_stated": true,
+            "applicant_eligibility_stated": true,
+            "application_location_stated": true
+          },
+          "reviewed_inputs": {
+            "groundSpecified": true,
+            "reviewRight": false,
+            "artReviewStated": false,
+            "timeStated": true,
+            "whoStated": true,
+            "whereStated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "right": false,
+            "art": true,
+            "time": false,
+            "who": false,
+            "where": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "review_available": false,
+            "art_review_stated": true,
+            "time_limit_stated": false,
+            "applicant_eligibility_stated": false,
+            "application_location_stated": false
+          },
+          "reviewed_inputs": {
+            "groundSpecified": true,
+            "reviewRight": false,
+            "artReviewStated": true,
+            "timeStated": false,
+            "whoStated": false,
+            "whereStated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "right": false,
+            "art": true,
+            "time": false,
+            "who": false,
+            "where": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "review_available": false,
+            "art_review_stated": true,
+            "time_limit_stated": false,
+            "applicant_eligibility_stated": false,
+            "application_location_stated": true
+          },
+          "reviewed_inputs": {
+            "groundSpecified": true,
+            "reviewRight": false,
+            "artReviewStated": true,
+            "timeStated": false,
+            "whoStated": false,
+            "whereStated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "right": false,
+            "art": true,
+            "time": false,
+            "who": true,
+            "where": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "review_available": false,
+            "art_review_stated": true,
+            "time_limit_stated": false,
+            "applicant_eligibility_stated": true,
+            "application_location_stated": false
+          },
+          "reviewed_inputs": {
+            "groundSpecified": true,
+            "reviewRight": false,
+            "artReviewStated": true,
+            "timeStated": false,
+            "whoStated": true,
+            "whereStated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "right": false,
+            "art": true,
+            "time": false,
+            "who": true,
+            "where": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "review_available": false,
+            "art_review_stated": true,
+            "time_limit_stated": false,
+            "applicant_eligibility_stated": true,
+            "application_location_stated": true
+          },
+          "reviewed_inputs": {
+            "groundSpecified": true,
+            "reviewRight": false,
+            "artReviewStated": true,
+            "timeStated": false,
+            "whoStated": true,
+            "whereStated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "right": false,
+            "art": true,
+            "time": true,
+            "who": false,
+            "where": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "review_available": false,
+            "art_review_stated": true,
+            "time_limit_stated": true,
+            "applicant_eligibility_stated": false,
+            "application_location_stated": false
+          },
+          "reviewed_inputs": {
+            "groundSpecified": true,
+            "reviewRight": false,
+            "artReviewStated": true,
+            "timeStated": true,
+            "whoStated": false,
+            "whereStated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "right": false,
+            "art": true,
+            "time": true,
+            "who": false,
+            "where": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "review_available": false,
+            "art_review_stated": true,
+            "time_limit_stated": true,
+            "applicant_eligibility_stated": false,
+            "application_location_stated": true
+          },
+          "reviewed_inputs": {
+            "groundSpecified": true,
+            "reviewRight": false,
+            "artReviewStated": true,
+            "timeStated": true,
+            "whoStated": false,
+            "whereStated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "right": false,
+            "art": true,
+            "time": true,
+            "who": true,
+            "where": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "review_available": false,
+            "art_review_stated": true,
+            "time_limit_stated": true,
+            "applicant_eligibility_stated": true,
+            "application_location_stated": false
+          },
+          "reviewed_inputs": {
+            "groundSpecified": true,
+            "reviewRight": false,
+            "artReviewStated": true,
+            "timeStated": true,
+            "whoStated": true,
+            "whereStated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "right": false,
+            "art": true,
+            "time": true,
+            "who": true,
+            "where": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "review_available": false,
+            "art_review_stated": true,
+            "time_limit_stated": true,
+            "applicant_eligibility_stated": true,
+            "application_location_stated": true
+          },
+          "reviewed_inputs": {
+            "groundSpecified": true,
+            "reviewRight": false,
+            "artReviewStated": true,
+            "timeStated": true,
+            "whoStated": true,
+            "whereStated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_revocation/migration-revocation-128.json",
+      "candidate_sha256": "6114b9510d50902bd7f9f0b1e604bef5ad7a7d82e2bb2127c67bbe6e777e7786",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:90bdb71040e2f26042a226bbb14931b562328fc39d61e9f23cfad0f241385983",
+      "reviewed_rule": "migration_cancel_outside_s128",
+      "reviewed_formula_sha256": "e09c6e5781e9c1df725d39c26aecd7a098e5f6b5221459bdfac18ea4924fe9ef",
+      "assumptions": "Ground and appropriateness mean the Minister is satisfied of the statutory matters.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_revocation/migration-revocation-129-1.json",
+      "candidate_sha256": "292f21135837173fa1eabf5a460487aeb12dee7abe4a9150f2d3f89742940760",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:30b516a366e9ce1e60504e0167d991ad673054efa0d3f248652d711aee457df7",
+      "reviewed_rule": "migration_cancel_outside_notice_contents_s129",
+      "reviewed_formula_sha256": "1990ca8a8a89e96572375de2bc68d7e0ff6260f6d9a7ecaf472afde2945379e0",
+      "assumptions": "Written notice to the former holder, disclosable information particulars, prescribed time, both response options and the mandatory statement are supplied.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_revocation/migration-revocation-131-1.json",
+      "candidate_sha256": "9d90bcf6570a5bdf41a62e9d4c1969a6be3cc916c1992f9bd3e0004233eb33c4",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:a97ba83f5c4ff3ecbb472cc8b2da4c7ffebf108f39353966e5fcc76ff5bf915c",
+      "reviewed_rule": "migration_revoke_required_s131",
+      "reviewed_formula_sha256": "b121a60880e07bfd5536969a158d4367a7f913b4e1ae5188695e361ee1deeb00",
+      "assumptions": "Any response has been considered when considered is true. Other reason means the Minister is satisfied of it. Section 131(2) is evaluated separately.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_revocation/migration-revocation-131-2.json",
+      "candidate_sha256": "f9afb2bc2eae8124b3182a6cbcbc2839755dd81e7afb0ad6806976929d80a8a5",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:a97ba83f5c4ff3ecbb472cc8b2da4c7ffebf108f39353966e5fcc76ff5bf915c",
+      "reviewed_rule": "migration_revoke_bar_s131",
+      "reviewed_formula_sha256": "b3b432f7e9989f1d913296f10020d49ebd25b003bb3e1605e32f84ccabbb953f",
+      "assumptions": "Prescribed circumstances means circumstances in which the visa must be cancelled.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_revocation/migration-revocation-132-1.json",
+      "candidate_sha256": "3b0a792668fbc0cffd6be585621a97ddaa5243ac02f5b71076f3a9060aa4983e",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:bee8a961da790b9aae329cadc4b705a7874cfad5e74e55444ed8c9948f39ea12",
+      "reviewed_rule": "migration_revoke_notice_required_s132",
+      "reviewed_formula_sha256": "075633b7c9c8f6f0d228e8872ff5780301b7f757c0753b54d37311ddf7151769",
+      "assumptions": "Retained means a decision under section 131 not to revoke. Notification content is separate.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_revocation/migration-revocation-133-2.json",
+      "candidate_sha256": "a8c3ea72a0ea299c8de9546b7d541bf9141f14d4882a95d2bd61da23730597da",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:9a5ac520c70bc9fb2d47d89c8c581d33edcace29e5e59a05b02de1fcf4269b5f",
+      "reviewed_rule": "migration_revoke_variation_s133",
+      "reviewed_formula_sha256": "17e464435a7ac818b201b8bff544858fb79c393d7879c4a4b1def88e4b5e9f86",
+      "assumptions": "Variation is subject to subsection (1). The comparison concerns power availability, not its exercise.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "ccf5f27a1c2d543f386264ef174aa3b1b77f218e927cd3d3d014c60a24e58339"
+}

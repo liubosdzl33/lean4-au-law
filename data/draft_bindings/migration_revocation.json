@@ -1,0 +1,228 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/migration_revocation/migration-revocation-127-2.json",
+      "reviewed_rule": "migration_cancel_notice_contents_s127",
+      "variables": [
+        "right",
+        "art",
+        "time",
+        "who",
+        "where"
+      ],
+      "candidate_bindings": {
+        "notice_given": true,
+        "review_available": {
+          "var": "right"
+        },
+        "art_review_stated": {
+          "var": "art"
+        },
+        "time_limit_stated": {
+          "var": "time"
+        },
+        "applicant_eligibility_stated": {
+          "var": "who"
+        },
+        "application_location_stated": {
+          "var": "where"
+        }
+      },
+      "reviewed_bindings": {
+        "groundSpecified": true,
+        "reviewRight": {
+          "var": "right"
+        },
+        "artReviewStated": {
+          "var": "art"
+        },
+        "timeStated": {
+          "var": "time"
+        },
+        "whoStated": {
+          "var": "who"
+        },
+        "whereStated": {
+          "var": "where"
+        }
+      },
+      "assumptions": "A written notice specifying the ground is supplied. Section 127(2) makes review details conditional on the Part 5 review right."
+    },
+    {
+      "candidate": "reports/candidates/migration_revocation/migration-revocation-128.json",
+      "reviewed_rule": "migration_cancel_outside_s128",
+      "variables": [
+        "ground",
+        "appropriate",
+        "outside"
+      ],
+      "candidate_bindings": {
+        "ground_for_cancellation_116": {
+          "var": "ground"
+        },
+        "appropriate_to_cancel_128": {
+          "var": "appropriate"
+        },
+        "non_citizen_outside_australia": {
+          "var": "outside"
+        }
+      },
+      "reviewed_bindings": {
+        "ministerSatisfiedGround116": {
+          "var": "ground"
+        },
+        "ministerSatisfiedAppropriateUnderSubdivision": {
+          "var": "appropriate"
+        },
+        "outsideAustralia": {
+          "var": "outside"
+        }
+      },
+      "assumptions": "Ground and appropriateness mean the Minister is satisfied of the statutory matters."
+    },
+    {
+      "candidate": "reports/candidates/migration_revocation/migration-revocation-129-1.json",
+      "reviewed_rule": "migration_cancel_outside_notice_contents_s129",
+      "variables": [
+        "ground",
+        "particulars",
+        "time",
+        "possible"
+      ],
+      "candidate_bindings": {
+        "notice_given": true,
+        "ground_stated": {
+          "var": "ground"
+        },
+        "particulars_given": {
+          "var": "particulars"
+        },
+        "time_specified": {
+          "var": "time"
+        },
+        "revocation_possible": {
+          "var": "possible"
+        }
+      },
+      "reviewed_bindings": {
+        "writtenToFormerHolder": true,
+        "groundStated": {
+          "var": "ground"
+        },
+        "groundParticulars": {
+          "var": "particulars"
+        },
+        "informationParticularsDisclosable": true,
+        "invitationWithinSpecifiedTime": {
+          "var": "time"
+        },
+        "prescribedTime": true,
+        "groundAbsenceOption": true,
+        "reasonAgainstOption": true,
+        "mandatoryRevocationStatement": true,
+        "possibleRevocationStatement": {
+          "var": "possible"
+        }
+      },
+      "assumptions": "Written notice to the former holder, disclosable information particulars, prescribed time, both response options and the mandatory statement are supplied."
+    },
+    {
+      "candidate": "reports/candidates/migration_revocation/migration-revocation-131-1.json",
+      "reviewed_rule": "migration_revoke_required_s131",
+      "variables": [
+        "considered",
+        "noGround",
+        "other"
+      ],
+      "candidate_bindings": {
+        "response_considered": {
+          "var": "considered"
+        },
+        "ground_for_cancellation_not_satisfied": {
+          "var": "noGround"
+        },
+        "another_reason_for_revocation": {
+          "var": "other"
+        }
+      },
+      "reviewed_bindings": {
+        "responsesConsidered": {
+          "var": "considered"
+        },
+        "notSatisfiedGround": {
+          "var": "noGround"
+        },
+        "satisfiedOtherReason": {
+          "var": "other"
+        }
+      },
+      "assumptions": "Any response has been considered when considered is true. Other reason means the Minister is satisfied of it. Section 131(2) is evaluated separately."
+    },
+    {
+      "candidate": "reports/candidates/migration_revocation/migration-revocation-131-2.json",
+      "reviewed_rule": "migration_revoke_bar_s131",
+      "variables": [
+        "prescribed"
+      ],
+      "candidate_bindings": {
+        "prescribed_circumstances_exist": {
+          "var": "prescribed"
+        }
+      },
+      "reviewed_bindings": {
+        "prescribedMandatoryCancellation": {
+          "var": "prescribed"
+        }
+      },
+      "assumptions": "Prescribed circumstances means circumstances in which the visa must be cancelled."
+    },
+    {
+      "candidate": "reports/candidates/migration_revocation/migration-revocation-132-1.json",
+      "reviewed_rule": "migration_revoke_notice_required_s132",
+      "variables": [
+        "revoked",
+        "retained"
+      ],
+      "candidate_bindings": {
+        "revocation_decision_made": {
+          "or": [
+            {
+              "var": "revoked"
+            },
+            {
+              "var": "retained"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "revoked": {
+          "var": "revoked"
+        },
+        "didNotRevoke": {
+          "var": "retained"
+        }
+      },
+      "assumptions": "Retained means a decision under section 131 not to revoke. Notification content is separate."
+    },
+    {
+      "candidate": "reports/candidates/migration_revocation/migration-revocation-133-2.json",
+      "reviewed_rule": "migration_revoke_variation_s133",
+      "variables": [
+        "revoked"
+      ],
+      "candidate_bindings": {
+        "cancellation_revoked": {
+          "var": "revoked"
+        }
+      },
+      "reviewed_bindings": {
+        "cancellationRevoked": {
+          "var": "revoked"
+        },
+        "subjectToSubsection1": true
+      },
+      "assumptions": "Variation is subject to subsection (1). The comparison concerns power availability, not its exercise."
+    }
+  ]
+}

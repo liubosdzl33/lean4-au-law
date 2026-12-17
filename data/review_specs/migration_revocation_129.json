@@ -1,0 +1,141 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "129",
+  "provision_key": "v3:30b516a366e9ce1e60504e0167d991ad673054efa0d3f248652d711aee457df7",
+  "provision_sha256": "42b688f1f3b9f79b3ce4c835ed711d2ab8399e8693074fc92bebfa0359544e08",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "129": {
+      "start": 0,
+      "end": 1002,
+      "sha256": "42b688f1f3b9f79b3ce4c835ed711d2ab8399e8693074fc92bebfa0359544e08"
+    },
+    "129(1)": {
+      "start": 27,
+      "end": 857,
+      "sha256": "725b2f99724e3070008bc861b115cb9f2f0db791a16fccf81721f9c9c74d1f72"
+    },
+    "129(2)": {
+      "start": 857,
+      "end": 910,
+      "sha256": "80bdb7bff6eefb6d6f4975968e3c40f18fb01bdb4c056cb75ac6656e224e10bf"
+    },
+    "129(3)": {
+      "start": 910,
+      "end": 1002,
+      "sha256": "aaa6645b6d2045363c40a45ca54d984e6636c7fb07c13f77f7929d202ac19fc9"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_cancel_outside_notice_required_s129",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "cancelledUnder128"
+      ],
+      "formula": {
+        "var": "cancelledUnder128"
+      },
+      "review_note": "Cancellation under section 128 requires a written notice to the former holder.",
+      "passage_ids": [
+        "129(1)"
+      ]
+    },
+    {
+      "id": "migration_cancel_outside_notice_contents_s129",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "writtenToFormerHolder",
+        "groundStated",
+        "groundParticulars",
+        "informationParticularsDisclosable",
+        "invitationWithinSpecifiedTime",
+        "prescribedTime",
+        "groundAbsenceOption",
+        "reasonAgainstOption",
+        "mandatoryRevocationStatement",
+        "possibleRevocationStatement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenToFormerHolder"
+          },
+          {
+            "var": "groundStated"
+          },
+          {
+            "var": "groundParticulars"
+          },
+          {
+            "var": "informationParticularsDisclosable"
+          },
+          {
+            "var": "invitationWithinSpecifiedTime"
+          },
+          {
+            "var": "prescribedTime"
+          },
+          {
+            "var": "groundAbsenceOption"
+          },
+          {
+            "var": "reasonAgainstOption"
+          },
+          {
+            "var": "mandatoryRevocationStatement"
+          },
+          {
+            "var": "possibleRevocationStatement"
+          }
+        ]
+      },
+      "review_note": "The notice states the ground and particulars, invites both grounds-absent and other-reason responses within a prescribed time, and distinguishes will from might revoke.",
+      "passage_ids": [
+        "129(1)"
+      ]
+    },
+    {
+      "id": "migration_cancel_outside_notice_method_s129",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "prescribedMethod"
+      ],
+      "formula": {
+        "var": "prescribedMethod"
+      },
+      "review_note": "The notice must be given in the prescribed way.",
+      "passage_ids": [
+        "129(2)"
+      ]
+    },
+    {
+      "id": "migration_cancel_outside_notice_validity_s129",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "notificationFailed",
+        "decisionOtherwiseValid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notificationFailed"
+          },
+          {
+            "var": "decisionOtherwiseValid"
+          }
+        ]
+      },
+      "review_note": "Failure to notify does not affect validity of the decision. The input supplies validity independently of that failure.",
+      "passage_ids": [
+        "129(3)"
+      ]
+    }
+  ]
+}

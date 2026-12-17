@@ -1,0 +1,41 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "130",
+  "provision_key": "v3:76adec12845b42d61bbab5a23adf909457889c1c9b17e4d5b2c0c7dbc9d11bac",
+  "provision_sha256": "88b375298cdd8807fca8b3210488411bf402de920da2110860d8db887a20d8d7",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "130": {
+      "start": 0,
+      "end": 586,
+      "sha256": "88b375298cdd8807fca8b3210488411bf402de920da2110860d8db887a20d8d7"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_cancel_period_scope_s130",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "prescribedFor129",
+        "periodAppliesToCase"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribedFor129"
+          },
+          {
+            "var": "periodAppliesToCase"
+          }
+        ]
+      },
+      "review_note": "A prescribed period under paragraph 129(1)(c) is selected according to its specified application. The listed classes and circumstances do not exhaust the regulation-making power.",
+      "passage_ids": [
+        "130"
+      ]
+    }
+  ]
+}

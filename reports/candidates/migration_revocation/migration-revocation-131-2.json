@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:50:01.947129+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "131",
+  "provision_key": "v3:a97ba83f5c4ff3ecbb472cc8b2da4c7ffebf108f39353966e5fcc76ff5bf915c",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision F — Other procedure for cancelling visas under Subdivision D outside Australia / section 131 Decision about revocation of cancellation",
+  "extractor_version": 5,
+  "provision_sha256": "538788aeaa0be170aa120443433310b2a83e440b15308bcfc0a9ca634630935f",
+  "focus": "2",
+  "focus_span": {
+    "start": 370,
+    "end": 507,
+    "sha256": "7c350469228044c172634bee0b240098fd54daa7e4eaab79090e8ae42a3e4ec7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is revocation prohibited? Name the rule draft_migration_revocation_131_2.",
+  "usage": {
+    "elapsed_ms": 1687.78,
+    "prompt_sha256": "47a2691a0f846f410b0ea661db8afa6534368856a68af72e60cdef3733aebda8",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 345,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 146,
+    "load_duration_ns": 128291311
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1687.78,
+        "prompt_sha256": "47a2691a0f846f410b0ea661db8afa6534368856a68af72e60cdef3733aebda8",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 345,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 146,
+        "load_duration_ns": 128291311
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_revocation_131_2",
+    "meaning": "true means the Minister is prohibited from revoking the cancellation of a visa",
+    "inputs": [
+      "prescribed_circumstances_exist"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "prescribed_circumstances_exist",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific prescribed circumstances are not modeled",
+      "the definition of 'prescribed circumstances' is not included",
+      "the legal effect of the prescribed circumstances is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "prescribed_circumstances_exist"
+  },
+  "evidence_span": {
+    "start": 370,
+    "end": 507,
+    "sha256": "7c350469228044c172634bee0b240098fd54daa7e4eaab79090e8ae42a3e4ec7"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

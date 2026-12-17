@@ -5,6 +5,10 @@
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
+## Migration revocation
+
+The [revocation increment](../docs/MIGRATION_REVOCATION.md) adds five checks for notice, location, revocation and variation. One restricted local draft comparison differs on conditional review details.
+
 ## Migration decision timing
 
 The [timing increment](../docs/MIGRATION_DECISION_TIMING.md) adds three checks for comment waiting and detention deadlines. Two restricted draft comparisons differ.

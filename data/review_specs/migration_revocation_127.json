@@ -1,0 +1,180 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "127",
+  "provision_key": "v3:cf0321130f8a8348b1d29d6c71d0624255793ea93a01b63660d2a832f9c2a8fb",
+  "provision_sha256": "7f98753fa920dc0c4e6443a89e0f67086a9348bd2b51e754fc023ebe9e816dad",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "127": {
+      "start": 0,
+      "end": 1073,
+      "sha256": "7f98753fa920dc0c4e6443a89e0f67086a9348bd2b51e754fc023ebe9e816dad"
+    },
+    "127(1)": {
+      "start": 29,
+      "end": 144,
+      "sha256": "05c52bb2223cf90b19385c554a632ad9657c07c70c0c8c338f278af991f93a46"
+    },
+    "127(2)": {
+      "start": 144,
+      "end": 566,
+      "sha256": "f95664eb1e7f70b522e072a5f294b08f9c9b55033e9be00aace2527cb38a9615"
+    },
+    "127(2A)": {
+      "start": 566,
+      "end": 646,
+      "sha256": "c6ecf37643bfeea18552d2cf00534ffef56daee88afaa241d5352bf765e11e98"
+    },
+    "127(3)": {
+      "start": 646,
+      "end": 739,
+      "sha256": "5f8245f530d0d3a0734bb80995a073454bd4c0a3ae25270fa909714fae904f3b"
+    },
+    "127(4)": {
+      "start": 739,
+      "end": 916,
+      "sha256": "79c9d668c71a87942939072fee17cd2ef000898a1928387d5ec07589ecdddf0f"
+    },
+    "127(5)": {
+      "start": 916,
+      "end": 1073,
+      "sha256": "35a4bc7a30672b1bf92eec65027e8897cbe8e776e7e39e2ceeb37ca43f8b66cf"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_cancel_notify_s127",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "decisionToCancel"
+      ],
+      "formula": {
+        "var": "decisionToCancel"
+      },
+      "review_note": "A decision to cancel triggers written notification to the visa holder.",
+      "passage_ids": [
+        "127(1)"
+      ]
+    },
+    {
+      "id": "migration_cancel_notice_contents_s127",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "groundSpecified",
+        "reviewRight",
+        "artReviewStated",
+        "timeStated",
+        "whoStated",
+        "whereStated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "groundSpecified"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "reviewRight"
+                }
+              },
+              {
+                "and": [
+                  {
+                    "var": "artReviewStated"
+                  },
+                  {
+                    "var": "timeStated"
+                  },
+                  {
+                    "var": "whoStated"
+                  },
+                  {
+                    "var": "whereStated"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The ground must be specified. If Part 5 review by application is available, the notice must state ART review, time, eligible applicants and place.",
+      "passage_ids": [
+        "127(2)"
+      ]
+    },
+    {
+      "id": "migration_cancel_notice_method_s127",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "prescribedMethod"
+      ],
+      "formula": {
+        "var": "prescribedMethod"
+      },
+      "review_note": "Notification under subsection (1) must be given in the prescribed way.",
+      "passage_ids": [
+        "127(2A)"
+      ]
+    },
+    {
+      "id": "migration_cancel_notice_validity_s127",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "notificationFailed",
+        "decisionOtherwiseValid"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notificationFailed"
+          },
+          {
+            "var": "decisionOtherwiseValid"
+          }
+        ]
+      },
+      "review_note": "Failure to notify does not affect validity. The input is validity independently of this notification failure.",
+      "passage_ids": [
+        "127(3)"
+      ]
+    },
+    {
+      "id": "migration_cancel_art267_excluded_s127",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "notificationUnder127"
+      ],
+      "formula": {
+        "var": "notificationUnder127"
+      },
+      "review_note": "Section 267 of the ART Act does not apply to notifications given under section 127.",
+      "passage_ids": [
+        "127(4)"
+      ]
+    },
+    {
+      "id": "migration_cancel_art268_excluded_s127",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "decisionToCancel"
+      ],
+      "formula": {
+        "var": "decisionToCancel"
+      },
+      "review_note": "Section 268 of the ART Act does not apply to decisions to cancel a visa.",
+      "passage_ids": [
+        "127(5)"
+      ]
+    }
+  ]
+}

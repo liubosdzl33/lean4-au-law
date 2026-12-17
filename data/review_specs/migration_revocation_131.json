@@ -1,0 +1,74 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "131",
+  "provision_key": "v3:a97ba83f5c4ff3ecbb472cc8b2da4c7ffebf108f39353966e5fcc76ff5bf915c",
+  "provision_sha256": "538788aeaa0be170aa120443433310b2a83e440b15308bcfc0a9ca634630935f",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "131": {
+      "start": 0,
+      "end": 507,
+      "sha256": "538788aeaa0be170aa120443433310b2a83e440b15308bcfc0a9ca634630935f"
+    },
+    "131(1)": {
+      "start": 46,
+      "end": 370,
+      "sha256": "485b2d8be03b1fb929c864f5352649d5db7fc621bd478599beebe0472e0c6a98"
+    },
+    "131(2)": {
+      "start": 370,
+      "end": 507,
+      "sha256": "7c350469228044c172634bee0b240098fd54daa7e4eaab79090e8ae42a3e4ec7"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_revoke_required_s131",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "responsesConsidered",
+        "notSatisfiedGround",
+        "satisfiedOtherReason"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "responsesConsidered"
+          },
+          {
+            "or": [
+              {
+                "var": "notSatisfiedGround"
+              },
+              {
+                "var": "satisfiedOtherReason"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "After considering any response, revocation is required on either ground, subject to subsection (2).",
+      "passage_ids": [
+        "131(1)"
+      ]
+    },
+    {
+      "id": "migration_revoke_bar_s131",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "prescribedMandatoryCancellation"
+      ],
+      "formula": {
+        "var": "prescribedMandatoryCancellation"
+      },
+      "review_note": "Prescribed circumstances requiring cancellation prohibit revocation.",
+      "passage_ids": [
+        "131(2)"
+      ]
+    }
+  ]
+}

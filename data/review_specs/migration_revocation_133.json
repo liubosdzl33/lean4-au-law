@@ -1,0 +1,66 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "133",
+  "provision_key": "v3:9a5ac520c70bc9fb2d47d89c8c581d33edcace29e5e59a05b02de1fcf4269b5f",
+  "provision_sha256": "e7a6ce1380944810a5c053692ad57bdd845f9741e10f6a73e06953676f1c5947",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "133": {
+      "start": 0,
+      "end": 476,
+      "sha256": "e7a6ce1380944810a5c053692ad57bdd845f9741e10f6a73e06953676f1c5947"
+    },
+    "133(1)": {
+      "start": 41,
+      "end": 200,
+      "sha256": "3f117e9d6a26726163f2be4afa80b908c1eed8434012a590cb869d2478f4c3c9"
+    },
+    "133(2)": {
+      "start": 200,
+      "end": 476,
+      "sha256": "cea38f1bda14c9e6327883c70e8740d8899c6dd760147f63c672f5b99cafc933"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_revoke_effect_s133",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "cancellationRevoked"
+      ],
+      "formula": {
+        "var": "cancellationRevoked"
+      },
+      "review_note": "On revocation the visa has effect as if granted on revocation, without limiting its operation before cancellation.",
+      "passage_ids": [
+        "133(1)"
+      ]
+    },
+    {
+      "id": "migration_revoke_variation_s133",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "cancellationRevoked",
+        "subjectToSubsection1"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "cancellationRevoked"
+          },
+          {
+            "var": "subjectToSubsection1"
+          }
+        ]
+      },
+      "review_note": "Subject to subsection (1), the Minister may vary the time in effect or travel, entry and stay periods or dates.",
+      "passage_ids": [
+        "133(2)"
+      ]
+    }
+  ]
+}

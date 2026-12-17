@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:49:39.663326+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "128",
+  "provision_key": "v3:90bdb71040e2f26042a226bbb14931b562328fc39d61e9f23cfad0f241385983",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision F — Other procedure for cancelling visas under Subdivision D outside Australia / section 128 Cancellation of visas of people outside Australia",
+  "extractor_version": 5,
+  "provision_sha256": "aec8308744eeecdb95fcbb2c0b079809e60855af59c7e20c881bd99ee4547779",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 355,
+    "sha256": "aec8308744eeecdb95fcbb2c0b079809e60855af59c7e20c881bd99ee4547779"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may the Minister cancel a visa without prior notice outside Australia? Name the rule draft_migration_revocation_128.",
+  "usage": {
+    "elapsed_ms": 2311.49,
+    "prompt_sha256": "2786f11543147e7da0ea8e141d0fe883eaa386c7f517f4cfc3f3c5de4add0ea4",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 433,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 219,
+    "load_duration_ns": 130302243
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2311.49,
+        "prompt_sha256": "2786f11543147e7da0ea8e141d0fe883eaa386c7f517f4cfc3f3c5de4add0ea4",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 433,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 219,
+        "load_duration_ns": 130302243
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_revocation_128",
+    "meaning": "true means the Minister may cancel a visa without prior notice outside Australia",
+    "inputs": [
+      "ground_for_cancellation_116",
+      "appropriate_to_cancel_128",
+      "non_citizen_outside_australia"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "ground_for_cancellation_116",
+          "value": true
+        },
+        {
+          "input": "appropriate_to_cancel_128",
+          "value": true
+        },
+        {
+          "input": "non_citizen_outside_australia",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3, L4, L5, L6, L7",
+    "limitations": [
+      "does not model the Minister's satisfaction",
+      "does not model the specific grounds under section 116",
+      "does not model the determination of appropriateness under this Subdivision"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "ground_for_cancellation_116"
+      },
+      {
+        "var": "appropriate_to_cancel_128"
+      },
+      {
+        "var": "non_citizen_outside_australia"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 355,
+    "sha256": "aec8308744eeecdb95fcbb2c0b079809e60855af59c7e20c881bd99ee4547779"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

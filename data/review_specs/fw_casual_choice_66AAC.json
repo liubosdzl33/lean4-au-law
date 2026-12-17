@@ -1,0 +1,128 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "66AAC",
+  "provision_key": "v3:2799bc849c7eca1321660c6d57d5d541a389c46408e58a9235fe93c180006830",
+  "provision_sha256": "ac58ec1ea4b8dc98a44f9785ca4e77942552b810c1aef42dcebdb2dc95ff6ef4",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "66AAC": {
+      "start": 0,
+      "end": 2881,
+      "sha256": "ac58ec1ea4b8dc98a44f9785ca4e77942552b810c1aef42dcebdb2dc95ff6ef4"
+    },
+    "66AAC(1)": {
+      "start": 43,
+      "end": 253,
+      "sha256": "74e727907c7b3f66293bd94011ed4a65a4b2795f2083716422f908ee3122f0be"
+    },
+    "66AAC(2)": {
+      "start": 254,
+      "end": 924,
+      "sha256": "6b44b9c143bab6a5b901823633373f9f9808b01a26b255dfe949419252577209"
+    },
+    "66AAC(3)": {
+      "start": 925,
+      "end": 1253,
+      "sha256": "2320cba344d9a573270437f62265b61e0fa93ee154ffd891afbe32af1287b057"
+    },
+    "66AAC(4)": {
+      "start": 1254,
+      "end": 2116,
+      "sha256": "7dca240e20d0ccaf12ee65c7eeb9b0647b49b3928400f0f31482c1f18a369eb9"
+    },
+    "66AAC(5)": {
+      "start": 2117,
+      "end": 2881,
+      "sha256": "4c587fa7c9dc1cf8b7e2ffad1580a2936a6c9ec7465e78d9b70482f307249d7a"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_casual_66aac_response_due",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "validNotification"
+      ],
+      "formula": {
+        "var": "validNotification"
+      },
+      "review_note": "A written response to a section 66AAB notification is due within 21 days after it is given.",
+      "passage_ids": [
+        "66AAC(1)"
+      ]
+    },
+    {
+      "id": "fw_casual_66aac_consult",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "givingResponse"
+      ],
+      "formula": {
+        "var": "givingResponse"
+      },
+      "review_note": "Consult before responding. If accepting, discuss the proposed employment type, hours and day.",
+      "passage_ids": [
+        "66AAC(3)"
+      ]
+    },
+    {
+      "id": "fw_casual_66aac_refusal_ground",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "stillCasual",
+        "fairReasonableOperational",
+        "recruitmentConflict"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "stillCasual"
+          },
+          {
+            "var": "fairReasonableOperational"
+          },
+          {
+            "var": "recruitmentConflict"
+          }
+        ]
+      },
+      "review_note": "Any one ground may support refusal, subject to the section. Recruitment conflict means accepting would contravene a legally required process.",
+      "passage_ids": [
+        "66AAC(4)"
+      ]
+    },
+    {
+      "id": "fw_casual_66aac_operational_examples",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "substantialOrganisationChange",
+        "significantOperationalImpact",
+        "necessaryInstrumentChanges"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "substantialOrganisationChange"
+          },
+          {
+            "var": "significantOperationalImpact"
+          },
+          {
+            "var": "necessaryInstrumentChanges"
+          }
+        ]
+      },
+      "review_note": "These are non-exhaustive examples of fair and reasonable operational grounds. Instrument changes must be reasonably necessary.",
+      "passage_ids": [
+        "66AAC(5)"
+      ]
+    }
+  ]
+}

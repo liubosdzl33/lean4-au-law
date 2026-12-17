@@ -1,0 +1,30 @@
+{
+  "manifest": "data/campaign_manifests/commonwealth-and-biosecurity.json",
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "extractor_version": 5,
+  "provisions": {
+    "66AAB": {
+      "provision_key": "v3:2b4aa62ae3e54ddf97a7ae786ef96a0d9db81dc1b4eda0ec4cc4ffcf614228c7",
+      "text_sha256": "ce44fac3de7165dbca030cadcd8097d87540970d756c2ec38ecee5965b675e76"
+    },
+    "66AAC": {
+      "provision_key": "v3:2799bc849c7eca1321660c6d57d5d541a389c46408e58a9235fe93c180006830",
+      "text_sha256": "ac58ec1ea4b8dc98a44f9785ca4e77942552b810c1aef42dcebdb2dc95ff6ef4"
+    },
+    "66AAD": {
+      "provision_key": "v3:858a0afeae8a39ba01f5202e5f266ed32b353ef14d830bffb0204ee40babac13",
+      "text_sha256": "7f0ba55bc772bf6412fc38a72e8457e82cd937bb8ac86c68f438672a9daa76fc"
+    },
+    "66L": {
+      "provision_key": "v3:b33af32acaf0d59238f531c5a5dd9362ef99fb782854841479d28e9d677a13a2",
+      "text_sha256": "7f1b825e49c0a980b2e9a0f137830f4ceb86ab77511484d8d2f01ba976ee5747"
+    },
+    "66K": {
+      "provision_key": "v3:b20b8651c6e2017a331d016460f002177ff3c2d2a50300add0ae8511c1ae1e58",
+      "text_sha256": "a4f0fc28086ab13721ffa44af8d1901704e67c482bd82635eb2e3fed46bd562c"
+    }
+  },
+  "scope": "Selected notification, response, acceptance and avoidance rules. Classifications and dates supplied."
+}

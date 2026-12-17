@@ -1,0 +1,46 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "66K",
+  "provision_key": "v3:b20b8651c6e2017a331d016460f002177ff3c2d2a50300add0ae8511c1ae1e58",
+  "provision_sha256": "a4f0fc28086ab13721ffa44af8d1901704e67c482bd82635eb2e3fed46bd562c",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "66K": {
+      "start": 0,
+      "end": 445,
+      "sha256": "a4f0fc28086ab13721ffa44af8d1901704e67c482bd82635eb2e3fed46bd562c"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_casual_66k_status_context",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "acceptedUnder66AAC",
+        "onOrAfterSpecifiedDay",
+        "contextListed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acceptedUnder66AAC"
+          },
+          {
+            "var": "onOrAfterSpecifiedDay"
+          },
+          {
+            "var": "contextListed"
+          }
+        ]
+      },
+      "review_note": "Changed status applies on and after the specified day for Commonwealth and State or Territory law, applicable fair work instruments and the employment contract.",
+      "passage_ids": [
+        "66K"
+      ]
+    }
+  ]
+}

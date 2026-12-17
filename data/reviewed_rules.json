@@ -158455,6 +158455,247 @@
       "excerpt_sha256": "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-10 How to calculate a tax loss for an income year / subsection (5)"
+    },
+    {
+      "id": "fw_casual_66aab_notify",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Written notification requires all conditions. Service is at least 12 months for a small business employer at notification, otherwise 6 months. Recent events are assessed over the preceding 6 months.",
+      "boolean_inputs": [
+        "casual",
+        "believesNoLongerCasual",
+        "noCurrentDispute",
+        "serviceThresholdMet",
+        "noRecentRefusal",
+        "noRecentResolvedDispute"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "casual"
+          },
+          {
+            "var": "believesNoLongerCasual"
+          },
+          {
+            "var": "noCurrentDispute"
+          },
+          {
+            "var": "serviceThresholdMet"
+          },
+          {
+            "var": "noRecentRefusal"
+          },
+          {
+            "var": "noRecentResolvedDispute"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66AAB",
+      "provision_key": "v3:2b4aa62ae3e54ddf97a7ae786ef96a0d9db81dc1b4eda0ec4cc4ffcf614228c7",
+      "extractor_version": 5,
+      "excerpt_sha256": "ce44fac3de7165dbca030cadcd8097d87540970d756c2ec38ecee5965b675e76",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision B — Employee choice about casual employment / section 66AAB Employee notification"
+    },
+    {
+      "id": "fw_casual_66aac_response_due",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A written response to a section 66AAB notification is due within 21 days after it is given.",
+      "boolean_inputs": [
+        "validNotification"
+      ],
+      "formula": {
+        "var": "validNotification"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66AAC",
+      "provision_key": "v3:2799bc849c7eca1321660c6d57d5d541a389c46408e58a9235fe93c180006830",
+      "extractor_version": 5,
+      "excerpt_sha256": "ac58ec1ea4b8dc98a44f9785ca4e77942552b810c1aef42dcebdb2dc95ff6ef4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision B — Employee choice about casual employment / section 66AAC Employer response / subsection (1)"
+    },
+    {
+      "id": "fw_casual_66aac_consult",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Consult before responding. If accepting, discuss the proposed employment type, hours and day.",
+      "boolean_inputs": [
+        "givingResponse"
+      ],
+      "formula": {
+        "var": "givingResponse"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66AAC",
+      "provision_key": "v3:2799bc849c7eca1321660c6d57d5d541a389c46408e58a9235fe93c180006830",
+      "extractor_version": 5,
+      "excerpt_sha256": "ac58ec1ea4b8dc98a44f9785ca4e77942552b810c1aef42dcebdb2dc95ff6ef4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision B — Employee choice about casual employment / section 66AAC Employer response / subsection (3)"
+    },
+    {
+      "id": "fw_casual_66aac_refusal_ground",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Any one ground may support refusal, subject to the section. Recruitment conflict means accepting would contravene a legally required process.",
+      "boolean_inputs": [
+        "stillCasual",
+        "fairReasonableOperational",
+        "recruitmentConflict"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "stillCasual"
+          },
+          {
+            "var": "fairReasonableOperational"
+          },
+          {
+            "var": "recruitmentConflict"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66AAC",
+      "provision_key": "v3:2799bc849c7eca1321660c6d57d5d541a389c46408e58a9235fe93c180006830",
+      "extractor_version": 5,
+      "excerpt_sha256": "ac58ec1ea4b8dc98a44f9785ca4e77942552b810c1aef42dcebdb2dc95ff6ef4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision B — Employee choice about casual employment / section 66AAC Employer response / subsection (4)"
+    },
+    {
+      "id": "fw_casual_66aac_operational_examples",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "These are non-exhaustive examples of fair and reasonable operational grounds. Instrument changes must be reasonably necessary.",
+      "boolean_inputs": [
+        "substantialOrganisationChange",
+        "significantOperationalImpact",
+        "necessaryInstrumentChanges"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "substantialOrganisationChange"
+          },
+          {
+            "var": "significantOperationalImpact"
+          },
+          {
+            "var": "necessaryInstrumentChanges"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66AAC",
+      "provision_key": "v3:2799bc849c7eca1321660c6d57d5d541a389c46408e58a9235fe93c180006830",
+      "extractor_version": 5,
+      "excerpt_sha256": "ac58ec1ea4b8dc98a44f9785ca4e77942552b810c1aef42dcebdb2dc95ff6ef4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision B — Employee choice about casual employment / section 66AAC Employer response / subsection (5)"
+    },
+    {
+      "id": "fw_casual_66aad_changed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Acceptance under section 66AAC changes status from the specified day.",
+      "boolean_inputs": [
+        "acceptedUnder66AAC",
+        "onOrAfterSpecifiedDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acceptedUnder66AAC"
+          },
+          {
+            "var": "onOrAfterSpecifiedDay"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66AAD",
+      "provision_key": "v3:858a0afeae8a39ba01f5202e5f266ed32b353ef14d830bffb0204ee40babac13",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f0ba55bc772bf6412fc38a72e8457e82cd937bb8ac86c68f438672a9daa76fc",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision B — Employee choice about casual employment / section 66AAD Effect of employer acceptance of employee notification / subsection (1)"
+    },
+    {
+      "id": "fw_casual_66aad_effective_day",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Use the first day of the first full pay period starting after the response unless the parties agree to another day.",
+      "boolean_inputs": [
+        "agreedOtherDay",
+        "matchesAgreedDay",
+        "matchesFirstFullPeriod",
+        "periodStartsAfterResponse"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "agreedOtherDay"
+              },
+              {
+                "var": "matchesAgreedDay"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "agreedOtherDay"
+                }
+              },
+              {
+                "var": "matchesFirstFullPeriod"
+              },
+              {
+                "var": "periodStartsAfterResponse"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66AAD",
+      "provision_key": "v3:858a0afeae8a39ba01f5202e5f266ed32b353ef14d830bffb0204ee40babac13",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f0ba55bc772bf6412fc38a72e8457e82cd937bb8ac86c68f438672a9daa76fc",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision B — Employee choice about casual employment / section 66AAD Effect of employer acceptance of employee notification / subsection (2)"
+    },
+    {
+      "id": "fw_casual_66k_status_context",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Changed status applies on and after the specified day for Commonwealth and State or Territory law, applicable fair work instruments and the employment contract.",
+      "boolean_inputs": [
+        "acceptedUnder66AAC",
+        "onOrAfterSpecifiedDay",
+        "contextListed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acceptedUnder66AAC"
+          },
+          {
+            "var": "onOrAfterSpecifiedDay"
+          },
+          {
+            "var": "contextListed"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "66K",
+      "provision_key": "v3:b20b8651c6e2017a331d016460f002177ff3c2d2a50300add0ae8511c1ae1e58",
+      "extractor_version": 5,
+      "excerpt_sha256": "a4f0fc28086ab13721ffa44af8d1901704e67c482bd82635eb2e3fed46bd562c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66K Effect of change"
     }
   ]
 }

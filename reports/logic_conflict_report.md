@@ -4889,3 +4889,17 @@ positive loss. These interactions do not establish a statutory contradiction.
 
 The [draft comparisons](tax_loss_calculation_bindings.json) record one
 difference in the shipping gate under the supplied mapping.
+
+## Fair Work casual employee choice
+
+The [casual-choice model](../LeanAuLaw/Commonwealth/CasualEmployeeChoice.lean)
+checks selected notification, response and status rules. A theorem confirms
+that a pending dispute can prevent a new notification while an unresolved
+dispute can be referred under the separate route. The
+[finite checks](fair_casual_choice_checks.json) cover 1,561 assignments.
+
+The [local draft comparison](fair_casual_choice_comparisons.json) finds
+differences in five of eight refusal-ground assignments and 54 of 108
+effective-day assignments under the recorded mappings. The notification draft
+failed validation, including its retry. These differences concern the draft
+encodings. No statutory contradiction is established.

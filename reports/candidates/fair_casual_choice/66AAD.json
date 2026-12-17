@@ -1,0 +1,108 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T22:16:36.229929+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "66AAD",
+  "provision_key": "v3:858a0afeae8a39ba01f5202e5f266ed32b353ef14d830bffb0204ee40babac13",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision B — Employee choice about casual employment / section 66AAD Effect of employer acceptance of employee notification",
+  "extractor_version": 5,
+  "provision_sha256": "7f0ba55bc772bf6412fc38a72e8457e82cd937bb8ac86c68f438672a9daa76fc",
+  "focus": "2",
+  "focus_span": {
+    "start": 333,
+    "end": 580,
+    "sha256": "61dc60ca63bf77ac9b1414b9b18f17910019f8b6946a3fe16ced2bf8a1b942bd"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "the specified day is permitted under subsection 2",
+  "usage": {
+    "elapsed_ms": 1380.14,
+    "prompt_sha256": "bcb2fce143938d3006d3b8f2191d21d2b42debe52c241c292a11cdc6911bb979",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 362,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 122,
+    "load_duration_ns": 129134998
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1380.14,
+        "prompt_sha256": "bcb2fce143938d3006d3b8f2191d21d2b42debe52c241c292a11cdc6911bb979",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 362,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 122,
+        "load_duration_ns": 129134998
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "day_permitted",
+    "meaning": "the specified day is permitted under subsection 2",
+    "inputs": [
+      "response_given",
+      "pay_period_starts_after",
+      "agreement_reached"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "response_given",
+          "value": true
+        },
+        {
+          "input": "pay_period_starts_after",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "agreement_reached",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the exact date calculation is not modeled",
+      "the definition of 'first full pay period' is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "response_given"
+          },
+          {
+            "var": "pay_period_starts_after"
+          }
+        ]
+      },
+      {
+        "var": "agreement_reached"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 333,
+    "end": 580,
+    "sha256": "61dc60ca63bf77ac9b1414b9b18f17910019f8b6946a3fe16ced2bf8a1b942bd"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,144 @@
+{
+  "model_sha256": "0729409e4b5a855423133357f162d51894412d66fc81d771d2ef69901b7f87f9",
+  "spec_sha256": "bf8ce1146e4fe40c412855e676ecc3f5dd143028944166bc46c48e65c510b927",
+  "comparisons": [
+    {
+      "section": "66AAC",
+      "assignments": 8,
+      "differences": 5,
+      "examples": [
+        {
+          "findings": {
+            "still_casual": false,
+            "fair_and_reasonable_operational_grounds": false,
+            "comply_with_recruitment_selection_process": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "still_casual": false,
+            "fair_and_reasonable_operational_grounds": true,
+            "comply_with_recruitment_selection_process": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "still_casual": true,
+            "fair_and_reasonable_operational_grounds": false,
+            "comply_with_recruitment_selection_process": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "still_casual": true,
+            "fair_and_reasonable_operational_grounds": false,
+            "comply_with_recruitment_selection_process": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "still_casual": true,
+            "fair_and_reasonable_operational_grounds": true,
+            "comply_with_recruitment_selection_process": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "assumptions": "The recruitment input means acceptance would comply with the legally required process. Still-casual status is a separate finding.",
+      "draft_sha256": "58650da087b2c4b756d7dbd406061558f2f7bc7066111996b3c47e92ca58b078"
+    },
+    {
+      "section": "66AAD",
+      "assignments": 108,
+      "differences": 54,
+      "examples": [
+        {
+          "findings": {
+            "response": 0,
+            "first": 0,
+            "specified": 0,
+            "agreed": 1
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "response": 0,
+            "first": 0,
+            "specified": 0,
+            "agreed": 7
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "response": 0,
+            "first": 0,
+            "specified": 1,
+            "agreed": 0
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "response": 0,
+            "first": 0,
+            "specified": 1,
+            "agreed": 7
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "response": 0,
+            "first": 0,
+            "specified": 7,
+            "agreed": 0
+          },
+          "draft": true,
+          "reference": false
+        }
+      ],
+      "assumptions": "A response has been given. An agreement may specify a different day. The pay-period input is true only when the specified day is the first full pay period start after response.",
+      "draft_sha256": "ce8003f0830a10fa817c0065b67c8226f4bf8edcd9d5fe7ca37bfadfa483a9d5"
+    }
+  ],
+  "unbound": {
+    "66AAB": {
+      "reason": "All five attempts failed validation.",
+      "failures": [
+        {
+          "file": "66AAB.failure.json",
+          "sha256": "6dff9f5b97d6ee06d193698a007d4fe21d57544b7ff62e6387e2f9667df1e6bb",
+          "attempts": 3
+        },
+        {
+          "file": "66AAB.retry.failure.json",
+          "sha256": "1135efc18a3e6978c2de7e273b3b368061373c622968e3864295ad2cacf9a219",
+          "attempts": 2
+        }
+      ]
+    }
+  },
+  "local_usage": {
+    "model": "qwen3:8b",
+    "attempts": 7,
+    "prompt_tokens": 5352,
+    "generated_tokens": 1735,
+    "elapsed_ms": 21271.18
+  },
+  "limits": "Differences concern draft encodings under supplied mappings. Drafts remain unreviewed."
+}

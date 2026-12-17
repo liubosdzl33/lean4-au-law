@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T22:16:32.473464+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "66AAC",
+  "provision_key": "v3:2799bc849c7eca1321660c6d57d5d541a389c46408e58a9235fe93c180006830",
+  "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision B — Employee choice about casual employment / section 66AAC Employer response",
+  "extractor_version": 5,
+  "provision_sha256": "ac58ec1ea4b8dc98a44f9785ca4e77942552b810c1aef42dcebdb2dc95ff6ef4",
+  "focus": "4",
+  "focus_span": {
+    "start": 1254,
+    "end": 2117,
+    "sha256": "ab6bfaf99c1dda0bca64a3bd6db0fd9f8bc2513956d43496bce6ef60085f5810"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "an employer has a ground to not accept under subsection 4",
+  "usage": {
+    "elapsed_ms": 1969.62,
+    "prompt_sha256": "bfe13585b1042b32df570ff572e9cfe687dba056201776a87c38cb6cb0a79363",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 516,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 171,
+    "load_duration_ns": 139872533
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1969.62,
+        "prompt_sha256": "bfe13585b1042b32df570ff572e9cfe687dba056201776a87c38cb6cb0a79363",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 516,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 171,
+        "load_duration_ns": 139872533
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "employer_has_ground_to_not_accept",
+    "meaning": "true means the employer has a valid reason under subsection 4 to not accept the notification",
+    "inputs": [
+      "fair_and_reasonable_operational_grounds",
+      "comply_with_recruitment_selection_process"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "fair_and_reasonable_operational_grounds",
+          "value": true
+        },
+        {
+          "input": "comply_with_recruitment_selection_process",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3, L4",
+    "limitations": [
+      "does not model the requirement to consider subsections 15A(1) to (4)",
+      "does not model the note about the APS Employment Principle and directions"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "fair_and_reasonable_operational_grounds"
+      },
+      {
+        "var": "comply_with_recruitment_selection_process"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1562,
+    "end": 1839,
+    "sha256": "ea4bde14c9e875fe51b21c7bbaed46af7d02f01a1a95099a695f58a50dac8a36"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

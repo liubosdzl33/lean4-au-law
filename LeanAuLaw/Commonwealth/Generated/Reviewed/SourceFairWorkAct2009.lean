@@ -15113,6 +15113,171 @@ theorem fw_scope_substitution_depends_on_provisionEffectiveUnderSubstitution :
 theorem fw_scope_substitution_rejecting_assignment :
     fw_scope_substitution false false = false := rfl
 
+/- Reviewed on 2026-12-18. Written notification requires all conditions. Service is at least 12 months for a small business employer at notification, otherwise 6 months. Recent events are assessed over the preceding 6 months.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision B — Employee choice about casual employment / section 66AAB Employee notification.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ce44fac3de7165dbca030cadcd8097d87540970d756c2ec38ecee5965b675e76. -/
+def fw_casual_66aab_notify (casual believesNoLongerCasual noCurrentDispute serviceThresholdMet noRecentRefusal noRecentResolvedDispute : Bool) : Bool :=
+  (casual && believesNoLongerCasual && noCurrentDispute && serviceThresholdMet && noRecentRefusal && noRecentResolvedDispute)
+theorem fw_casual_66aab_notify_satisfying_assignment :
+    fw_casual_66aab_notify true true true true true true = true := rfl
+theorem fw_casual_66aab_notify_depends_on_casual :
+    (fw_casual_66aab_notify false true true true true true = false) ∧
+      fw_casual_66aab_notify true true true true true true = true := by constructor <;> rfl
+theorem fw_casual_66aab_notify_depends_on_believesNoLongerCasual :
+    (fw_casual_66aab_notify true false true true true true = false) ∧
+      fw_casual_66aab_notify true true true true true true = true := by constructor <;> rfl
+theorem fw_casual_66aab_notify_depends_on_noCurrentDispute :
+    (fw_casual_66aab_notify true true false true true true = false) ∧
+      fw_casual_66aab_notify true true true true true true = true := by constructor <;> rfl
+theorem fw_casual_66aab_notify_depends_on_serviceThresholdMet :
+    (fw_casual_66aab_notify true true true false true true = false) ∧
+      fw_casual_66aab_notify true true true true true true = true := by constructor <;> rfl
+theorem fw_casual_66aab_notify_depends_on_noRecentRefusal :
+    (fw_casual_66aab_notify true true true true false true = false) ∧
+      fw_casual_66aab_notify true true true true true true = true := by constructor <;> rfl
+theorem fw_casual_66aab_notify_depends_on_noRecentResolvedDispute :
+    (fw_casual_66aab_notify true true true true true false = false) ∧
+      fw_casual_66aab_notify true true true true true true = true := by constructor <;> rfl
+theorem fw_casual_66aab_notify_rejecting_assignment :
+    fw_casual_66aab_notify false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A written response to a section 66AAB notification is due within 21 days after it is given.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision B — Employee choice about casual employment / section 66AAC Employer response / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ac58ec1ea4b8dc98a44f9785ca4e77942552b810c1aef42dcebdb2dc95ff6ef4. -/
+def fw_casual_66aac_response_due (validNotification : Bool) : Bool :=
+  validNotification
+theorem fw_casual_66aac_response_due_satisfying_assignment :
+    fw_casual_66aac_response_due true = true := rfl
+theorem fw_casual_66aac_response_due_depends_on_validNotification :
+    (fw_casual_66aac_response_due false = false) ∧
+      fw_casual_66aac_response_due true = true := by constructor <;> rfl
+theorem fw_casual_66aac_response_due_rejecting_assignment :
+    fw_casual_66aac_response_due false = false := rfl
+
+/- Reviewed on 2026-12-18. Consult before responding. If accepting, discuss the proposed employment type, hours and day.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision B — Employee choice about casual employment / section 66AAC Employer response / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ac58ec1ea4b8dc98a44f9785ca4e77942552b810c1aef42dcebdb2dc95ff6ef4. -/
+def fw_casual_66aac_consult (givingResponse : Bool) : Bool :=
+  givingResponse
+theorem fw_casual_66aac_consult_satisfying_assignment :
+    fw_casual_66aac_consult true = true := rfl
+theorem fw_casual_66aac_consult_depends_on_givingResponse :
+    (fw_casual_66aac_consult false = false) ∧
+      fw_casual_66aac_consult true = true := by constructor <;> rfl
+theorem fw_casual_66aac_consult_rejecting_assignment :
+    fw_casual_66aac_consult false = false := rfl
+
+/- Reviewed on 2026-12-18. Any one ground may support refusal, subject to the section. Recruitment conflict means accepting would contravene a legally required process.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision B — Employee choice about casual employment / section 66AAC Employer response / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ac58ec1ea4b8dc98a44f9785ca4e77942552b810c1aef42dcebdb2dc95ff6ef4. -/
+def fw_casual_66aac_refusal_ground (stillCasual fairReasonableOperational recruitmentConflict : Bool) : Bool :=
+  (stillCasual || fairReasonableOperational || recruitmentConflict)
+theorem fw_casual_66aac_refusal_ground_satisfying_assignment :
+    fw_casual_66aac_refusal_ground false false true = true := rfl
+theorem fw_casual_66aac_refusal_ground_depends_on_stillCasual :
+    (fw_casual_66aac_refusal_ground false false false = false) ∧
+      fw_casual_66aac_refusal_ground true false false = true := by constructor <;> rfl
+theorem fw_casual_66aac_refusal_ground_depends_on_fairReasonableOperational :
+    (fw_casual_66aac_refusal_ground false false false = false) ∧
+      fw_casual_66aac_refusal_ground false true false = true := by constructor <;> rfl
+theorem fw_casual_66aac_refusal_ground_depends_on_recruitmentConflict :
+    (fw_casual_66aac_refusal_ground false false false = false) ∧
+      fw_casual_66aac_refusal_ground false false true = true := by constructor <;> rfl
+theorem fw_casual_66aac_refusal_ground_rejecting_assignment :
+    fw_casual_66aac_refusal_ground false false false = false := rfl
+
+/- Reviewed on 2026-12-18. These are non-exhaustive examples of fair and reasonable operational grounds. Instrument changes must be reasonably necessary.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision B — Employee choice about casual employment / section 66AAC Employer response / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: ac58ec1ea4b8dc98a44f9785ca4e77942552b810c1aef42dcebdb2dc95ff6ef4. -/
+def fw_casual_66aac_operational_examples (substantialOrganisationChange significantOperationalImpact necessaryInstrumentChanges : Bool) : Bool :=
+  (substantialOrganisationChange || significantOperationalImpact || necessaryInstrumentChanges)
+theorem fw_casual_66aac_operational_examples_satisfying_assignment :
+    fw_casual_66aac_operational_examples false false true = true := rfl
+theorem fw_casual_66aac_operational_examples_depends_on_substantialOrganisationChange :
+    (fw_casual_66aac_operational_examples false false false = false) ∧
+      fw_casual_66aac_operational_examples true false false = true := by constructor <;> rfl
+theorem fw_casual_66aac_operational_examples_depends_on_significantOperationalImpact :
+    (fw_casual_66aac_operational_examples false false false = false) ∧
+      fw_casual_66aac_operational_examples false true false = true := by constructor <;> rfl
+theorem fw_casual_66aac_operational_examples_depends_on_necessaryInstrumentChanges :
+    (fw_casual_66aac_operational_examples false false false = false) ∧
+      fw_casual_66aac_operational_examples false false true = true := by constructor <;> rfl
+theorem fw_casual_66aac_operational_examples_rejecting_assignment :
+    fw_casual_66aac_operational_examples false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Acceptance under section 66AAC changes status from the specified day.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision B — Employee choice about casual employment / section 66AAD Effect of employer acceptance of employee notification / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7f0ba55bc772bf6412fc38a72e8457e82cd937bb8ac86c68f438672a9daa76fc. -/
+def fw_casual_66aad_changed (acceptedUnder66AAC onOrAfterSpecifiedDay : Bool) : Bool :=
+  (acceptedUnder66AAC && onOrAfterSpecifiedDay)
+theorem fw_casual_66aad_changed_satisfying_assignment :
+    fw_casual_66aad_changed true true = true := rfl
+theorem fw_casual_66aad_changed_depends_on_acceptedUnder66AAC :
+    (fw_casual_66aad_changed false true = false) ∧
+      fw_casual_66aad_changed true true = true := by constructor <;> rfl
+theorem fw_casual_66aad_changed_depends_on_onOrAfterSpecifiedDay :
+    (fw_casual_66aad_changed true false = false) ∧
+      fw_casual_66aad_changed true true = true := by constructor <;> rfl
+theorem fw_casual_66aad_changed_rejecting_assignment :
+    fw_casual_66aad_changed false false = false := rfl
+
+/- Reviewed on 2026-12-18. Use the first day of the first full pay period starting after the response unless the parties agree to another day.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision B — Employee choice about casual employment / section 66AAD Effect of employer acceptance of employee notification / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 7f0ba55bc772bf6412fc38a72e8457e82cd937bb8ac86c68f438672a9daa76fc. -/
+def fw_casual_66aad_effective_day (agreedOtherDay matchesAgreedDay matchesFirstFullPeriod periodStartsAfterResponse : Bool) : Bool :=
+  ((agreedOtherDay && matchesAgreedDay) || ((!agreedOtherDay) && matchesFirstFullPeriod && periodStartsAfterResponse))
+theorem fw_casual_66aad_effective_day_satisfying_assignment :
+    fw_casual_66aad_effective_day false false true true = true := rfl
+theorem fw_casual_66aad_effective_day_depends_on_agreedOtherDay :
+    (fw_casual_66aad_effective_day false false true true = true) ∧
+      fw_casual_66aad_effective_day true false true true = false := by constructor <;> rfl
+theorem fw_casual_66aad_effective_day_depends_on_matchesAgreedDay :
+    (fw_casual_66aad_effective_day true false false false = false) ∧
+      fw_casual_66aad_effective_day true true false false = true := by constructor <;> rfl
+theorem fw_casual_66aad_effective_day_depends_on_matchesFirstFullPeriod :
+    (fw_casual_66aad_effective_day false false false true = false) ∧
+      fw_casual_66aad_effective_day false false true true = true := by constructor <;> rfl
+theorem fw_casual_66aad_effective_day_depends_on_periodStartsAfterResponse :
+    (fw_casual_66aad_effective_day false false true false = false) ∧
+      fw_casual_66aad_effective_day false false true true = true := by constructor <;> rfl
+theorem fw_casual_66aad_effective_day_rejecting_assignment :
+    fw_casual_66aad_effective_day false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Changed status applies on and after the specified day for Commonwealth and State or Territory law, applicable fair work instruments and the employment contract.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66K Effect of change.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: a4f0fc28086ab13721ffa44af8d1901704e67c482bd82635eb2e3fed46bd562c. -/
+def fw_casual_66k_status_context (acceptedUnder66AAC onOrAfterSpecifiedDay contextListed : Bool) : Bool :=
+  (acceptedUnder66AAC && onOrAfterSpecifiedDay && contextListed)
+theorem fw_casual_66k_status_context_satisfying_assignment :
+    fw_casual_66k_status_context true true true = true := rfl
+theorem fw_casual_66k_status_context_depends_on_acceptedUnder66AAC :
+    (fw_casual_66k_status_context false true true = false) ∧
+      fw_casual_66k_status_context true true true = true := by constructor <;> rfl
+theorem fw_casual_66k_status_context_depends_on_onOrAfterSpecifiedDay :
+    (fw_casual_66k_status_context true false true = false) ∧
+      fw_casual_66k_status_context true true true = true := by constructor <;> rfl
+theorem fw_casual_66k_status_context_depends_on_contextListed :
+    (fw_casual_66k_status_context true true false = false) ∧
+      fw_casual_66k_status_context true true true = true := by constructor <;> rfl
+theorem fw_casual_66k_status_context_rejecting_assignment :
+    fw_casual_66k_status_context false false false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -23788,5 +23953,101 @@ theorem fw_scope_substitution_input_assignments_are_distinct : (booleanAssignmen
 theorem fw_scope_substitution_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem fw_scope_substitution_truth_table_true_count : booleanTrueCount fw_scope_substitution_truth_table = 1 := by decide
 theorem fw_scope_substitution_truth_table_false_count : booleanFalseCount fw_scope_substitution_truth_table = 3 := by decide
+
+def fw_casual_66aab_notify_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [casual, believesNoLongerCasual, noCurrentDispute, serviceThresholdMet, noRecentRefusal, noRecentResolvedDispute] =>
+        fw_casual_66aab_notify casual believesNoLongerCasual noCurrentDispute serviceThresholdMet noRecentRefusal noRecentResolvedDispute
+    | _ => false)
+theorem fw_casual_66aab_notify_truth_table_row_count : fw_casual_66aab_notify_truth_table.length = 64 := by simp [fw_casual_66aab_notify_truth_table, booleanAssignments_length]
+theorem fw_casual_66aab_notify_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem fw_casual_66aab_notify_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem fw_casual_66aab_notify_truth_table_true_count : booleanTrueCount fw_casual_66aab_notify_truth_table = 1 := by decide
+theorem fw_casual_66aab_notify_truth_table_false_count : booleanFalseCount fw_casual_66aab_notify_truth_table = 63 := by decide
+
+def fw_casual_66aac_response_due_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [validNotification] =>
+        fw_casual_66aac_response_due validNotification
+    | _ => false)
+theorem fw_casual_66aac_response_due_truth_table_row_count : fw_casual_66aac_response_due_truth_table.length = 2 := by simp [fw_casual_66aac_response_due_truth_table, booleanAssignments_length]
+theorem fw_casual_66aac_response_due_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_casual_66aac_response_due_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_casual_66aac_response_due_truth_table_true_count : booleanTrueCount fw_casual_66aac_response_due_truth_table = 1 := by decide
+theorem fw_casual_66aac_response_due_truth_table_false_count : booleanFalseCount fw_casual_66aac_response_due_truth_table = 1 := by decide
+
+def fw_casual_66aac_consult_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [givingResponse] =>
+        fw_casual_66aac_consult givingResponse
+    | _ => false)
+theorem fw_casual_66aac_consult_truth_table_row_count : fw_casual_66aac_consult_truth_table.length = 2 := by simp [fw_casual_66aac_consult_truth_table, booleanAssignments_length]
+theorem fw_casual_66aac_consult_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_casual_66aac_consult_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_casual_66aac_consult_truth_table_true_count : booleanTrueCount fw_casual_66aac_consult_truth_table = 1 := by decide
+theorem fw_casual_66aac_consult_truth_table_false_count : booleanFalseCount fw_casual_66aac_consult_truth_table = 1 := by decide
+
+def fw_casual_66aac_refusal_ground_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [stillCasual, fairReasonableOperational, recruitmentConflict] =>
+        fw_casual_66aac_refusal_ground stillCasual fairReasonableOperational recruitmentConflict
+    | _ => false)
+theorem fw_casual_66aac_refusal_ground_truth_table_row_count : fw_casual_66aac_refusal_ground_truth_table.length = 8 := by simp [fw_casual_66aac_refusal_ground_truth_table, booleanAssignments_length]
+theorem fw_casual_66aac_refusal_ground_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_casual_66aac_refusal_ground_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_casual_66aac_refusal_ground_truth_table_true_count : booleanTrueCount fw_casual_66aac_refusal_ground_truth_table = 7 := by decide
+theorem fw_casual_66aac_refusal_ground_truth_table_false_count : booleanFalseCount fw_casual_66aac_refusal_ground_truth_table = 1 := by decide
+
+def fw_casual_66aac_operational_examples_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [substantialOrganisationChange, significantOperationalImpact, necessaryInstrumentChanges] =>
+        fw_casual_66aac_operational_examples substantialOrganisationChange significantOperationalImpact necessaryInstrumentChanges
+    | _ => false)
+theorem fw_casual_66aac_operational_examples_truth_table_row_count : fw_casual_66aac_operational_examples_truth_table.length = 8 := by simp [fw_casual_66aac_operational_examples_truth_table, booleanAssignments_length]
+theorem fw_casual_66aac_operational_examples_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_casual_66aac_operational_examples_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_casual_66aac_operational_examples_truth_table_true_count : booleanTrueCount fw_casual_66aac_operational_examples_truth_table = 7 := by decide
+theorem fw_casual_66aac_operational_examples_truth_table_false_count : booleanFalseCount fw_casual_66aac_operational_examples_truth_table = 1 := by decide
+
+def fw_casual_66aad_changed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [acceptedUnder66AAC, onOrAfterSpecifiedDay] =>
+        fw_casual_66aad_changed acceptedUnder66AAC onOrAfterSpecifiedDay
+    | _ => false)
+theorem fw_casual_66aad_changed_truth_table_row_count : fw_casual_66aad_changed_truth_table.length = 4 := by simp [fw_casual_66aad_changed_truth_table, booleanAssignments_length]
+theorem fw_casual_66aad_changed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_casual_66aad_changed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_casual_66aad_changed_truth_table_true_count : booleanTrueCount fw_casual_66aad_changed_truth_table = 1 := by decide
+theorem fw_casual_66aad_changed_truth_table_false_count : booleanFalseCount fw_casual_66aad_changed_truth_table = 3 := by decide
+
+def fw_casual_66aad_effective_day_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [agreedOtherDay, matchesAgreedDay, matchesFirstFullPeriod, periodStartsAfterResponse] =>
+        fw_casual_66aad_effective_day agreedOtherDay matchesAgreedDay matchesFirstFullPeriod periodStartsAfterResponse
+    | _ => false)
+theorem fw_casual_66aad_effective_day_truth_table_row_count : fw_casual_66aad_effective_day_truth_table.length = 16 := by simp [fw_casual_66aad_effective_day_truth_table, booleanAssignments_length]
+theorem fw_casual_66aad_effective_day_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_casual_66aad_effective_day_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_casual_66aad_effective_day_truth_table_true_count : booleanTrueCount fw_casual_66aad_effective_day_truth_table = 6 := by decide
+theorem fw_casual_66aad_effective_day_truth_table_false_count : booleanFalseCount fw_casual_66aad_effective_day_truth_table = 10 := by decide
+
+def fw_casual_66k_status_context_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [acceptedUnder66AAC, onOrAfterSpecifiedDay, contextListed] =>
+        fw_casual_66k_status_context acceptedUnder66AAC onOrAfterSpecifiedDay contextListed
+    | _ => false)
+theorem fw_casual_66k_status_context_truth_table_row_count : fw_casual_66k_status_context_truth_table.length = 8 := by simp [fw_casual_66k_status_context_truth_table, booleanAssignments_length]
+theorem fw_casual_66k_status_context_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_casual_66k_status_context_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_casual_66k_status_context_truth_table_true_count : booleanTrueCount fw_casual_66k_status_context_truth_table = 1 := by decide
+theorem fw_casual_66k_status_context_truth_table_false_count : booleanFalseCount fw_casual_66k_status_context_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

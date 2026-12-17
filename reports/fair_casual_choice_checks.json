@@ -1,0 +1,39 @@
+{
+  "model_sha256": "0729409e4b5a855423133357f162d51894412d66fc81d771d2ef69901b7f87f9",
+  "spec_sha256": "bf8ce1146e4fe40c412855e676ecc3f5dd143028944166bc46c48e65c510b927",
+  "scope": "Selected sections 66AAB\u201366AAD, 66K\u201366L. Legal findings and dates supplied.",
+  "checks": [
+    {
+      "scenario": "notification",
+      "assignments": 384
+    },
+    {
+      "scenario": "response-deadline",
+      "assignments": 5
+    },
+    {
+      "scenario": "refusal-ground",
+      "assignments": 8
+    },
+    {
+      "scenario": "operational-example",
+      "assignments": 8
+    },
+    {
+      "scenario": "response-content",
+      "assignments": 1024
+    },
+    {
+      "scenario": "effective-day",
+      "assignments": 108
+    },
+    {
+      "scenario": "changed-status",
+      "assignments": 18
+    },
+    {
+      "scenario": "avoidance",
+      "assignments": 6
+    }
+  ]
+}

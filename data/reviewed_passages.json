@@ -16849,6 +16849,74 @@
               "sha256": "eb423c3bf438fb2d42ab7de14bed0f34171c1cb26478f21c11ec5d61a910c83f"
             }
           }
+        },
+        "66AAB": {
+          "provision_key": "v3:2b4aa62ae3e54ddf97a7ae786ef96a0d9db81dc1b4eda0ec4cc4ffcf614228c7",
+          "text_sha256": "ce44fac3de7165dbca030cadcd8097d87540970d756c2ec38ecee5965b675e76",
+          "passages": {
+            "66AAB": {
+              "start": 0,
+              "end": 1569,
+              "sha256": "ce44fac3de7165dbca030cadcd8097d87540970d756c2ec38ecee5965b675e76"
+            }
+          }
+        },
+        "66AAC": {
+          "provision_key": "v3:2799bc849c7eca1321660c6d57d5d541a389c46408e58a9235fe93c180006830",
+          "text_sha256": "ac58ec1ea4b8dc98a44f9785ca4e77942552b810c1aef42dcebdb2dc95ff6ef4",
+          "passages": {
+            "66AAC": {
+              "start": 0,
+              "end": 2881,
+              "sha256": "ac58ec1ea4b8dc98a44f9785ca4e77942552b810c1aef42dcebdb2dc95ff6ef4"
+            },
+            "66AAC(1)": {
+              "start": 43,
+              "end": 253,
+              "sha256": "74e727907c7b3f66293bd94011ed4a65a4b2795f2083716422f908ee3122f0be"
+            },
+            "66AAC(2)": {
+              "start": 254,
+              "end": 924,
+              "sha256": "6b44b9c143bab6a5b901823633373f9f9808b01a26b255dfe949419252577209"
+            },
+            "66AAC(3)": {
+              "start": 925,
+              "end": 1253,
+              "sha256": "2320cba344d9a573270437f62265b61e0fa93ee154ffd891afbe32af1287b057"
+            },
+            "66AAC(4)": {
+              "start": 1254,
+              "end": 2116,
+              "sha256": "7dca240e20d0ccaf12ee65c7eeb9b0647b49b3928400f0f31482c1f18a369eb9"
+            },
+            "66AAC(5)": {
+              "start": 2117,
+              "end": 2881,
+              "sha256": "4c587fa7c9dc1cf8b7e2ffad1580a2936a6c9ec7465e78d9b70482f307249d7a"
+            }
+          }
+        },
+        "66AAD": {
+          "provision_key": "v3:858a0afeae8a39ba01f5202e5f266ed32b353ef14d830bffb0204ee40babac13",
+          "text_sha256": "7f0ba55bc772bf6412fc38a72e8457e82cd937bb8ac86c68f438672a9daa76fc",
+          "passages": {
+            "66AAD": {
+              "start": 0,
+              "end": 580,
+              "sha256": "7f0ba55bc772bf6412fc38a72e8457e82cd937bb8ac86c68f438672a9daa76fc"
+            },
+            "66AAD(1)": {
+              "start": 61,
+              "end": 332,
+              "sha256": "a30949c5ca7bcdd58d7be9ba65c66c066bbedf057bdd472e828b88ebfa09e375"
+            },
+            "66AAD(2)": {
+              "start": 333,
+              "end": 580,
+              "sha256": "61dc60ca63bf77ac9b1414b9b18f17910019f8b6946a3fe16ced2bf8a1b942bd"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -19299,6 +19367,30 @@
         ],
         "fw_scope_substitution": [
           "339"
+        ],
+        "fw_casual_66aab_notify": [
+          "66AAB"
+        ],
+        "fw_casual_66aac_response_due": [
+          "66AAC(1)"
+        ],
+        "fw_casual_66aac_consult": [
+          "66AAC(3)"
+        ],
+        "fw_casual_66aac_refusal_ground": [
+          "66AAC(4)"
+        ],
+        "fw_casual_66aac_operational_examples": [
+          "66AAC(5)"
+        ],
+        "fw_casual_66aad_changed": [
+          "66AAD(1)"
+        ],
+        "fw_casual_66aad_effective_day": [
+          "66AAD(2)"
+        ],
+        "fw_casual_66k_status_context": [
+          "66K"
         ]
       }
     },

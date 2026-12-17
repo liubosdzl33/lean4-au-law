@@ -1,0 +1,96 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "66AAD",
+  "provision_key": "v3:858a0afeae8a39ba01f5202e5f266ed32b353ef14d830bffb0204ee40babac13",
+  "provision_sha256": "7f0ba55bc772bf6412fc38a72e8457e82cd937bb8ac86c68f438672a9daa76fc",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "66AAD": {
+      "start": 0,
+      "end": 580,
+      "sha256": "7f0ba55bc772bf6412fc38a72e8457e82cd937bb8ac86c68f438672a9daa76fc"
+    },
+    "66AAD(1)": {
+      "start": 61,
+      "end": 332,
+      "sha256": "a30949c5ca7bcdd58d7be9ba65c66c066bbedf057bdd472e828b88ebfa09e375"
+    },
+    "66AAD(2)": {
+      "start": 333,
+      "end": 580,
+      "sha256": "61dc60ca63bf77ac9b1414b9b18f17910019f8b6946a3fe16ced2bf8a1b942bd"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_casual_66aad_changed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "acceptedUnder66AAC",
+        "onOrAfterSpecifiedDay"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "acceptedUnder66AAC"
+          },
+          {
+            "var": "onOrAfterSpecifiedDay"
+          }
+        ]
+      },
+      "review_note": "Acceptance under section 66AAC changes status from the specified day.",
+      "passage_ids": [
+        "66AAD(1)"
+      ]
+    },
+    {
+      "id": "fw_casual_66aad_effective_day",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "agreedOtherDay",
+        "matchesAgreedDay",
+        "matchesFirstFullPeriod",
+        "periodStartsAfterResponse"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "agreedOtherDay"
+              },
+              {
+                "var": "matchesAgreedDay"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "agreedOtherDay"
+                }
+              },
+              {
+                "var": "matchesFirstFullPeriod"
+              },
+              {
+                "var": "periodStartsAfterResponse"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Use the first day of the first full pay period starting after the response unless the parties agree to another day.",
+      "passage_ids": [
+        "66AAD(2)"
+      ]
+    }
+  ]
+}

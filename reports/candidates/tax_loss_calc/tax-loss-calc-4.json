@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:48:13.653376+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-10",
+  "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-10 How to calculate a tax loss for an income year",
+  "extractor_version": 5,
+  "provision_sha256": "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072",
+  "focus": "4",
+  "focus_span": {
+    "start": 316,
+    "end": 695,
+    "sha256": "58e6441ac43ff530f3be71b389c41345835c4416aa8f750bb60ece53f4330454"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify when an amount remaining is a tax loss.",
+  "usage": {
+    "elapsed_ms": 1048.66,
+    "prompt_sha256": "c6a4a55b6cd2ff1abfdbed60452f365135b962b17064db602b8abaa371fb49ce",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 438,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 78,
+    "load_duration_ns": 146348674
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1048.66,
+        "prompt_sha256": "c6a4a55b6cd2ff1abfdbed60452f365135b962b17064db602b8abaa371fb49ce",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 438,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 78,
+        "load_duration_ns": 146348674
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_tax_loss",
+    "meaning": "true means the amount remaining qualifies as a tax loss under subsection 4.",
+    "inputs": [
+      "amount_remaining"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "amount_remaining",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "deductions_limited",
+      "excess_franking_offsets"
+    ]
+  },
+  "formula": {
+    "var": "amount_remaining"
+  },
+  "evidence_span": {
+    "start": 316,
+    "end": 408,
+    "sha256": "f1bdf0f2b4ab4112f7bc0a3b5043e064eab230bd69b7ef77c08667166898a2bf"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

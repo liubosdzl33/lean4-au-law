@@ -28337,6 +28337,95 @@
       },
       "expect": "disjoint",
       "interpretation": "Changing a choice after recalculation requires written notice."
+    },
+    {
+      "id": "tax-loss-calc-prior-loss",
+      "variables": [
+        "deductible",
+        "prior"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_loss_calc_included_deduction",
+          "inputs": {
+            "deductible": {
+              "var": "deductible"
+            },
+            "earlierTaxLoss": {
+              "var": "prior"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "prior"
+      },
+      "expect": "disjoint",
+      "interpretation": "Earlier-year tax losses are excluded from the ordinary loss calculation."
+    },
+    {
+      "id": "tax-loss-calc-shipping-exempt",
+      "variables": [
+        "shipping",
+        "derived"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_loss_calc_shipping",
+          "inputs": {
+            "shippingExempt": {
+              "var": "shipping"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_loss_calc_subtract_exempt",
+          "inputs": {
+            "derivedExempt": {
+              "var": "derived"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Shipping adjustment and subtraction of net exempt income can both apply. Shipping status and derivation are supplied findings."
+    },
+    {
+      "id": "tax-loss-calc-conversion-without-ordinary",
+      "variables": [
+        "ordinary",
+        "excess",
+        "positive"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_div36_36_55_conversion",
+          "inputs": {
+            "hasExcessFranking": {
+              "var": "excess"
+            },
+            "methodPositive": {
+              "var": "positive"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "tax_loss_calc_loss_year",
+            "inputs": {
+              "positiveRemainder": {
+                "var": "ordinary"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Franking conversion can create a loss year where the ordinary calculation produces no loss."
     }
   ]
 }

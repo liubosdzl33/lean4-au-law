@@ -465,3 +465,5 @@ import LeanAuLaw.Commonwealth.ConsumerRedress
 import LeanAuLaw.Commonwealth.ConsumerRemedyOrders
 
 import LeanAuLaw.Commonwealth.TaxDivision36
+
+import LeanAuLaw.Commonwealth.TaxLossCalculation

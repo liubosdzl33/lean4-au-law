@@ -1,0 +1,83 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/tax_loss_calc/tax-loss-calc-1.json",
+      "candidate_sha256": "a075e9a61b5edf8390e28e6aac236a7f59c6a54f4cac42248a3da643a48bd6e4",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
+      "reviewed_rule": "tax_loss_calc_included_deduction",
+      "reviewed_formula_sha256": "5b14880ffcf0da859cac3022897544c181e3a27e80318238f396d1a9b9451f8f",
+      "assumptions": "The amount is otherwise deductible. The draft flag is interpreted as the exclusion of earlier tax losses.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_loss_calc/tax-loss-calc-3.json",
+      "candidate_sha256": "e2a7a2b2bb976e99e1203415af6d65a543bb93e959653d453c7db22403d5f69a",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
+      "reviewed_rule": "tax_loss_calc_subtract_exempt",
+      "reviewed_formula_sha256": "bd299711a2d774ddcaf82c750e0e50126f8020c9a5a7a3e181bab90c6e125a9e",
+      "assumptions": "Both flags represent the derivation of exempt income.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_loss_calc/tax-loss-calc-4.json",
+      "candidate_sha256": "f09b5a59cb4a9b0f577300f7c29dbaaa226bdfbccf8e6e04c16c67ed9d21505c",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
+      "reviewed_rule": "tax_loss_calc_loss_year",
+      "reviewed_formula_sha256": "6df86a39b9cb80ce835dff4164ab4cb9865dcc4b865e61fd8af8cf2782776958",
+      "assumptions": "The amount remaining is interpreted as a strictly positive remainder.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_loss_calc_retry/tax-loss-calc-5.json",
+      "candidate_sha256": "cd2228252668b4adf9113acbc3c697c0b061ac1b4b18e80e84995ff6d2e4232a",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
+      "reviewed_rule": "tax_loss_calc_shipping",
+      "reviewed_formula_sha256": "ac41ccd4b8591f85fec006d6ab2c6b8f797039be6c1fdd8980c51a84a89c4a0d",
+      "assumptions": "The source gate tests the shipping exemption. The draft also tests whether an amount is directly related to shipping, which belongs to the amount calculation.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "shipping": true,
+            "related": false
+          },
+          "candidate_inputs": {
+            "exempt_income_under_51_100": true,
+            "net_exempt_income_directly_relates_to_shipping": false
+          },
+          "reviewed_inputs": {
+            "shippingExempt": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "8f2dca9a8c217ee6c94fb9d1481986a788a7ffc62cbfdf1944fbbde4c8fb459d"
+}

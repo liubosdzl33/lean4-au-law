@@ -48,6 +48,13 @@ jobs:
           python3 tools/check_fair_work_protection_scope.py --check --verify-lean
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/fair_work_protection_scope.json --output reports/fair_work_protection_scope_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/fair_work_protection_scope_checkpoint.json,reports/candidates/fair_work_protection_scope --batch reports/fair_work_protection_scope_retry_checkpoint.json,reports/candidates/fair_work_protection_scope_retry --output reports/fair_work_protection_scope_usage.json --check
+      - name: Check ordinary tax loss calculation
+        run: |
+          python3 tools/check_review_spec_links.py data/review_specs/tax_loss_calc_*.json
+          python3 tools/check_tax_loss_calculation.py --check --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/tax_loss_calc.json --output reports/tax_loss_calculation_bindings.json --check
+          python3 tools/audit_draft_usage.py --batch reports/tax_loss_calc_checkpoint.json,reports/candidates/tax_loss_calc --batch reports/tax_loss_calc_retry_checkpoint.json,reports/candidates/tax_loss_calc_retry --output reports/tax_loss_calculation_usage.json --check
+          for candidate in reports/candidates/tax_loss_calc/*.lean reports/candidates/tax_loss_calc_retry/*.lean; do if test -f "$candidate"; then lake env lean "$candidate"; fi; done
       - name: Check tax Division 36
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/tax_div36_*.json

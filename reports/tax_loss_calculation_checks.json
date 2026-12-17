@@ -1,0 +1,23 @@
+{
+  "model_sha256": "a019129711b3263acdd196ef42193011f858567abb92f38931b4e6621853b71e",
+  "spec_sha256": "5f9d0285f25574d9dcdbc106bc0f8bde2cb6f4cfb07bb0ccecde1c0dfd16b2ee",
+  "scope": "Selected section 36-10 amounts with supplied classifications and section 36-55 inputs.",
+  "checks": [
+    {
+      "scenario": "ordinary-loss",
+      "assignments": 640
+    },
+    {
+      "scenario": "deduction-total",
+      "assignments": 256
+    },
+    {
+      "scenario": "loss-year",
+      "assignments": 4
+    },
+    {
+      "scenario": "franking-conversion",
+      "assignments": 486
+    }
+  ]
+}

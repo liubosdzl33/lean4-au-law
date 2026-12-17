@@ -35,6 +35,14 @@ def digest(text: str) -> str:
     return sha256(text.encode()).hexdigest()
 
 
+def rules_requiring_links(rules: list[dict], source_key: str, provision: str,
+                          provision_key: str, version: int) -> set[str]:
+    """Return rules bound to this provision and this passage extractor."""
+    return {r["id"] for r in rules if r["source_key"] == source_key
+            and r.get("extractor_version") == version
+            and r.get("provision_key") == provision_key and r["provision"] == provision}
+
+
 def validate_passage(label: str, span: dict, provision: str, text: str, *, app_clause: bool = False) -> None:
     """Validate either a complete provision or a labelled passage."""
     whole = label == provision
@@ -154,8 +162,10 @@ def prepare(spec: dict, ledger: dict, evidence: dict, manifest: dict, manifest_n
             ledger["rules"].append(rule)
             existing_ids[rid] = rule
         entry["rule_passages"][rid] = refs
-    expected = {r["id"] for r in ledger["rules"] if r["source_key"] == source["key"]
-                and r.get("provision_key") == spec["provision_key"] and r["provision"] == spec["provision"]}
+    # A passage index describes one extractor version. Older rules for the
+    # same provision retain their own source bindings and cannot use its spans.
+    expected = rules_requiring_links(ledger["rules"], source["key"], spec["provision"],
+                                     spec["provision_key"], version)
     if not expected <= set(entry["rule_passages"]):
         raise ValueError("some provision rules have no passage links")
     return ledger, evidence

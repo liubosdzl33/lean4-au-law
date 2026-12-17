@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:48:04.579085+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-10",
+  "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-10 How to calculate a tax loss for an income year",
+  "extractor_version": 5,
+  "provision_sha256": "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072",
+  "focus": "3",
+  "focus_span": {
+    "start": 203,
+    "end": 316,
+    "sha256": "b45b4492f6ca93c68bbd8aa6d4040e6504397fe50281fbadcad721c1eeef4977"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify when net exempt income is subtracted.",
+  "usage": {
+    "elapsed_ms": 1810.67,
+    "prompt_sha256": "964a6a209e684992fb025d5f0db7d51f51ba8d5654ef07c6d1b35d7adde8d65d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 368,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 99,
+    "load_duration_ns": 138644260
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1810.67,
+        "prompt_sha256": "964a6a209e684992fb025d5f0db7d51f51ba8d5654ef07c6d1b35d7adde8d65d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 368,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 99,
+        "load_duration_ns": 138644260
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "net_exempt_income_subtracted",
+    "meaning": "true means net exempt income is subtracted as per the condition in the source text",
+    "inputs": [
+      "exempt_income_derived"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "exempt_income_derived",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the calculation of net exempt income is not modeled",
+      "the condition does not account for other potential deductions or exclusions"
+    ]
+  },
+  "formula": {
+    "var": "exempt_income_derived"
+  },
+  "evidence_span": {
+    "start": 203,
+    "end": 315,
+    "sha256": "63295d08a05cbc7bd78125777b3805b81ff2235c67fa5ddbf580cdfd85c2e527"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,114 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "36-10",
+  "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
+  "provision_sha256": "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "36-10": {
+      "start": 0,
+      "end": 883,
+      "sha256": "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072"
+    },
+    "36-10(1)": {
+      "start": 55,
+      "end": 159,
+      "sha256": "8f7ad0d7261190da6ea264b5ba67830a900a22c5d4f29c60d3f4efcd80dbe8f1"
+    },
+    "36-10(2)": {
+      "start": 160,
+      "end": 202,
+      "sha256": "e8d3a92663dc17e4d06d911cf007ed39b37f19c132c6d955c489787852985e2e"
+    },
+    "36-10(3)": {
+      "start": 203,
+      "end": 315,
+      "sha256": "63295d08a05cbc7bd78125777b3805b81ff2235c67fa5ddbf580cdfd85c2e527"
+    },
+    "36-10(4)": {
+      "start": 316,
+      "end": 694,
+      "sha256": "1abea705caed86add1ed31df781630199d0a5dc5d4b64697f54d5ddc407e4e88"
+    },
+    "36-10(5)": {
+      "start": 695,
+      "end": 883,
+      "sha256": "b56b820639514c4e8395de0ff4c67332dc86a06ab705828e52f8932ef98dc296"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_loss_calc_included_deduction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "deductible",
+        "earlierTaxLoss"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deductible"
+          },
+          {
+            "not": {
+              "var": "earlierTaxLoss"
+            }
+          }
+        ]
+      },
+      "review_note": "Include deductible amounts except tax losses for earlier income years. Other deduction limitations apply.",
+      "passage_ids": [
+        "36-10(1)"
+      ]
+    },
+    {
+      "id": "tax_loss_calc_subtract_exempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "derivedExempt"
+      ],
+      "formula": {
+        "var": "derivedExempt"
+      },
+      "review_note": "Subtract net exempt income when exempt income was derived.",
+      "passage_ids": [
+        "36-10(3)"
+      ]
+    },
+    {
+      "id": "tax_loss_calc_loss_year",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "positiveRemainder"
+      ],
+      "formula": {
+        "var": "positiveRemainder"
+      },
+      "review_note": "A positive amount remaining is the ordinary tax loss and the year is a loss year. Section 36-55 may modify the result.",
+      "passage_ids": [
+        "36-10(4)"
+      ]
+    },
+    {
+      "id": "tax_loss_calc_shipping",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "shippingExempt"
+      ],
+      "formula": {
+        "var": "shippingExempt"
+      },
+      "review_note": "Disregard 90% of the directly related portion of net exempt income for the specified shipping exemption.",
+      "passage_ids": [
+        "36-10(5)"
+      ]
+    }
+  ]
+}

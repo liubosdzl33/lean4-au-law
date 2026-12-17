@@ -1,0 +1,154 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/tax_loss_calc_checkpoint.json",
+      "sha256": "f915ab90abe10bded7458cb218fe4f6acd16447a0d9609f856bacdfb0ddee64e",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "tax-loss-calc-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1475.97,
+                "prompt_sha256": "4537517af5692f6d433f08b89d705b5368cf56d0a3382af74c33a0605c6e699b",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 367,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 99,
+                "load_duration_ns": 132129454
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-loss-calc-3",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1810.67,
+                "prompt_sha256": "964a6a209e684992fb025d5f0db7d51f51ba8d5654ef07c6d1b35d7adde8d65d",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 368,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 99,
+                "load_duration_ns": 138644260
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-loss-calc-4",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1048.66,
+                "prompt_sha256": "c6a4a55b6cd2ff1abfdbed60452f365135b962b17064db602b8abaa371fb49ce",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 438,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 78,
+                "load_duration_ns": 146348674
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-loss-calc-5",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2747.82,
+                "prompt_sha256": "411c42be993db8c8738c21001686914668a619bc288c08a294a33749e029afb0",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 385,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 157,
+                "load_duration_ns": 130995003
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1675.7,
+                "prompt_sha256": "d928f0fdb59c70852d5acd119f6eaf9a44d09bd4be11feaa509ce48bf2a32443",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 563,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 157,
+                "load_duration_ns": 130784150
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1752.04,
+                "prompt_sha256": "d928f0fdb59c70852d5acd119f6eaf9a44d09bd4be11feaa509ce48bf2a32443",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 563,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 171,
+                "load_duration_ns": 127686601
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    },
+    {
+      "checkpoint": "reports/tax_loss_calc_retry_checkpoint.json",
+      "sha256": "9bc81830e64dfc0dc63ef9d274df9fa15538c9b8b980aceda4456b328952246a",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "tax-loss-calc-5",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1747.19,
+                "prompt_sha256": "8d9f9f6ebce77ff3fb4e557cf1afd9416467418d7ed5b728a6f28bc573fe4946",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 394,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 145,
+                "load_duration_ns": 138143272
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 7,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 3078,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 906,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 12258.050000000001,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

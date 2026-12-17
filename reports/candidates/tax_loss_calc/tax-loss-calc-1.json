@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:47:55.260091+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-10",
+  "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-10 How to calculate a tax loss for an income year",
+  "extractor_version": 5,
+  "provision_sha256": "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072",
+  "focus": "1",
+  "focus_span": {
+    "start": 55,
+    "end": 160,
+    "sha256": "a233616ea24dc980490cd05bf98f5e56f6e5c526141a09253a17b6699caaa1d2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify whether a deductible amount is included in the calculation, excluding earlier tax losses.",
+  "usage": {
+    "elapsed_ms": 1475.97,
+    "prompt_sha256": "4537517af5692f6d433f08b89d705b5368cf56d0a3382af74c33a0605c6e699b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 367,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 99,
+    "load_duration_ns": 132129454
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1475.97,
+        "prompt_sha256": "4537517af5692f6d433f08b89d705b5368cf56d0a3382af74c33a0605c6e699b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 367,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 99,
+        "load_duration_ns": 132129454
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "deductible_amount_included",
+    "meaning": "true means the deductible amount is included in the calculation as per the rule excluding earlier tax losses",
+    "inputs": [
+      "tax_losses_excluded"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "tax_losses_excluded",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the subsection does not specify other factors affecting inclusion of deductible amounts",
+      "no mention of other exclusions or conditions"
+    ]
+  },
+  "formula": {
+    "var": "tax_losses_excluded"
+  },
+  "evidence_span": {
+    "start": 55,
+    "end": 159,
+    "sha256": "8f7ad0d7261190da6ea264b5ba67830a900a22c5d4f29c60d3f4efcd80dbe8f1"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

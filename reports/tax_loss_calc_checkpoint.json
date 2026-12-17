@@ -1,0 +1,29 @@
+{
+  "updated_at_utc": "2026-12-17T21:48:31.406367+00:00",
+  "jobs_sha256": "370e9ab19a3e0700b625d26508e17d9a557fa7f150a143dabda9b5baae582152",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "tax-loss-calc-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a075e9a61b5edf8390e28e6aac236a7f59c6a54f4cac42248a3da643a48bd6e4"
+    },
+    {
+      "name": "tax-loss-calc-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e2a7a2b2bb976e99e1203415af6d65a543bb93e959653d453c7db22403d5f69a"
+    },
+    {
+      "name": "tax-loss-calc-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f09b5a59cb4a9b0f577300f7c29dbaaa226bdfbccf8e6e04c16c67ed9d21505c"
+    },
+    {
+      "name": "tax-loss-calc-5",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 434, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 401, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/tax_loss_calc/tax-loss-calc-5.tax_loss_calc_checkpoint.370e9ab19a3e.failure.json",
+      "failure_report_sha256": "654a22e59842b46007ef081c621c12913e70224275ddc35cb4f6b69d3265e02d"
+    }
+  ]
+}

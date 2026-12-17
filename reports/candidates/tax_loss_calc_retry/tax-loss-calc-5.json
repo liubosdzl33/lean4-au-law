@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:49:11.864860+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "36-10",
+  "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-10 How to calculate a tax loss for an income year",
+  "extractor_version": 5,
+  "provision_sha256": "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072",
+  "focus": "5",
+  "focus_span": {
+    "start": 695,
+    "end": 883,
+    "sha256": "b56b820639514c4e8395de0ff4c67332dc86a06ab705828e52f8932ef98dc296"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the shipping exemption condition in section 36-10(5).",
+  "usage": {
+    "elapsed_ms": 1747.19,
+    "prompt_sha256": "8d9f9f6ebce77ff3fb4e557cf1afd9416467418d7ed5b728a6f28bc573fe4946",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 394,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 145,
+    "load_duration_ns": 138143272
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1747.19,
+        "prompt_sha256": "8d9f9f6ebce77ff3fb4e557cf1afd9416467418d7ed5b728a6f28bc573fe4946",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 394,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 145,
+        "load_duration_ns": 138143272
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "shipping_exemption_condition",
+    "meaning": "true means 90% of net exempt income directly relates to shipping exemption under section 51-100",
+    "inputs": [
+      "exempt_income_under_51_100",
+      "net_exempt_income_directly_relates_to_shipping"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "exempt_income_under_51_100",
+          "value": true
+        },
+        {
+          "input": "net_exempt_income_directly_relates_to_shipping",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "disregard applies only if condition is met",
+      "no mention of other exempt income types"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "exempt_income_under_51_100"
+      },
+      {
+        "var": "net_exempt_income_directly_relates_to_shipping"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 695,
+    "end": 883,
+    "sha256": "b56b820639514c4e8395de0ff4c67332dc86a06ab705828e52f8932ef98dc296"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

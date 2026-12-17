@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "b22d9457f57a6ff107917ec4771ef48bb4bc1d0651399221b855f7a1c98c9b9b",
+  "scenarios_sha256": "beae6c86f5c31122147e3ebde6b1ebffa66d2109a3c3523ca045c75a9037de1e",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -16889,6 +16889,86 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "36-17",
           "sha256": "0b13b214cd0bf1a454e3f1dae329b46a3128fae2acddf61e133802f7c75a8f18"
+        }
+      ]
+    },
+    {
+      "id": "tax-loss-calc-prior-loss",
+      "interpretation": "Earlier-year tax losses are excluded from the ordinary loss calculation.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_loss_calc_included_deduction",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "36-10",
+          "sha256": "5cbcf0d220f2012598e3c17cb5208a27be8a5081080d3f5f509c8d23bbde603b"
+        }
+      ]
+    },
+    {
+      "id": "tax-loss-calc-shipping-exempt",
+      "interpretation": "Shipping adjustment and subtraction of net exempt income can both apply. Shipping status and derivation are supplied findings.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "shipping": true,
+          "derived": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_loss_calc_shipping",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "36-10",
+          "sha256": "8a465d08dc78e480f11da6339639ff8580e1179d5aefd179ea53f01d9312811f"
+        },
+        {
+          "id": "tax_loss_calc_subtract_exempt",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "36-10",
+          "sha256": "f5b389e01e2a466aba243b40bb3c9a341237314209dfd49c7f914111d285dbbd"
+        }
+      ]
+    },
+    {
+      "id": "tax-loss-calc-conversion-without-ordinary",
+      "interpretation": "Franking conversion can create a loss year where the ordinary calculation produces no loss.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "ordinary": false,
+          "excess": true,
+          "positive": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_div36_36_55_conversion",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "36-55",
+          "sha256": "93044215a7e444fd086fa628167a8b85458f5c2fa03ededfcba2912c64788913"
+        },
+        {
+          "id": "tax_loss_calc_loss_year",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "36-10",
+          "sha256": "89b2fd5586e547816e36e1ac7e9becc628129e8a8893b01de749da7555ff2f50"
         }
       ]
     }

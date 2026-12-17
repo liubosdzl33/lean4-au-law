@@ -1,9 +1,16 @@
 import unittest
 
-from tools.import_reviewed_provision import digest, validate_passage
+from tools.import_reviewed_provision import digest, rules_requiring_links, validate_passage
 
 
 class ReviewedPassageTests(unittest.TestCase):
+    def test_links_are_scoped_to_the_passage_extractor(self):
+        common = {"source_key": "act", "provision": "36-10", "provision_key": "key"}
+        rules = [{**common, "id": "legacy", "extractor_version": 3},
+                 {**common, "id": "current", "extractor_version": 5},
+                 {**common, "id": "other", "extractor_version": 5, "provision": "36-11"}]
+        self.assertEqual(rules_requiring_links(rules, "act", "36-10", "key", 5), {"current"})
+
     def span(self, text, start, end):
         return {"start": start, "end": end, "sha256": digest(text[start:end])}
 

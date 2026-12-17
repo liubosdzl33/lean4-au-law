@@ -1,0 +1,32 @@
+{
+  "jobs": [
+    {
+      "name": "tax-loss-calc-1",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
+      "focus": "1",
+      "task": "Identify whether a deductible amount is included in the calculation, excluding earlier tax losses."
+    },
+    {
+      "name": "tax-loss-calc-3",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
+      "focus": "3",
+      "task": "Identify when net exempt income is subtracted."
+    },
+    {
+      "name": "tax-loss-calc-4",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
+      "focus": "4",
+      "task": "Identify when an amount remaining is a tax loss."
+    },
+    {
+      "name": "tax-loss-calc-5",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
+      "focus": "5",
+      "task": "Identify when the shipping adjustment applies."
+    }
+  ]
+}

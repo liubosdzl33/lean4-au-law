@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "tax-loss-calc-5",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
+      "focus": "5",
+      "task": "Identify the shipping exemption condition in section 36-10(5)."
+    }
+  ]
+}

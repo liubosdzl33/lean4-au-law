@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-12-17T21:49:11.881233+00:00",
+  "jobs_sha256": "0850c54b291cf0828fbdaf5ca28ba4d568ceb892ad4b37d255fa95cd3d1588b5",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "tax-loss-calc-5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "cd2228252668b4adf9113acbc3c697c0b061ac1b4b18e80e84995ff6d2e4232a"
+    }
+  ]
+}

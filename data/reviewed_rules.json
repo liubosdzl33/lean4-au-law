@@ -158373,6 +158373,88 @@
       "excerpt_sha256": "6d24bc8dfd38f4684b4ace83f5dcbc83d3eb0c870b5bc8c98cccd54590114343",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-17 How to deduct tax losses of corporate tax entities / subsection (4A)"
+    },
+    {
+      "id": "tax_loss_calc_included_deduction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Include deductible amounts except tax losses for earlier income years. Other deduction limitations apply.",
+      "boolean_inputs": [
+        "deductible",
+        "earlierTaxLoss"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deductible"
+          },
+          {
+            "not": {
+              "var": "earlierTaxLoss"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-10",
+      "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
+      "extractor_version": 5,
+      "excerpt_sha256": "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-10 How to calculate a tax loss for an income year / subsection (1)"
+    },
+    {
+      "id": "tax_loss_calc_subtract_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subtract net exempt income when exempt income was derived.",
+      "boolean_inputs": [
+        "derivedExempt"
+      ],
+      "formula": {
+        "var": "derivedExempt"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-10",
+      "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
+      "extractor_version": 5,
+      "excerpt_sha256": "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-10 How to calculate a tax loss for an income year / subsection (3)"
+    },
+    {
+      "id": "tax_loss_calc_loss_year",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A positive amount remaining is the ordinary tax loss and the year is a loss year. Section 36-55 may modify the result.",
+      "boolean_inputs": [
+        "positiveRemainder"
+      ],
+      "formula": {
+        "var": "positiveRemainder"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-10",
+      "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
+      "extractor_version": 5,
+      "excerpt_sha256": "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-10 How to calculate a tax loss for an income year / subsection (4)"
+    },
+    {
+      "id": "tax_loss_calc_shipping",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disregard 90% of the directly related portion of net exempt income for the specified shipping exemption.",
+      "boolean_inputs": [
+        "shippingExempt"
+      ],
+      "formula": {
+        "var": "shippingExempt"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "36-10",
+      "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
+      "extractor_version": 5,
+      "excerpt_sha256": "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-10 How to calculate a tax loss for an income year / subsection (5)"
     }
   ]
 }

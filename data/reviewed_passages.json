@@ -22818,6 +22818,42 @@
               "sha256": "1b4e7042dac1d06c17f634bd84b2e22d7ec644025ae62cba87d572fd2ed512a3"
             }
           }
+        },
+        "36-10": {
+          "provision_key": "v3:5ea6974a3af98ba79dbaaa830492912837bdab0d5009bef7fab55bc6d74b1225",
+          "text_sha256": "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072",
+          "passages": {
+            "36-10": {
+              "start": 0,
+              "end": 883,
+              "sha256": "1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072"
+            },
+            "36-10(1)": {
+              "start": 55,
+              "end": 159,
+              "sha256": "8f7ad0d7261190da6ea264b5ba67830a900a22c5d4f29c60d3f4efcd80dbe8f1"
+            },
+            "36-10(2)": {
+              "start": 160,
+              "end": 202,
+              "sha256": "e8d3a92663dc17e4d06d911cf007ed39b37f19c132c6d955c489787852985e2e"
+            },
+            "36-10(3)": {
+              "start": 203,
+              "end": 315,
+              "sha256": "63295d08a05cbc7bd78125777b3805b81ff2235c67fa5ddbf580cdfd85c2e527"
+            },
+            "36-10(4)": {
+              "start": 316,
+              "end": 694,
+              "sha256": "1abea705caed86add1ed31df781630199d0a5dc5d4b64697f54d5ddc407e4e88"
+            },
+            "36-10(5)": {
+              "start": 695,
+              "end": 883,
+              "sha256": "b56b820639514c4e8395de0ff4c67332dc86a06ab705828e52f8932ef98dc296"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -23921,6 +23957,18 @@
         ],
         "tax_div36_36_17_shipping": [
           "36-17(4A)"
+        ],
+        "tax_loss_calc_included_deduction": [
+          "36-10(1)"
+        ],
+        "tax_loss_calc_subtract_exempt": [
+          "36-10(3)"
+        ],
+        "tax_loss_calc_loss_year": [
+          "36-10(4)"
+        ],
+        "tax_loss_calc_shipping": [
+          "36-10(5)"
         ]
       }
     },

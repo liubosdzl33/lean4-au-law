@@ -4878,3 +4878,14 @@ The checks do not establish a contradiction in the legislation.
 
 The [draft comparisons](tax_div36_bindings.json) identify eleven differing
 encodings under the supplied mappings. These require review before use.
+
+## Ordinary tax loss calculation
+
+The [section 36-10 model](../docs/TAX_LOSS_CALCULATION.md) adds three
+configured interactions. Earlier tax losses are excluded from the ordinary
+calculation. Shipping adjustment can coexist with subtraction of net exempt
+income. Franking conversion can create a loss year without an ordinary
+positive loss. These interactions do not establish a statutory contradiction.
+
+The [draft comparisons](tax_loss_calculation_bindings.json) record one
+difference in the shipping gate under the supplied mapping.

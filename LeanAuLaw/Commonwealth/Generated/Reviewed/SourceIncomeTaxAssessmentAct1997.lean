@@ -7141,6 +7141,69 @@ theorem tax_div36_36_17_shipping_depends_on_hasShippingExemptIncome :
 theorem tax_div36_36_17_shipping_rejecting_assignment :
     tax_div36_36_17_shipping false = false := rfl
 
+/- Reviewed on 2026-12-18. Include deductible amounts except tax losses for earlier income years. Other deduction limitations apply.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-10 How to calculate a tax loss for an income year / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072. -/
+def tax_loss_calc_included_deduction (deductible earlierTaxLoss : Bool) : Bool :=
+  (deductible && (!earlierTaxLoss))
+theorem tax_loss_calc_included_deduction_satisfying_assignment :
+    tax_loss_calc_included_deduction true false = true := rfl
+theorem tax_loss_calc_included_deduction_depends_on_deductible :
+    (tax_loss_calc_included_deduction false false = false) ∧
+      tax_loss_calc_included_deduction true false = true := by constructor <;> rfl
+theorem tax_loss_calc_included_deduction_depends_on_earlierTaxLoss :
+    (tax_loss_calc_included_deduction true false = true) ∧
+      tax_loss_calc_included_deduction true true = false := by constructor <;> rfl
+theorem tax_loss_calc_included_deduction_rejecting_assignment :
+    tax_loss_calc_included_deduction false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subtract net exempt income when exempt income was derived.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-10 How to calculate a tax loss for an income year / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072. -/
+def tax_loss_calc_subtract_exempt (derivedExempt : Bool) : Bool :=
+  derivedExempt
+theorem tax_loss_calc_subtract_exempt_satisfying_assignment :
+    tax_loss_calc_subtract_exempt true = true := rfl
+theorem tax_loss_calc_subtract_exempt_depends_on_derivedExempt :
+    (tax_loss_calc_subtract_exempt false = false) ∧
+      tax_loss_calc_subtract_exempt true = true := by constructor <;> rfl
+theorem tax_loss_calc_subtract_exempt_rejecting_assignment :
+    tax_loss_calc_subtract_exempt false = false := rfl
+
+/- Reviewed on 2026-12-18. A positive amount remaining is the ordinary tax loss and the year is a loss year. Section 36-55 may modify the result.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-10 How to calculate a tax loss for an income year / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072. -/
+def tax_loss_calc_loss_year (positiveRemainder : Bool) : Bool :=
+  positiveRemainder
+theorem tax_loss_calc_loss_year_satisfying_assignment :
+    tax_loss_calc_loss_year true = true := rfl
+theorem tax_loss_calc_loss_year_depends_on_positiveRemainder :
+    (tax_loss_calc_loss_year false = false) ∧
+      tax_loss_calc_loss_year true = true := by constructor <;> rfl
+theorem tax_loss_calc_loss_year_rejecting_assignment :
+    tax_loss_calc_loss_year false = false := rfl
+
+/- Reviewed on 2026-12-18. Disregard 90% of the directly related portion of net exempt income for the specified shipping exemption.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 5 — Rules about deductibility of particular kinds of amounts / Division 36 — Tax losses of earlier income years / Subdivision 36 ‑ A — Deductions for tax losses of earlier income years / section 36-10 How to calculate a tax loss for an income year / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 1f680d22c21767b8db8fb3cffe1aeb6ec5ea2add03f55b8984e995a12ba94072. -/
+def tax_loss_calc_shipping (shippingExempt : Bool) : Bool :=
+  shippingExempt
+theorem tax_loss_calc_shipping_satisfying_assignment :
+    tax_loss_calc_shipping true = true := rfl
+theorem tax_loss_calc_shipping_depends_on_shippingExempt :
+    (tax_loss_calc_shipping false = false) ∧
+      tax_loss_calc_shipping true = true := by constructor <;> rfl
+theorem tax_loss_calc_shipping_rejecting_assignment :
+    tax_loss_calc_shipping false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -11284,5 +11347,53 @@ theorem tax_div36_36_17_shipping_input_assignments_are_distinct : (booleanAssign
 theorem tax_div36_36_17_shipping_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem tax_div36_36_17_shipping_truth_table_true_count : booleanTrueCount tax_div36_36_17_shipping_truth_table = 1 := by decide
 theorem tax_div36_36_17_shipping_truth_table_false_count : booleanFalseCount tax_div36_36_17_shipping_truth_table = 1 := by decide
+
+def tax_loss_calc_included_deduction_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [deductible, earlierTaxLoss] =>
+        tax_loss_calc_included_deduction deductible earlierTaxLoss
+    | _ => false)
+theorem tax_loss_calc_included_deduction_truth_table_row_count : tax_loss_calc_included_deduction_truth_table.length = 4 := by simp [tax_loss_calc_included_deduction_truth_table, booleanAssignments_length]
+theorem tax_loss_calc_included_deduction_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_loss_calc_included_deduction_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_loss_calc_included_deduction_truth_table_true_count : booleanTrueCount tax_loss_calc_included_deduction_truth_table = 1 := by decide
+theorem tax_loss_calc_included_deduction_truth_table_false_count : booleanFalseCount tax_loss_calc_included_deduction_truth_table = 3 := by decide
+
+def tax_loss_calc_subtract_exempt_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [derivedExempt] =>
+        tax_loss_calc_subtract_exempt derivedExempt
+    | _ => false)
+theorem tax_loss_calc_subtract_exempt_truth_table_row_count : tax_loss_calc_subtract_exempt_truth_table.length = 2 := by simp [tax_loss_calc_subtract_exempt_truth_table, booleanAssignments_length]
+theorem tax_loss_calc_subtract_exempt_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_loss_calc_subtract_exempt_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_loss_calc_subtract_exempt_truth_table_true_count : booleanTrueCount tax_loss_calc_subtract_exempt_truth_table = 1 := by decide
+theorem tax_loss_calc_subtract_exempt_truth_table_false_count : booleanFalseCount tax_loss_calc_subtract_exempt_truth_table = 1 := by decide
+
+def tax_loss_calc_loss_year_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [positiveRemainder] =>
+        tax_loss_calc_loss_year positiveRemainder
+    | _ => false)
+theorem tax_loss_calc_loss_year_truth_table_row_count : tax_loss_calc_loss_year_truth_table.length = 2 := by simp [tax_loss_calc_loss_year_truth_table, booleanAssignments_length]
+theorem tax_loss_calc_loss_year_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_loss_calc_loss_year_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_loss_calc_loss_year_truth_table_true_count : booleanTrueCount tax_loss_calc_loss_year_truth_table = 1 := by decide
+theorem tax_loss_calc_loss_year_truth_table_false_count : booleanFalseCount tax_loss_calc_loss_year_truth_table = 1 := by decide
+
+def tax_loss_calc_shipping_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [shippingExempt] =>
+        tax_loss_calc_shipping shippingExempt
+    | _ => false)
+theorem tax_loss_calc_shipping_truth_table_row_count : tax_loss_calc_shipping_truth_table.length = 2 := by simp [tax_loss_calc_shipping_truth_table, booleanAssignments_length]
+theorem tax_loss_calc_shipping_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_loss_calc_shipping_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_loss_calc_shipping_truth_table_true_count : booleanTrueCount tax_loss_calc_shipping_truth_table = 1 := by decide
+theorem tax_loss_calc_shipping_truth_table_false_count : booleanFalseCount tax_loss_calc_shipping_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

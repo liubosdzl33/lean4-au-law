@@ -1,0 +1,83 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/tax_loss_calc/tax-loss-calc-1.json",
+      "reviewed_rule": "tax_loss_calc_included_deduction",
+      "variables": [
+        "prior"
+      ],
+      "candidate_bindings": {
+        "tax_losses_excluded": {
+          "not": {
+            "var": "prior"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "deductible": true,
+        "earlierTaxLoss": {
+          "var": "prior"
+        }
+      },
+      "assumptions": "The amount is otherwise deductible. The draft flag is interpreted as the exclusion of earlier tax losses."
+    },
+    {
+      "candidate": "reports/candidates/tax_loss_calc/tax-loss-calc-3.json",
+      "reviewed_rule": "tax_loss_calc_subtract_exempt",
+      "variables": [
+        "derived"
+      ],
+      "candidate_bindings": {
+        "exempt_income_derived": {
+          "var": "derived"
+        }
+      },
+      "reviewed_bindings": {
+        "derivedExempt": {
+          "var": "derived"
+        }
+      },
+      "assumptions": "Both flags represent the derivation of exempt income."
+    },
+    {
+      "candidate": "reports/candidates/tax_loss_calc/tax-loss-calc-4.json",
+      "reviewed_rule": "tax_loss_calc_loss_year",
+      "variables": [
+        "positive"
+      ],
+      "candidate_bindings": {
+        "amount_remaining": {
+          "var": "positive"
+        }
+      },
+      "reviewed_bindings": {
+        "positiveRemainder": {
+          "var": "positive"
+        }
+      },
+      "assumptions": "The amount remaining is interpreted as a strictly positive remainder."
+    },
+    {
+      "candidate": "reports/candidates/tax_loss_calc_retry/tax-loss-calc-5.json",
+      "reviewed_rule": "tax_loss_calc_shipping",
+      "variables": [
+        "shipping",
+        "related"
+      ],
+      "candidate_bindings": {
+        "exempt_income_under_51_100": {
+          "var": "shipping"
+        },
+        "net_exempt_income_directly_relates_to_shipping": {
+          "var": "related"
+        }
+      },
+      "reviewed_bindings": {
+        "shippingExempt": {
+          "var": "shipping"
+        }
+      },
+      "assumptions": "The source gate tests the shipping exemption. The draft also tests whether an amount is directly related to shipping, which belongs to the amount calculation."
+    }
+  ]
+}

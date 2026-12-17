@@ -1,7 +1,7 @@
 # Queensland logic check
 
 The [Queensland models](../docs/QUEENSLAND_FORMALISATION.md) cover selected
-rules within 289 pinned section boundaries across two Acts. The boundaries
+rules within 303 pinned section boundaries across two Acts. The boundaries
 do not establish complete formalisation of each section. These are separate
 from the Commonwealth heading totals.
 
@@ -382,3 +382,12 @@ cover ten drafts on restricted findings. Sections 296, 296A, 297, 297A and
 the draft lacks a date, qualifying actors and relevant mental elements.
 These are differences between draft gates and the reference model, not
 established conflicts between statutory provisions.
+
+## Tenant notices and remedies
+
+The [tenant-remedy comparisons](qld_tenant_remedies_comparisons.json) cover
+thirteen drafts on restricted findings. Sections 305, 306, 307, 307A and 308
+differ on some assignments. Section 307E lacks a timing input. The
+[model](../LeanAuLaw/Queensland/TenantNoticeAndRemedies.lean) checks statutory
+conditions using supplied findings. Draft differences do not establish
+conflicts between provisions.

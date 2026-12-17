@@ -3649,3 +3649,11 @@ require separate breaches and the prescribed period. The
 [local comparisons](qld_termination_applications_comparisons.json) concern
 supplied findings. They do not determine whether a tribunal should make an
 order or establish consistency across all termination provisions.
+
+## Queensland tenant notices and remedies
+
+The [tenant-remedy model](../LeanAuLaw/Queensland/TenantNoticeAndRemedies.lean)
+checks selected rules in sections 300–308. Lean checks the waiver timing,
+prior sale disclosure, tenant-caused condition exclusion and short-tenancy
+notice boundaries. The [draft comparisons](qld_tenant_remedies_comparisons.json)
+use supplied findings and do not determine the validity of an individual notice.

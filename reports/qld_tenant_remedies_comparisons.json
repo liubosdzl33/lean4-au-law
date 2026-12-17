@@ -1,0 +1,285 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "6171ab54c2cdcbdbfa64d4ae36cdaf6def3c17318ebc83a5bf57e9fa47f48934",
+  "lean_sha256": "43108c769f3d0446cf0584bd2eab58b8998a938ec27751f3f851e291d8fffcb2",
+  "usage": {
+    "attempts": 18,
+    "missing_usage": 0,
+    "prompt_tokens": 10138,
+    "generated_tokens": 3754,
+    "model_elapsed_ms": 46368.59
+  },
+  "comparisons": [
+    {
+      "section": "300",
+      "status": "unreviewed",
+      "assumptions": "The termination application concerns damage or injury, and belief concerns likely further qualifying harm.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "301",
+      "status": "unreviewed",
+      "assumptions": "The tenancy is not a short moveable tenancy. Both findings are reasonably believed.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "302",
+      "status": "unreviewed",
+      "assumptions": "The notice is valid; the breach remains unremedied after the allowed period.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "303",
+      "status": "unreviewed",
+      "assumptions": "The breach was unremedied when the intention notice was given. Written notice is of waiver.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "304",
+      "status": "unreviewed",
+      "assumptions": "The order applies to the lessor.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "305",
+      "status": "unreviewed",
+      "assumptions": "Notice is within one month and the damage is not due to a breach of the agreement.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "premises_destroyed_or_unfit": false,
+            "no_longer_lawful_residence": true,
+            "compulsory_acquisition": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "premises_destroyed_or_unfit": true,
+            "no_longer_lawful_residence": false,
+            "compulsory_acquisition": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "306",
+      "status": "unreviewed",
+      "assumptions": "The premises are in a moveable dwelling park. The facility is generally available and loss is not due to breach.",
+      "assignments": 8,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "findings": {
+            "park_became_unfit_to_live_in": false,
+            "notice_given_within_1_month": false,
+            "facility_destroyed_or_unavailable": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "park_became_unfit_to_live_in": false,
+            "notice_given_within_1_month": true,
+            "facility_destroyed_or_unavailable": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "park_became_unfit_to_live_in": true,
+            "notice_given_within_1_month": false,
+            "facility_destroyed_or_unavailable": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "park_became_unfit_to_live_in": true,
+            "notice_given_within_1_month": true,
+            "facility_destroyed_or_unavailable": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "307",
+      "status": "unreviewed",
+      "assumptions": "The event falls within two months, showing is under section 192(1)(f), and notice is timely. There was no prior written sale disclosure.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "premises_advertised_for_sale": false,
+            "lessor_showing_premises_to_buyer": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "premises_advertised_for_sale": true,
+            "lessor_showing_premises_to_buyer": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "307A",
+      "status": "unreviewed",
+      "assumptions": "Notice is given in the first seven occupancy days. The tenant did not cause the condition, and the standards are prescribed minimum housing standards.",
+      "assignments": 16,
+      "differences": 14,
+      "counterexamples": [
+        {
+          "findings": {
+            "premises_not_fit_to_live_in": false,
+            "premises_not_in_good_repair": false,
+            "lessor_breach_of_health_safety_law": false,
+            "premises_do_not_comply_with_housing_standards": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "premises_not_fit_to_live_in": false,
+            "premises_not_in_good_repair": false,
+            "lessor_breach_of_health_safety_law": true,
+            "premises_do_not_comply_with_housing_standards": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "premises_not_fit_to_live_in": false,
+            "premises_not_in_good_repair": false,
+            "lessor_breach_of_health_safety_law": true,
+            "premises_do_not_comply_with_housing_standards": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "premises_not_fit_to_live_in": false,
+            "premises_not_in_good_repair": true,
+            "lessor_breach_of_health_safety_law": false,
+            "premises_do_not_comply_with_housing_standards": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "premises_not_fit_to_live_in": false,
+            "premises_not_in_good_repair": true,
+            "lessor_breach_of_health_safety_law": false,
+            "premises_do_not_comply_with_housing_standards": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "premises_not_fit_to_live_in": false,
+            "premises_not_in_good_repair": true,
+            "lessor_breach_of_health_safety_law": true,
+            "premises_do_not_comply_with_housing_standards": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "premises_not_fit_to_live_in": false,
+            "premises_not_in_good_repair": true,
+            "lessor_breach_of_health_safety_law": true,
+            "premises_do_not_comply_with_housing_standards": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "premises_not_fit_to_live_in": true,
+            "premises_not_in_good_repair": false,
+            "lessor_breach_of_health_safety_law": false,
+            "premises_do_not_comply_with_housing_standards": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "307B",
+      "status": "unreviewed",
+      "assumptions": "A notice is given and the tenancy is not a short moveable tenancy.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "307C",
+      "status": "unreviewed",
+      "assumptions": "The premises meet the statutory definition, the tenant stopped being a student when flagged, and the premises are not in a moveable dwelling park.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "307D",
+      "status": "unreviewed",
+      "assumptions": "The order requires repairs to the premises or inclusions by the stated day.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "307E",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "308",
+      "status": "unreviewed",
+      "assumptions": "The person is a tenant and all other notice requirements are met. Permission does not require prior notice.",
+      "assignments": 2,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice_given": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    }
+  ]
+}

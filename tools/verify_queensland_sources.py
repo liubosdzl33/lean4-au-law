@@ -351,6 +351,29 @@ _rooming["pairs"].extend(zip(
 ))
 
 
+# Tenant notices and remedies, ending before the domestic violence subdivision.
+_rooming["headings"].update({
+    "301": "Notice to remedy lessor’s breach",
+    "302": "Notice of intention to leave for unremedied breach",
+    "303": "Waiver of breach",
+    "304": "Notice of intention to leave for lessor’s noncompliance",
+    "305": "Notice of intention to leave if agreement frustrated",
+    "306": "Notice of intention to leave if agreement frustrated",
+    "307": "Notice of intention to leave if premises being sold",
+    "307A": "Notice of intention to leave because of condition of",
+    "307B": "Notice of intention to leave because of death of cotenant",
+    "307C": "Notice of intention to leave if entitlement to student",
+    "307D": "Notice of intention to leave because of failure to comply",
+    "307E": "Notice of intention to leave for end of agreed short",
+    "308": "Notice of intention to leave without ground",
+    "308A": "Victim’s right to leave",
+})
+_rooming["pairs"].extend(zip(
+    ["300", "301", "302", "303", "304", "305", "306", "307", "307A", "307B", "307C", "307D", "307E", "308"],
+    ["301", "302", "303", "304", "305", "306", "307", "307A", "307B", "307C", "307D", "307E", "308", "308A"],
+))
+
+
 def read_source(key: str, download: bool = False) -> tuple[dict, bytes]:
     source = next(s for s in json.loads(MANIFEST.read_text())["sources"] if s["key"] == key)
     url = urlsplit(source["url"])
@@ -409,7 +432,9 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
                         "278": "tenant’s", "279": "of", "282": "tribunal", "283": "dwelling",
                         "285": "moveable", "287": "park", "288": "occupy",
                         "288": "ends or", "289": "supported", "290": "affordable", "290A": "public or", "294": "leave as", "296A": "in public",
-                        "297": "objectionable", "297A": "behaviour in", "299": "for repeated"})
+                        "297": "objectionable", "297A": "behaviour in", "299": "for repeated",
+                        "304": "noncompliance", "306": "frustrated", "307A": "condition of",
+                        "307C": "student", "307D": "comply", "307E": "short"})
         if number in wrapped:
             matches = [m for m in matches if m.group().rstrip().endswith(wrapped[number])]
         if number in {"186", "189"}:

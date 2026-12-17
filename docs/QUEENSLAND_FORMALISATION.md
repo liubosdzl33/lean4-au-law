@@ -429,3 +429,23 @@ tokens and 79.66 seconds of model-call time. All ten candidates support
 restricted comparisons. Sections 296, 296A, 297, 297A and 297B differ on
 some supplied findings. The comparison assumptions include timely filing
 where the draft lacks a date and qualifying actors and mental elements.
+
+## Tenant notices and remedies
+
+[TenantNoticeAndRemedies.lean](../LeanAuLaw/Queensland/TenantNoticeAndRemedies.lean)
+covers selected rules in sections 300–308, including sections 307A–307E.
+It distinguishes applications, remedy notices, waiver, frustration, sale,
+condition, cotenant-death, student and repair-order routes. The source's
+domestic violence subdivision beginning at section 308A is a separate next
+increment. The caller supplies reasonable-belief and calendar findings.
+
+Run `python3 tools/draft_queensland.py --source tenancies --tenant-remedies`
+to generate local drafts. Add `--check` to validate stored records.
+Run `python3 -m tools.compare_queensland_tenant_remedies --check --verify-lean`
+to reproduce the [restricted comparisons](../reports/qld_tenant_remedies_comparisons.json).
+
+Qwen3 8B recorded 18 attempts, 10,138 prompt tokens, 3,754 generated tokens
+and 46.37 seconds of model-call time. All 14 candidates passed schema and Lean
+checks. Thirteen support restricted comparisons. Section 307E lacks a
+timing input. Sections 305, 306, 307, 307A and 308 differ on some assignments.
+The comparisons assume the stated notice, timing and qualification findings.

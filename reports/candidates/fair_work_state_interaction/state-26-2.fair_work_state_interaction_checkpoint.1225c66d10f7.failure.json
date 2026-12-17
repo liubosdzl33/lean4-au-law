@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "fair-work-act-2009",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "extractor_version": 5,
+  "provision_key": "v3:73221b48dcf5e5538774e3ad1c2d55f879698112881a6a2b7f70ed5e06e7956e",
+  "focus": "2",
+  "focus_sha256": "8d0ad785d960c9eaf01f29f9b09c92341a6d05046871bb39237a1d347bc9eb43",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 12934.1,
+        "prompt_sha256": "56d697b99a4bacbb6d92270677c7db92a898cf311056bf6d4291481b140cb625",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 791,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 900,
+        "load_duration_ns": 131161540
+      },
+      "validation_error": "candidate fields do not match the schema"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 11994.31,
+        "prompt_sha256": "2bfd57cce3cccfc5554763efc33c05d61f2cf14ff3a683743853233a06c886bb",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 808,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 900,
+        "load_duration_ns": 139758261
+      },
+      "validation_error": "candidate fields do not match the schema"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 11980.77,
+        "prompt_sha256": "2bfd57cce3cccfc5554763efc33c05d61f2cf14ff3a683743853233a06c886bb",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 808,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 900,
+        "load_duration_ns": 140377694
+      },
+      "validation_error": "candidate fields do not match the schema"
+    }
+  ]
+}

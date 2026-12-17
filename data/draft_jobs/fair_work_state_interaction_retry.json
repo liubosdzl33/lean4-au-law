@@ -1,0 +1,55 @@
+{
+  "jobs": [
+    {
+      "name": "state-retry-26-2-a",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:73221b48dcf5e5538774e3ad1c2d55f879698112881a6a2b7f70ed5e06e7956e",
+      "focus": "2(a)",
+      "task": "Identify the general State industrial law category."
+    },
+    {
+      "name": "state-retry-26-2-c",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:73221b48dcf5e5538774e3ad1c2d55f879698112881a6a2b7f70ed5e06e7956e",
+      "focus": "2(c)",
+      "task": "Identify the qualifying leave category."
+    },
+    {
+      "name": "state-retry-26-4-a",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:73221b48dcf5e5538774e3ad1c2d55f879698112881a6a2b7f70ed5e06e7956e",
+      "focus": "4(a)",
+      "task": "Identify the all-employers-and-employees route."
+    },
+    {
+      "name": "state-retry-27-1a-a",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c8b88db87dd9d18895cb554e43f9b2b4fecaaba95d25a706a65df54188fd96b9",
+      "focus": "1A(a)",
+      "task": "Identify the named New South Wales law."
+    },
+    {
+      "name": "state-retry-27-2-f",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c8b88db87dd9d18895cb554e43f9b2b4fecaaba95d25a706a65df54188fd96b9",
+      "focus": "2(f)",
+      "task": "Identify the qualification for training arrangements."
+    },
+    {
+      "name": "state-retry-27-2-g",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c8b88db87dd9d18895cb554e43f9b2b4fecaaba95d25a706a65df54188fd96b9",
+      "focus": "2(g)",
+      "task": "Identify the qualification for long service leave."
+    },
+    {
+      "name": "state-retry-27-2-j",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c8b88db87dd9d18895cb554e43f9b2b4fecaaba95d25a706a65df54188fd96b9",
+      "focus": "2(j)",
+      "task": "Identify the qualification for public holiday declarations."
+    }
+  ],
+  "skipped": [],
+  "limits": "Unreviewed source-bound drafts."
+}

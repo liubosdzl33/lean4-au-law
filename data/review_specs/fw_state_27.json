@@ -1,0 +1,179 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "27",
+  "provision_key": "v3:c8b88db87dd9d18895cb554e43f9b2b4fecaaba95d25a706a65df54188fd96b9",
+  "provision_sha256": "1916520c75bbc5c23fb0c68bca343c350e6ac01011042584ba3d30aae76e4b2b",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "27(1A)": {
+      "start": 64,
+      "end": 563,
+      "sha256": "1abe82a4ff2e78620fd891d8ae428708510e2dd30e7a2ca0c1d6e3688ebb76ba"
+    },
+    "27(1)": {
+      "start": 564,
+      "end": 1174,
+      "sha256": "00e54fad408c55c5247104fb673985b3855b14e885053ab85aaf772c93bf6694"
+    },
+    "27(2)": {
+      "start": 1175,
+      "end": 2906,
+      "sha256": "8531a5d0e58f974a24e014fbcc3609796cec582e689782a5a954ae5abd9dcbfe"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_state_named_exemption",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "named_act"
+      ],
+      "formula": {
+        "var": "named_act"
+      },
+      "review_note": "Section 26 does not apply to the eight anti-discrimination and equal opportunity Acts named in subsection (1A).",
+      "passage_ids": [
+        "27(1A)"
+      ]
+    },
+    {
+      "id": "fw_state_other_exemption",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "prescribed",
+        "nonexcluded",
+        "incidental_named",
+        "incidental_prescribed",
+        "incidental_nonexcluded"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "prescribed"
+          },
+          {
+            "var": "nonexcluded"
+          },
+          {
+            "var": "incidental_named"
+          },
+          {
+            "var": "incidental_prescribed"
+          },
+          {
+            "var": "incidental_nonexcluded"
+          }
+        ]
+      },
+      "review_note": "Section 27(1) disapplies section 26 to the extent of prescribed laws, non-excluded matters and rights or remedies incidental to the specified laws or matters.",
+      "passage_ids": [
+        "27(1)"
+      ]
+    },
+    {
+      "id": "fw_state_training",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "training",
+        "terms_nes_or_award"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "training"
+          },
+          {
+            "not": {
+              "var": "terms_nes_or_award"
+            }
+          }
+        ]
+      },
+      "review_note": "Training arrangements are non-excluded except to the extent of employment terms provided by the NES or that may be included in a modern award.",
+      "passage_ids": [
+        "27(2)"
+      ]
+    },
+    {
+      "id": "fw_state_long_service",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "long_service",
+        "entitled_division_9"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "long_service"
+          },
+          {
+            "not": {
+              "var": "entitled_division_9"
+            }
+          }
+        ]
+      },
+      "review_note": "Long service leave is non-excluded except for an employee entitled under Division 9 of Part 2-2.",
+      "passage_ids": [
+        "27(2)"
+      ]
+    },
+    {
+      "id": "fw_state_public_holidays",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "declaration_prescription_substitution",
+        "rights_obligations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "declaration_prescription_substitution"
+          },
+          {
+            "not": {
+              "var": "rights_obligations"
+            }
+          }
+        ]
+      },
+      "review_note": "Declaration, prescription or substitution of public holidays is non-excluded except for employee or employer rights and obligations concerning them.",
+      "passage_ids": [
+        "27(2)"
+      ]
+    },
+    {
+      "id": "fw_state_contract_enforcement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "enforcement",
+        "unfair_variation_power"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enforcement"
+          },
+          {
+            "not": {
+              "var": "unfair_variation_power"
+            }
+          }
+        ]
+      },
+      "review_note": "Contract enforcement claims are non-excluded except to the extent covered by section 26(2)(e).",
+      "passage_ids": [
+        "27(2)"
+      ]
+    }
+  ]
+}

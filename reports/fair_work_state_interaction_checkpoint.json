@@ -1,0 +1,45 @@
+{
+  "updated_at_utc": "2026-12-17T01:43:02.467931+00:00",
+  "jobs_sha256": "1225c66d10f72755df7d80c66f47b044996a3b1432f7781eccb419d7ce865458",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "state-26-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "819324a71429df44ae035075b751f200a15f895bfaab8f0ddae8f474cb587518"
+    },
+    {
+      "name": "state-26-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: candidate fields do not match the schema\n",
+      "failure_report": "reports/candidates/fair_work_state_interaction/state-26-2.fair_work_state_interaction_checkpoint.1225c66d10f7.failure.json",
+      "failure_report_sha256": "e7ab194ee430383f23133c5b44621344591471417a94a601af6e2d4599b19648"
+    },
+    {
+      "name": "state-26-4",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/fair_work_state_interaction/state-26-4.fair_work_state_interaction_checkpoint.1225c66d10f7.failure.json",
+      "failure_report_sha256": "4b3ad0a84851f45bb9fb458b7db2ff8332fcebb2a724cfb0c0c6c597e1dcd4c1"
+    },
+    {
+      "name": "state-27-1a",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/fair_work_state_interaction/state-27-1a.fair_work_state_interaction_checkpoint.1225c66d10f7.failure.json",
+      "failure_report_sha256": "6509cd51374cd5c719916e77ec6fe8abddffd3b0e9188319f20f5dfe7c5565c5"
+    },
+    {
+      "name": "state-27-1",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/fair_work_state_interaction/state-27-1.fair_work_state_interaction_checkpoint.1225c66d10f7.failure.json",
+      "failure_report_sha256": "9beb86f2f0074d0f40d3bc4b79168424d87900120f0b9a1bc6c1ee5a25fab77f"
+    },
+    {
+      "name": "state-27-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ae9768a806ba2a76e30c0abd7be0ca1f84f84b65983dbe747236b95bae2449e5"
+    }
+  ]
+}

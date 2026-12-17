@@ -1,0 +1,110 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:44:08.993635+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "26",
+  "provision_key": "v3:73221b48dcf5e5538774e3ad1c2d55f879698112881a6a2b7f70ed5e06e7956e",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 26 Act excludes State or Territory industrial laws",
+  "extractor_version": 5,
+  "provision_sha256": "1e8013efb1eb73b32ab6ee440095c7f4b24c18e75eb401511293ac73628aaaa3",
+  "focus": "2(c)",
+  "focus_span": {
+    "start": 1281,
+    "end": 1439,
+    "sha256": "ee83327ce175ec663e9a2dba1c8a769e41162eeca4c2a4a4bb20d5757ffff593"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the qualifying leave category.",
+  "usage": {
+    "elapsed_ms": 2925.5,
+    "prompt_sha256": "91f42ee1dfe43d408e4c77bdaa247dc32e862fe8392dd8a7a43400b35d4f678d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 329,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 200,
+    "load_duration_ns": 131824251
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2925.5,
+        "prompt_sha256": "91f42ee1dfe43d408e4c77bdaa247dc32e862fe8392dd8a7a43400b35d4f678d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 329,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 200,
+        "load_duration_ns": 131824251
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "qualifying_leave_category",
+    "meaning": "true means the leave type is covered by a State or Territory law that applies to employment generally and deals with leave, excluding long service leave or leave for victims of crime",
+    "inputs": [
+      "state_or_territory_law_applies_to_employment",
+      "deals_with_leave",
+      "not_long_service_leave",
+      "not_victims_of_crime"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "state_or_territory_law_applies_to_employment",
+          "value": true
+        },
+        {
+          "input": "deals_with_leave",
+          "value": true
+        },
+        {
+          "input": "not_long_service_leave",
+          "value": true
+        },
+        {
+          "input": "not_victims_of_crime",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific leave types covered by the law",
+      "does not model the exclusions beyond long service leave and victims of crime leave"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "state_or_territory_law_applies_to_employment"
+      },
+      {
+        "var": "deals_with_leave"
+      },
+      {
+        "var": "not_long_service_leave"
+      },
+      {
+        "var": "not_victims_of_crime"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1281,
+    "end": 1438,
+    "sha256": "9bf14d5fc23300b9f166985aa998210f9949b327c3e35f4a430a2e07b32c6643"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

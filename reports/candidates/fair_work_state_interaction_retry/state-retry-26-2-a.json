@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:44:03.753224+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "26",
+  "provision_key": "v3:73221b48dcf5e5538774e3ad1c2d55f879698112881a6a2b7f70ed5e06e7956e",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 26 Act excludes State or Territory industrial laws",
+  "extractor_version": 5,
+  "provision_sha256": "1e8013efb1eb73b32ab6ee440095c7f4b24c18e75eb401511293ac73628aaaa3",
+  "focus": "2(a)",
+  "focus_span": {
+    "start": 298,
+    "end": 337,
+    "sha256": "aa46be2dcd9a6962a7a4f06b949a58f2913c57bbd2678c0f6a6172a74fdd04c2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the general State industrial law category.",
+  "usage": {
+    "elapsed_ms": 1275.72,
+    "prompt_sha256": "a6d85380bda411c2dd7f4aefaed8abd8cfc927b64aec9f1d1a0e34f7e58cf54a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 453,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 114,
+    "load_duration_ns": 132243180
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1435.09,
+        "prompt_sha256": "285311f9551de954e8e4bb25d1f109b27de9346e0286e4551c120e8516faa640",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 308,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 123,
+        "load_duration_ns": 132691359
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1275.72,
+        "prompt_sha256": "a6d85380bda411c2dd7f4aefaed8abd8cfc927b64aec9f1d1a0e34f7e58cf54a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 453,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 114,
+        "load_duration_ns": 132243180
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "identify_general_state_industrial_law_category",
+    "meaning": "true means the law is classified as a general State industrial law under the Act",
+    "inputs": [
+      "state_industrial_law"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "state_industrial_law",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the Act does not define what constitutes a general State industrial law",
+      "the gate does not account for exceptions or specific categories within State industrial law"
+    ]
+  },
+  "formula": {
+    "var": "state_industrial_law"
+  },
+  "evidence_span": {
+    "start": 298,
+    "end": 336,
+    "sha256": "59f703494123f0f1916b3a5eb93baa9bc729eddd12dddb7624e7b07a0d6b2251"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -19708,6 +19708,600 @@
       },
       "expect": "overlap",
       "interpretation": "The alternative section 128 route can permit submission without ordinary passage by both Houses."
+    },
+    {
+      "id": "fair-work-state-scope-national",
+      "variables": [
+        "otherwise_applies",
+        "national_relationship",
+        "industrial_law"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_state_scope",
+          "inputs": {
+            "otherwise_applies": {
+              "var": "otherwise_applies"
+            },
+            "national_relationship": {
+              "var": "national_relationship"
+            },
+            "industrial_law": {
+              "var": "industrial_law"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "national_relationship"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 26 requires a national system employee or employer relationship."
+    },
+    {
+      "id": "fair-work-state-scope-exception",
+      "variables": [
+        "otherwise_applies",
+        "national_relationship",
+        "industrial_law",
+        "named_act",
+        "prescribed",
+        "nonexcluded",
+        "incidental_named",
+        "incidental_prescribed",
+        "incidental_nonexcluded"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_state_scope",
+          "inputs": {
+            "otherwise_applies": {
+              "var": "otherwise_applies"
+            },
+            "national_relationship": {
+              "var": "national_relationship"
+            },
+            "industrial_law": {
+              "var": "industrial_law"
+            }
+          }
+        }
+      },
+      "barred": {
+        "or": [
+          {
+            "rule": {
+              "id": "fw_state_named_exemption",
+              "inputs": {
+                "named_act": {
+                  "var": "named_act"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "fw_state_other_exemption",
+              "inputs": {
+                "prescribed": {
+                  "var": "prescribed"
+                },
+                "nonexcluded": {
+                  "var": "nonexcluded"
+                },
+                "incidental_named": {
+                  "var": "incidental_named"
+                },
+                "incidental_prescribed": {
+                  "var": "incidental_prescribed"
+                },
+                "incidental_nonexcluded": {
+                  "var": "incidental_nonexcluded"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "expect": "overlap",
+      "interpretation": "Section 27 can disapply section 26 even where its initial scope is met."
+    },
+    {
+      "id": "fair-work-state-effective-exemption",
+      "variables": [
+        "otherwise_applies",
+        "national_relationship",
+        "industrial_law",
+        "named_act",
+        "prescribed",
+        "nonexcluded",
+        "incidental_named",
+        "incidental_prescribed",
+        "incidental_nonexcluded"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "fw_state_scope",
+              "inputs": {
+                "otherwise_applies": {
+                  "var": "otherwise_applies"
+                },
+                "national_relationship": {
+                  "var": "national_relationship"
+                },
+                "industrial_law": {
+                  "var": "industrial_law"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "rule": {
+                    "id": "fw_state_named_exemption",
+                    "inputs": {
+                      "named_act": {
+                        "var": "named_act"
+                      }
+                    }
+                  }
+                },
+                {
+                  "rule": {
+                    "id": "fw_state_other_exemption",
+                    "inputs": {
+                      "prescribed": {
+                        "var": "prescribed"
+                      },
+                      "nonexcluded": {
+                        "var": "nonexcluded"
+                      },
+                      "incidental_named": {
+                        "var": "incidental_named"
+                      },
+                      "incidental_prescribed": {
+                        "var": "incidental_prescribed"
+                      },
+                      "incidental_nonexcluded": {
+                        "var": "incidental_nonexcluded"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "barred": {
+        "or": [
+          {
+            "rule": {
+              "id": "fw_state_named_exemption",
+              "inputs": {
+                "named_act": {
+                  "var": "named_act"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "fw_state_other_exemption",
+              "inputs": {
+                "prescribed": {
+                  "var": "prescribed"
+                },
+                "nonexcluded": {
+                  "var": "nonexcluded"
+                },
+                "incidental_named": {
+                  "var": "incidental_named"
+                },
+                "incidental_prescribed": {
+                  "var": "incidental_prescribed"
+                },
+                "incidental_nonexcluded": {
+                  "var": "incidental_nonexcluded"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 26 exclusion screen respects section 27 exceptions."
+    },
+    {
+      "id": "fair-work-state-named-act",
+      "variables": [
+        "otherwise_applies",
+        "national_relationship",
+        "industrial_law",
+        "named_act"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "fw_state_scope",
+              "inputs": {
+                "otherwise_applies": {
+                  "var": "otherwise_applies"
+                },
+                "national_relationship": {
+                  "var": "national_relationship"
+                },
+                "industrial_law": {
+                  "var": "industrial_law"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "fw_state_named_exemption",
+                "inputs": {
+                  "named_act": {
+                    "var": "named_act"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "var": "named_act"
+      },
+      "expect": "disjoint",
+      "interpretation": "A named section 27(1A) Act defeats the section 26 exclusion."
+    },
+    {
+      "id": "fair-work-state-prescribed-law",
+      "variables": [
+        "otherwise_applies",
+        "national_relationship",
+        "industrial_law",
+        "prescribed",
+        "nonexcluded",
+        "incidental_named",
+        "incidental_prescribed",
+        "incidental_nonexcluded"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "fw_state_scope",
+              "inputs": {
+                "otherwise_applies": {
+                  "var": "otherwise_applies"
+                },
+                "national_relationship": {
+                  "var": "national_relationship"
+                },
+                "industrial_law": {
+                  "var": "industrial_law"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "fw_state_other_exemption",
+                "inputs": {
+                  "prescribed": {
+                    "var": "prescribed"
+                  },
+                  "nonexcluded": {
+                    "var": "nonexcluded"
+                  },
+                  "incidental_named": {
+                    "var": "incidental_named"
+                  },
+                  "incidental_prescribed": {
+                    "var": "incidental_prescribed"
+                  },
+                  "incidental_nonexcluded": {
+                    "var": "incidental_nonexcluded"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "var": "prescribed"
+      },
+      "expect": "disjoint",
+      "interpretation": "A prescribed law is exempt to the applicable extent under section 27(1)."
+    },
+    {
+      "id": "fair-work-state-training-qualification",
+      "variables": [
+        "training",
+        "terms_nes_or_award"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_state_training",
+          "inputs": {
+            "training": {
+              "var": "training"
+            },
+            "terms_nes_or_award": {
+              "var": "terms_nes_or_award"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "terms_nes_or_award"
+      },
+      "expect": "disjoint",
+      "interpretation": "Training matters are non-excluded subject to the NES and modern award qualification."
+    },
+    {
+      "id": "fair-work-state-long-service-qualification",
+      "variables": [
+        "long_service",
+        "entitled_division_9"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_state_long_service",
+          "inputs": {
+            "long_service": {
+              "var": "long_service"
+            },
+            "entitled_division_9": {
+              "var": "entitled_division_9"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "entitled_division_9"
+      },
+      "expect": "disjoint",
+      "interpretation": "The long service leave exception does not cover the specified Division 9 entitlement."
+    },
+    {
+      "id": "fair-work-state-holiday-qualification",
+      "variables": [
+        "declaration_prescription_substitution",
+        "rights_obligations"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_state_public_holidays",
+          "inputs": {
+            "declaration_prescription_substitution": {
+              "var": "declaration_prescription_substitution"
+            },
+            "rights_obligations": {
+              "var": "rights_obligations"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "rights_obligations"
+      },
+      "expect": "disjoint",
+      "interpretation": "Public holiday declarations are distinguished from employee and employer rights and obligations."
+    },
+    {
+      "id": "fair-work-state-contract-qualification",
+      "variables": [
+        "enforcement",
+        "unfair_variation_power"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_state_contract_enforcement",
+          "inputs": {
+            "enforcement": {
+              "var": "enforcement"
+            },
+            "unfair_variation_power": {
+              "var": "unfair_variation_power"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "unfair_variation_power"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 27(2)(o) excludes the section 26(2)(e) matter from its non-excluded category."
+    },
+    {
+      "id": "fair-work-state-general-purpose-needs-coverage",
+      "variables": [
+        "general_industrial",
+        "employment_generally",
+        "main_purpose",
+        "qualifying_leave",
+        "equal_remuneration",
+        "unfair_contract",
+        "union_entry",
+        "legislative_instrument",
+        "prescribed_law"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_state_industrial_law",
+          "inputs": {
+            "general_industrial": false,
+            "employment_generally": {
+              "var": "employment_generally"
+            },
+            "main_purpose": {
+              "var": "main_purpose"
+            },
+            "qualifying_leave": false,
+            "equal_remuneration": false,
+            "unfair_contract": false,
+            "union_entry": false,
+            "legislative_instrument": false,
+            "prescribed_law": false
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "employment_generally"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 26(2)(b) route requires application to employment generally. Other routes are disabled in this check."
+    },
+    {
+      "id": "fair-work-state-exemption-and-inconsistency",
+      "variables": [
+        "named_act",
+        "state_law",
+        "commonwealth_law",
+        "inconsistent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_state_named_exemption",
+          "inputs": {
+            "named_act": {
+              "var": "named_act"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "constitution_state_invalid_extent",
+          "inputs": {
+            "state_law": {
+              "var": "state_law"
+            },
+            "commonwealth_law": {
+              "var": "commonwealth_law"
+            },
+            "inconsistent": {
+              "var": "inconsistent"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A section 27 exemption does not determine section 109 inconsistency. Both supplied findings may hold."
+    },
+    {
+      "id": "fair-work-state-exemption-without-inconsistency",
+      "variables": [
+        "named_act",
+        "state_law",
+        "commonwealth_law",
+        "inconsistent"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "fw_state_named_exemption",
+              "inputs": {
+                "named_act": {
+                  "var": "named_act"
+                }
+              }
+            }
+          },
+          {
+            "var": "state_law"
+          },
+          {
+            "var": "commonwealth_law"
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "constitution_state_invalid_extent",
+                "inputs": {
+                  "state_law": {
+                    "var": "state_law"
+                  },
+                  "commonwealth_law": {
+                    "var": "commonwealth_law"
+                  },
+                  "inconsistent": {
+                    "var": "inconsistent"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "var": "inconsistent"
+      },
+      "expect": "disjoint",
+      "interpretation": "An exemption from section 26 can coexist with no section 109 inconsistency."
+    },
+    {
+      "id": "fair-work-state-inconsistency-independent-of-26",
+      "variables": [
+        "otherwise_applies",
+        "national_relationship",
+        "industrial_law",
+        "state_law",
+        "commonwealth_law",
+        "inconsistent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_state_invalid_extent",
+          "inputs": {
+            "state_law": {
+              "var": "state_law"
+            },
+            "commonwealth_law": {
+              "var": "commonwealth_law"
+            },
+            "inconsistent": {
+              "var": "inconsistent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "fw_state_scope",
+            "inputs": {
+              "otherwise_applies": {
+                "var": "otherwise_applies"
+              },
+              "national_relationship": {
+                "var": "national_relationship"
+              },
+              "industrial_law": {
+                "var": "industrial_law"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Section 109 may apply even outside section 26. Inconsistency is a supplied legal finding."
     }
   ]
 }

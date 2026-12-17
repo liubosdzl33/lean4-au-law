@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from tools.check_subsection_queue import digest, validate_queue
+from tools.check_subsection_queue import digest, validate_queue, validate_snapshot
 
 
 def encode(value):
@@ -46,6 +46,16 @@ class SubsectionQueueTests(unittest.TestCase):
         jobs["jobs"].append(jobs["jobs"][0].copy())
         with self.assertRaisesRegex(ValueError, "duplicate"):
             validate_queue(raw, encode(jobs), inputs)
+
+    def test_archived_checkpoint_bindings(self):
+        worklist = b"worklist"
+        jobs = encode({"worklist_sha256": digest(worklist)})
+        checkpoint = encode({"jobs_sha256": digest(jobs)})
+        validate_snapshot(worklist, jobs, checkpoint)
+        with self.assertRaisesRegex(ValueError, "checkpoint"):
+            validate_snapshot(worklist, jobs, encode({"jobs_sha256": "wrong"}))
+        with self.assertRaisesRegex(ValueError, "worklist"):
+            validate_snapshot(b"changed", jobs, checkpoint)
 
     def test_stale_job_worklist_hash(self):
         raw, jobs, inputs = fixture()

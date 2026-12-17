@@ -3536,3 +3536,7 @@ The [procedure increment](../docs/FAIR_WORK_UNFAIR_DISMISSAL_PROCEDURE.md) adds 
 ## Commonwealth Constitution
 
 The [constitutional model](../docs/COMMONWEALTH_CONSTITUTION.md) adds 12 checks for parliamentary procedure, judicial powers, inconsistency and constitutional alteration. Sections 75 and 76 may overlap in subject matter. Section 76 requires a separate conferral of jurisdiction.
+
+## Fair Work and State law interaction
+
+The [new model](../docs/FAIR_WORK_STATE_INTERACTION.md) adds 13 checks for sections 26–27 and the separate section 109 inquiry. It records intended exclusions, qualified exceptions and possible overlaps under supplied findings. It does not establish an actual constitutional inconsistency.

@@ -1,0 +1,48 @@
+{
+  "jobs": [
+    {
+      "name": "state-26-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:73221b48dcf5e5538774e3ad1c2d55f879698112881a6a2b7f70ed5e06e7956e",
+      "focus": "1",
+      "task": "Identify the scope of the State industrial law exclusion."
+    },
+    {
+      "name": "state-26-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:73221b48dcf5e5538774e3ad1c2d55f879698112881a6a2b7f70ed5e06e7956e",
+      "focus": "2",
+      "task": "Identify the alternatives in the definition of a State or Territory industrial law."
+    },
+    {
+      "name": "state-26-4",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:73221b48dcf5e5538774e3ad1c2d55f879698112881a6a2b7f70ed5e06e7956e",
+      "focus": "4",
+      "task": "Identify what applies to employment generally means."
+    },
+    {
+      "name": "state-27-1a",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c8b88db87dd9d18895cb554e43f9b2b4fecaaba95d25a706a65df54188fd96b9",
+      "focus": "1A",
+      "task": "Identify the named-law exception to section 26."
+    },
+    {
+      "name": "state-27-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c8b88db87dd9d18895cb554e43f9b2b4fecaaba95d25a706a65df54188fd96b9",
+      "focus": "1",
+      "task": "Identify the exceptions to section 26 for prescribed and non-excluded matters."
+    },
+    {
+      "name": "state-27-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:c8b88db87dd9d18895cb554e43f9b2b4fecaaba95d25a706a65df54188fd96b9",
+      "focus": "2",
+      "task": "Identify the qualified long service leave exception."
+    }
+  ],
+  "skipped": [],
+  "limits": "Unreviewed source-bound drafts."
+}

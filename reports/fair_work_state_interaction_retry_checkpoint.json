@@ -1,0 +1,42 @@
+{
+  "updated_at_utc": "2026-12-17T01:44:50.146780+00:00",
+  "jobs_sha256": "80fb0b66b8e3c30906c6de8a3e7f2bfbc52ddeca103bdcf4fa5332b73aa5aa95",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "state-retry-26-2-a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f403d9be2fa08a4f5d494e540950192fab777178609f2f6ea320593f05870f36"
+    },
+    {
+      "name": "state-retry-26-2-c",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1e3f20d9029a66940d74b2333c7c149f550dc41cbf8b3688b8f9408b4f7602aa"
+    },
+    {
+      "name": "state-retry-26-4-a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "482c496781494bc3621b57bd2cfdd86edd73830330995d487ea113931e9ac257"
+    },
+    {
+      "name": "state-retry-27-1a-a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f614e421088b7e892b60b657a75664cd7525a415d962ab54e16c341c15b2f9ac"
+    },
+    {
+      "name": "state-retry-27-2-f",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c60ee9e751cfc59dd5e418cdf97f3e1e90e7b27b26a14e3c6f0890d76826bc68"
+    },
+    {
+      "name": "state-retry-27-2-g",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "75a88adf5911617cbf7d18945c945f026834d10600e4b340fd69e7f185d1dc56"
+    },
+    {
+      "name": "state-retry-27-2-j",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8c3106ee796e6dd051cc513546073bced09c69b6bc22a7733aecccfc929e0c88"
+    }
+  ]
+}

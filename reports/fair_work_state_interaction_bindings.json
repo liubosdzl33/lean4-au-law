@@ -1,0 +1,357 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/fair_work_state_interaction/state-26-1.json",
+      "candidate_sha256": "819324a71429df44ae035075b751f200a15f895bfaab8f0ddae8f474cb587518",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:73221b48dcf5e5538774e3ad1c2d55f879698112881a6a2b7f70ed5e06e7956e",
+      "reviewed_rule": "fw_state_scope",
+      "reviewed_formula_sha256": "f4b5459b9c2c5ca2dfee27abb8a8e91ef228a0b4f2b8c24cf408a02a577e6848",
+      "assumptions": "Compare initial section 26 scope. Assume no section 27 exception; otherwise-applicability is separate from industrial-law classification.",
+      "assignments": 16,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "employee": false,
+            "employer": true,
+            "industrial": true,
+            "otherwise": true
+          },
+          "candidate_inputs": {
+            "state_industrial_law_applies": true,
+            "national_system_employee": false,
+            "national_system_employer": true
+          },
+          "reviewed_inputs": {
+            "otherwise_applies": true,
+            "national_relationship": true,
+            "industrial_law": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employee": true,
+            "employer": false,
+            "industrial": true,
+            "otherwise": true
+          },
+          "candidate_inputs": {
+            "state_industrial_law_applies": true,
+            "national_system_employee": true,
+            "national_system_employer": false
+          },
+          "reviewed_inputs": {
+            "otherwise_applies": true,
+            "national_relationship": true,
+            "industrial_law": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "employee": true,
+            "employer": true,
+            "industrial": false,
+            "otherwise": false
+          },
+          "candidate_inputs": {
+            "state_industrial_law_applies": false,
+            "national_system_employee": true,
+            "national_system_employer": true
+          },
+          "reviewed_inputs": {
+            "otherwise_applies": false,
+            "national_relationship": true,
+            "industrial_law": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "employee": true,
+            "employer": true,
+            "industrial": false,
+            "otherwise": true
+          },
+          "candidate_inputs": {
+            "state_industrial_law_applies": false,
+            "national_system_employee": true,
+            "national_system_employer": true
+          },
+          "reviewed_inputs": {
+            "otherwise_applies": true,
+            "national_relationship": true,
+            "industrial_law": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "employee": true,
+            "employer": true,
+            "industrial": true,
+            "otherwise": false
+          },
+          "candidate_inputs": {
+            "state_industrial_law_applies": false,
+            "national_system_employee": true,
+            "national_system_employer": true
+          },
+          "reviewed_inputs": {
+            "otherwise_applies": false,
+            "national_relationship": true,
+            "industrial_law": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "employee": true,
+            "employer": true,
+            "industrial": true,
+            "otherwise": true
+          },
+          "candidate_inputs": {
+            "state_industrial_law_applies": true,
+            "national_system_employee": true,
+            "national_system_employer": true
+          },
+          "reviewed_inputs": {
+            "otherwise_applies": true,
+            "national_relationship": true,
+            "industrial_law": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_state_interaction_retry/state-retry-26-2-a.json",
+      "candidate_sha256": "f403d9be2fa08a4f5d494e540950192fab777178609f2f6ea320593f05870f36",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:73221b48dcf5e5538774e3ad1c2d55f879698112881a6a2b7f70ed5e06e7956e",
+      "reviewed_rule": "fw_state_industrial_law",
+      "reviewed_formula_sha256": "06626266dea3c7f6592a2f7d645884e159f1cc2fba3bebb4ec8659bce43eca00",
+      "assumptions": "Restrict the comparison to the section 26(2)(a) route. The candidate input means a general State industrial law.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_state_interaction_retry/state-retry-26-2-c.json",
+      "candidate_sha256": "1e3f20d9029a66940d74b2333c7c149f550dc41cbf8b3688b8f9408b4f7602aa",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:73221b48dcf5e5538774e3ad1c2d55f879698112881a6a2b7f70ed5e06e7956e",
+      "reviewed_rule": "fw_state_industrial_law",
+      "reviewed_formula_sha256": "06626266dea3c7f6592a2f7d645884e159f1cc2fba3bebb4ec8659bce43eca00",
+      "assumptions": "The candidate’s employment flag is broader than employment generally. All other statutory routes are disabled.",
+      "assignments": 32,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "applies": false,
+            "generally": true,
+            "leave": true,
+            "notLong": true,
+            "notVictims": true
+          },
+          "candidate_inputs": {
+            "state_or_territory_law_applies_to_employment": false,
+            "deals_with_leave": true,
+            "not_long_service_leave": true,
+            "not_victims_of_crime": true
+          },
+          "reviewed_inputs": {
+            "general_industrial": false,
+            "employment_generally": true,
+            "main_purpose": false,
+            "qualifying_leave": true,
+            "equal_remuneration": false,
+            "unfair_contract": false,
+            "union_entry": false,
+            "legislative_instrument": false,
+            "prescribed_law": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "applies": true,
+            "generally": false,
+            "leave": true,
+            "notLong": true,
+            "notVictims": true
+          },
+          "candidate_inputs": {
+            "state_or_territory_law_applies_to_employment": true,
+            "deals_with_leave": true,
+            "not_long_service_leave": true,
+            "not_victims_of_crime": true
+          },
+          "reviewed_inputs": {
+            "general_industrial": false,
+            "employment_generally": false,
+            "main_purpose": false,
+            "qualifying_leave": true,
+            "equal_remuneration": false,
+            "unfair_contract": false,
+            "union_entry": false,
+            "legislative_instrument": false,
+            "prescribed_law": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_state_interaction_retry/state-retry-26-4-a.json",
+      "candidate_sha256": "482c496781494bc3621b57bd2cfdd86edd73830330995d487ea113931e9ac257",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:73221b48dcf5e5538774e3ad1c2d55f879698112881a6a2b7f70ed5e06e7956e",
+      "reviewed_rule": "fw_state_employment_generally",
+      "reviewed_formula_sha256": "a413d04f1b66bbb0adfbfa56fe66b41f3ff552b5f02c6ce378bf0b61078d4599",
+      "assumptions": "Compare only the all-employers-and-employees route, subject to constitutional limitations.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_state_interaction_retry/state-retry-27-1a-a.json",
+      "candidate_sha256": "f614e421088b7e892b60b657a75664cd7525a415d962ab54e16c341c15b2f9ac",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:c8b88db87dd9d18895cb554e43f9b2b4fecaaba95d25a706a65df54188fd96b9",
+      "reviewed_rule": "fw_state_named_exemption",
+      "reviewed_formula_sha256": "7ec8f9e450c8eb90a143ff2a134967468ff3c456aafb412fbcf0a4f6d4ed39d4",
+      "assumptions": "NSW refers to the Anti-Discrimination Act 1977. The other named Acts are independent alternatives.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "nsw": false,
+            "otherNamed": true
+          },
+          "candidate_inputs": {
+            "anti_discrimination_act_1977": false
+          },
+          "reviewed_inputs": {
+            "named_act": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_state_interaction_retry/state-retry-27-2-f.json",
+      "candidate_sha256": "c60ee9e751cfc59dd5e418cdf97f3e1e90e7b27b26a14e3c6f0890d76826bc68",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:c8b88db87dd9d18895cb554e43f9b2b4fecaaba95d25a706a65df54188fd96b9",
+      "reviewed_rule": "fw_state_training",
+      "reviewed_formula_sha256": "4a1d56907db714a9b54628f06631eec5dfa88187137ef7fdc0e238f0c85f5aca",
+      "assumptions": "Assume a training arrangement. NES and award flags describe coverage or potential inclusion of the terms.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "award": false,
+            "nes": false,
+            "terms": false
+          },
+          "candidate_inputs": {
+            "terms_conditions": false,
+            "national_standards": false,
+            "modern_award": false
+          },
+          "reviewed_inputs": {
+            "training": true,
+            "terms_nes_or_award": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "award": false,
+            "nes": false,
+            "terms": true
+          },
+          "candidate_inputs": {
+            "terms_conditions": true,
+            "national_standards": false,
+            "modern_award": false
+          },
+          "reviewed_inputs": {
+            "training": true,
+            "terms_nes_or_award": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_state_interaction_retry/state-retry-27-2-g.json",
+      "candidate_sha256": "75a88adf5911617cbf7d18945c945f026834d10600e4b340fd69e7f185d1dc56",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:c8b88db87dd9d18895cb554e43f9b2b4fecaaba95d25a706a65df54188fd96b9",
+      "reviewed_rule": "fw_state_long_service",
+      "reviewed_formula_sha256": "d624fed952a360f0214406c11612cf82d714356673f8b0638b0a0940de3252fb",
+      "assumptions": "The matter is long service leave. The candidate describes absence of the Division 9 entitlement.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_state_interaction_retry/state-retry-27-2-j.json",
+      "candidate_sha256": "8c3106ee796e6dd051cc513546073bced09c69b6bc22a7733aecccfc929e0c88",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:c8b88db87dd9d18895cb554e43f9b2b4fecaaba95d25a706a65df54188fd96b9",
+      "reviewed_rule": "fw_state_public_holidays",
+      "reviewed_formula_sha256": "50fd529c034c0c8b90c000d182198db616e6650581db861ecadd434d870fb2fc",
+      "assumptions": "Assume declaration, prescription or substitution of a public holiday. Rights and obligations concern employees or employers.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "746613691bb9b1b148feddc64768c21716008f6b3deb1ac25f54c3dd01873624"
+}

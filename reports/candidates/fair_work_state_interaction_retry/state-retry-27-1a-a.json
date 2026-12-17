@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:44:19.053691+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "27",
+  "provision_key": "v3:c8b88db87dd9d18895cb554e43f9b2b4fecaaba95d25a706a65df54188fd96b9",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 27 State and Territory laws that are not excluded by section 26",
+  "extractor_version": 5,
+  "provision_sha256": "1916520c75bbc5c23fb0c68bca343c350e6ac01011042584ba3d30aae76e4b2b",
+  "focus": "1A(a)",
+  "focus_span": {
+    "start": 125,
+    "end": 184,
+    "sha256": "5159896d64ae790405f980b93c8f31882d2c677ef808b15de2e0fbe77fc414bd"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the named New South Wales law.",
+  "usage": {
+    "elapsed_ms": 1290.15,
+    "prompt_sha256": "c950f12df5dbcd20ba27071c48fd9fc1960f5977392a731860f2f1b594c4a0e1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 324,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 116,
+    "load_duration_ns": 131956338
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1290.15,
+        "prompt_sha256": "c950f12df5dbcd20ba27071c48fd9fc1960f5977392a731860f2f1b594c4a0e1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 324,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 116,
+        "load_duration_ns": 131956338
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "identify_named_new_south_wales_law",
+    "meaning": "true means the law is explicitly named in the source text",
+    "inputs": [
+      "anti_discrimination_act_1977"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "anti_discrimination_act_1977",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the gate does not account for laws not named in the source text",
+      "the gate does not verify the legal validity or current status of the law"
+    ]
+  },
+  "formula": {
+    "var": "anti_discrimination_act_1977"
+  },
+  "evidence_span": {
+    "start": 125,
+    "end": 183,
+    "sha256": "3cef69f23c60cb5ef6f3e2c38a0e462a96e9c4fecef3f2bbda04dec6656d678c"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

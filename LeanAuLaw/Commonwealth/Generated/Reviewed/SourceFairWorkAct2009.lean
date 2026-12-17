@@ -11756,6 +11756,198 @@ theorem fw_up_order_breach_depends_on_contravenes_term :
 theorem fw_up_order_breach_rejecting_assignment :
     fw_up_order_breach false false false = false := rfl
 
+/- Reviewed on 2026-12-17. Section 26 intends exclusion to the extent a State or Territory industrial law would otherwise apply in relation to a national system employee or employer, subject to section 27.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 26 Act excludes State or Territory industrial laws / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1e8013efb1eb73b32ab6ee440095c7f4b24c18e75eb401511293ac73628aaaa3. -/
+def fw_state_scope (otherwise_applies national_relationship industrial_law : Bool) : Bool :=
+  (otherwise_applies && national_relationship && industrial_law)
+theorem fw_state_scope_satisfying_assignment :
+    fw_state_scope true true true = true := rfl
+theorem fw_state_scope_depends_on_otherwise_applies :
+    (fw_state_scope false true true = false) ∧
+      fw_state_scope true true true = true := by constructor <;> rfl
+theorem fw_state_scope_depends_on_national_relationship :
+    (fw_state_scope true false true = false) ∧
+      fw_state_scope true true true = true := by constructor <;> rfl
+theorem fw_state_scope_depends_on_industrial_law :
+    (fw_state_scope true true false = false) ∧
+      fw_state_scope true true true = true := by constructor <;> rfl
+theorem fw_state_scope_rejecting_assignment :
+    fw_state_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 26(2) defines industrial law by alternatives. Each supplied classification includes the requirements of its paragraph, including the exclusions for leave and the legislative character and source of instruments.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 26 Act excludes State or Territory industrial laws / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1e8013efb1eb73b32ab6ee440095c7f4b24c18e75eb401511293ac73628aaaa3. -/
+def fw_state_industrial_law (general_industrial employment_generally main_purpose qualifying_leave equal_remuneration unfair_contract union_entry legislative_instrument prescribed_law : Bool) : Bool :=
+  (general_industrial || (employment_generally && main_purpose) || (employment_generally && qualifying_leave) || equal_remuneration || unfair_contract || union_entry || legislative_instrument || prescribed_law)
+theorem fw_state_industrial_law_satisfying_assignment :
+    fw_state_industrial_law false false false false false false false false true = true := rfl
+theorem fw_state_industrial_law_depends_on_general_industrial :
+    (fw_state_industrial_law false false false false false false false false false = false) ∧
+      fw_state_industrial_law true false false false false false false false false = true := by constructor <;> rfl
+theorem fw_state_industrial_law_depends_on_employment_generally :
+    (fw_state_industrial_law false false false true false false false false false = false) ∧
+      fw_state_industrial_law false true false true false false false false false = true := by constructor <;> rfl
+theorem fw_state_industrial_law_depends_on_main_purpose :
+    (fw_state_industrial_law false true false false false false false false false = false) ∧
+      fw_state_industrial_law false true true false false false false false false = true := by constructor <;> rfl
+theorem fw_state_industrial_law_depends_on_qualifying_leave :
+    (fw_state_industrial_law false true false false false false false false false = false) ∧
+      fw_state_industrial_law false true false true false false false false false = true := by constructor <;> rfl
+theorem fw_state_industrial_law_depends_on_equal_remuneration :
+    (fw_state_industrial_law false false false false false false false false false = false) ∧
+      fw_state_industrial_law false false false false true false false false false = true := by constructor <;> rfl
+theorem fw_state_industrial_law_depends_on_unfair_contract :
+    (fw_state_industrial_law false false false false false false false false false = false) ∧
+      fw_state_industrial_law false false false false false true false false false = true := by constructor <;> rfl
+theorem fw_state_industrial_law_depends_on_union_entry :
+    (fw_state_industrial_law false false false false false false false false false = false) ∧
+      fw_state_industrial_law false false false false false false true false false = true := by constructor <;> rfl
+theorem fw_state_industrial_law_depends_on_legislative_instrument :
+    (fw_state_industrial_law false false false false false false false false false = false) ∧
+      fw_state_industrial_law false false false false false false false true false = true := by constructor <;> rfl
+theorem fw_state_industrial_law_depends_on_prescribed_law :
+    (fw_state_industrial_law false false false false false false false false false = false) ∧
+      fw_state_industrial_law false false false false false false false false true = true := by constructor <;> rfl
+theorem fw_state_industrial_law_rejecting_assignment :
+    fw_state_industrial_law false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Employment generally includes all employers and employees in the jurisdiction, or all except those identified, subject to constitutional limitations.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 26 Act excludes State or Territory industrial laws / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1e8013efb1eb73b32ab6ee440095c7f4b24c18e75eb401511293ac73628aaaa3. -/
+def fw_state_employment_generally (all_subject_constitution all_except_identified_subject_constitution : Bool) : Bool :=
+  (all_subject_constitution || all_except_identified_subject_constitution)
+theorem fw_state_employment_generally_satisfying_assignment :
+    fw_state_employment_generally false true = true := rfl
+theorem fw_state_employment_generally_depends_on_all_subject_constitution :
+    (fw_state_employment_generally false false = false) ∧
+      fw_state_employment_generally true false = true := by constructor <;> rfl
+theorem fw_state_employment_generally_depends_on_all_except_identified_subject_constitution :
+    (fw_state_employment_generally false false = false) ∧
+      fw_state_employment_generally false true = true := by constructor <;> rfl
+theorem fw_state_employment_generally_rejecting_assignment :
+    fw_state_employment_generally false false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 26 does not apply to the eight anti-discrimination and equal opportunity Acts named in subsection (1A).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 27 State and Territory laws that are not excluded by section 26 / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1916520c75bbc5c23fb0c68bca343c350e6ac01011042584ba3d30aae76e4b2b. -/
+def fw_state_named_exemption (named_act : Bool) : Bool :=
+  named_act
+theorem fw_state_named_exemption_satisfying_assignment :
+    fw_state_named_exemption true = true := rfl
+theorem fw_state_named_exemption_depends_on_named_act :
+    (fw_state_named_exemption false = false) ∧
+      fw_state_named_exemption true = true := by constructor <;> rfl
+theorem fw_state_named_exemption_rejecting_assignment :
+    fw_state_named_exemption false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 27(1) disapplies section 26 to the extent of prescribed laws, non-excluded matters and rights or remedies incidental to the specified laws or matters.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 27 State and Territory laws that are not excluded by section 26 / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1916520c75bbc5c23fb0c68bca343c350e6ac01011042584ba3d30aae76e4b2b. -/
+def fw_state_other_exemption (prescribed nonexcluded incidental_named incidental_prescribed incidental_nonexcluded : Bool) : Bool :=
+  (prescribed || nonexcluded || incidental_named || incidental_prescribed || incidental_nonexcluded)
+theorem fw_state_other_exemption_satisfying_assignment :
+    fw_state_other_exemption false false false false true = true := rfl
+theorem fw_state_other_exemption_depends_on_prescribed :
+    (fw_state_other_exemption false false false false false = false) ∧
+      fw_state_other_exemption true false false false false = true := by constructor <;> rfl
+theorem fw_state_other_exemption_depends_on_nonexcluded :
+    (fw_state_other_exemption false false false false false = false) ∧
+      fw_state_other_exemption false true false false false = true := by constructor <;> rfl
+theorem fw_state_other_exemption_depends_on_incidental_named :
+    (fw_state_other_exemption false false false false false = false) ∧
+      fw_state_other_exemption false false true false false = true := by constructor <;> rfl
+theorem fw_state_other_exemption_depends_on_incidental_prescribed :
+    (fw_state_other_exemption false false false false false = false) ∧
+      fw_state_other_exemption false false false true false = true := by constructor <;> rfl
+theorem fw_state_other_exemption_depends_on_incidental_nonexcluded :
+    (fw_state_other_exemption false false false false false = false) ∧
+      fw_state_other_exemption false false false false true = true := by constructor <;> rfl
+theorem fw_state_other_exemption_rejecting_assignment :
+    fw_state_other_exemption false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Training arrangements are non-excluded except to the extent of employment terms provided by the NES or that may be included in a modern award.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 27 State and Territory laws that are not excluded by section 26 / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1916520c75bbc5c23fb0c68bca343c350e6ac01011042584ba3d30aae76e4b2b. -/
+def fw_state_training (training terms_nes_or_award : Bool) : Bool :=
+  (training && (!terms_nes_or_award))
+theorem fw_state_training_satisfying_assignment :
+    fw_state_training true false = true := rfl
+theorem fw_state_training_depends_on_training :
+    (fw_state_training false false = false) ∧
+      fw_state_training true false = true := by constructor <;> rfl
+theorem fw_state_training_depends_on_terms_nes_or_award :
+    (fw_state_training true false = true) ∧
+      fw_state_training true true = false := by constructor <;> rfl
+theorem fw_state_training_rejecting_assignment :
+    fw_state_training false false = false := rfl
+
+/- Reviewed on 2026-12-17. Long service leave is non-excluded except for an employee entitled under Division 9 of Part 2-2.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 27 State and Territory laws that are not excluded by section 26 / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1916520c75bbc5c23fb0c68bca343c350e6ac01011042584ba3d30aae76e4b2b. -/
+def fw_state_long_service (long_service entitled_division_9 : Bool) : Bool :=
+  (long_service && (!entitled_division_9))
+theorem fw_state_long_service_satisfying_assignment :
+    fw_state_long_service true false = true := rfl
+theorem fw_state_long_service_depends_on_long_service :
+    (fw_state_long_service false false = false) ∧
+      fw_state_long_service true false = true := by constructor <;> rfl
+theorem fw_state_long_service_depends_on_entitled_division_9 :
+    (fw_state_long_service true false = true) ∧
+      fw_state_long_service true true = false := by constructor <;> rfl
+theorem fw_state_long_service_rejecting_assignment :
+    fw_state_long_service false false = false := rfl
+
+/- Reviewed on 2026-12-17. Declaration, prescription or substitution of public holidays is non-excluded except for employee or employer rights and obligations concerning them.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 27 State and Territory laws that are not excluded by section 26 / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1916520c75bbc5c23fb0c68bca343c350e6ac01011042584ba3d30aae76e4b2b. -/
+def fw_state_public_holidays (declaration_prescription_substitution rights_obligations : Bool) : Bool :=
+  (declaration_prescription_substitution && (!rights_obligations))
+theorem fw_state_public_holidays_satisfying_assignment :
+    fw_state_public_holidays true false = true := rfl
+theorem fw_state_public_holidays_depends_on_declaration_prescription_substitution :
+    (fw_state_public_holidays false false = false) ∧
+      fw_state_public_holidays true false = true := by constructor <;> rfl
+theorem fw_state_public_holidays_depends_on_rights_obligations :
+    (fw_state_public_holidays true false = true) ∧
+      fw_state_public_holidays true true = false := by constructor <;> rfl
+theorem fw_state_public_holidays_rejecting_assignment :
+    fw_state_public_holidays false false = false := rfl
+
+/- Reviewed on 2026-12-17. Contract enforcement claims are non-excluded except to the extent covered by section 26(2)(e).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 27 State and Territory laws that are not excluded by section 26 / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 1916520c75bbc5c23fb0c68bca343c350e6ac01011042584ba3d30aae76e4b2b. -/
+def fw_state_contract_enforcement (enforcement unfair_variation_power : Bool) : Bool :=
+  (enforcement && (!unfair_variation_power))
+theorem fw_state_contract_enforcement_satisfying_assignment :
+    fw_state_contract_enforcement true false = true := rfl
+theorem fw_state_contract_enforcement_depends_on_enforcement :
+    (fw_state_contract_enforcement false false = false) ∧
+      fw_state_contract_enforcement true false = true := by constructor <;> rfl
+theorem fw_state_contract_enforcement_depends_on_unfair_variation_power :
+    (fw_state_contract_enforcement true false = true) ∧
+      fw_state_contract_enforcement true true = false := by constructor <;> rfl
+theorem fw_state_contract_enforcement_rejecting_assignment :
+    fw_state_contract_enforcement false false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -18451,5 +18643,113 @@ theorem fw_up_order_breach_input_assignments_are_distinct : (booleanAssignments 
 theorem fw_up_order_breach_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem fw_up_order_breach_truth_table_true_count : booleanTrueCount fw_up_order_breach_truth_table = 1 := by decide
 theorem fw_up_order_breach_truth_table_false_count : booleanFalseCount fw_up_order_breach_truth_table = 7 := by decide
+
+def fw_state_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [otherwise_applies, national_relationship, industrial_law] =>
+        fw_state_scope otherwise_applies national_relationship industrial_law
+    | _ => false)
+theorem fw_state_scope_truth_table_row_count : fw_state_scope_truth_table.length = 8 := by simp [fw_state_scope_truth_table, booleanAssignments_length]
+theorem fw_state_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_state_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_state_scope_truth_table_true_count : booleanTrueCount fw_state_scope_truth_table = 1 := by decide
+theorem fw_state_scope_truth_table_false_count : booleanFalseCount fw_state_scope_truth_table = 7 := by decide
+
+def fw_state_industrial_law_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [general_industrial, employment_generally, main_purpose, qualifying_leave, equal_remuneration, unfair_contract, union_entry, legislative_instrument, prescribed_law] =>
+        fw_state_industrial_law general_industrial employment_generally main_purpose qualifying_leave equal_remuneration unfair_contract union_entry legislative_instrument prescribed_law
+    | _ => false)
+theorem fw_state_industrial_law_truth_table_row_count : fw_state_industrial_law_truth_table.length = 512 := by simp [fw_state_industrial_law_truth_table, booleanAssignments_length]
+theorem fw_state_industrial_law_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem fw_state_industrial_law_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem fw_state_industrial_law_truth_table_true_count : booleanTrueCount fw_state_industrial_law_truth_table = 507 := by decide
+theorem fw_state_industrial_law_truth_table_false_count : booleanFalseCount fw_state_industrial_law_truth_table = 5 := by decide
+
+def fw_state_employment_generally_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [all_subject_constitution, all_except_identified_subject_constitution] =>
+        fw_state_employment_generally all_subject_constitution all_except_identified_subject_constitution
+    | _ => false)
+theorem fw_state_employment_generally_truth_table_row_count : fw_state_employment_generally_truth_table.length = 4 := by simp [fw_state_employment_generally_truth_table, booleanAssignments_length]
+theorem fw_state_employment_generally_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_state_employment_generally_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_state_employment_generally_truth_table_true_count : booleanTrueCount fw_state_employment_generally_truth_table = 3 := by decide
+theorem fw_state_employment_generally_truth_table_false_count : booleanFalseCount fw_state_employment_generally_truth_table = 1 := by decide
+
+def fw_state_named_exemption_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [named_act] =>
+        fw_state_named_exemption named_act
+    | _ => false)
+theorem fw_state_named_exemption_truth_table_row_count : fw_state_named_exemption_truth_table.length = 2 := by simp [fw_state_named_exemption_truth_table, booleanAssignments_length]
+theorem fw_state_named_exemption_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_state_named_exemption_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_state_named_exemption_truth_table_true_count : booleanTrueCount fw_state_named_exemption_truth_table = 1 := by decide
+theorem fw_state_named_exemption_truth_table_false_count : booleanFalseCount fw_state_named_exemption_truth_table = 1 := by decide
+
+def fw_state_other_exemption_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [prescribed, nonexcluded, incidental_named, incidental_prescribed, incidental_nonexcluded] =>
+        fw_state_other_exemption prescribed nonexcluded incidental_named incidental_prescribed incidental_nonexcluded
+    | _ => false)
+theorem fw_state_other_exemption_truth_table_row_count : fw_state_other_exemption_truth_table.length = 32 := by simp [fw_state_other_exemption_truth_table, booleanAssignments_length]
+theorem fw_state_other_exemption_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_state_other_exemption_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_state_other_exemption_truth_table_true_count : booleanTrueCount fw_state_other_exemption_truth_table = 31 := by decide
+theorem fw_state_other_exemption_truth_table_false_count : booleanFalseCount fw_state_other_exemption_truth_table = 1 := by decide
+
+def fw_state_training_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [training, terms_nes_or_award] =>
+        fw_state_training training terms_nes_or_award
+    | _ => false)
+theorem fw_state_training_truth_table_row_count : fw_state_training_truth_table.length = 4 := by simp [fw_state_training_truth_table, booleanAssignments_length]
+theorem fw_state_training_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_state_training_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_state_training_truth_table_true_count : booleanTrueCount fw_state_training_truth_table = 1 := by decide
+theorem fw_state_training_truth_table_false_count : booleanFalseCount fw_state_training_truth_table = 3 := by decide
+
+def fw_state_long_service_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [long_service, entitled_division_9] =>
+        fw_state_long_service long_service entitled_division_9
+    | _ => false)
+theorem fw_state_long_service_truth_table_row_count : fw_state_long_service_truth_table.length = 4 := by simp [fw_state_long_service_truth_table, booleanAssignments_length]
+theorem fw_state_long_service_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_state_long_service_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_state_long_service_truth_table_true_count : booleanTrueCount fw_state_long_service_truth_table = 1 := by decide
+theorem fw_state_long_service_truth_table_false_count : booleanFalseCount fw_state_long_service_truth_table = 3 := by decide
+
+def fw_state_public_holidays_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [declaration_prescription_substitution, rights_obligations] =>
+        fw_state_public_holidays declaration_prescription_substitution rights_obligations
+    | _ => false)
+theorem fw_state_public_holidays_truth_table_row_count : fw_state_public_holidays_truth_table.length = 4 := by simp [fw_state_public_holidays_truth_table, booleanAssignments_length]
+theorem fw_state_public_holidays_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_state_public_holidays_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_state_public_holidays_truth_table_true_count : booleanTrueCount fw_state_public_holidays_truth_table = 1 := by decide
+theorem fw_state_public_holidays_truth_table_false_count : booleanFalseCount fw_state_public_holidays_truth_table = 3 := by decide
+
+def fw_state_contract_enforcement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [enforcement, unfair_variation_power] =>
+        fw_state_contract_enforcement enforcement unfair_variation_power
+    | _ => false)
+theorem fw_state_contract_enforcement_truth_table_row_count : fw_state_contract_enforcement_truth_table.length = 4 := by simp [fw_state_contract_enforcement_truth_table, booleanAssignments_length]
+theorem fw_state_contract_enforcement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_state_contract_enforcement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_state_contract_enforcement_truth_table_true_count : booleanTrueCount fw_state_contract_enforcement_truth_table = 1 := by decide
+theorem fw_state_contract_enforcement_truth_table_false_count : booleanFalseCount fw_state_contract_enforcement_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

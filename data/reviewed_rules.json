@@ -126794,6 +126794,295 @@
       "excerpt_sha256": "f5add35b8bbf7c04ea732a1584542350b073b650784eb0d89ac8e49b5b25daaf",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter III. — The Judicature. / section 80 Trial by jury."
+    },
+    {
+      "id": "fw_state_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 26 intends exclusion to the extent a State or Territory industrial law would otherwise apply in relation to a national system employee or employer, subject to section 27.",
+      "boolean_inputs": [
+        "otherwise_applies",
+        "national_relationship",
+        "industrial_law"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwise_applies"
+          },
+          {
+            "var": "national_relationship"
+          },
+          {
+            "var": "industrial_law"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "26",
+      "provision_key": "v3:73221b48dcf5e5538774e3ad1c2d55f879698112881a6a2b7f70ed5e06e7956e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e8013efb1eb73b32ab6ee440095c7f4b24c18e75eb401511293ac73628aaaa3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 26 Act excludes State or Territory industrial laws / subsection (1)"
+    },
+    {
+      "id": "fw_state_industrial_law",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 26(2) defines industrial law by alternatives. Each supplied classification includes the requirements of its paragraph, including the exclusions for leave and the legislative character and source of instruments.",
+      "boolean_inputs": [
+        "general_industrial",
+        "employment_generally",
+        "main_purpose",
+        "qualifying_leave",
+        "equal_remuneration",
+        "unfair_contract",
+        "union_entry",
+        "legislative_instrument",
+        "prescribed_law"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "general_industrial"
+          },
+          {
+            "and": [
+              {
+                "var": "employment_generally"
+              },
+              {
+                "var": "main_purpose"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "employment_generally"
+              },
+              {
+                "var": "qualifying_leave"
+              }
+            ]
+          },
+          {
+            "var": "equal_remuneration"
+          },
+          {
+            "var": "unfair_contract"
+          },
+          {
+            "var": "union_entry"
+          },
+          {
+            "var": "legislative_instrument"
+          },
+          {
+            "var": "prescribed_law"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "26",
+      "provision_key": "v3:73221b48dcf5e5538774e3ad1c2d55f879698112881a6a2b7f70ed5e06e7956e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e8013efb1eb73b32ab6ee440095c7f4b24c18e75eb401511293ac73628aaaa3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 26 Act excludes State or Territory industrial laws / subsection (2)"
+    },
+    {
+      "id": "fw_state_employment_generally",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Employment generally includes all employers and employees in the jurisdiction, or all except those identified, subject to constitutional limitations.",
+      "boolean_inputs": [
+        "all_subject_constitution",
+        "all_except_identified_subject_constitution"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "all_subject_constitution"
+          },
+          {
+            "var": "all_except_identified_subject_constitution"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "26",
+      "provision_key": "v3:73221b48dcf5e5538774e3ad1c2d55f879698112881a6a2b7f70ed5e06e7956e",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e8013efb1eb73b32ab6ee440095c7f4b24c18e75eb401511293ac73628aaaa3",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 26 Act excludes State or Territory industrial laws / subsection (4)"
+    },
+    {
+      "id": "fw_state_named_exemption",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 26 does not apply to the eight anti-discrimination and equal opportunity Acts named in subsection (1A).",
+      "boolean_inputs": [
+        "named_act"
+      ],
+      "formula": {
+        "var": "named_act"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "27",
+      "provision_key": "v3:c8b88db87dd9d18895cb554e43f9b2b4fecaaba95d25a706a65df54188fd96b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "1916520c75bbc5c23fb0c68bca343c350e6ac01011042584ba3d30aae76e4b2b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 27 State and Territory laws that are not excluded by section 26 / subsection (1A)"
+    },
+    {
+      "id": "fw_state_other_exemption",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 27(1) disapplies section 26 to the extent of prescribed laws, non-excluded matters and rights or remedies incidental to the specified laws or matters.",
+      "boolean_inputs": [
+        "prescribed",
+        "nonexcluded",
+        "incidental_named",
+        "incidental_prescribed",
+        "incidental_nonexcluded"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "prescribed"
+          },
+          {
+            "var": "nonexcluded"
+          },
+          {
+            "var": "incidental_named"
+          },
+          {
+            "var": "incidental_prescribed"
+          },
+          {
+            "var": "incidental_nonexcluded"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "27",
+      "provision_key": "v3:c8b88db87dd9d18895cb554e43f9b2b4fecaaba95d25a706a65df54188fd96b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "1916520c75bbc5c23fb0c68bca343c350e6ac01011042584ba3d30aae76e4b2b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 27 State and Territory laws that are not excluded by section 26 / subsection (1)"
+    },
+    {
+      "id": "fw_state_training",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Training arrangements are non-excluded except to the extent of employment terms provided by the NES or that may be included in a modern award.",
+      "boolean_inputs": [
+        "training",
+        "terms_nes_or_award"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "training"
+          },
+          {
+            "not": {
+              "var": "terms_nes_or_award"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "27",
+      "provision_key": "v3:c8b88db87dd9d18895cb554e43f9b2b4fecaaba95d25a706a65df54188fd96b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "1916520c75bbc5c23fb0c68bca343c350e6ac01011042584ba3d30aae76e4b2b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 27 State and Territory laws that are not excluded by section 26 / subsection (2)"
+    },
+    {
+      "id": "fw_state_long_service",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Long service leave is non-excluded except for an employee entitled under Division 9 of Part 2-2.",
+      "boolean_inputs": [
+        "long_service",
+        "entitled_division_9"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "long_service"
+          },
+          {
+            "not": {
+              "var": "entitled_division_9"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "27",
+      "provision_key": "v3:c8b88db87dd9d18895cb554e43f9b2b4fecaaba95d25a706a65df54188fd96b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "1916520c75bbc5c23fb0c68bca343c350e6ac01011042584ba3d30aae76e4b2b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 27 State and Territory laws that are not excluded by section 26 / subsection (2)"
+    },
+    {
+      "id": "fw_state_public_holidays",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Declaration, prescription or substitution of public holidays is non-excluded except for employee or employer rights and obligations concerning them.",
+      "boolean_inputs": [
+        "declaration_prescription_substitution",
+        "rights_obligations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "declaration_prescription_substitution"
+          },
+          {
+            "not": {
+              "var": "rights_obligations"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "27",
+      "provision_key": "v3:c8b88db87dd9d18895cb554e43f9b2b4fecaaba95d25a706a65df54188fd96b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "1916520c75bbc5c23fb0c68bca343c350e6ac01011042584ba3d30aae76e4b2b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 27 State and Territory laws that are not excluded by section 26 / subsection (2)"
+    },
+    {
+      "id": "fw_state_contract_enforcement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Contract enforcement claims are non-excluded except to the extent covered by section 26(2)(e).",
+      "boolean_inputs": [
+        "enforcement",
+        "unfair_variation_power"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enforcement"
+          },
+          {
+            "not": {
+              "var": "unfair_variation_power"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "27",
+      "provision_key": "v3:c8b88db87dd9d18895cb554e43f9b2b4fecaaba95d25a706a65df54188fd96b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "1916520c75bbc5c23fb0c68bca343c350e6ac01011042584ba3d30aae76e4b2b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 27 State and Territory laws that are not excluded by section 26 / subsection (2)"
     }
   ]
 }

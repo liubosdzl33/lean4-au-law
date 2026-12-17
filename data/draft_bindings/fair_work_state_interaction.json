@@ -1,0 +1,269 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/fair_work_state_interaction/state-26-1.json",
+      "reviewed_rule": "fw_state_scope",
+      "variables": [
+        "employee",
+        "employer",
+        "industrial",
+        "otherwise"
+      ],
+      "candidate_bindings": {
+        "state_industrial_law_applies": {
+          "and": [
+            {
+              "var": "otherwise"
+            },
+            {
+              "var": "industrial"
+            }
+          ]
+        },
+        "national_system_employee": {
+          "var": "employee"
+        },
+        "national_system_employer": {
+          "var": "employer"
+        }
+      },
+      "reviewed_bindings": {
+        "otherwise_applies": {
+          "var": "otherwise"
+        },
+        "national_relationship": {
+          "or": [
+            {
+              "var": "employee"
+            },
+            {
+              "var": "employer"
+            }
+          ]
+        },
+        "industrial_law": {
+          "var": "industrial"
+        }
+      },
+      "assumptions": "Compare initial section 26 scope. Assume no section 27 exception; otherwise-applicability is separate from industrial-law classification."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_state_interaction_retry/state-retry-26-2-a.json",
+      "reviewed_rule": "fw_state_industrial_law",
+      "variables": [
+        "general"
+      ],
+      "candidate_bindings": {
+        "state_industrial_law": {
+          "var": "general"
+        }
+      },
+      "reviewed_bindings": {
+        "general_industrial": {
+          "var": "general"
+        },
+        "employment_generally": false,
+        "main_purpose": false,
+        "qualifying_leave": false,
+        "equal_remuneration": false,
+        "unfair_contract": false,
+        "union_entry": false,
+        "legislative_instrument": false,
+        "prescribed_law": false
+      },
+      "assumptions": "Restrict the comparison to the section 26(2)(a) route. The candidate input means a general State industrial law."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_state_interaction_retry/state-retry-26-2-c.json",
+      "reviewed_rule": "fw_state_industrial_law",
+      "variables": [
+        "applies",
+        "generally",
+        "leave",
+        "notLong",
+        "notVictims"
+      ],
+      "candidate_bindings": {
+        "state_or_territory_law_applies_to_employment": {
+          "var": "applies"
+        },
+        "deals_with_leave": {
+          "var": "leave"
+        },
+        "not_long_service_leave": {
+          "var": "notLong"
+        },
+        "not_victims_of_crime": {
+          "var": "notVictims"
+        }
+      },
+      "reviewed_bindings": {
+        "general_industrial": false,
+        "employment_generally": {
+          "var": "generally"
+        },
+        "main_purpose": false,
+        "qualifying_leave": {
+          "and": [
+            {
+              "var": "leave"
+            },
+            {
+              "var": "notLong"
+            },
+            {
+              "var": "notVictims"
+            }
+          ]
+        },
+        "equal_remuneration": false,
+        "unfair_contract": false,
+        "union_entry": false,
+        "legislative_instrument": false,
+        "prescribed_law": false
+      },
+      "assumptions": "The candidate\u2019s employment flag is broader than employment generally. All other statutory routes are disabled."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_state_interaction_retry/state-retry-26-4-a.json",
+      "reviewed_rule": "fw_state_employment_generally",
+      "variables": [
+        "all"
+      ],
+      "candidate_bindings": {
+        "state_or_territory": {
+          "var": "all"
+        }
+      },
+      "reviewed_bindings": {
+        "all_subject_constitution": {
+          "var": "all"
+        },
+        "all_except_identified_subject_constitution": false
+      },
+      "assumptions": "Compare only the all-employers-and-employees route, subject to constitutional limitations."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_state_interaction_retry/state-retry-27-1a-a.json",
+      "reviewed_rule": "fw_state_named_exemption",
+      "variables": [
+        "nsw",
+        "otherNamed"
+      ],
+      "candidate_bindings": {
+        "anti_discrimination_act_1977": {
+          "var": "nsw"
+        }
+      },
+      "reviewed_bindings": {
+        "named_act": {
+          "or": [
+            {
+              "var": "nsw"
+            },
+            {
+              "var": "otherNamed"
+            }
+          ]
+        }
+      },
+      "assumptions": "NSW refers to the Anti-Discrimination Act 1977. The other named Acts are independent alternatives."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_state_interaction_retry/state-retry-27-2-f.json",
+      "reviewed_rule": "fw_state_training",
+      "variables": [
+        "award",
+        "nes",
+        "terms"
+      ],
+      "candidate_bindings": {
+        "terms_conditions": {
+          "var": "terms"
+        },
+        "national_standards": {
+          "var": "nes"
+        },
+        "modern_award": {
+          "var": "award"
+        }
+      },
+      "reviewed_bindings": {
+        "training": true,
+        "terms_nes_or_award": {
+          "and": [
+            {
+              "var": "terms"
+            },
+            {
+              "or": [
+                {
+                  "var": "nes"
+                },
+                {
+                  "var": "award"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "assumptions": "Assume a training arrangement. NES and award flags describe coverage or potential inclusion of the terms."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_state_interaction_retry/state-retry-27-2-g.json",
+      "reviewed_rule": "fw_state_long_service",
+      "variables": [
+        "entitled"
+      ],
+      "candidate_bindings": {
+        "not_entitled_under_division_9_part_2_2": {
+          "not": {
+            "var": "entitled"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "long_service": true,
+        "entitled_division_9": {
+          "var": "entitled"
+        }
+      },
+      "assumptions": "The matter is long service leave. The candidate describes absence of the Division 9 entitlement."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_state_interaction_retry/state-retry-27-2-j.json",
+      "reviewed_rule": "fw_state_public_holidays",
+      "variables": [
+        "obligations",
+        "rights"
+      ],
+      "candidate_bindings": {
+        "not_related_to_employment_rights": {
+          "not": {
+            "var": "rights"
+          }
+        },
+        "not_related_to_employment_obligations": {
+          "not": {
+            "var": "obligations"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "declaration_prescription_substitution": true,
+        "rights_obligations": {
+          "or": [
+            {
+              "var": "rights"
+            },
+            {
+              "var": "obligations"
+            }
+          ]
+        }
+      },
+      "assumptions": "Assume declaration, prescription or substitution of a public holiday. Rights and obligations concern employees or employers."
+    }
+  ]
+}

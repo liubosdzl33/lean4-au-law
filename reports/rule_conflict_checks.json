@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "50c760101e7c16ad97235ce0b8cbdf74c36259cd13cf31eeaac7c8ffd8f8ee09",
+  "scenarios_sha256": "33876809b0389e40cc745f82802b26b61047f5f6c1d7ab7437c65bf58c291c22",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -11961,6 +11961,411 @@
           "source_key": "commonwealth-of-australia-constitution-act",
           "provision": "128",
           "sha256": "fa6bf971b2b9b1c0569f7f9711b373e03a9a7350baf061fccb58ee39b1365fd0"
+        }
+      ]
+    },
+    {
+      "id": "fair-work-state-scope-national",
+      "interpretation": "Section 26 requires a national system employee or employer relationship.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_state_scope",
+          "source_key": "fair-work-act-2009",
+          "provision": "26",
+          "sha256": "5ae3894892550a2468093e541ad8cf8b44c6f37ab35e6a8a4685cf8776c2e3da"
+        }
+      ]
+    },
+    {
+      "id": "fair-work-state-scope-exception",
+      "interpretation": "Section 27 can disapply section 26 even where its initial scope is met.",
+      "expect": "overlap",
+      "assignments": 512,
+      "enabled": 64,
+      "barred": 504,
+      "overlap": 63,
+      "witnesses": [
+        {
+          "otherwise_applies": true,
+          "national_relationship": true,
+          "industrial_law": true,
+          "named_act": false,
+          "prescribed": false,
+          "nonexcluded": false,
+          "incidental_named": false,
+          "incidental_prescribed": false,
+          "incidental_nonexcluded": true
+        },
+        {
+          "otherwise_applies": true,
+          "national_relationship": true,
+          "industrial_law": true,
+          "named_act": false,
+          "prescribed": false,
+          "nonexcluded": false,
+          "incidental_named": false,
+          "incidental_prescribed": true,
+          "incidental_nonexcluded": false
+        },
+        {
+          "otherwise_applies": true,
+          "national_relationship": true,
+          "industrial_law": true,
+          "named_act": false,
+          "prescribed": false,
+          "nonexcluded": false,
+          "incidental_named": false,
+          "incidental_prescribed": true,
+          "incidental_nonexcluded": true
+        },
+        {
+          "otherwise_applies": true,
+          "national_relationship": true,
+          "industrial_law": true,
+          "named_act": false,
+          "prescribed": false,
+          "nonexcluded": false,
+          "incidental_named": true,
+          "incidental_prescribed": false,
+          "incidental_nonexcluded": false
+        },
+        {
+          "otherwise_applies": true,
+          "national_relationship": true,
+          "industrial_law": true,
+          "named_act": false,
+          "prescribed": false,
+          "nonexcluded": false,
+          "incidental_named": true,
+          "incidental_prescribed": false,
+          "incidental_nonexcluded": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_state_named_exemption",
+          "source_key": "fair-work-act-2009",
+          "provision": "27",
+          "sha256": "f098ae40ab84eb85deeac965b814485fe177d7b14751cd8104e54f2fb256e41a"
+        },
+        {
+          "id": "fw_state_other_exemption",
+          "source_key": "fair-work-act-2009",
+          "provision": "27",
+          "sha256": "6c1290b30a00e76d6208e78843cadbd186ba255dd962ff87471a52cebbf4f096"
+        },
+        {
+          "id": "fw_state_scope",
+          "source_key": "fair-work-act-2009",
+          "provision": "26",
+          "sha256": "5ae3894892550a2468093e541ad8cf8b44c6f37ab35e6a8a4685cf8776c2e3da"
+        }
+      ]
+    },
+    {
+      "id": "fair-work-state-effective-exemption",
+      "interpretation": "The section 26 exclusion screen respects section 27 exceptions.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 1,
+      "barred": 504,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_state_named_exemption",
+          "source_key": "fair-work-act-2009",
+          "provision": "27",
+          "sha256": "f098ae40ab84eb85deeac965b814485fe177d7b14751cd8104e54f2fb256e41a"
+        },
+        {
+          "id": "fw_state_other_exemption",
+          "source_key": "fair-work-act-2009",
+          "provision": "27",
+          "sha256": "6c1290b30a00e76d6208e78843cadbd186ba255dd962ff87471a52cebbf4f096"
+        },
+        {
+          "id": "fw_state_scope",
+          "source_key": "fair-work-act-2009",
+          "provision": "26",
+          "sha256": "5ae3894892550a2468093e541ad8cf8b44c6f37ab35e6a8a4685cf8776c2e3da"
+        }
+      ]
+    },
+    {
+      "id": "fair-work-state-named-act",
+      "interpretation": "A named section 27(1A) Act defeats the section 26 exclusion.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_state_named_exemption",
+          "source_key": "fair-work-act-2009",
+          "provision": "27",
+          "sha256": "f098ae40ab84eb85deeac965b814485fe177d7b14751cd8104e54f2fb256e41a"
+        },
+        {
+          "id": "fw_state_scope",
+          "source_key": "fair-work-act-2009",
+          "provision": "26",
+          "sha256": "5ae3894892550a2468093e541ad8cf8b44c6f37ab35e6a8a4685cf8776c2e3da"
+        }
+      ]
+    },
+    {
+      "id": "fair-work-state-prescribed-law",
+      "interpretation": "A prescribed law is exempt to the applicable extent under section 27(1).",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 1,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_state_other_exemption",
+          "source_key": "fair-work-act-2009",
+          "provision": "27",
+          "sha256": "6c1290b30a00e76d6208e78843cadbd186ba255dd962ff87471a52cebbf4f096"
+        },
+        {
+          "id": "fw_state_scope",
+          "source_key": "fair-work-act-2009",
+          "provision": "26",
+          "sha256": "5ae3894892550a2468093e541ad8cf8b44c6f37ab35e6a8a4685cf8776c2e3da"
+        }
+      ]
+    },
+    {
+      "id": "fair-work-state-training-qualification",
+      "interpretation": "Training matters are non-excluded subject to the NES and modern award qualification.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_state_training",
+          "source_key": "fair-work-act-2009",
+          "provision": "27",
+          "sha256": "e58605f35287bf7e1a8608bc120732ea299666b38ceac08f1fc4fb8a9f74f2a1"
+        }
+      ]
+    },
+    {
+      "id": "fair-work-state-long-service-qualification",
+      "interpretation": "The long service leave exception does not cover the specified Division 9 entitlement.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_state_long_service",
+          "source_key": "fair-work-act-2009",
+          "provision": "27",
+          "sha256": "363a954e4279c6df059334db4351c9547c41e51e866db381c8982d185c517594"
+        }
+      ]
+    },
+    {
+      "id": "fair-work-state-holiday-qualification",
+      "interpretation": "Public holiday declarations are distinguished from employee and employer rights and obligations.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_state_public_holidays",
+          "source_key": "fair-work-act-2009",
+          "provision": "27",
+          "sha256": "72d66372986fb56248ad45ff280dc0838635ac6606219eb51e8d006ce6751199"
+        }
+      ]
+    },
+    {
+      "id": "fair-work-state-contract-qualification",
+      "interpretation": "Section 27(2)(o) excludes the section 26(2)(e) matter from its non-excluded category.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_state_contract_enforcement",
+          "source_key": "fair-work-act-2009",
+          "provision": "27",
+          "sha256": "4c9dddae72eb30f595c18959351394845cd56872ef9815fceaed3959c909f4d1"
+        }
+      ]
+    },
+    {
+      "id": "fair-work-state-general-purpose-needs-coverage",
+      "interpretation": "The section 26(2)(b) route requires application to employment generally. Other routes are disabled in this check.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 128,
+      "barred": 256,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_state_industrial_law",
+          "source_key": "fair-work-act-2009",
+          "provision": "26",
+          "sha256": "fbabf47d86ef133f458494ce50c856bc1f6b23e2e7b1bf43523c044dc34e86ff"
+        }
+      ]
+    },
+    {
+      "id": "fair-work-state-exemption-and-inconsistency",
+      "interpretation": "A section 27 exemption does not determine section 109 inconsistency. Both supplied findings may hold.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 8,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "named_act": true,
+          "state_law": true,
+          "commonwealth_law": true,
+          "inconsistent": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_state_invalid_extent",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "109",
+          "sha256": "e4e80f2c5ce59cac0d4279df64ff4e07582909268e729aa9bd979892a8d98ddb"
+        },
+        {
+          "id": "fw_state_named_exemption",
+          "source_key": "fair-work-act-2009",
+          "provision": "27",
+          "sha256": "f098ae40ab84eb85deeac965b814485fe177d7b14751cd8104e54f2fb256e41a"
+        }
+      ]
+    },
+    {
+      "id": "fair-work-state-exemption-without-inconsistency",
+      "interpretation": "An exemption from section 26 can coexist with no section 109 inconsistency.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_state_invalid_extent",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "109",
+          "sha256": "e4e80f2c5ce59cac0d4279df64ff4e07582909268e729aa9bd979892a8d98ddb"
+        },
+        {
+          "id": "fw_state_named_exemption",
+          "source_key": "fair-work-act-2009",
+          "provision": "27",
+          "sha256": "f098ae40ab84eb85deeac965b814485fe177d7b14751cd8104e54f2fb256e41a"
+        }
+      ]
+    },
+    {
+      "id": "fair-work-state-inconsistency-independent-of-26",
+      "interpretation": "Section 109 may apply even outside section 26. Inconsistency is a supplied legal finding.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 8,
+      "barred": 56,
+      "overlap": 7,
+      "witnesses": [
+        {
+          "otherwise_applies": false,
+          "national_relationship": false,
+          "industrial_law": false,
+          "state_law": true,
+          "commonwealth_law": true,
+          "inconsistent": true
+        },
+        {
+          "otherwise_applies": false,
+          "national_relationship": false,
+          "industrial_law": true,
+          "state_law": true,
+          "commonwealth_law": true,
+          "inconsistent": true
+        },
+        {
+          "otherwise_applies": false,
+          "national_relationship": true,
+          "industrial_law": false,
+          "state_law": true,
+          "commonwealth_law": true,
+          "inconsistent": true
+        },
+        {
+          "otherwise_applies": false,
+          "national_relationship": true,
+          "industrial_law": true,
+          "state_law": true,
+          "commonwealth_law": true,
+          "inconsistent": true
+        },
+        {
+          "otherwise_applies": true,
+          "national_relationship": false,
+          "industrial_law": false,
+          "state_law": true,
+          "commonwealth_law": true,
+          "inconsistent": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_state_invalid_extent",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "109",
+          "sha256": "e4e80f2c5ce59cac0d4279df64ff4e07582909268e729aa9bd979892a8d98ddb"
+        },
+        {
+          "id": "fw_state_scope",
+          "source_key": "fair-work-act-2009",
+          "provision": "26",
+          "sha256": "5ae3894892550a2468093e541ad8cf8b44c6f37ab35e6a8a4685cf8776c2e3da"
         }
       ]
     }

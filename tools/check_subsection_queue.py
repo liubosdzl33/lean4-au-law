@@ -54,6 +54,14 @@ def validate_queue(worklist_bytes: bytes, jobs_bytes: bytes, inputs: dict[str, b
             raise ValueError("draft job is also marked skipped")
 
 
+def validate_snapshot(worklist_bytes: bytes, jobs_bytes: bytes, checkpoint_bytes: bytes) -> None:
+    jobs, checkpoint = json.loads(jobs_bytes), json.loads(checkpoint_bytes)
+    if jobs.get("worklist_sha256") != digest(worklist_bytes):
+        raise ValueError("archived jobs do not match their worklist")
+    if checkpoint.get("jobs_sha256") != digest(jobs_bytes):
+        raise ValueError("archived checkpoint does not match its jobs")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--worklist", type=Path, default=ROOT / "reports/next_subsection_batch.json")
@@ -64,6 +72,11 @@ def main() -> None:
         ("ledger_sha256", "data/reviewed_rules.json"),
         ("evidence_sha256", "data/reviewed_passages.json"))}
     validate_queue(args.worklist.read_bytes(), args.jobs.read_bytes(), inputs)
+    validate_snapshot(
+        (ROOT / "reports/subsection_next_worklist_20261217.json").read_bytes(),
+        (ROOT / "data/draft_jobs/subsection_next_20261217.json").read_bytes(),
+        (ROOT / "reports/subsection_next_checkpoint.json").read_bytes(),
+    )
     print("PASS: current subsection worklist and draft job bindings")
 
 

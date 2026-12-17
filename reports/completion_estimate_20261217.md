@@ -3,15 +3,15 @@
 ## Current answer
 
 At the observed local drafting pace, the first pass of the pinned 26-source
-queue has approximately **22.6 hours** left, assuming uninterrupted operation.
+queue has approximately **22.5 hours** left, assuming uninterrupted operation.
 This is an estimate for processing pending segments, including unsuccessful
 attempts. It excludes retries, semantic review, Lean modelling and legal
 validation. There is no defensible completion date for all Australian law.
 
 The [checkpoint estimate](segment_campaign_estimate.json), observed at
-12:30 AEDT, counted 28,054 expected segments, 9,833 unreviewed drafts,
-1,480 failures and 16,741 pending. Across 15.06 hours since the baseline,
-the net rate was approximately 740 segments per hour. The projection is
+12:45 AEDT, counted 28,054 expected segments, 9,971 unreviewed drafts,
+1,503 failures and 16,580 pending. Across 15.32 hours since the baseline,
+the net rate was approximately 738 segments per hour. The projection is
 sensitive to model availability, retries and segment complexity.
 
 A second equally fast GPU could bring this first-pass estimate to roughly
@@ -26,7 +26,7 @@ the preceding six hours, based on Git commit snapshots. That is roughly
 97–110 records per hour. Records are modelled rules, not independent legal
 certifications, and commit timing is an imperfect measure of work.
 
-The [subsection inventory](next_subsection_batch.json) finds 68,775 structural
+The [subsection inventory](next_subsection_batch.json) finds 68,769 structural
 units without linked spans and 34 with partial links across 19 pinned sources.
 If each needed one new rule and the recent ledger rate continued, that would
 be roughly **26–30 days** of continuous work for those units alone. This is a
@@ -36,9 +36,9 @@ the drafting and review stages can overlap.
 
 ## Formalisation coverage
 
-The [coverage audit](formalization_gap.json) matches 3,709 source-bound rules
-to 1,052 of 23,248 extracted headings across 19 pinned sources, about 4%.
-The remaining 22,196 headings have no matching rule in this audit. A matching
+The [coverage audit](formalization_gap.json) matches 3,718 source-bound rules
+to 1,054 of 23,248 extracted headings across 19 pinned sources, about 4%.
+The remaining 22,194 headings have no matching rule in this audit. A matching
 rule may cover only part of a heading. The heading audit and the segment queue
 use different units and source sets.
 
@@ -57,3 +57,5 @@ cannot establish the absence of conflicts across Australian law.
 The [sections 397–405 model](../docs/FAIR_WORK_UNFAIR_DISMISSAL_PROCEDURE.md) adds 13 procedural interaction checks.
 
 The [Commonwealth Constitution model](../docs/COMMONWEALTH_CONSTITUTION.md) adds selected parliamentary, judicial and alteration rules from a newly reviewed source.
+
+The [Fair Work State-law model](../docs/FAIR_WORK_STATE_INTERACTION.md) adds 13 checks for sections 26–27 and Constitution section 109.

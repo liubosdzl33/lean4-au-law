@@ -1,0 +1,149 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:44:50.129806+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "27",
+  "provision_key": "v3:c8b88db87dd9d18895cb554e43f9b2b4fecaaba95d25a706a65df54188fd96b9",
+  "locator": "Chapter 1 — Introduction / Part 1 ‑ 3 — Application of this Act / Division 2 — Interaction with State and Territory laws / section 27 State and Territory laws that are not excluded by section 26",
+  "extractor_version": 5,
+  "provision_sha256": "1916520c75bbc5c23fb0c68bca343c350e6ac01011042584ba3d30aae76e4b2b",
+  "focus": "2(j)",
+  "focus_span": {
+    "start": 1972,
+    "end": 2146,
+    "sha256": "0549a8e3a67ea545724b72274b914cbad65cb79a0f670f3949b3196517237a1e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the qualification for public holiday declarations.",
+  "usage": {
+    "elapsed_ms": 2539.93,
+    "prompt_sha256": "5e9aab99263ebe1559ea02013aabf5a8f9605d25d4fe796461cffb695ccf7a60",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 560,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 220,
+    "load_duration_ns": 133024422
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2125.13,
+        "prompt_sha256": "5004e2103437a09a23a369e8557288f58994dd47fc60db69cb5e778be3b4c205",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 334,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 202,
+        "load_duration_ns": 137010944
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2539.93,
+        "prompt_sha256": "5e9aab99263ebe1559ea02013aabf5a8f9605d25d4fe796461cffb695ccf7a60",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 560,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 220,
+        "load_duration_ns": 133024422
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "public_holiday_declaration_qualification",
+    "meaning": "true means the declaration, prescription, or substitution of public holidays is excluded from the application of the Fair Work Act 2009 in relation to the rights and obligations of an employee or employer",
+    "inputs": [
+      "not_related_to_employment_rights",
+      "not_related_to_employment_obligations"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "not_related_to_employment_rights",
+          "value": true
+        },
+        {
+          "input": "not_related_to_employment_obligations",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "not_related_to_employment_rights",
+          "value": true
+        },
+        {
+          "input": "not_related_to_employment_obligations",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "not_related_to_employment_rights",
+          "value": true
+        },
+        {
+          "input": "not_related_to_employment_obligations",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the text does not specify what constitutes 'rights and obligations of an employee or employer in relation to public holidays'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "not_related_to_employment_rights"
+          },
+          {
+            "var": "not_related_to_employment_obligations"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "not_related_to_employment_rights"
+          },
+          {
+            "var": "not_related_to_employment_obligations"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "not_related_to_employment_rights"
+          },
+          {
+            "var": "not_related_to_employment_obligations"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1972,
+    "end": 2145,
+    "sha256": "d8568128e8342c2ef7f246ca73f962c76e08c9113353cdf2c73168c2b7d21ab8"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

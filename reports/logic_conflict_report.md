@@ -4055,3 +4055,19 @@ The [schedule draft comparisons](sa_foi_schedule_comparisons.json) cover
 bindings. Thirty-three drafts passed structural and Lean checks and four
 failed. The report lists uncompared drafts and measured usage. These
 differences do not establish conflicts in the Act.
+
+## South Australian FOI agency scope
+
+The [agency scope model](../docs/SA_FREEDOM_OF_INFORMATION.md#agency-and-document-scope)
+adds 37 check groups for sections 4–8, Schedule 2 and the Exempt Agency
+Regulations 2023, including regulation 14. The [checks](sa_foi_scope_checks.json)
+test that a matter-specific exemption prevents the access-scope predicate
+from holding. The caller supplies agency identity, function and information
+classifications. These checks do not determine a real body's status.
+
+The [local draft comparison](sa_foi_scope_comparisons.json) checks 22 of
+34 requested clauses under the stated bindings. Eleven differ from the
+encoded rules. Twenty-nine drafts passed structural and Lean checks and five
+failed. The comparison records 47 attempts, 18,825 prompt tokens and 8,406
+generated tokens. One attempt lacked usage data. Differences require review
+and do not establish conflicts in the legislation.

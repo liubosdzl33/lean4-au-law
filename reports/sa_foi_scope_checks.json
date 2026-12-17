@@ -1,0 +1,157 @@
+{
+  "model_sha256": "74728779bd46d74404af067f295f6bfea272c9ac986a0b93903af0386aeff1ec",
+  "pins_sha256": "22feb77e35c62ee28779da16ecdaa5e0e5dd955ab68e87f6723a1b0daf14986e",
+  "act_sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
+  "regulations_sha256": "35cfb2a862970ebb9af7963128bc7baf28d7ea9e144f041a22288a165f2928ba",
+  "checks": [
+    {
+      "name": "agency candidate bases",
+      "assignments": 4096
+    },
+    {
+      "name": "judicialAgencyExcluded",
+      "assignments": 64
+    },
+    {
+      "name": "isAgency",
+      "assignments": 16
+    },
+    {
+      "name": "accessScope",
+      "assignments": 16
+    },
+    {
+      "name": "actApplies",
+      "assignments": 2
+    },
+    {
+      "name": "ministerDocumentInScope",
+      "assignments": 4
+    },
+    {
+      "name": "holdsDocument",
+      "assignments": 64
+    },
+    {
+      "name": "crownBound",
+      "assignments": 8
+    },
+    {
+      "name": "stateGovernmentAgency",
+      "assignments": 8
+    },
+    {
+      "name": "restrictedDocument",
+      "assignments": 16
+    },
+    {
+      "name": "exemptForMatter",
+      "assignments": 4
+    },
+    {
+      "name": "comparativeStudentInformation",
+      "assignments": 8
+    },
+    {
+      "name": "accreditedOfficer",
+      "assignments": 16
+    },
+    {
+      "name": "exempt agency cannot satisfy access scope",
+      "assignments": 64
+    },
+    {
+      "name": "defunct agency responsibility",
+      "assignments": 8
+    },
+    {
+      "name": "all Schedule 2 agency findings",
+      "assignments": 3200
+    },
+    {
+      "name": "inspector",
+      "assignments": 1
+    },
+    {
+      "name": "lessorCorporations",
+      "assignments": 1
+    },
+    {
+      "name": "childrenInquiry",
+      "assignments": 1
+    },
+    {
+      "name": "healthComplaintsAgency",
+      "assignments": 1
+    },
+    {
+      "name": "regulations: educationMinister comparativeStudentInformation",
+      "assignments": 2
+    },
+    {
+      "name": "regulations: educationDepartment comparativeStudentInformation",
+      "assignments": 2
+    },
+    {
+      "name": "regulations: skillsCommission skillsComplaintFunction",
+      "assignments": 4
+    },
+    {
+      "name": "regulations: burnsideMinister burnsideInvestigationInformation",
+      "assignments": 2
+    },
+    {
+      "name": "regulations: localGovernmentDepartment burnsideInvestigationInformation",
+      "assignments": 2
+    },
+    {
+      "name": "regulations: other otherwiseAgency",
+      "assignments": 16
+    },
+    {
+      "name": "regulations: educationDepartment otherwiseAgency",
+      "assignments": 16
+    },
+    {
+      "name": "regulations: SACE information classes",
+      "assignments": 11
+    },
+    {
+      "name": "regulations: smallBusinessCommissioner businessCommissionerFinancialAdministrative",
+      "assignments": 4
+    },
+    {
+      "name": "regulations: treasuryFinance formerResiInformation",
+      "assignments": 2
+    },
+    {
+      "name": "regulations: ctpRegulator ctpClaimOrAction",
+      "assignments": 4
+    },
+    {
+      "name": "regulations: other otherwiseAgency",
+      "assignments": 8
+    },
+    {
+      "name": "regulations: publicAdvocate publicAdvocateGuardian",
+      "assignments": 16
+    },
+    {
+      "name": "regulations: petroleumMinister petroleumLicenceCondition",
+      "assignments": 8
+    },
+    {
+      "name": "regulations: petroleumDepartment petroleumLicenceCondition",
+      "assignments": 8
+    },
+    {
+      "name": "regulation 12 applies to any otherwise agency",
+      "assignments": 17
+    },
+    {
+      "name": "no unlisted default exemption",
+      "assignments": 1
+    }
+  ],
+  "limits": "Agency identity, statutory classifications, function and information findings are supplied. Checks do not establish whether a real agency or document qualifies."
+}

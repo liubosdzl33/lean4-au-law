@@ -31,6 +31,8 @@ jobs:
         run: |
           python3 -m tools.check_sa_foi --check --verify-lean
           python3 -m tools.check_sa_foi_review --check --verify-lean
+          python3 -m tools.check_sa_foi_scope --check --verify-lean
+          python3 -m tools.compare_sa_foi_scope --check --verify-lean
           python3 -m tools.check_sa_foi_schedule --check --verify-lean
           python3 -m tools.compare_sa_foi_schedule --check --verify-lean
           python3 -m tools.compare_sa_foi --check --verify-lean
@@ -212,6 +214,8 @@ jobs:
           python3 tools/verify_sa_foi_source.py --download
           python3 tools/draft_sa_foi.py --check
           python3 tools/draft_sa_foi_review.py --check
+          python3 -m tools.verify_sa_foi_scope --download
+          python3 tools/draft_sa_foi_scope.py --check
           python3 -m tools.verify_sa_foi_schedule --download
           python3 tools/draft_sa_foi_schedule.py --check
           python3 tools/draft_sa_foi_schedule.py --check

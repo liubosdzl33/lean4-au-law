@@ -343,3 +343,5 @@ import LeanAuLaw.SouthAustralia.FreedomOfInformation
 import LeanAuLaw.SouthAustralia.FreedomOfInformationReview
 
 import LeanAuLaw.SouthAustralia.FreedomOfInformationExemptions
+
+import LeanAuLaw.SouthAustralia.FreedomOfInformationScope

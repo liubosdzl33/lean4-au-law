@@ -1,0 +1,155 @@
+{
+  "extractor_version": 1,
+  "act": {
+    "key": "sa-freedom-of-information-act-1991",
+    "version_id": "21.10.2021",
+    "source_sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
+    "source_url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/freedom-of-information-act-1991/current/1991.20.auth.pdf",
+    "entries": {
+      "4": {
+        "text_sha256": "0cd417bd9d07b5c29323d0c6fbea83f1a768c2b571f834bc1fde4a41be65622f",
+        "subsections": {
+          "1": "6e07ef5be4cfb43621e6507db8d097444f593514e5e15653f26951a6e9b8fe3e",
+          "2": "8ff946f9ff88be8d357b6fafa074ae915defdf9d4503c8f41698bcb75e6fe535",
+          "3": "776c506e63666be994daa3d24075329ceceed234ad3ae3aed1178a7c45094a0d",
+          "4": "da8653c40eae6a59710b501dae29aace574490c84bed599a9775af6f62413dff",
+          "5": "2df4ac4e82fe802baa92f015e244b93a7bece6019f9fd30d2f0ca69e4acf42cc",
+          "6": "3f2cd3821ff0ac75461c8f48f0969208529e52ac3e79e2d645ec9f8a36b756ba"
+        }
+      },
+      "5": {
+        "text_sha256": "813f26c78faea16a87f9e743904043ff9710c6ae2dd2d8b5c9c83844a291ee8e",
+        "subsections": {}
+      },
+      "5A": {
+        "text_sha256": "7c8165c77e11305d16e7eefeebe6dcfd43a1132308152c6d185b09634109caf8",
+        "subsections": {
+          "1": "479a7e735f39c7b0a586838b41f86caa5a224bd73cd62448b3aa394a85ddc56f",
+          "2": "050faf161b438050408a9229b8e0088f530acab677abd8a2f345e3c71211b4e7"
+        }
+      },
+      "6": {
+        "text_sha256": "94f0cede1bf95255ff4e9b222f7ac5934378634d3a8f5d47ee93164770d73a26",
+        "subsections": {
+          "1": "5732b9ac77565e5f9ae119329019d752e74e8d8a796f0f404a15e85aef9cb328",
+          "2": "253d45b64bee896f5b2677091e3b97d9060d1e9bbe096bae709377d4a7b64c76"
+        }
+      },
+      "7": {
+        "text_sha256": "718b9990c3f02b43aa8325c8352dc7ae5e52cefca82859239706140ff5500465",
+        "subsections": {}
+      },
+      "8": {
+        "text_sha256": "bbbc2f89d6f9ef7473a431ebec3c9c193ff5c31f2255219c0884b940dd1e3239",
+        "subsections": {
+          "1": "10c150f8b86a9cb457e3d59ab6b8b345e17a1806ba0da855fb8ccf564b03fbe1",
+          "2": "ed725b61646301407c783b1ddb8ace0956366a20eef3f1c0477c3888c9144259"
+        }
+      }
+    }
+  },
+  "schedule2": {
+    "source_key": "sa-freedom-of-information-act-1991",
+    "entries": {
+      "e": "2e6a0dca5051f97aa1e4c6db68648dbd08c1424e50913b7dc6d2b95e943beafe",
+      "ea": "e8454026f01f4907d983aca04cb6bd856f79aef809d586e1708a3f004bc7a13b",
+      "eb": "6426a99d9169f892f4e9d79587f537bbb318ace03325c76b92d124779b0b4161",
+      "ec": "23078beb6b87320ebc7624088028ade79b1d669f2c8989945f48ca05a938e337",
+      "eca": "3b19a0444f3b900b667f6e4ae5af7a17b02694b3be05841af04a737a0300f2b2",
+      "ed": "60e0612c6a5d7fd12a94a795058bd40e799580efad73083be0c0f66ce5bdbb8c",
+      "ee": "5aabb028a5d0388fc2c59ecce3ad7383a69828475491d65a11230878157960ca",
+      "ef": "2f52ef22aaa4338019d837149050910c6e788d9ca0d326ed087eea1e07b99bfe",
+      "f": "c6ff59d439590385c0407bf8e83492e7a4da1b1431df1a748c664ea0dc6ee3e2",
+      "g": "c00cac906f23a335930aa3f1a1d81d0863f9eee870bb63e03f28eb3b768fcdce",
+      "h": "cbdafb0564f70f3284fe5a7bef3a7724b054b549f345fb13a4bbb7bd6616ff33",
+      "i": "da2481ca767c2eae9d0692e258e7e3caf2078101cb326022e5b3ef9bb4117e66",
+      "j": "f4fb1c6f48ae0306c1c7f67bd20bc5b2e9e1d7ec382bfbcb5eb704a19a61446f",
+      "ja": "97155ac52148fcdf4691d7b3909717e72eb15b41e86156329ed315abc054597f",
+      "k": "ae626e5da7f06bd91756f274c274b5fab742f326126d4463b2456fc79f3f8ee9",
+      "ka": "420a49f6c2ef71c6e59cf75d3d51480bbd43dac5cee447199f188e8be76a3371",
+      "kb": "cc3dec23a0f6340e660731ab767bc5448f9d9e7a28b4564c5ac49dce994a84d5",
+      "l": "7e91f6b39d4a385e0f44547fa192cb45018f83f41fc045e40f3cb3b3ec5fbd67",
+      "la": "34105a0579e6d5ddf261cf9da5c7577704a5583dd6daa954609d8a5a1e1f9924",
+      "m": "485b7c6983e04b68210476cf0c476f4a160b5122619fe21019a434adb93c8b41",
+      "n": "7207ad7f5a15b7820b955b6523f86f5d44f7823128ba67368c3bf515f86b276d",
+      "o": "27b32e83761759e14321d249c516c15a15478de3149d2506564dbbe4925b925f",
+      "p": "984a3f44453a32de277cb631c0d9c988acbbd8a7e1063204189e94f7fae98747",
+      "q": "c3e35bd30dd73a30096d291d93dc2aabcec787ffa7351ca24b9542879125b984"
+    }
+  },
+  "regulations": {
+    "key": "sa-foi-exempt-agency-regulations-2023",
+    "version_id": "9.7.2026",
+    "source_sha256": "35cfb2a862970ebb9af7963128bc7baf28d7ea9e144f041a22288a165f2928ba",
+    "source_url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/freedom-of-information-exempt-agency-regulations-2023/current/2023.80.auth.pdf",
+    "entries": {
+      "1": {
+        "text_sha256": "9159a238944faf4c028c715d2e957fb337dd66c5fac91f8a3489e2727b7fb14f",
+        "subsections": {}
+      },
+      "3": {
+        "text_sha256": "daa2deb636766da19d95496837119b51b872bcb709d23b3362e144dc25334676",
+        "subsections": {
+          "1": "6aafc8fdd69373219c6a99464da40581cd8ee632c7f2f1d1a9cb240229e33c91",
+          "2": "173feef15361972ee6a3dec8e4562a0eb2873a05d9475e6831b25022228236a5"
+        }
+      },
+      "4": {
+        "text_sha256": "5f4ef015d602d6c94bfc932a263ba13191e539f2302a616289de4620535ae59c",
+        "subsections": {}
+      },
+      "5": {
+        "text_sha256": "b22e35c32ad81d5dbec65739f0a147a8e1e8bd592832848d28033d1fb0dd7e5a",
+        "subsections": {
+          "1": "24579c61a7375436e5b7e3373e05a83a41c6272bcbcdf342034751c6047b74df",
+          "2": "a55b426fca168436f063362708de7df3317004b4638de3f7e1d57161e71d2f4b"
+        }
+      },
+      "6": {
+        "text_sha256": "88e3b51b7cb0923c864423dfe26811b3f372824d2304a7477007a8c33fa653d6",
+        "subsections": {}
+      },
+      "7": {
+        "text_sha256": "068eab18cda33ae0c6db2b7e205701650f76fff2ed0837b21b7c094208174c00",
+        "subsections": {}
+      },
+      "8": {
+        "text_sha256": "378368fc626e597c964bbb12a8ea42e8bfa17f86c71219fbef4f178d344e9c95",
+        "subsections": {
+          "1": "1925abfc2e6106f34fceea7151336ae019897ec1817ef5fb4b91181c0925cf1c",
+          "2": "3962c8134a597535bef6e1a4b43e141ca22d1ae63887ae466a878fd507c917e3"
+        }
+      },
+      "9": {
+        "text_sha256": "6aaaaa614e0d0f9ce569b1104ba6932468e1cc164a27a9827f0a91c143ee2739",
+        "subsections": {}
+      },
+      "10": {
+        "text_sha256": "1c4200dc558ba01c7fc74aa44db078b792ee4a67813bc02e18992acceb2fbfcc",
+        "subsections": {}
+      },
+      "11": {
+        "text_sha256": "79df845277b8c2a7fb81abcafbb7a2f8341999ecde8a6817fc0f15f656a37d1a",
+        "subsections": {}
+      },
+      "12": {
+        "text_sha256": "ea64b168dc16c21493e1f36870079d9641c8f5e6d6b625132f18e956915a15c8",
+        "subsections": {
+          "1": "f39b93271922eb8048daa6e27a25f4d0f979d5e9e52ed99eeb51e19c1f4f2298",
+          "2": "cf8ba62540e64e763f32f390d5ecad914e33ebfc85cc5acdd481bc5b28858977"
+        }
+      },
+      "13": {
+        "text_sha256": "3e80115fe48253e66ca657ef231282b23c63cffd705967f6f6b594b50e8d229b",
+        "subsections": {}
+      },
+      "14": {
+        "text_sha256": "4a7fe5e371d12212e24898d80024398be61f5387c0ea3d1fdbc7326ff94cdb86",
+        "subsections": {
+          "1": "abcb1b18595211f65b82f5232904e34a56a26fe2c847397b5d136dc66275f158",
+          "2": "3d17bcdaf96355affacff0e3438fb4f39a909b3e1675964390ce17c95bf8de98"
+        }
+      }
+    }
+  }
+}

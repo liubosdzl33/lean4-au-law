@@ -1,0 +1,662 @@
+{
+  "pins_sha256": "22feb77e35c62ee28779da16ecdaa5e0e5dd955ab68e87f6723a1b0daf14986e",
+  "model_sha256": "74728779bd46d74404af067f295f6bfea272c9ac986a0b93903af0386aeff1ec",
+  "drafts_sha256": "8f15d4c6ffe6be326e7f502291db01a8d6e1f54cfe217b03f7bcf6f4dd567130",
+  "comparisons": [
+    {
+      "clause": "act:4(2)",
+      "assignments": 4,
+      "differences": 2,
+      "assumptions": "The body otherwise qualifies as an agency; neither exemption nor judicial exclusion applies.",
+      "counterexamples": [
+        {
+          "findings": {
+            "is_part_of_agency": false,
+            "is_established_for_purposes_of_agency": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "is_part_of_agency": true,
+            "is_established_for_purposes_of_agency": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "act:4(3)",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "The document is held by the Minister and the finding means it relates to the responsible agency.",
+      "counterexamples": []
+    },
+    {
+      "clause": "act:4(4)",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "No other basis of possession or exempt-agency exclusion applies.",
+      "counterexamples": []
+    },
+    {
+      "clause": "act:4(5)",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "No other basis of possession or exempt-agency exclusion applies.",
+      "counterexamples": []
+    },
+    {
+      "clause": "act:4(6)",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "The first agency otherwise holds the document. The exempt agency is one for which it is responsible.",
+      "counterexamples": []
+    },
+    {
+      "clause": "act:5A(1)",
+      "assignments": 8,
+      "differences": 6,
+      "assumptions": "The result means the Act does not apply to the specified person or body.",
+      "counterexamples": [
+        {
+          "findings": {
+            "parliament": false,
+            "parliamentary_officer": false,
+            "parliamentary_committee": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "parliament": false,
+            "parliamentary_officer": true,
+            "parliamentary_committee": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "parliament": false,
+            "parliamentary_officer": true,
+            "parliamentary_committee": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "parliament": true,
+            "parliamentary_officer": false,
+            "parliamentary_committee": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "parliament": true,
+            "parliamentary_officer": false,
+            "parliamentary_committee": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "act:6(1)",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "Only the court or judicial officer limb is compared; registry functions are outside this binding.",
+      "counterexamples": []
+    },
+    {
+      "clause": "act:7",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "The agency previously held the document and no exempt-agency possession applies.",
+      "counterexamples": []
+    },
+    {
+      "clause": "act:8(1)",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "The continuing agency exists. The result concerns transfer of responsibilities under 8(1).",
+      "counterexamples": []
+    },
+    {
+      "clause": "s2:f",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "The claim or action is under Part 4 of the Motor Vehicles Act.",
+      "counterexamples": []
+    },
+    {
+      "clause": "s2:i",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "The function is that of the Attorney-General.",
+      "counterexamples": []
+    },
+    {
+      "clause": "s2:m",
+      "assignments": 8,
+      "differences": 6,
+      "assumptions": "Each finding concerns a function of the Public Trustee.",
+      "counterexamples": [
+        {
+          "findings": {
+            "functions_exercised_as_executor": false,
+            "functions_exercised_as_administrator": false,
+            "functions_exercised_as_trustee": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "functions_exercised_as_executor": false,
+            "functions_exercised_as_administrator": true,
+            "functions_exercised_as_trustee": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "functions_exercised_as_executor": false,
+            "functions_exercised_as_administrator": true,
+            "functions_exercised_as_trustee": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "functions_exercised_as_executor": true,
+            "functions_exercised_as_administrator": false,
+            "functions_exercised_as_trustee": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "functions_exercised_as_executor": true,
+            "functions_exercised_as_administrator": false,
+            "functions_exercised_as_trustee": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "s2:o",
+      "assignments": 8,
+      "differences": 0,
+      "assumptions": "Fund administration concerns a named fund; substituted fund means a substitute for the Industry Investment Attraction Fund.",
+      "counterexamples": []
+    },
+    {
+      "clause": "reg:4",
+      "assignments": 64,
+      "differences": 62,
+      "assumptions": "Each finding identifies a body within the corresponding specified statutory class.",
+      "counterexamples": [
+        {
+          "findings": {
+            "inspector_appointed": false,
+            "generation_lessee": false,
+            "distribution_lessee": false,
+            "transmission_lessee": false,
+            "commission_inquiry": false,
+            "health_community_agency": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "inspector_appointed": false,
+            "generation_lessee": false,
+            "distribution_lessee": false,
+            "transmission_lessee": false,
+            "commission_inquiry": true,
+            "health_community_agency": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "inspector_appointed": false,
+            "generation_lessee": false,
+            "distribution_lessee": false,
+            "transmission_lessee": false,
+            "commission_inquiry": true,
+            "health_community_agency": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "inspector_appointed": false,
+            "generation_lessee": false,
+            "distribution_lessee": false,
+            "transmission_lessee": true,
+            "commission_inquiry": false,
+            "health_community_agency": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "inspector_appointed": false,
+            "generation_lessee": false,
+            "distribution_lessee": false,
+            "transmission_lessee": true,
+            "commission_inquiry": false,
+            "health_community_agency": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "reg:5(1)",
+      "assignments": 16,
+      "differences": 14,
+      "assumptions": "Each true finding identifies an agency listed in regulation 5(1); the information is comparative student performance information.",
+      "counterexamples": [
+        {
+          "findings": {
+            "minister_sace_board": false,
+            "minister_education_children_services": false,
+            "minister_education_early_childhood": false,
+            "department_education": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "minister_sace_board": false,
+            "minister_education_children_services": false,
+            "minister_education_early_childhood": true,
+            "department_education": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "minister_sace_board": false,
+            "minister_education_children_services": false,
+            "minister_education_early_childhood": true,
+            "department_education": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "minister_sace_board": false,
+            "minister_education_children_services": true,
+            "minister_education_early_childhood": false,
+            "department_education": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "minister_sace_board": false,
+            "minister_education_children_services": true,
+            "minister_education_early_childhood": false,
+            "department_education": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "reg:6",
+      "assignments": 8,
+      "differences": 4,
+      "assumptions": "The information finding includes the specified legacy functions and date when the Training Advocate was exempt.",
+      "counterexamples": [
+        {
+          "findings": {
+            "functions_complaint_handling": false,
+            "information_training_advocate": true,
+            "exempt_agency_training_advocate": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "functions_complaint_handling": true,
+            "information_training_advocate": false,
+            "exempt_agency_training_advocate": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "functions_complaint_handling": true,
+            "information_training_advocate": false,
+            "exempt_agency_training_advocate": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "functions_complaint_handling": true,
+            "information_training_advocate": true,
+            "exempt_agency_training_advocate": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "reg:7",
+      "assignments": 16,
+      "differences": 2,
+      "assumptions": "The subject is otherwise an agency; the information relates to the specified Burnside investigation. The last two findings identify the specified minister or unit.",
+      "counterexamples": [
+        {
+          "findings": {
+            "holds_formerly_held_info": false,
+            "assisted_in_investigation": true,
+            "is_minister_for_local_government": false,
+            "is_admin_unit_responsible": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "holds_formerly_held_info": true,
+            "assisted_in_investigation": false,
+            "is_minister_for_local_government": false,
+            "is_admin_unit_responsible": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "reg:8(1)",
+      "assignments": 256,
+      "differences": 254,
+      "assumptions": "The subject is the SACE Board and each finding denotes the qualified information class in 8(1). The two remaining classes are outside this comparison.",
+      "counterexamples": [
+        {
+          "findings": {
+            "student_results": false,
+            "school_performance": false,
+            "marking_standards": false,
+            "grading_reports": false,
+            "unreleased_exams": false,
+            "disability_assessment": false,
+            "compassionate_assessment": false,
+            "prize_recipients_info": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "student_results": false,
+            "school_performance": false,
+            "marking_standards": false,
+            "grading_reports": false,
+            "unreleased_exams": false,
+            "disability_assessment": false,
+            "compassionate_assessment": true,
+            "prize_recipients_info": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "student_results": false,
+            "school_performance": false,
+            "marking_standards": false,
+            "grading_reports": false,
+            "unreleased_exams": false,
+            "disability_assessment": false,
+            "compassionate_assessment": true,
+            "prize_recipients_info": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "student_results": false,
+            "school_performance": false,
+            "marking_standards": false,
+            "grading_reports": false,
+            "unreleased_exams": false,
+            "disability_assessment": true,
+            "compassionate_assessment": false,
+            "prize_recipients_info": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "student_results": false,
+            "school_performance": false,
+            "marking_standards": false,
+            "grading_reports": false,
+            "unreleased_exams": false,
+            "disability_assessment": true,
+            "compassionate_assessment": false,
+            "prize_recipients_info": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "reg:11",
+      "assignments": 8,
+      "differences": 0,
+      "assumptions": "Class A is the Part 4 claim or action information; class B is the specified confidential Part 3 information.",
+      "counterexamples": []
+    },
+    {
+      "clause": "reg:12(1)",
+      "assignments": 4,
+      "differences": 2,
+      "assumptions": "The subject is otherwise an agency. Both findings refer to the former Parliamentary Budget Advisory Service and the specified advisory exchange.",
+      "counterexamples": [
+        {
+          "findings": {
+            "information_formerly_held": false,
+            "information_exchanged": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "information_formerly_held": true,
+            "information_exchanged": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "reg:13",
+      "assignments": 16,
+      "differences": 14,
+      "assumptions": "The function is exercised by the Public Advocate under the specified Acts.",
+      "counterexamples": [
+        {
+          "findings": {
+            "guardian_functions": false,
+            "investigations_section_28": false,
+            "dispute_resolution_advance_care_directives": false,
+            "dispute_resolution_consent_medical_treatment": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "guardian_functions": false,
+            "investigations_section_28": false,
+            "dispute_resolution_advance_care_directives": true,
+            "dispute_resolution_consent_medical_treatment": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "guardian_functions": false,
+            "investigations_section_28": false,
+            "dispute_resolution_advance_care_directives": true,
+            "dispute_resolution_consent_medical_treatment": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "guardian_functions": false,
+            "investigations_section_28": true,
+            "dispute_resolution_advance_care_directives": false,
+            "dispute_resolution_consent_medical_treatment": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "guardian_functions": false,
+            "investigations_section_28": true,
+            "dispute_resolution_advance_care_directives": false,
+            "dispute_resolution_consent_medical_treatment": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "reg:14",
+      "assignments": 32,
+      "differences": 7,
+      "assumptions": "The agency identities and provenance refer to the specified petroleum provisions. Prescribed information is exactly the union of the three provenance classes.",
+      "counterexamples": [
+        {
+          "findings": {
+            "minister_responsible": false,
+            "administrative_unit": false,
+            "information_is_prescribed": true,
+            "condition_of_licence": false,
+            "direction_given": false,
+            "requirement_of_minister": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "minister_responsible": false,
+            "administrative_unit": false,
+            "information_is_prescribed": true,
+            "condition_of_licence": false,
+            "direction_given": true,
+            "requirement_of_minister": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "minister_responsible": false,
+            "administrative_unit": false,
+            "information_is_prescribed": true,
+            "condition_of_licence": false,
+            "direction_given": true,
+            "requirement_of_minister": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "minister_responsible": false,
+            "administrative_unit": false,
+            "information_is_prescribed": true,
+            "condition_of_licence": true,
+            "direction_given": false,
+            "requirement_of_minister": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "minister_responsible": false,
+            "administrative_unit": false,
+            "information_is_prescribed": true,
+            "condition_of_licence": true,
+            "direction_given": false,
+            "requirement_of_minister": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    }
+  ],
+  "uncompared": {
+    "act:4(1)": "Draft validation failed.",
+    "act:5": "No sufficiently precise mapping to the model.",
+    "act:6(2)": "No sufficiently precise mapping to the model.",
+    "act:8(2)": "Draft validation failed.",
+    "s2:e": "No sufficiently precise mapping to the model.",
+    "s2:g": "Draft validation failed.",
+    "s2:p": "No sufficiently precise mapping to the model.",
+    "s2:q": "No sufficiently precise mapping to the model.",
+    "reg:3(2)": "No sufficiently precise mapping to the model.",
+    "reg:5(2)": "Draft validation failed.",
+    "reg:9": "Draft validation failed.",
+    "reg:10": "No sufficiently precise mapping to the model."
+  },
+  "usage": {
+    "attempts": 47,
+    "missing_usage": 1,
+    "prompt_tokens": 18825,
+    "generated_tokens": 8406,
+    "elapsed_ms": 106754.97
+  },
+  "limits": "Comparisons use supplied classifications and assumptions. Differences do not establish conflicts in the legislation."
+}

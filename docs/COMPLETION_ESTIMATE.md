@@ -1,5 +1,28 @@
 # Completion estimate and long-run operation
 
+## Latest queue and coverage observation — 17 December, 23:20 Melbourne
+
+The [live checkpoint estimate](../reports/segment_campaign_estimate.json)
+covers 29 pinned Commonwealth sources and 33,526 segments. It records
+15,302 unreviewed drafts, 2,065 failures and 16,159 pending segments.
+The common-cohort first-pass rate was about 660 segments per hour over
+25.9 hours. At that rate the pending first pass would take about 24.5 hours,
+finishing around 18 December at 23:50 Melbourne time. The estimate includes
+three newly added sources in the pending total but excludes them from the
+rate calculation.
+
+The [heading audit](../reports/formalization_gap.json) matches 3,987 rules to
+1,128 of 23,600 headings across 20 pinned Commonwealth sources. That is
+about 4.8% of headings with any matching rule, leaving 22,472 unmatched.
+A match may cover only part of a heading. Neither measure is nationwide
+coverage or independent legal verification. No completion date for all
+Australian law can yet be supported.
+
+The [South Australian FOI scope increment](SA_FREEDOM_OF_INFORMATION.md#agency-and-document-scope)
+adds source-bound agency and document scope rules and 37 check groups.
+It is separate from the Commonwealth heading audit.
+
+
 ## Segment queue observation — 17 December 2026
 
 The [measured queue report](../reports/segment_campaign_estimate.json) compares

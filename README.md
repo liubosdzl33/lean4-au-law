@@ -26,6 +26,7 @@ explains local development and deployment.
 | Understand the workflow visually | [Project posters](docs/posters/README.md) |
 | Explore a worked model | [Civil hearsay guide](docs/CIVIL_HEARSAY.md) and [Lean file](LeanAuLaw/Commonwealth/CivilHearsay.lean) |
 | See what is covered | [Coverage gap](docs/FORMALIZATION_GAP.md) and [source audit](reports/reviewed_source_audit.json) |
+| Track changes between compilations | [Corporations Act version review](docs/SOURCE_VERSION_DRIFT.md) |
 | Read the conflict findings | [Logic conflict report](reports/logic_conflict_report.md) and [checks](docs/CONFLICT_CHECKS.md) |
 | Run or extend the project | [Quick start](#quick-start) and [contributing guide](CONTRIBUTING.md) |
 | Understand the AI experiments | [Ten-document benchmark](docs/BENCHMARK.md) and [local queue](docs/CONTINUOUS_QUEUE.md) |

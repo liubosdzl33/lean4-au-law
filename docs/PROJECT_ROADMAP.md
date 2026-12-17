@@ -118,8 +118,10 @@ rows are preserved, including 160 IDs with multiple displayed titles. See
 has 590 numbered Act headings extracted from its 1 September 2026 index; see
 [`TASMANIA_INVENTORY.md`](TASMANIA_INVENTORY.md). A source-pinned
 [section 29 pilot](TASMANIA_INTERPRETATION.md) checks Tasmanian day-counting
-and deadline routes. Three state and territory
-jurisdictions have no catalogue yet. All eight still need full inventory audits. See
+and deadline routes. The Northern Territory has 385 Act and 302 subordinate
+title links from matching captures and an [Interpretation Act pilot](NORTHERN_TERRITORY.md).
+Two state and territory jurisdictions have no catalogue yet. All eight still
+need full inventory audits. See
 [`COMPLETION_ESTIMATE.md`](COMPLETION_ESTIMATE.md) for measured limits and
 conditional scale scenarios.
 
@@ -148,8 +150,9 @@ All eight Federal
 Register collections now have independently reconciled metadata snapshots,
 covering 51,697 distinct in-force title IDs from 51,705 raw API rows. All eight
 state and territory jurisdictions still need full inventory audits: Victoria,
-South Australia, Queensland, Western Australia and Tasmania have partial
-metadata catalogues, and the other three are uncatalogued. A source-pinned South Australian Criminal Law Consolidation Act
+South Australia, Queensland, Western Australia, Tasmania and the Northern
+Territory have partial metadata catalogues, and the other two are uncatalogued.
+A source-pinned South Australian Criminal Law Consolidation Act
 1935 pilot for sections 15(1)-(5) and 15A(1)-(5), 15C's application to both
 complete-defence routes, and 15D(1)-(4) and 15E(1)-(4) builds in Lean. It
 leaves family-violence evidence rules and most of the Act outside the model.

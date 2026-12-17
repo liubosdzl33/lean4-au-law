@@ -1,0 +1,3480 @@
+{
+  "schema_version": 1,
+  "captured_at_darwin": "2026-12-17T22:55:29.520345+09:30",
+  "scope": "Publisher's in-force A–Z panel title links only; metadata, not legislation text.",
+  "collections": {
+    "acts": {
+      "source_url": "https://legislation.nt.gov.au/en/LegislationPortal/Acts/By-Title?status=inforce",
+      "captures": [
+        {
+          "cache_file": "2026-12-17T225529.520345_0930-acts-1.html",
+          "sha256": "c1823a40abf86b84a61aab14b8954ff76fb145e90220da7c36083170f6eeb305",
+          "final_url": "https://legislation.nt.gov.au/en/LegislationPortal/Acts/By-Title?status=inforce",
+          "record_count": 385
+        },
+        {
+          "cache_file": "2026-12-17T225529.520345_0930-acts-2.html",
+          "sha256": "c1823a40abf86b84a61aab14b8954ff76fb145e90220da7c36083170f6eeb305",
+          "final_url": "https://legislation.nt.gov.au/en/LegislationPortal/Acts/By-Title?status=inforce",
+          "record_count": 385
+        }
+      ],
+      "records": [
+        {
+          "publisher_path": "/en/Legislation/ABORIGINAL-LAND-ACT-1978",
+          "title": "ABORIGINAL LAND ACT 1978",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ABSCONDING-DEBTORS-ACT-1978",
+          "title": "ABSCONDING DEBTORS ACT 1978",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ACCOMMODATION-PROVIDERS-ACT-1981",
+          "title": "ACCOMMODATION PROVIDERS ACT 1981",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ADMINISTRATION-AND-PROBATE-ACT-1969",
+          "title": "ADMINISTRATION AND PROBATE ACT 1969",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ADMINISTRATORS-PENSIONS-ACT-1981",
+          "title": "ADMINISTRATORS PENSIONS ACT 1981",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ADOPTION-OF-CHILDREN-ACT-1994",
+          "title": "ADOPTION OF CHILDREN ACT 1994",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ADVANCE-BANK-INTEGRATION-ACT-1998",
+          "title": "ADVANCE BANK INTEGRATION ACT 1998",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ADVANCE-PERSONAL-PLANNING-ACT-2013",
+          "title": "ADVANCE PERSONAL PLANNING ACT 2013",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/AERODROMES-ACT-REPEAL-ACT-2002",
+          "title": "AERODROMES ACT REPEAL ACT 2002",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/AGE-OF-MAJORITY-ACT-1974",
+          "title": "AGE OF MAJORITY ACT 1974",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/AGENTS-LICENSING-ACT-1979",
+          "title": "AGENTS LICENSING ACT 1979",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/AGRICULTURAL-AND-VETERINARY-CHEMICALS-CONTROL-OF-USE-ACT-2004",
+          "title": "AGRICULTURAL AND VETERINARY CHEMICALS (CONTROL OF USE) ACT 2004",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/AGRICULTURAL-AND-VETERINARY-CHEMICALS-NORTHERN-TERRITORY-ACT-1994",
+          "title": "AGRICULTURAL AND VETERINARY CHEMICALS (NORTHERN TERRITORY) ACT 1994",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ALCOHOL-HARM-REDUCTION-ACT-2017",
+          "title": "ALCOHOL HARM REDUCTION ACT 2017",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ANGLICAN-CHURCH-OF-AUSTRALIA-ACT-1975",
+          "title": "ANGLICAN CHURCH OF AUSTRALIA ACT 1975",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ANIMAL-PROTECTION-ACT-2018",
+          "title": "ANIMAL PROTECTION ACT 2018",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ANTIDISCRIMINATION-ACT-1992",
+          "title": "ANTI-DISCRIMINATION ACT 1992",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/APPROPRIATION-2026-2027-ACT-2026",
+          "title": "APPROPRIATION (2026-2027) ACT 2026",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ARCHITECTS-ACT-1963",
+          "title": "ARCHITECTS ACT 1963",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ASSEMBLY-MEMBERS-AND-STATUTORY-OFFICERS-REMUNERATION-AND-OTHER-ENTITLEMENTS-ACT-2006",
+          "title": "ASSEMBLY MEMBERS AND STATUTORY OFFICERS (REMUNERATION AND OTHER ENTITLEMENTS) ACT 2006",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ASSEMBLY-MEMBERS-REMUNERATION-DETERMINATION-BASIC-SALARY-ACT-2022",
+          "title": "ASSEMBLY MEMBERS' REMUNERATION DETERMINATION (BASIC SALARY) ACT 2022",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ASSOCIATIONS-ACT-2003",
+          "title": "ASSOCIATIONS ACT 2003",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/AUCTIONEERS-ACT-1935",
+          "title": "AUCTIONEERS ACT 1935",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/AUDIT-ACT-1995",
+          "title": "AUDIT ACT 1995",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/AUSTRALASIA-RAILWAY-CORPORATION-ACT-1996",
+          "title": "AUSTRALASIA RAILWAY CORPORATION ACT 1996",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/AUSTRALASIA-RAILWAY-SPECIAL-PROVISIONS-ACT-1999",
+          "title": "AUSTRALASIA RAILWAY (SPECIAL PROVISIONS) ACT 1999",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/AUSTRALASIA-RAILWAY-THIRD-PARTY-ACCESS-ACT-1999",
+          "title": "AUSTRALASIA RAILWAY (THIRD PARTY ACCESS) ACT 1999",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/AUSTRALIAN-CRIME-COMMISSION-NORTHERN-TERRITORY-ACT-2005",
+          "title": "AUSTRALIAN CRIME COMMISSION (NORTHERN TERRITORY) ACT 2005",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/BAIL-ACT-1982",
+          "title": "BAIL ACT 1982",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BANK-OF-SOUTH-AUSTRALIA-MERGER-WITH-ADVANCE-BANK-ACT-1996",
+          "title": "BANK OF SOUTH AUSTRALIA (MERGER WITH ADVANCE BANK) ACT 1996",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BATCHELOR-INSTITUTE-OF-INDIGENOUS-TERTIARY-EDUCATION-ACT-1999",
+          "title": "BATCHELOR INSTITUTE OF INDIGENOUS TERTIARY EDUCATION ACT 1999",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BIOLOGICAL-RESOURCES-ACT-2006",
+          "title": "BIOLOGICAL RESOURCES ACT 2006",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BIRTHS-DEATHS-AND-MARRIAGES-REGISTRATION-ACT-1996",
+          "title": "BIRTHS, DEATHS AND MARRIAGES REGISTRATION ACT 1996",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BONAPARTE-GAS-PIPELINE-SPECIAL-PROVISIONS-ACT-2007",
+          "title": "BONAPARTE GAS PIPELINE (SPECIAL PROVISIONS) ACT 2007",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BUILDING-ACT-1993",
+          "title": "BUILDING ACT 1993",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BURIAL-AND-CREMATION-ACT-2022",
+          "title": "BURIAL AND CREMATION ACT 2022",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BUSHFIRES-MANAGEMENT-ACT-2016",
+          "title": "BUSHFIRES MANAGEMENT ACT 2016",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BUSINESS-NAMES-NATIONAL-UNIFORM-LEGISLATION-IMPLEMENTATION-ACT-2012",
+          "title": "BUSINESS NAMES (NATIONAL UNIFORM LEGISLATION) IMPLEMENTATION ACT 2012",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BUSINESS-NAMES-NATIONAL-UNIFORM-LEGISLATION-REQUEST-ACT-2011",
+          "title": "BUSINESS NAMES (NATIONAL UNIFORM LEGISLATION) REQUEST ACT 2011",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BUSINESS-TENANCIES-FAIR-DEALINGS-ACT-2003",
+          "title": "BUSINESS TENANCIES (FAIR DEALINGS) ACT 2003",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/CANCER-REGISTRATION-ACT-2009",
+          "title": "CANCER (REGISTRATION) ACT 2009",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CARAVAN-PARKS-ACT-2012",
+          "title": "CARAVAN PARKS ACT 2012",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CARE-AND-PROTECTION-OF-CHILDREN-ACT-2007",
+          "title": "CARE AND PROTECTION OF CHILDREN ACT 2007",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CARERS-RECOGNITION-ACT-2006",
+          "title": "CARERS RECOGNITION ACT 2006",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CATHOLIC-CHURCH-IN-THE-NORTHERN-TERRITORY-ACT-1979",
+          "title": "CATHOLIC CHURCH IN THE NORTHERN TERRITORY ACT 1979",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CHARLES-DARWIN-UNIVERSITY-ACT-2003",
+          "title": "CHARLES DARWIN UNIVERSITY ACT 2003",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CHILD-PROTECTION-OFFENDER-REPORTING-AND-REGISTRATION-ACT-2004",
+          "title": "CHILD PROTECTION (OFFENDER REPORTING AND REGISTRATION) ACT 2004",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CHILDRENS-COMMISSIONER-ACT-2013",
+          "title": "CHILDREN'S COMMISSIONER ACT 2013",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CHOICE-OF-LAW-LIMITATION-PERIODS-ACT-1994",
+          "title": "CHOICE OF LAW (LIMITATION PERIODS) ACT 1994",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CLASSIFICATION-OF-PUBLICATIONS-FILMS-AND-COMPUTER-GAMES-ACT-1985",
+          "title": "CLASSIFICATION OF PUBLICATIONS, FILMS AND COMPUTER GAMES ACT 1985",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COBOURG-PENINSULA-ABORIGINAL-LAND-SANCTUARY-AND-MARINE-PARK-ACT-1981",
+          "title": "COBOURG PENINSULA ABORIGINAL LAND, SANCTUARY AND MARINE PARK ACT 1981",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMMERCIAL-AND-PRIVATE-AGENTS-LICENSING-ACT-1979",
+          "title": "COMMERCIAL AND PRIVATE AGENTS LICENSING ACT 1979",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMMERCIAL-ARBITRATION-NATIONAL-UNIFORM-LEGISLATION-ACT-2011",
+          "title": "COMMERCIAL ARBITRATION (NATIONAL UNIFORM LEGISLATION) ACT 2011",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMMERCIAL-PASSENGER-ROAD-TRANSPORT-ACT-1991",
+          "title": "COMMERCIAL PASSENGER (ROAD) TRANSPORT ACT 1991",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMMUNITY-BASED-SENTENCES-INTERSTATE-TRANSFER-ACT-2023",
+          "title": "COMMUNITY BASED SENTENCES (INTERSTATE TRANSFER) ACT 2023",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMMUNITY-HOUSING-PROVIDERS-NATIONAL-UNIFORM-LEGISLATION-ACT-2013",
+          "title": "COMMUNITY HOUSING PROVIDERS (NATIONAL UNIFORM LEGISLATION) ACT 2013",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMMUNITY-JUSTICE-CENTRE-ACT-2005",
+          "title": "COMMUNITY JUSTICE CENTRE ACT 2005",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMPANIES-TRUSTEES-AND-PERSONAL-REPRESENTATIVES-ACT-1981",
+          "title": "COMPANIES (TRUSTEES AND PERSONAL REPRESENTATIVES) ACT 1981",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMPANIES-UNCLAIMED-ASSETS-AND-MONEYS-ACT-1963",
+          "title": "COMPANIES (UNCLAIMED ASSETS AND MONEYS) ACT 1963",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMPENSATION-FATAL-INJURIES-ACT-1974",
+          "title": "COMPENSATION (FATAL INJURIES) ACT 1974",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMPETITION-POLICY-REFORM-NORTHERN-TERRITORY-ACT-1996",
+          "title": "COMPETITION POLICY REFORM (NORTHERN TERRITORY) ACT 1996",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CONSTITUTIONAL-CONVENTION-ELECTION-ACT-2011",
+          "title": "CONSTITUTIONAL CONVENTION (ELECTION) ACT 2011",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CONSTRUCTION-CONTRACTS-SECURITY-OF-PAYMENTS-ACT-2004",
+          "title": "CONSTRUCTION CONTRACTS (SECURITY OF PAYMENTS) ACT 2004",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CONSTRUCTION-INDUSTRY-LONG-SERVICE-LEAVE-AND-BENEFITS-ACT-2005",
+          "title": "CONSTRUCTION INDUSTRY LONG SERVICE LEAVE AND BENEFITS ACT 2005",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CONSUMER-AFFAIRS-AND-FAIR-TRADING-ACT-1990",
+          "title": "CONSUMER AFFAIRS AND FAIR TRADING ACT 1990",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CONSUMER-CREDIT-NATIONAL-UNIFORM-LEGISLATION-IMPLEMENTATION-ACT-2010",
+          "title": "CONSUMER CREDIT (NATIONAL UNIFORM LEGISLATION) IMPLEMENTATION ACT 2010",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CONTRACTS-ACT-1978",
+          "title": "CONTRACTS ACT 1978",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CONTROL-OF-ROADS-ACT-1953",
+          "title": "CONTROL OF ROADS ACT 1953",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COOPERATIVES-NATIONAL-UNIFORM-LEGISLATION-ACT-2015",
+          "title": "CO-OPERATIVES (NATIONAL UNIFORM LEGISLATION) ACT 2015",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CORONERS-ACT-1993",
+          "title": "CORONERS ACT 1993",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CORPORATIONS-NORTHERN-TERRITORY-REQUEST-ACT-2001",
+          "title": "CORPORATIONS (NORTHERN TERRITORY REQUEST) ACT 2001",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CORPORATIONS-REFORM-NORTHERN-TERRITORY-ACT-2001",
+          "title": "CORPORATIONS REFORM (NORTHERN TERRITORY) ACT 2001",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CORRECTIONAL-OFFICERS-ARBITRAL-TRIBUNAL-ACT-1950",
+          "title": "CORRECTIONAL OFFICERS ARBITRAL TRIBUNAL ACT 1950",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CORRECTIONAL-SERVICES-ACT-2014",
+          "title": "CORRECTIONAL SERVICES ACT 2014",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COURT-SECURITY-ACT-1998",
+          "title": "COURT SECURITY ACT 1998",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COURTS-AND-ADMINISTRATIVE-TRIBUNALS-IMMUNITIES-ACT-2008",
+          "title": "COURTS AND ADMINISTRATIVE TRIBUNALS (IMMUNITIES) ACT 2008",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CRIMES-AT-SEA-ACT-2000",
+          "title": "CRIMES AT SEA ACT 2000",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CRIMINAL-CODE-ACT-1983",
+          "title": "CRIMINAL CODE ACT 1983",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CRIMINAL-INVESTIGATION-EXTRATERRITORIAL-OFFENCES-ACT-1985",
+          "title": "CRIMINAL INVESTIGATION (EXTRA-TERRITORIAL OFFENCES) ACT 1985",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CRIMINAL-PROPERTY-FORFEITURE-ACT-2002",
+          "title": "CRIMINAL PROPERTY FORFEITURE ACT 2002",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CRIMINAL-RECORDS-SPENT-CONVICTIONS-ACT-1992",
+          "title": "CRIMINAL RECORDS (SPENT CONVICTIONS) ACT 1992",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CROSSBORDER-JUSTICE-ACT-2009",
+          "title": "CROSS-BORDER JUSTICE ACT 2009",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CROWN-LANDS-ACT-1992",
+          "title": "CROWN LANDS ACT 1992",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CROWN-LANDS-FREEHOLD-CONVERSION-FROM-CROWN-LEASEHOLD-ACT-1980",
+          "title": "CROWN LANDS FREEHOLD (CONVERSION FROM CROWN LEASEHOLD) ACT 1980",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CROWN-PROCEEDINGS-ACT-1993",
+          "title": "CROWN PROCEEDINGS ACT 1993",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CULLEN-BAY-MARINA-ACT-1992",
+          "title": "CULLEN BAY MARINA ACT 1992",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/DANGEROUS-GOODS-ACT-1998",
+          "title": "DANGEROUS GOODS ACT 1998",
+          "index_letter": "D"
+        },
+        {
+          "publisher_path": "/en/Legislation/DARWIN-WATERFRONT-CORPORATION-ACT-2006",
+          "title": "DARWIN WATERFRONT CORPORATION ACT 2006",
+          "index_letter": "D"
+        },
+        {
+          "publisher_path": "/en/Legislation/DE-FACTO-RELATIONSHIPS-ACT-1991",
+          "title": "DE FACTO RELATIONSHIPS ACT 1991",
+          "index_letter": "D"
+        },
+        {
+          "publisher_path": "/en/Legislation/DE-FACTO-RELATIONSHIPS-NORTHERN-TERRITORY-REQUEST-ACT-2003",
+          "title": "DE FACTO RELATIONSHIPS (NORTHERN TERRITORY REQUEST) ACT 2003",
+          "index_letter": "D"
+        },
+        {
+          "publisher_path": "/en/Legislation/DEFAMATION-ACT-2006",
+          "title": "DEFAMATION ACT 2006",
+          "index_letter": "D"
+        },
+        {
+          "publisher_path": "/en/Legislation/DESERT-KNOWLEDGE-AUSTRALIA-ACT-2003",
+          "title": "DESERT KNOWLEDGE AUSTRALIA ACT 2003",
+          "index_letter": "D"
+        },
+        {
+          "publisher_path": "/en/Legislation/DIRECTOR-OF-PUBLIC-PROSECUTIONS-ACT-1990",
+          "title": "DIRECTOR OF PUBLIC PROSECUTIONS ACT 1990",
+          "index_letter": "D"
+        },
+        {
+          "publisher_path": "/en/Legislation/DISABILITY-SERVICES-ACT-1993",
+          "title": "DISABILITY SERVICES ACT 1993",
+          "index_letter": "D"
+        },
+        {
+          "publisher_path": "/en/Legislation/DOMESTIC-AND-FAMILY-VIOLENCE-ACT-2007",
+          "title": "DOMESTIC AND FAMILY VIOLENCE ACT 2007",
+          "index_letter": "D"
+        },
+        {
+          "publisher_path": "/en/Legislation/DOMICILE-ACT-1979",
+          "title": "DOMICILE ACT 1979",
+          "index_letter": "D"
+        },
+        {
+          "publisher_path": "/en/Legislation/EDUCATION-ACT-2015",
+          "title": "EDUCATION ACT 2015",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/EDUCATION-AND-CARE-SERVICES-NATIONAL-UNIFORM-LEGISLATION-ACT-2011",
+          "title": "EDUCATION AND CARE SERVICES (NATIONAL UNIFORM LEGISLATION) ACT 2011",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/EDUCATION-STANDARDS-AND-REGISTRATION-BOARD-ACT-2026",
+          "title": "EDUCATION STANDARDS AND REGISTRATION BOARD ACT 2026",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/ELECTORAL-ACT-2004",
+          "title": "ELECTORAL ACT 2004",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/ELECTRICAL-SAFETY-ACT-2022",
+          "title": "ELECTRICAL SAFETY ACT 2022",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/ELECTRICITY-REFORM-ACT-2000",
+          "title": "ELECTRICITY REFORM ACT 2000",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/ELECTRONIC-CONVEYANCING-NATIONAL-UNIFORM-LEGISLATION-ACT-2013",
+          "title": "ELECTRONIC CONVEYANCING (NATIONAL UNIFORM LEGISLATION) ACT 2013",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/ELECTRONIC-TRANSACTIONS-NORTHERN-TERRITORY-ACT-2000",
+          "title": "ELECTRONIC TRANSACTIONS (NORTHERN TERRITORY) ACT 2000",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/EMERGENCY-MANAGEMENT-ACT-2013",
+          "title": "EMERGENCY MANAGEMENT ACT 2013",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/ENCROACHMENT-OF-BUILDINGS-ACT-1982",
+          "title": "ENCROACHMENT OF BUILDINGS ACT 1982",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/ENVIRONMENT-PROTECTION-ACT-2019",
+          "title": "ENVIRONMENT PROTECTION ACT 2019",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/ENVIRONMENT-PROTECTION-BEVERAGE-CONTAINERS-AND-PLASTIC-BAGS-ACT-2011",
+          "title": "ENVIRONMENT PROTECTION (BEVERAGE CONTAINERS AND PLASTIC BAGS) ACT 2011",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/ENVIRONMENTAL-OFFENCES-AND-PENALTIES-ACT-1996",
+          "title": "ENVIRONMENTAL OFFENCES AND PENALTIES ACT 1996",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/ESSENTIAL-GOODS-AND-SERVICES-ACT-1981",
+          "title": "ESSENTIAL GOODS AND SERVICES ACT 1981",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/EVIDENCE-ACT-1939",
+          "title": "EVIDENCE ACT 1939",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/EVIDENCE-NATIONAL-UNIFORM-LEGISLATION-ACT-2011",
+          "title": "EVIDENCE (NATIONAL UNIFORM LEGISLATION) ACT 2011",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/EXPUNGEMENT-OF-HISTORICAL-HOMOSEXUAL-OFFENCE-RECORDS-ACT-2018",
+          "title": "EXPUNGEMENT OF HISTORICAL HOMOSEXUAL OFFENCE RECORDS ACT 2018",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/FAMILY-PROVISION-ACT-1970",
+          "title": "FAMILY PROVISION ACT 1970",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/FENCES-ACT-1972",
+          "title": "FENCES ACT 1972",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/FINANCIAL-AGREEMENT-BETWEEN-THE-COMMONWEALTH-STATES-AND-TERRITORIES-APPROVAL-ACT-1994",
+          "title": "FINANCIAL AGREEMENT BETWEEN THE COMMONWEALTH, STATES AND TERRITORIES (APPROVAL) ACT 1994",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/FINANCIAL-MANAGEMENT-ACT-1995",
+          "title": "FINANCIAL MANAGEMENT ACT 1995",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/FINANCIAL-RELATIONS-AGREEMENT-CONSEQUENTIAL-PROVISIONS-ACT-2000",
+          "title": "FINANCIAL RELATIONS AGREEMENT (CONSEQUENTIAL PROVISIONS) ACT 2000",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/FINANCIAL-SECTOR-REFORM-NORTHERN-TERRITORY-ACT-1999",
+          "title": "FINANCIAL SECTOR REFORM (NORTHERN TERRITORY) ACT 1999",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/FINANCIAL-TRANSACTION-REPORTS-ACT-1992",
+          "title": "FINANCIAL TRANSACTION REPORTS ACT 1992",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/FINES-AND-PENALTIES-RECOVERY-ACT-2001",
+          "title": "FINES AND PENALTIES (RECOVERY) ACT 2001",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/FIRE-AND-EMERGENCY-ACT-1996",
+          "title": "FIRE AND EMERGENCY ACT 1996",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/FIREARMS-ACT-1997",
+          "title": "FIREARMS ACT 1997",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/FIRST-HOME-OWNER-GRANT-ACT-2000",
+          "title": "FIRST HOME OWNER GRANT ACT 2000",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/FISCAL-INTEGRITY-AND-TRANSPARENCY-ACT-2001",
+          "title": "FISCAL INTEGRITY AND TRANSPARENCY ACT 2001",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/FISHERIES-ACT-1988",
+          "title": "FISHERIES ACT 1988",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/FLAG-AND-EMBLEM-ACT-1985",
+          "title": "FLAG AND EMBLEM ACT 1985",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/FOOD-ACT-2004",
+          "title": "FOOD ACT 2004",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/GAMING-CONTROL-ACT-1993",
+          "title": "GAMING CONTROL ACT 1993",
+          "index_letter": "G"
+        },
+        {
+          "publisher_path": "/en/Legislation/GAMING-MACHINE-ACT-1995",
+          "title": "GAMING MACHINE ACT 1995",
+          "index_letter": "G"
+        },
+        {
+          "publisher_path": "/en/Legislation/GENE-TECHNOLOGY-NORTHERN-TERRITORY-ACT-2004",
+          "title": "GENE TECHNOLOGY (NORTHERN TERRITORY) ACT 2004",
+          "index_letter": "G"
+        },
+        {
+          "publisher_path": "/en/Legislation/GEOTHERMAL-ENERGY-ACT-2009",
+          "title": "GEOTHERMAL ENERGY ACT 2009",
+          "index_letter": "G"
+        },
+        {
+          "publisher_path": "/en/Legislation/GOVERNMENT-OWNED-CORPORATIONS-ACT-2001",
+          "title": "GOVERNMENT OWNED CORPORATIONS ACT 2001",
+          "index_letter": "G"
+        },
+        {
+          "publisher_path": "/en/Legislation/GUARDIANSHIP-OF-ADULTS-ACT-2016",
+          "title": "GUARDIANSHIP OF ADULTS ACT 2016",
+          "index_letter": "G"
+        },
+        {
+          "publisher_path": "/en/Legislation/GUARDIANSHIP-OF-INFANTS-ACT-1972",
+          "title": "GUARDIANSHIP OF INFANTS ACT 1972",
+          "index_letter": "G"
+        },
+        {
+          "publisher_path": "/en/Legislation/HEALTH-AND-COMMUNITY-SERVICES-COMPLAINTS-ACT-1998",
+          "title": "HEALTH AND COMMUNITY SERVICES COMPLAINTS ACT 1998",
+          "index_letter": "H"
+        },
+        {
+          "publisher_path": "/en/Legislation/HEALTH-CARE-DECISION-MAKING-ACT-2023",
+          "title": "HEALTH CARE DECISION MAKING ACT 2023",
+          "index_letter": "H"
+        },
+        {
+          "publisher_path": "/en/Legislation/HEALTH-PRACTITIONER-REGULATION-NATIONAL-UNIFORM-LEGISLATION-ACT-2010",
+          "title": "HEALTH PRACTITIONER REGULATION (NATIONAL UNIFORM LEGISLATION) ACT 2010",
+          "index_letter": "H"
+        },
+        {
+          "publisher_path": "/en/Legislation/HEALTH-PRACTITIONERS-ACT-2004",
+          "title": "HEALTH PRACTITIONERS ACT 2004",
+          "index_letter": "H"
+        },
+        {
+          "publisher_path": "/en/Legislation/HEALTH-SERVICE-ACT-2021",
+          "title": "HEALTH SERVICE ACT 2021",
+          "index_letter": "H"
+        },
+        {
+          "publisher_path": "/en/Legislation/HEMP-INDUSTRY-ACT-2019",
+          "title": "HEMP INDUSTRY ACT 2019",
+          "index_letter": "H"
+        },
+        {
+          "publisher_path": "/en/Legislation/HERITAGE-ACT-2011",
+          "title": "HERITAGE ACT 2011",
+          "index_letter": "H"
+        },
+        {
+          "publisher_path": "/en/Legislation/HIGHER-EDUCATION-ACT-2004",
+          "title": "HIGHER EDUCATION ACT 2004",
+          "index_letter": "H"
+        },
+        {
+          "publisher_path": "/en/Legislation/HOUSING-ACT-1982",
+          "title": "HOUSING ACT 1982",
+          "index_letter": "H"
+        },
+        {
+          "publisher_path": "/en/Legislation/ICHTHYS-LNG-PROJECT-ACT-2008",
+          "title": "ICHTHYS LNG PROJECT ACT 2008",
+          "index_letter": "I"
+        },
+        {
+          "publisher_path": "/en/Legislation/INDEPENDENT-COMMISSIONER-AGAINST-CORRUPTION-ACT-2017",
+          "title": "INDEPENDENT COMMISSIONER AGAINST CORRUPTION ACT 2017",
+          "index_letter": "I"
+        },
+        {
+          "publisher_path": "/en/Legislation/INFORMATION-ACT-2002",
+          "title": "INFORMATION ACT 2002",
+          "index_letter": "I"
+        },
+        {
+          "publisher_path": "/en/Legislation/INQUIRIES-ACT-1945",
+          "title": "INQUIRIES ACT 1945",
+          "index_letter": "I"
+        },
+        {
+          "publisher_path": "/en/Legislation/INTEGRITY-AND-ETHICS-COMMISSIONER-ACT-2025",
+          "title": "INTEGRITY AND ETHICS COMMISSIONER ACT 2025",
+          "index_letter": "I"
+        },
+        {
+          "publisher_path": "/en/Legislation/INTERNATIONAL-TRANSFER-OF-PRISONERS-NORTHERN-TERRITORY-ACT-2000",
+          "title": "INTERNATIONAL TRANSFER OF PRISONERS (NORTHERN TERRITORY) ACT 2000",
+          "index_letter": "I"
+        },
+        {
+          "publisher_path": "/en/Legislation/INTERPRETATION-ACT-1978",
+          "title": "INTERPRETATION ACT 1978",
+          "index_letter": "I"
+        },
+        {
+          "publisher_path": "/en/Legislation/JABIRU-TOWN-DEVELOPMENT-REPEAL-ACT-2021",
+          "title": "JABIRU TOWN DEVELOPMENT REPEAL ACT 2021",
+          "index_letter": "J"
+        },
+        {
+          "publisher_path": "/en/Legislation/JUDICIAL-COMMISSION-ACT-2020",
+          "title": "JUDICIAL COMMISSION ACT 2020",
+          "index_letter": "J"
+        },
+        {
+          "publisher_path": "/en/Legislation/JURIES-ACT-1962",
+          "title": "JURIES ACT 1962",
+          "index_letter": "J"
+        },
+        {
+          "publisher_path": "/en/Legislation/JURISDICTION-OF-COURTS-CROSS-VESTING-ACT-1987",
+          "title": "JURISDICTION OF COURTS (CROSS-VESTING) ACT 1987",
+          "index_letter": "J"
+        },
+        {
+          "publisher_path": "/en/Legislation/JUSTICES-OF-THE-PEACE-ACT-1991",
+          "title": "JUSTICES OF THE PEACE ACT 1991",
+          "index_letter": "J"
+        },
+        {
+          "publisher_path": "/en/Legislation/KAVA-MANAGEMENT-ACT-1998",
+          "title": "KAVA MANAGEMENT ACT 1998",
+          "index_letter": "K"
+        },
+        {
+          "publisher_path": "/en/Legislation/KENBI-LAND-TRUST-ACT-2011",
+          "title": "KENBI LAND TRUST ACT 2011",
+          "index_letter": "K"
+        },
+        {
+          "publisher_path": "/en/Legislation/LAKE-BENNETT-LAND-TITLE-ACT-2005",
+          "title": "LAKE BENNETT (LAND TITLE) ACT 2005",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LAKE-EYRE-BASIN-INTERGOVERNMENTAL-AGREEMENT-ACT-2009",
+          "title": "LAKE EYRE BASIN INTERGOVERNMENTAL AGREEMENT ACT 2009",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LAND-DEVELOPMENT-CORPORATION-ACT-2003",
+          "title": "LAND DEVELOPMENT CORPORATION ACT 2003",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LAND-TITLE-ACT-2000",
+          "title": "LAND TITLE ACT 2000",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LANDS-ACQUISITION-ACT-1978",
+          "title": "LANDS ACQUISITION ACT 1978",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LANDS-ACQUISITION-PASTORAL-LEASES-ACT-1982",
+          "title": "LANDS ACQUISITION (PASTORAL LEASES) ACT 1982",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LAW-OF-PROPERTY-ACT-2000",
+          "title": "LAW OF PROPERTY ACT 2000",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LAW-OFFICERS-ACT-1978",
+          "title": "LAW OFFICERS ACT 1978",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LAW-REFORM-MISCELLANEOUS-PROVISIONS-ACT-1956",
+          "title": "LAW REFORM (MISCELLANEOUS PROVISIONS) ACT 1956",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LEGACY-MINES-REMEDIATION-ACT-2023",
+          "title": "LEGACY MINES REMEDIATION ACT 2023",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LEGAL-AID-ACT-1990",
+          "title": "LEGAL AID ACT 1990",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LEGAL-PROFESSION-ACT-2006",
+          "title": "LEGAL PROFESSION ACT 2006",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LEGISLATIVE-ASSEMBLY-DISCLOSURE-OF-INTERESTS-ACT-2008",
+          "title": "LEGISLATIVE ASSEMBLY (DISCLOSURE OF INTERESTS) ACT 2008",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LEGISLATIVE-ASSEMBLY-MEMBERS-CODE-OF-CONDUCT-AND-ETHICAL-STANDARDS-ACT-2008",
+          "title": "LEGISLATIVE ASSEMBLY (MEMBERS' CODE OF CONDUCT AND ETHICAL STANDARDS) ACT 2008",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LEGISLATIVE-ASSEMBLY-MEMBERS-MISCELLANEOUS-PROVISIONS-ACT-1987",
+          "title": "LEGISLATIVE ASSEMBLY MEMBERS (MISCELLANEOUS PROVISIONS) ACT 1987",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LEGISLATIVE-ASSEMBLY-MEMBERS-PENSIONS-ACT-1979",
+          "title": "LEGISLATIVE ASSEMBLY MEMBERS' PENSIONS ACT 1979",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LEGISLATIVE-ASSEMBLY-MEMBERS-SUPERANNUATION-CONTRIBUTIONS-ACT-2004",
+          "title": "LEGISLATIVE ASSEMBLY MEMBERS' SUPERANNUATION CONTRIBUTIONS ACT 2004",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LEGISLATIVE-ASSEMBLY-POWERS-AND-PRIVILEGES-ACT-1992",
+          "title": "LEGISLATIVE ASSEMBLY (POWERS AND PRIVILEGES) ACT 1992",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LEGISLATIVE-ASSEMBLY-SECURITY-ACT-1998",
+          "title": "LEGISLATIVE ASSEMBLY (SECURITY) ACT 1998",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LICENSED-SURVEYORS-ACT-1983",
+          "title": "LICENSED SURVEYORS ACT 1983",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LIMITATION-ACT-1981",
+          "title": "LIMITATION ACT 1981",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LIQUOR-ACT-2019",
+          "title": "LIQUOR ACT 2019",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LIQUOR-COMMISSION-ACT-2018",
+          "title": "LIQUOR COMMISSION ACT 2018",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LITTER-ACT-1972",
+          "title": "LITTER ACT 1972",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LIVESTOCK-ACT-2008",
+          "title": "LIVESTOCK ACT 2008",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LOCAL-COURT-ACT-2015",
+          "title": "LOCAL COURT ACT 2015",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LOCAL-COURT-CIVIL-PROCEDURE-ACT-1989",
+          "title": "LOCAL COURT (CIVIL PROCEDURE) ACT 1989",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LOCAL-COURT-CRIMINAL-PROCEDURE-ACT-1928",
+          "title": "LOCAL COURT (CRIMINAL PROCEDURE) ACT 1928",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LOCAL-GOVERNMENT-ACT-2019",
+          "title": "LOCAL GOVERNMENT ACT 2019",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LOCAL-GOVERNMENT-GRANTS-COMMISSION-ACT-1986",
+          "title": "LOCAL GOVERNMENT GRANTS COMMISSION ACT 1986",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LOCAL-GOVERNMENT-KATHERINE-RATES-ACT-1999",
+          "title": "LOCAL GOVERNMENT (KATHERINE RATES) ACT 1999",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LONG-SERVICE-LEAVE-ACT-1981",
+          "title": "LONG SERVICE LEAVE ACT 1981",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/MAJOR-CRICKET-EVENTS-ACT-2003",
+          "title": "MAJOR CRICKET EVENTS ACT 2003",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MARINE-ACT-1981",
+          "title": "MARINE ACT 1981",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MARINE-POLLUTION-ACT-1999",
+          "title": "MARINE POLLUTION ACT 1999",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MARINE-SAFETY-DOMESTIC-COMMERCIAL-VESSEL-NATIONAL-UNIFORM-LEGISLATION-ACT-2013",
+          "title": "MARINE SAFETY (DOMESTIC COMMERCIAL VESSEL) (NATIONAL UNIFORM LEGISLATION) ACT 2013",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MARRIED-PERSONS-EQUALITY-OF-STATUS-ACT-1989",
+          "title": "MARRIED PERSONS (EQUALITY OF STATUS) ACT 1989",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MCARTHUR-RIVER-PROJECT-AGREEMENT-RATIFICATION-ACT-1992",
+          "title": "MCARTHUR RIVER PROJECT AGREEMENT RATIFICATION ACT 1992",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MEAT-INDUSTRIES-ACT-1996",
+          "title": "MEAT INDUSTRIES ACT 1996",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MEDICAL-SERVICES-ACT-1982",
+          "title": "MEDICAL SERVICES ACT 1982",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MEDICINES-POISONS-AND-THERAPEUTIC-GOODS-ACT-2012",
+          "title": "MEDICINES, POISONS AND THERAPEUTIC GOODS ACT 2012",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MENTAL-HEALTH-AND-RELATED-SERVICES-ACT-1998",
+          "title": "MENTAL HEALTH AND RELATED SERVICES ACT 1998",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MENZIES-SCHOOL-OF-HEALTH-RESEARCH-ACT-1985",
+          "title": "MENZIES SCHOOL OF HEALTH RESEARCH ACT 1985",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MERLIN-PROJECT-AGREEMENT-RATIFICATION-ACT-1998",
+          "title": "MERLIN PROJECT AGREEMENT RATIFICATION ACT 1998",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/METEORITES-ACT-1988",
+          "title": "METEORITES ACT 1988",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MINERAL-ROYALTIES-ACT-2024",
+          "title": "MINERAL ROYALTIES ACT 2024",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MINERAL-ROYALTY-ACT-1982",
+          "title": "MINERAL ROYALTY ACT 1982",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MINERAL-TITLES-ACT-2010",
+          "title": "MINERAL TITLES ACT 2010",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MINERALS-ACQUISITION-ACT-1953",
+          "title": "MINERALS (ACQUISITION) ACT 1953",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MINING-GOVE-PENINSULA-NABALCO-AGREEMENT-ACT-1968",
+          "title": "MINING (GOVE PENINSULA NABALCO AGREEMENT) ACT 1968",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MISCELLANEOUS-ACTS-AMENDMENT-ABORIGINAL-COMMUNITY-LIVING-AREAS-ACT-1989",
+          "title": "MISCELLANEOUS ACTS AMENDMENT (ABORIGINAL COMMUNITY LIVING AREAS) ACT 1989",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MISUSE-OF-DRUGS-ACT-1990",
+          "title": "MISUSE OF DRUGS ACT 1990",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MONETARY-UNITS-ACT-2018",
+          "title": "MONETARY UNITS ACT 2018",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MONITORING-OF-PLACES-OF-DETENTION-OPTIONAL-PROTOCOL-TO-THE-CONVENTION-AGAINST-TORTURE-ACT-2018",
+          "title": "MONITORING OF PLACES OF DETENTION (OPTIONAL PROTOCOL TO THE CONVENTION AGAINST TORTURE) ACT 2018",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MOTOR-ACCIDENTS-COMPENSATION-ACT-1979",
+          "title": "MOTOR ACCIDENTS (COMPENSATION) ACT 1979",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MOTOR-ACCIDENTS-COMPENSATION-COMMISSION-ACT-2014",
+          "title": "MOTOR ACCIDENTS (COMPENSATION) COMMISSION ACT 2014",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MOTOR-VEHICLES-ACT-1949",
+          "title": "MOTOR VEHICLES ACT 1949",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MUSEUM-AND-ART-GALLERY-OF-THE-NORTHERN-TERRITORY-ACT-2014",
+          "title": "MUSEUM AND ART GALLERY OF THE NORTHERN TERRITORY ACT 2014",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MUTUAL-RECOGNITION-NORTHERN-TERRITORY-ACT-1992",
+          "title": "MUTUAL RECOGNITION (NORTHERN TERRITORY) ACT 1992",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/NATIONAL-DISABILITY-INSURANCE-SCHEME-AUTHORISATIONS-ACT-2019",
+          "title": "NATIONAL DISABILITY INSURANCE SCHEME (AUTHORISATIONS) ACT 2019",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NATIONAL-DISABILITY-INSURANCE-SCHEME-WORKER-CLEARANCE-ACT-2020",
+          "title": "NATIONAL DISABILITY INSURANCE SCHEME (WORKER CLEARANCE) ACT 2020",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NATIONAL-ELECTRICITY-NORTHERN-TERRITORY-NATIONAL-UNIFORM-LEGISLATION-ACT-2015",
+          "title": "NATIONAL ELECTRICITY (NORTHERN TERRITORY) (NATIONAL UNIFORM LEGISLATION) ACT 2015",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NATIONAL-ENVIRONMENT-PROTECTION-COUNCIL-NORTHERN-TERRITORY-ACT-1994",
+          "title": "NATIONAL ENVIRONMENT PROTECTION COUNCIL (NORTHERN TERRITORY) ACT 1994",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NATIONAL-GAS-NORTHERN-TERRITORY-ACT-2008",
+          "title": "NATIONAL GAS (NORTHERN TERRITORY) ACT 2008",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NATIONAL-HEALTH-FUNDING-POOL-AND-ADMINISTRATION-NATIONAL-UNIFORM-LEGISLATION-ACT-2012",
+          "title": "NATIONAL HEALTH FUNDING POOL AND ADMINISTRATION (NATIONAL UNIFORM LEGISLATION) ACT 2012",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NATIONAL-TRUST-NORTHERN-TERRITORY-ACT-1976",
+          "title": "NATIONAL TRUST (NORTHERN TERRITORY) ACT 1976",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NITMILUK-KATHERINE-GORGE-NATIONAL-PARK-ACT-1989",
+          "title": "NITMILUK (KATHERINE GORGE) NATIONAL PARK ACT 1989",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NORTH-EAST-GAS-INTERCONNECTOR-PIPELINE-SPECIAL-PROVISIONS-ACT-2015",
+          "title": "NORTH EAST GAS INTERCONNECTOR PIPELINE (SPECIAL PROVISIONS) ACT 2015",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NORTHERN-TERRITORY-ABORIGINAL-SACRED-SITES-ACT-1989",
+          "title": "NORTHERN TERRITORY ABORIGINAL SACRED SITES ACT 1989",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NORTHERN-TERRITORY-CIVIL-AND-ADMINISTRATIVE-TRIBUNAL-ACT-2014",
+          "title": "NORTHERN TERRITORY CIVIL AND ADMINISTRATIVE TRIBUNAL ACT 2014",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NORTHERN-TERRITORY-CIVIL-AND-ADMINISTRATIVE-TRIBUNAL-CONFERRAL-OF-JURISDICTION-FOR-NATIVE-TITLE-MATT",
+          "title": "NORTHERN TERRITORY CIVIL AND ADMINISTRATIVE TRIBUNAL (CONFERRAL OF JURISDICTION FOR NATIVE TITLE MATTERS) ACT 2014",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NORTHERN-TERRITORY-ENVIRONMENT-PROTECTION-AUTHORITY-ACT-2012",
+          "title": "NORTHERN TERRITORY ENVIRONMENT PROTECTION AUTHORITY ACT 2012",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NORTHERN-TERRITORY-LAND-CORPORATION-ACT-1986",
+          "title": "NORTHERN TERRITORY LAND CORPORATION ACT 1986",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NORTHERN-TERRITORY-RATES-ACT-1971",
+          "title": "NORTHERN TERRITORY RATES ACT 1971",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NORTHERN-TERRITORY-TREASURY-CORPORATION-ACT-1994",
+          "title": "NORTHERN TERRITORY TREASURY CORPORATION ACT 1994",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NOTIFIABLE-DISEASES-ACT-1981",
+          "title": "NOTIFIABLE DISEASES ACT 1981",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NUCLEAR-WASTE-TRANSPORT-STORAGE-AND-DISPOSAL-PROHIBITION-ACT-2004",
+          "title": "NUCLEAR WASTE TRANSPORT, STORAGE AND DISPOSAL (PROHIBITION) ACT 2004",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NUDITY-ACT-1975",
+          "title": "NUDITY ACT 1975",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/OATHS-AFFIDAVITS-AND-DECLARATIONS-ACT-2010",
+          "title": "OATHS, AFFIDAVITS AND DECLARATIONS ACT 2010",
+          "index_letter": "O"
+        },
+        {
+          "publisher_path": "/en/Legislation/OFFSHORE-WATERS-APPLICATION-OF-TERRITORY-LAWS-ACT-1985",
+          "title": "OFF-SHORE WATERS (APPLICATION OF TERRITORY LAWS) ACT 1985",
+          "index_letter": "O"
+        },
+        {
+          "publisher_path": "/en/Legislation/OMBUDSMAN-ACT-2009",
+          "title": "OMBUDSMAN ACT 2009",
+          "index_letter": "O"
+        },
+        {
+          "publisher_path": "/en/Legislation/PARKS-AND-RESERVES-FRAMEWORK-FOR-THE-FUTURE-ACT-2003",
+          "title": "PARKS AND RESERVES (FRAMEWORK FOR THE FUTURE) ACT 2003",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PARKS-AND-WILDLIFE-COMMISSION-ACT-1980",
+          "title": "PARKS AND WILDLIFE COMMISSION ACT 1980",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PAROLE-ACT-1971",
+          "title": "PAROLE ACT 1971",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PAROLE-ORDERS-TRANSFER-ACT-1981",
+          "title": "PAROLE ORDERS (TRANSFER) ACT 1981",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PARTNERSHIP-ACT-1997",
+          "title": "PARTNERSHIP ACT 1997",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PASTORAL-LAND-ACT-1992",
+          "title": "PASTORAL LAND ACT 1992",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PAYROLL-TAX-ACT-2009",
+          "title": "PAYROLL TAX ACT 2009",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PENALTY-UNITS-ACT-2009",
+          "title": "PENALTY UNITS ACT 2009",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PERSONAL-INJURIES-LIABILITIES-AND-DAMAGES-ACT-2003",
+          "title": "PERSONAL INJURIES (LIABILITIES AND DAMAGES) ACT 2003",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PERSONAL-PROPERTY-SECURITIES-NATIONAL-UNIFORM-LEGISLATION-IMPLEMENTATION-ACT-2010",
+          "title": "PERSONAL PROPERTY SECURITIES (NATIONAL UNIFORM LEGISLATION) IMPLEMENTATION ACT 2010",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PERSONAL-VIOLENCE-RESTRAINING-ORDERS-ACT-2016",
+          "title": "PERSONAL VIOLENCE RESTRAINING ORDERS ACT 2016",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PETROLEUM-ACT-1984",
+          "title": "PETROLEUM ACT 1984",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PETROLEUM-AND-PIPELINES-SUBMERGED-LANDS-ACT-1981",
+          "title": "PETROLEUM AND PIPELINES (SUBMERGED LANDS) ACT 1981",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PETROLEUM-ROYALTY-ACT-2023",
+          "title": "PETROLEUM ROYALTY ACT 2023",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PIPELINES-ACT-1981",
+          "title": "PIPELINES ACT 1981",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PLACE-NAMES-ACT-1967",
+          "title": "PLACE NAMES ACT 1967",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PLANNING-ACT-1999",
+          "title": "PLANNING ACT 1999",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PLANT-HEALTH-ACT-2008",
+          "title": "PLANT HEALTH ACT 2008",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PLUMBERS-AND-DRAINERS-LICENSING-ACT-1983",
+          "title": "PLUMBERS AND DRAINERS LICENSING ACT 1983",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PLUMBERS-AND-DRAINERS-LICENSING-VALIDATION-ACT-1990",
+          "title": "PLUMBERS AND DRAINERS LICENSING (VALIDATION) ACT 1990",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/POLICE-ADMINISTRATION-ACT-1978",
+          "title": "POLICE ADMINISTRATION ACT 1978",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/POLICE-SPECIAL-INVESTIGATIVE-AND-OTHER-POWERS-ACT-2015",
+          "title": "POLICE (SPECIAL INVESTIGATIVE AND OTHER POWERS) ACT 2015",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/POPPY-REGULATION-ACT-2014",
+          "title": "POPPY REGULATION ACT 2014",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PORT-OF-DARWIN-ACT-2015",
+          "title": "PORT OF DARWIN ACT 2015",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PORTS-MANAGEMENT-ACT-2015",
+          "title": "PORTS MANAGEMENT ACT 2015",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/POUNDS-ACT-1930",
+          "title": "POUNDS ACT 1930",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/POWER-AND-WATER-CORPORATION-ACT-1987",
+          "title": "POWER AND WATER CORPORATION ACT 1987",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/POWER-GENERATION-CORPORATION-ACT-2014",
+          "title": "POWER GENERATION CORPORATION ACT 2014",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/POWER-RETAIL-CORPORATION-ACT-2014",
+          "title": "POWER RETAIL CORPORATION ACT 2014",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/POWERS-OF-ATTORNEY-ACT-1980",
+          "title": "POWERS OF ATTORNEY ACT 1980",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PRESBYTERIAN-CHURCH-NORTHERN-TERRITORY-PROPERTY-TRUST-ACT-1986",
+          "title": "PRESBYTERIAN CHURCH (NORTHERN TERRITORY) PROPERTY TRUST ACT 1986",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PRICE-EXPLOITATION-PREVENTION-ACT-1949",
+          "title": "PRICE EXPLOITATION PREVENTION ACT 1949",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PRINTERS-AND-NEWSPAPERS-ACT-1984",
+          "title": "PRINTERS AND NEWSPAPERS ACT 1984",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PRISONERS-INTERSTATE-TRANSFER-ACT-1983",
+          "title": "PRISONERS (INTERSTATE TRANSFER) ACT 1983",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PRIVATE-HOSPITALS-ACT-1981",
+          "title": "PRIVATE HOSPITALS ACT 1981",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PRIVATE-SECURITY-ACT-1995",
+          "title": "PRIVATE SECURITY ACT 1995",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PROCUREMENT-ACT-1995",
+          "title": "PROCUREMENT ACT 1995",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PROFESSIONAL-STANDARDS-ACT-2004",
+          "title": "PROFESSIONAL STANDARDS ACT 2004",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PROPORTIONATE-LIABILITY-ACT-2005",
+          "title": "PROPORTIONATE LIABILITY ACT 2005",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PUBLIC-AND-ENVIRONMENTAL-HEALTH-ACT-2011",
+          "title": "PUBLIC AND ENVIRONMENTAL HEALTH ACT 2011",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PUBLIC-EMPLOYMENT-MOBILITY-ACT-1989",
+          "title": "PUBLIC EMPLOYMENT (MOBILITY) ACT 1989",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PUBLIC-HOLIDAYS-ACT-1981",
+          "title": "PUBLIC HOLIDAYS ACT 1981",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PUBLIC-INFORMATION-ACT-2010",
+          "title": "PUBLIC INFORMATION ACT 2010",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PUBLIC-NOTARIES-ACT-1992",
+          "title": "PUBLIC NOTARIES ACT 1992",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PUBLIC-SEAL-ACT-1954",
+          "title": "PUBLIC SEAL ACT 1954",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PUBLIC-SECTOR-EMPLOYMENT-AND-MANAGEMENT-ACT-1993",
+          "title": "PUBLIC SECTOR EMPLOYMENT AND MANAGEMENT ACT 1993",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PUBLIC-TRANSPORT-PASSENGER-SAFETY-ACT-2008",
+          "title": "PUBLIC TRANSPORT (PASSENGER SAFETY) ACT 2008",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PUBLIC-TRUSTEE-ACT-1979",
+          "title": "PUBLIC TRUSTEE ACT 1979",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PUBLICATIONS-LEGAL-DEPOSIT-ACT-2004",
+          "title": "PUBLICATIONS (LEGAL DEPOSIT) ACT 2004",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/RACING-AND-WAGERING-ACT-2024",
+          "title": "RACING AND WAGERING ACT 2024",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/RADIATION-PROTECTION-ACT-2004",
+          "title": "RADIATION PROTECTION ACT 2004",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/RADIOACTIVE-ORES-AND-CONCENTRATES-PACKAGING-AND-TRANSPORT-ACT-1980",
+          "title": "RADIOACTIVE ORES AND CONCENTRATES (PACKAGING AND TRANSPORT) ACT 1980",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/RAIL-SAFETY-NATIONAL-UNIFORM-LEGISLATION-ACT-2012",
+          "title": "RAIL SAFETY (NATIONAL UNIFORM LEGISLATION) ACT 2012",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/REAL-PROPERTY-UNIT-TITLES-ACT-1975",
+          "title": "REAL PROPERTY (UNIT TITLES) ACT 1975",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/REFERENDUMS-ACT-1998",
+          "title": "REFERENDUMS ACT 1998",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/REGISTRATION-ACT-1927",
+          "title": "REGISTRATION ACT 1927",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/RESIDENTIAL-TENANCIES-ACT-1999",
+          "title": "RESIDENTIAL TENANCIES ACT 1999",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/RETIREMENT-VILLAGES-ACT-1995",
+          "title": "RETIREMENT VILLAGES ACT 1995",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/RETURN-TO-WORK-ACT-1986",
+          "title": "RETURN TO WORK ACT 1986",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/REVENUE-UNITS-ACT-2009",
+          "title": "REVENUE UNITS ACT 2009",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/RIGHTS-OF-THE-TERMINALLY-ILL-ACT-1995",
+          "title": "RIGHTS OF THE TERMINALLY ILL ACT 1995",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/SALE-OF-GOODS-ACT-1972",
+          "title": "SALE OF GOODS ACT 1972",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SALE-OF-GOODS-VIENNA-CONVENTION-ACT-1987",
+          "title": "SALE OF GOODS (VIENNA CONVENTION) ACT 1987",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SALE-OF-NT-TAB-ACT-2000",
+          "title": "SALE OF NT TAB ACT 2000",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SALVATION-ARMY-NORTHERN-TERRITORY-PROPERTY-TRUST-ACT-1976",
+          "title": "SALVATION ARMY (NORTHERN TERRITORY) PROPERTY TRUST ACT 1976",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SEACARRIAGE-DOCUMENTS-ACT-1998",
+          "title": "SEA-CARRIAGE DOCUMENTS ACT 1998",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SENTENCING-ACT-1995",
+          "title": "SENTENCING ACT 1995",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SENTENCING-CRIME-OF-MURDER-AND-PAROLE-REFORM-ACT-2003",
+          "title": "SENTENCING (CRIME OF MURDER) AND PAROLE REFORM ACT 2003",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SERIOUS-CRIME-CONTROL-ACT-2009",
+          "title": "SERIOUS CRIME CONTROL ACT 2009",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SERIOUS-SEX-OFFENDERS-ACT-2013",
+          "title": "SERIOUS SEX OFFENDERS ACT 2013",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SEX-INDUSTRY-ACT-2019",
+          "title": "SEX INDUSTRY ACT 2019",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SEXUAL-OFFENCES-EVIDENCE-AND-PROCEDURE-ACT-1983",
+          "title": "SEXUAL OFFENCES (EVIDENCE AND PROCEDURE) ACT 1983",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SHERIFF-ACT-1962",
+          "title": "SHERIFF ACT 1962",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SMALL-CLAIMS-ACT-2016",
+          "title": "SMALL CLAIMS ACT 2016",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SOCCER-FOOTBALL-POOLS-ACT-1978",
+          "title": "SOCCER FOOTBALL POOLS ACT 1978",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SOIL-CONSERVATION-AND-LAND-UTILISATION-ACT-1969",
+          "title": "SOIL CONSERVATION AND LAND UTILISATION ACT 1969",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SOURCES-OF-THE-LAW-ACT-1985",
+          "title": "SOURCES OF THE LAW ACT 1985",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SPECIAL-PURPOSES-LEASES-ACT-1953",
+          "title": "SPECIAL PURPOSES LEASES ACT 1953",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/STAMP-DUTY-ACT-1978",
+          "title": "STAMP DUTY ACT 1978",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/STANDARD-TIME-ACT-2005",
+          "title": "STANDARD TIME ACT 2005",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/STATUS-OF-CHILDREN-ACT-1978",
+          "title": "STATUS OF CHILDREN ACT 1978",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/STATUS-OF-DARWIN-ACT-1959",
+          "title": "STATUS OF DARWIN ACT 1959",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/STATUS-OF-PALMERSTON-ACT-2000",
+          "title": "STATUS OF PALMERSTON ACT 2000",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/STREHLOW-RESEARCH-CENTRE-ACT-2005",
+          "title": "STREHLOW RESEARCH CENTRE ACT 2005",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SUCCESSION-TO-THE-CROWN-REQUEST-NATIONAL-UNIFORM-LEGISLATION-ACT-2013",
+          "title": "SUCCESSION TO THE CROWN (REQUEST) (NATIONAL UNIFORM LEGISLATION) ACT 2013",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SUMMARY-OFFENCES-ACT-1923",
+          "title": "SUMMARY OFFENCES ACT 1923",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SUPERANNUATION-ACT-1986",
+          "title": "SUPERANNUATION ACT 1986",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SUPERANNUATION-GUARANTEE-SAFETY-NET-ACT-1993",
+          "title": "SUPERANNUATION GUARANTEE (SAFETY NET) ACT 1993",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SUPREME-COURT-ACT-1979",
+          "title": "SUPREME COURT ACT 1979",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SUPREME-COURT-JUDGES-LONG-LEAVE-PAYMENTS-ACT-1980",
+          "title": "SUPREME COURT (JUDGES LONG LEAVE PAYMENTS) ACT 1980",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SUPREME-COURT-JUDGES-PENSIONS-ACT-1980",
+          "title": "SUPREME COURT (JUDGES PENSIONS) ACT 1980",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SUPREME-COURT-RULES-OF-PROCEDURE-ACT-1987",
+          "title": "SUPREME COURT (RULES OF PROCEDURE) ACT 1987",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SURROGACY-ACT-2022",
+          "title": "SURROGACY ACT 2022",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SURVEILLANCE-DEVICES-ACT-2007",
+          "title": "SURVEILLANCE DEVICES ACT 2007",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SWIMMING-POOL-SAFETY-ACT-2004",
+          "title": "SWIMMING POOL SAFETY ACT 2004",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/TANAMI-EXPLORATION-AGREEMENT-RATIFICATION-ACT-2004",
+          "title": "TANAMI EXPLORATION AGREEMENT RATIFICATION ACT 2004",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TAXATION-ADMINISTRATION-ACT-2007",
+          "title": "TAXATION ADMINISTRATION ACT 2007",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TEACHER-REGISTRATION-NORTHERN-TERRITORY-ACT-2004",
+          "title": "TEACHER REGISTRATION (NORTHERN TERRITORY) ACT 2004",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TELECOMMUNICATIONS-INTERCEPTION-NORTHERN-TERRITORY-ACT-2001",
+          "title": "TELECOMMUNICATIONS (INTERCEPTION) NORTHERN TERRITORY ACT 2001",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TERMINATION-OF-PREGNANCY-LAW-REFORM-ACT-2017",
+          "title": "TERMINATION OF PREGNANCY LAW REFORM ACT 2017",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TERMINATION-OF-UNITS-PLANS-AND-UNIT-TITLE-SCHEMES-ACT-2014",
+          "title": "TERMINATION OF UNITS PLANS AND UNIT TITLE SCHEMES ACT 2014",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TERRITORY-COORDINATOR-ACT-2025",
+          "title": "TERRITORY COORDINATOR ACT 2025",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TERRITORY-INSURANCE-OFFICE-SALE-ACT-2014",
+          "title": "TERRITORY INSURANCE OFFICE (SALE) ACT 2014",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TERRITORY-PARKS-AND-WILDLIFE-CONSERVATION-ACT-1976",
+          "title": "TERRITORY PARKS AND WILDLIFE CONSERVATION ACT 1976",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TERRORISM-EMERGENCY-POWERS-ACT-2003",
+          "title": "TERRORISM (EMERGENCY POWERS) ACT 2003",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TERRORISM-NORTHERN-TERRITORY-REQUEST-ACT-2003",
+          "title": "TERRORISM (NORTHERN TERRITORY) REQUEST ACT 2003",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/THE-COMMERCIAL-BANK-OF-AUSTRALIA-LIMITED-MERGER-ACT-1982",
+          "title": "THE COMMERCIAL BANK OF AUSTRALIA LIMITED (MERGER) ACT 1982",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/THE-COMMERCIAL-BANKING-COMPANY-OF-SYDNEY-LIMITED-MERGER-ACT-1982",
+          "title": "THE COMMERCIAL BANKING COMPANY OF SYDNEY LIMITED (MERGER) ACT 1982",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TOBACCO-CONTROL-ACT-2002",
+          "title": "TOBACCO CONTROL ACT 2002",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TOTALISATOR-LICENSING-AND-REGULATION-ACT-2000",
+          "title": "TOTALISATOR LICENSING AND REGULATION ACT 2000",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TOURISM-AND-EVENTS-NT-ACT-2012",
+          "title": "TOURISM AND EVENTS NT ACT 2012",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TRAFFIC-ACT-1987",
+          "title": "TRAFFIC ACT 1987",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TRAINING-AND-SKILLS-DEVELOPMENT-ACT-2016",
+          "title": "TRAINING AND SKILLS DEVELOPMENT ACT 2016",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TRANS-TASMAN-MUTUAL-RECOGNITION-ACT-1998",
+          "title": "TRANS-TASMAN MUTUAL RECOGNITION ACT 1998",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TRANSPLANTATION-AND-ANATOMY-ACT-1979",
+          "title": "TRANSPLANTATION AND ANATOMY ACT 1979",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TRANSPORT-OF-DANGEROUS-GOODS-BY-ROAD-AND-RAIL-NATIONAL-UNIFORM-LEGISLATION-ACT-2010",
+          "title": "TRANSPORT OF DANGEROUS GOODS BY ROAD AND RAIL (NATIONAL UNIFORM LEGISLATION) ACT 2010",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TRANSTERRITORY-PIPELINE-AND-BLACKTIP-GAS-PROJECTS-SPECIAL-PROVISIONS-ACT-2005",
+          "title": "TRANS-TERRITORY PIPELINE AND BLACKTIP GAS PROJECTS (SPECIAL PROVISIONS) ACT 2005",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TREATY-COMMISSIONER-ACT-2020",
+          "title": "TREATY COMMISSIONER ACT 2020",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TRESPASS-ACT-2023",
+          "title": "TRESPASS ACT 2023",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TRUSTEE-ACT-1893",
+          "title": "TRUSTEE ACT 1893",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/UNCLAIMED-SUPERANNUATION-BENEFITS-ACT-1998",
+          "title": "UNCLAIMED SUPERANNUATION BENEFITS ACT 1998",
+          "index_letter": "U"
+        },
+        {
+          "publisher_path": "/en/Legislation/UNCOLLECTED-GOODS-ACT-2004",
+          "title": "UNCOLLECTED GOODS ACT 2004",
+          "index_letter": "U"
+        },
+        {
+          "publisher_path": "/en/Legislation/UNIT-TITLE-SCHEMES-ACT-2009",
+          "title": "UNIT TITLE SCHEMES ACT 2009",
+          "index_letter": "U"
+        },
+        {
+          "publisher_path": "/en/Legislation/UNIT-TITLES-ACT-1975",
+          "title": "UNIT TITLES ACT 1975",
+          "index_letter": "U"
+        },
+        {
+          "publisher_path": "/en/Legislation/UNITING-CHURCH-IN-AUSTRALIA-ACT-1977",
+          "title": "UNITING CHURCH IN AUSTRALIA ACT 1977",
+          "index_letter": "U"
+        },
+        {
+          "publisher_path": "/en/Legislation/UTILITIES-COMMISSION-ACT-2000",
+          "title": "UTILITIES COMMISSION ACT 2000",
+          "index_letter": "U"
+        },
+        {
+          "publisher_path": "/en/Legislation/VALIDATION-MINING-TENEMENTS-ACT-1987",
+          "title": "VALIDATION (MINING TENEMENTS) ACT 1987",
+          "index_letter": "V"
+        },
+        {
+          "publisher_path": "/en/Legislation/VALIDATION-NATIVE-TITLE-ACT-1994",
+          "title": "VALIDATION (NATIVE TITLE) ACT 1994",
+          "index_letter": "V"
+        },
+        {
+          "publisher_path": "/en/Legislation/VALUATION-OF-LAND-ACT-1963",
+          "title": "VALUATION OF LAND ACT 1963",
+          "index_letter": "V"
+        },
+        {
+          "publisher_path": "/en/Legislation/VETERINARIANS-ACT-1994",
+          "title": "VETERINARIANS ACT 1994",
+          "index_letter": "V"
+        },
+        {
+          "publisher_path": "/en/Legislation/VEXATIOUS-PROCEEDINGS-ACT-2006",
+          "title": "VEXATIOUS PROCEEDINGS ACT 2006",
+          "index_letter": "V"
+        },
+        {
+          "publisher_path": "/en/Legislation/VICTIMS-OF-CRIME-ASSISTANCE-ACT-2006",
+          "title": "VICTIMS OF CRIME ASSISTANCE ACT 2006",
+          "index_letter": "V"
+        },
+        {
+          "publisher_path": "/en/Legislation/VICTIMS-OF-CRIME-RIGHTS-AND-SERVICES-ACT-2006",
+          "title": "VICTIMS OF CRIME RIGHTS AND SERVICES ACT 2006",
+          "index_letter": "V"
+        },
+        {
+          "publisher_path": "/en/Legislation/VOLATILE-SUBSTANCE-ABUSE-PREVENTION-ACT-2005",
+          "title": "VOLATILE SUBSTANCE ABUSE PREVENTION ACT 2005",
+          "index_letter": "V"
+        },
+        {
+          "publisher_path": "/en/Legislation/WAREHOUSEMENS-LIENS-ACT-1969",
+          "title": "WAREHOUSEMEN'S LIENS ACT 1969",
+          "index_letter": "W"
+        },
+        {
+          "publisher_path": "/en/Legislation/WASTE-MANAGEMENT-AND-POLLUTION-CONTROL-ACT-1998",
+          "title": "WASTE MANAGEMENT AND POLLUTION CONTROL ACT 1998",
+          "index_letter": "W"
+        },
+        {
+          "publisher_path": "/en/Legislation/WATER-ACT-1992",
+          "title": "WATER ACT 1992",
+          "index_letter": "W"
+        },
+        {
+          "publisher_path": "/en/Legislation/WATER-EFFICIENCY-LABELLING-AND-STANDARDS-NATIONAL-UNIFORM-LEGISLATION-ACT-2014",
+          "title": "WATER EFFICIENCY LABELLING AND STANDARDS (NATIONAL UNIFORM LEGISLATION) ACT 2014",
+          "index_letter": "W"
+        },
+        {
+          "publisher_path": "/en/Legislation/WATER-SUPPLY-AND-SEWERAGE-SERVICES-ACT-2000",
+          "title": "WATER SUPPLY AND SEWERAGE SERVICES ACT 2000",
+          "index_letter": "W"
+        },
+        {
+          "publisher_path": "/en/Legislation/WEAPONS-CONTROL-ACT-2001",
+          "title": "WEAPONS CONTROL ACT 2001",
+          "index_letter": "W"
+        },
+        {
+          "publisher_path": "/en/Legislation/WEEDS-MANAGEMENT-ACT-2001",
+          "title": "WEEDS MANAGEMENT ACT 2001",
+          "index_letter": "W"
+        },
+        {
+          "publisher_path": "/en/Legislation/WILLS-ACT-2000",
+          "title": "WILLS ACT 2000",
+          "index_letter": "W"
+        },
+        {
+          "publisher_path": "/en/Legislation/WITNESS-PROTECTION-NORTHERN-TERRITORY-ACT-2002",
+          "title": "WITNESS PROTECTION (NORTHERN TERRITORY) ACT 2002",
+          "index_letter": "W"
+        },
+        {
+          "publisher_path": "/en/Legislation/WORK-HEALTH-ADMINISTRATION-ACT-2011",
+          "title": "WORK HEALTH ADMINISTRATION ACT 2011",
+          "index_letter": "W"
+        },
+        {
+          "publisher_path": "/en/Legislation/WORK-HEALTH-AND-SAFETY-NATIONAL-UNIFORM-LEGISLATION-ACT-2011",
+          "title": "WORK HEALTH AND SAFETY (NATIONAL UNIFORM LEGISLATION) ACT 2011",
+          "index_letter": "W"
+        },
+        {
+          "publisher_path": "/en/Legislation/YOUTH-JUSTICE-ACT-2005",
+          "title": "YOUTH JUSTICE ACT 2005",
+          "index_letter": "Y"
+        }
+      ]
+    },
+    "subordinate_legislation": {
+      "source_url": "https://legislation.nt.gov.au/en/LegislationPortal/Subordinate-Legislation/By-Title?status=inforce",
+      "captures": [
+        {
+          "cache_file": "2026-12-17T225529.520345_0930-subordinate_legislation-1.html",
+          "sha256": "6a66bfd27b40344c1ae95fdcef8364a13b18183355ffa820a7d1876c730d4926",
+          "final_url": "https://legislation.nt.gov.au/en/LegislationPortal/Subordinate-Legislation/By-Title?status=inforce",
+          "record_count": 302
+        },
+        {
+          "cache_file": "2026-12-17T225529.520345_0930-subordinate_legislation-2.html",
+          "sha256": "6a66bfd27b40344c1ae95fdcef8364a13b18183355ffa820a7d1876c730d4926",
+          "final_url": "https://legislation.nt.gov.au/en/LegislationPortal/Subordinate-Legislation/By-Title?status=inforce",
+          "record_count": 302
+        }
+      ],
+      "records": [
+        {
+          "publisher_path": "/en/Legislation/ABSCONDING-DEBTORS-REGULATIONS-1980",
+          "title": "ABSCONDING DEBTORS REGULATIONS 1980",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ADMINISTRATION-AND-PROBATE-REGULATIONS-1983",
+          "title": "ADMINISTRATION AND PROBATE REGULATIONS 1983",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ADMINISTRATIVE-ARRANGEMENTS-ORDER",
+          "title": "ADMINISTRATIVE ARRANGEMENTS ORDER",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ADOPTION-OF-CHILDREN-REGULATIONS-1994",
+          "title": "ADOPTION OF CHILDREN REGULATIONS 1994",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ADVANCE-PERSONAL-PLANNING-REGULATIONS-2014",
+          "title": "ADVANCE PERSONAL PLANNING REGULATIONS 2014",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/AGENTS-LICENSING-REGULATIONS-1979",
+          "title": "AGENTS LICENSING REGULATIONS 1979",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/AGRICULTURAL-AND-VETERINARY-CHEMICALS-CONTROL-OF-USE-REGULATIONS-2005",
+          "title": "AGRICULTURAL AND VETERINARY CHEMICALS (CONTROL OF USE) REGULATIONS 2005",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ALCOHOL-HARM-REDUCTION-REGULATIONS-2017",
+          "title": "ALCOHOL HARM REDUCTION REGULATIONS 2017",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ALICE-SPRINGS-ANIMAL-MANAGEMENT-BYLAWS-2008",
+          "title": "ALICE SPRINGS (ANIMAL MANAGEMENT) BY-LAWS 2008",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ALICE-SPRINGS-AQUATIC-AND-LEISURE-CENTRE-BYLAWS-2011",
+          "title": "ALICE SPRINGS (AQUATIC AND LEISURE CENTRE) BY-LAWS 2011",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ALICE-SPRINGS-COUNCIL-MEETINGS-AND-PROCEDURES-BYLAWS-1987",
+          "title": "ALICE SPRINGS (COUNCIL MEETINGS AND PROCEDURES) BY-LAWS 1987",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ALICE-SPRINGS-MANAGEMENT-OF-PUBLIC-PLACES-BYLAWS-2009",
+          "title": "ALICE SPRINGS (MANAGEMENT OF PUBLIC PLACES) BY-LAWS 2009",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ALICE-SPRINGS-PUBLIC-LIBRARY-BYLAWS-2009",
+          "title": "ALICE SPRINGS (PUBLIC LIBRARY) BY-LAWS 2009",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ALICE-SPRINGS-SHOPPING-TROLLEY-BYLAWS-2008",
+          "title": "ALICE SPRINGS (SHOPPING TROLLEY) BY-LAWS 2008",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ALICE-SPRINGS-WASTE-MANAGEMENT-FACILITY-BYLAWS-2013",
+          "title": "ALICE SPRINGS (WASTE MANAGEMENT FACILITY) BY-LAWS 2013",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ANGURUGU-COMMUNITY-GOVERNMENT-COUNCIL-OFFENSIVE-WEAPONS-BYLAWS-1989",
+          "title": "ANGURUGU COMMUNITY GOVERNMENT COUNCIL (OFFENSIVE WEAPONS) BY-LAWS 1989",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ANGURUGU-COMMUNITY-GOVERNMENT-COUNCIL-WATER-POLLUTION-BYLAWS-1987",
+          "title": "ANGURUGU COMMUNITY GOVERNMENT COUNCIL (WATER POLLUTION) BY-LAWS 1987",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ANIMAL-PROTECTION-REGULATIONS-2022",
+          "title": "ANIMAL PROTECTION REGULATIONS 2022",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ANTIDISCRIMINATION-REGULATIONS-1994",
+          "title": "ANTI-DISCRIMINATION REGULATIONS 1994",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ARCHITECTS-REGULATIONS-2025",
+          "title": "ARCHITECTS REGULATIONS 2025",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ASSEMBLY-MEMBERS-AND-STATUTORY-OFFICERS-REMUNERATION-AND-OTHER-ENTITLEMENTS-REGULATIONS-2009",
+          "title": "ASSEMBLY MEMBERS AND STATUTORY OFFICERS (REMUNERATION AND OTHER ENTITLEMENTS) REGULATIONS 2009",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ASSOCIATIONS-MODEL-CONSTITUTION-REGULATIONS-2004",
+          "title": "ASSOCIATIONS (MODEL CONSTITUTION) REGULATIONS 2004",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/ASSOCIATIONS-REGULATIONS-2004",
+          "title": "ASSOCIATIONS REGULATIONS 2004",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/AUSTRALASIA-RAILWAY-CORPORATION-INVESTMENT-REGULATIONS-2001",
+          "title": "AUSTRALASIA RAILWAY CORPORATION (INVESTMENT) REGULATIONS 2001",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/AUSTRALASIA-RAILWAY-SPECIAL-PROVISIONS-REGULATIONS-2000",
+          "title": "AUSTRALASIA RAILWAY (SPECIAL PROVISIONS) REGULATIONS 2000",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/AUSTRALIAN-CRIME-COMMISSION-NORTHERN-TERRITORY-REGULATIONS-2005",
+          "title": "AUSTRALIAN CRIME COMMISSION (NORTHERN TERRITORY) REGULATIONS 2005",
+          "index_letter": "A"
+        },
+        {
+          "publisher_path": "/en/Legislation/BAIL-REGULATIONS-1983",
+          "title": "BAIL REGULATIONS 1983",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BARRAMUNDI-FISHERY-MANAGEMENT-PLAN-1998",
+          "title": "BARRAMUNDI FISHERY MANAGEMENT PLAN 1998",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BARRANYI-NORTH-ISLAND-LOCAL-MANAGEMENT-COMMITTEE-REGULATIONS-1992",
+          "title": "BARRANYI (NORTH ISLAND) LOCAL MANAGEMENT COMMITTEE REGULATIONS 1992",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BIOLOGICAL-RESOURCES-REGULATIONS-2007",
+          "title": "BIOLOGICAL RESOURCES REGULATIONS 2007",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BIRTHS-DEATHS-AND-MARRIAGES-REGISTRATION-REGULATIONS-1996",
+          "title": "BIRTHS, DEATHS AND MARRIAGES REGISTRATION REGULATIONS 1996",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BORROLOOLA-COMMUNITY-GOVERNMENT-COUNCIL-CONTROL-OF-DOGS-BYLAWS-1992",
+          "title": "BORROLOOLA COMMUNITY GOVERNMENT COUNCIL (CONTROL OF DOGS) BY-LAWS 1992",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BORROLOOLA-COMMUNITY-GOVERNMENT-COUNCIL-GARBAGE-AND-REMOVAL-AND-DESTRUCTION-OF-ANIMALS-BYLAWS-1989",
+          "title": "BORROLOOLA COMMUNITY GOVERNMENT COUNCIL (GARBAGE AND REMOVAL AND DESTRUCTION OF ANIMALS) BY-LAWS 1989",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BORROLOOLA-COMMUNITY-GOVERNMENT-COUNCIL-LITTER-AND-FLAMMABLE-AND-NOXIOUS-WEEDS-C-BYLAWS-1993",
+          "title": "BORROLOOLA COMMUNITY GOVERNMENT COUNCIL (LITTER AND FLAMMABLE AND NOXIOUS WEEDS &C) BY-LAWS 1993",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BUILDING-RBI-AND-FIDELITY-FUND-SCHEMES-REGULATIONS-2012",
+          "title": "BUILDING (RBI AND FIDELITY FUND SCHEMES) REGULATIONS 2012",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BUILDING-REGULATIONS-1993",
+          "title": "BUILDING REGULATIONS 1993",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BUILDING-RESOLUTION-OF-RESIDENTIAL-BUILDING-WORK-DISPUTES-REGULATIONS-2012",
+          "title": "BUILDING (RESOLUTION OF RESIDENTIAL BUILDING WORK DISPUTES) REGULATIONS 2012",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BURIAL-AND-CREMATION-REGULATIONS-2022",
+          "title": "BURIAL AND CREMATION REGULATIONS 2022",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BUSHFIRES-MANAGEMENT-GENERAL-REGULATIONS-2017",
+          "title": "BUSHFIRES MANAGEMENT (GENERAL) REGULATIONS 2017",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BUSHFIRES-MANAGEMENT-VOLUNTEER-BUSHFIRE-BRIGADES-REGULATIONS-2006",
+          "title": "BUSHFIRES MANAGEMENT (VOLUNTEER BUSHFIRE BRIGADES) REGULATIONS 2006",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/BUSINESS-TENANCIES-FAIR-DEALINGS-REGULATIONS-2004",
+          "title": "BUSINESS TENANCIES (FAIR DEALINGS) REGULATIONS 2004",
+          "index_letter": "B"
+        },
+        {
+          "publisher_path": "/en/Legislation/CANCER-REGISTRATION-REGULATIONS-2010",
+          "title": "CANCER (REGISTRATION) REGULATIONS 2010",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CARAVAN-PARKS-REGULATIONS-2012",
+          "title": "CARAVAN PARKS REGULATIONS 2012",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CARE-AND-PROTECTION-OF-CHILDREN-MEDIATION-CONFERENCES-REGULATIONS-2010",
+          "title": "CARE AND PROTECTION OF CHILDREN (MEDIATION CONFERENCES) REGULATIONS 2010",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CARE-AND-PROTECTION-OF-CHILDREN-PLACEMENT-ARRANGEMENT-REGULATIONS-2010",
+          "title": "CARE AND PROTECTION OF CHILDREN (PLACEMENT ARRANGEMENT) REGULATIONS 2010",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CARE-AND-PROTECTION-OF-CHILDREN-SCREENING-REGULATIONS-2010",
+          "title": "CARE AND PROTECTION OF CHILDREN (SCREENING) REGULATIONS 2010",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CHILD-PROTECTION-OFFENDER-REPORTING-AND-REGISTRATION-REGULATIONS-2004",
+          "title": "CHILD PROTECTION (OFFENDER REPORTING AND REGISTRATION) REGULATIONS 2004",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CITY-OF-DARWIN-BY-LAWS-2023",
+          "title": "CITY OF DARWIN BY-LAWS 2023",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CITY-OF-PALMERSTON-ANIMAL-MANAGEMENT-BYLAWS-2024",
+          "title": "CITY OF PALMERSTON (ANIMAL MANAGEMENT) BYLAWS 2024",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CLASSIFICATION-OF-PUBLICATIONS-FILMS-AND-COMPUTER-GAMES-REGULATIONS-1985",
+          "title": "CLASSIFICATION OF PUBLICATIONS, FILMS AND COMPUTER GAMES REGULATIONS 1985",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COBOURG-PENINSULA-ABORIGINAL-LAND-AND-SANCTUARY-ENTRY-AND-CAMPING-BYLAWS-1986",
+          "title": "COBOURG PENINSULA ABORIGINAL LAND AND SANCTUARY (ENTRY AND CAMPING) BY-LAWS 1986",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COBOURG-PENINSULA-ABORIGINAL-LAND-SANCTUARY-AND-MARINE-PARK-REHABILITATION-AREAS-BYLAWS-2001",
+          "title": "COBOURG PENINSULA ABORIGINAL LAND, SANCTUARY AND MARINE PARK (REHABILITATION AREAS) BY-LAWS 2001",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMMERCIAL-AND-PRIVATE-AGENTS-LICENSING-REGULATIONS-2001",
+          "title": "COMMERCIAL AND PRIVATE AGENTS LICENSING REGULATIONS 2001",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMMERCIAL-PASSENGER-ROAD-TRANSPORT-COURTESY-VEHICLES-REGULATIONS-2003",
+          "title": "COMMERCIAL PASSENGER (ROAD) TRANSPORT (COURTESY VEHICLES) REGULATIONS 2003",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMMERCIAL-PASSENGER-ROAD-TRANSPORT-LIMOUSINES-REGULATIONS-2003",
+          "title": "COMMERCIAL PASSENGER (ROAD) TRANSPORT (LIMOUSINES) REGULATIONS 2003",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMMERCIAL-PASSENGER-ROAD-TRANSPORT-MINIBUSES-REGULATIONS-1998",
+          "title": "COMMERCIAL PASSENGER (ROAD) TRANSPORT (MINIBUSES) REGULATIONS 1998",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMMERCIAL-PASSENGER-ROAD-TRANSPORT-MISCELLANEOUS-REGULATIONS-1992",
+          "title": "COMMERCIAL PASSENGER (ROAD) TRANSPORT (MISCELLANEOUS) REGULATIONS 1992",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMMERCIAL-PASSENGER-ROAD-TRANSPORT-PASSENGER-BUSES-REGULATIONS-1992",
+          "title": "COMMERCIAL PASSENGER (ROAD) TRANSPORT (PASSENGER BUSES) REGULATIONS 1992",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMMERCIAL-PASSENGER-ROAD-TRANSPORT-PRIVATE-HIRE-CARS-REGULATIONS-1992",
+          "title": "COMMERCIAL PASSENGER (ROAD) TRANSPORT (PRIVATE HIRE CARS) REGULATIONS 1992",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMMERCIAL-PASSENGER-ROAD-TRANSPORT-RIDESHARING-REGULATIONS-2017",
+          "title": "COMMERCIAL PASSENGER (ROAD) TRANSPORT (RIDESHARING) REGULATIONS 2017",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMMERCIAL-PASSENGER-ROAD-TRANSPORT-SPECIAL-FUNCTION-VEHICLES-REGULATIONS-2003",
+          "title": "COMMERCIAL PASSENGER (ROAD) TRANSPORT (SPECIAL FUNCTION VEHICLES) REGULATIONS 2003",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMMERCIAL-PASSENGER-ROAD-TRANSPORT-TAXIS-REGULATIONS-1992",
+          "title": "COMMERCIAL PASSENGER (ROAD) TRANSPORT (TAXIS) REGULATIONS 1992",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMMERCIAL-PASSENGER-ROAD-TRANSPORT-TOURIST-VEHICLES-REGULATIONS-1992",
+          "title": "COMMERCIAL PASSENGER (ROAD) TRANSPORT (TOURIST VEHICLES) REGULATIONS 1992",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMMUNITY-BASED-SENTENCES-INTERSTATE-TRANSFER-REGULATIONS-2023",
+          "title": "COMMUNITY BASED SENTENCES (INTERSTATE TRANSFER) REGULATIONS 2023",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMMUNITY-JUSTICE-CENTRE-REGULATIONS-2019",
+          "title": "COMMUNITY JUSTICE CENTRE REGULATIONS 2019",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COMPETITION-POLICY-REFORM-NORTHERN-TERRITORY-REGULATIONS-2026",
+          "title": "COMPETITION POLICY REFORM (NORTHERN TERRITORY) REGULATIONS 2026",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CONSTRUCTION-CONTRACTS-SECURITY-OF-PAYMENTS-REGULATIONS-2005",
+          "title": "CONSTRUCTION CONTRACTS (SECURITY OF PAYMENTS) REGULATIONS 2005",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CONSTRUCTION-INDUSTRY-LONG-SERVICE-LEAVE-AND-BENEFITS-DETERMINATIONS-2005",
+          "title": "CONSTRUCTION INDUSTRY LONG SERVICE LEAVE AND BENEFITS DETERMINATIONS 2005",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CONSTRUCTION-INDUSTRY-LONG-SERVICE-LEAVE-AND-BENEFITS-REGULATIONS-2005",
+          "title": "CONSTRUCTION INDUSTRY LONG SERVICE LEAVE AND BENEFITS REGULATIONS 2005",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CONSUMER-AFFAIRS-AND-FAIR-TRADING-FUEL-RETAILERS-REGULATIONS-2017",
+          "title": "CONSUMER AFFAIRS AND FAIR TRADING (FUEL RETAILERS) REGULATIONS 2017",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CONSUMER-AFFAIRS-AND-FAIR-TRADING-INFRINGEMENT-NOTICE-OFFENCES-REGULATIONS-2012",
+          "title": "CONSUMER AFFAIRS AND FAIR TRADING (INFRINGEMENT NOTICE OFFENCES) REGULATIONS 2012",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CONSUMER-AFFAIRS-AND-FAIR-TRADING-MOTOR-VEHICLE-DEALERS-REGULATIONS-1992",
+          "title": "CONSUMER AFFAIRS AND FAIR TRADING (MOTOR VEHICLE DEALERS) REGULATIONS 1992",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CONSUMER-AFFAIRS-AND-FAIR-TRADING-PAWNBROKERS-AND-SECONDHAND-DEALERS-REGULATIONS-1998",
+          "title": "CONSUMER AFFAIRS AND FAIR TRADING (PAWNBROKERS AND SECOND-HAND DEALERS) REGULATIONS 1998",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CONSUMER-AFFAIRS-AND-FAIR-TRADING-TRADING-STAMPS-REGULATIONS-2002",
+          "title": "CONSUMER AFFAIRS AND FAIR TRADING (TRADING STAMPS) REGULATIONS 2002",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CONTROL-OF-ROADS-INFRINGEMENT-NOTICE-REGULATIONS-2011",
+          "title": "CONTROL OF ROADS (INFRINGEMENT NOTICE) REGULATIONS 2011",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COOMALIE-COMMUNITY-GOVERNMENT-BYLAWS-1998",
+          "title": "COOMALIE COMMUNITY GOVERNMENT BY-LAWS 1998",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COOMALIE-DOG-MANAGEMENT-BYLAWS-2002",
+          "title": "COOMALIE (DOG MANAGEMENT) BY-LAWS 2002",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COOPERATIVES-NATIONAL-UNIFORM-LEGISLATION-REGULATIONS-2015",
+          "title": "CO-OPERATIVES (NATIONAL UNIFORM LEGISLATION) REGULATIONS 2015",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CORONERS-REGULATIONS-1994",
+          "title": "CORONERS REGULATIONS 1994",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CORPORATIONS-LAW-RULES-2000",
+          "title": "CORPORATIONS LAW RULES 2000",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CORRECTIONAL-SERVICES-REGULATIONS-2014",
+          "title": "CORRECTIONAL SERVICES REGULATIONS 2014",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/COURT-SECURITY-REGULATIONS-1998",
+          "title": "COURT SECURITY REGULATIONS 1998",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CRIMINAL-INVESTIGATION-EXTRATERRITORIAL-OFFENCES-REGULATIONS-1987",
+          "title": "CRIMINAL INVESTIGATION (EXTRA-TERRITORIAL OFFENCES) REGULATIONS 1987",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CRIMINAL-PROPERTY-FORFEITURE-REGULATIONS-2003",
+          "title": "CRIMINAL PROPERTY FORFEITURE REGULATIONS 2003",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CRIMINAL-RECORDS-SPENT-CONVICTIONS-REGULATIONS-1993",
+          "title": "CRIMINAL RECORDS (SPENT CONVICTIONS) REGULATIONS 1993",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CROSSBORDER-JUSTICE-REGULATIONS-2009",
+          "title": "CROSS-BORDER JUSTICE REGULATIONS 2009",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CROWN-LANDS-RECREATION-RESERVE-REGULATIONS-1938",
+          "title": "CROWN LANDS (RECREATION RESERVE) REGULATIONS 1938",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CROWN-LANDS-REGULATIONS-1992",
+          "title": "CROWN LANDS REGULATIONS 1992",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CROWN-PROCEEDINGS-REGULATIONS-1993",
+          "title": "CROWN PROCEEDINGS REGULATIONS 1993",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/CULLEN-BAY-MARINA-REGULATIONS-1993",
+          "title": "CULLEN BAY MARINA REGULATIONS 1993",
+          "index_letter": "C"
+        },
+        {
+          "publisher_path": "/en/Legislation/DANGEROUS-GOODS-REGULATIONS-1985",
+          "title": "DANGEROUS GOODS REGULATIONS 1985",
+          "index_letter": "D"
+        },
+        {
+          "publisher_path": "/en/Legislation/DARWIN-WATERFRONT-CORPORATION-BYLAWS-2010",
+          "title": "DARWIN WATERFRONT CORPORATION BY-LAWS 2010",
+          "index_letter": "D"
+        },
+        {
+          "publisher_path": "/en/Legislation/DARWIN-WATERFRONT-CORPORATION-REGULATIONS-2009",
+          "title": "DARWIN WATERFRONT CORPORATION REGULATIONS 2009",
+          "index_letter": "D"
+        },
+        {
+          "publisher_path": "/en/Legislation/DESERT-KNOWLEDGE-AUSTRALIA-REGULATIONS-2004",
+          "title": "DESERT KNOWLEDGE AUSTRALIA REGULATIONS 2004",
+          "index_letter": "D"
+        },
+        {
+          "publisher_path": "/en/Legislation/DJUKBINJ-NATIONAL-PARK-LOCAL-MANAGEMENT-COMMITTEE-DJUKBINJ-BOARD-REGULATIONS-1997",
+          "title": "DJUKBINJ NATIONAL PARK LOCAL MANAGEMENT COMMITTEE (DJUKBINJ BOARD) REGULATIONS 1997",
+          "index_letter": "D"
+        },
+        {
+          "publisher_path": "/en/Legislation/DOCTORS-GULLY-AQUATIC-LIFE-RESERVE-MANAGEMENT-PLAN-1993",
+          "title": "DOCTORS GULLY AQUATIC LIFE RESERVE MANAGEMENT PLAN 1993",
+          "index_letter": "D"
+        },
+        {
+          "publisher_path": "/en/Legislation/DOMESTIC-AND-FAMILY-VIOLENCE-REGULATIONS-2008",
+          "title": "DOMESTIC AND FAMILY VIOLENCE REGULATIONS 2008",
+          "index_letter": "D"
+        },
+        {
+          "publisher_path": "/en/Legislation/EAST-POINT-AQUATIC-LIFE-RESERVE-MANAGEMENT-PLAN-1993",
+          "title": "EAST POINT AQUATIC LIFE RESERVE MANAGEMENT PLAN 1993",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/EDUCATION-AND-CARE-SERVICES-NATIONAL-UNIFORM-LEGISLATION-INFRINGEMENT-NOTICE-REGULATIONS-2019",
+          "title": "EDUCATION AND CARE SERVICES (NATIONAL UNIFORM LEGISLATION) (INFRINGEMENT NOTICE) REGULATIONS 2019",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/EDUCATION-REGULATIONS-2015",
+          "title": "EDUCATION REGULATIONS 2015",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/ELECTORAL-REGULATIONS-2004",
+          "title": "ELECTORAL REGULATIONS 2004",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/ELECTRICAL-SAFETY-REGULATIONS-2024",
+          "title": "ELECTRICAL SAFETY REGULATIONS 2024",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/ELECTRICITY-REFORM-ADMINISTRATION-REGULATIONS-2000",
+          "title": "ELECTRICITY REFORM (ADMINISTRATION) REGULATIONS 2000",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/ELECTRICITY-REFORM-SYSTEM-CONTROL-AND-MARKET-OPERATOR-FUNCTIONS-CODE-REGULATIONS-2015",
+          "title": "ELECTRICITY REFORM (SYSTEM CONTROL AND MARKET OPERATOR FUNCTIONS CODE) REGULATIONS 2015",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/ELECTRONIC-TRANSACTIONS-NORTHERN-TERRITORY-REGULATIONS-2001",
+          "title": "ELECTRONIC TRANSACTIONS (NORTHERN TERRITORY) REGULATIONS 2001",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/ENVIRONMENT-PROTECTION-BEVERAGE-CONTAINERS-AND-PLASTIC-BAGS-REGULATIONS-2011",
+          "title": "ENVIRONMENT PROTECTION (BEVERAGE CONTAINERS AND PLASTIC BAGS) REGULATIONS 2011",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/ENVIRONMENT-PROTECTION-REGULATIONS-2020",
+          "title": "ENVIRONMENT PROTECTION REGULATIONS 2020",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/ENVIRONMENTAL-OFFENCES-AND-PENALTIES-REGULATIONS-2011",
+          "title": "ENVIRONMENTAL OFFENCES AND PENALTIES REGULATIONS 2011",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/EVIDENCE-NATIONAL-UNIFORM-LEGISLATION-REGULATIONS-2012",
+          "title": "EVIDENCE (NATIONAL UNIFORM LEGISLATION) REGULATIONS 2012",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/EVIDENCE-REGULATIONS-2012",
+          "title": "EVIDENCE REGULATIONS 2012",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/Essential-Goods-and-Services-Regulations-2026",
+          "title": "ESSENTIAL GOODS AND SERVICES REGULATIONS 2026",
+          "index_letter": "E"
+        },
+        {
+          "publisher_path": "/en/Legislation/FINANCIAL-MANAGEMENT-REGULATIONS-1995",
+          "title": "FINANCIAL MANAGEMENT REGULATIONS 1995",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/FINES-AND-PENALTIES-RECOVERY-REGULATIONS-2001",
+          "title": "FINES AND PENALTIES (RECOVERY) REGULATIONS 2001",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/FIRE-AND-EMERGENCY-REGULATIONS-1996",
+          "title": "FIRE AND EMERGENCY REGULATIONS 1996",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/FIREARMS-REGULATIONS-1997",
+          "title": "FIREARMS REGULATIONS 1997",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/FIRST-HOME-OWNER-GRANT-REGULATIONS-2000",
+          "title": "FIRST HOME OWNER GRANT REGULATIONS 2000",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/FISHERIES-REGULATIONS-1992",
+          "title": "FISHERIES REGULATIONS 1992",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/FOOD-REGULATIONS-2014",
+          "title": "FOOD REGULATIONS 2014",
+          "index_letter": "F"
+        },
+        {
+          "publisher_path": "/en/Legislation/GAMING-CONTROL-COMMUNITY-GAMING-REGULATIONS-2006",
+          "title": "GAMING CONTROL (COMMUNITY GAMING) REGULATIONS 2006",
+          "index_letter": "G"
+        },
+        {
+          "publisher_path": "/en/Legislation/GAMING-CONTROL-GAMING-MACHINES-REGULATIONS-1995",
+          "title": "GAMING CONTROL (GAMING MACHINES) REGULATIONS 1995",
+          "index_letter": "G"
+        },
+        {
+          "publisher_path": "/en/Legislation/GAMING-CONTROL-INTERNET-GAMING-REGULATIONS-1998",
+          "title": "GAMING CONTROL (INTERNET GAMING) REGULATIONS 1998",
+          "index_letter": "G"
+        },
+        {
+          "publisher_path": "/en/Legislation/GAMING-CONTROL-LICENSING-REGULATIONS-1995",
+          "title": "GAMING CONTROL (LICENSING) REGULATIONS 1995",
+          "index_letter": "G"
+        },
+        {
+          "publisher_path": "/en/Legislation/GAMING-CONTROL-REVIEWABLE-DECISIONS-REGULATIONS-2014",
+          "title": "GAMING CONTROL (REVIEWABLE DECISIONS) REGULATIONS 2014",
+          "index_letter": "G"
+        },
+        {
+          "publisher_path": "/en/Legislation/GAMING-CONTROL-TAXES-AND-LEVIES-REGULATIONS-2015",
+          "title": "GAMING CONTROL (TAXES AND LEVIES) REGULATIONS 2015",
+          "index_letter": "G"
+        },
+        {
+          "publisher_path": "/en/Legislation/GAMING-MACHINE-REGULATIONS-1995",
+          "title": "GAMING MACHINE REGULATIONS 1995",
+          "index_letter": "G"
+        },
+        {
+          "publisher_path": "/en/Legislation/GAMING-MACHINE-RULES-2001",
+          "title": "GAMING MACHINE RULES 2001",
+          "index_letter": "G"
+        },
+        {
+          "publisher_path": "/en/Legislation/GEOTHERMAL-ENERGY-REGULATIONS-2009",
+          "title": "GEOTHERMAL ENERGY REGULATIONS 2009",
+          "index_letter": "G"
+        },
+        {
+          "publisher_path": "/en/Legislation/GOVERNMENT-OWNED-CORPORATIONS-POWER--WATER-CORPORATION-ELECTRICITY-BUSINESSES-RESTRUCTURE-REGS-2014",
+          "title": "GOVERNMENT OWNED CORPORATIONS (POWER WATER CORPORATION ELECTRICITY BUSINESSES RESTRUCTURE) REGS 2014",
+          "index_letter": "G"
+        },
+        {
+          "publisher_path": "/en/Legislation/GOVERNMENT-OWNED-CORPORATIONS-POWER-CORPORATIONS-RESTRUCTURE-REGULATIONS-2015",
+          "title": "GOVERNMENT OWNED CORPORATIONS (POWER CORPORATIONS RESTRUCTURE) REGULATIONS 2015",
+          "index_letter": "G"
+        },
+        {
+          "publisher_path": "/en/Legislation/GUARDIANSHIP-OF-ADULTS-REGULATIONS-2016",
+          "title": "GUARDIANSHIP OF ADULTS REGULATIONS 2016",
+          "index_letter": "G"
+        },
+        {
+          "publisher_path": "/en/Legislation/HEALTH-AND-COMMUNITY-SERVICES-COMPLAINTS-REGULATIONS1998",
+          "title": "HEALTH AND COMMUNITY SERVICES COMPLAINTS REGULATIONS 1998",
+          "index_letter": "H"
+        },
+        {
+          "publisher_path": "/en/Legislation/HEMP-INDUSTRY-REGULATIONS-2020",
+          "title": "HEMP INDUSTRY REGULATIONS 2020",
+          "index_letter": "H"
+        },
+        {
+          "publisher_path": "/en/Legislation/HERITAGE-REGULATIONS-2012",
+          "title": "HERITAGE REGULATIONS 2012",
+          "index_letter": "H"
+        },
+        {
+          "publisher_path": "/en/Legislation/HIGHER-EDUCATION-REGULATIONS-2006",
+          "title": "HIGHER EDUCATION REGULATIONS 2006",
+          "index_letter": "H"
+        },
+        {
+          "publisher_path": "/en/Legislation/HOUSING-REGULATIONS-1983",
+          "title": "HOUSING REGULATIONS 1983",
+          "index_letter": "H"
+        },
+        {
+          "publisher_path": "/en/Legislation/INFORMATION-REGULATIONS-2003",
+          "title": "INFORMATION REGULATIONS 2003",
+          "index_letter": "I"
+        },
+        {
+          "publisher_path": "/en/Legislation/INQUIRIES-WITNESSES-EXPENSES-REGULATIONS-1967",
+          "title": "INQUIRIES (WITNESSES' EXPENSES) REGULATIONS 1967",
+          "index_letter": "I"
+        },
+        {
+          "publisher_path": "/en/Legislation/JURIES-REGULATIONS-1983",
+          "title": "JURIES REGULATIONS 1983",
+          "index_letter": "J"
+        },
+        {
+          "publisher_path": "/en/Legislation/KATHERINE-TOWN-COUNCIL-BYLAWS-1998",
+          "title": "KATHERINE TOWN COUNCIL BY-LAWS 1998",
+          "index_letter": "K"
+        },
+        {
+          "publisher_path": "/en/Legislation/KAVA-MANAGEMENT-REGULATIONS-1998",
+          "title": "KAVA MANAGEMENT REGULATIONS 1998",
+          "index_letter": "K"
+        },
+        {
+          "publisher_path": "/en/Legislation/KEEP-RIVER-NATIONAL-PARK-LOCAL-MANAGEMENT-COMMITTEE-REGULATIONS-1992",
+          "title": "KEEP RIVER NATIONAL PARK LOCAL MANAGEMENT COMMITTEE REGULATIONS 1992",
+          "index_letter": "K"
+        },
+        {
+          "publisher_path": "/en/Legislation/KENBI-LAND-TRUST-REGULATIONS-2023",
+          "title": "KENBI LAND TRUST REGULATIONS 2023",
+          "index_letter": "K"
+        },
+        {
+          "publisher_path": "/en/Legislation/LAND-TITLE-REGULATIONS-2000",
+          "title": "LAND TITLE REGULATIONS 2000",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LEGACY-MINES-REMEDIATION-REGULATIONS-2024",
+          "title": "LEGACY MINES REMEDIATION REGULATIONS 2024",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LEGAL-AID-REGULATIONS-1990",
+          "title": "LEGAL AID REGULATIONS 1990",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LEGAL-PRACTITIONERS-DISCIPLINARY-TRIBUNAL-RULES-2011",
+          "title": "LEGAL PRACTITIONERS DISCIPLINARY TRIBUNAL RULES 2011",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LEGAL-PROFESSION-ADMISSION-RULES-2007",
+          "title": "LEGAL PROFESSION ADMISSION RULES 2007",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LEGAL-PROFESSION-REGULATIONS-2007",
+          "title": "LEGAL PROFESSION REGULATIONS 2007",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LIQUOR-REGULATIONS-2019",
+          "title": "LIQUOR REGULATIONS 2019",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LITCHFIELD-COUNCIL-DOG-MANAGEMENT-BY-LAWS-2017",
+          "title": "LITCHFIELD COUNCIL (DOG MANAGEMENT) BY-LAWS 2017",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LIVESTOCK-REGULATIONS-2009",
+          "title": "LIVESTOCK REGULATIONS 2009",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LOCAL-COURT-ADOPTION-OF-CHILDREN-RULES-1994",
+          "title": "LOCAL COURT (ADOPTION OF CHILDREN) RULES 1994",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LOCAL-COURT-CIVIL-JURISDICTION-RULES-1998",
+          "title": "LOCAL COURT (CIVIL JURISDICTION) RULES 1998",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LOCAL-COURT-CRIMINAL-PROCEDURE-REGULATIONS-2016",
+          "title": "LOCAL COURT (CRIMINAL PROCEDURE) REGULATIONS 2016",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LOCAL-COURT-GENERAL-RULES-2016",
+          "title": "LOCAL COURT (GENERAL) RULES 2016",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LOCAL-COURT-REGULATIONS-2016",
+          "title": "LOCAL COURT REGULATIONS 2016",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LOCAL-COURT-SURROGACY-RULES-2022",
+          "title": "LOCAL COURT (SURROGACY) RULES 2022",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LOCAL-GOVERNMENT-ELECTORAL-REGULATIONS-2021",
+          "title": "LOCAL GOVERNMENT (ELECTORAL) REGULATIONS 2021",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/LOCAL-GOVERNMENT-GENERAL-REGULATIONS-2021",
+          "title": "LOCAL GOVERNMENT (GENERAL) REGULATIONS 2021",
+          "index_letter": "L"
+        },
+        {
+          "publisher_path": "/en/Legislation/MAJOR-CRICKET-EVENTS-REGULATIONS-2003",
+          "title": "MAJOR CRICKET EVENTS REGULATIONS 2003",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MARINE-AIRCUSHIONED-VEHICLES-REGULATIONS-1994",
+          "title": "MARINE (AIR-CUSHIONED VEHICLES) REGULATIONS 1994",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MARINE-GENERAL-REGULATIONS-2013",
+          "title": "MARINE (GENERAL) REGULATIONS 2013",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MARINE-PASSENGER-REGULATIONS-1982",
+          "title": "MARINE (PASSENGER) REGULATIONS 1982",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MARINE-POLLUTION-REGULATIONS-2003",
+          "title": "MARINE POLLUTION REGULATIONS 2003",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MARINE-PREVENTION-OF-COLLISION-REGULATIONS-1982",
+          "title": "MARINE (PREVENTION OF COLLISION) REGULATIONS 1982",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MARINE-SHELTERED-WATERS-REGULATIONS-1986",
+          "title": "MARINE (SHELTERED WATERS) REGULATIONS 1986",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MATARANKA-COMMUNITY-GOVERNMENT-COUNCIL-CONTROL-OF-DOGS-BYLAWS-1992",
+          "title": "MATARANKA COMMUNITY GOVERNMENT COUNCIL (CONTROL OF DOGS) BY-LAWS 1992",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MATARANKA-COMMUNITY-GOVERNMENT-COUNCIL-LITTER--BYLAWS-1987",
+          "title": "MATARANKA COMMUNITY GOVERNMENT COUNCIL (LITTER) BY-LAWS 1987",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MEAT-INDUSTRIES-REGULATIONS-1997",
+          "title": "MEAT INDUSTRIES REGULATIONS 1997",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MEDICAL-SERVICES-TRAFFIC-PARKING-AND-GENERAL-CONDUCT-BY-LAWS-2017",
+          "title": "MEDICAL SERVICES (TRAFFIC, PARKING AND GENERAL CONDUCT) BY-LAWS 2017",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MEDICINES-POISONS-AND-THERAPEUTIC-GOODS-REGULATIONS-2014",
+          "title": "MEDICINES, POISONS AND THERAPEUTIC GOODS REGULATIONS 2014",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MENTAL-HEALTH-AND-RELATED-SERVICES-REGULATIONS-2009",
+          "title": "MENTAL HEALTH AND RELATED SERVICES REGULATIONS 2009",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MENZIES-SCHOOL-OF-HEALTH-RESEARCH-RULES-2005",
+          "title": "MENZIES SCHOOL OF HEALTH RESEARCH RULES 2005",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MINERAL-TITLES-REGULATIONS-2011",
+          "title": "MINERAL TITLES REGULATIONS 2011",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MISUSE-OF-DRUGS-REGULATIONS-1990",
+          "title": "MISUSE OF DRUGS REGULATIONS 1990",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MOTOR-ACCIDENTS-COMPENSATION-APPEAL-TRIBUNAL-RULES-1986",
+          "title": "MOTOR ACCIDENTS (COMPENSATION) APPEAL TRIBUNAL RULES 1986",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MOTOR-ACCIDENTS-COMPENSATION-REGULATIONS-1984",
+          "title": "MOTOR ACCIDENTS (COMPENSATION) REGULATIONS 1984",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MOTOR-VEHICLE-HIRE-CAR-REGULATIONS-1985",
+          "title": "MOTOR VEHICLE (HIRE CAR) REGULATIONS 1985",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MOTOR-VEHICLES-FEES-AND-CHARGES-REGULATIONS-2008",
+          "title": "MOTOR VEHICLES (FEES AND CHARGES) REGULATIONS 2008",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MOTOR-VEHICLES-REGULATIONS-1977",
+          "title": "MOTOR VEHICLES REGULATIONS 1977",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MOTOR-VEHICLES-STANDARDS-REGULATIONS--AUSTRALIAN-VEHICLE-STANDARDS-RULES",
+          "title": "MOTOR VEHICLES (STANDARDS) REGULATIONS 2003, SCHEDULE 6 - AUSTRALIAN VEHICLE STANDARDS RULES",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MOTOR-VEHICLES-STANDARDS-REGULATIONS-2003",
+          "title": "MOTOR VEHICLES (STANDARDS) REGULATIONS 2003",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MUD-CRAB-FISHERY-MANAGEMENT-PLAN-2006",
+          "title": "MUD CRAB FISHERY MANAGEMENT PLAN 2006",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/MUSEUM-AND-ART-GALLERY-OF-THE-NORTHERN-TERRITORY-REGULATIONS-2014",
+          "title": "MUSEUM AND ART GALLERY OF THE NORTHERN TERRITORY REGULATIONS 2014",
+          "index_letter": "M"
+        },
+        {
+          "publisher_path": "/en/Legislation/NATIONAL-DISABILITY-INSURANCE-SCHEME-WORKER-CLEARANCE-REGULATIONS-2021",
+          "title": "NATIONAL DISABILITY INSURANCE SCHEME (WORKER CLEARANCE) REGULATIONS 2021",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NATIONAL-ELECTRICITY-NORTHERN-TERRITORY-NATIONAL-UNIFORM-LEGISLATION-MODIFICATION-REGULATIONS-2016",
+          "title": "NATIONAL ELECTRICITY (NORTHERN TERRITORY) (NATIONAL UNIFORM LEGISLATION) (MODIFICATION) REGULATIONS 2016",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NHULUNBUY-ANIMAL-CONTROL-BYLAWS-1998",
+          "title": "NHULUNBUY (ANIMAL CONTROL) BY-LAWS 1998",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NORTHERN-TERRITORY-ABORIGINAL-SACRED-SITES-REGULATIONS-2004",
+          "title": "NORTHERN TERRITORY ABORIGINAL SACRED SITES REGULATIONS 2004",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NORTHERN-TERRITORY-CIVIL-AND-ADMINISTRATIVE-TRIBUNAL-REGULATIONS-2014",
+          "title": "NORTHERN TERRITORY CIVIL AND ADMINISTRATIVE TRIBUNAL REGULATIONS 2014",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NORTHERN-TERRITORY-CIVIL-AND-ADMINISTRATIVE-TRIBUNAL-RULES-2016",
+          "title": "NORTHERN TERRITORY CIVIL AND ADMINISTRATIVE TRIBUNAL RULES 2016",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NORTHERN-TERRITORY-GOVERNMENT-AND-PUBLIC-AUTHORITIES-SUPERANNUATION-SCHEME-RULES-1986",
+          "title": "NORTHERN TERRITORY GOVERNMENT AND PUBLIC AUTHORITIES' SUPERANNUATION SCHEME RULES 1986",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NORTHERN-TERRITORY-RATES-REGULATIONS-1971",
+          "title": "NORTHERN TERRITORY RATES REGULATIONS 1971",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NORTHERN-TERRITORY-TREASURY-CORPORATION-INSCRIBED-STOCK-REGULATIONS-1998",
+          "title": "NORTHERN TERRITORY TREASURY CORPORATION INSCRIBED STOCK REGULATIONS 1998",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NUCLEAR-WASTE-TRANSPORT-STORAGE-AND-DISPOSAL-PROHIBITION-REGULATIONS-2019",
+          "title": "NUCLEAR WASTE TRANSPORT, STORAGE AND DISPOSAL (PROHIBITION) REGULATIONS 2019",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/NUDITY-REGULATIONS-1976",
+          "title": "NUDITY REGULATIONS 1976",
+          "index_letter": "N"
+        },
+        {
+          "publisher_path": "/en/Legislation/OMBUDSMAN-REGULATIONS-2009",
+          "title": "OMBUDSMAN REGULATIONS 2009",
+          "index_letter": "O"
+        },
+        {
+          "publisher_path": "/en/Legislation/PALMERSTON-CHARGES-BYLAWS-1994",
+          "title": "PALMERSTON (CHARGES) BY-LAWS 1994",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PALMERSTON-PROCEDURES-FOR-MEETINGS-BYLAWS-2003",
+          "title": "PALMERSTON (PROCEDURES FOR MEETINGS) BY-LAWS 2003",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PALMERSTON-PUBLIC-PLACES-BYLAWS-2001",
+          "title": "PALMERSTON (PUBLIC PLACES) BY-LAWS 2001",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PALMERSTON-SIGNS-HOARDINGS-AND-ADVERTISING-BYLAWS-1999",
+          "title": "PALMERSTON (SIGNS, HOARDINGS AND ADVERTISING) BY-LAWS 1999",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PARKS-AND-RESERVES-FRAMEWORK-FOR-THE-FUTURE-REGULATIONS-2005",
+          "title": "PARKS AND RESERVES (FRAMEWORK FOR THE FUTURE) REGULATIONS 2005",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PASTORAL-LAND-REGULATIONS-1992",
+          "title": "PASTORAL LAND REGULATIONS 1992",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PEARL-OYSTER-CULTURE-INDUSTRY-MANAGEMENT-PLAN-1998",
+          "title": "PEARL OYSTER CULTURE INDUSTRY MANAGEMENT PLAN 1998",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PENALTY-UNITS-REGULATIONS-2010",
+          "title": "PENALTY UNITS REGULATIONS 2010",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PERSONAL-INJURIES-LIABILITIES-AND-DAMAGES-REGULATIONS-2003",
+          "title": "PERSONAL INJURIES (LIABILITIES AND DAMAGES) REGULATIONS 2003",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PETROLEUM-AND-PIPELINLES-SUBMERGED-LANDS-REGULATIONS-1987",
+          "title": "PETROLEUM AND PIPELINES (SUBMERGED LANDS) REGULATIONS 1987",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PETROLEUM-ENVIRONMENT-REGULATIONS-2016",
+          "title": "PETROLEUM (ENVIRONMENT) REGULATIONS 2016",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PETROLEUM-REGULATIONS-2020",
+          "title": "PETROLEUM REGULATIONS 2020",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PIPELINES-REGULATIONS-2001",
+          "title": "PIPELINES REGULATIONS 2001",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PLANNING-REGULATIONS-2000",
+          "title": "PLANNING REGULATIONS 2000",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PLANT-HEALTH-FEES-REGULATIONS-2012",
+          "title": "PLANT HEALTH (FEES) REGULATIONS 2012",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PLANT-HEALTH-REGULATIONS-2011",
+          "title": "PLANT HEALTH REGULATIONS 2011",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PLUMBERS-AND-DRAINERS-LICENSING-REGULATIONS-1983",
+          "title": "PLUMBERS AND DRAINERS LICENSING REGULATIONS 1983",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/POLICE-ADMINISTRATION-FEES-REGULATIONS-1985",
+          "title": "POLICE ADMINISTRATION (FEES) REGULATIONS 1985",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/POLICE-ADMINISTRATION-REGULATIONS-1994",
+          "title": "POLICE ADMINISTRATION REGULATIONS 1994",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/POLICE-SPECIAL-INVESTIGATIVE-AND-OTHER-POWERS-REGULATIONS-2016",
+          "title": "POLICE (SPECIAL INVESTIGATIVE AND OTHER POWERS) REGULATIONS 2016",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PORTS-MANAGEMENT-REGULATIONS-2015",
+          "title": "PORTS MANAGEMENT REGULATIONS 2015",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/POUNDS-REGULATIONS-2001",
+          "title": "POUNDS REGULATIONS 2001",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/POWERS-OF-ATTORNEY-REGULATIONS-1982",
+          "title": "POWERS OF ATTORNEY REGULATIONS 1982",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PRICE-EXPLOITATION-PREVENTION-REGULATIONS-2026",
+          "title": "PRICE EXPLOITATION PREVENTION REGULATIONS 2026",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PRISONERS-INTERSTATE-TRANSFER-REGULATIONS-1984",
+          "title": "PRISONERS (INTERSTATE TRANSFER) REGULATIONS 1984",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PRIVATE-SECURITY-CROWD-CONTROLLERS-REGULATIONS-1996",
+          "title": "PRIVATE SECURITY (CROWD CONTROLLERS) REGULATIONS 1996",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PRIVATE-SECURITY-MISCELLANEOUS-MATTERS-REGULATIONS-2006",
+          "title": "PRIVATE SECURITY (MISCELLANEOUS MATTERS) REGULATIONS 2006",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PRIVATE-SECURITY-SECURITY-FIRMS-REGULATIONS-1998",
+          "title": "PRIVATE SECURITY (SECURITY FIRMS) REGULATIONS 1998",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PRIVATE-SECURITY-SECURITY-OFFICERS-REGULATIONS-1998",
+          "title": "PRIVATE SECURITY (SECURITY OFFICERS) REGULATIONS 1998",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PROCUREMENT-REGULATIONS-1995",
+          "title": "PROCUREMENT REGULATIONS 1995",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PROFESSIONAL-STANDARDS-REGULATIONS-2007",
+          "title": "PROFESSIONAL STANDARDS REGULATIONS 2007",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PUBLIC-AND-ENVIRONMENTAL-HEALTH-REGULATIONS-2014",
+          "title": "PUBLIC AND ENVIRONMENTAL HEALTH REGULATIONS 2014",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PUBLIC-INFORMATION-REGULATIONS-2017",
+          "title": "PUBLIC INFORMATION REGULATIONS 2017",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PUBLIC-SECTOR-EMPLOYMENT-AND-MANAGEMENT-REGULATIONS-2011",
+          "title": "PUBLIC SECTOR EMPLOYMENT AND MANAGEMENT REGULATIONS 2011",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PUBLIC-TRANSPORT-PASSENGER-SAFETY-REGULATIONS-2008",
+          "title": "PUBLIC TRANSPORT (PASSENGER SAFETY) REGULATIONS 2008",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/PUBLIC-TRUSTEE-REGULATIONS-1979",
+          "title": "PUBLIC TRUSTEE REGULATIONS 1979",
+          "index_letter": "P"
+        },
+        {
+          "publisher_path": "/en/Legislation/RACING-AND-WAGERING-REGULATIONS-2024",
+          "title": "RACING AND WAGERING REGULATIONS 2024",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/RADIATION-PROTECTION-REGULATIONS-2007",
+          "title": "RADIATION PROTECTION REGULATIONS 2007",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/RADIOACTIVE-ORES-AND-CONCENTRATES-PACKAGING-AND-TRANSPORT-REGULATIONS-1980",
+          "title": "RADIOACTIVE ORES AND CONCENTRATES (PACKAGING AND TRANSPORT) REGULATIONS 1980",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/RAIL-SAFETY-NATIONAL-UNIFORM-LEGISLATION-REGULATIONS-2013",
+          "title": "RAIL SAFETY (NATIONAL UNIFORM LEGISLATION) REGULATIONS 2013",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/REAL-PROPERTY-UNIT-TITLES-REGULATIONS-1987",
+          "title": "REAL PROPERTY (UNIT TITLES) REGULATIONS 1987",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/REFERENDUMS-REGULATIONS-1998",
+          "title": "REFERENDUMS REGULATIONS 1998",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/REGISTRATION-REGULATIONS-2009",
+          "title": "REGISTRATION REGULATIONS 2009",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/RESIDENTIAL-TENANCIES-REGULATIONS-2000",
+          "title": "RESIDENTIAL TENANCIES REGULATIONS 2000",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/RETIREMENT-VILLAGES-REGULATIONS-1995",
+          "title": "RETIREMENT VILLAGES REGULATIONS 1995",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/RETURN-TO-WORK-REGULATIONS-1986",
+          "title": "RETURN TO WORK REGULATIONS 1986",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/RIGHTS-OF-THE-TERMINALLY-ILL-REGULATIONS-1996",
+          "title": "RIGHTS OF THE TERMINALLY ILL REGULATIONS 1996",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/RULES-OF-THE-NATIONAL-TRUST-OF-AUSTRALIA-NORTHERN-TERRITORY-2004",
+          "title": "RULES OF THE NATIONAL TRUST OF AUSTRALIA (NORTHERN TERRITORY) 2004",
+          "index_letter": "R"
+        },
+        {
+          "publisher_path": "/en/Legislation/SENTENCING-REGULATIONS-1996",
+          "title": "SENTENCING REGULATIONS 1996",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SERIOUS-CRIME-CONTROL-REGULATIONS-2011",
+          "title": "SERIOUS CRIME CONTROL REGULATIONS 2011",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SEX-INDUSTRY-REGULATIONS-2020",
+          "title": "SEX INDUSTRY REGULATIONS 2020",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SHERIFF-REGULATIONS-1967",
+          "title": "SHERIFF REGULATIONS 1967",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SOCCER-FOOTBALL-POOLS-REGULATIONS-1985",
+          "title": "SOCCER FOOTBALL POOLS REGULATIONS 1985",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SPANISH-MACKEREL-FISHERY-MANAGEMENT-PLAN-2004",
+          "title": "SPANISH MACKEREL FISHERY MANAGEMENT PLAN 2004",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SPECIAL-PURPOSES-LEASES-REGULATIONS-1955",
+          "title": "SPECIAL PURPOSES LEASES REGULATIONS 1955",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/STATUS-OF-CHILDREN-REGULATIONS-1996",
+          "title": "STATUS OF CHILDREN REGULATIONS 1996",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SUMMARY-OFFENCES-REGULATIONS-1994",
+          "title": "SUMMARY OFFENCES REGULATIONS 1994",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SUPERANNUATION-REGULATIONS-1986",
+          "title": "SUPERANNUATION REGULATIONS 1986",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SUPREME-COURT-ABSCONDING-DEBTORS-RULES-1980",
+          "title": "SUPREME COURT (ABSCONDING DEBTORS) RULES 1980",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SUPREME-COURT-REGULATIONS-1985",
+          "title": "SUPREME COURT REGULATIONS 1985",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SUPREME-COURT-RULES-1987",
+          "title": "SUPREME COURT RULES 1987",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SUPREME-COURT-SENIOR-COUNSEL-RULES-2007",
+          "title": "SUPREME COURT (SENIOR COUNSEL) RULES 2007",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SURROGACY-REGULATIONS-2022",
+          "title": "SURROGACY REGULATIONS 2022",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SURVEILLANCE-DEVICES-REGULATIONS-2008",
+          "title": "SURVEILLANCE DEVICES REGULATIONS 2008",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/SWIMMING-POOL-SAFETY-REGULATIONS-2004",
+          "title": "SWIMMING POOL SAFETY REGULATIONS 2004",
+          "index_letter": "S"
+        },
+        {
+          "publisher_path": "/en/Legislation/TEACHER-REGISTRATION-NORTHERN-TERRITORY-REGULATIONS-2004",
+          "title": "TEACHER REGISTRATION (NORTHERN TERRITORY) REGULATIONS 2004",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TENNANT-CREEK-CONTROL-OF-DOGS-BYLAWS-1992",
+          "title": "TENNANT CREEK (CONTROL OF DOGS) BY-LAWS 1992",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TENNANT-CREEK-CONTROL-OF-PUBLIC-PLACES-BYLAWS-1989",
+          "title": "TENNANT CREEK (CONTROL OF PUBLIC PLACES) BY-LAWS 1989",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TENNANT-CREEK-FLAMMABLE-UNDERGROWTH-BYLAWS-1989",
+          "title": "TENNANT CREEK (FLAMMABLE UNDERGROWTH) BY-LAWS 1989",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TENNANT-CREEK-GARBAGE-BYLAWS-1989",
+          "title": "TENNANT CREEK (GARBAGE) BY-LAWS 1989",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TENNANT-CREEK-MEETINGS-AND-PROCEDURES-BYLAWS-1989",
+          "title": "TENNANT CREEK (MEETINGS AND PROCEDURES) BY-LAWS 1989",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TENNANT-CREEK-SWIMMING-CENTRE-BYLAWS-1989",
+          "title": "TENNANT CREEK (SWIMMING CENTRE) BY-LAWS 1989",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TERMINATION-OF-PREGNANCY-LAW-REFORM-REGULATIONS-2017",
+          "title": "TERMINATION OF PREGNANCY LAW REFORM REGULATIONS 2017",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TERMINATION-OF-UNITS-PLANS-AND-UNIT-TITLE-SCHEMES-REGULATIONS-2014",
+          "title": "TERMINATION OF UNITS PLANS AND UNIT TITLE SCHEMES REGULATIONS 2014",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TERRITORY-COORDINATOR-REGULATIONS-2025",
+          "title": "TERRITORY COORDINATOR REGULATIONS 2025",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TERRITORY-PARKS-AND-WILDLIFE-CONSERVATION-BYLAWS-1984",
+          "title": "TERRITORY PARKS AND WILDLIFE CONSERVATION BY-LAWS 1984",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TERRITORY-PARKS-AND-WILDLIFE-CONSERVATION-REGULATIONS-2001",
+          "title": "TERRITORY PARKS AND WILDLIFE CONSERVATION REGULATIONS 2001",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TIWI-ISLANDS-REGIONAL-COUNCIL-BYLAWS-2018",
+          "title": "TIWI ISLANDS REGIONAL COUNCIL BY-LAWS 2018",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TNORALA-LOCAL-MANAGEMENT-COMMITTEE-REGULATIONS-1993",
+          "title": "TNORALA LOCAL MANAGEMENT COMMITTEE REGULATIONS 1993",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TOBACCO-CONTROL-REGULATIONS-2002",
+          "title": "TOBACCO CONTROL REGULATIONS 2002",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TOTALISATOR-LICENSING-AND-REGULATION-ARBITRATION-REGULATIONS-2000",
+          "title": "TOTALISATOR LICENSING AND REGULATION (ARBITRATION) REGULATIONS 2000",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TOTALISATOR-LICENSING-AND-REGULATION-REGULATIONS-2000",
+          "title": "TOTALISATOR LICENSING AND REGULATION REGULATIONS 2000",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TPWC-JUDBARRA-GREGORY-NATIONAL-PARK-CARBON-EMISSIONS-REDUCTION-PROJECT-BY-LAWS-2022",
+          "title": "TERRITORY PARKS AND WILDLIFE CONSERVATION (JUDBARRA / GREGORY NATIONAL PARK CARBON EMISSIONS REDUCTION PROJECT) BY-LAWS 2022",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TRAFFIC-REGULATIONS-1999",
+          "title": "TRAFFIC REGULATIONS 1999",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TRAFFIC-REGULATIONS-SCHEDULE-3-ARRs-1999",
+          "title": "TRAFFIC REGULATIONS 1999, SCHEDULE 3 - AUSTRALIAN ROAD RULES",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/TRANSPORT-OF-DANGEROUS-GOODS-BY-ROAD-AND-RAIL-NATIONAL-UNIFORM-LEGISLATION-REGULATIONS-2011",
+          "title": "TRANSPORT OF DANGEROUS GOODS BY ROAD AND RAIL (NATIONAL UNIFORM LEGISLATION) REGULATIONS 2011",
+          "index_letter": "T"
+        },
+        {
+          "publisher_path": "/en/Legislation/UNCOLLECTED-GOODS-REGULATIONS-2004",
+          "title": "UNCOLLECTED GOODS REGULATIONS 2004",
+          "index_letter": "U"
+        },
+        {
+          "publisher_path": "/en/Legislation/UNIT-TITLE-SCHEMES-GENERAL-PROVISIONS-AND-TRANSITIONAL-MATTERS-REGULATIONS-2009",
+          "title": "UNIT TITLE SCHEMES (GENERAL PROVISIONS AND TRANSITIONAL MATTERS) REGULATIONS 2009",
+          "index_letter": "U"
+        },
+        {
+          "publisher_path": "/en/Legislation/UNIT-TITLE-SCHEMES-MANAGEMENT-MODULES-REGULATIONS-2009",
+          "title": "UNIT TITLE SCHEMES (MANAGEMENT MODULES) REGULATIONS 2009",
+          "index_letter": "U"
+        },
+        {
+          "publisher_path": "/en/Legislation/UNIT-TITLES-MANAGEMENT-MODULES-REGULATIONS-2009",
+          "title": "UNIT TITLES (MANAGEMENT MODULES) REGULATIONS 2009",
+          "index_letter": "U"
+        },
+        {
+          "publisher_path": "/en/Legislation/UNIT-TITLES-REGULATIONS-2002",
+          "title": "UNIT TITLES REGULATIONS 2002",
+          "index_letter": "U"
+        },
+        {
+          "publisher_path": "/en/Legislation/UTILITIES-COMMISSION-REGULATIONS-2001",
+          "title": "UTILITIES COMMISSION REGULATIONS 2001",
+          "index_letter": "U"
+        },
+        {
+          "publisher_path": "/en/Legislation/VETERINARIANS-REGULATIONS-1994",
+          "title": "VETERINARIANS REGULATIONS 1994",
+          "index_letter": "V"
+        },
+        {
+          "publisher_path": "/en/Legislation/VICTIMS-OF-CRIME-ASSISTANCE-REGULATIONS-2007",
+          "title": "VICTIMS OF CRIME ASSISTANCE REGULATIONS 2007",
+          "index_letter": "V"
+        },
+        {
+          "publisher_path": "/en/Legislation/VICTIMS-OF-CRIME-RIGHTS-AND-SERVICES-REGULATIONS-2010",
+          "title": "VICTIMS OF CRIME RIGHTS AND SERVICES REGULATIONS 2010",
+          "index_letter": "V"
+        },
+        {
+          "publisher_path": "/en/Legislation/VOLATILE-SUBSTANCE-ABUSE-PREVENTION-REGULATIONS-2006",
+          "title": "VOLATILE SUBSTANCE ABUSE PREVENTION REGULATIONS 2006",
+          "index_letter": "V"
+        },
+        {
+          "publisher_path": "/en/Legislation/WAGAIT-SHIRE-COUNCIL-DOG-MANAGEMENT-BY-LAWS-2019",
+          "title": "WAGAIT SHIRE COUNCIL (DOG MANAGEMENT) BY-LAWS 2019",
+          "index_letter": "W"
+        },
+        {
+          "publisher_path": "/en/Legislation/WASTE-MANAGEMENT-AND-POLLUTION-CONTROL-ADMINISTRATION-REGULATIONS-1998",
+          "title": "WASTE MANAGEMENT AND POLLUTION CONTROL (ADMINISTRATION) REGULATIONS 1998",
+          "index_letter": "W"
+        },
+        {
+          "publisher_path": "/en/Legislation/WATER-REGULATIONS-1992",
+          "title": "WATER REGULATIONS 1992",
+          "index_letter": "W"
+        },
+        {
+          "publisher_path": "/en/Legislation/WATER-SUPPLY-AND-SEWERAGE-SERVICES-REGULATIONS-2002",
+          "title": "WATER SUPPLY AND SEWERAGE SERVICES REGULATIONS 2002",
+          "index_letter": "W"
+        },
+        {
+          "publisher_path": "/en/Legislation/WEAPONS-CONTROL-REGULATIONS-2001",
+          "title": "WEAPONS CONTROL REGULATIONS 2001",
+          "index_letter": "W"
+        },
+        {
+          "publisher_path": "/en/Legislation/WEEDS-MANAGEMENT-REGULATIONS-2006",
+          "title": "WEEDS MANAGEMENT REGULATIONS 2006",
+          "index_letter": "W"
+        },
+        {
+          "publisher_path": "/en/Legislation/WEST-ARNHEM-REGIONAL-COUNCIL-JABIRU-TOWN-BY-LAWS-2024",
+          "title": "WEST ARNHEM REGIONAL COUNCIL (JABIRU TOWN) BY-LAWS 2024",
+          "index_letter": "W"
+        },
+        {
+          "publisher_path": "/en/Legislation/WORK-HEALTH-AND-SAFETY-NATIONAL-UNIFORM-LEGISLATION-REGULATIONS-2011",
+          "title": "WORK HEALTH AND SAFETY (NATIONAL UNIFORM LEGISLATION) REGULATIONS 2011",
+          "index_letter": "W"
+        },
+        {
+          "publisher_path": "/en/Legislation/WORK-HEALTH-COURT-RULES-1999",
+          "title": "WORK HEALTH COURT RULES 1999",
+          "index_letter": "W"
+        },
+        {
+          "publisher_path": "/en/Legislation/YOUTH-JUSTICE-REGULATIONS-2006",
+          "title": "YOUTH JUSTICE REGULATIONS 2006",
+          "index_letter": "Y"
+        }
+      ]
+    }
+  }
+}

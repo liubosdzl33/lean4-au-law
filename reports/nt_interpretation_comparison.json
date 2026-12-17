@@ -1,0 +1,19 @@
+{
+  "draft_sha256": "376a52e89380f6eb265a3e020c017c6f527cd1738aeda0c2944a9502b506b904",
+  "results": {
+    "5": {
+      "assignments": 4,
+      "differences": []
+    },
+    "6": {
+      "assignments": 4,
+      "differences": []
+    },
+    "6A": {
+      "assignments": 2,
+      "differences": []
+    }
+  },
+  "assumptions": "The model's specified and provided inputs are supplied legal findings for the unit. Publication is assessed by the supplied day. Input names are interpreted by the reviewer.",
+  "limits": "Agreement is limited to these Boolean gates. It does not establish legal interpretation."
+}

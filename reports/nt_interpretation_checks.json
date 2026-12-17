@@ -1,0 +1,12 @@
+{
+  "module": "LeanAuLaw.NorthernTerritory.InterpretationAct1978",
+  "finite_comparisons": {
+    "commencement": 120,
+    "gazette_schedule": 12,
+    "reserved": 60,
+    "time": 30,
+    "reference": 682
+  },
+  "generated_lean_sha256": "ee603e932705e1a74d2353fb63d19284dcd0f4b1d06a29af1232429ee8900ce0",
+  "limits": "Synthetic supplied commencement facts. No legal applicability or actual Gazette notice is determined."
+}

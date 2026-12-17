@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "jurisdiction": "Northern Territory",
+  "publisher": "Office of the Parliamentary Counsel, Northern Territory",
+  "copyright": "Copyright © Northern Territory",
+  "copyright_policy_url": "https://legislation.nt.gov.au/en/Footer/Terms-of-Use",
+  "reuse": "NT copyright policy permits publication subject to accurate, non-misleading reproduction, no implication of official status and no use of the NT arms. Permission may be varied or withdrawn.",
+  "sources": [
+    {
+      "key": "nt-interpretation-act-1978",
+      "title": "Interpretation Act 1978",
+      "official_item_url": "https://legislation.nt.gov.au/en/Legislation/INTERPRETATION-ACT-1978",
+      "version_id": "REPI005",
+      "version_date": "2023-04-21",
+      "status": "In Force",
+      "status_as_at_darwin": "2026-12-17",
+      "url": "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11865",
+      "sha256": "7f696bd365d4edf9e0a3c3dc113aaa3916bcd69884b4004d6f51a8c0c2273c78",
+      "source_bytes": 463446,
+      "local_cache_path": "~/.cache/lean-au-law/sources/northern-territory/interpretation-act-1978/REPI005.pdf",
+      "source_provisions": ["5(1)-(4)", "6", "6A", "6B"],
+      "lean_module": "LeanAuLaw/NorthernTerritory/InterpretationAct1978.lean"
+    }
+  ]
+}

@@ -1,10 +1,18 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 18 December 2026, with the Tasmanian time-computation pilot
+**Prepared:** 18 December 2026, with the NT commencement pilot
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
-Australian, Western Australian, Victorian, Queensland and Tasmanian pilots
-represented in Lean; this is not a
-review of all Australian legislation.
+Australian, Western Australian, Victorian, Queensland, Tasmanian and
+Northern Territory pilots represented in Lean; this is not a review of all
+Australian legislation.
+
+## Northern Territory commencement
+
+The [NT model](../docs/NORTHERN_TERRITORY.md) checks whether a supplied
+commencement day is barred by section 6 for a reserved proposed law.
+A synthetic default day before Gazette notification triggers the barrier.
+This flags a condition for interpretation and does not establish that the
+proposed law has commenced or that the provisions conflict.
 
 ## Tasmanian time computation
 

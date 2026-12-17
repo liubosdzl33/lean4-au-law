@@ -1,0 +1,12 @@
+{
+  "source_key": "nt-interpretation-act-1978",
+  "version_id": "REPI005",
+  "source_sha256": "7f696bd365d4edf9e0a3c3dc113aaa3916bcd69884b4004d6f51a8c0c2273c78",
+  "extractor": "pdftotext-layout-v1",
+  "sections": {
+    "5": "2b81fc3710f4a5c7619679c04820b780789ad02027b0029c9b663f0ccc59e147",
+    "6": "2c054f8b79fdf1b0df63bd96b17a77c5c7e85f55d005fccf3554882587e6e2ea",
+    "6A": "be576b6b4da2d1682299a59255a223d381a9d3fc60bca10dd0a3ca02bda15cb0",
+    "6B": "e59911b0c69974f28cee651b9e26068625b6280ae0f146642ff5e5c373719598"
+  }
+}

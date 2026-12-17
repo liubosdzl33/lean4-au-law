@@ -504,10 +504,46 @@
         "by-laws",
         "current, historical and as-made material"
       ],
-      "inventory_status": "registered_not_catalogued",
-      "title_count": null,
+      "inventory_status": "partial_catalogued",
+      "title_count": 687,
+      "partial_catalogues": [
+        {
+          "collection": "Acts in force A–Z title index",
+          "source_url": "https://legislation.nt.gov.au/en/LegislationPortal/Acts/By-Title?status=inforce",
+          "capture_date_darwin": "2026-12-17",
+          "record_count": 385,
+          "matching_captures": 2,
+          "snapshot_file": "data/inventory_snapshots/northern_territory_in_force_2026-12-17.json",
+          "source_text_downloaded": false
+        },
+        {
+          "collection": "Subordinate legislation in force A–Z title index",
+          "source_url": "https://legislation.nt.gov.au/en/LegislationPortal/Subordinate-Legislation/By-Title?status=inforce",
+          "capture_date_darwin": "2026-12-17",
+          "record_count": 302,
+          "matching_captures": 2,
+          "snapshot_file": "data/inventory_snapshots/northern_territory_in_force_2026-12-17.json",
+          "source_text_downloaded": false
+        }
+      ],
+      "pinned_sources": [
+        {
+          "source_key": "nt-interpretation-act-1978",
+          "manifest_file": "data/manifest_northern_territory.json",
+          "official_item_id": "INTERPRETATION-ACT-1978",
+          "version_id": "REPI005",
+          "version_date": "2023-04-21",
+          "status_as_at_darwin": "2026-12-17",
+          "sha256": "7f696bd365d4edf9e0a3c3dc113aaa3916bcd69884b4004d6f51a8c0c2273c78",
+          "formalized_provisions": ["5(1)-(4)", "6", "6A", "6B"],
+          "lean_module": "LeanAuLaw/NorthernTerritory/InterpretationAct1978.lean",
+          "source_text_in_repository": false
+        }
+      ],
+      "reuse_terms_url": "https://legislation.nt.gov.au/en/Footer/Terms-of-Use",
       "gaps": [
-        "Complete current title and instrument list not yet captured",
+        "The title indexes do not establish a complete inventory of all NT legal publications",
+        "The Interpretation Act commencement pilot covers supplied facts only",
         "Historical/version scope not yet catalogued",
         "Coverage of local and community laws requires explicit audit"
       ]

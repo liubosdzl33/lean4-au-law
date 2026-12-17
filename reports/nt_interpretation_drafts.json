@@ -1,0 +1,236 @@
+{
+  "config": {
+    "source_sha256": "7f696bd365d4edf9e0a3c3dc113aaa3916bcd69884b4004d6f51a8c0c2273c78",
+    "model": "qwen3:8b",
+    "tasks": {
+      "5": [
+        "5(4)",
+        "Return true exactly when the default next-day commencement rule applies. Supply whether commencement is specified or provided for as a fact."
+      ],
+      "6": [
+        "6",
+        "Return true exactly when section 6 bars effect on the supplied day. Supply whether the law was reserved and whether notification was published by that day."
+      ],
+      "6A": [
+        "6A",
+        "Return true exactly when the default beginning-of-day time applies. Supply whether the Act otherwise provides as a fact."
+      ]
+    }
+  },
+  "drafts": {
+    "5": {
+      "binding": {
+        "provision": "5(4)",
+        "sha256": "af308d8a829ba92f38b99f8eaa09cf859ab702f12d57645362166c665463e06f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2072.24,
+            "prompt_sha256": "4f7948012787e0cabecbc5980a90e79c12311b89becb84572a66022c7bfa6859",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 321,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 147,
+            "load_duration_ns": 138289536
+          }
+        }
+      ],
+      "candidate": {
+        "name": "default_next_day_commencement",
+        "meaning": "true means the default next-day commencement rule applies",
+        "inputs": [
+          "commencement_specified",
+          "commencement_provided"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "commencement_specified",
+              "value": false
+            },
+            {
+              "input": "commencement_provided",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "commencement_specified",
+              "value": false
+            },
+            {
+              "input": "commencement_provided",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the text does not model the act or provision being in force",
+          "does not model the day on which assent is declared"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "commencement_specified"
+                }
+              },
+              {
+                "not": {
+                  "var": "commencement_provided"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "commencement_specified"
+                }
+              },
+              {
+                "not": {
+                  "var": "commencement_provided"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 212,
+        "sha256": "af308d8a829ba92f38b99f8eaa09cf859ab702f12d57645362166c665463e06f",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_default_next_day_commencement (arg_commencement_specified arg_commencement_provided : Bool) : Bool :=\n  (((!arg_commencement_specified) && (!arg_commencement_provided)) || ((!arg_commencement_specified) && (!arg_commencement_provided)))\ntheorem candidate_default_next_day_commencement_has_true_case : candidate_default_next_day_commencement false false = true := by decide\ntheorem candidate_default_next_day_commencement_has_false_case : candidate_default_next_day_commencement false true = false := by decide\nend LeanAuLawCandidate\n"
+    },
+    "6": {
+      "binding": {
+        "provision": "6",
+        "sha256": "2c054f8b79fdf1b0df63bd96b17a77c5c7e85f55d005fccf3554882587e6e2ea"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2453.25,
+            "prompt_sha256": "88caa95cc880cb2e41552d5e81ac4031294413893b94b4ddb1368071ee21735f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 367,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 164,
+            "load_duration_ns": 132360984
+          }
+        }
+      ],
+      "candidate": {
+        "name": "gate_6_effect_blocked",
+        "meaning": "true means section 6 bars effect on the supplied day",
+        "inputs": [
+          "law_reserved_for_governor_general",
+          "notification_published_by_day"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "law_reserved_for_governor_general",
+              "value": true
+            },
+            {
+              "input": "notification_published_by_day",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "whether the law was reserved for the Governor-General is not explicitly stated in the source",
+          "whether notification was published by the day is not explicitly stated in the source",
+          "the interaction with section 5 is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "law_reserved_for_governor_general"
+          },
+          {
+            "not": {
+              "var": "notification_published_by_day"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 440,
+        "sha256": "2c054f8b79fdf1b0df63bd96b17a77c5c7e85f55d005fccf3554882587e6e2ea",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_gate_6_effect_blocked (arg_law_reserved_for_governor_general arg_notification_published_by_day : Bool) : Bool :=\n  (arg_law_reserved_for_governor_general && (!arg_notification_published_by_day))\ntheorem candidate_gate_6_effect_blocked_has_true_case : candidate_gate_6_effect_blocked true false = true := by decide\ntheorem candidate_gate_6_effect_blocked_has_false_case : candidate_gate_6_effect_blocked false false = false := by decide\nend LeanAuLawCandidate\n"
+    },
+    "6A": {
+      "binding": {
+        "provision": "6A",
+        "sha256": "be576b6b4da2d1682299a59255a223d381a9d3fc60bca10dd0a3ca02bda15cb0"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1453.59,
+            "prompt_sha256": "cbf7b66db645724be98fb064b4defbdf3e5cd3037fed19ec63d07a957c608e35",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 303,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 89,
+            "load_duration_ns": 133650565
+          }
+        }
+      ],
+      "candidate": {
+        "name": "default_beginning_of_day_applies",
+        "meaning": "true means the default beginning-of-day time applies",
+        "inputs": [
+          "otherwise_provided"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "otherwise_provided",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the Act may provide for a different commencement time",
+          "the presence of other provisions in the Act not referenced here"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "otherwise_provided"
+        }
+      },
+      "evidence": {
+        "start": 0,
+        "end": 154,
+        "sha256": "be576b6b4da2d1682299a59255a223d381a9d3fc60bca10dd0a3ca02bda15cb0",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_default_beginning_of_day_applies (arg_otherwise_provided : Bool) : Bool :=\n  (!arg_otherwise_provided)\ntheorem candidate_default_beginning_of_day_applies_has_true_case : candidate_default_beginning_of_day_applies false = true := by decide\ntheorem candidate_default_beginning_of_day_applies_has_false_case : candidate_default_beginning_of_day_applies true = false := by decide\nend LeanAuLawCandidate\n"
+    }
+  }
+}

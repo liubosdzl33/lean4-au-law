@@ -37918,6 +37918,145 @@
           "39B(2)"
         ]
       }
+    },
+    {
+      "manifest": "data/manifest_reviewed_rules.json",
+      "source_key": "crimes-act-1914",
+      "version_id": "C2026C00528",
+      "source_sha256": "c3e85f7f296f87e940164608304d11b6b63ed70df7d4488c2cd91ccdffbf1633",
+      "extractor_version": 5,
+      "provisions": {
+        "16A": {
+          "provision_key": "v3:47492b8b996c6410cdbd3a5905375cd30bab947627a29e000e42582a1a82867a",
+          "text_sha256": "114fe4d56b7ccb3a627b389c159d6305e073bbfa364d9768c2adb6a67adfef40",
+          "passages": {
+            "16A": {
+              "start": 0,
+              "end": 7046,
+              "sha256": "114fe4d56b7ccb3a627b389c159d6305e073bbfa364d9768c2adb6a67adfef40"
+            },
+            "16A(1)": {
+              "start": 86,
+              "end": 415,
+              "sha256": "80e5d0ce9c9e473e78f261ed7ebbeaba4270407d759a07de1885e92e53898ac3"
+            },
+            "16A(2)": {
+              "start": 416,
+              "end": 3375,
+              "sha256": "efef27bfb96ea9d4d50aa545562ac407f5acbc9854a419eb7470abb2c0eb0cb6"
+            },
+            "16A(2AAA)": {
+              "start": 3376,
+              "end": 4005,
+              "sha256": "747b86d57b7ccc4a5c4605d446fad77d8de30a3cf093e3a714625d6f9596d960"
+            },
+            "16A(2A)": {
+              "start": 4006,
+              "end": 4404,
+              "sha256": "91007177516f1713d9025a2c5414246071828991454445625a7bf8e987298fd5"
+            },
+            "16A(2AA)": {
+              "start": 4405,
+              "end": 5167,
+              "sha256": "3b26824328b52159a31b7a54b179625db0a74d555248959c17cd43b3aae41edf"
+            },
+            "16A(2AAB)": {
+              "start": 5168,
+              "end": 5343,
+              "sha256": "3bbc9bca4d085d44dfde0623bebe11ab01ed75e963f983be4e0a98af2a5c86c2"
+            },
+            "16A(2AAC)": {
+              "start": 5344,
+              "end": 5717,
+              "sha256": "c61cb073b6f2638c6ff15a1a11dd1179acee428383d24d6498b2fb739492ada6"
+            },
+            "16A(2AAD)": {
+              "start": 5718,
+              "end": 5920,
+              "sha256": "97edbad33d56623a7ec0cf54d327264100306ee4c1e2ef62fa649d47e99cbd24"
+            },
+            "16A(2B)": {
+              "start": 5921,
+              "end": 6168,
+              "sha256": "9af65e2f97dc78a0cdbe7a27272fa30f7bc8ab6f8effcfcf555442decd95c13e"
+            },
+            "16A(3)": {
+              "start": 6169,
+              "end": 6573,
+              "sha256": "c6c9342cdb54f6f200a173d80d7e9f6aba5a411d562d5d78d165e8ec8aef2f6e"
+            },
+            "16A(4)": {
+              "start": 6574,
+              "end": 7046,
+              "sha256": "dd962071fa342ca7930dbdde822ab72c3d2e3a7d748e55fe09f9d76e504fcd3e"
+            }
+          }
+        },
+        "16B": {
+          "provision_key": "v3:d8eea1b60c5149f80900ad99aaf596d2792a66a1288111188e712866aeb3cb53",
+          "text_sha256": "641535cdfde804c0607b2d6dae9c3d20736f5c3ca82a02d063ffef14bb2ad3ea",
+          "passages": {
+            "16B": {
+              "start": 0,
+              "end": 540,
+              "sha256": "641535cdfde804c0607b2d6dae9c3d20736f5c3ca82a02d063ffef14bb2ad3ea"
+            }
+          }
+        },
+        "16C": {
+          "provision_key": "v3:bc346f0bb4eb024b1ed92a39822d2fcdc57cc2f8ed2b4cd3a560fba0c640eb4c",
+          "text_sha256": "978f1a5c18e4290c7df3b9075a3bbac72fb0bfc762134815faa7b37a5d00454f",
+          "passages": {
+            "16C": {
+              "start": 0,
+              "end": 435,
+              "sha256": "978f1a5c18e4290c7df3b9075a3bbac72fb0bfc762134815faa7b37a5d00454f"
+            },
+            "16C(1)": {
+              "start": 10,
+              "end": 267,
+              "sha256": "ef73e339407dae3fb47ae9765b8c9988d31f127828f65504a65af48fcbc11890"
+            },
+            "16C(2)": {
+              "start": 268,
+              "end": 435,
+              "sha256": "c740b48fa4431687133b267cea41b81569a51ef70cef085ea1b20c60e73f3ba0"
+            }
+          }
+        }
+      },
+      "rule_passages": {
+        "crimes_sentencing_16a_severity": [
+          "16A(1)"
+        ],
+        "crimes_sentencing_16a_factor": [
+          "16A(2)"
+        ],
+        "crimes_sentencing_16a_rehabilitation": [
+          "16A(2AAA)"
+        ],
+        "crimes_sentencing_16a_cultural_bar": [
+          "16A(2A)"
+        ],
+        "crimes_sentencing_16a_hatred_excluded": [
+          "16A(2AAB)"
+        ],
+        "crimes_sentencing_16a_hostility_sufficient": [
+          "16A(2AAC)"
+        ],
+        "crimes_sentencing_16a_order_conditions": [
+          "16A(3)"
+        ],
+        "crimes_sentencing_16b_existing_sentence": [
+          "16B"
+        ],
+        "crimes_sentencing_16c_financial_consideration": [
+          "16C(1)"
+        ],
+        "crimes_sentencing_16c_unknown_not_bar": [
+          "16C(2)"
+        ]
+      }
     }
   ]
 }

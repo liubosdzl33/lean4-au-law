@@ -158948,6 +158948,242 @@
       "excerpt_sha256": "fc56e586bbeca8a7e0226542399b173ed013642c806410cce57ddb4484f7c556",
       "reviewed_on": "2026-12-18",
       "locator": "Part VI — Exclusive and invested jurisdiction / section 39B Original jurisdiction of Federal Court of Australia / subsection (2)"
+    },
+    {
+      "id": "crimes_sentencing_16a_severity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court must impose a sentence or order of severity appropriate in all circumstances of the offence.",
+      "boolean_inputs": [
+        "federalOffence"
+      ],
+      "formula": {
+        "var": "federalOffence"
+      },
+      "source_key": "crimes-act-1914",
+      "provision": "16A",
+      "provision_key": "v3:47492b8b996c6410cdbd3a5905375cd30bab947627a29e000e42582a1a82867a",
+      "extractor_version": 5,
+      "excerpt_sha256": "114fe4d56b7ccb3a627b389c159d6305e073bbfa364d9768c2adb6a67adfef40",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IB — Sentencing, imprisonment and release of federal offenders / Division 2 — General sentencing principles / section 16A Matters to which court to have regard when passing sentence etc.—federal offences / subsection (1)"
+    },
+    {
+      "id": "crimes_sentencing_16a_factor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed matters must be taken into account when relevant and known, subject to the specific conditions in paragraph 2 and the statutory exceptions.",
+      "boolean_inputs": [
+        "relevant",
+        "known",
+        "qualifyingCircumstance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevant"
+          },
+          {
+            "var": "known"
+          },
+          {
+            "var": "qualifyingCircumstance"
+          }
+        ]
+      },
+      "source_key": "crimes-act-1914",
+      "provision": "16A",
+      "provision_key": "v3:47492b8b996c6410cdbd3a5905375cd30bab947627a29e000e42582a1a82867a",
+      "extractor_version": 5,
+      "excerpt_sha256": "114fe4d56b7ccb3a627b389c159d6305e073bbfa364d9768c2adb6a67adfef40",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IB — Sentencing, imprisonment and release of federal offenders / Division 2 — General sentencing principles / section 16A Matters to which court to have regard when passing sentence etc.—federal offences / subsection (2)"
+    },
+    {
+      "id": "crimes_sentencing_16a_rehabilitation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the specified Commonwealth offence the court must have regard to rehabilitation, including the relevant and known matters in subsection 2AAA.",
+      "boolean_inputs": [
+        "specifiedOffence"
+      ],
+      "formula": {
+        "var": "specifiedOffence"
+      },
+      "source_key": "crimes-act-1914",
+      "provision": "16A",
+      "provision_key": "v3:47492b8b996c6410cdbd3a5905375cd30bab947627a29e000e42582a1a82867a",
+      "extractor_version": 5,
+      "excerpt_sha256": "114fe4d56b7ccb3a627b389c159d6305e073bbfa364d9768c2adb6a67adfef40",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IB — Sentencing, imprisonment and release of federal offenders / Division 2 — General sentencing principles / section 16A Matters to which court to have regard when passing sentence etc.—federal offences / subsection (2AAA)"
+    },
+    {
+      "id": "crimes_sentencing_16a_cultural_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Customary law or cultural practice cannot be used for the specified reasons under subsections 1 or 2, except paragraph 2(ma) and subsection 2AA cases.",
+      "boolean_inputs": [
+        "underSubsection1Or2",
+        "paragraphMa",
+        "exceptionUnder2AA",
+        "specifiedReason"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "underSubsection1Or2"
+          },
+          {
+            "not": {
+              "var": "paragraphMa"
+            }
+          },
+          {
+            "not": {
+              "var": "exceptionUnder2AA"
+            }
+          },
+          {
+            "var": "specifiedReason"
+          }
+        ]
+      },
+      "source_key": "crimes-act-1914",
+      "provision": "16A",
+      "provision_key": "v3:47492b8b996c6410cdbd3a5905375cd30bab947627a29e000e42582a1a82867a",
+      "extractor_version": 5,
+      "excerpt_sha256": "114fe4d56b7ccb3a627b389c159d6305e073bbfa364d9768c2adb6a67adfef40",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IB — Sentencing, imprisonment and release of federal offenders / Division 2 — General sentencing principles / section 16A Matters to which court to have regard when passing sentence etc.—federal offences / subsection (2A)"
+    },
+    {
+      "id": "crimes_sentencing_16a_hatred_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 2(mb) does not apply for the offences enumerated in subsection 2AAB.",
+      "boolean_inputs": [
+        "listedOffence"
+      ],
+      "formula": {
+        "var": "listedOffence"
+      },
+      "source_key": "crimes-act-1914",
+      "provision": "16A",
+      "provision_key": "v3:47492b8b996c6410cdbd3a5905375cd30bab947627a29e000e42582a1a82867a",
+      "extractor_version": 5,
+      "excerpt_sha256": "114fe4d56b7ccb3a627b389c159d6305e073bbfa364d9768c2adb6a67adfef40",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IB — Sentencing, imprisonment and release of federal offenders / Division 2 — General sentencing principles / section 16A Matters to which court to have regard when passing sentence etc.—federal offences / subsection (2AAB)"
+    },
+    {
+      "id": "crimes_sentencing_16a_hostility_sufficient",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified demonstration or expression of hostility or malice is sufficient for the hatred condition. Other proof remains possible.",
+      "boolean_inputs": [
+        "hostilityAtRelevantTime",
+        "relatedProtectedOrigin"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hostilityAtRelevantTime"
+          },
+          {
+            "var": "relatedProtectedOrigin"
+          }
+        ]
+      },
+      "source_key": "crimes-act-1914",
+      "provision": "16A",
+      "provision_key": "v3:47492b8b996c6410cdbd3a5905375cd30bab947627a29e000e42582a1a82867a",
+      "extractor_version": 5,
+      "excerpt_sha256": "114fe4d56b7ccb3a627b389c159d6305e073bbfa364d9768c2adb6a67adfef40",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IB — Sentencing, imprisonment and release of federal offenders / Division 2 — General sentencing principles / section 16A Matters to which court to have regard when passing sentence etc.—federal offences / subsection (2AAC)"
+    },
+    {
+      "id": "crimes_sentencing_16a_order_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For orders under 19B(1), 20(1) or 20AB(1), consider the nature and severity of conditions that may apply.",
+      "boolean_inputs": [
+        "specifiedOrder"
+      ],
+      "formula": {
+        "var": "specifiedOrder"
+      },
+      "source_key": "crimes-act-1914",
+      "provision": "16A",
+      "provision_key": "v3:47492b8b996c6410cdbd3a5905375cd30bab947627a29e000e42582a1a82867a",
+      "extractor_version": 5,
+      "excerpt_sha256": "114fe4d56b7ccb3a627b389c159d6305e073bbfa364d9768c2adb6a67adfef40",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IB — Sentencing, imprisonment and release of federal offenders / Division 2 — General sentencing principles / section 16A Matters to which court to have regard when passing sentence etc.—federal offences / subsection (3)"
+    },
+    {
+      "id": "crimes_sentencing_16b_existing_sentence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In federal sentencing consider unserved sentences for other federal, State or Territory offences and liabilities from the specified parole or licence revocations.",
+      "boolean_inputs": [
+        "unservedOtherSentence",
+        "revocationLiability"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unservedOtherSentence"
+          },
+          {
+            "var": "revocationLiability"
+          }
+        ]
+      },
+      "source_key": "crimes-act-1914",
+      "provision": "16B",
+      "provision_key": "v3:d8eea1b60c5149f80900ad99aaf596d2792a66a1288111188e712866aeb3cb53",
+      "extractor_version": 5,
+      "excerpt_sha256": "641535cdfde804c0607b2d6dae9c3d20736f5c3ca82a02d063ffef14bb2ad3ea",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IB — Sentencing, imprisonment and release of federal offenders / Division 2 — General sentencing principles / section 16B Court to have regard to other periods of imprisonment required to be served"
+    },
+    {
+      "id": "crimes_sentencing_16c_financial_consideration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Before a federal fine, consider the person’s financial circumstances, subject to subsection 2.",
+      "boolean_inputs": [
+        "beforeFederalFine",
+        "financialCircumstancesAscertainable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeFederalFine"
+          },
+          {
+            "var": "financialCircumstancesAscertainable"
+          }
+        ]
+      },
+      "source_key": "crimes-act-1914",
+      "provision": "16C",
+      "provision_key": "v3:bc346f0bb4eb024b1ed92a39822d2fcdc57cc2f8ed2b4cd3a560fba0c640eb4c",
+      "extractor_version": 5,
+      "excerpt_sha256": "978f1a5c18e4290c7df3b9075a3bbac72fb0bfc762134815faa7b37a5d00454f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IB — Sentencing, imprisonment and release of federal offenders / Division 2 — General sentencing principles / section 16C Fines / subsection (1)"
+    },
+    {
+      "id": "crimes_sentencing_16c_unknown_not_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Inability to ascertain financial circumstances does not by itself prevent a fine.",
+      "boolean_inputs": [
+        "financialCircumstancesUnascertainable"
+      ],
+      "formula": {
+        "var": "financialCircumstancesUnascertainable"
+      },
+      "source_key": "crimes-act-1914",
+      "provision": "16C",
+      "provision_key": "v3:bc346f0bb4eb024b1ed92a39822d2fcdc57cc2f8ed2b4cd3a560fba0c640eb4c",
+      "extractor_version": 5,
+      "excerpt_sha256": "978f1a5c18e4290c7df3b9075a3bbac72fb0bfc762134815faa7b37a5d00454f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IB — Sentencing, imprisonment and release of federal offenders / Division 2 — General sentencing principles / section 16C Fines / subsection (2)"
     }
   ]
 }

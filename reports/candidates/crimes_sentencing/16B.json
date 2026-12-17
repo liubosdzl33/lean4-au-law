@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T22:33:21.104334+00:00",
+  "source": {
+    "key": "crimes-act-1914",
+    "title": "Crimes Act 1914",
+    "version_id": "C2026C00528",
+    "url": "https://www.legislation.gov.au/C1914A00012/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "c3e85f7f296f87e940164608304d11b6b63ed70df7d4488c2cd91ccdffbf1633"
+  },
+  "provision": "16B",
+  "provision_key": "v3:d8eea1b60c5149f80900ad99aaf596d2792a66a1288111188e712866aeb3cb53",
+  "locator": "Part IB — Sentencing, imprisonment and release of federal offenders / Division 2 — General sentencing principles / section 16B Court to have regard to other periods of imprisonment required to be served",
+  "extractor_version": 5,
+  "provision_sha256": "641535cdfde804c0607b2d6dae9c3d20736f5c3ca82a02d063ffef14bb2ad3ea",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 540,
+    "sha256": "641535cdfde804c0607b2d6dae9c3d20736f5c3ca82a02d063ffef14bb2ad3ea"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "an existing sentence must be considered under section 16B",
+  "usage": {
+    "elapsed_ms": 1968.12,
+    "prompt_sha256": "5a82a6473a7f81c7453d601b2ffe6871631cc745118353422724b5ed65996f99",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 424,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 174,
+    "load_duration_ns": 137958807
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1968.12,
+        "prompt_sha256": "5a82a6473a7f81c7453d601b2ffe6871631cc745118353422724b5ed65996f99",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 424,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 174,
+        "load_duration_ns": 137958807
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "consider_sentence_under_16b",
+    "meaning": "true means the court must consider the sentence under section 16B",
+    "inputs": [
+      "sentence_already_imposed",
+      "sentence_liability_revoked_parole"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "sentence_already_imposed",
+          "value": true
+        },
+        {
+          "input": "sentence_liability_revoked_parole",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "does not model the court's discretion in weighing the sentences",
+      "does not model the nature or severity of the offences",
+      "does not model the legal framework for parole or licence revocation"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "sentence_already_imposed"
+      },
+      {
+        "var": "sentence_liability_revoked_parole"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 540,
+    "sha256": "641535cdfde804c0607b2d6dae9c3d20736f5c3ca82a02d063ffef14bb2ad3ea"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

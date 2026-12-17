@@ -1,0 +1,42 @@
+{
+  "source_key": "crimes-act-1914",
+  "version_id": "C2026C00528",
+  "source_sha256": "c3e85f7f296f87e940164608304d11b6b63ed70df7d4488c2cd91ccdffbf1633",
+  "provision": "16B",
+  "provision_key": "v3:d8eea1b60c5149f80900ad99aaf596d2792a66a1288111188e712866aeb3cb53",
+  "provision_sha256": "641535cdfde804c0607b2d6dae9c3d20736f5c3ca82a02d063ffef14bb2ad3ea",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "16B": {
+      "start": 0,
+      "end": 540,
+      "sha256": "641535cdfde804c0607b2d6dae9c3d20736f5c3ca82a02d063ffef14bb2ad3ea"
+    }
+  },
+  "rules": [
+    {
+      "id": "crimes_sentencing_16b_existing_sentence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "unservedOtherSentence",
+        "revocationLiability"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unservedOtherSentence"
+          },
+          {
+            "var": "revocationLiability"
+          }
+        ]
+      },
+      "review_note": "In federal sentencing consider unserved sentences for other federal, State or Territory offences and liabilities from the specified parole or licence revocations.",
+      "passage_ids": [
+        "16B"
+      ]
+    }
+  ]
+}

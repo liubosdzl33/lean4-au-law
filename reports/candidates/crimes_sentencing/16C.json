@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T22:33:30.508713+00:00",
+  "source": {
+    "key": "crimes-act-1914",
+    "title": "Crimes Act 1914",
+    "version_id": "C2026C00528",
+    "url": "https://www.legislation.gov.au/C1914A00012/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "c3e85f7f296f87e940164608304d11b6b63ed70df7d4488c2cd91ccdffbf1633"
+  },
+  "provision": "16C",
+  "provision_key": "v3:bc346f0bb4eb024b1ed92a39822d2fcdc57cc2f8ed2b4cd3a560fba0c640eb4c",
+  "locator": "Part IB — Sentencing, imprisonment and release of federal offenders / Division 2 — General sentencing principles / section 16C Fines",
+  "extractor_version": 5,
+  "provision_sha256": "978f1a5c18e4290c7df3b9075a3bbac72fb0bfc762134815faa7b37a5d00454f",
+  "focus": "1",
+  "focus_span": {
+    "start": 10,
+    "end": 268,
+    "sha256": "d620c2d780588c878b364a84b1f6ae4affe8225a6331bf280355b15408d02dde"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "financial circumstances must be considered before imposing a fine",
+  "usage": {
+    "elapsed_ms": 1760.15,
+    "prompt_sha256": "f1fe7fea1ee13a5765a1abe74c5c8b8bd3e088f95e7f65fba7769259bda1f05c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 337,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 140,
+    "load_duration_ns": 126898867
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1760.15,
+        "prompt_sha256": "f1fe7fea1ee13a5765a1abe74c5c8b8bd3e088f95e7f65fba7769259bda1f05c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 337,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 140,
+        "load_duration_ns": 126898867
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "financial_circumstances_considered",
+    "meaning": "true means the court has considered the financial circumstances of the person before imposing a fine",
+    "inputs": [
+      "financial_circumstances_reviewed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "financial_circumstances_reviewed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the content of financial circumstances",
+      "does not model the other matters the court must take into account",
+      "does not model the application of subsection (2)"
+    ]
+  },
+  "formula": {
+    "var": "financial_circumstances_reviewed"
+  },
+  "evidence_span": {
+    "start": 10,
+    "end": 267,
+    "sha256": "ef73e339407dae3fb47ae9765b8c9988d31f127828f65504a65af48fcbc11890"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

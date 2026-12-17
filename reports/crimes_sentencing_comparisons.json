@@ -1,0 +1,117 @@
+{
+  "model_sha256": "414f32fe3fa66787d95f445dc575a4c85ee1fc4fcf78a91b63c680f187837848",
+  "spec_sha256": {
+    "16A": "114fe4d56b7ccb3a627b389c159d6305e073bbfa364d9768c2adb6a67adfef40",
+    "16B": "641535cdfde804c0607b2d6dae9c3d20736f5c3ca82a02d063ffef14bb2ad3ea",
+    "16C": "978f1a5c18e4290c7df3b9075a3bbac72fb0bfc762134815faa7b37a5d00454f"
+  },
+  "comparisons": [
+    {
+      "section": "16B",
+      "assignments": 4,
+      "differences": 2,
+      "examples": [
+        {
+          "findings": {
+            "sentence_already_imposed": false,
+            "sentence_liability_revoked_parole": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "sentence_already_imposed": true,
+            "sentence_liability_revoked_parole": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "draft_sha256": "82dd1b2949f6b2ae88cce29439050ca3f347cdb9ff981fbfaffe434ca188eb30"
+    },
+    {
+      "section": "16C",
+      "assignments": 2,
+      "differences": 0,
+      "examples": [],
+      "draft_sha256": "35376995a72fdf521e44f2cbc149b79c47ff29eeb18158978f1c022bdc639f64"
+    },
+    {
+      "section": "16A(2A) retry",
+      "assignments": 64,
+      "differences": 62,
+      "examples": [
+        {
+          "findings": {
+            "excusing": false,
+            "justifying": false,
+            "authorising": false,
+            "requiring": false,
+            "lessening": false,
+            "aggravating": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "excusing": false,
+            "justifying": false,
+            "authorising": false,
+            "requiring": false,
+            "lessening": true,
+            "aggravating": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "excusing": false,
+            "justifying": false,
+            "authorising": false,
+            "requiring": false,
+            "lessening": true,
+            "aggravating": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "excusing": false,
+            "justifying": false,
+            "authorising": false,
+            "requiring": true,
+            "lessening": false,
+            "aggravating": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "draft_sha256": "21ffebecd4c1b5fc4160f8d3fe121036664e5bb807a1306b74acd16141bbff30"
+    }
+  ],
+  "failed_initial_draft": {
+    "16A": {
+      "attempts": 2,
+      "sha256": "3a2f285295760b63ea1f374ade41d9424f15788aeefbe5b067e9f1cf8889ae3d",
+      "reason": "Draft validation failed."
+    }
+  },
+  "local_usage": {
+    "model": "qwen3:8b",
+    "attempts": 5,
+    "prompt_tokens": 4166,
+    "generated_tokens": 2353,
+    "elapsed_ms": 29916.97
+  },
+  "assumptions": [
+    "For 16B, the imposed sentence is unserved and for a qualifying other offence. Revocation liability is under a qualifying law.",
+    "For 16C, a federal fine is contemplated and financial circumstances are ascertainable.",
+    "For 16A(2A), assume cultural practice under subsection 1 or 2, outside paragraph ma and subsection 2AA. Any listed purpose suffices.",
+    "Drafts remain unreviewed. Differences do not establish a statutory conflict."
+  ]
+}

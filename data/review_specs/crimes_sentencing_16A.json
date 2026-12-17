@@ -1,0 +1,219 @@
+{
+  "source_key": "crimes-act-1914",
+  "version_id": "C2026C00528",
+  "source_sha256": "c3e85f7f296f87e940164608304d11b6b63ed70df7d4488c2cd91ccdffbf1633",
+  "provision": "16A",
+  "provision_key": "v3:47492b8b996c6410cdbd3a5905375cd30bab947627a29e000e42582a1a82867a",
+  "provision_sha256": "114fe4d56b7ccb3a627b389c159d6305e073bbfa364d9768c2adb6a67adfef40",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "16A": {
+      "start": 0,
+      "end": 7046,
+      "sha256": "114fe4d56b7ccb3a627b389c159d6305e073bbfa364d9768c2adb6a67adfef40"
+    },
+    "16A(1)": {
+      "start": 86,
+      "end": 415,
+      "sha256": "80e5d0ce9c9e473e78f261ed7ebbeaba4270407d759a07de1885e92e53898ac3"
+    },
+    "16A(2)": {
+      "start": 416,
+      "end": 3375,
+      "sha256": "efef27bfb96ea9d4d50aa545562ac407f5acbc9854a419eb7470abb2c0eb0cb6"
+    },
+    "16A(2AAA)": {
+      "start": 3376,
+      "end": 4005,
+      "sha256": "747b86d57b7ccc4a5c4605d446fad77d8de30a3cf093e3a714625d6f9596d960"
+    },
+    "16A(2A)": {
+      "start": 4006,
+      "end": 4404,
+      "sha256": "91007177516f1713d9025a2c5414246071828991454445625a7bf8e987298fd5"
+    },
+    "16A(2AA)": {
+      "start": 4405,
+      "end": 5167,
+      "sha256": "3b26824328b52159a31b7a54b179625db0a74d555248959c17cd43b3aae41edf"
+    },
+    "16A(2AAB)": {
+      "start": 5168,
+      "end": 5343,
+      "sha256": "3bbc9bca4d085d44dfde0623bebe11ab01ed75e963f983be4e0a98af2a5c86c2"
+    },
+    "16A(2AAC)": {
+      "start": 5344,
+      "end": 5717,
+      "sha256": "c61cb073b6f2638c6ff15a1a11dd1179acee428383d24d6498b2fb739492ada6"
+    },
+    "16A(2AAD)": {
+      "start": 5718,
+      "end": 5920,
+      "sha256": "97edbad33d56623a7ec0cf54d327264100306ee4c1e2ef62fa649d47e99cbd24"
+    },
+    "16A(2B)": {
+      "start": 5921,
+      "end": 6168,
+      "sha256": "9af65e2f97dc78a0cdbe7a27272fa30f7bc8ab6f8effcfcf555442decd95c13e"
+    },
+    "16A(3)": {
+      "start": 6169,
+      "end": 6573,
+      "sha256": "c6c9342cdb54f6f200a173d80d7e9f6aba5a411d562d5d78d165e8ec8aef2f6e"
+    },
+    "16A(4)": {
+      "start": 6574,
+      "end": 7046,
+      "sha256": "dd962071fa342ca7930dbdde822ab72c3d2e3a7d748e55fe09f9d76e504fcd3e"
+    }
+  },
+  "rules": [
+    {
+      "id": "crimes_sentencing_16a_severity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "federalOffence"
+      ],
+      "formula": {
+        "var": "federalOffence"
+      },
+      "review_note": "The court must impose a sentence or order of severity appropriate in all circumstances of the offence.",
+      "passage_ids": [
+        "16A(1)"
+      ]
+    },
+    {
+      "id": "crimes_sentencing_16a_factor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "relevant",
+        "known",
+        "qualifyingCircumstance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevant"
+          },
+          {
+            "var": "known"
+          },
+          {
+            "var": "qualifyingCircumstance"
+          }
+        ]
+      },
+      "review_note": "The listed matters must be taken into account when relevant and known, subject to the specific conditions in paragraph 2 and the statutory exceptions.",
+      "passage_ids": [
+        "16A(2)"
+      ]
+    },
+    {
+      "id": "crimes_sentencing_16a_rehabilitation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2AAA",
+      "boolean_inputs": [
+        "specifiedOffence"
+      ],
+      "formula": {
+        "var": "specifiedOffence"
+      },
+      "review_note": "For the specified Commonwealth offence the court must have regard to rehabilitation, including the relevant and known matters in subsection 2AAA.",
+      "passage_ids": [
+        "16A(2AAA)"
+      ]
+    },
+    {
+      "id": "crimes_sentencing_16a_cultural_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "underSubsection1Or2",
+        "paragraphMa",
+        "exceptionUnder2AA",
+        "specifiedReason"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "underSubsection1Or2"
+          },
+          {
+            "not": {
+              "var": "paragraphMa"
+            }
+          },
+          {
+            "not": {
+              "var": "exceptionUnder2AA"
+            }
+          },
+          {
+            "var": "specifiedReason"
+          }
+        ]
+      },
+      "review_note": "Customary law or cultural practice cannot be used for the specified reasons under subsections 1 or 2, except paragraph 2(ma) and subsection 2AA cases.",
+      "passage_ids": [
+        "16A(2A)"
+      ]
+    },
+    {
+      "id": "crimes_sentencing_16a_hatred_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2AAB",
+      "boolean_inputs": [
+        "listedOffence"
+      ],
+      "formula": {
+        "var": "listedOffence"
+      },
+      "review_note": "Paragraph 2(mb) does not apply for the offences enumerated in subsection 2AAB.",
+      "passage_ids": [
+        "16A(2AAB)"
+      ]
+    },
+    {
+      "id": "crimes_sentencing_16a_hostility_sufficient",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2AAC",
+      "boolean_inputs": [
+        "hostilityAtRelevantTime",
+        "relatedProtectedOrigin"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hostilityAtRelevantTime"
+          },
+          {
+            "var": "relatedProtectedOrigin"
+          }
+        ]
+      },
+      "review_note": "The specified demonstration or expression of hostility or malice is sufficient for the hatred condition. Other proof remains possible.",
+      "passage_ids": [
+        "16A(2AAC)"
+      ]
+    },
+    {
+      "id": "crimes_sentencing_16a_order_conditions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "specifiedOrder"
+      ],
+      "formula": {
+        "var": "specifiedOrder"
+      },
+      "review_note": "For orders under 19B(1), 20(1) or 20AB(1), consider the nature and severity of conditions that may apply.",
+      "passage_ids": [
+        "16A(3)"
+      ]
+    }
+  ]
+}

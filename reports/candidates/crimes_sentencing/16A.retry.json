@@ -1,0 +1,178 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T22:37:21.732961+00:00",
+  "source": {
+    "key": "crimes-act-1914",
+    "title": "Crimes Act 1914",
+    "version_id": "C2026C00528",
+    "url": "https://www.legislation.gov.au/C1914A00012/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "c3e85f7f296f87e940164608304d11b6b63ed70df7d4488c2cd91ccdffbf1633"
+  },
+  "provision": "16A",
+  "provision_key": "v3:47492b8b996c6410cdbd3a5905375cd30bab947627a29e000e42582a1a82867a",
+  "locator": "Part IB — Sentencing, imprisonment and release of federal offenders / Division 2 — General sentencing principles / section 16A Matters to which court to have regard when passing sentence etc.—federal offences",
+  "extractor_version": 5,
+  "provision_sha256": "114fe4d56b7ccb3a627b389c159d6305e073bbfa364d9768c2adb6a67adfef40",
+  "focus": "2A",
+  "focus_span": {
+    "start": 4006,
+    "end": 4405,
+    "sha256": "6cb34187040c6942162eb956057ad693675a2040330904bc6d5669414010adc3"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "the cultural practice reason is prohibited under subsection 2A",
+  "usage": {
+    "elapsed_ms": 3191.57,
+    "prompt_sha256": "fc42a79fdf5a48be42f923ec0961e064c3743f32c505b11e1ba270d51156a629",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 397,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 291,
+    "load_duration_ns": 137479840
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3191.57,
+        "prompt_sha256": "fc42a79fdf5a48be42f923ec0961e064c3743f32c505b11e1ba270d51156a629",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 397,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 291,
+        "load_duration_ns": 137479840
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "cultural_practice_reason_prohibited",
+    "meaning": "true means the cultural practice is used as a reason for excusing, justifying, authorising, requiring, lessening, or aggravating the seriousness of the criminal behaviour",
+    "inputs": [
+      "excusing",
+      "justifying",
+      "authorising",
+      "requiring",
+      "lessening",
+      "aggravating"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "excusing",
+          "value": true
+        },
+        {
+          "input": "justifying",
+          "value": true
+        },
+        {
+          "input": "authorising",
+          "value": true
+        },
+        {
+          "input": "requiring",
+          "value": true
+        },
+        {
+          "input": "lessening",
+          "value": true
+        },
+        {
+          "input": "aggravating",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "excusing",
+          "value": true
+        },
+        {
+          "input": "justifying",
+          "value": true
+        },
+        {
+          "input": "authorising",
+          "value": true
+        },
+        {
+          "input": "requiring",
+          "value": true
+        },
+        {
+          "input": "lessening",
+          "value": true
+        },
+        {
+          "input": "aggravating",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the court must not take into account any form of customary law or cultural practice as a reason",
+      "the prohibition applies only to subsection (1) or (2) excluding paragraph (2)(ma)"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "excusing"
+          },
+          {
+            "var": "justifying"
+          },
+          {
+            "var": "authorising"
+          },
+          {
+            "var": "requiring"
+          },
+          {
+            "var": "lessening"
+          },
+          {
+            "var": "aggravating"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "excusing"
+          },
+          {
+            "var": "justifying"
+          },
+          {
+            "var": "authorising"
+          },
+          {
+            "var": "requiring"
+          },
+          {
+            "var": "lessening"
+          },
+          {
+            "var": "aggravating"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 4006,
+    "end": 4404,
+    "sha256": "91007177516f1713d9025a2c5414246071828991454445625a7bf8e987298fd5"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

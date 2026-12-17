@@ -1,0 +1,55 @@
+{
+  "model_sha256": "414f32fe3fa66787d95f445dc575a4c85ee1fc4fcf78a91b63c680f187837848",
+  "spec_sha256": {
+    "crimes_sentencing_16A.json": "bdb4fce61ed585f1fcd2f9749958f511e0b281aaecd6db00ed51fc9f146491f8",
+    "crimes_sentencing_16B.json": "f0d5fdf60469356191d37de9fce77ba98dfef8ac0c0a91c2510343bc31b14eec",
+    "crimes_sentencing_16C.json": "143ae1cf6528a5ba749cc77ac4203d87994f64dbd562f1219457edf380ad7d55"
+  },
+  "scope": "Selected sections 16A\u201316C duties. Findings are supplied; no sentence is computed.",
+  "checks": [
+    {
+      "scenario": "factor",
+      "assignments": 576
+    },
+    {
+      "scenario": "aggravating-reason",
+      "assignments": 96
+    },
+    {
+      "scenario": "plea-matter",
+      "assignments": 192
+    },
+    {
+      "scenario": "rehabilitation-matter",
+      "assignments": 64
+    },
+    {
+      "scenario": "cultural-bar",
+      "assignments": 112
+    },
+    {
+      "scenario": "existing-sentence",
+      "assignments": 4
+    },
+    {
+      "scenario": "financial",
+      "assignments": 8
+    },
+    {
+      "scenario": "appropriateSeverityRequired",
+      "assignments": 2
+    },
+    {
+      "scenario": "rehabilitationObjective",
+      "assignments": 2
+    },
+    {
+      "scenario": "specifiedOrderNeedsConditionReview",
+      "assignments": 2
+    },
+    {
+      "scenario": "unknownFinancesNotABar",
+      "assignments": 2
+    }
+  ]
+}

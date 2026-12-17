@@ -4916,3 +4916,15 @@ conditions, with legal classifications supplied.
 The [draft comparisons](judiciary_39b_comparisons.json) show differences for
 39B(1) and 39B(1D) under the recorded assumptions. The 39B(1B) draft matches
 under its restricted mapping. No statutory contradiction is established.
+
+## Crimes Act sentencing considerations
+
+The [sentencing model](../LeanAuLaw/Commonwealth/FederalSentencing.lean)
+checks selected section 16A factor conditions and exceptions, section 16B
+existing-sentence considerations and section 16C financial circumstances.
+The [finite checks](crimes_sentencing_checks.json) exercise 1,060 assignments.
+The [draft comparison](crimes_sentencing_comparisons.json) finds two
+differences in four section 16B assignments. Section 16C matches under
+the stated findings. The initial section 16A draft failed validation.
+The subsection 2A retry differed in 62 of 64 assignments under the restricted
+mapping. No statutory contradiction is established by these comparisons.

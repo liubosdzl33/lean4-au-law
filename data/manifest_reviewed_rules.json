@@ -272,6 +272,18 @@
       "format": "epub",
       "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
       "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+    },
+    {
+      "key": "crimes-act-1914",
+      "title": "Crimes Act 1914",
+      "series_id": "C1914A00012",
+      "version_id": "C2026C00528",
+      "version_date": "2026-12-06",
+      "status": "inForce",
+      "status_as_at": "2026-12-15",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C1914A00012/2026-12-06/2026-12-06/text/original/epub",
+      "sha256": "c3e85f7f296f87e940164608304d11b6b63ed70df7d4488c2cd91ccdffbf1633"
     }
   ],
   "purpose": "Pinned Commonwealth sources used by the source-reviewed Lean rule generator."

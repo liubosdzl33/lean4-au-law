@@ -1,15 +1,15 @@
 {
-  "created_at_utc": "2026-12-17T22:29:29.341425+00:00",
-  "manifest_sha256": "52a520615404f19702490d05c8b249c9eacbe0aeb6137738745a2c9e785a8850",
-  "ledger_sha256": "bc9c52b808c3ac86453259a4bf3637910a2a89c36080f2aef106b92675732307",
+  "created_at_utc": "2026-12-17T22:36:02.699284+00:00",
+  "manifest_sha256": "3ef18bc9c55a64341316ad22f92eaf38ed152b4237a8ca8950c7289e635fae7d",
+  "ledger_sha256": "c1ed99a924ee36db9fd34b78bb17dccd61d892ace93a498a36518e9f2535c73d",
   "extractor_version": 5,
-  "source_count": 22,
+  "source_count": 23,
   "summary": {
-    "extracted_headings": 23935,
-    "headings_with_matching_rules": 1314,
-    "headings_without_matching_rules": 22621,
-    "reviewed_rules": 4816,
-    "matched_rules": 4816,
+    "extracted_headings": 24607,
+    "headings_with_matching_rules": 1317,
+    "headings_without_matching_rules": 23290,
+    "reviewed_rules": 4826,
+    "matched_rules": 4826,
     "unmatched_rules": 0
   },
   "sources": [
@@ -253,6 +253,17 @@
       "headings_without_matching_rules": 151,
       "reviewed_rules": 9,
       "matched_rules": 9,
+      "unmatched_rule_ids": []
+    },
+    {
+      "source_key": "crimes-act-1914",
+      "version_id": "C2026C00528",
+      "sha256": "c3e85f7f296f87e940164608304d11b6b63ed70df7d4488c2cd91ccdffbf1633",
+      "extracted_headings": 672,
+      "headings_with_matching_rules": 3,
+      "headings_without_matching_rules": 669,
+      "reviewed_rules": 10,
+      "matched_rules": 10,
       "unmatched_rule_ids": []
     }
   ],

@@ -1,8 +1,8 @@
 {
-  "created_at_utc": "2026-12-17T22:30:12.849867+00:00",
-  "ledger_sha256": "bc9c52b808c3ac86453259a4bf3637910a2a89c36080f2aef106b92675732307",
-  "manifest_sha256": "52a520615404f19702490d05c8b249c9eacbe0aeb6137738745a2c9e785a8850",
-  "checked_in_lean_sha256": "174eaaaeaa7dd944d599986445b5bb53f7e1021cee121a960a670287fe8c1030",
+  "created_at_utc": "2026-12-17T22:36:46.902458+00:00",
+  "ledger_sha256": "c1ed99a924ee36db9fd34b78bb17dccd61d892ace93a498a36518e9f2535c73d",
+  "manifest_sha256": "3ef18bc9c55a64341316ad22f92eaf38ed152b4237a8ca8950c7289e635fae7d",
+  "checked_in_lean_sha256": "9542742db73bb0c686aeb48d9a1ce8335a6f6dd9b9baa4336950dfcbefa3807a",
   "checked_in_module_sha256": {
     "Reviewed/Base.lean": "1e21f6de88115173e0141620d7430920bb8872f1bbf6b1c56a86558ccf02aa3e",
     "Reviewed/SourceActsInterpretationAct1901.lean": "f595e1e440690c25a53915febc0181274897e75ecdcff119fa9e697c5c554f55",
@@ -12,6 +12,7 @@
     "Reviewed/SourceCompetitionConsumerAct2010.lean": "4f2d953fb63ba503848785e4f9fbc338b94943e9bfb21ee04f04ea3d14a7b1e6",
     "Reviewed/SourceCorporationsAct2001.lean": "f227ad82ace6d89ca7116d9dbe60069d94844512b33434f2e60cc30bb27bff5f",
     "Reviewed/SourceCorporationsRegulations2001.lean": "6a00b0f87196e8a0660cbff3f52ca83aa21b547a6bf240be0568ac7db9abe74d",
+    "Reviewed/SourceCrimesAct1914.lean": "8b93642463c191eb44787b20377d5a2e00f086177af29ad9052f166303972aa3",
     "Reviewed/SourceCriminalCodeAct1995.lean": "b75227257ecc5a2f857ed205595d67b2e741aac90ab6b5dc384759e8dae63c1f",
     "Reviewed/SourceEvidenceAct1995.lean": "9cf7f313e403c65e7d610ffe14785f03c09f725160ed42559146038b1829b4dc",
     "Reviewed/SourceFairWorkAct2009.lean": "7b443baca1d887596d47e9c708eed1827ca4e8a39ddecca377e2b8893ca7c068",
@@ -27,10 +28,10 @@
     "Reviewed/SourcePrivacyAct1988.lean": "5a231b65bd3af9b3daf32130ebd492f06483044890b4bec8a6d0f99d57d8fccb",
     "Reviewed/SourceSocialSecurityAct1991.lean": "c15afb707eb85eb711c7fb587d50645f7eb68811f42029a6af54afd541f704c4",
     "Reviewed/SourceTaxationAdministrationAct1953.lean": "6488d5d65bf6e61c604071f58b5f66e8d26cb0c5d14923f25c6e356e99a25de3",
-    "ReviewedRules.lean": "174eaaaeaa7dd944d599986445b5bb53f7e1021cee121a960a670287fe8c1030"
+    "ReviewedRules.lean": "9542742db73bb0c686aeb48d9a1ce8335a6f6dd9b9baa4336950dfcbefa3807a"
   },
-  "rule_count": 4816,
-  "title_section_pairs": 1313,
+  "rule_count": 4826,
+  "title_section_pairs": 1316,
   "sources": [
     {
       "key": "acts-interpretation-act-1901",
@@ -66,6 +67,11 @@
       "key": "corporations-regulations-2001",
       "version_id": "F2026C00854",
       "sha256": "daf6e4010510d27ddbf2b61b2e5cb62a2314b8c989afb74a85b36f75b5eff340"
+    },
+    {
+      "key": "crimes-act-1914",
+      "version_id": "C2026C00528",
+      "sha256": "c3e85f7f296f87e940164608304d11b6b63ed70df7d4488c2cd91ccdffbf1633"
     },
     {
       "key": "criminal-code-act-1995",
@@ -150,6 +156,6 @@
     "lean_sha256": "f2a6b0b1862b4d04a482adc687ec93e460775b113d139ddb8c021e43bb086eef",
     "source_check_exit_code": 0
   },
-  "elapsed_seconds": 43.389,
+  "elapsed_seconds": 44.086,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

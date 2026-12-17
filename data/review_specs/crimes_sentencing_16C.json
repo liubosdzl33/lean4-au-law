@@ -1,0 +1,67 @@
+{
+  "source_key": "crimes-act-1914",
+  "version_id": "C2026C00528",
+  "source_sha256": "c3e85f7f296f87e940164608304d11b6b63ed70df7d4488c2cd91ccdffbf1633",
+  "provision": "16C",
+  "provision_key": "v3:bc346f0bb4eb024b1ed92a39822d2fcdc57cc2f8ed2b4cd3a560fba0c640eb4c",
+  "provision_sha256": "978f1a5c18e4290c7df3b9075a3bbac72fb0bfc762134815faa7b37a5d00454f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "16C": {
+      "start": 0,
+      "end": 435,
+      "sha256": "978f1a5c18e4290c7df3b9075a3bbac72fb0bfc762134815faa7b37a5d00454f"
+    },
+    "16C(1)": {
+      "start": 10,
+      "end": 267,
+      "sha256": "ef73e339407dae3fb47ae9765b8c9988d31f127828f65504a65af48fcbc11890"
+    },
+    "16C(2)": {
+      "start": 268,
+      "end": 435,
+      "sha256": "c740b48fa4431687133b267cea41b81569a51ef70cef085ea1b20c60e73f3ba0"
+    }
+  },
+  "rules": [
+    {
+      "id": "crimes_sentencing_16c_financial_consideration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "beforeFederalFine",
+        "financialCircumstancesAscertainable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeFederalFine"
+          },
+          {
+            "var": "financialCircumstancesAscertainable"
+          }
+        ]
+      },
+      "review_note": "Before a federal fine, consider the person\u2019s financial circumstances, subject to subsection 2.",
+      "passage_ids": [
+        "16C(1)"
+      ]
+    },
+    {
+      "id": "crimes_sentencing_16c_unknown_not_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "financialCircumstancesUnascertainable"
+      ],
+      "formula": {
+        "var": "financialCircumstancesUnascertainable"
+      },
+      "review_note": "Inability to ascertain financial circumstances does not by itself prevent a fine.",
+      "passage_ids": [
+        "16C(2)"
+      ]
+    }
+  ]
+}

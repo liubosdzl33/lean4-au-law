@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:27:23.388359+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "243B",
+  "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms",
+  "extractor_version": 5,
+  "provision_sha256": "f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7",
+  "focus": "4",
+  "focus_span": {
+    "start": 2698,
+    "end": 2876,
+    "sha256": "b1c99769d8e96d10de37b6fc4b9e1fe5f11ec02df56adca1b050caf4f09f047e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify who is bound by an order.",
+  "usage": {
+    "elapsed_ms": 2258.3,
+    "prompt_sha256": "9dfa05b2e393ffd6284841cffea6262bc68e8d23b75419d8cf98911854a5df14",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 363,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 139,
+    "load_duration_ns": 134638274
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2258.3,
+        "prompt_sha256": "9dfa05b2e393ffd6284841cffea6262bc68e8d23b75419d8cf98911854a5df14",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 363,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 139,
+        "load_duration_ns": 134638274
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "bound_by_order",
+    "meaning": "true means the person is legally obligated to comply with the order",
+    "inputs": [
+      "person_affected_by_order"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "person_affected_by_order",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'person affected by the order'",
+      "does not model the process by which a person is determined to be affected",
+      "does not model the scope of the order's applicability beyond the person affected"
+    ]
+  },
+  "formula": {
+    "var": "person_affected_by_order"
+  },
+  "evidence_span": {
+    "start": 2698,
+    "end": 2876,
+    "sha256": "b1c99769d8e96d10de37b6fc4b9e1fe5f11ec02df56adca1b050caf4f09f047e"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

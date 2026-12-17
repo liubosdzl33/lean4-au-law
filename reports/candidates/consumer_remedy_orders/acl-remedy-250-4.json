@@ -1,0 +1,84 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:28:46.017244+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "250",
+  "provision_key": "v3:b9ed98dd1513860a0c5fd14f97fc7f35f51fd8e49cad272e1c665e6d8325b583",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 250 Declarations relating to consumer contracts and small business contracts",
+  "extractor_version": 5,
+  "provision_sha256": "86f83e85325ed36abfc7070e3add75aa32d155d432e6ea1d73eee8cdcd75d151",
+  "focus": "4",
+  "focus_span": {
+    "start": 563,
+    "end": 650,
+    "sha256": "f7f50e9dedfc0a27e1bd9b6ebe124db0dffeb2929d81f1f236d384cd86285129"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the Part 2-3 applicability requirement.",
+  "usage": {
+    "elapsed_ms": 1265.75,
+    "prompt_sha256": "f336c332344806f4387c2401db910003241c0a95d6bdef4bd66c855fee88b827",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 339,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 113,
+    "load_duration_ns": 132329890
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1265.75,
+        "prompt_sha256": "f336c332344806f4387c2401db910003241c0a95d6bdef4bd66c855fee88b827",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 339,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 113,
+        "load_duration_ns": 132329890
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "part_2_3_applicability_requirement",
+    "meaning": "true means Part 2-3 does not apply to the contract",
+    "inputs": [
+      "part_2_3_applies"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "part_2_3_applies",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the text does not specify what constitutes Part 2-3 applicability",
+      "does not model the conditions under which Part 2-3 applies"
+    ]
+  },
+  "formula": {
+    "not": {
+      "var": "part_2_3_applies"
+    }
+  },
+  "evidence_span": {
+    "start": 563,
+    "end": 649,
+    "sha256": "66b10e8f4a06c38f26df3a0805d9bc363122ba5f8e4b12f15972fde66d313c98"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

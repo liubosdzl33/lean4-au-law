@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:28:37.563665+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "250",
+  "provision_key": "v3:b9ed98dd1513860a0c5fd14f97fc7f35f51fd8e49cad272e1c665e6d8325b583",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 250 Declarations relating to consumer contracts and small business contracts",
+  "extractor_version": 5,
+  "provision_sha256": "86f83e85325ed36abfc7070e3add75aa32d155d432e6ea1d73eee8cdcd75d151",
+  "focus": "3",
+  "focus_span": {
+    "start": 473,
+    "end": 563,
+    "sha256": "420a83951cfc10bfd99b495a472af02067120bdf681375c3cf3846f13eed6eb0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the standard form requirement.",
+  "usage": {
+    "elapsed_ms": 1957.32,
+    "prompt_sha256": "b19bf128de25e806cd7f612ea2554300019172ea8e70e1b43730417cd11ed885",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 328,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 137,
+    "load_duration_ns": 132688455
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1957.32,
+        "prompt_sha256": "b19bf128de25e806cd7f612ea2554300019172ea8e70e1b43730417cd11ed885",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 328,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 137,
+        "load_duration_ns": 132688455
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "standard_form_requirement",
+    "meaning": "true means the contract is a standard form contract",
+    "inputs": [
+      "contract_is_standard_form"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "contract_is_standard_form",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the subsection does not specify what constitutes a standard form contract",
+      "the requirement applies only when subsections (1) and (2) are in effect",
+      "the text does not define 'standard form contract' for modeling purposes"
+    ]
+  },
+  "formula": {
+    "var": "contract_is_standard_form"
+  },
+  "evidence_span": {
+    "start": 473,
+    "end": 562,
+    "sha256": "8dbde5dc08803ea1e5f078a405c0cf4aa6aa2d874f5ba35a2edbc177640ff3bf"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

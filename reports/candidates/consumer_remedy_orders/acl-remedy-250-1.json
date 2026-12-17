@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:28:19.013897+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "250",
+  "provision_key": "v3:b9ed98dd1513860a0c5fd14f97fc7f35f51fd8e49cad272e1c665e6d8325b583",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 250 Declarations relating to consumer contracts and small business contracts",
+  "extractor_version": 5,
+  "provision_sha256": "86f83e85325ed36abfc7070e3add75aa32d155d432e6ea1d73eee8cdcd75d151",
+  "focus": "1",
+  "focus_span": {
+    "start": 77,
+    "end": 227,
+    "sha256": "743661384a8771cdd0c49a2ba09aba9a3318b8383673ba43ec6e2014b9363b5a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify consumer contract declaration applications.",
+  "usage": {
+    "elapsed_ms": 1895.25,
+    "prompt_sha256": "9ae84035ba42fc651f7018dedc508b11ac0203ecd217e6cf8c9f14dacd696a61",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 350,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 155,
+    "load_duration_ns": 132566203
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1895.25,
+        "prompt_sha256": "9ae84035ba42fc651f7018dedc508b11ac0203ecd217e6cf8c9f14dacd696a61",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 350,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 155,
+        "load_duration_ns": 132566203
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "consumer_contract_declaration_application",
+    "meaning": "true means the application is made by a party to the contract or the regulator",
+    "inputs": [
+      "party_to_contract",
+      "regulator"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "party_to_contract",
+          "value": true
+        },
+        {
+          "input": "regulator",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the criteria for an unfair term",
+      "does not model the conditions under which the Court may declare a term",
+      "does not model the nature of the consumer contract"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "party_to_contract"
+      },
+      {
+        "var": "regulator"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 77,
+    "end": 226,
+    "sha256": "af781ddecb03a7a4b6250f691818662aef68544aa4b135440f4fdeaf4fc66cd9"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

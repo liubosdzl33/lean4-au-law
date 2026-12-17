@@ -8479,6 +8479,1041 @@ theorem acl_redress_240_no_loss_finding_depends_on_determining239Order :
 theorem acl_redress_240_no_loss_finding_rejecting_assignment :
     acl_redress_240_no_loss_finding false = false := rfl
 
+/- Reviewed on 2026-12-18. A non-party is bound where the loss has been redressed, prevented or reduced in accordance with the order and the non-party accepted it.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 241 When a non ‑ party is bound by a redress order etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5c6ebe0ebda7b817fa1091de40fdda08a255c26c46a57fb668883809629f87d1. -/
+def acl_remedy_241_binding (order239 redressInAccordance accepted : Bool) : Bool :=
+  (order239 && redressInAccordance && accepted)
+theorem acl_remedy_241_binding_satisfying_assignment :
+    acl_remedy_241_binding true true true = true := rfl
+theorem acl_remedy_241_binding_depends_on_order239 :
+    (acl_remedy_241_binding false true true = false) ∧
+      acl_remedy_241_binding true true true = true := by constructor <;> rfl
+theorem acl_remedy_241_binding_depends_on_redressInAccordance :
+    (acl_remedy_241_binding true false true = false) ∧
+      acl_remedy_241_binding true true true = true := by constructor <;> rfl
+theorem acl_remedy_241_binding_depends_on_accepted :
+    (acl_remedy_241_binding true true false = false) ∧
+      acl_remedy_241_binding true true true = true := by constructor <;> rfl
+theorem acl_remedy_241_binding_rejecting_assignment :
+    acl_remedy_241_binding false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Other section 239 orders relating to that loss have no effect for the bound non-party.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 241 When a non ‑ party is bound by a redress order etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5c6ebe0ebda7b817fa1091de40fdda08a255c26c46a57fb668883809629f87d1. -/
+def acl_remedy_241_other_order (otherOrder239 relatesToSameLoss binding : Bool) : Bool :=
+  (otherOrder239 && relatesToSameLoss && binding)
+theorem acl_remedy_241_other_order_satisfying_assignment :
+    acl_remedy_241_other_order true true true = true := rfl
+theorem acl_remedy_241_other_order_depends_on_otherOrder239 :
+    (acl_remedy_241_other_order false true true = false) ∧
+      acl_remedy_241_other_order true true true = true := by constructor <;> rfl
+theorem acl_remedy_241_other_order_depends_on_relatesToSameLoss :
+    (acl_remedy_241_other_order true false true = false) ∧
+      acl_remedy_241_other_order true true true = true := by constructor <;> rfl
+theorem acl_remedy_241_other_order_depends_on_binding :
+    (acl_remedy_241_other_order true true false = false) ∧
+      acl_remedy_241_other_order true true true = true := by constructor <;> rfl
+theorem acl_remedy_241_other_order_rejecting_assignment :
+    acl_remedy_241_other_order false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The bar concerns a claim, action or demand against the person for that loss, despite other Commonwealth, state or territory law.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 241 When a non ‑ party is bound by a redress order etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 5c6ebe0ebda7b817fa1091de40fdda08a255c26c46a57fb668883809629f87d1. -/
+def acl_remedy_241_claim_bar (binding sameLoss claimAgainstPerson : Bool) : Bool :=
+  (binding && sameLoss && claimAgainstPerson)
+theorem acl_remedy_241_claim_bar_satisfying_assignment :
+    acl_remedy_241_claim_bar true true true = true := rfl
+theorem acl_remedy_241_claim_bar_depends_on_binding :
+    (acl_remedy_241_claim_bar false true true = false) ∧
+      acl_remedy_241_claim_bar true true true = true := by constructor <;> rfl
+theorem acl_remedy_241_claim_bar_depends_on_sameLoss :
+    (acl_remedy_241_claim_bar true false true = false) ∧
+      acl_remedy_241_claim_bar true true true = true := by constructor <;> rfl
+theorem acl_remedy_241_claim_bar_depends_on_claimAgainstPerson :
+    (acl_remedy_241_claim_bar true true false = false) ∧
+      acl_remedy_241_claim_bar true true true = true := by constructor <;> rfl
+theorem acl_remedy_241_claim_bar_rejecting_assignment :
+    acl_remedy_241_claim_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The listed orders are non-exhaustive examples under sections 237 to 239 against the respondent.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934. -/
+def acl_remedy_243_scope (under237or238or239 respondent : Bool) : Bool :=
+  (under237or238or239 && respondent)
+theorem acl_remedy_243_scope_satisfying_assignment :
+    acl_remedy_243_scope true true = true := rfl
+theorem acl_remedy_243_scope_depends_on_under237or238or239 :
+    (acl_remedy_243_scope false true = false) ∧
+      acl_remedy_243_scope true true = true := by constructor <;> rfl
+theorem acl_remedy_243_scope_depends_on_respondent :
+    (acl_remedy_243_scope true false = false) ∧
+      acl_remedy_243_scope true true = true := by constructor <;> rfl
+theorem acl_remedy_243_scope_rejecting_assignment :
+    acl_remedy_243_scope false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court may declare all or part of the relevant contract or collateral arrangement void.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934. -/
+def acl_remedy_243_void (contractOrCollateral voidOrder : Bool) : Bool :=
+  (contractOrCollateral && voidOrder)
+theorem acl_remedy_243_void_satisfying_assignment :
+    acl_remedy_243_void true true = true := rfl
+theorem acl_remedy_243_void_depends_on_contractOrCollateral :
+    (acl_remedy_243_void false true = false) ∧
+      acl_remedy_243_void true true = true := by constructor <;> rfl
+theorem acl_remedy_243_void_depends_on_voidOrder :
+    (acl_remedy_243_void true false = false) ∧
+      acl_remedy_243_void true true = true := by constructor <;> rfl
+theorem acl_remedy_243_void_rejecting_assignment :
+    acl_remedy_243_void false false = false := rfl
+
+/- Reviewed on 2026-12-18. A void order may specify ab initio or a date, including an earlier date, if the court thinks fit.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934. -/
+def acl_remedy_243_void_date (voidOrder courtThinksFit specifiedDateOrAbInitio : Bool) : Bool :=
+  (voidOrder && courtThinksFit && specifiedDateOrAbInitio)
+theorem acl_remedy_243_void_date_satisfying_assignment :
+    acl_remedy_243_void_date true true true = true := rfl
+theorem acl_remedy_243_void_date_depends_on_voidOrder :
+    (acl_remedy_243_void_date false true true = false) ∧
+      acl_remedy_243_void_date true true true = true := by constructor <;> rfl
+theorem acl_remedy_243_void_date_depends_on_courtThinksFit :
+    (acl_remedy_243_void_date true false true = false) ∧
+      acl_remedy_243_void_date true true true = true := by constructor <;> rfl
+theorem acl_remedy_243_void_date_depends_on_specifiedDateOrAbInitio :
+    (acl_remedy_243_void_date true true false = false) ∧
+      acl_remedy_243_void_date true true true = true := by constructor <;> rfl
+theorem acl_remedy_243_void_date_rejecting_assignment :
+    acl_remedy_243_void_date false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court may vary the relevant contract or collateral arrangement as specified.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934. -/
+def acl_remedy_243_vary (contractOrCollateral variationSpecified : Bool) : Bool :=
+  (contractOrCollateral && variationSpecified)
+theorem acl_remedy_243_vary_satisfying_assignment :
+    acl_remedy_243_vary true true = true := rfl
+theorem acl_remedy_243_vary_depends_on_contractOrCollateral :
+    (acl_remedy_243_vary false true = false) ∧
+      acl_remedy_243_vary true true = true := by constructor <;> rfl
+theorem acl_remedy_243_vary_depends_on_variationSpecified :
+    (acl_remedy_243_vary true false = false) ∧
+      acl_remedy_243_vary true true = true := by constructor <;> rfl
+theorem acl_remedy_243_vary_rejecting_assignment :
+    acl_remedy_243_vary false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court may specify the effective date of a variation, including an earlier date.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934. -/
+def acl_remedy_243_vary_date (variationOrder courtThinksFit specifiedDate : Bool) : Bool :=
+  (variationOrder && courtThinksFit && specifiedDate)
+theorem acl_remedy_243_vary_date_satisfying_assignment :
+    acl_remedy_243_vary_date true true true = true := rfl
+theorem acl_remedy_243_vary_date_depends_on_variationOrder :
+    (acl_remedy_243_vary_date false true true = false) ∧
+      acl_remedy_243_vary_date true true true = true := by constructor <;> rfl
+theorem acl_remedy_243_vary_date_depends_on_courtThinksFit :
+    (acl_remedy_243_vary_date true false true = false) ∧
+      acl_remedy_243_vary_date true true true = true := by constructor <;> rfl
+theorem acl_remedy_243_vary_date_depends_on_specifiedDate :
+    (acl_remedy_243_vary_date true true false = false) ∧
+      acl_remedy_243_vary_date true true true = true := by constructor <;> rfl
+theorem acl_remedy_243_vary_date_rejecting_assignment :
+    acl_remedy_243_vary_date false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court may refuse enforcement of any or all relevant provisions.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934. -/
+def acl_remedy_243_refuse (contractOrCollateral refusesEnforcement : Bool) : Bool :=
+  (contractOrCollateral && refusesEnforcement)
+theorem acl_remedy_243_refuse_satisfying_assignment :
+    acl_remedy_243_refuse true true = true := rfl
+theorem acl_remedy_243_refuse_depends_on_contractOrCollateral :
+    (acl_remedy_243_refuse false true = false) ∧
+      acl_remedy_243_refuse true true = true := by constructor <;> rfl
+theorem acl_remedy_243_refuse_depends_on_refusesEnforcement :
+    (acl_remedy_243_refuse true false = false) ∧
+      acl_remedy_243_refuse true true = true := by constructor <;> rfl
+theorem acl_remedy_243_refuse_rejecting_assignment :
+    acl_remedy_243_refuse false false = false := rfl
+
+/- Reviewed on 2026-12-18. An order may direct a refund or return of property to the injured person.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934. -/
+def acl_remedy_243_refund (refundMoney returnProperty : Bool) : Bool :=
+  (refundMoney || returnProperty)
+theorem acl_remedy_243_refund_satisfying_assignment :
+    acl_remedy_243_refund false true = true := rfl
+theorem acl_remedy_243_refund_depends_on_refundMoney :
+    (acl_remedy_243_refund false false = false) ∧
+      acl_remedy_243_refund true false = true := by constructor <;> rfl
+theorem acl_remedy_243_refund_depends_on_returnProperty :
+    (acl_remedy_243_refund false false = false) ∧
+      acl_remedy_243_refund false true = true := by constructor <;> rfl
+theorem acl_remedy_243_refund_rejecting_assignment :
+    acl_remedy_243_refund false false = false := rfl
+
+/- Reviewed on 2026-12-18. An order to pay the injured person the loss amount is excluded under section 239.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934. -/
+def acl_remedy_243_pay (payLoss under239 : Bool) : Bool :=
+  (payLoss && (!under239))
+theorem acl_remedy_243_pay_satisfying_assignment :
+    acl_remedy_243_pay true false = true := rfl
+theorem acl_remedy_243_pay_depends_on_payLoss :
+    (acl_remedy_243_pay false false = false) ∧
+      acl_remedy_243_pay true false = true := by constructor <;> rfl
+theorem acl_remedy_243_pay_depends_on_under239 :
+    (acl_remedy_243_pay true false = true) ∧
+      acl_remedy_243_pay true true = false := by constructor <;> rfl
+theorem acl_remedy_243_pay_rejecting_assignment :
+    acl_remedy_243_pay false false = false := rfl
+
+/- Reviewed on 2026-12-18. Repair or parts may be directed at the respondent’s expense for goods supplied to the injured person.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934. -/
+def acl_remedy_243_repair (goodsSuppliedByRespondent repair provideParts atRespondentExpense : Bool) : Bool :=
+  (goodsSuppliedByRespondent && (repair || provideParts) && atRespondentExpense)
+theorem acl_remedy_243_repair_satisfying_assignment :
+    acl_remedy_243_repair true false true true = true := rfl
+theorem acl_remedy_243_repair_depends_on_goodsSuppliedByRespondent :
+    (acl_remedy_243_repair false false true true = false) ∧
+      acl_remedy_243_repair true false true true = true := by constructor <;> rfl
+theorem acl_remedy_243_repair_depends_on_repair :
+    (acl_remedy_243_repair true false false true = false) ∧
+      acl_remedy_243_repair true true false true = true := by constructor <;> rfl
+theorem acl_remedy_243_repair_depends_on_provideParts :
+    (acl_remedy_243_repair true false false true = false) ∧
+      acl_remedy_243_repair true false true true = true := by constructor <;> rfl
+theorem acl_remedy_243_repair_depends_on_atRespondentExpense :
+    (acl_remedy_243_repair true false true false = false) ∧
+      acl_remedy_243_repair true false true true = true := by constructor <;> rfl
+theorem acl_remedy_243_repair_rejecting_assignment :
+    acl_remedy_243_repair false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An order may direct the supply of specified services at the respondent’s expense.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934. -/
+def acl_remedy_243_services (specifiedServices atRespondentExpense : Bool) : Bool :=
+  (specifiedServices && atRespondentExpense)
+theorem acl_remedy_243_services_satisfying_assignment :
+    acl_remedy_243_services true true = true := rfl
+theorem acl_remedy_243_services_depends_on_specifiedServices :
+    (acl_remedy_243_services false true = false) ∧
+      acl_remedy_243_services true true = true := by constructor <;> rfl
+theorem acl_remedy_243_services_depends_on_atRespondentExpense :
+    (acl_remedy_243_services true false = false) ∧
+      acl_remedy_243_services true true = true := by constructor <;> rfl
+theorem acl_remedy_243_services_rejecting_assignment :
+    acl_remedy_243_services false false = false := rfl
+
+/- Reviewed on 2026-12-18. An order may direct execution of an instrument varying, terminating or otherwise affecting the land instrument.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934. -/
+def acl_remedy_243_land (landInstrument executeInstrument vary terminateOrAffect : Bool) : Bool :=
+  (landInstrument && executeInstrument && (vary || terminateOrAffect))
+theorem acl_remedy_243_land_satisfying_assignment :
+    acl_remedy_243_land true true false true = true := rfl
+theorem acl_remedy_243_land_depends_on_landInstrument :
+    (acl_remedy_243_land false true false true = false) ∧
+      acl_remedy_243_land true true false true = true := by constructor <;> rfl
+theorem acl_remedy_243_land_depends_on_executeInstrument :
+    (acl_remedy_243_land true false false true = false) ∧
+      acl_remedy_243_land true true false true = true := by constructor <;> rfl
+theorem acl_remedy_243_land_depends_on_vary :
+    (acl_remedy_243_land true true false false = false) ∧
+      acl_remedy_243_land true true true false = true := by constructor <;> rfl
+theorem acl_remedy_243_land_depends_on_terminateOrAffect :
+    (acl_remedy_243_land true true false false = false) ∧
+      acl_remedy_243_land true true false true = true := by constructor <;> rfl
+theorem acl_remedy_243_land_rejecting_assignment :
+    acl_remedy_243_land false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A declaration and an advantaged party to the contract are required.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953. -/
+def acl_remedy_243a_scope (declaration250 respondentParty advantagedByTerm : Bool) : Bool :=
+  (declaration250 && respondentParty && advantagedByTerm)
+theorem acl_remedy_243a_scope_satisfying_assignment :
+    acl_remedy_243a_scope true true true = true := rfl
+theorem acl_remedy_243a_scope_depends_on_declaration250 :
+    (acl_remedy_243a_scope false true true = false) ∧
+      acl_remedy_243a_scope true true true = true := by constructor <;> rfl
+theorem acl_remedy_243a_scope_depends_on_respondentParty :
+    (acl_remedy_243a_scope true false true = false) ∧
+      acl_remedy_243a_scope true true true = true := by constructor <;> rfl
+theorem acl_remedy_243a_scope_depends_on_advantagedByTerm :
+    (acl_remedy_243a_scope true true false = false) ∧
+      acl_remedy_243a_scope true true true = true := by constructor <;> rfl
+theorem acl_remedy_243a_scope_rejecting_assignment :
+    acl_remedy_243a_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A contract party may apply, or the regulator may apply on behalf of consenting parties.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953. -/
+def acl_remedy_243a_application (partyApplies regulatorApplies onBehalfOfParty writtenConsent : Bool) : Bool :=
+  (partyApplies || (regulatorApplies && onBehalfOfParty && writtenConsent))
+theorem acl_remedy_243a_application_satisfying_assignment :
+    acl_remedy_243a_application false true true true = true := rfl
+theorem acl_remedy_243a_application_depends_on_partyApplies :
+    (acl_remedy_243a_application false false false false = false) ∧
+      acl_remedy_243a_application true false false false = true := by constructor <;> rfl
+theorem acl_remedy_243a_application_depends_on_regulatorApplies :
+    (acl_remedy_243a_application false false true true = false) ∧
+      acl_remedy_243a_application false true true true = true := by constructor <;> rfl
+theorem acl_remedy_243a_application_depends_on_onBehalfOfParty :
+    (acl_remedy_243a_application false true false true = false) ∧
+      acl_remedy_243a_application false true true true = true := by constructor <;> rfl
+theorem acl_remedy_243a_application_depends_on_writtenConsent :
+    (acl_remedy_243a_application false true true false = false) ∧
+      acl_remedy_243a_application false true true true = true := by constructor <;> rfl
+theorem acl_remedy_243a_application_rejecting_assignment :
+    acl_remedy_243a_application false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The order must address loss caused or likely to be caused by the declared term.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953. -/
+def acl_remedy_243a_purpose (redressCausedLoss preventOrReduceLikelyLoss : Bool) : Bool :=
+  (redressCausedLoss || preventOrReduceLikelyLoss)
+theorem acl_remedy_243a_purpose_satisfying_assignment :
+    acl_remedy_243a_purpose false true = true := rfl
+theorem acl_remedy_243a_purpose_depends_on_redressCausedLoss :
+    (acl_remedy_243a_purpose false false = false) ∧
+      acl_remedy_243a_purpose true false = true := by constructor <;> rfl
+theorem acl_remedy_243a_purpose_depends_on_preventOrReduceLikelyLoss :
+    (acl_remedy_243a_purpose false false = false) ∧
+      acl_remedy_243a_purpose false true = true := by constructor <;> rfl
+theorem acl_remedy_243a_purpose_rejecting_assignment :
+    acl_remedy_243a_purpose false false = false := rfl
+
+/- Reviewed on 2026-12-18. An order under section 243A cannot award damages.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953. -/
+def acl_remedy_243a_not_damages (awardOfDamages : Bool) : Bool :=
+  (!awardOfDamages)
+theorem acl_remedy_243a_not_damages_satisfying_assignment :
+    acl_remedy_243a_not_damages false = true := rfl
+theorem acl_remedy_243a_not_damages_depends_on_awardOfDamages :
+    (acl_remedy_243a_not_damages false = true) ∧
+      acl_remedy_243a_not_damages true = false := by constructor <;> rfl
+theorem acl_remedy_243a_not_damages_rejecting_assignment :
+    acl_remedy_243a_not_damages true = false := rfl
+
+/- Reviewed on 2026-12-18. The application may be made before the end of six years from the declaration.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953. -/
+def acl_remedy_243a_time (declaration250 beforeEndSixYearsFromDeclaration : Bool) : Bool :=
+  (declaration250 && beforeEndSixYearsFromDeclaration)
+theorem acl_remedy_243a_time_satisfying_assignment :
+    acl_remedy_243a_time true true = true := rfl
+theorem acl_remedy_243a_time_depends_on_declaration250 :
+    (acl_remedy_243a_time false true = false) ∧
+      acl_remedy_243a_time true true = true := by constructor <;> rfl
+theorem acl_remedy_243a_time_depends_on_beforeEndSixYearsFromDeclaration :
+    (acl_remedy_243a_time true false = false) ∧
+      acl_remedy_243a_time true true = true := by constructor <;> rfl
+theorem acl_remedy_243a_time_rejecting_assignment :
+    acl_remedy_243a_time false false = false := rfl
+
+/- Reviewed on 2026-12-18. The listed examples include declaring all or part of a contract or collateral arrangement void.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953. -/
+def acl_remedy_243a_void (contractOrCollateral voidOrder : Bool) : Bool :=
+  (contractOrCollateral && voidOrder)
+theorem acl_remedy_243a_void_satisfying_assignment :
+    acl_remedy_243a_void true true = true := rfl
+theorem acl_remedy_243a_void_depends_on_contractOrCollateral :
+    (acl_remedy_243a_void false true = false) ∧
+      acl_remedy_243a_void true true = true := by constructor <;> rfl
+theorem acl_remedy_243a_void_depends_on_voidOrder :
+    (acl_remedy_243a_void true false = false) ∧
+      acl_remedy_243a_void true true = true := by constructor <;> rfl
+theorem acl_remedy_243a_void_rejecting_assignment :
+    acl_remedy_243a_void false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court may give the void order retrospective effect if it thinks fit.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953. -/
+def acl_remedy_243a_void_date (voidOrder courtThinksFit specifiedDateOrAbInitio : Bool) : Bool :=
+  (voidOrder && courtThinksFit && specifiedDateOrAbInitio)
+theorem acl_remedy_243a_void_date_satisfying_assignment :
+    acl_remedy_243a_void_date true true true = true := rfl
+theorem acl_remedy_243a_void_date_depends_on_voidOrder :
+    (acl_remedy_243a_void_date false true true = false) ∧
+      acl_remedy_243a_void_date true true true = true := by constructor <;> rfl
+theorem acl_remedy_243a_void_date_depends_on_courtThinksFit :
+    (acl_remedy_243a_void_date true false true = false) ∧
+      acl_remedy_243a_void_date true true true = true := by constructor <;> rfl
+theorem acl_remedy_243a_void_date_depends_on_specifiedDateOrAbInitio :
+    (acl_remedy_243a_void_date true true false = false) ∧
+      acl_remedy_243a_void_date true true true = true := by constructor <;> rfl
+theorem acl_remedy_243a_void_date_rejecting_assignment :
+    acl_remedy_243a_void_date false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The listed examples include variation as specified.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953. -/
+def acl_remedy_243a_vary (contractOrCollateral variationSpecified : Bool) : Bool :=
+  (contractOrCollateral && variationSpecified)
+theorem acl_remedy_243a_vary_satisfying_assignment :
+    acl_remedy_243a_vary true true = true := rfl
+theorem acl_remedy_243a_vary_depends_on_contractOrCollateral :
+    (acl_remedy_243a_vary false true = false) ∧
+      acl_remedy_243a_vary true true = true := by constructor <;> rfl
+theorem acl_remedy_243a_vary_depends_on_variationSpecified :
+    (acl_remedy_243a_vary true false = false) ∧
+      acl_remedy_243a_vary true true = true := by constructor <;> rfl
+theorem acl_remedy_243a_vary_rejecting_assignment :
+    acl_remedy_243a_vary false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court may declare the effective date of a variation, including an earlier date.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953. -/
+def acl_remedy_243a_vary_date (variationOrder courtThinksFit specifiedDate : Bool) : Bool :=
+  (variationOrder && courtThinksFit && specifiedDate)
+theorem acl_remedy_243a_vary_date_satisfying_assignment :
+    acl_remedy_243a_vary_date true true true = true := rfl
+theorem acl_remedy_243a_vary_date_depends_on_variationOrder :
+    (acl_remedy_243a_vary_date false true true = false) ∧
+      acl_remedy_243a_vary_date true true true = true := by constructor <;> rfl
+theorem acl_remedy_243a_vary_date_depends_on_courtThinksFit :
+    (acl_remedy_243a_vary_date true false true = false) ∧
+      acl_remedy_243a_vary_date true true true = true := by constructor <;> rfl
+theorem acl_remedy_243a_vary_date_depends_on_specifiedDate :
+    (acl_remedy_243a_vary_date true true false = false) ∧
+      acl_remedy_243a_vary_date true true true = true := by constructor <;> rfl
+theorem acl_remedy_243a_vary_date_rejecting_assignment :
+    acl_remedy_243a_vary_date false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The listed examples include refusing enforcement of provisions.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953. -/
+def acl_remedy_243a_refuse (contractOrCollateral refusesEnforcement : Bool) : Bool :=
+  (contractOrCollateral && refusesEnforcement)
+theorem acl_remedy_243a_refuse_satisfying_assignment :
+    acl_remedy_243a_refuse true true = true := rfl
+theorem acl_remedy_243a_refuse_depends_on_contractOrCollateral :
+    (acl_remedy_243a_refuse false true = false) ∧
+      acl_remedy_243a_refuse true true = true := by constructor <;> rfl
+theorem acl_remedy_243a_refuse_depends_on_refusesEnforcement :
+    (acl_remedy_243a_refuse true false = false) ∧
+      acl_remedy_243a_refuse true true = true := by constructor <;> rfl
+theorem acl_remedy_243a_refuse_rejecting_assignment :
+    acl_remedy_243a_refuse false false = false := rfl
+
+/- Reviewed on 2026-12-18. The regulator applies against an advantaged party to the contract containing the declared term.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7. -/
+def acl_remedy_243b_scope (declaration250 regulatorApplies respondentParty advantagedByTerm : Bool) : Bool :=
+  (declaration250 && regulatorApplies && respondentParty && advantagedByTerm)
+theorem acl_remedy_243b_scope_satisfying_assignment :
+    acl_remedy_243b_scope true true true true = true := rfl
+theorem acl_remedy_243b_scope_depends_on_declaration250 :
+    (acl_remedy_243b_scope false true true true = false) ∧
+      acl_remedy_243b_scope true true true true = true := by constructor <;> rfl
+theorem acl_remedy_243b_scope_depends_on_regulatorApplies :
+    (acl_remedy_243b_scope true false true true = false) ∧
+      acl_remedy_243b_scope true true true true = true := by constructor <;> rfl
+theorem acl_remedy_243b_scope_depends_on_respondentParty :
+    (acl_remedy_243b_scope true true false true = false) ∧
+      acl_remedy_243b_scope true true true true = true := by constructor <;> rfl
+theorem acl_remedy_243b_scope_depends_on_advantagedByTerm :
+    (acl_remedy_243b_scope true true true false = false) ∧
+      acl_remedy_243b_scope true true true true = true := by constructor <;> rfl
+theorem acl_remedy_243b_scope_rejecting_assignment :
+    acl_remedy_243b_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A similar term is the same or substantially similar in effect to the declared term.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7. -/
+def acl_remedy_243b_similar (sameEffect substantiallySimilarEffect : Bool) : Bool :=
+  (sameEffect || substantiallySimilarEffect)
+theorem acl_remedy_243b_similar_satisfying_assignment :
+    acl_remedy_243b_similar false true = true := rfl
+theorem acl_remedy_243b_similar_depends_on_sameEffect :
+    (acl_remedy_243b_similar false false = false) ∧
+      acl_remedy_243b_similar true false = true := by constructor <;> rfl
+theorem acl_remedy_243b_similar_depends_on_substantiallySimilarEffect :
+    (acl_remedy_243b_similar false false = false) ∧
+      acl_remedy_243b_similar false true = true := by constructor <;> rfl
+theorem acl_remedy_243b_similar_rejecting_assignment :
+    acl_remedy_243b_similar false false = false := rfl
+
+/- Reviewed on 2026-12-18. The future or existing contract must be a standard form consumer or small business contract to which the respondent is a party.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7. -/
+def acl_remedy_243b_contract (respondentPartyToContract consumerContract smallBusinessContract standardForm : Bool) : Bool :=
+  (respondentPartyToContract && (consumerContract || smallBusinessContract) && standardForm)
+theorem acl_remedy_243b_contract_satisfying_assignment :
+    acl_remedy_243b_contract true false true true = true := rfl
+theorem acl_remedy_243b_contract_depends_on_respondentPartyToContract :
+    (acl_remedy_243b_contract false false true true = false) ∧
+      acl_remedy_243b_contract true false true true = true := by constructor <;> rfl
+theorem acl_remedy_243b_contract_depends_on_consumerContract :
+    (acl_remedy_243b_contract true false false true = false) ∧
+      acl_remedy_243b_contract true true false true = true := by constructor <;> rfl
+theorem acl_remedy_243b_contract_depends_on_smallBusinessContract :
+    (acl_remedy_243b_contract true false false true = false) ∧
+      acl_remedy_243b_contract true false true true = true := by constructor <;> rfl
+theorem acl_remedy_243b_contract_depends_on_standardForm :
+    (acl_remedy_243b_contract true false true false = false) ∧
+      acl_remedy_243b_contract true false true true = true := by constructor <;> rfl
+theorem acl_remedy_243b_contract_rejecting_assignment :
+    acl_remedy_243b_contract false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The future-contract route prevents inclusion of the similar term.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7. -/
+def acl_remedy_243b_future (similarTerm qualifyingContract futureContract preventInclusion : Bool) : Bool :=
+  (similarTerm && qualifyingContract && futureContract && preventInclusion)
+theorem acl_remedy_243b_future_satisfying_assignment :
+    acl_remedy_243b_future true true true true = true := rfl
+theorem acl_remedy_243b_future_depends_on_similarTerm :
+    (acl_remedy_243b_future false true true true = false) ∧
+      acl_remedy_243b_future true true true true = true := by constructor <;> rfl
+theorem acl_remedy_243b_future_depends_on_qualifyingContract :
+    (acl_remedy_243b_future true false true true = false) ∧
+      acl_remedy_243b_future true true true true = true := by constructor <;> rfl
+theorem acl_remedy_243b_future_depends_on_futureContract :
+    (acl_remedy_243b_future true true false true = false) ∧
+      acl_remedy_243b_future true true true true = true := by constructor <;> rfl
+theorem acl_remedy_243b_future_depends_on_preventInclusion :
+    (acl_remedy_243b_future true true true false = false) ∧
+      acl_remedy_243b_future true true true true = true := by constructor <;> rfl
+theorem acl_remedy_243b_future_rejecting_assignment :
+    acl_remedy_243b_future false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The existing-contract route addresses actual or likely loss from the similar term.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7. -/
+def acl_remedy_243b_existing (similarTerm qualifyingContract existingContract redressCausedLoss preventOrReduceLikelyLoss : Bool) : Bool :=
+  (similarTerm && qualifyingContract && existingContract && (redressCausedLoss || preventOrReduceLikelyLoss))
+theorem acl_remedy_243b_existing_satisfying_assignment :
+    acl_remedy_243b_existing true true true false true = true := rfl
+theorem acl_remedy_243b_existing_depends_on_similarTerm :
+    (acl_remedy_243b_existing false true true false true = false) ∧
+      acl_remedy_243b_existing true true true false true = true := by constructor <;> rfl
+theorem acl_remedy_243b_existing_depends_on_qualifyingContract :
+    (acl_remedy_243b_existing true false true false true = false) ∧
+      acl_remedy_243b_existing true true true false true = true := by constructor <;> rfl
+theorem acl_remedy_243b_existing_depends_on_existingContract :
+    (acl_remedy_243b_existing true true false false true = false) ∧
+      acl_remedy_243b_existing true true true false true = true := by constructor <;> rfl
+theorem acl_remedy_243b_existing_depends_on_redressCausedLoss :
+    (acl_remedy_243b_existing true true true false false = false) ∧
+      acl_remedy_243b_existing true true true true false = true := by constructor <;> rfl
+theorem acl_remedy_243b_existing_depends_on_preventOrReduceLikelyLoss :
+    (acl_remedy_243b_existing true true true false false = false) ∧
+      acl_remedy_243b_existing true true true false true = true := by constructor <;> rfl
+theorem acl_remedy_243b_existing_rejecting_assignment :
+    acl_remedy_243b_existing false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An order under section 243B cannot award damages.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7. -/
+def acl_remedy_243b_not_damages (awardOfDamages : Bool) : Bool :=
+  (!awardOfDamages)
+theorem acl_remedy_243b_not_damages_satisfying_assignment :
+    acl_remedy_243b_not_damages false = true := rfl
+theorem acl_remedy_243b_not_damages_depends_on_awardOfDamages :
+    (acl_remedy_243b_not_damages false = true) ∧
+      acl_remedy_243b_not_damages true = false := by constructor <;> rfl
+theorem acl_remedy_243b_not_damages_rejecting_assignment :
+    acl_remedy_243b_not_damages true = false := rfl
+
+/- Reviewed on 2026-12-18. The application must be made before the end of six years from the declaration.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7. -/
+def acl_remedy_243b_time (declaration250 beforeEndSixYearsFromDeclaration : Bool) : Bool :=
+  (declaration250 && beforeEndSixYearsFromDeclaration)
+theorem acl_remedy_243b_time_satisfying_assignment :
+    acl_remedy_243b_time true true = true := rfl
+theorem acl_remedy_243b_time_depends_on_declaration250 :
+    (acl_remedy_243b_time false true = false) ∧
+      acl_remedy_243b_time true true = true := by constructor <;> rfl
+theorem acl_remedy_243b_time_depends_on_beforeEndSixYearsFromDeclaration :
+    (acl_remedy_243b_time true false = false) ∧
+      acl_remedy_243b_time true true = true := by constructor <;> rfl
+theorem acl_remedy_243b_time_rejecting_assignment :
+    acl_remedy_243b_time false false = false := rfl
+
+/- Reviewed on 2026-12-18. An order binds an affected person even if not a party to the proceeding.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7. -/
+def acl_remedy_243b_binding (order243B personAffected : Bool) : Bool :=
+  (order243B && personAffected)
+theorem acl_remedy_243b_binding_satisfying_assignment :
+    acl_remedy_243b_binding true true = true := rfl
+theorem acl_remedy_243b_binding_depends_on_order243B :
+    (acl_remedy_243b_binding false true = false) ∧
+      acl_remedy_243b_binding true true = true := by constructor <;> rfl
+theorem acl_remedy_243b_binding_depends_on_personAffected :
+    (acl_remedy_243b_binding true false = false) ∧
+      acl_remedy_243b_binding true true = true := by constructor <;> rfl
+theorem acl_remedy_243b_binding_rejecting_assignment :
+    acl_remedy_243b_binding false false = false := rfl
+
+/- Reviewed on 2026-12-18. Examples include restraining future contracts or reliance on a similar term in an existing contract.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7. -/
+def acl_remedy_243b_injunction (qualifyingContract similarTerm futureContract restrainMaking existingContract restrainReliance : Bool) : Bool :=
+  (qualifyingContract && similarTerm && ((futureContract && restrainMaking) || (existingContract && restrainReliance)))
+theorem acl_remedy_243b_injunction_satisfying_assignment :
+    acl_remedy_243b_injunction true true false false true true = true := rfl
+theorem acl_remedy_243b_injunction_depends_on_qualifyingContract :
+    (acl_remedy_243b_injunction false true false false true true = false) ∧
+      acl_remedy_243b_injunction true true false false true true = true := by constructor <;> rfl
+theorem acl_remedy_243b_injunction_depends_on_similarTerm :
+    (acl_remedy_243b_injunction true false false false true true = false) ∧
+      acl_remedy_243b_injunction true true false false true true = true := by constructor <;> rfl
+theorem acl_remedy_243b_injunction_depends_on_futureContract :
+    (acl_remedy_243b_injunction true true false true false false = false) ∧
+      acl_remedy_243b_injunction true true true true false false = true := by constructor <;> rfl
+theorem acl_remedy_243b_injunction_depends_on_restrainMaking :
+    (acl_remedy_243b_injunction true true true false false false = false) ∧
+      acl_remedy_243b_injunction true true true true false false = true := by constructor <;> rfl
+theorem acl_remedy_243b_injunction_depends_on_existingContract :
+    (acl_remedy_243b_injunction true true false false false true = false) ∧
+      acl_remedy_243b_injunction true true false false true true = true := by constructor <;> rfl
+theorem acl_remedy_243b_injunction_depends_on_restrainReliance :
+    (acl_remedy_243b_injunction true true false false true false = false) ∧
+      acl_remedy_243b_injunction true true false false true true = true := by constructor <;> rfl
+theorem acl_remedy_243b_injunction_rejecting_assignment :
+    acl_remedy_243b_injunction false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Examples include voiding, varying or refusing to enforce an existing contract or relevant collateral arrangement.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7. -/
+def acl_remedy_243b_existing_remedy (qualifyingContract existingContract voidOrder variation refuseEnforcement : Bool) : Bool :=
+  (qualifyingContract && existingContract && (voidOrder || variation || refuseEnforcement))
+theorem acl_remedy_243b_existing_remedy_satisfying_assignment :
+    acl_remedy_243b_existing_remedy true true false false true = true := rfl
+theorem acl_remedy_243b_existing_remedy_depends_on_qualifyingContract :
+    (acl_remedy_243b_existing_remedy false true false false true = false) ∧
+      acl_remedy_243b_existing_remedy true true false false true = true := by constructor <;> rfl
+theorem acl_remedy_243b_existing_remedy_depends_on_existingContract :
+    (acl_remedy_243b_existing_remedy true false false false true = false) ∧
+      acl_remedy_243b_existing_remedy true true false false true = true := by constructor <;> rfl
+theorem acl_remedy_243b_existing_remedy_depends_on_voidOrder :
+    (acl_remedy_243b_existing_remedy true true false false false = false) ∧
+      acl_remedy_243b_existing_remedy true true true false false = true := by constructor <;> rfl
+theorem acl_remedy_243b_existing_remedy_depends_on_variation :
+    (acl_remedy_243b_existing_remedy true true false false false = false) ∧
+      acl_remedy_243b_existing_remedy true true false true false = true := by constructor <;> rfl
+theorem acl_remedy_243b_existing_remedy_depends_on_refuseEnforcement :
+    (acl_remedy_243b_existing_remedy true true false false false = false) ∧
+      acl_remedy_243b_existing_remedy true true false false true = true := by constructor <;> rfl
+theorem acl_remedy_243b_existing_remedy_rejecting_assignment :
+    acl_remedy_243b_existing_remedy false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An application under the listed provisions may be made without an enforcement proceeding.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 245 Interaction with other provisions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 3e564309db8db4aceaa5d4d433cf223bb8f5349b25146f2cbf7d2a64815df587. -/
+def acl_remedy_245_no_enforcement (application237or239or243Aor243B : Bool) : Bool :=
+  application237or239or243Aor243B
+theorem acl_remedy_245_no_enforcement_satisfying_assignment :
+    acl_remedy_245_no_enforcement true = true := rfl
+theorem acl_remedy_245_no_enforcement_depends_on_application237or239or243Aor243B :
+    (acl_remedy_245_no_enforcement false = false) ∧
+      acl_remedy_245_no_enforcement true = true := by constructor <;> rfl
+theorem acl_remedy_245_no_enforcement_rejecting_assignment :
+    acl_remedy_245_no_enforcement false = false := rfl
+
+/- Reviewed on 2026-12-18. An order under this Division may be made without an injunction or another specified order.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 245 Interaction with other provisions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 3e564309db8db4aceaa5d4d433cf223bb8f5349b25146f2cbf7d2a64815df587. -/
+def acl_remedy_245_independent (orderUnderDivision injunctionGranted otherOrderMade : Bool) : Bool :=
+  (orderUnderDivision && (!injunctionGranted) && (!otherOrderMade))
+theorem acl_remedy_245_independent_satisfying_assignment :
+    acl_remedy_245_independent true false false = true := rfl
+theorem acl_remedy_245_independent_depends_on_orderUnderDivision :
+    (acl_remedy_245_independent false false false = false) ∧
+      acl_remedy_245_independent true false false = true := by constructor <;> rfl
+theorem acl_remedy_245_independent_depends_on_injunctionGranted :
+    (acl_remedy_245_independent true false false = true) ∧
+      acl_remedy_245_independent true true false = false := by constructor <;> rfl
+theorem acl_remedy_245_independent_depends_on_otherOrderMade :
+    (acl_remedy_245_independent true false false = true) ∧
+      acl_remedy_245_independent true false true = false := by constructor <;> rfl
+theorem acl_remedy_245_independent_rejecting_assignment :
+    acl_remedy_245_independent false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Nothing in this Division limits the generality of Division 2.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 245 Interaction with other provisions / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 3e564309db8db4aceaa5d4d433cf223bb8f5349b25146f2cbf7d2a64815df587. -/
+def acl_remedy_245_preservation (divisionApplies : Bool) : Bool :=
+  divisionApplies
+theorem acl_remedy_245_preservation_satisfying_assignment :
+    acl_remedy_245_preservation true = true := rfl
+theorem acl_remedy_245_preservation_depends_on_divisionApplies :
+    (acl_remedy_245_preservation false = false) ∧
+      acl_remedy_245_preservation true = true := by constructor <;> rfl
+theorem acl_remedy_245_preservation_rejecting_assignment :
+    acl_remedy_245_preservation false = false := rfl
+
+/- Reviewed on 2026-12-18. A regulator application may seek orders in relation to a contravener or person involved.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 246 Non ‑ punitive orders / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 170843d710e7105f557e9255e9ea4d684c5386c9e2514eb8b099e98aeb706621. -/
+def acl_remedy_246_scope (regulatorApplies contravenedChapter2or3or4 involvedInSuchContravention : Bool) : Bool :=
+  (regulatorApplies && (contravenedChapter2or3or4 || involvedInSuchContravention))
+theorem acl_remedy_246_scope_satisfying_assignment :
+    acl_remedy_246_scope true false true = true := rfl
+theorem acl_remedy_246_scope_depends_on_regulatorApplies :
+    (acl_remedy_246_scope false false true = false) ∧
+      acl_remedy_246_scope true false true = true := by constructor <;> rfl
+theorem acl_remedy_246_scope_depends_on_contravenedChapter2or3or4 :
+    (acl_remedy_246_scope true false false = false) ∧
+      acl_remedy_246_scope true true false = true := by constructor <;> rfl
+theorem acl_remedy_246_scope_depends_on_involvedInSuchContravention :
+    (acl_remedy_246_scope true false false = false) ∧
+      acl_remedy_246_scope true false true = true := by constructor <;> rfl
+theorem acl_remedy_246_scope_rejecting_assignment :
+    acl_remedy_246_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An order may direct the person to perform a specified service for the community or a section of it.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 246 Non ‑ punitive orders / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 170843d710e7105f557e9255e9ea4d684c5386c9e2514eb8b099e98aeb706621. -/
+def acl_remedy_246_service (serviceSpecified relatedToConduct communityBenefit : Bool) : Bool :=
+  (serviceSpecified && relatedToConduct && communityBenefit)
+theorem acl_remedy_246_service_satisfying_assignment :
+    acl_remedy_246_service true true true = true := rfl
+theorem acl_remedy_246_service_depends_on_serviceSpecified :
+    (acl_remedy_246_service false true true = false) ∧
+      acl_remedy_246_service true true true = true := by constructor <;> rfl
+theorem acl_remedy_246_service_depends_on_relatedToConduct :
+    (acl_remedy_246_service true false true = false) ∧
+      acl_remedy_246_service true true true = true := by constructor <;> rfl
+theorem acl_remedy_246_service_depends_on_communityBenefit :
+    (acl_remedy_246_service true true false = false) ∧
+      acl_remedy_246_service true true true = true := by constructor <;> rfl
+theorem acl_remedy_246_service_rejecting_assignment :
+    acl_remedy_246_service false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An order may require the respondent to engage a specified person or class at their expense for a qualifying service.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 246 Non ‑ punitive orders / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 170843d710e7105f557e9255e9ea4d684c5386c9e2514eb8b099e98aeb706621. -/
+def acl_remedy_246_engage (personPays specifiedPerson specifiedClass serviceSpecified relatedToConduct communityBenefit : Bool) : Bool :=
+  (personPays && (specifiedPerson || specifiedClass) && serviceSpecified && relatedToConduct && communityBenefit)
+theorem acl_remedy_246_engage_satisfying_assignment :
+    acl_remedy_246_engage true false true true true true = true := rfl
+theorem acl_remedy_246_engage_depends_on_personPays :
+    (acl_remedy_246_engage false false true true true true = false) ∧
+      acl_remedy_246_engage true false true true true true = true := by constructor <;> rfl
+theorem acl_remedy_246_engage_depends_on_specifiedPerson :
+    (acl_remedy_246_engage true false false true true true = false) ∧
+      acl_remedy_246_engage true true false true true true = true := by constructor <;> rfl
+theorem acl_remedy_246_engage_depends_on_specifiedClass :
+    (acl_remedy_246_engage true false false true true true = false) ∧
+      acl_remedy_246_engage true false true true true true = true := by constructor <;> rfl
+theorem acl_remedy_246_engage_depends_on_serviceSpecified :
+    (acl_remedy_246_engage true false true false true true = false) ∧
+      acl_remedy_246_engage true false true true true true = true := by constructor <;> rfl
+theorem acl_remedy_246_engage_depends_on_relatedToConduct :
+    (acl_remedy_246_engage true false true true false true = false) ∧
+      acl_remedy_246_engage true false true true true true = true := by constructor <;> rfl
+theorem acl_remedy_246_engage_depends_on_communityBenefit :
+    (acl_remedy_246_engage true false true true true false = false) ∧
+      acl_remedy_246_engage true false true true true true = true := by constructor <;> rfl
+theorem acl_remedy_246_engage_rejecting_assignment :
+    acl_remedy_246_engage false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A preventive order must not exceed three years.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 246 Non ‑ punitive orders / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 170843d710e7105f557e9255e9ea4d684c5386c9e2514eb8b099e98aeb706621. -/
+def acl_remedy_246_prevention (preventsSameSimilarOrRelated periodWithinThreeYears : Bool) : Bool :=
+  (preventsSameSimilarOrRelated && periodWithinThreeYears)
+theorem acl_remedy_246_prevention_satisfying_assignment :
+    acl_remedy_246_prevention true true = true := rfl
+theorem acl_remedy_246_prevention_depends_on_preventsSameSimilarOrRelated :
+    (acl_remedy_246_prevention false true = false) ∧
+      acl_remedy_246_prevention true true = true := by constructor <;> rfl
+theorem acl_remedy_246_prevention_depends_on_periodWithinThreeYears :
+    (acl_remedy_246_prevention true false = false) ∧
+      acl_remedy_246_prevention true true = true := by constructor <;> rfl
+theorem acl_remedy_246_prevention_rejecting_assignment :
+    acl_remedy_246_prevention false false = false := rfl
+
+/- Reviewed on 2026-12-18. Programs and revision of internal operations are examples of preventive orders.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 246 Non ‑ punitive orders / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 170843d710e7105f557e9255e9ea4d684c5386c9e2514eb8b099e98aeb706621. -/
+def acl_remedy_246_program (preventivePurpose complianceProgram educationTraining reviseOperations : Bool) : Bool :=
+  (preventivePurpose && (complianceProgram || educationTraining || reviseOperations))
+theorem acl_remedy_246_program_satisfying_assignment :
+    acl_remedy_246_program true false false true = true := rfl
+theorem acl_remedy_246_program_depends_on_preventivePurpose :
+    (acl_remedy_246_program false false false true = false) ∧
+      acl_remedy_246_program true false false true = true := by constructor <;> rfl
+theorem acl_remedy_246_program_depends_on_complianceProgram :
+    (acl_remedy_246_program true false false false = false) ∧
+      acl_remedy_246_program true true false false = true := by constructor <;> rfl
+theorem acl_remedy_246_program_depends_on_educationTraining :
+    (acl_remedy_246_program true false false false = false) ∧
+      acl_remedy_246_program true false true false = true := by constructor <;> rfl
+theorem acl_remedy_246_program_depends_on_reviseOperations :
+    (acl_remedy_246_program true false false false = false) ∧
+      acl_remedy_246_program true false false true = true := by constructor <;> rfl
+theorem acl_remedy_246_program_rejecting_assignment :
+    acl_remedy_246_program false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An order may require disclosure of specified information in the specified way to specified persons.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 246 Non ‑ punitive orders / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 170843d710e7105f557e9255e9ea4d684c5386c9e2514eb8b099e98aeb706621. -/
+def acl_remedy_246_disclosure (informationPossessedOrAccessible mannerAndRecipientsSpecified : Bool) : Bool :=
+  (informationPossessedOrAccessible && mannerAndRecipientsSpecified)
+theorem acl_remedy_246_disclosure_satisfying_assignment :
+    acl_remedy_246_disclosure true true = true := rfl
+theorem acl_remedy_246_disclosure_depends_on_informationPossessedOrAccessible :
+    (acl_remedy_246_disclosure false true = false) ∧
+      acl_remedy_246_disclosure true true = true := by constructor <;> rfl
+theorem acl_remedy_246_disclosure_depends_on_mannerAndRecipientsSpecified :
+    (acl_remedy_246_disclosure true false = false) ∧
+      acl_remedy_246_disclosure true true = true := by constructor <;> rfl
+theorem acl_remedy_246_disclosure_rejecting_assignment :
+    acl_remedy_246_disclosure false false = false := rfl
+
+/- Reviewed on 2026-12-18. An order may require publication of an advertisement at the person’s expense.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 246 Non ‑ punitive orders / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 170843d710e7105f557e9255e9ea4d684c5386c9e2514eb8b099e98aeb706621. -/
+def acl_remedy_246_publish (personPays mannerSpecified termsSpecifiedOrDetermined : Bool) : Bool :=
+  (personPays && mannerSpecified && termsSpecifiedOrDetermined)
+theorem acl_remedy_246_publish_satisfying_assignment :
+    acl_remedy_246_publish true true true = true := rfl
+theorem acl_remedy_246_publish_depends_on_personPays :
+    (acl_remedy_246_publish false true true = false) ∧
+      acl_remedy_246_publish true true true = true := by constructor <;> rfl
+theorem acl_remedy_246_publish_depends_on_mannerSpecified :
+    (acl_remedy_246_publish true false true = false) ∧
+      acl_remedy_246_publish true true true = true := by constructor <;> rfl
+theorem acl_remedy_246_publish_depends_on_termsSpecifiedOrDetermined :
+    (acl_remedy_246_publish true true false = false) ∧
+      acl_remedy_246_publish true true true = true := by constructor <;> rfl
+theorem acl_remedy_246_publish_rejecting_assignment :
+    acl_remedy_246_publish false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An order under paragraph 2(aa) is not enforceable against the person to be engaged.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 246 Non ‑ punitive orders / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 170843d710e7105f557e9255e9ea4d684c5386c9e2514eb8b099e98aeb706621. -/
+def acl_remedy_246_third_party (orderUnderAA personEngagedByRespondent : Bool) : Bool :=
+  (orderUnderAA && personEngagedByRespondent)
+theorem acl_remedy_246_third_party_satisfying_assignment :
+    acl_remedy_246_third_party true true = true := rfl
+theorem acl_remedy_246_third_party_depends_on_orderUnderAA :
+    (acl_remedy_246_third_party false true = false) ∧
+      acl_remedy_246_third_party true true = true := by constructor <;> rfl
+theorem acl_remedy_246_third_party_depends_on_personEngagedByRespondent :
+    (acl_remedy_246_third_party true false = false) ∧
+      acl_remedy_246_third_party true true = true := by constructor <;> rfl
+theorem acl_remedy_246_third_party_rejecting_assignment :
+    acl_remedy_246_third_party false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 246 does not limit other powers under the Schedule.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 246 Non ‑ punitive orders / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 170843d710e7105f557e9255e9ea4d684c5386c9e2514eb8b099e98aeb706621. -/
+def acl_remedy_246_preservation (section246 : Bool) : Bool :=
+  section246
+theorem acl_remedy_246_preservation_satisfying_assignment :
+    acl_remedy_246_preservation true = true := rfl
+theorem acl_remedy_246_preservation_depends_on_section246 :
+    (acl_remedy_246_preservation false = false) ∧
+      acl_remedy_246_preservation true = true := by constructor <;> rfl
+theorem acl_remedy_246_preservation_rejecting_assignment :
+    acl_remedy_246_preservation false = false := rfl
+
+/- Reviewed on 2026-12-18. A party or the regulator may seek a declaration that a consumer contract term is unfair.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 250 Declarations relating to consumer contracts and small business contracts / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 86f83e85325ed36abfc7070e3add75aa32d155d432e6ea1d73eee8cdcd75d151. -/
+def acl_remedy_250_consumer (consumerContract partyApplies regulatorApplies : Bool) : Bool :=
+  ((consumerContract && partyApplies) || (consumerContract && regulatorApplies))
+theorem acl_remedy_250_consumer_satisfying_assignment :
+    acl_remedy_250_consumer true false true = true := rfl
+theorem acl_remedy_250_consumer_depends_on_consumerContract :
+    (acl_remedy_250_consumer false false true = false) ∧
+      acl_remedy_250_consumer true false true = true := by constructor <;> rfl
+theorem acl_remedy_250_consumer_depends_on_partyApplies :
+    (acl_remedy_250_consumer true false false = false) ∧
+      acl_remedy_250_consumer true true false = true := by constructor <;> rfl
+theorem acl_remedy_250_consumer_depends_on_regulatorApplies :
+    (acl_remedy_250_consumer true false false = false) ∧
+      acl_remedy_250_consumer true false true = true := by constructor <;> rfl
+theorem acl_remedy_250_consumer_rejecting_assignment :
+    acl_remedy_250_consumer false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A small-business party must have been covered by paragraph 23(4)(b) at entry, or the regulator may apply.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 250 Declarations relating to consumer contracts and small business contracts / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 86f83e85325ed36abfc7070e3add75aa32d155d432e6ea1d73eee8cdcd75d151. -/
+def acl_remedy_250_small_business (smallBusinessContract partyApplies coveredAtEntry regulatorApplies : Bool) : Bool :=
+  (smallBusinessContract && ((partyApplies && coveredAtEntry) || regulatorApplies))
+theorem acl_remedy_250_small_business_satisfying_assignment :
+    acl_remedy_250_small_business true false false true = true := rfl
+theorem acl_remedy_250_small_business_depends_on_smallBusinessContract :
+    (acl_remedy_250_small_business false false false true = false) ∧
+      acl_remedy_250_small_business true false false true = true := by constructor <;> rfl
+theorem acl_remedy_250_small_business_depends_on_partyApplies :
+    (acl_remedy_250_small_business true false true false = false) ∧
+      acl_remedy_250_small_business true true true false = true := by constructor <;> rfl
+theorem acl_remedy_250_small_business_depends_on_coveredAtEntry :
+    (acl_remedy_250_small_business true true false false = false) ∧
+      acl_remedy_250_small_business true true true false = true := by constructor <;> rfl
+theorem acl_remedy_250_small_business_depends_on_regulatorApplies :
+    (acl_remedy_250_small_business true false false false = false) ∧
+      acl_remedy_250_small_business true false false true = true := by constructor <;> rfl
+theorem acl_remedy_250_small_business_rejecting_assignment :
+    acl_remedy_250_small_business false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 1 and 2 apply only to standard form contracts to which Part 2-3 applies, under subsections 3 and 4.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 250 Declarations relating to consumer contracts and small business contracts / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 86f83e85325ed36abfc7070e3add75aa32d155d432e6ea1d73eee8cdcd75d151. -/
+def acl_remedy_250_scope (standardForm part23Applies : Bool) : Bool :=
+  (standardForm && part23Applies)
+theorem acl_remedy_250_scope_satisfying_assignment :
+    acl_remedy_250_scope true true = true := rfl
+theorem acl_remedy_250_scope_depends_on_standardForm :
+    (acl_remedy_250_scope false true = false) ∧
+      acl_remedy_250_scope true true = true := by constructor <;> rfl
+theorem acl_remedy_250_scope_depends_on_part23Applies :
+    (acl_remedy_250_scope true false = false) ∧
+      acl_remedy_250_scope true true = true := by constructor <;> rfl
+theorem acl_remedy_250_scope_rejecting_assignment :
+    acl_remedy_250_scope false false = false := rfl
+
+/- Reviewed on 2026-12-18. A declaration remains a matter for the court on an eligible application.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 250 Declarations relating to consumer contracts and small business contracts.
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 86f83e85325ed36abfc7070e3add75aa32d155d432e6ea1d73eee8cdcd75d151. -/
+def acl_remedy_250_declaration (eligibleApplication standardForm part23Applies courtFindsUnfair : Bool) : Bool :=
+  (eligibleApplication && standardForm && part23Applies && courtFindsUnfair)
+theorem acl_remedy_250_declaration_satisfying_assignment :
+    acl_remedy_250_declaration true true true true = true := rfl
+theorem acl_remedy_250_declaration_depends_on_eligibleApplication :
+    (acl_remedy_250_declaration false true true true = false) ∧
+      acl_remedy_250_declaration true true true true = true := by constructor <;> rfl
+theorem acl_remedy_250_declaration_depends_on_standardForm :
+    (acl_remedy_250_declaration true false true true = false) ∧
+      acl_remedy_250_declaration true true true true = true := by constructor <;> rfl
+theorem acl_remedy_250_declaration_depends_on_part23Applies :
+    (acl_remedy_250_declaration true true false true = false) ∧
+      acl_remedy_250_declaration true true true true = true := by constructor <;> rfl
+theorem acl_remedy_250_declaration_depends_on_courtFindsUnfair :
+    (acl_remedy_250_declaration true true true false = false) ∧
+      acl_remedy_250_declaration true true true true = true := by constructor <;> rfl
+theorem acl_remedy_250_declaration_rejecting_assignment :
+    acl_remedy_250_declaration false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The declaration provisions do not limit other declaration powers.
+   Source: Competition and Consumer Act 2010, C2026C00486, Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 250 Declarations relating to consumer contracts and small business contracts / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub
+   Source SHA-256: 2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68
+   Extracted provision SHA-256: 86f83e85325ed36abfc7070e3add75aa32d155d432e6ea1d73eee8cdcd75d151. -/
+def acl_remedy_250_other_powers (declarationUnder1or2 : Bool) : Bool :=
+  declarationUnder1or2
+theorem acl_remedy_250_other_powers_satisfying_assignment :
+    acl_remedy_250_other_powers true = true := rfl
+theorem acl_remedy_250_other_powers_depends_on_declarationUnder1or2 :
+    (acl_remedy_250_other_powers false = false) ∧
+      acl_remedy_250_other_powers true = true := by constructor <;> rfl
+theorem acl_remedy_250_other_powers_rejecting_assignment :
+    acl_remedy_250_other_powers false = false := rfl
+
 def acl_s3_goods_routes_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -13470,5 +14505,617 @@ theorem acl_redress_240_no_loss_finding_input_assignments_are_distinct : (boolea
 theorem acl_redress_240_no_loss_finding_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem acl_redress_240_no_loss_finding_truth_table_true_count : booleanTrueCount acl_redress_240_no_loss_finding_truth_table = 1 := by decide
 theorem acl_redress_240_no_loss_finding_truth_table_false_count : booleanFalseCount acl_redress_240_no_loss_finding_truth_table = 1 := by decide
+
+def acl_remedy_241_binding_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [order239, redressInAccordance, accepted] =>
+        acl_remedy_241_binding order239 redressInAccordance accepted
+    | _ => false)
+theorem acl_remedy_241_binding_truth_table_row_count : acl_remedy_241_binding_truth_table.length = 8 := by simp [acl_remedy_241_binding_truth_table, booleanAssignments_length]
+theorem acl_remedy_241_binding_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_remedy_241_binding_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_remedy_241_binding_truth_table_true_count : booleanTrueCount acl_remedy_241_binding_truth_table = 1 := by decide
+theorem acl_remedy_241_binding_truth_table_false_count : booleanFalseCount acl_remedy_241_binding_truth_table = 7 := by decide
+
+def acl_remedy_241_other_order_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [otherOrder239, relatesToSameLoss, binding] =>
+        acl_remedy_241_other_order otherOrder239 relatesToSameLoss binding
+    | _ => false)
+theorem acl_remedy_241_other_order_truth_table_row_count : acl_remedy_241_other_order_truth_table.length = 8 := by simp [acl_remedy_241_other_order_truth_table, booleanAssignments_length]
+theorem acl_remedy_241_other_order_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_remedy_241_other_order_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_remedy_241_other_order_truth_table_true_count : booleanTrueCount acl_remedy_241_other_order_truth_table = 1 := by decide
+theorem acl_remedy_241_other_order_truth_table_false_count : booleanFalseCount acl_remedy_241_other_order_truth_table = 7 := by decide
+
+def acl_remedy_241_claim_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [binding, sameLoss, claimAgainstPerson] =>
+        acl_remedy_241_claim_bar binding sameLoss claimAgainstPerson
+    | _ => false)
+theorem acl_remedy_241_claim_bar_truth_table_row_count : acl_remedy_241_claim_bar_truth_table.length = 8 := by simp [acl_remedy_241_claim_bar_truth_table, booleanAssignments_length]
+theorem acl_remedy_241_claim_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_remedy_241_claim_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_remedy_241_claim_bar_truth_table_true_count : booleanTrueCount acl_remedy_241_claim_bar_truth_table = 1 := by decide
+theorem acl_remedy_241_claim_bar_truth_table_false_count : booleanFalseCount acl_remedy_241_claim_bar_truth_table = 7 := by decide
+
+def acl_remedy_243_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [under237or238or239, respondent] =>
+        acl_remedy_243_scope under237or238or239 respondent
+    | _ => false)
+theorem acl_remedy_243_scope_truth_table_row_count : acl_remedy_243_scope_truth_table.length = 4 := by simp [acl_remedy_243_scope_truth_table, booleanAssignments_length]
+theorem acl_remedy_243_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_remedy_243_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_remedy_243_scope_truth_table_true_count : booleanTrueCount acl_remedy_243_scope_truth_table = 1 := by decide
+theorem acl_remedy_243_scope_truth_table_false_count : booleanFalseCount acl_remedy_243_scope_truth_table = 3 := by decide
+
+def acl_remedy_243_void_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [contractOrCollateral, voidOrder] =>
+        acl_remedy_243_void contractOrCollateral voidOrder
+    | _ => false)
+theorem acl_remedy_243_void_truth_table_row_count : acl_remedy_243_void_truth_table.length = 4 := by simp [acl_remedy_243_void_truth_table, booleanAssignments_length]
+theorem acl_remedy_243_void_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_remedy_243_void_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_remedy_243_void_truth_table_true_count : booleanTrueCount acl_remedy_243_void_truth_table = 1 := by decide
+theorem acl_remedy_243_void_truth_table_false_count : booleanFalseCount acl_remedy_243_void_truth_table = 3 := by decide
+
+def acl_remedy_243_void_date_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [voidOrder, courtThinksFit, specifiedDateOrAbInitio] =>
+        acl_remedy_243_void_date voidOrder courtThinksFit specifiedDateOrAbInitio
+    | _ => false)
+theorem acl_remedy_243_void_date_truth_table_row_count : acl_remedy_243_void_date_truth_table.length = 8 := by simp [acl_remedy_243_void_date_truth_table, booleanAssignments_length]
+theorem acl_remedy_243_void_date_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_remedy_243_void_date_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_remedy_243_void_date_truth_table_true_count : booleanTrueCount acl_remedy_243_void_date_truth_table = 1 := by decide
+theorem acl_remedy_243_void_date_truth_table_false_count : booleanFalseCount acl_remedy_243_void_date_truth_table = 7 := by decide
+
+def acl_remedy_243_vary_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [contractOrCollateral, variationSpecified] =>
+        acl_remedy_243_vary contractOrCollateral variationSpecified
+    | _ => false)
+theorem acl_remedy_243_vary_truth_table_row_count : acl_remedy_243_vary_truth_table.length = 4 := by simp [acl_remedy_243_vary_truth_table, booleanAssignments_length]
+theorem acl_remedy_243_vary_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_remedy_243_vary_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_remedy_243_vary_truth_table_true_count : booleanTrueCount acl_remedy_243_vary_truth_table = 1 := by decide
+theorem acl_remedy_243_vary_truth_table_false_count : booleanFalseCount acl_remedy_243_vary_truth_table = 3 := by decide
+
+def acl_remedy_243_vary_date_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [variationOrder, courtThinksFit, specifiedDate] =>
+        acl_remedy_243_vary_date variationOrder courtThinksFit specifiedDate
+    | _ => false)
+theorem acl_remedy_243_vary_date_truth_table_row_count : acl_remedy_243_vary_date_truth_table.length = 8 := by simp [acl_remedy_243_vary_date_truth_table, booleanAssignments_length]
+theorem acl_remedy_243_vary_date_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_remedy_243_vary_date_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_remedy_243_vary_date_truth_table_true_count : booleanTrueCount acl_remedy_243_vary_date_truth_table = 1 := by decide
+theorem acl_remedy_243_vary_date_truth_table_false_count : booleanFalseCount acl_remedy_243_vary_date_truth_table = 7 := by decide
+
+def acl_remedy_243_refuse_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [contractOrCollateral, refusesEnforcement] =>
+        acl_remedy_243_refuse contractOrCollateral refusesEnforcement
+    | _ => false)
+theorem acl_remedy_243_refuse_truth_table_row_count : acl_remedy_243_refuse_truth_table.length = 4 := by simp [acl_remedy_243_refuse_truth_table, booleanAssignments_length]
+theorem acl_remedy_243_refuse_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_remedy_243_refuse_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_remedy_243_refuse_truth_table_true_count : booleanTrueCount acl_remedy_243_refuse_truth_table = 1 := by decide
+theorem acl_remedy_243_refuse_truth_table_false_count : booleanFalseCount acl_remedy_243_refuse_truth_table = 3 := by decide
+
+def acl_remedy_243_refund_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [refundMoney, returnProperty] =>
+        acl_remedy_243_refund refundMoney returnProperty
+    | _ => false)
+theorem acl_remedy_243_refund_truth_table_row_count : acl_remedy_243_refund_truth_table.length = 4 := by simp [acl_remedy_243_refund_truth_table, booleanAssignments_length]
+theorem acl_remedy_243_refund_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_remedy_243_refund_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_remedy_243_refund_truth_table_true_count : booleanTrueCount acl_remedy_243_refund_truth_table = 3 := by decide
+theorem acl_remedy_243_refund_truth_table_false_count : booleanFalseCount acl_remedy_243_refund_truth_table = 1 := by decide
+
+def acl_remedy_243_pay_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [payLoss, under239] =>
+        acl_remedy_243_pay payLoss under239
+    | _ => false)
+theorem acl_remedy_243_pay_truth_table_row_count : acl_remedy_243_pay_truth_table.length = 4 := by simp [acl_remedy_243_pay_truth_table, booleanAssignments_length]
+theorem acl_remedy_243_pay_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_remedy_243_pay_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_remedy_243_pay_truth_table_true_count : booleanTrueCount acl_remedy_243_pay_truth_table = 1 := by decide
+theorem acl_remedy_243_pay_truth_table_false_count : booleanFalseCount acl_remedy_243_pay_truth_table = 3 := by decide
+
+def acl_remedy_243_repair_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [goodsSuppliedByRespondent, repair, provideParts, atRespondentExpense] =>
+        acl_remedy_243_repair goodsSuppliedByRespondent repair provideParts atRespondentExpense
+    | _ => false)
+theorem acl_remedy_243_repair_truth_table_row_count : acl_remedy_243_repair_truth_table.length = 16 := by simp [acl_remedy_243_repair_truth_table, booleanAssignments_length]
+theorem acl_remedy_243_repair_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_remedy_243_repair_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_remedy_243_repair_truth_table_true_count : booleanTrueCount acl_remedy_243_repair_truth_table = 3 := by decide
+theorem acl_remedy_243_repair_truth_table_false_count : booleanFalseCount acl_remedy_243_repair_truth_table = 13 := by decide
+
+def acl_remedy_243_services_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specifiedServices, atRespondentExpense] =>
+        acl_remedy_243_services specifiedServices atRespondentExpense
+    | _ => false)
+theorem acl_remedy_243_services_truth_table_row_count : acl_remedy_243_services_truth_table.length = 4 := by simp [acl_remedy_243_services_truth_table, booleanAssignments_length]
+theorem acl_remedy_243_services_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_remedy_243_services_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_remedy_243_services_truth_table_true_count : booleanTrueCount acl_remedy_243_services_truth_table = 1 := by decide
+theorem acl_remedy_243_services_truth_table_false_count : booleanFalseCount acl_remedy_243_services_truth_table = 3 := by decide
+
+def acl_remedy_243_land_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [landInstrument, executeInstrument, vary, terminateOrAffect] =>
+        acl_remedy_243_land landInstrument executeInstrument vary terminateOrAffect
+    | _ => false)
+theorem acl_remedy_243_land_truth_table_row_count : acl_remedy_243_land_truth_table.length = 16 := by simp [acl_remedy_243_land_truth_table, booleanAssignments_length]
+theorem acl_remedy_243_land_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_remedy_243_land_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_remedy_243_land_truth_table_true_count : booleanTrueCount acl_remedy_243_land_truth_table = 3 := by decide
+theorem acl_remedy_243_land_truth_table_false_count : booleanFalseCount acl_remedy_243_land_truth_table = 13 := by decide
+
+def acl_remedy_243a_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [declaration250, respondentParty, advantagedByTerm] =>
+        acl_remedy_243a_scope declaration250 respondentParty advantagedByTerm
+    | _ => false)
+theorem acl_remedy_243a_scope_truth_table_row_count : acl_remedy_243a_scope_truth_table.length = 8 := by simp [acl_remedy_243a_scope_truth_table, booleanAssignments_length]
+theorem acl_remedy_243a_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_remedy_243a_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_remedy_243a_scope_truth_table_true_count : booleanTrueCount acl_remedy_243a_scope_truth_table = 1 := by decide
+theorem acl_remedy_243a_scope_truth_table_false_count : booleanFalseCount acl_remedy_243a_scope_truth_table = 7 := by decide
+
+def acl_remedy_243a_application_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [partyApplies, regulatorApplies, onBehalfOfParty, writtenConsent] =>
+        acl_remedy_243a_application partyApplies regulatorApplies onBehalfOfParty writtenConsent
+    | _ => false)
+theorem acl_remedy_243a_application_truth_table_row_count : acl_remedy_243a_application_truth_table.length = 16 := by simp [acl_remedy_243a_application_truth_table, booleanAssignments_length]
+theorem acl_remedy_243a_application_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_remedy_243a_application_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_remedy_243a_application_truth_table_true_count : booleanTrueCount acl_remedy_243a_application_truth_table = 9 := by decide
+theorem acl_remedy_243a_application_truth_table_false_count : booleanFalseCount acl_remedy_243a_application_truth_table = 7 := by decide
+
+def acl_remedy_243a_purpose_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [redressCausedLoss, preventOrReduceLikelyLoss] =>
+        acl_remedy_243a_purpose redressCausedLoss preventOrReduceLikelyLoss
+    | _ => false)
+theorem acl_remedy_243a_purpose_truth_table_row_count : acl_remedy_243a_purpose_truth_table.length = 4 := by simp [acl_remedy_243a_purpose_truth_table, booleanAssignments_length]
+theorem acl_remedy_243a_purpose_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_remedy_243a_purpose_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_remedy_243a_purpose_truth_table_true_count : booleanTrueCount acl_remedy_243a_purpose_truth_table = 3 := by decide
+theorem acl_remedy_243a_purpose_truth_table_false_count : booleanFalseCount acl_remedy_243a_purpose_truth_table = 1 := by decide
+
+def acl_remedy_243a_not_damages_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [awardOfDamages] =>
+        acl_remedy_243a_not_damages awardOfDamages
+    | _ => false)
+theorem acl_remedy_243a_not_damages_truth_table_row_count : acl_remedy_243a_not_damages_truth_table.length = 2 := by simp [acl_remedy_243a_not_damages_truth_table, booleanAssignments_length]
+theorem acl_remedy_243a_not_damages_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_remedy_243a_not_damages_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_remedy_243a_not_damages_truth_table_true_count : booleanTrueCount acl_remedy_243a_not_damages_truth_table = 1 := by decide
+theorem acl_remedy_243a_not_damages_truth_table_false_count : booleanFalseCount acl_remedy_243a_not_damages_truth_table = 1 := by decide
+
+def acl_remedy_243a_time_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [declaration250, beforeEndSixYearsFromDeclaration] =>
+        acl_remedy_243a_time declaration250 beforeEndSixYearsFromDeclaration
+    | _ => false)
+theorem acl_remedy_243a_time_truth_table_row_count : acl_remedy_243a_time_truth_table.length = 4 := by simp [acl_remedy_243a_time_truth_table, booleanAssignments_length]
+theorem acl_remedy_243a_time_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_remedy_243a_time_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_remedy_243a_time_truth_table_true_count : booleanTrueCount acl_remedy_243a_time_truth_table = 1 := by decide
+theorem acl_remedy_243a_time_truth_table_false_count : booleanFalseCount acl_remedy_243a_time_truth_table = 3 := by decide
+
+def acl_remedy_243a_void_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [contractOrCollateral, voidOrder] =>
+        acl_remedy_243a_void contractOrCollateral voidOrder
+    | _ => false)
+theorem acl_remedy_243a_void_truth_table_row_count : acl_remedy_243a_void_truth_table.length = 4 := by simp [acl_remedy_243a_void_truth_table, booleanAssignments_length]
+theorem acl_remedy_243a_void_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_remedy_243a_void_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_remedy_243a_void_truth_table_true_count : booleanTrueCount acl_remedy_243a_void_truth_table = 1 := by decide
+theorem acl_remedy_243a_void_truth_table_false_count : booleanFalseCount acl_remedy_243a_void_truth_table = 3 := by decide
+
+def acl_remedy_243a_void_date_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [voidOrder, courtThinksFit, specifiedDateOrAbInitio] =>
+        acl_remedy_243a_void_date voidOrder courtThinksFit specifiedDateOrAbInitio
+    | _ => false)
+theorem acl_remedy_243a_void_date_truth_table_row_count : acl_remedy_243a_void_date_truth_table.length = 8 := by simp [acl_remedy_243a_void_date_truth_table, booleanAssignments_length]
+theorem acl_remedy_243a_void_date_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_remedy_243a_void_date_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_remedy_243a_void_date_truth_table_true_count : booleanTrueCount acl_remedy_243a_void_date_truth_table = 1 := by decide
+theorem acl_remedy_243a_void_date_truth_table_false_count : booleanFalseCount acl_remedy_243a_void_date_truth_table = 7 := by decide
+
+def acl_remedy_243a_vary_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [contractOrCollateral, variationSpecified] =>
+        acl_remedy_243a_vary contractOrCollateral variationSpecified
+    | _ => false)
+theorem acl_remedy_243a_vary_truth_table_row_count : acl_remedy_243a_vary_truth_table.length = 4 := by simp [acl_remedy_243a_vary_truth_table, booleanAssignments_length]
+theorem acl_remedy_243a_vary_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_remedy_243a_vary_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_remedy_243a_vary_truth_table_true_count : booleanTrueCount acl_remedy_243a_vary_truth_table = 1 := by decide
+theorem acl_remedy_243a_vary_truth_table_false_count : booleanFalseCount acl_remedy_243a_vary_truth_table = 3 := by decide
+
+def acl_remedy_243a_vary_date_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [variationOrder, courtThinksFit, specifiedDate] =>
+        acl_remedy_243a_vary_date variationOrder courtThinksFit specifiedDate
+    | _ => false)
+theorem acl_remedy_243a_vary_date_truth_table_row_count : acl_remedy_243a_vary_date_truth_table.length = 8 := by simp [acl_remedy_243a_vary_date_truth_table, booleanAssignments_length]
+theorem acl_remedy_243a_vary_date_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_remedy_243a_vary_date_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_remedy_243a_vary_date_truth_table_true_count : booleanTrueCount acl_remedy_243a_vary_date_truth_table = 1 := by decide
+theorem acl_remedy_243a_vary_date_truth_table_false_count : booleanFalseCount acl_remedy_243a_vary_date_truth_table = 7 := by decide
+
+def acl_remedy_243a_refuse_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [contractOrCollateral, refusesEnforcement] =>
+        acl_remedy_243a_refuse contractOrCollateral refusesEnforcement
+    | _ => false)
+theorem acl_remedy_243a_refuse_truth_table_row_count : acl_remedy_243a_refuse_truth_table.length = 4 := by simp [acl_remedy_243a_refuse_truth_table, booleanAssignments_length]
+theorem acl_remedy_243a_refuse_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_remedy_243a_refuse_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_remedy_243a_refuse_truth_table_true_count : booleanTrueCount acl_remedy_243a_refuse_truth_table = 1 := by decide
+theorem acl_remedy_243a_refuse_truth_table_false_count : booleanFalseCount acl_remedy_243a_refuse_truth_table = 3 := by decide
+
+def acl_remedy_243b_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [declaration250, regulatorApplies, respondentParty, advantagedByTerm] =>
+        acl_remedy_243b_scope declaration250 regulatorApplies respondentParty advantagedByTerm
+    | _ => false)
+theorem acl_remedy_243b_scope_truth_table_row_count : acl_remedy_243b_scope_truth_table.length = 16 := by simp [acl_remedy_243b_scope_truth_table, booleanAssignments_length]
+theorem acl_remedy_243b_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_remedy_243b_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_remedy_243b_scope_truth_table_true_count : booleanTrueCount acl_remedy_243b_scope_truth_table = 1 := by decide
+theorem acl_remedy_243b_scope_truth_table_false_count : booleanFalseCount acl_remedy_243b_scope_truth_table = 15 := by decide
+
+def acl_remedy_243b_similar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sameEffect, substantiallySimilarEffect] =>
+        acl_remedy_243b_similar sameEffect substantiallySimilarEffect
+    | _ => false)
+theorem acl_remedy_243b_similar_truth_table_row_count : acl_remedy_243b_similar_truth_table.length = 4 := by simp [acl_remedy_243b_similar_truth_table, booleanAssignments_length]
+theorem acl_remedy_243b_similar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_remedy_243b_similar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_remedy_243b_similar_truth_table_true_count : booleanTrueCount acl_remedy_243b_similar_truth_table = 3 := by decide
+theorem acl_remedy_243b_similar_truth_table_false_count : booleanFalseCount acl_remedy_243b_similar_truth_table = 1 := by decide
+
+def acl_remedy_243b_contract_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [respondentPartyToContract, consumerContract, smallBusinessContract, standardForm] =>
+        acl_remedy_243b_contract respondentPartyToContract consumerContract smallBusinessContract standardForm
+    | _ => false)
+theorem acl_remedy_243b_contract_truth_table_row_count : acl_remedy_243b_contract_truth_table.length = 16 := by simp [acl_remedy_243b_contract_truth_table, booleanAssignments_length]
+theorem acl_remedy_243b_contract_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_remedy_243b_contract_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_remedy_243b_contract_truth_table_true_count : booleanTrueCount acl_remedy_243b_contract_truth_table = 3 := by decide
+theorem acl_remedy_243b_contract_truth_table_false_count : booleanFalseCount acl_remedy_243b_contract_truth_table = 13 := by decide
+
+def acl_remedy_243b_future_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [similarTerm, qualifyingContract, futureContract, preventInclusion] =>
+        acl_remedy_243b_future similarTerm qualifyingContract futureContract preventInclusion
+    | _ => false)
+theorem acl_remedy_243b_future_truth_table_row_count : acl_remedy_243b_future_truth_table.length = 16 := by simp [acl_remedy_243b_future_truth_table, booleanAssignments_length]
+theorem acl_remedy_243b_future_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_remedy_243b_future_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_remedy_243b_future_truth_table_true_count : booleanTrueCount acl_remedy_243b_future_truth_table = 1 := by decide
+theorem acl_remedy_243b_future_truth_table_false_count : booleanFalseCount acl_remedy_243b_future_truth_table = 15 := by decide
+
+def acl_remedy_243b_existing_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [similarTerm, qualifyingContract, existingContract, redressCausedLoss, preventOrReduceLikelyLoss] =>
+        acl_remedy_243b_existing similarTerm qualifyingContract existingContract redressCausedLoss preventOrReduceLikelyLoss
+    | _ => false)
+theorem acl_remedy_243b_existing_truth_table_row_count : acl_remedy_243b_existing_truth_table.length = 32 := by simp [acl_remedy_243b_existing_truth_table, booleanAssignments_length]
+theorem acl_remedy_243b_existing_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_remedy_243b_existing_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_remedy_243b_existing_truth_table_true_count : booleanTrueCount acl_remedy_243b_existing_truth_table = 3 := by decide
+theorem acl_remedy_243b_existing_truth_table_false_count : booleanFalseCount acl_remedy_243b_existing_truth_table = 29 := by decide
+
+def acl_remedy_243b_not_damages_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [awardOfDamages] =>
+        acl_remedy_243b_not_damages awardOfDamages
+    | _ => false)
+theorem acl_remedy_243b_not_damages_truth_table_row_count : acl_remedy_243b_not_damages_truth_table.length = 2 := by simp [acl_remedy_243b_not_damages_truth_table, booleanAssignments_length]
+theorem acl_remedy_243b_not_damages_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_remedy_243b_not_damages_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_remedy_243b_not_damages_truth_table_true_count : booleanTrueCount acl_remedy_243b_not_damages_truth_table = 1 := by decide
+theorem acl_remedy_243b_not_damages_truth_table_false_count : booleanFalseCount acl_remedy_243b_not_damages_truth_table = 1 := by decide
+
+def acl_remedy_243b_time_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [declaration250, beforeEndSixYearsFromDeclaration] =>
+        acl_remedy_243b_time declaration250 beforeEndSixYearsFromDeclaration
+    | _ => false)
+theorem acl_remedy_243b_time_truth_table_row_count : acl_remedy_243b_time_truth_table.length = 4 := by simp [acl_remedy_243b_time_truth_table, booleanAssignments_length]
+theorem acl_remedy_243b_time_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_remedy_243b_time_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_remedy_243b_time_truth_table_true_count : booleanTrueCount acl_remedy_243b_time_truth_table = 1 := by decide
+theorem acl_remedy_243b_time_truth_table_false_count : booleanFalseCount acl_remedy_243b_time_truth_table = 3 := by decide
+
+def acl_remedy_243b_binding_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [order243B, personAffected] =>
+        acl_remedy_243b_binding order243B personAffected
+    | _ => false)
+theorem acl_remedy_243b_binding_truth_table_row_count : acl_remedy_243b_binding_truth_table.length = 4 := by simp [acl_remedy_243b_binding_truth_table, booleanAssignments_length]
+theorem acl_remedy_243b_binding_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_remedy_243b_binding_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_remedy_243b_binding_truth_table_true_count : booleanTrueCount acl_remedy_243b_binding_truth_table = 1 := by decide
+theorem acl_remedy_243b_binding_truth_table_false_count : booleanFalseCount acl_remedy_243b_binding_truth_table = 3 := by decide
+
+def acl_remedy_243b_injunction_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [qualifyingContract, similarTerm, futureContract, restrainMaking, existingContract, restrainReliance] =>
+        acl_remedy_243b_injunction qualifyingContract similarTerm futureContract restrainMaking existingContract restrainReliance
+    | _ => false)
+theorem acl_remedy_243b_injunction_truth_table_row_count : acl_remedy_243b_injunction_truth_table.length = 64 := by simp [acl_remedy_243b_injunction_truth_table, booleanAssignments_length]
+theorem acl_remedy_243b_injunction_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_remedy_243b_injunction_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_remedy_243b_injunction_truth_table_true_count : booleanTrueCount acl_remedy_243b_injunction_truth_table = 7 := by decide
+theorem acl_remedy_243b_injunction_truth_table_false_count : booleanFalseCount acl_remedy_243b_injunction_truth_table = 57 := by decide
+
+def acl_remedy_243b_existing_remedy_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [qualifyingContract, existingContract, voidOrder, variation, refuseEnforcement] =>
+        acl_remedy_243b_existing_remedy qualifyingContract existingContract voidOrder variation refuseEnforcement
+    | _ => false)
+theorem acl_remedy_243b_existing_remedy_truth_table_row_count : acl_remedy_243b_existing_remedy_truth_table.length = 32 := by simp [acl_remedy_243b_existing_remedy_truth_table, booleanAssignments_length]
+theorem acl_remedy_243b_existing_remedy_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem acl_remedy_243b_existing_remedy_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem acl_remedy_243b_existing_remedy_truth_table_true_count : booleanTrueCount acl_remedy_243b_existing_remedy_truth_table = 7 := by decide
+theorem acl_remedy_243b_existing_remedy_truth_table_false_count : booleanFalseCount acl_remedy_243b_existing_remedy_truth_table = 25 := by decide
+
+def acl_remedy_245_no_enforcement_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [application237or239or243Aor243B] =>
+        acl_remedy_245_no_enforcement application237or239or243Aor243B
+    | _ => false)
+theorem acl_remedy_245_no_enforcement_truth_table_row_count : acl_remedy_245_no_enforcement_truth_table.length = 2 := by simp [acl_remedy_245_no_enforcement_truth_table, booleanAssignments_length]
+theorem acl_remedy_245_no_enforcement_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_remedy_245_no_enforcement_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_remedy_245_no_enforcement_truth_table_true_count : booleanTrueCount acl_remedy_245_no_enforcement_truth_table = 1 := by decide
+theorem acl_remedy_245_no_enforcement_truth_table_false_count : booleanFalseCount acl_remedy_245_no_enforcement_truth_table = 1 := by decide
+
+def acl_remedy_245_independent_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [orderUnderDivision, injunctionGranted, otherOrderMade] =>
+        acl_remedy_245_independent orderUnderDivision injunctionGranted otherOrderMade
+    | _ => false)
+theorem acl_remedy_245_independent_truth_table_row_count : acl_remedy_245_independent_truth_table.length = 8 := by simp [acl_remedy_245_independent_truth_table, booleanAssignments_length]
+theorem acl_remedy_245_independent_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_remedy_245_independent_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_remedy_245_independent_truth_table_true_count : booleanTrueCount acl_remedy_245_independent_truth_table = 1 := by decide
+theorem acl_remedy_245_independent_truth_table_false_count : booleanFalseCount acl_remedy_245_independent_truth_table = 7 := by decide
+
+def acl_remedy_245_preservation_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [divisionApplies] =>
+        acl_remedy_245_preservation divisionApplies
+    | _ => false)
+theorem acl_remedy_245_preservation_truth_table_row_count : acl_remedy_245_preservation_truth_table.length = 2 := by simp [acl_remedy_245_preservation_truth_table, booleanAssignments_length]
+theorem acl_remedy_245_preservation_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_remedy_245_preservation_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_remedy_245_preservation_truth_table_true_count : booleanTrueCount acl_remedy_245_preservation_truth_table = 1 := by decide
+theorem acl_remedy_245_preservation_truth_table_false_count : booleanFalseCount acl_remedy_245_preservation_truth_table = 1 := by decide
+
+def acl_remedy_246_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [regulatorApplies, contravenedChapter2or3or4, involvedInSuchContravention] =>
+        acl_remedy_246_scope regulatorApplies contravenedChapter2or3or4 involvedInSuchContravention
+    | _ => false)
+theorem acl_remedy_246_scope_truth_table_row_count : acl_remedy_246_scope_truth_table.length = 8 := by simp [acl_remedy_246_scope_truth_table, booleanAssignments_length]
+theorem acl_remedy_246_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_remedy_246_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_remedy_246_scope_truth_table_true_count : booleanTrueCount acl_remedy_246_scope_truth_table = 3 := by decide
+theorem acl_remedy_246_scope_truth_table_false_count : booleanFalseCount acl_remedy_246_scope_truth_table = 5 := by decide
+
+def acl_remedy_246_service_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [serviceSpecified, relatedToConduct, communityBenefit] =>
+        acl_remedy_246_service serviceSpecified relatedToConduct communityBenefit
+    | _ => false)
+theorem acl_remedy_246_service_truth_table_row_count : acl_remedy_246_service_truth_table.length = 8 := by simp [acl_remedy_246_service_truth_table, booleanAssignments_length]
+theorem acl_remedy_246_service_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_remedy_246_service_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_remedy_246_service_truth_table_true_count : booleanTrueCount acl_remedy_246_service_truth_table = 1 := by decide
+theorem acl_remedy_246_service_truth_table_false_count : booleanFalseCount acl_remedy_246_service_truth_table = 7 := by decide
+
+def acl_remedy_246_engage_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [personPays, specifiedPerson, specifiedClass, serviceSpecified, relatedToConduct, communityBenefit] =>
+        acl_remedy_246_engage personPays specifiedPerson specifiedClass serviceSpecified relatedToConduct communityBenefit
+    | _ => false)
+theorem acl_remedy_246_engage_truth_table_row_count : acl_remedy_246_engage_truth_table.length = 64 := by simp [acl_remedy_246_engage_truth_table, booleanAssignments_length]
+theorem acl_remedy_246_engage_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem acl_remedy_246_engage_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem acl_remedy_246_engage_truth_table_true_count : booleanTrueCount acl_remedy_246_engage_truth_table = 3 := by decide
+theorem acl_remedy_246_engage_truth_table_false_count : booleanFalseCount acl_remedy_246_engage_truth_table = 61 := by decide
+
+def acl_remedy_246_prevention_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [preventsSameSimilarOrRelated, periodWithinThreeYears] =>
+        acl_remedy_246_prevention preventsSameSimilarOrRelated periodWithinThreeYears
+    | _ => false)
+theorem acl_remedy_246_prevention_truth_table_row_count : acl_remedy_246_prevention_truth_table.length = 4 := by simp [acl_remedy_246_prevention_truth_table, booleanAssignments_length]
+theorem acl_remedy_246_prevention_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_remedy_246_prevention_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_remedy_246_prevention_truth_table_true_count : booleanTrueCount acl_remedy_246_prevention_truth_table = 1 := by decide
+theorem acl_remedy_246_prevention_truth_table_false_count : booleanFalseCount acl_remedy_246_prevention_truth_table = 3 := by decide
+
+def acl_remedy_246_program_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [preventivePurpose, complianceProgram, educationTraining, reviseOperations] =>
+        acl_remedy_246_program preventivePurpose complianceProgram educationTraining reviseOperations
+    | _ => false)
+theorem acl_remedy_246_program_truth_table_row_count : acl_remedy_246_program_truth_table.length = 16 := by simp [acl_remedy_246_program_truth_table, booleanAssignments_length]
+theorem acl_remedy_246_program_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_remedy_246_program_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_remedy_246_program_truth_table_true_count : booleanTrueCount acl_remedy_246_program_truth_table = 7 := by decide
+theorem acl_remedy_246_program_truth_table_false_count : booleanFalseCount acl_remedy_246_program_truth_table = 9 := by decide
+
+def acl_remedy_246_disclosure_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [informationPossessedOrAccessible, mannerAndRecipientsSpecified] =>
+        acl_remedy_246_disclosure informationPossessedOrAccessible mannerAndRecipientsSpecified
+    | _ => false)
+theorem acl_remedy_246_disclosure_truth_table_row_count : acl_remedy_246_disclosure_truth_table.length = 4 := by simp [acl_remedy_246_disclosure_truth_table, booleanAssignments_length]
+theorem acl_remedy_246_disclosure_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_remedy_246_disclosure_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_remedy_246_disclosure_truth_table_true_count : booleanTrueCount acl_remedy_246_disclosure_truth_table = 1 := by decide
+theorem acl_remedy_246_disclosure_truth_table_false_count : booleanFalseCount acl_remedy_246_disclosure_truth_table = 3 := by decide
+
+def acl_remedy_246_publish_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [personPays, mannerSpecified, termsSpecifiedOrDetermined] =>
+        acl_remedy_246_publish personPays mannerSpecified termsSpecifiedOrDetermined
+    | _ => false)
+theorem acl_remedy_246_publish_truth_table_row_count : acl_remedy_246_publish_truth_table.length = 8 := by simp [acl_remedy_246_publish_truth_table, booleanAssignments_length]
+theorem acl_remedy_246_publish_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_remedy_246_publish_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_remedy_246_publish_truth_table_true_count : booleanTrueCount acl_remedy_246_publish_truth_table = 1 := by decide
+theorem acl_remedy_246_publish_truth_table_false_count : booleanFalseCount acl_remedy_246_publish_truth_table = 7 := by decide
+
+def acl_remedy_246_third_party_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [orderUnderAA, personEngagedByRespondent] =>
+        acl_remedy_246_third_party orderUnderAA personEngagedByRespondent
+    | _ => false)
+theorem acl_remedy_246_third_party_truth_table_row_count : acl_remedy_246_third_party_truth_table.length = 4 := by simp [acl_remedy_246_third_party_truth_table, booleanAssignments_length]
+theorem acl_remedy_246_third_party_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_remedy_246_third_party_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_remedy_246_third_party_truth_table_true_count : booleanTrueCount acl_remedy_246_third_party_truth_table = 1 := by decide
+theorem acl_remedy_246_third_party_truth_table_false_count : booleanFalseCount acl_remedy_246_third_party_truth_table = 3 := by decide
+
+def acl_remedy_246_preservation_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [section246] =>
+        acl_remedy_246_preservation section246
+    | _ => false)
+theorem acl_remedy_246_preservation_truth_table_row_count : acl_remedy_246_preservation_truth_table.length = 2 := by simp [acl_remedy_246_preservation_truth_table, booleanAssignments_length]
+theorem acl_remedy_246_preservation_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_remedy_246_preservation_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_remedy_246_preservation_truth_table_true_count : booleanTrueCount acl_remedy_246_preservation_truth_table = 1 := by decide
+theorem acl_remedy_246_preservation_truth_table_false_count : booleanFalseCount acl_remedy_246_preservation_truth_table = 1 := by decide
+
+def acl_remedy_250_consumer_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [consumerContract, partyApplies, regulatorApplies] =>
+        acl_remedy_250_consumer consumerContract partyApplies regulatorApplies
+    | _ => false)
+theorem acl_remedy_250_consumer_truth_table_row_count : acl_remedy_250_consumer_truth_table.length = 8 := by simp [acl_remedy_250_consumer_truth_table, booleanAssignments_length]
+theorem acl_remedy_250_consumer_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem acl_remedy_250_consumer_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem acl_remedy_250_consumer_truth_table_true_count : booleanTrueCount acl_remedy_250_consumer_truth_table = 3 := by decide
+theorem acl_remedy_250_consumer_truth_table_false_count : booleanFalseCount acl_remedy_250_consumer_truth_table = 5 := by decide
+
+def acl_remedy_250_small_business_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [smallBusinessContract, partyApplies, coveredAtEntry, regulatorApplies] =>
+        acl_remedy_250_small_business smallBusinessContract partyApplies coveredAtEntry regulatorApplies
+    | _ => false)
+theorem acl_remedy_250_small_business_truth_table_row_count : acl_remedy_250_small_business_truth_table.length = 16 := by simp [acl_remedy_250_small_business_truth_table, booleanAssignments_length]
+theorem acl_remedy_250_small_business_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_remedy_250_small_business_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_remedy_250_small_business_truth_table_true_count : booleanTrueCount acl_remedy_250_small_business_truth_table = 5 := by decide
+theorem acl_remedy_250_small_business_truth_table_false_count : booleanFalseCount acl_remedy_250_small_business_truth_table = 11 := by decide
+
+def acl_remedy_250_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [standardForm, part23Applies] =>
+        acl_remedy_250_scope standardForm part23Applies
+    | _ => false)
+theorem acl_remedy_250_scope_truth_table_row_count : acl_remedy_250_scope_truth_table.length = 4 := by simp [acl_remedy_250_scope_truth_table, booleanAssignments_length]
+theorem acl_remedy_250_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem acl_remedy_250_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem acl_remedy_250_scope_truth_table_true_count : booleanTrueCount acl_remedy_250_scope_truth_table = 1 := by decide
+theorem acl_remedy_250_scope_truth_table_false_count : booleanFalseCount acl_remedy_250_scope_truth_table = 3 := by decide
+
+def acl_remedy_250_declaration_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [eligibleApplication, standardForm, part23Applies, courtFindsUnfair] =>
+        acl_remedy_250_declaration eligibleApplication standardForm part23Applies courtFindsUnfair
+    | _ => false)
+theorem acl_remedy_250_declaration_truth_table_row_count : acl_remedy_250_declaration_truth_table.length = 16 := by simp [acl_remedy_250_declaration_truth_table, booleanAssignments_length]
+theorem acl_remedy_250_declaration_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem acl_remedy_250_declaration_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem acl_remedy_250_declaration_truth_table_true_count : booleanTrueCount acl_remedy_250_declaration_truth_table = 1 := by decide
+theorem acl_remedy_250_declaration_truth_table_false_count : booleanFalseCount acl_remedy_250_declaration_truth_table = 15 := by decide
+
+def acl_remedy_250_other_powers_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [declarationUnder1or2] =>
+        acl_remedy_250_other_powers declarationUnder1or2
+    | _ => false)
+theorem acl_remedy_250_other_powers_truth_table_row_count : acl_remedy_250_other_powers_truth_table.length = 2 := by simp [acl_remedy_250_other_powers_truth_table, booleanAssignments_length]
+theorem acl_remedy_250_other_powers_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem acl_remedy_250_other_powers_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem acl_remedy_250_other_powers_truth_table_true_count : booleanTrueCount acl_remedy_250_other_powers_truth_table = 1 := by decide
+theorem acl_remedy_250_other_powers_truth_table_false_count : booleanFalseCount acl_remedy_250_other_powers_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1,0 +1,17 @@
+{
+  "updated_at_utc": "2026-12-17T21:29:21.777395+00:00",
+  "jobs_sha256": "156de4e3d963d2e2fde100864affb47c7be96f751ba3ef3b21d648dc3429aa80",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "acl-remedy-245-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6818869cee89c265a9bbb2310dbe97b169c488509a9b32669cfb6ca5dd7571ce"
+    },
+    {
+      "name": "acl-remedy-250-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "cdb956d07cf804158f1bd8fd2b5ac766beb198d420b820ec019c90d4c6331492"
+    }
+  ]
+}

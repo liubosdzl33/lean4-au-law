@@ -1,0 +1,7 @@
+-- Unreviewed candidate. This proves properties of the encoded formula only.
+namespace LeanAuLawCandidate
+def candidate_prevent_similar_term_in_future_contracts (arg_declaration_made_under_250 arg_respondent_advantaged_by_declared_term arg_similar_term_same_or_substantially_similar arg_respondent_party_to_future_contract arg_future_contract_consumer_or_small_business arg_future_contract_standard_form : Bool) : Bool :=
+  (arg_declaration_made_under_250 && arg_respondent_advantaged_by_declared_term && arg_similar_term_same_or_substantially_similar && arg_respondent_party_to_future_contract && arg_future_contract_consumer_or_small_business && arg_future_contract_standard_form)
+theorem candidate_prevent_similar_term_in_future_contracts_has_true_case : candidate_prevent_similar_term_in_future_contracts true true true true true true = true := by decide
+theorem candidate_prevent_similar_term_in_future_contracts_has_false_case : candidate_prevent_similar_term_in_future_contracts false false false false false false = false := by decide
+end LeanAuLawCandidate

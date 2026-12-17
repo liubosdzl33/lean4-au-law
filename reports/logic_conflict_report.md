@@ -4856,3 +4856,13 @@ Damages and compensation injury screens can overlap for actual causal loss.
 The [draft comparisons](consumer_redress_bindings.json) record differences
 under the supplied mappings. These results do not establish a statutory
 contradiction.
+
+
+## Australian Consumer Law remedy orders
+
+The [model](../docs/CONSUMER_REMEDY_ORDERS.md) connects accepted redress,
+unfair-term declarations and non-punitive orders. Ten configured checks
+test acceptance, same-loss limits, distinct non-party binding routes,
+standard form requirements and the preventive-order duration limit.
+An affected person can be bound under section 243B without accepting redress
+under section 241. This is an intended interaction.

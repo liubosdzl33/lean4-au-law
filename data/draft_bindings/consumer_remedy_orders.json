@@ -1,0 +1,412 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-241-1.json",
+      "reviewed_rule": "acl_remedy_241_binding",
+      "variables": [
+        "order",
+        "redressed",
+        "accepted"
+      ],
+      "candidate_bindings": {
+        "loss_redressed_prevented_or_reduced": {
+          "var": "redressed"
+        },
+        "non_party_accepted_redress": {
+          "var": "accepted"
+        }
+      },
+      "reviewed_bindings": {
+        "order239": {
+          "var": "order"
+        },
+        "redressInAccordance": {
+          "var": "redressed"
+        },
+        "accepted": {
+          "var": "accepted"
+        }
+      },
+      "assumptions": "The draft omits the section 239 order condition and redress in accordance with that order."
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-241-2.json",
+      "reviewed_rule": "acl_remedy_241_other_order",
+      "variables": [
+        "order",
+        "same",
+        "bound"
+      ],
+      "candidate_bindings": {
+        "order_under_239_1": {
+          "var": "order"
+        },
+        "relates_to_same_loss": {
+          "var": "same"
+        }
+      },
+      "reviewed_bindings": {
+        "otherOrder239": {
+          "var": "order"
+        },
+        "relatesToSameLoss": {
+          "var": "same"
+        },
+        "binding": {
+          "var": "bound"
+        }
+      },
+      "assumptions": "The draft omits the binding of the non-party and the other-order qualification."
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-241-3.json",
+      "reviewed_rule": "acl_remedy_241_claim_bar",
+      "variables": [
+        "notice",
+        "bound",
+        "same",
+        "target"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "redress_order_bound": {
+          "var": "bound"
+        }
+      },
+      "reviewed_bindings": {
+        "binding": {
+          "var": "bound"
+        },
+        "sameLoss": {
+          "var": "same"
+        },
+        "claimAgainstPerson": {
+          "var": "target"
+        }
+      },
+      "assumptions": "Notice is not the claim-bar test. The source requires the same loss and a claim against the person."
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-243a-1.json",
+      "reviewed_rule": "acl_remedy_243a_application",
+      "variables": [
+        "declaration",
+        "party",
+        "regulator",
+        "behalf",
+        "consent"
+      ],
+      "candidate_bindings": {
+        "declaration_made_under_section_250": {
+          "var": "declaration"
+        },
+        "application_by_party_to_contract": {
+          "var": "party"
+        },
+        "application_by_regulator_with_consent": {
+          "and": [
+            {
+              "var": "regulator"
+            },
+            {
+              "var": "behalf"
+            },
+            {
+              "var": "consent"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "partyApplies": {
+          "var": "party"
+        },
+        "regulatorApplies": {
+          "var": "regulator"
+        },
+        "onBehalfOfParty": {
+          "var": "behalf"
+        },
+        "writtenConsent": {
+          "var": "consent"
+        }
+      },
+      "assumptions": "The declaration is a separate scope condition. The application routes are alternatives."
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-243a-2.json",
+      "reviewed_rule": "acl_remedy_243a_void",
+      "variables": [
+        "void",
+        "vary",
+        "refuse",
+        "relevant"
+      ],
+      "candidate_bindings": {
+        "order_declaring_void": {
+          "var": "void"
+        },
+        "order_varying_contract": {
+          "var": "vary"
+        },
+        "order_refusing_enforce": {
+          "var": "refuse"
+        }
+      },
+      "reviewed_bindings": {
+        "contractOrCollateral": {
+          "var": "relevant"
+        },
+        "voidOrder": {
+          "var": "void"
+        }
+      },
+      "assumptions": "The draft conjoins examples. The void route can be considered independently for a relevant contract or arrangement."
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-243a-3.json",
+      "reviewed_rule": "acl_remedy_243a_time",
+      "variables": [
+        "declaration",
+        "timely"
+      ],
+      "candidate_bindings": {
+        "declaration_made": {
+          "var": "declaration"
+        },
+        "time_within_6_years": {
+          "var": "timely"
+        }
+      },
+      "reviewed_bindings": {
+        "declaration250": {
+          "var": "declaration"
+        },
+        "beforeEndSixYearsFromDeclaration": {
+          "var": "timely"
+        }
+      },
+      "assumptions": "The time input is assumed measured from the day of the section 250 declaration."
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-243b-1.json",
+      "reviewed_rule": "acl_remedy_243b_future",
+      "variables": [
+        "similar",
+        "respondent",
+        "consumerOrSmall",
+        "standard",
+        "prevent"
+      ],
+      "candidate_bindings": {
+        "declaration_made_under_250": true,
+        "respondent_advantaged_by_declared_term": true,
+        "similar_term_same_or_substantially_similar": {
+          "var": "similar"
+        },
+        "respondent_party_to_future_contract": {
+          "var": "respondent"
+        },
+        "future_contract_consumer_or_small_business": {
+          "var": "consumerOrSmall"
+        },
+        "future_contract_standard_form": {
+          "var": "standard"
+        }
+      },
+      "reviewed_bindings": {
+        "similarTerm": {
+          "var": "similar"
+        },
+        "qualifyingContract": {
+          "and": [
+            {
+              "var": "respondent"
+            },
+            {
+              "var": "consumerOrSmall"
+            },
+            {
+              "var": "standard"
+            }
+          ]
+        },
+        "futureContract": true,
+        "preventInclusion": {
+          "var": "prevent"
+        }
+      },
+      "assumptions": "Assume a qualifying declaration and respondent. The draft omits the purpose of preventing inclusion."
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-243b-3.json",
+      "reviewed_rule": "acl_remedy_243b_time",
+      "variables": [
+        "declaration",
+        "timely"
+      ],
+      "candidate_bindings": {
+        "declaration_made": {
+          "var": "declaration"
+        },
+        "time_within_6_years": {
+          "var": "timely"
+        }
+      },
+      "reviewed_bindings": {
+        "declaration250": {
+          "var": "declaration"
+        },
+        "beforeEndSixYearsFromDeclaration": {
+          "var": "timely"
+        }
+      },
+      "assumptions": "The time input is assumed measured from the day of the section 250 declaration."
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-243b-4.json",
+      "reviewed_rule": "acl_remedy_243b_binding",
+      "variables": [
+        "order",
+        "affected"
+      ],
+      "candidate_bindings": {
+        "person_affected_by_order": {
+          "var": "affected"
+        }
+      },
+      "reviewed_bindings": {
+        "order243B": {
+          "var": "order"
+        },
+        "personAffected": {
+          "var": "affected"
+        }
+      },
+      "assumptions": "The draft omits that an order under section 243B has been made."
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-246-1.json",
+      "reviewed_rule": "acl_remedy_246_scope",
+      "variables": [
+        "regulator",
+        "contravened",
+        "involved"
+      ],
+      "candidate_bindings": {
+        "regulator_application": {
+          "var": "regulator"
+        },
+        "contravention_chapter2_3_4": {
+          "var": "contravened"
+        },
+        "involvement_in_contravention": {
+          "var": "involved"
+        }
+      },
+      "reviewed_bindings": {
+        "regulatorApplies": {
+          "var": "regulator"
+        },
+        "contravenedChapter2or3or4": {
+          "var": "contravened"
+        },
+        "involvedInSuchContravention": {
+          "var": "involved"
+        }
+      },
+      "assumptions": "The two routes are alternatives, subject to the regulator application."
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-250-1.json",
+      "reviewed_rule": "acl_remedy_250_consumer",
+      "variables": [
+        "consumer",
+        "party",
+        "regulator"
+      ],
+      "candidate_bindings": {
+        "party_to_contract": {
+          "var": "party"
+        },
+        "regulator": {
+          "var": "regulator"
+        }
+      },
+      "reviewed_bindings": {
+        "consumerContract": {
+          "var": "consumer"
+        },
+        "partyApplies": {
+          "var": "party"
+        },
+        "regulatorApplies": {
+          "var": "regulator"
+        }
+      },
+      "assumptions": "The draft requires both applicants and omits the consumer contract classification."
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-250-3.json",
+      "reviewed_rule": "acl_remedy_250_scope",
+      "variables": [
+        "standard",
+        "part"
+      ],
+      "candidate_bindings": {
+        "contract_is_standard_form": {
+          "var": "standard"
+        }
+      },
+      "reviewed_bindings": {
+        "standardForm": {
+          "var": "standard"
+        },
+        "part23Applies": {
+          "var": "part"
+        }
+      },
+      "assumptions": "The draft omits the Part 2-3 applicability condition."
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders_retry/acl-remedy-250-2.json",
+      "reviewed_rule": "acl_remedy_250_small_business",
+      "variables": [
+        "notice",
+        "entered",
+        "covered",
+        "small",
+        "party",
+        "regulator"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "contract_entered_into": {
+          "var": "entered"
+        },
+        "covered_by_23_4_b": {
+          "var": "covered"
+        }
+      },
+      "reviewed_bindings": {
+        "smallBusinessContract": {
+          "var": "small"
+        },
+        "partyApplies": {
+          "var": "party"
+        },
+        "coveredAtEntry": {
+          "var": "covered"
+        },
+        "regulatorApplies": {
+          "var": "regulator"
+        }
+      },
+      "assumptions": "Notice is not an application route. The source requires a small business contract and either an eligible party or the regulator."
+    }
+  ]
+}

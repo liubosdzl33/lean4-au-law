@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "competition-consumer-act-2010",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "extractor_version": 5,
+  "provision_key": "v3:b9ed98dd1513860a0c5fd14f97fc7f35f51fd8e49cad272e1c665e6d8325b583",
+  "focus": "2",
+  "focus_sha256": "f03025a44d1e51e057913ce23ca0cc6056f8e8d402dd3757e65b0b3250453d45",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2498.81,
+        "prompt_sha256": "24ba18dba207efe9fa681ab79ff19a63726c00d8d9bfea559e94c7c8e8fc794d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 375,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 197,
+        "load_duration_ns": 136254872
+      },
+      "validation_error": "input does not affect the predicate: party_covered_by_23_4_b"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3120.56,
+        "prompt_sha256": "aa3f4c87fd5621096de494662e84e391202d18c28504c674abc45e8d2ac2c7b9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 601,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 196,
+        "load_duration_ns": 132058645
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2129.67,
+        "prompt_sha256": "92bf39a6eb985ed2545fa9da5885b844ebedb675977485b9fd8b6bdc39091ef1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 595,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 206,
+        "load_duration_ns": 134737538
+      },
+      "validation_error": "input does not affect the predicate: party_covered_by_23_4_b"
+    }
+  ]
+}

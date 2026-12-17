@@ -1,0 +1,191 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "250",
+  "provision_key": "v3:b9ed98dd1513860a0c5fd14f97fc7f35f51fd8e49cad272e1c665e6d8325b583",
+  "provision_sha256": "86f83e85325ed36abfc7070e3add75aa32d155d432e6ea1d73eee8cdcd75d151",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250": {
+      "start": 0,
+      "end": 741,
+      "sha256": "86f83e85325ed36abfc7070e3add75aa32d155d432e6ea1d73eee8cdcd75d151"
+    },
+    "250(1)": {
+      "start": 77,
+      "end": 226,
+      "sha256": "af781ddecb03a7a4b6250f691818662aef68544aa4b135440f4fdeaf4fc66cd9"
+    },
+    "250(2)": {
+      "start": 227,
+      "end": 472,
+      "sha256": "4cab2bd8050b25a1b73bd90f13ad775bb2e46441ed01ca99c979c213e85adaa6"
+    },
+    "250(3)": {
+      "start": 473,
+      "end": 562,
+      "sha256": "8dbde5dc08803ea1e5f078a405c0cf4aa6aa2d874f5ba35a2edbc177640ff3bf"
+    },
+    "250(4)": {
+      "start": 563,
+      "end": 649,
+      "sha256": "66b10e8f4a06c38f26df3a0805d9bc363122ba5f8e4b12f15972fde66d313c98"
+    },
+    "250(5)": {
+      "start": 650,
+      "end": 741,
+      "sha256": "80b102a3404a550f9d52ad86bfa18ec56d0ff128a930390d53f9ecef9fedd615"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_remedy_250_consumer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "consumerContract",
+        "partyApplies",
+        "regulatorApplies"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "consumerContract"
+              },
+              {
+                "var": "partyApplies"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "consumerContract"
+              },
+              {
+                "var": "regulatorApplies"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A party or the regulator may seek a declaration that a consumer contract term is unfair.",
+      "passage_ids": [
+        "250(1)"
+      ]
+    },
+    {
+      "id": "acl_remedy_250_small_business",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "smallBusinessContract",
+        "partyApplies",
+        "coveredAtEntry",
+        "regulatorApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "smallBusinessContract"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "partyApplies"
+                  },
+                  {
+                    "var": "coveredAtEntry"
+                  }
+                ]
+              },
+              {
+                "var": "regulatorApplies"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A small-business party must have been covered by paragraph 23(4)(b) at entry, or the regulator may apply.",
+      "passage_ids": [
+        "250(2)"
+      ]
+    },
+    {
+      "id": "acl_remedy_250_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "standardForm",
+        "part23Applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "standardForm"
+          },
+          {
+            "var": "part23Applies"
+          }
+        ]
+      },
+      "review_note": "Subsections 1 and 2 apply only to standard form contracts to which Part 2-3 applies, under subsections 3 and 4.",
+      "passage_ids": [
+        "250(3)",
+        "250(4)"
+      ]
+    },
+    {
+      "id": "acl_remedy_250_declaration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "eligibleApplication",
+        "standardForm",
+        "part23Applies",
+        "courtFindsUnfair"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eligibleApplication"
+          },
+          {
+            "var": "standardForm"
+          },
+          {
+            "var": "part23Applies"
+          },
+          {
+            "var": "courtFindsUnfair"
+          }
+        ]
+      },
+      "review_note": "A declaration remains a matter for the court on an eligible application.",
+      "passage_ids": [
+        "250"
+      ]
+    },
+    {
+      "id": "acl_remedy_250_other_powers",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "declarationUnder1or2"
+      ],
+      "formula": {
+        "var": "declarationUnder1or2"
+      },
+      "review_note": "The declaration provisions do not limit other declaration powers.",
+      "passage_ids": [
+        "250(5)"
+      ]
+    }
+  ]
+}

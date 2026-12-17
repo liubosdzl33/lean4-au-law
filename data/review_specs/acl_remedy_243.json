@@ -1,0 +1,306 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "243",
+  "provision_key": "v3:d1d374645a9012c2095df6e9a9cfd1726f504fa2fb87e21689618145b3a92500",
+  "provision_sha256": "7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "243": {
+      "start": 0,
+      "end": 2052,
+      "sha256": "7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_remedy_243_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "under237or238or239",
+        "respondent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "under237or238or239"
+          },
+          {
+            "var": "respondent"
+          }
+        ]
+      },
+      "review_note": "The listed orders are non-exhaustive examples under sections 237 to 239 against the respondent.",
+      "passage_ids": [
+        "243"
+      ]
+    },
+    {
+      "id": "acl_remedy_243_void",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "contractOrCollateral",
+        "voidOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractOrCollateral"
+          },
+          {
+            "var": "voidOrder"
+          }
+        ]
+      },
+      "review_note": "The court may declare all or part of the relevant contract or collateral arrangement void.",
+      "passage_ids": [
+        "243"
+      ]
+    },
+    {
+      "id": "acl_remedy_243_void_date",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "voidOrder",
+        "courtThinksFit",
+        "specifiedDateOrAbInitio"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "voidOrder"
+          },
+          {
+            "var": "courtThinksFit"
+          },
+          {
+            "var": "specifiedDateOrAbInitio"
+          }
+        ]
+      },
+      "review_note": "A void order may specify ab initio or a date, including an earlier date, if the court thinks fit.",
+      "passage_ids": [
+        "243"
+      ]
+    },
+    {
+      "id": "acl_remedy_243_vary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "contractOrCollateral",
+        "variationSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractOrCollateral"
+          },
+          {
+            "var": "variationSpecified"
+          }
+        ]
+      },
+      "review_note": "The court may vary the relevant contract or collateral arrangement as specified.",
+      "passage_ids": [
+        "243"
+      ]
+    },
+    {
+      "id": "acl_remedy_243_vary_date",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "variationOrder",
+        "courtThinksFit",
+        "specifiedDate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "variationOrder"
+          },
+          {
+            "var": "courtThinksFit"
+          },
+          {
+            "var": "specifiedDate"
+          }
+        ]
+      },
+      "review_note": "The court may specify the effective date of a variation, including an earlier date.",
+      "passage_ids": [
+        "243"
+      ]
+    },
+    {
+      "id": "acl_remedy_243_refuse",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "contractOrCollateral",
+        "refusesEnforcement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractOrCollateral"
+          },
+          {
+            "var": "refusesEnforcement"
+          }
+        ]
+      },
+      "review_note": "The court may refuse enforcement of any or all relevant provisions.",
+      "passage_ids": [
+        "243"
+      ]
+    },
+    {
+      "id": "acl_remedy_243_refund",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "refundMoney",
+        "returnProperty"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "refundMoney"
+          },
+          {
+            "var": "returnProperty"
+          }
+        ]
+      },
+      "review_note": "An order may direct a refund or return of property to the injured person.",
+      "passage_ids": [
+        "243"
+      ]
+    },
+    {
+      "id": "acl_remedy_243_pay",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "payLoss",
+        "under239"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payLoss"
+          },
+          {
+            "not": {
+              "var": "under239"
+            }
+          }
+        ]
+      },
+      "review_note": "An order to pay the injured person the loss amount is excluded under section 239.",
+      "passage_ids": [
+        "243"
+      ]
+    },
+    {
+      "id": "acl_remedy_243_repair",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "goodsSuppliedByRespondent",
+        "repair",
+        "provideParts",
+        "atRespondentExpense"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "goodsSuppliedByRespondent"
+          },
+          {
+            "or": [
+              {
+                "var": "repair"
+              },
+              {
+                "var": "provideParts"
+              }
+            ]
+          },
+          {
+            "var": "atRespondentExpense"
+          }
+        ]
+      },
+      "review_note": "Repair or parts may be directed at the respondent\u2019s expense for goods supplied to the injured person.",
+      "passage_ids": [
+        "243"
+      ]
+    },
+    {
+      "id": "acl_remedy_243_services",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "specifiedServices",
+        "atRespondentExpense"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedServices"
+          },
+          {
+            "var": "atRespondentExpense"
+          }
+        ]
+      },
+      "review_note": "An order may direct the supply of specified services at the respondent\u2019s expense.",
+      "passage_ids": [
+        "243"
+      ]
+    },
+    {
+      "id": "acl_remedy_243_land",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "landInstrument",
+        "executeInstrument",
+        "vary",
+        "terminateOrAffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "landInstrument"
+          },
+          {
+            "var": "executeInstrument"
+          },
+          {
+            "or": [
+              {
+                "var": "vary"
+              },
+              {
+                "var": "terminateOrAffect"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An order may direct execution of an instrument varying, terminating or otherwise affecting the land instrument.",
+      "passage_ids": [
+        "243"
+      ]
+    }
+  ]
+}

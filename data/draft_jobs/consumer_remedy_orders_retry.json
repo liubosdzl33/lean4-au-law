@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "name": "acl-remedy-245-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:3f6cc54a996e93cf23aeb6202e647e573d873691f7a75898030dbab9abb0e113",
+      "focus": "2",
+      "task": "Identify whether an order under the Division requires an injunction."
+    },
+    {
+      "name": "acl-remedy-250-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:b9ed98dd1513860a0c5fd14f97fc7f35f51fd8e49cad272e1c665e6d8325b583",
+      "focus": "2",
+      "task": "Identify the eligibility of a small business contract party at contract entry."
+    }
+  ]
+}

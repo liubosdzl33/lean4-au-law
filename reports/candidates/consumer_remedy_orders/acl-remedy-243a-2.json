@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:26:33.019866+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "243A",
+  "provision_key": "v3:c4a751bc3fdf500fe1798b2cdb6bf6b03367970fe7941d8b9edbae31bbde4f84",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term",
+  "extractor_version": 5,
+  "provision_sha256": "582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953",
+  "focus": "2",
+  "focus_span": {
+    "start": 746,
+    "end": 1665,
+    "sha256": "3a9f36579996daa408fa24e0a889e78c8cf200fb112ea3fa8b66452a2cac498b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the listed contract orders.",
+  "usage": {
+    "elapsed_ms": 2738.74,
+    "prompt_sha256": "f5c8182147ca34be921b65a86d9d99ccd926866a50ee80656557cda99a40973d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 553,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 219,
+    "load_duration_ns": 137101681
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2738.74,
+        "prompt_sha256": "f5c8182147ca34be921b65a86d9d99ccd926866a50ee80656557cda99a40973d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 553,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 219,
+        "load_duration_ns": 137101681
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "contract_orders_identified",
+    "meaning": "true means the court has made an order under section 243A(2) of the Competition and Consumer Act 2010",
+    "inputs": [
+      "order_declaring_void",
+      "order_varying_contract",
+      "order_refusing_enforce"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "order_declaring_void",
+          "value": true
+        },
+        {
+          "input": "order_varying_contract",
+          "value": true
+        },
+        {
+          "input": "order_refusing_enforce",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6, L7, L8",
+    "limitations": [
+      "does not model the court's discretion to make orders",
+      "does not model the conditions under which the court may make the orders",
+      "does not model the effect of the orders on the contract or parties"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "order_declaring_void"
+      },
+      {
+        "var": "order_varying_contract"
+      },
+      {
+        "var": "order_refusing_enforce"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 746,
+    "end": 1664,
+    "sha256": "74c246ccb852c32506da665ddde0f3f8c863036f2eb1465ac9d9ce2126956253"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

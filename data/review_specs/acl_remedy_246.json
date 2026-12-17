@@ -1,0 +1,286 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "246",
+  "provision_key": "v3:08ef3f7e23901fd253de6a81ef3c5597429284b3b77f93d6a86b9e2757f2039c",
+  "provision_sha256": "170843d710e7105f557e9255e9ea4d684c5386c9e2514eb8b099e98aeb706621",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "246": {
+      "start": 0,
+      "end": 2901,
+      "sha256": "170843d710e7105f557e9255e9ea4d684c5386c9e2514eb8b099e98aeb706621"
+    },
+    "246(1)": {
+      "start": 26,
+      "end": 315,
+      "sha256": "3b7c5ba9cc4914196fd26231ac78973220faf91788e6859d6f8eaee165d36a99"
+    },
+    "246(2)": {
+      "start": 316,
+      "end": 2687,
+      "sha256": "d0b071bae866b9ca6a7f151da38cbd71ddc3d230c6a6a590317a2efe22379e0d"
+    },
+    "246(2A)": {
+      "start": 2688,
+      "end": 2808,
+      "sha256": "7aac1bc35f6712b69878f3f1dced2d2f154ab463949e932efd8d1f2072b148ae"
+    },
+    "246(3)": {
+      "start": 2809,
+      "end": 2901,
+      "sha256": "aee035d1d2b1335b163deb74591f85ef67327643d6a666c41d647c4055b669be"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_remedy_246_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "regulatorApplies",
+        "contravenedChapter2or3or4",
+        "involvedInSuchContravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regulatorApplies"
+          },
+          {
+            "or": [
+              {
+                "var": "contravenedChapter2or3or4"
+              },
+              {
+                "var": "involvedInSuchContravention"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A regulator application may seek orders in relation to a contravener or person involved.",
+      "passage_ids": [
+        "246(1)"
+      ]
+    },
+    {
+      "id": "acl_remedy_246_service",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "serviceSpecified",
+        "relatedToConduct",
+        "communityBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "serviceSpecified"
+          },
+          {
+            "var": "relatedToConduct"
+          },
+          {
+            "var": "communityBenefit"
+          }
+        ]
+      },
+      "review_note": "An order may direct the person to perform a specified service for the community or a section of it.",
+      "passage_ids": [
+        "246(2)"
+      ]
+    },
+    {
+      "id": "acl_remedy_246_engage",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "personPays",
+        "specifiedPerson",
+        "specifiedClass",
+        "serviceSpecified",
+        "relatedToConduct",
+        "communityBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personPays"
+          },
+          {
+            "or": [
+              {
+                "var": "specifiedPerson"
+              },
+              {
+                "var": "specifiedClass"
+              }
+            ]
+          },
+          {
+            "var": "serviceSpecified"
+          },
+          {
+            "var": "relatedToConduct"
+          },
+          {
+            "var": "communityBenefit"
+          }
+        ]
+      },
+      "review_note": "An order may require the respondent to engage a specified person or class at their expense for a qualifying service.",
+      "passage_ids": [
+        "246(2)"
+      ]
+    },
+    {
+      "id": "acl_remedy_246_prevention",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "preventsSameSimilarOrRelated",
+        "periodWithinThreeYears"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "preventsSameSimilarOrRelated"
+          },
+          {
+            "var": "periodWithinThreeYears"
+          }
+        ]
+      },
+      "review_note": "A preventive order must not exceed three years.",
+      "passage_ids": [
+        "246(2)"
+      ]
+    },
+    {
+      "id": "acl_remedy_246_program",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "preventivePurpose",
+        "complianceProgram",
+        "educationTraining",
+        "reviseOperations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "preventivePurpose"
+          },
+          {
+            "or": [
+              {
+                "var": "complianceProgram"
+              },
+              {
+                "var": "educationTraining"
+              },
+              {
+                "var": "reviseOperations"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Programs and revision of internal operations are examples of preventive orders.",
+      "passage_ids": [
+        "246(2)"
+      ]
+    },
+    {
+      "id": "acl_remedy_246_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "informationPossessedOrAccessible",
+        "mannerAndRecipientsSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "informationPossessedOrAccessible"
+          },
+          {
+            "var": "mannerAndRecipientsSpecified"
+          }
+        ]
+      },
+      "review_note": "An order may require disclosure of specified information in the specified way to specified persons.",
+      "passage_ids": [
+        "246(2)"
+      ]
+    },
+    {
+      "id": "acl_remedy_246_publish",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "personPays",
+        "mannerSpecified",
+        "termsSpecifiedOrDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personPays"
+          },
+          {
+            "var": "mannerSpecified"
+          },
+          {
+            "var": "termsSpecifiedOrDetermined"
+          }
+        ]
+      },
+      "review_note": "An order may require publication of an advertisement at the person\u2019s expense.",
+      "passage_ids": [
+        "246(2)"
+      ]
+    },
+    {
+      "id": "acl_remedy_246_third_party",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "orderUnderAA",
+        "personEngagedByRespondent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnderAA"
+          },
+          {
+            "var": "personEngagedByRespondent"
+          }
+        ]
+      },
+      "review_note": "An order under paragraph 2(aa) is not enforceable against the person to be engaged.",
+      "passage_ids": [
+        "246(2A)"
+      ]
+    },
+    {
+      "id": "acl_remedy_246_preservation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "section246"
+      ],
+      "formula": {
+        "var": "section246"
+      },
+      "review_note": "Section 246 does not limit other powers under the Schedule.",
+      "passage_ids": [
+        "246(3)"
+      ]
+    }
+  ]
+}

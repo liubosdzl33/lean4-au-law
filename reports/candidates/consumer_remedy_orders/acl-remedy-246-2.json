@@ -1,0 +1,155 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:28:02.103454+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "246",
+  "provision_key": "v3:08ef3f7e23901fd253de6a81ef3c5597429284b3b77f93d6a86b9e2757f2039c",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 246 Non ‑ punitive orders",
+  "extractor_version": 5,
+  "provision_sha256": "170843d710e7105f557e9255e9ea4d684c5386c9e2514eb8b099e98aeb706621",
+  "focus": "2",
+  "focus_span": {
+    "start": 316,
+    "end": 2688,
+    "sha256": "0e7b00d39fd5c9e8b37040c362ea85b4a17cd6db8304f191948d8fb8f57e21d7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify non-punitive order types and the three year limit.",
+  "usage": {
+    "elapsed_ms": 4909.1,
+    "prompt_sha256": "b9a200686d8568f56ca46403accec61efe2cb3a671e8801a044b4719c79457d2",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 829,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 339,
+    "load_duration_ns": 139832996
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4909.1,
+        "prompt_sha256": "b9a200686d8568f56ca46403accec61efe2cb3a671e8801a044b4719c79457d2",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 829,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 339,
+        "load_duration_ns": 139832996
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "non_punitive_order_types_three_year_limit",
+    "meaning": "true means the court may make non-punitive orders that do not exceed a 3-year period",
+    "inputs": [
+      "order_directing_service",
+      "order_requiring_engage_person",
+      "order_requiring_engage_class_person",
+      "order_ensuring_no_conduct",
+      "order_directing_compliance_program",
+      "order_directing_education_training",
+      "order_directing_revise_operations",
+      "order_requiring_disclose_information"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "order_directing_service",
+          "value": true
+        },
+        {
+          "input": "order_requiring_engage_person",
+          "value": true
+        },
+        {
+          "input": "order_requiring_engage_class_person",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "order_ensuring_no_conduct",
+          "value": true
+        },
+        {
+          "input": "order_directing_compliance_program",
+          "value": true
+        },
+        {
+          "input": "order_directing_education_training",
+          "value": true
+        },
+        {
+          "input": "order_directing_revise_operations",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "order_requiring_disclose_information",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L7",
+    "limitations": [
+      "does not model the exact nature of the conduct",
+      "does not model the specific content of the service or information",
+      "does not model the exact compliance or training program details"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "order_directing_service"
+          },
+          {
+            "var": "order_requiring_engage_person"
+          },
+          {
+            "var": "order_requiring_engage_class_person"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "order_ensuring_no_conduct"
+          },
+          {
+            "var": "order_directing_compliance_program"
+          },
+          {
+            "var": "order_directing_education_training"
+          },
+          {
+            "var": "order_directing_revise_operations"
+          }
+        ]
+      },
+      {
+        "var": "order_requiring_disclose_information"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 316,
+    "end": 1142,
+    "sha256": "739059c40b67d36031ce0690e6bbf4c258115a972aec07922be1a340b9914298"
+  },
+  "truth_table_rows": 256,
+  "true_rows": 151,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

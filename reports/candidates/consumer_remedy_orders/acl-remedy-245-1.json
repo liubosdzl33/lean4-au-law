@@ -1,0 +1,84 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:27:30.838424+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "245",
+  "provision_key": "v3:3f6cc54a996e93cf23aeb6202e647e573d873691f7a75898030dbab9abb0e113",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 245 Interaction with other provisions",
+  "extractor_version": 5,
+  "provision_sha256": "3e564309db8db4aceaa5d4d433cf223bb8f5349b25146f2cbf7d2a64815df587",
+  "focus": "1",
+  "focus_span": {
+    "start": 38,
+    "end": 240,
+    "sha256": "e461d5e5a19bf5c3effd4ecf218317c3862b95c457946bef47730cd393858425"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify applications possible without an enforcement proceeding.",
+  "usage": {
+    "elapsed_ms": 1536.1,
+    "prompt_sha256": "9020e83695fb7d72a1c5f31f8e671bebae99087ce6cc26037ac77dedab5c08ef",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 376,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 114,
+    "load_duration_ns": 130943626
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1536.1,
+        "prompt_sha256": "9020e83695fb7d72a1c5f31f8e671bebae99087ce6cc26037ac77dedab5c08ef",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 376,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 114,
+        "load_duration_ns": 130943626
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "application_without_enforcement_proceeding",
+    "meaning": "true means the application may be made without an enforcement proceeding being instituted",
+    "inputs": [
+      "enforcement_proceeding_instituted"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "enforcement_proceeding_instituted",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the provision does not address other conditions that may affect the possibility of making an application",
+      "the text does not specify other sections under which applications may be made"
+    ]
+  },
+  "formula": {
+    "not": {
+      "var": "enforcement_proceeding_instituted"
+    }
+  },
+  "evidence_span": {
+    "start": 38,
+    "end": 239,
+    "sha256": "68d902f53bfe218c930e655ab205386478b50d4e9662349da3893c9f672146c0"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

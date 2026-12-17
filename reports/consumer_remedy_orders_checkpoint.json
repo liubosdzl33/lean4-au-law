@@ -1,0 +1,116 @@
+{
+  "updated_at_utc": "2026-12-17T21:28:46.031339+00:00",
+  "jobs_sha256": "7bcaaa9a90975db0fb291da60afa9aa7ab4002eaca39b2a8a716a31898a7b1ab",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "acl-remedy-241-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fdb688a702c5a8f57f2d8b8cdd70ab25b5befe52d6384d9b329f15b836459ddd"
+    },
+    {
+      "name": "acl-remedy-241-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "be70585aa2d9311093bc3680e1e9b564616f8ff1c7065bb150c63f9b36d69d83"
+    },
+    {
+      "name": "acl-remedy-241-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "34b678f5a7698481864e962f74b8cbf8010dc042200bb35c43b5cac9d2ca6548"
+    },
+    {
+      "name": "acl-remedy-243",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1b1727bd195f501c0a9435f7b038fa6afa448bad4d7b35cbfec297e993337609"
+    },
+    {
+      "name": "acl-remedy-243a-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "bdfaa638d61ea73a094c682ea735fbc333dc1c6d98a50a462727dc53f67019c2"
+    },
+    {
+      "name": "acl-remedy-243a-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7beb95ee85a0e9b221b79af4b5022c4b929e1194174bb04efeb5d096844a153c"
+    },
+    {
+      "name": "acl-remedy-243a-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9a4c78bfc8ef01a349ff9bcff6b154e47d2df9ab592498761f78dd64e69cbeb9"
+    },
+    {
+      "name": "acl-remedy-243b-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "13474162e1d3fdf8b01ff8a05d18c8d00689f8a29474e792e9799ffdc3730dd9"
+    },
+    {
+      "name": "acl-remedy-243b-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e377843cd88baaeec60f3859179330c72fd5ae2e1eb9fb786dd965f7ae315580"
+    },
+    {
+      "name": "acl-remedy-243b-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "512d0aacac8db804cc696ab9805e0d9b8dc07787e2b319342fbae76ca90cfaf1"
+    },
+    {
+      "name": "acl-remedy-243b-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "17839f90d2e2341b861946d991a330bc9c53f698ad386cca8fb7ee9c14d922b9"
+    },
+    {
+      "name": "acl-remedy-245-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "17376d46dd54f676399622d47b5affdfac05a0d20c2cea5afe4e5394b6cb2bc5"
+    },
+    {
+      "name": "acl-remedy-245-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 391, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/consumer_remedy_orders/acl-remedy-245-2.consumer_remedy_orders_checkpoint.7bcaaa9a9097.failure.json",
+      "failure_report_sha256": "362706e16f355e8be3155caa0d8ae50ee2756948c3dc6f16c6db40bc191fc7a6"
+    },
+    {
+      "name": "acl-remedy-246-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "083472f34b95a606a9e45c889f8404b682936922846f85cf288e940d9d7c5f66"
+    },
+    {
+      "name": "acl-remedy-246-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "329f5340183152102ba588cc9452a1aedfee40eaae4556f23fee9b2359c8aab0"
+    },
+    {
+      "name": "acl-remedy-246-2a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a72c12c928fe0a9e7248e38707f76bc39066f970770525c0beb187e9d7528f51"
+    },
+    {
+      "name": "acl-remedy-246-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "de2d51ee6f70850bc839c51e60acee3b7cc38193ce79a100338a55210c29d96c"
+    },
+    {
+      "name": "acl-remedy-250-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "880c0eeabca0cb1143c94405f77c08fb6440d4d98470b9b84409d57bc3d05401"
+    },
+    {
+      "name": "acl-remedy-250-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 391, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: input does not affect the predicate: party_covered_by_23_4_b\n",
+      "failure_report": "reports/candidates/consumer_remedy_orders/acl-remedy-250-2.consumer_remedy_orders_checkpoint.7bcaaa9a9097.failure.json",
+      "failure_report_sha256": "3f906341b0bd3ea44a8dd95b0c0cec8a906534431f2e468c3f3d6e74a6e3bc46"
+    },
+    {
+      "name": "acl-remedy-250-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "593563e92189889f892612adab31afb4d52f62a27dc650a0f8c8ce28d75792a9"
+    },
+    {
+      "name": "acl-remedy-250-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8f6f3a065cdba34639f08a0dee21e5b3d437d3faeb203c24f06fe9e66e95631b"
+    }
+  ]
+}

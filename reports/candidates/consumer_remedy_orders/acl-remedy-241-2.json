@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:25:59.411042+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "241",
+  "provision_key": "v3:2474d9dd905a4e5a90b387a7b33883ab7216bed99f646b42bfb20e7faebbbd3b",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 241 When a non ‑ party is bound by a redress order etc.",
+  "extractor_version": 5,
+  "provision_sha256": "5c6ebe0ebda7b817fa1091de40fdda08a255c26c46a57fb668883809629f87d1",
+  "focus": "2",
+  "focus_span": {
+    "start": 456,
+    "end": 584,
+    "sha256": "2c70e216c5e907b99446974d41325055ac516ab8818f4c75576a02b0b3397cfc"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the effect of other orders for the same loss.",
+  "usage": {
+    "elapsed_ms": 1703.08,
+    "prompt_sha256": "148dfbea4684a107c5e7da7a6c3e4ea3793a18849b7ed8f7b1d7409d08e0dfcb",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 361,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 133,
+    "load_duration_ns": 130897563
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1703.08,
+        "prompt_sha256": "148dfbea4684a107c5e7da7a6c3e4ea3793a18849b7ed8f7b1d7409d08e0dfcb",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 361,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 133,
+        "load_duration_ns": 130897563
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "other_orders_no_effect",
+    "meaning": "true means that an order made under section 239(1) relating to the same loss has no effect on the non-party",
+    "inputs": [
+      "order_under_239_1",
+      "relates_to_same_loss"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "order_under_239_1",
+          "value": true
+        },
+        {
+          "input": "relates_to_same_loss",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the interaction between multiple orders is not modeled",
+      "the effect of other legal remedies is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "order_under_239_1"
+      },
+      {
+        "var": "relates_to_same_loss"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 456,
+    "end": 583,
+    "sha256": "0302df06012deb3c93258b52d1b3df64083caba8d390d543d69b99a2363ec4eb"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

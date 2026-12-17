@@ -1,0 +1,351 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "243B",
+  "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+  "provision_sha256": "f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "243B": {
+      "start": 0,
+      "end": 2876,
+      "sha256": "f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7"
+    },
+    "243B(1)": {
+      "start": 93,
+      "end": 1216,
+      "sha256": "fad21ec2ea5dc528fa972e8f5e25331e399d628653af35de2fad4017609ec2f6"
+    },
+    "243B(2)": {
+      "start": 1217,
+      "end": 2541,
+      "sha256": "b5c096729d1a2ad8d11d44af3149659dfc9f57f9f339d601313bcd94f1088684"
+    },
+    "243B(3)": {
+      "start": 2542,
+      "end": 2697,
+      "sha256": "edbfd439891b99f31f31f1495c3f6ce4d3b9a2333b49b036df274b626f48a7c3"
+    },
+    "243B(4)": {
+      "start": 2698,
+      "end": 2876,
+      "sha256": "b1c99769d8e96d10de37b6fc4b9e1fe5f11ec02df56adca1b050caf4f09f047e"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_remedy_243b_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "declaration250",
+        "regulatorApplies",
+        "respondentParty",
+        "advantagedByTerm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "declaration250"
+          },
+          {
+            "var": "regulatorApplies"
+          },
+          {
+            "var": "respondentParty"
+          },
+          {
+            "var": "advantagedByTerm"
+          }
+        ]
+      },
+      "review_note": "The regulator applies against an advantaged party to the contract containing the declared term.",
+      "passage_ids": [
+        "243B(1)"
+      ]
+    },
+    {
+      "id": "acl_remedy_243b_similar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "sameEffect",
+        "substantiallySimilarEffect"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "sameEffect"
+          },
+          {
+            "var": "substantiallySimilarEffect"
+          }
+        ]
+      },
+      "review_note": "A similar term is the same or substantially similar in effect to the declared term.",
+      "passage_ids": [
+        "243B(1)"
+      ]
+    },
+    {
+      "id": "acl_remedy_243b_contract",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "respondentPartyToContract",
+        "consumerContract",
+        "smallBusinessContract",
+        "standardForm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "respondentPartyToContract"
+          },
+          {
+            "or": [
+              {
+                "var": "consumerContract"
+              },
+              {
+                "var": "smallBusinessContract"
+              }
+            ]
+          },
+          {
+            "var": "standardForm"
+          }
+        ]
+      },
+      "review_note": "The future or existing contract must be a standard form consumer or small business contract to which the respondent is a party.",
+      "passage_ids": [
+        "243B(1)"
+      ]
+    },
+    {
+      "id": "acl_remedy_243b_future",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "similarTerm",
+        "qualifyingContract",
+        "futureContract",
+        "preventInclusion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "similarTerm"
+          },
+          {
+            "var": "qualifyingContract"
+          },
+          {
+            "var": "futureContract"
+          },
+          {
+            "var": "preventInclusion"
+          }
+        ]
+      },
+      "review_note": "The future-contract route prevents inclusion of the similar term.",
+      "passage_ids": [
+        "243B(1)"
+      ]
+    },
+    {
+      "id": "acl_remedy_243b_existing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "similarTerm",
+        "qualifyingContract",
+        "existingContract",
+        "redressCausedLoss",
+        "preventOrReduceLikelyLoss"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "similarTerm"
+          },
+          {
+            "var": "qualifyingContract"
+          },
+          {
+            "var": "existingContract"
+          },
+          {
+            "or": [
+              {
+                "var": "redressCausedLoss"
+              },
+              {
+                "var": "preventOrReduceLikelyLoss"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The existing-contract route addresses actual or likely loss from the similar term.",
+      "passage_ids": [
+        "243B(1)"
+      ]
+    },
+    {
+      "id": "acl_remedy_243b_not_damages",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "awardOfDamages"
+      ],
+      "formula": {
+        "not": {
+          "var": "awardOfDamages"
+        }
+      },
+      "review_note": "An order under section 243B cannot award damages.",
+      "passage_ids": [
+        "243B(1)"
+      ]
+    },
+    {
+      "id": "acl_remedy_243b_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "declaration250",
+        "beforeEndSixYearsFromDeclaration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "declaration250"
+          },
+          {
+            "var": "beforeEndSixYearsFromDeclaration"
+          }
+        ]
+      },
+      "review_note": "The application must be made before the end of six years from the declaration.",
+      "passage_ids": [
+        "243B(3)"
+      ]
+    },
+    {
+      "id": "acl_remedy_243b_binding",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "order243B",
+        "personAffected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "order243B"
+          },
+          {
+            "var": "personAffected"
+          }
+        ]
+      },
+      "review_note": "An order binds an affected person even if not a party to the proceeding.",
+      "passage_ids": [
+        "243B(4)"
+      ]
+    },
+    {
+      "id": "acl_remedy_243b_injunction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "qualifyingContract",
+        "similarTerm",
+        "futureContract",
+        "restrainMaking",
+        "existingContract",
+        "restrainReliance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingContract"
+          },
+          {
+            "var": "similarTerm"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "futureContract"
+                  },
+                  {
+                    "var": "restrainMaking"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "existingContract"
+                  },
+                  {
+                    "var": "restrainReliance"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Examples include restraining future contracts or reliance on a similar term in an existing contract.",
+      "passage_ids": [
+        "243B(2)"
+      ]
+    },
+    {
+      "id": "acl_remedy_243b_existing_remedy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "qualifyingContract",
+        "existingContract",
+        "voidOrder",
+        "variation",
+        "refuseEnforcement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingContract"
+          },
+          {
+            "var": "existingContract"
+          },
+          {
+            "or": [
+              {
+                "var": "voidOrder"
+              },
+              {
+                "var": "variation"
+              },
+              {
+                "var": "refuseEnforcement"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Examples include voiding, varying or refusing to enforce an existing contract or relevant collateral arrangement.",
+      "passage_ids": [
+        "243B(2)"
+      ]
+    }
+  ]
+}

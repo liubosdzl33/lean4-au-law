@@ -1,0 +1,132 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:26:26.801546+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "243A",
+  "provision_key": "v3:c4a751bc3fdf500fe1798b2cdb6bf6b03367970fe7941d8b9edbae31bbde4f84",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term",
+  "extractor_version": 5,
+  "provision_sha256": "582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953",
+  "focus": "1",
+  "focus_span": {
+    "start": 71,
+    "end": 746,
+    "sha256": "3d59a13eb88fc602fd80bb0ca9a9c987508d9501a231a5d4d9f033a77fb1a269"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the unfair term order application and respondent conditions.",
+  "usage": {
+    "elapsed_ms": 3369.68,
+    "prompt_sha256": "db052db410afadf88b7074c7fc90731e1db48fcad02703e48e4cbd6535e9d038",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 731,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 219,
+    "load_duration_ns": 127182936
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2331.71,
+        "prompt_sha256": "dd36214035c94fe1d5eeded8f852c3e03b188e7828acbdbcc9ae4f8d63e7aec6",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 502,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 210,
+        "load_duration_ns": 135028838
+      },
+      "validation_error": "name must be a short lowercase identifier"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3369.68,
+        "prompt_sha256": "db052db410afadf88b7074c7fc90731e1db48fcad02703e48e4cbd6535e9d038",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 731,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 219,
+        "load_duration_ns": 127182936
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "unfair_term_order_eligibility",
+    "meaning": "true means the court may make an order against a respondent who is advantaged by the declared term, based on the application of a party to the contract or the regulator with consent.",
+    "inputs": [
+      "declaration_made_under_section_250",
+      "application_by_party_to_contract",
+      "application_by_regulator_with_consent"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "declaration_made_under_section_250",
+          "value": true
+        },
+        {
+          "input": "application_by_party_to_contract",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "declaration_made_under_section_250",
+          "value": true
+        },
+        {
+          "input": "application_by_regulator_with_consent",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "the court's discretion to make orders is not modeled",
+      "the nature of the declared term and its impact is not modeled",
+      "the redress or prevention of loss or damage is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "declaration_made_under_section_250"
+          },
+          {
+            "var": "application_by_party_to_contract"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "declaration_made_under_section_250"
+          },
+          {
+            "var": "application_by_regulator_with_consent"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 71,
+    "end": 561,
+    "sha256": "b2cc6d64129ef2e870f2a82e8dc35cc2a64093071c9835563d455fa0ed3200a7"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

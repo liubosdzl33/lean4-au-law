@@ -156008,6 +156008,1541 @@
       "excerpt_sha256": "0b351cbb345e3264ef7824cd10da52c787bb3e77e9f815598e31b4eed7c01f57",
       "reviewed_on": "2026-12-18",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 240 Determining whether to make a redress order etc. for non ‑ parties / subsection (3)"
+    },
+    {
+      "id": "acl_remedy_241_binding",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A non-party is bound where the loss has been redressed, prevented or reduced in accordance with the order and the non-party accepted it.",
+      "boolean_inputs": [
+        "order239",
+        "redressInAccordance",
+        "accepted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "order239"
+          },
+          {
+            "var": "redressInAccordance"
+          },
+          {
+            "var": "accepted"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "241",
+      "provision_key": "v3:2474d9dd905a4e5a90b387a7b33883ab7216bed99f646b42bfb20e7faebbbd3b",
+      "extractor_version": 5,
+      "excerpt_sha256": "5c6ebe0ebda7b817fa1091de40fdda08a255c26c46a57fb668883809629f87d1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 241 When a non ‑ party is bound by a redress order etc. / subsection (1)"
+    },
+    {
+      "id": "acl_remedy_241_other_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other section 239 orders relating to that loss have no effect for the bound non-party.",
+      "boolean_inputs": [
+        "otherOrder239",
+        "relatesToSameLoss",
+        "binding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherOrder239"
+          },
+          {
+            "var": "relatesToSameLoss"
+          },
+          {
+            "var": "binding"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "241",
+      "provision_key": "v3:2474d9dd905a4e5a90b387a7b33883ab7216bed99f646b42bfb20e7faebbbd3b",
+      "extractor_version": 5,
+      "excerpt_sha256": "5c6ebe0ebda7b817fa1091de40fdda08a255c26c46a57fb668883809629f87d1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 241 When a non ‑ party is bound by a redress order etc. / subsection (2)"
+    },
+    {
+      "id": "acl_remedy_241_claim_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The bar concerns a claim, action or demand against the person for that loss, despite other Commonwealth, state or territory law.",
+      "boolean_inputs": [
+        "binding",
+        "sameLoss",
+        "claimAgainstPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "binding"
+          },
+          {
+            "var": "sameLoss"
+          },
+          {
+            "var": "claimAgainstPerson"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "241",
+      "provision_key": "v3:2474d9dd905a4e5a90b387a7b33883ab7216bed99f646b42bfb20e7faebbbd3b",
+      "extractor_version": 5,
+      "excerpt_sha256": "5c6ebe0ebda7b817fa1091de40fdda08a255c26c46a57fb668883809629f87d1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 241 When a non ‑ party is bound by a redress order etc. / subsection (3)"
+    },
+    {
+      "id": "acl_remedy_243_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed orders are non-exhaustive examples under sections 237 to 239 against the respondent.",
+      "boolean_inputs": [
+        "under237or238or239",
+        "respondent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "under237or238or239"
+          },
+          {
+            "var": "respondent"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243",
+      "provision_key": "v3:d1d374645a9012c2095df6e9a9cfd1726f504fa2fb87e21689618145b3a92500",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made"
+    },
+    {
+      "id": "acl_remedy_243_void",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may declare all or part of the relevant contract or collateral arrangement void.",
+      "boolean_inputs": [
+        "contractOrCollateral",
+        "voidOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractOrCollateral"
+          },
+          {
+            "var": "voidOrder"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243",
+      "provision_key": "v3:d1d374645a9012c2095df6e9a9cfd1726f504fa2fb87e21689618145b3a92500",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made"
+    },
+    {
+      "id": "acl_remedy_243_void_date",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A void order may specify ab initio or a date, including an earlier date, if the court thinks fit.",
+      "boolean_inputs": [
+        "voidOrder",
+        "courtThinksFit",
+        "specifiedDateOrAbInitio"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "voidOrder"
+          },
+          {
+            "var": "courtThinksFit"
+          },
+          {
+            "var": "specifiedDateOrAbInitio"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243",
+      "provision_key": "v3:d1d374645a9012c2095df6e9a9cfd1726f504fa2fb87e21689618145b3a92500",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made"
+    },
+    {
+      "id": "acl_remedy_243_vary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may vary the relevant contract or collateral arrangement as specified.",
+      "boolean_inputs": [
+        "contractOrCollateral",
+        "variationSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractOrCollateral"
+          },
+          {
+            "var": "variationSpecified"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243",
+      "provision_key": "v3:d1d374645a9012c2095df6e9a9cfd1726f504fa2fb87e21689618145b3a92500",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made"
+    },
+    {
+      "id": "acl_remedy_243_vary_date",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may specify the effective date of a variation, including an earlier date.",
+      "boolean_inputs": [
+        "variationOrder",
+        "courtThinksFit",
+        "specifiedDate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "variationOrder"
+          },
+          {
+            "var": "courtThinksFit"
+          },
+          {
+            "var": "specifiedDate"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243",
+      "provision_key": "v3:d1d374645a9012c2095df6e9a9cfd1726f504fa2fb87e21689618145b3a92500",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made"
+    },
+    {
+      "id": "acl_remedy_243_refuse",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may refuse enforcement of any or all relevant provisions.",
+      "boolean_inputs": [
+        "contractOrCollateral",
+        "refusesEnforcement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractOrCollateral"
+          },
+          {
+            "var": "refusesEnforcement"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243",
+      "provision_key": "v3:d1d374645a9012c2095df6e9a9cfd1726f504fa2fb87e21689618145b3a92500",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made"
+    },
+    {
+      "id": "acl_remedy_243_refund",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order may direct a refund or return of property to the injured person.",
+      "boolean_inputs": [
+        "refundMoney",
+        "returnProperty"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "refundMoney"
+          },
+          {
+            "var": "returnProperty"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243",
+      "provision_key": "v3:d1d374645a9012c2095df6e9a9cfd1726f504fa2fb87e21689618145b3a92500",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made"
+    },
+    {
+      "id": "acl_remedy_243_pay",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order to pay the injured person the loss amount is excluded under section 239.",
+      "boolean_inputs": [
+        "payLoss",
+        "under239"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "payLoss"
+          },
+          {
+            "not": {
+              "var": "under239"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243",
+      "provision_key": "v3:d1d374645a9012c2095df6e9a9cfd1726f504fa2fb87e21689618145b3a92500",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made"
+    },
+    {
+      "id": "acl_remedy_243_repair",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Repair or parts may be directed at the respondent’s expense for goods supplied to the injured person.",
+      "boolean_inputs": [
+        "goodsSuppliedByRespondent",
+        "repair",
+        "provideParts",
+        "atRespondentExpense"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "goodsSuppliedByRespondent"
+          },
+          {
+            "or": [
+              {
+                "var": "repair"
+              },
+              {
+                "var": "provideParts"
+              }
+            ]
+          },
+          {
+            "var": "atRespondentExpense"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243",
+      "provision_key": "v3:d1d374645a9012c2095df6e9a9cfd1726f504fa2fb87e21689618145b3a92500",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made"
+    },
+    {
+      "id": "acl_remedy_243_services",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order may direct the supply of specified services at the respondent’s expense.",
+      "boolean_inputs": [
+        "specifiedServices",
+        "atRespondentExpense"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedServices"
+          },
+          {
+            "var": "atRespondentExpense"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243",
+      "provision_key": "v3:d1d374645a9012c2095df6e9a9cfd1726f504fa2fb87e21689618145b3a92500",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made"
+    },
+    {
+      "id": "acl_remedy_243_land",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order may direct execution of an instrument varying, terminating or otherwise affecting the land instrument.",
+      "boolean_inputs": [
+        "landInstrument",
+        "executeInstrument",
+        "vary",
+        "terminateOrAffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "landInstrument"
+          },
+          {
+            "var": "executeInstrument"
+          },
+          {
+            "or": [
+              {
+                "var": "vary"
+              },
+              {
+                "var": "terminateOrAffect"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243",
+      "provision_key": "v3:d1d374645a9012c2095df6e9a9cfd1726f504fa2fb87e21689618145b3a92500",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f2ec1c5a78132c9e01c9ed82366ff9d03cc1783c0b11b6c68b1310d1442c934",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243 Kinds of orders that may be made"
+    },
+    {
+      "id": "acl_remedy_243a_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A declaration and an advantaged party to the contract are required.",
+      "boolean_inputs": [
+        "declaration250",
+        "respondentParty",
+        "advantagedByTerm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "declaration250"
+          },
+          {
+            "var": "respondentParty"
+          },
+          {
+            "var": "advantagedByTerm"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243A",
+      "provision_key": "v3:c4a751bc3fdf500fe1798b2cdb6bf6b03367970fe7941d8b9edbae31bbde4f84",
+      "extractor_version": 5,
+      "excerpt_sha256": "582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term / subsection (1)"
+    },
+    {
+      "id": "acl_remedy_243a_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A contract party may apply, or the regulator may apply on behalf of consenting parties.",
+      "boolean_inputs": [
+        "partyApplies",
+        "regulatorApplies",
+        "onBehalfOfParty",
+        "writtenConsent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "partyApplies"
+          },
+          {
+            "and": [
+              {
+                "var": "regulatorApplies"
+              },
+              {
+                "var": "onBehalfOfParty"
+              },
+              {
+                "var": "writtenConsent"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243A",
+      "provision_key": "v3:c4a751bc3fdf500fe1798b2cdb6bf6b03367970fe7941d8b9edbae31bbde4f84",
+      "extractor_version": 5,
+      "excerpt_sha256": "582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term / subsection (1)"
+    },
+    {
+      "id": "acl_remedy_243a_purpose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The order must address loss caused or likely to be caused by the declared term.",
+      "boolean_inputs": [
+        "redressCausedLoss",
+        "preventOrReduceLikelyLoss"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "redressCausedLoss"
+          },
+          {
+            "var": "preventOrReduceLikelyLoss"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243A",
+      "provision_key": "v3:c4a751bc3fdf500fe1798b2cdb6bf6b03367970fe7941d8b9edbae31bbde4f84",
+      "extractor_version": 5,
+      "excerpt_sha256": "582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term / subsection (1)"
+    },
+    {
+      "id": "acl_remedy_243a_not_damages",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order under section 243A cannot award damages.",
+      "boolean_inputs": [
+        "awardOfDamages"
+      ],
+      "formula": {
+        "not": {
+          "var": "awardOfDamages"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243A",
+      "provision_key": "v3:c4a751bc3fdf500fe1798b2cdb6bf6b03367970fe7941d8b9edbae31bbde4f84",
+      "extractor_version": 5,
+      "excerpt_sha256": "582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term / subsection (1)"
+    },
+    {
+      "id": "acl_remedy_243a_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The application may be made before the end of six years from the declaration.",
+      "boolean_inputs": [
+        "declaration250",
+        "beforeEndSixYearsFromDeclaration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "declaration250"
+          },
+          {
+            "var": "beforeEndSixYearsFromDeclaration"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243A",
+      "provision_key": "v3:c4a751bc3fdf500fe1798b2cdb6bf6b03367970fe7941d8b9edbae31bbde4f84",
+      "extractor_version": 5,
+      "excerpt_sha256": "582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term / subsection (3)"
+    },
+    {
+      "id": "acl_remedy_243a_void",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed examples include declaring all or part of a contract or collateral arrangement void.",
+      "boolean_inputs": [
+        "contractOrCollateral",
+        "voidOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractOrCollateral"
+          },
+          {
+            "var": "voidOrder"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243A",
+      "provision_key": "v3:c4a751bc3fdf500fe1798b2cdb6bf6b03367970fe7941d8b9edbae31bbde4f84",
+      "extractor_version": 5,
+      "excerpt_sha256": "582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term / subsection (2)"
+    },
+    {
+      "id": "acl_remedy_243a_void_date",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may give the void order retrospective effect if it thinks fit.",
+      "boolean_inputs": [
+        "voidOrder",
+        "courtThinksFit",
+        "specifiedDateOrAbInitio"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "voidOrder"
+          },
+          {
+            "var": "courtThinksFit"
+          },
+          {
+            "var": "specifiedDateOrAbInitio"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243A",
+      "provision_key": "v3:c4a751bc3fdf500fe1798b2cdb6bf6b03367970fe7941d8b9edbae31bbde4f84",
+      "extractor_version": 5,
+      "excerpt_sha256": "582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term / subsection (2)"
+    },
+    {
+      "id": "acl_remedy_243a_vary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed examples include variation as specified.",
+      "boolean_inputs": [
+        "contractOrCollateral",
+        "variationSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractOrCollateral"
+          },
+          {
+            "var": "variationSpecified"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243A",
+      "provision_key": "v3:c4a751bc3fdf500fe1798b2cdb6bf6b03367970fe7941d8b9edbae31bbde4f84",
+      "extractor_version": 5,
+      "excerpt_sha256": "582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term / subsection (2)"
+    },
+    {
+      "id": "acl_remedy_243a_vary_date",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may declare the effective date of a variation, including an earlier date.",
+      "boolean_inputs": [
+        "variationOrder",
+        "courtThinksFit",
+        "specifiedDate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "variationOrder"
+          },
+          {
+            "var": "courtThinksFit"
+          },
+          {
+            "var": "specifiedDate"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243A",
+      "provision_key": "v3:c4a751bc3fdf500fe1798b2cdb6bf6b03367970fe7941d8b9edbae31bbde4f84",
+      "extractor_version": 5,
+      "excerpt_sha256": "582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term / subsection (2)"
+    },
+    {
+      "id": "acl_remedy_243a_refuse",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed examples include refusing enforcement of provisions.",
+      "boolean_inputs": [
+        "contractOrCollateral",
+        "refusesEnforcement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractOrCollateral"
+          },
+          {
+            "var": "refusesEnforcement"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243A",
+      "provision_key": "v3:c4a751bc3fdf500fe1798b2cdb6bf6b03367970fe7941d8b9edbae31bbde4f84",
+      "extractor_version": 5,
+      "excerpt_sha256": "582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243A Orders made in favour of party to contract containing unfair term / subsection (2)"
+    },
+    {
+      "id": "acl_remedy_243b_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The regulator applies against an advantaged party to the contract containing the declared term.",
+      "boolean_inputs": [
+        "declaration250",
+        "regulatorApplies",
+        "respondentParty",
+        "advantagedByTerm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "declaration250"
+          },
+          {
+            "var": "regulatorApplies"
+          },
+          {
+            "var": "respondentParty"
+          },
+          {
+            "var": "advantagedByTerm"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243B",
+      "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms / subsection (1)"
+    },
+    {
+      "id": "acl_remedy_243b_similar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A similar term is the same or substantially similar in effect to the declared term.",
+      "boolean_inputs": [
+        "sameEffect",
+        "substantiallySimilarEffect"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "sameEffect"
+          },
+          {
+            "var": "substantiallySimilarEffect"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243B",
+      "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms / subsection (1)"
+    },
+    {
+      "id": "acl_remedy_243b_contract",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The future or existing contract must be a standard form consumer or small business contract to which the respondent is a party.",
+      "boolean_inputs": [
+        "respondentPartyToContract",
+        "consumerContract",
+        "smallBusinessContract",
+        "standardForm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "respondentPartyToContract"
+          },
+          {
+            "or": [
+              {
+                "var": "consumerContract"
+              },
+              {
+                "var": "smallBusinessContract"
+              }
+            ]
+          },
+          {
+            "var": "standardForm"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243B",
+      "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms / subsection (1)"
+    },
+    {
+      "id": "acl_remedy_243b_future",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The future-contract route prevents inclusion of the similar term.",
+      "boolean_inputs": [
+        "similarTerm",
+        "qualifyingContract",
+        "futureContract",
+        "preventInclusion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "similarTerm"
+          },
+          {
+            "var": "qualifyingContract"
+          },
+          {
+            "var": "futureContract"
+          },
+          {
+            "var": "preventInclusion"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243B",
+      "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms / subsection (1)"
+    },
+    {
+      "id": "acl_remedy_243b_existing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The existing-contract route addresses actual or likely loss from the similar term.",
+      "boolean_inputs": [
+        "similarTerm",
+        "qualifyingContract",
+        "existingContract",
+        "redressCausedLoss",
+        "preventOrReduceLikelyLoss"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "similarTerm"
+          },
+          {
+            "var": "qualifyingContract"
+          },
+          {
+            "var": "existingContract"
+          },
+          {
+            "or": [
+              {
+                "var": "redressCausedLoss"
+              },
+              {
+                "var": "preventOrReduceLikelyLoss"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243B",
+      "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms / subsection (1)"
+    },
+    {
+      "id": "acl_remedy_243b_not_damages",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order under section 243B cannot award damages.",
+      "boolean_inputs": [
+        "awardOfDamages"
+      ],
+      "formula": {
+        "not": {
+          "var": "awardOfDamages"
+        }
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243B",
+      "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms / subsection (1)"
+    },
+    {
+      "id": "acl_remedy_243b_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The application must be made before the end of six years from the declaration.",
+      "boolean_inputs": [
+        "declaration250",
+        "beforeEndSixYearsFromDeclaration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "declaration250"
+          },
+          {
+            "var": "beforeEndSixYearsFromDeclaration"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243B",
+      "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms / subsection (3)"
+    },
+    {
+      "id": "acl_remedy_243b_binding",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order binds an affected person even if not a party to the proceeding.",
+      "boolean_inputs": [
+        "order243B",
+        "personAffected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "order243B"
+          },
+          {
+            "var": "personAffected"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243B",
+      "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms / subsection (4)"
+    },
+    {
+      "id": "acl_remedy_243b_injunction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Examples include restraining future contracts or reliance on a similar term in an existing contract.",
+      "boolean_inputs": [
+        "qualifyingContract",
+        "similarTerm",
+        "futureContract",
+        "restrainMaking",
+        "existingContract",
+        "restrainReliance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingContract"
+          },
+          {
+            "var": "similarTerm"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "futureContract"
+                  },
+                  {
+                    "var": "restrainMaking"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "existingContract"
+                  },
+                  {
+                    "var": "restrainReliance"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243B",
+      "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms / subsection (2)"
+    },
+    {
+      "id": "acl_remedy_243b_existing_remedy",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Examples include voiding, varying or refusing to enforce an existing contract or relevant collateral arrangement.",
+      "boolean_inputs": [
+        "qualifyingContract",
+        "existingContract",
+        "voidOrder",
+        "variation",
+        "refuseEnforcement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingContract"
+          },
+          {
+            "var": "existingContract"
+          },
+          {
+            "or": [
+              {
+                "var": "voidOrder"
+              },
+              {
+                "var": "variation"
+              },
+              {
+                "var": "refuseEnforcement"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "243B",
+      "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms / subsection (2)"
+    },
+    {
+      "id": "acl_remedy_245_no_enforcement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An application under the listed provisions may be made without an enforcement proceeding.",
+      "boolean_inputs": [
+        "application237or239or243Aor243B"
+      ],
+      "formula": {
+        "var": "application237or239or243Aor243B"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "245",
+      "provision_key": "v3:3f6cc54a996e93cf23aeb6202e647e573d873691f7a75898030dbab9abb0e113",
+      "extractor_version": 5,
+      "excerpt_sha256": "3e564309db8db4aceaa5d4d433cf223bb8f5349b25146f2cbf7d2a64815df587",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 245 Interaction with other provisions / subsection (1)"
+    },
+    {
+      "id": "acl_remedy_245_independent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order under this Division may be made without an injunction or another specified order.",
+      "boolean_inputs": [
+        "orderUnderDivision",
+        "injunctionGranted",
+        "otherOrderMade"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnderDivision"
+          },
+          {
+            "not": {
+              "var": "injunctionGranted"
+            }
+          },
+          {
+            "not": {
+              "var": "otherOrderMade"
+            }
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "245",
+      "provision_key": "v3:3f6cc54a996e93cf23aeb6202e647e573d873691f7a75898030dbab9abb0e113",
+      "extractor_version": 5,
+      "excerpt_sha256": "3e564309db8db4aceaa5d4d433cf223bb8f5349b25146f2cbf7d2a64815df587",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 245 Interaction with other provisions / subsection (2)"
+    },
+    {
+      "id": "acl_remedy_245_preservation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Nothing in this Division limits the generality of Division 2.",
+      "boolean_inputs": [
+        "divisionApplies"
+      ],
+      "formula": {
+        "var": "divisionApplies"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "245",
+      "provision_key": "v3:3f6cc54a996e93cf23aeb6202e647e573d873691f7a75898030dbab9abb0e113",
+      "extractor_version": 5,
+      "excerpt_sha256": "3e564309db8db4aceaa5d4d433cf223bb8f5349b25146f2cbf7d2a64815df587",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 245 Interaction with other provisions / subsection (3)"
+    },
+    {
+      "id": "acl_remedy_246_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A regulator application may seek orders in relation to a contravener or person involved.",
+      "boolean_inputs": [
+        "regulatorApplies",
+        "contravenedChapter2or3or4",
+        "involvedInSuchContravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regulatorApplies"
+          },
+          {
+            "or": [
+              {
+                "var": "contravenedChapter2or3or4"
+              },
+              {
+                "var": "involvedInSuchContravention"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "246",
+      "provision_key": "v3:08ef3f7e23901fd253de6a81ef3c5597429284b3b77f93d6a86b9e2757f2039c",
+      "extractor_version": 5,
+      "excerpt_sha256": "170843d710e7105f557e9255e9ea4d684c5386c9e2514eb8b099e98aeb706621",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 246 Non ‑ punitive orders / subsection (1)"
+    },
+    {
+      "id": "acl_remedy_246_service",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order may direct the person to perform a specified service for the community or a section of it.",
+      "boolean_inputs": [
+        "serviceSpecified",
+        "relatedToConduct",
+        "communityBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "serviceSpecified"
+          },
+          {
+            "var": "relatedToConduct"
+          },
+          {
+            "var": "communityBenefit"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "246",
+      "provision_key": "v3:08ef3f7e23901fd253de6a81ef3c5597429284b3b77f93d6a86b9e2757f2039c",
+      "extractor_version": 5,
+      "excerpt_sha256": "170843d710e7105f557e9255e9ea4d684c5386c9e2514eb8b099e98aeb706621",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 246 Non ‑ punitive orders / subsection (2)"
+    },
+    {
+      "id": "acl_remedy_246_engage",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order may require the respondent to engage a specified person or class at their expense for a qualifying service.",
+      "boolean_inputs": [
+        "personPays",
+        "specifiedPerson",
+        "specifiedClass",
+        "serviceSpecified",
+        "relatedToConduct",
+        "communityBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personPays"
+          },
+          {
+            "or": [
+              {
+                "var": "specifiedPerson"
+              },
+              {
+                "var": "specifiedClass"
+              }
+            ]
+          },
+          {
+            "var": "serviceSpecified"
+          },
+          {
+            "var": "relatedToConduct"
+          },
+          {
+            "var": "communityBenefit"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "246",
+      "provision_key": "v3:08ef3f7e23901fd253de6a81ef3c5597429284b3b77f93d6a86b9e2757f2039c",
+      "extractor_version": 5,
+      "excerpt_sha256": "170843d710e7105f557e9255e9ea4d684c5386c9e2514eb8b099e98aeb706621",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 246 Non ‑ punitive orders / subsection (2)"
+    },
+    {
+      "id": "acl_remedy_246_prevention",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A preventive order must not exceed three years.",
+      "boolean_inputs": [
+        "preventsSameSimilarOrRelated",
+        "periodWithinThreeYears"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "preventsSameSimilarOrRelated"
+          },
+          {
+            "var": "periodWithinThreeYears"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "246",
+      "provision_key": "v3:08ef3f7e23901fd253de6a81ef3c5597429284b3b77f93d6a86b9e2757f2039c",
+      "extractor_version": 5,
+      "excerpt_sha256": "170843d710e7105f557e9255e9ea4d684c5386c9e2514eb8b099e98aeb706621",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 246 Non ‑ punitive orders / subsection (2)"
+    },
+    {
+      "id": "acl_remedy_246_program",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Programs and revision of internal operations are examples of preventive orders.",
+      "boolean_inputs": [
+        "preventivePurpose",
+        "complianceProgram",
+        "educationTraining",
+        "reviseOperations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "preventivePurpose"
+          },
+          {
+            "or": [
+              {
+                "var": "complianceProgram"
+              },
+              {
+                "var": "educationTraining"
+              },
+              {
+                "var": "reviseOperations"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "246",
+      "provision_key": "v3:08ef3f7e23901fd253de6a81ef3c5597429284b3b77f93d6a86b9e2757f2039c",
+      "extractor_version": 5,
+      "excerpt_sha256": "170843d710e7105f557e9255e9ea4d684c5386c9e2514eb8b099e98aeb706621",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 246 Non ‑ punitive orders / subsection (2)"
+    },
+    {
+      "id": "acl_remedy_246_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order may require disclosure of specified information in the specified way to specified persons.",
+      "boolean_inputs": [
+        "informationPossessedOrAccessible",
+        "mannerAndRecipientsSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "informationPossessedOrAccessible"
+          },
+          {
+            "var": "mannerAndRecipientsSpecified"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "246",
+      "provision_key": "v3:08ef3f7e23901fd253de6a81ef3c5597429284b3b77f93d6a86b9e2757f2039c",
+      "extractor_version": 5,
+      "excerpt_sha256": "170843d710e7105f557e9255e9ea4d684c5386c9e2514eb8b099e98aeb706621",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 246 Non ‑ punitive orders / subsection (2)"
+    },
+    {
+      "id": "acl_remedy_246_publish",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order may require publication of an advertisement at the person’s expense.",
+      "boolean_inputs": [
+        "personPays",
+        "mannerSpecified",
+        "termsSpecifiedOrDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personPays"
+          },
+          {
+            "var": "mannerSpecified"
+          },
+          {
+            "var": "termsSpecifiedOrDetermined"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "246",
+      "provision_key": "v3:08ef3f7e23901fd253de6a81ef3c5597429284b3b77f93d6a86b9e2757f2039c",
+      "extractor_version": 5,
+      "excerpt_sha256": "170843d710e7105f557e9255e9ea4d684c5386c9e2514eb8b099e98aeb706621",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 246 Non ‑ punitive orders / subsection (2)"
+    },
+    {
+      "id": "acl_remedy_246_third_party",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order under paragraph 2(aa) is not enforceable against the person to be engaged.",
+      "boolean_inputs": [
+        "orderUnderAA",
+        "personEngagedByRespondent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnderAA"
+          },
+          {
+            "var": "personEngagedByRespondent"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "246",
+      "provision_key": "v3:08ef3f7e23901fd253de6a81ef3c5597429284b3b77f93d6a86b9e2757f2039c",
+      "extractor_version": 5,
+      "excerpt_sha256": "170843d710e7105f557e9255e9ea4d684c5386c9e2514eb8b099e98aeb706621",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 246 Non ‑ punitive orders / subsection (2A)"
+    },
+    {
+      "id": "acl_remedy_246_preservation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 246 does not limit other powers under the Schedule.",
+      "boolean_inputs": [
+        "section246"
+      ],
+      "formula": {
+        "var": "section246"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "246",
+      "provision_key": "v3:08ef3f7e23901fd253de6a81ef3c5597429284b3b77f93d6a86b9e2757f2039c",
+      "extractor_version": 5,
+      "excerpt_sha256": "170843d710e7105f557e9255e9ea4d684c5386c9e2514eb8b099e98aeb706621",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 246 Non ‑ punitive orders / subsection (3)"
+    },
+    {
+      "id": "acl_remedy_250_consumer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A party or the regulator may seek a declaration that a consumer contract term is unfair.",
+      "boolean_inputs": [
+        "consumerContract",
+        "partyApplies",
+        "regulatorApplies"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "consumerContract"
+              },
+              {
+                "var": "partyApplies"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "consumerContract"
+              },
+              {
+                "var": "regulatorApplies"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "250",
+      "provision_key": "v3:b9ed98dd1513860a0c5fd14f97fc7f35f51fd8e49cad272e1c665e6d8325b583",
+      "extractor_version": 5,
+      "excerpt_sha256": "86f83e85325ed36abfc7070e3add75aa32d155d432e6ea1d73eee8cdcd75d151",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 250 Declarations relating to consumer contracts and small business contracts / subsection (1)"
+    },
+    {
+      "id": "acl_remedy_250_small_business",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A small-business party must have been covered by paragraph 23(4)(b) at entry, or the regulator may apply.",
+      "boolean_inputs": [
+        "smallBusinessContract",
+        "partyApplies",
+        "coveredAtEntry",
+        "regulatorApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "smallBusinessContract"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "partyApplies"
+                  },
+                  {
+                    "var": "coveredAtEntry"
+                  }
+                ]
+              },
+              {
+                "var": "regulatorApplies"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "250",
+      "provision_key": "v3:b9ed98dd1513860a0c5fd14f97fc7f35f51fd8e49cad272e1c665e6d8325b583",
+      "extractor_version": 5,
+      "excerpt_sha256": "86f83e85325ed36abfc7070e3add75aa32d155d432e6ea1d73eee8cdcd75d151",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 250 Declarations relating to consumer contracts and small business contracts / subsection (2)"
+    },
+    {
+      "id": "acl_remedy_250_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 1 and 2 apply only to standard form contracts to which Part 2-3 applies, under subsections 3 and 4.",
+      "boolean_inputs": [
+        "standardForm",
+        "part23Applies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "standardForm"
+          },
+          {
+            "var": "part23Applies"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "250",
+      "provision_key": "v3:b9ed98dd1513860a0c5fd14f97fc7f35f51fd8e49cad272e1c665e6d8325b583",
+      "extractor_version": 5,
+      "excerpt_sha256": "86f83e85325ed36abfc7070e3add75aa32d155d432e6ea1d73eee8cdcd75d151",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 250 Declarations relating to consumer contracts and small business contracts / subsection (3)"
+    },
+    {
+      "id": "acl_remedy_250_declaration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A declaration remains a matter for the court on an eligible application.",
+      "boolean_inputs": [
+        "eligibleApplication",
+        "standardForm",
+        "part23Applies",
+        "courtFindsUnfair"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "eligibleApplication"
+          },
+          {
+            "var": "standardForm"
+          },
+          {
+            "var": "part23Applies"
+          },
+          {
+            "var": "courtFindsUnfair"
+          }
+        ]
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "250",
+      "provision_key": "v3:b9ed98dd1513860a0c5fd14f97fc7f35f51fd8e49cad272e1c665e6d8325b583",
+      "extractor_version": 5,
+      "excerpt_sha256": "86f83e85325ed36abfc7070e3add75aa32d155d432e6ea1d73eee8cdcd75d151",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 250 Declarations relating to consumer contracts and small business contracts"
+    },
+    {
+      "id": "acl_remedy_250_other_powers",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The declaration provisions do not limit other declaration powers.",
+      "boolean_inputs": [
+        "declarationUnder1or2"
+      ],
+      "formula": {
+        "var": "declarationUnder1or2"
+      },
+      "source_key": "competition-consumer-act-2010",
+      "provision": "250",
+      "provision_key": "v3:b9ed98dd1513860a0c5fd14f97fc7f35f51fd8e49cad272e1c665e6d8325b583",
+      "extractor_version": 5,
+      "excerpt_sha256": "86f83e85325ed36abfc7070e3add75aa32d155d432e6ea1d73eee8cdcd75d151",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 5 — Other remedies / section 250 Declarations relating to consumer contracts and small business contracts / subsection (5)"
     }
   ]
 }

@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:27:06.027684+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "243B",
+  "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms",
+  "extractor_version": 5,
+  "provision_sha256": "f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7",
+  "focus": "2",
+  "focus_span": {
+    "start": 1217,
+    "end": 2542,
+    "sha256": "19aa15c80c9188e7b791e8c52a4d29d164ef8875bcecd7810559dd0b0df73e16"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the example injunction and contract orders.",
+  "usage": {
+    "elapsed_ms": 2223.49,
+    "prompt_sha256": "f4ea1fe9749e9e80416f0ebe9203be33584f4ea3f15a13892f54d95bd4e9ab6a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 649,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 189,
+    "load_duration_ns": 126681279
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2223.49,
+        "prompt_sha256": "f4ea1fe9749e9e80416f0ebe9203be33584f4ea3f15a13892f54d95bd4e9ab6a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 649,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 189,
+        "load_duration_ns": 126681279
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "injunction_against_future_contracts",
+    "meaning": "true means the respondent is restrained from making any future contract that is of the kind referred to in paragraph (1)(a) and includes a similar term",
+    "inputs": [
+      "unfair_term_identified",
+      "regulator_application",
+      "court_has_jurisdiction"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "unfair_term_identified",
+          "value": true
+        },
+        {
+          "input": "regulator_application",
+          "value": true
+        },
+        {
+          "input": "court_has_jurisdiction",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does_not_include_orders_for_existing_contracts",
+      "does_not_include_void_declaration",
+      "does_not_include_variations_or_refusals_to_enforce"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "unfair_term_identified"
+      },
+      {
+        "var": "regulator_application"
+      },
+      {
+        "var": "court_has_jurisdiction"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1347,
+    "end": 1504,
+    "sha256": "a0a5132c1a7d61e67f439a2a3d624a0e353a95d4efc13dbfc16c295f4b4aa67d"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

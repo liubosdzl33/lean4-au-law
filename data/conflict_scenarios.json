@@ -27765,6 +27765,313 @@
       },
       "expect": "overlap",
       "interpretation": "Actual causal loss may satisfy both injury screens. Applications, targets and time limits remain separate."
+    },
+    {
+      "id": "acl-remedy-accepted-binding",
+      "variables": [
+        "order",
+        "redress",
+        "accepted"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_remedy_241_binding",
+          "inputs": {
+            "order239": {
+              "var": "order"
+            },
+            "redressInAccordance": {
+              "var": "redress"
+            },
+            "accepted": {
+              "var": "accepted"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "accepted"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 241 binding requires acceptance of the redress."
+    },
+    {
+      "id": "acl-remedy-claim-same-loss",
+      "variables": [
+        "binding",
+        "same",
+        "target"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_remedy_241_claim_bar",
+          "inputs": {
+            "binding": {
+              "var": "binding"
+            },
+            "sameLoss": {
+              "var": "same"
+            },
+            "claimAgainstPerson": {
+              "var": "target"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "same"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The claim bar relates to the same loss."
+    },
+    {
+      "id": "acl-remedy-party-order-no-damages",
+      "variables": [
+        "damages"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_remedy_243a_not_damages",
+          "inputs": {
+            "awardOfDamages": {
+              "var": "damages"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "damages"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 243A excludes an award of damages."
+    },
+    {
+      "id": "acl-remedy-nonparty-binding-distinct",
+      "variables": [
+        "order",
+        "affected",
+        "accepted"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_remedy_243b_binding",
+          "inputs": {
+            "order243B": {
+              "var": "order"
+            },
+            "personAffected": {
+              "var": "affected"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "accepted"
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Section 243B binds an affected person without requiring acceptance under section 241."
+    },
+    {
+      "id": "acl-remedy-future-standard-form",
+      "variables": [
+        "respondent",
+        "consumer",
+        "small",
+        "standard"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_remedy_243b_contract",
+          "inputs": {
+            "respondentPartyToContract": {
+              "var": "respondent"
+            },
+            "consumerContract": {
+              "var": "consumer"
+            },
+            "smallBusinessContract": {
+              "var": "small"
+            },
+            "standardForm": {
+              "var": "standard"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "standard"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A qualifying contract must be standard form."
+    },
+    {
+      "id": "acl-remedy-small-business-entry",
+      "variables": [
+        "small",
+        "party",
+        "covered",
+        "regulator"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_remedy_250_small_business",
+          "inputs": {
+            "smallBusinessContract": {
+              "var": "small"
+            },
+            "partyApplies": {
+              "var": "party"
+            },
+            "coveredAtEntry": {
+              "var": "covered"
+            },
+            "regulatorApplies": {
+              "var": "regulator"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "party"
+          },
+          {
+            "not": {
+              "var": "covered"
+            }
+          },
+          {
+            "not": {
+              "var": "regulator"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A party applying for a small business declaration must have been covered at entry."
+    },
+    {
+      "id": "acl-remedy-declaration-standard",
+      "variables": [
+        "eligible",
+        "standard",
+        "part",
+        "unfair"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_remedy_250_declaration",
+          "inputs": {
+            "eligibleApplication": {
+              "var": "eligible"
+            },
+            "standardForm": {
+              "var": "standard"
+            },
+            "part23Applies": {
+              "var": "part"
+            },
+            "courtFindsUnfair": {
+              "var": "unfair"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "standard"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A section 250 declaration requires a standard form contract."
+    },
+    {
+      "id": "acl-remedy-preventive-duration",
+      "variables": [
+        "purpose",
+        "within"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_remedy_246_prevention",
+          "inputs": {
+            "preventsSameSimilarOrRelated": {
+              "var": "purpose"
+            },
+            "periodWithinThreeYears": {
+              "var": "within"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "within"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A preventive order under subsection 246(2)(b) cannot exceed three years."
+    },
+    {
+      "id": "acl-remedy-engaged-third-person",
+      "variables": [
+        "order",
+        "person"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_remedy_246_third_party",
+          "inputs": {
+            "orderUnderAA": {
+              "var": "order"
+            },
+            "personEngagedByRespondent": {
+              "var": "person"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "person"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The subsection 2A protection concerns the person to be engaged."
+    },
+    {
+      "id": "acl-remedy-pay-under239",
+      "variables": [
+        "pay",
+        "under239"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "acl_remedy_243_pay",
+          "inputs": {
+            "payLoss": {
+              "var": "pay"
+            },
+            "under239": {
+              "var": "under239"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "under239"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 243(e) excludes a damages payment order under section 239."
     }
   ]
 }

@@ -1,0 +1,106 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:27:16.831407+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "243B",
+  "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 243B Orders made on application of the regulator to prevent and remedy unfair contract terms",
+  "extractor_version": 5,
+  "provision_sha256": "f40be821705438aeed8eb13760db2802d9761b0a96bef9407826f76dce1c3ae7",
+  "focus": "3",
+  "focus_span": {
+    "start": 2542,
+    "end": 2698,
+    "sha256": "9c10f38d569209bf8244f7a32184f3e39b7527f844e1058d2b3df0d9e8b89888"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the declaration-based time limit.",
+  "usage": {
+    "elapsed_ms": 1340.39,
+    "prompt_sha256": "13202e59e10c1959a40f528a2e7ad78478d87ee323a91e0b8fe4fc1d60c3f92b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 504,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 124,
+    "load_duration_ns": 134538462
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1354.11,
+        "prompt_sha256": "4e585bd4171ed49c798b1cd7239a2bbbb5b1eb62db0ea82be6fc3d8ec3c144f5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 363,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 117,
+        "load_duration_ns": 136012966
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1340.39,
+        "prompt_sha256": "13202e59e10c1959a40f528a2e7ad78478d87ee323a91e0b8fe4fc1d60c3f92b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 504,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 124,
+        "load_duration_ns": 134538462
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "time_limit_for_application",
+    "meaning": "true means the application may be made within 6 years from the day the declaration under section 250 was made",
+    "inputs": [
+      "declaration_made",
+      "time_within_6_years"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "declaration_made",
+          "value": true
+        },
+        {
+          "input": "time_within_6_years",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the exact date of the declaration is not modeled",
+      "the mechanism for determining time_within_6_years is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "declaration_made"
+      },
+      {
+        "var": "time_within_6_years"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2542,
+    "end": 2697,
+    "sha256": "edbfd439891b99f31f31f1495c3f6ce4d3b9a2333b49b036df274b626f48a7c3"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "competition-consumer-act-2010",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "extractor_version": 5,
+  "provision_key": "v3:3f6cc54a996e93cf23aeb6202e647e573d873691f7a75898030dbab9abb0e113",
+  "focus": "2",
+  "focus_sha256": "6408648bea8745b0b3a178917397a444702e2d1b2fc2e36d36b6a2ac904efc28",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2627.93,
+        "prompt_sha256": "94c614342ac9c88268773d52bc7618c444c4a00dfe7561eb3684210808a81370",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 391,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 209,
+        "load_duration_ns": 135075351
+      },
+      "validation_error": "name must be a short lowercase identifier"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3019.94,
+        "prompt_sha256": "c4529666cf2b5ae70cd1ded402ab95aa4c05821392825744dde0c1813e36bc78",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 621,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 212,
+        "load_duration_ns": 134781877
+      },
+      "validation_error": "name must be a short lowercase identifier"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2907.37,
+        "prompt_sha256": "0f9bce96742470347dfeeba9b1bf911cb5f8eda1ab4af5c2d8a16b9ea6749c6b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 624,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 212,
+        "load_duration_ns": 130418559
+      },
+      "validation_error": "name must be a short lowercase identifier"
+    }
+  ]
+}

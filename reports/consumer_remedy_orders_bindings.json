@@ -1,0 +1,1167 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-241-1.json",
+      "candidate_sha256": "fdb688a702c5a8f57f2d8b8cdd70ab25b5befe52d6384d9b329f15b836459ddd",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:2474d9dd905a4e5a90b387a7b33883ab7216bed99f646b42bfb20e7faebbbd3b",
+      "reviewed_rule": "acl_remedy_241_binding",
+      "reviewed_formula_sha256": "43e459de2438b2dc1c88ac28c3de8c22712fb1c53192ef0a1c6a10a1433da021",
+      "assumptions": "The draft omits the section 239 order condition and redress in accordance with that order.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "order": false,
+            "redressed": true,
+            "accepted": true
+          },
+          "candidate_inputs": {
+            "loss_redressed_prevented_or_reduced": true,
+            "non_party_accepted_redress": true
+          },
+          "reviewed_inputs": {
+            "order239": false,
+            "redressInAccordance": true,
+            "accepted": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-241-2.json",
+      "candidate_sha256": "be70585aa2d9311093bc3680e1e9b564616f8ff1c7065bb150c63f9b36d69d83",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:2474d9dd905a4e5a90b387a7b33883ab7216bed99f646b42bfb20e7faebbbd3b",
+      "reviewed_rule": "acl_remedy_241_other_order",
+      "reviewed_formula_sha256": "3574c7b120505924e8bd46397d863df0e91021311e229904d4606d0278199db8",
+      "assumptions": "The draft omits the binding of the non-party and the other-order qualification.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "order": true,
+            "same": true,
+            "bound": false
+          },
+          "candidate_inputs": {
+            "order_under_239_1": true,
+            "relates_to_same_loss": true
+          },
+          "reviewed_inputs": {
+            "otherOrder239": true,
+            "relatesToSameLoss": true,
+            "binding": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-241-3.json",
+      "candidate_sha256": "34b678f5a7698481864e962f74b8cbf8010dc042200bb35c43b5cac9d2ca6548",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:2474d9dd905a4e5a90b387a7b33883ab7216bed99f646b42bfb20e7faebbbd3b",
+      "reviewed_rule": "acl_remedy_241_claim_bar",
+      "reviewed_formula_sha256": "6144a09f526421b32ddb89e46743f24283b3dad575f928c93800fd38e820d1d7",
+      "assumptions": "Notice is not the claim-bar test. The source requires the same loss and a claim against the person.",
+      "assignments": 16,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": false,
+            "bound": true,
+            "same": true,
+            "target": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "redress_order_bound": true
+          },
+          "reviewed_inputs": {
+            "binding": true,
+            "sameLoss": true,
+            "claimAgainstPerson": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "bound": true,
+            "same": false,
+            "target": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "redress_order_bound": true
+          },
+          "reviewed_inputs": {
+            "binding": true,
+            "sameLoss": false,
+            "claimAgainstPerson": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "bound": true,
+            "same": false,
+            "target": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "redress_order_bound": true
+          },
+          "reviewed_inputs": {
+            "binding": true,
+            "sameLoss": false,
+            "claimAgainstPerson": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "bound": true,
+            "same": true,
+            "target": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "redress_order_bound": true
+          },
+          "reviewed_inputs": {
+            "binding": true,
+            "sameLoss": true,
+            "claimAgainstPerson": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-243a-1.json",
+      "candidate_sha256": "bdfaa638d61ea73a094c682ea735fbc333dc1c6d98a50a462727dc53f67019c2",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:c4a751bc3fdf500fe1798b2cdb6bf6b03367970fe7941d8b9edbae31bbde4f84",
+      "reviewed_rule": "acl_remedy_243a_application",
+      "reviewed_formula_sha256": "d98e10fb9fd3433a1f56dcd25b7354cdca4189d056ea5cd44274eeb9a2e321d1",
+      "assumptions": "The declaration is a separate scope condition. The application routes are alternatives.",
+      "assignments": 32,
+      "differences": 9,
+      "counterexamples": [
+        {
+          "assignment": {
+            "declaration": false,
+            "party": false,
+            "regulator": true,
+            "behalf": true,
+            "consent": true
+          },
+          "candidate_inputs": {
+            "declaration_made_under_section_250": false,
+            "application_by_party_to_contract": false,
+            "application_by_regulator_with_consent": true
+          },
+          "reviewed_inputs": {
+            "partyApplies": false,
+            "regulatorApplies": true,
+            "onBehalfOfParty": true,
+            "writtenConsent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "declaration": false,
+            "party": true,
+            "regulator": false,
+            "behalf": false,
+            "consent": false
+          },
+          "candidate_inputs": {
+            "declaration_made_under_section_250": false,
+            "application_by_party_to_contract": true,
+            "application_by_regulator_with_consent": false
+          },
+          "reviewed_inputs": {
+            "partyApplies": true,
+            "regulatorApplies": false,
+            "onBehalfOfParty": false,
+            "writtenConsent": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "declaration": false,
+            "party": true,
+            "regulator": false,
+            "behalf": false,
+            "consent": true
+          },
+          "candidate_inputs": {
+            "declaration_made_under_section_250": false,
+            "application_by_party_to_contract": true,
+            "application_by_regulator_with_consent": false
+          },
+          "reviewed_inputs": {
+            "partyApplies": true,
+            "regulatorApplies": false,
+            "onBehalfOfParty": false,
+            "writtenConsent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "declaration": false,
+            "party": true,
+            "regulator": false,
+            "behalf": true,
+            "consent": false
+          },
+          "candidate_inputs": {
+            "declaration_made_under_section_250": false,
+            "application_by_party_to_contract": true,
+            "application_by_regulator_with_consent": false
+          },
+          "reviewed_inputs": {
+            "partyApplies": true,
+            "regulatorApplies": false,
+            "onBehalfOfParty": true,
+            "writtenConsent": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "declaration": false,
+            "party": true,
+            "regulator": false,
+            "behalf": true,
+            "consent": true
+          },
+          "candidate_inputs": {
+            "declaration_made_under_section_250": false,
+            "application_by_party_to_contract": true,
+            "application_by_regulator_with_consent": false
+          },
+          "reviewed_inputs": {
+            "partyApplies": true,
+            "regulatorApplies": false,
+            "onBehalfOfParty": true,
+            "writtenConsent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "declaration": false,
+            "party": true,
+            "regulator": true,
+            "behalf": false,
+            "consent": false
+          },
+          "candidate_inputs": {
+            "declaration_made_under_section_250": false,
+            "application_by_party_to_contract": true,
+            "application_by_regulator_with_consent": false
+          },
+          "reviewed_inputs": {
+            "partyApplies": true,
+            "regulatorApplies": true,
+            "onBehalfOfParty": false,
+            "writtenConsent": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "declaration": false,
+            "party": true,
+            "regulator": true,
+            "behalf": false,
+            "consent": true
+          },
+          "candidate_inputs": {
+            "declaration_made_under_section_250": false,
+            "application_by_party_to_contract": true,
+            "application_by_regulator_with_consent": false
+          },
+          "reviewed_inputs": {
+            "partyApplies": true,
+            "regulatorApplies": true,
+            "onBehalfOfParty": false,
+            "writtenConsent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "declaration": false,
+            "party": true,
+            "regulator": true,
+            "behalf": true,
+            "consent": false
+          },
+          "candidate_inputs": {
+            "declaration_made_under_section_250": false,
+            "application_by_party_to_contract": true,
+            "application_by_regulator_with_consent": false
+          },
+          "reviewed_inputs": {
+            "partyApplies": true,
+            "regulatorApplies": true,
+            "onBehalfOfParty": true,
+            "writtenConsent": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "declaration": false,
+            "party": true,
+            "regulator": true,
+            "behalf": true,
+            "consent": true
+          },
+          "candidate_inputs": {
+            "declaration_made_under_section_250": false,
+            "application_by_party_to_contract": true,
+            "application_by_regulator_with_consent": true
+          },
+          "reviewed_inputs": {
+            "partyApplies": true,
+            "regulatorApplies": true,
+            "onBehalfOfParty": true,
+            "writtenConsent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-243a-2.json",
+      "candidate_sha256": "7beb95ee85a0e9b221b79af4b5022c4b929e1194174bb04efeb5d096844a153c",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:c4a751bc3fdf500fe1798b2cdb6bf6b03367970fe7941d8b9edbae31bbde4f84",
+      "reviewed_rule": "acl_remedy_243a_void",
+      "reviewed_formula_sha256": "1a09411f8c210392e6239c651b92d134a97e2fe21b66eafb2397e07162e1100f",
+      "assumptions": "The draft conjoins examples. The void route can be considered independently for a relevant contract or arrangement.",
+      "assignments": 16,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "void": true,
+            "vary": false,
+            "refuse": false,
+            "relevant": true
+          },
+          "candidate_inputs": {
+            "order_declaring_void": true,
+            "order_varying_contract": false,
+            "order_refusing_enforce": false
+          },
+          "reviewed_inputs": {
+            "contractOrCollateral": true,
+            "voidOrder": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "void": true,
+            "vary": false,
+            "refuse": true,
+            "relevant": true
+          },
+          "candidate_inputs": {
+            "order_declaring_void": true,
+            "order_varying_contract": false,
+            "order_refusing_enforce": true
+          },
+          "reviewed_inputs": {
+            "contractOrCollateral": true,
+            "voidOrder": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "void": true,
+            "vary": true,
+            "refuse": false,
+            "relevant": true
+          },
+          "candidate_inputs": {
+            "order_declaring_void": true,
+            "order_varying_contract": true,
+            "order_refusing_enforce": false
+          },
+          "reviewed_inputs": {
+            "contractOrCollateral": true,
+            "voidOrder": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "void": true,
+            "vary": true,
+            "refuse": true,
+            "relevant": false
+          },
+          "candidate_inputs": {
+            "order_declaring_void": true,
+            "order_varying_contract": true,
+            "order_refusing_enforce": true
+          },
+          "reviewed_inputs": {
+            "contractOrCollateral": false,
+            "voidOrder": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-243a-3.json",
+      "candidate_sha256": "9a4c78bfc8ef01a349ff9bcff6b154e47d2df9ab592498761f78dd64e69cbeb9",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:c4a751bc3fdf500fe1798b2cdb6bf6b03367970fe7941d8b9edbae31bbde4f84",
+      "reviewed_rule": "acl_remedy_243a_time",
+      "reviewed_formula_sha256": "f6b945a56a764b7126e4f9c7605553fbc96fafe64706a9ce7ddfda5dcc8fb476",
+      "assumptions": "The time input is assumed measured from the day of the section 250 declaration.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-243b-1.json",
+      "candidate_sha256": "13474162e1d3fdf8b01ff8a05d18c8d00689f8a29474e792e9799ffdc3730dd9",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+      "reviewed_rule": "acl_remedy_243b_future",
+      "reviewed_formula_sha256": "5b7cbfe070e8fa7fe3adbb915a6647b4e92e30806ccd8c5ef06425648e4b23c5",
+      "assumptions": "Assume a qualifying declaration and respondent. The draft omits the purpose of preventing inclusion.",
+      "assignments": 32,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "similar": true,
+            "respondent": true,
+            "consumerOrSmall": true,
+            "standard": true,
+            "prevent": false
+          },
+          "candidate_inputs": {
+            "declaration_made_under_250": true,
+            "respondent_advantaged_by_declared_term": true,
+            "similar_term_same_or_substantially_similar": true,
+            "respondent_party_to_future_contract": true,
+            "future_contract_consumer_or_small_business": true,
+            "future_contract_standard_form": true
+          },
+          "reviewed_inputs": {
+            "similarTerm": true,
+            "qualifyingContract": true,
+            "futureContract": true,
+            "preventInclusion": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-243b-3.json",
+      "candidate_sha256": "512d0aacac8db804cc696ab9805e0d9b8dc07787e2b319342fbae76ca90cfaf1",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+      "reviewed_rule": "acl_remedy_243b_time",
+      "reviewed_formula_sha256": "f6b945a56a764b7126e4f9c7605553fbc96fafe64706a9ce7ddfda5dcc8fb476",
+      "assumptions": "The time input is assumed measured from the day of the section 250 declaration.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-243b-4.json",
+      "candidate_sha256": "17839f90d2e2341b861946d991a330bc9c53f698ad386cca8fb7ee9c14d922b9",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+      "reviewed_rule": "acl_remedy_243b_binding",
+      "reviewed_formula_sha256": "9e1a5a7e0f61307240581e968c4b708817bde337e0565ad7641bbd31211769b3",
+      "assumptions": "The draft omits that an order under section 243B has been made.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "order": false,
+            "affected": true
+          },
+          "candidate_inputs": {
+            "person_affected_by_order": true
+          },
+          "reviewed_inputs": {
+            "order243B": false,
+            "personAffected": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-246-1.json",
+      "candidate_sha256": "083472f34b95a606a9e45c889f8404b682936922846f85cf288e940d9d7c5f66",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:08ef3f7e23901fd253de6a81ef3c5597429284b3b77f93d6a86b9e2757f2039c",
+      "reviewed_rule": "acl_remedy_246_scope",
+      "reviewed_formula_sha256": "14eb8096cc52b67c80c65f4a20c21cdbb8210bdd2720265449e3758d90df7030",
+      "assumptions": "The two routes are alternatives, subject to the regulator application.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-250-1.json",
+      "candidate_sha256": "880c0eeabca0cb1143c94405f77c08fb6440d4d98470b9b84409d57bc3d05401",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:b9ed98dd1513860a0c5fd14f97fc7f35f51fd8e49cad272e1c665e6d8325b583",
+      "reviewed_rule": "acl_remedy_250_consumer",
+      "reviewed_formula_sha256": "5a077af1463a95cb82c5424534becfd87c06a3c1a6f4a27d3a8029226b4127f4",
+      "assumptions": "The draft requires both applicants and omits the consumer contract classification.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "consumer": false,
+            "party": true,
+            "regulator": true
+          },
+          "candidate_inputs": {
+            "party_to_contract": true,
+            "regulator": true
+          },
+          "reviewed_inputs": {
+            "consumerContract": false,
+            "partyApplies": true,
+            "regulatorApplies": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "consumer": true,
+            "party": false,
+            "regulator": true
+          },
+          "candidate_inputs": {
+            "party_to_contract": false,
+            "regulator": true
+          },
+          "reviewed_inputs": {
+            "consumerContract": true,
+            "partyApplies": false,
+            "regulatorApplies": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "consumer": true,
+            "party": true,
+            "regulator": false
+          },
+          "candidate_inputs": {
+            "party_to_contract": true,
+            "regulator": false
+          },
+          "reviewed_inputs": {
+            "consumerContract": true,
+            "partyApplies": true,
+            "regulatorApplies": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders/acl-remedy-250-3.json",
+      "candidate_sha256": "593563e92189889f892612adab31afb4d52f62a27dc650a0f8c8ce28d75792a9",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:b9ed98dd1513860a0c5fd14f97fc7f35f51fd8e49cad272e1c665e6d8325b583",
+      "reviewed_rule": "acl_remedy_250_scope",
+      "reviewed_formula_sha256": "c3fe81771d4a99676bd90e23fb88582b60126d5042677654923c689c6ccc4476",
+      "assumptions": "The draft omits the Part 2-3 applicability condition.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "standard": true,
+            "part": false
+          },
+          "candidate_inputs": {
+            "contract_is_standard_form": true
+          },
+          "reviewed_inputs": {
+            "standardForm": true,
+            "part23Applies": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/consumer_remedy_orders_retry/acl-remedy-250-2.json",
+      "candidate_sha256": "cdb956d07cf804158f1bd8fd2b5ac766beb198d420b820ec019c90d4c6331492",
+      "source_key": "competition-consumer-act-2010",
+      "version_id": "C2026C00486",
+      "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+      "provision_key": "v3:b9ed98dd1513860a0c5fd14f97fc7f35f51fd8e49cad272e1c665e6d8325b583",
+      "reviewed_rule": "acl_remedy_250_small_business",
+      "reviewed_formula_sha256": "2673acfe09dc4349adb3b10e092fd3e6ecaf51c4dc62dc13a460d92c8ea9de1a",
+      "assumptions": "Notice is not an application route. The source requires a small business contract and either an eligible party or the regulator.",
+      "assignments": 64,
+      "differences": 22,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": false,
+            "entered": false,
+            "covered": false,
+            "small": true,
+            "party": false,
+            "regulator": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "contract_entered_into": false,
+            "covered_by_23_4_b": false
+          },
+          "reviewed_inputs": {
+            "smallBusinessContract": true,
+            "partyApplies": false,
+            "coveredAtEntry": false,
+            "regulatorApplies": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "entered": false,
+            "covered": false,
+            "small": true,
+            "party": true,
+            "regulator": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "contract_entered_into": false,
+            "covered_by_23_4_b": false
+          },
+          "reviewed_inputs": {
+            "smallBusinessContract": true,
+            "partyApplies": true,
+            "coveredAtEntry": false,
+            "regulatorApplies": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "entered": false,
+            "covered": true,
+            "small": true,
+            "party": false,
+            "regulator": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "contract_entered_into": false,
+            "covered_by_23_4_b": true
+          },
+          "reviewed_inputs": {
+            "smallBusinessContract": true,
+            "partyApplies": false,
+            "coveredAtEntry": true,
+            "regulatorApplies": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "entered": false,
+            "covered": true,
+            "small": true,
+            "party": true,
+            "regulator": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "contract_entered_into": false,
+            "covered_by_23_4_b": true
+          },
+          "reviewed_inputs": {
+            "smallBusinessContract": true,
+            "partyApplies": true,
+            "coveredAtEntry": true,
+            "regulatorApplies": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "entered": false,
+            "covered": true,
+            "small": true,
+            "party": true,
+            "regulator": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "contract_entered_into": false,
+            "covered_by_23_4_b": true
+          },
+          "reviewed_inputs": {
+            "smallBusinessContract": true,
+            "partyApplies": true,
+            "coveredAtEntry": true,
+            "regulatorApplies": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "entered": true,
+            "covered": false,
+            "small": true,
+            "party": false,
+            "regulator": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "contract_entered_into": true,
+            "covered_by_23_4_b": false
+          },
+          "reviewed_inputs": {
+            "smallBusinessContract": true,
+            "partyApplies": false,
+            "coveredAtEntry": false,
+            "regulatorApplies": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "entered": true,
+            "covered": false,
+            "small": true,
+            "party": true,
+            "regulator": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "contract_entered_into": true,
+            "covered_by_23_4_b": false
+          },
+          "reviewed_inputs": {
+            "smallBusinessContract": true,
+            "partyApplies": true,
+            "coveredAtEntry": false,
+            "regulatorApplies": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "entered": true,
+            "covered": true,
+            "small": true,
+            "party": false,
+            "regulator": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "contract_entered_into": true,
+            "covered_by_23_4_b": true
+          },
+          "reviewed_inputs": {
+            "smallBusinessContract": true,
+            "partyApplies": false,
+            "coveredAtEntry": true,
+            "regulatorApplies": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "entered": true,
+            "covered": true,
+            "small": true,
+            "party": true,
+            "regulator": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "contract_entered_into": true,
+            "covered_by_23_4_b": true
+          },
+          "reviewed_inputs": {
+            "smallBusinessContract": true,
+            "partyApplies": true,
+            "coveredAtEntry": true,
+            "regulatorApplies": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": false,
+            "entered": true,
+            "covered": true,
+            "small": true,
+            "party": true,
+            "regulator": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "contract_entered_into": true,
+            "covered_by_23_4_b": true
+          },
+          "reviewed_inputs": {
+            "smallBusinessContract": true,
+            "partyApplies": true,
+            "coveredAtEntry": true,
+            "regulatorApplies": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "entered": false,
+            "covered": false,
+            "small": true,
+            "party": false,
+            "regulator": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "contract_entered_into": false,
+            "covered_by_23_4_b": false
+          },
+          "reviewed_inputs": {
+            "smallBusinessContract": true,
+            "partyApplies": false,
+            "coveredAtEntry": false,
+            "regulatorApplies": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "entered": false,
+            "covered": false,
+            "small": true,
+            "party": true,
+            "regulator": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "contract_entered_into": false,
+            "covered_by_23_4_b": false
+          },
+          "reviewed_inputs": {
+            "smallBusinessContract": true,
+            "partyApplies": true,
+            "coveredAtEntry": false,
+            "regulatorApplies": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "entered": false,
+            "covered": true,
+            "small": true,
+            "party": false,
+            "regulator": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "contract_entered_into": false,
+            "covered_by_23_4_b": true
+          },
+          "reviewed_inputs": {
+            "smallBusinessContract": true,
+            "partyApplies": false,
+            "coveredAtEntry": true,
+            "regulatorApplies": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "entered": false,
+            "covered": true,
+            "small": true,
+            "party": true,
+            "regulator": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "contract_entered_into": false,
+            "covered_by_23_4_b": true
+          },
+          "reviewed_inputs": {
+            "smallBusinessContract": true,
+            "partyApplies": true,
+            "coveredAtEntry": true,
+            "regulatorApplies": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "entered": false,
+            "covered": true,
+            "small": true,
+            "party": true,
+            "regulator": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "contract_entered_into": false,
+            "covered_by_23_4_b": true
+          },
+          "reviewed_inputs": {
+            "smallBusinessContract": true,
+            "partyApplies": true,
+            "coveredAtEntry": true,
+            "regulatorApplies": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "entered": true,
+            "covered": false,
+            "small": true,
+            "party": false,
+            "regulator": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "contract_entered_into": true,
+            "covered_by_23_4_b": false
+          },
+          "reviewed_inputs": {
+            "smallBusinessContract": true,
+            "partyApplies": false,
+            "coveredAtEntry": false,
+            "regulatorApplies": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "entered": true,
+            "covered": false,
+            "small": true,
+            "party": true,
+            "regulator": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "contract_entered_into": true,
+            "covered_by_23_4_b": false
+          },
+          "reviewed_inputs": {
+            "smallBusinessContract": true,
+            "partyApplies": true,
+            "coveredAtEntry": false,
+            "regulatorApplies": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "entered": true,
+            "covered": true,
+            "small": false,
+            "party": false,
+            "regulator": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "contract_entered_into": true,
+            "covered_by_23_4_b": true
+          },
+          "reviewed_inputs": {
+            "smallBusinessContract": false,
+            "partyApplies": false,
+            "coveredAtEntry": true,
+            "regulatorApplies": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "entered": true,
+            "covered": true,
+            "small": false,
+            "party": false,
+            "regulator": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "contract_entered_into": true,
+            "covered_by_23_4_b": true
+          },
+          "reviewed_inputs": {
+            "smallBusinessContract": false,
+            "partyApplies": false,
+            "coveredAtEntry": true,
+            "regulatorApplies": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "entered": true,
+            "covered": true,
+            "small": false,
+            "party": true,
+            "regulator": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "contract_entered_into": true,
+            "covered_by_23_4_b": true
+          },
+          "reviewed_inputs": {
+            "smallBusinessContract": false,
+            "partyApplies": true,
+            "coveredAtEntry": true,
+            "regulatorApplies": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": true
+    }
+  ],
+  "bindings_sha256": "4c2d89fc6c561938cd5a78ffcdfee66618b0215f3a8976dd21baadad946a554b"
+}

@@ -1,0 +1,95 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "245",
+  "provision_key": "v3:3f6cc54a996e93cf23aeb6202e647e573d873691f7a75898030dbab9abb0e113",
+  "provision_sha256": "3e564309db8db4aceaa5d4d433cf223bb8f5349b25146f2cbf7d2a64815df587",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "245": {
+      "start": 0,
+      "end": 543,
+      "sha256": "3e564309db8db4aceaa5d4d433cf223bb8f5349b25146f2cbf7d2a64815df587"
+    },
+    "245(1)": {
+      "start": 38,
+      "end": 239,
+      "sha256": "68d902f53bfe218c930e655ab205386478b50d4e9662349da3893c9f672146c0"
+    },
+    "245(2)": {
+      "start": 240,
+      "end": 477,
+      "sha256": "988a2a58bb1c315da26bd5bd532ee70de64b170a39cd09085dc506bf16fd1f81"
+    },
+    "245(3)": {
+      "start": 478,
+      "end": 543,
+      "sha256": "f5e500e52a165a14c4fdbda6dc4daaa208991d67c3b9244725536c3b7fcdb6b7"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_remedy_245_no_enforcement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "application237or239or243Aor243B"
+      ],
+      "formula": {
+        "var": "application237or239or243Aor243B"
+      },
+      "review_note": "An application under the listed provisions may be made without an enforcement proceeding.",
+      "passage_ids": [
+        "245(1)"
+      ]
+    },
+    {
+      "id": "acl_remedy_245_independent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "orderUnderDivision",
+        "injunctionGranted",
+        "otherOrderMade"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnderDivision"
+          },
+          {
+            "not": {
+              "var": "injunctionGranted"
+            }
+          },
+          {
+            "not": {
+              "var": "otherOrderMade"
+            }
+          }
+        ]
+      },
+      "review_note": "An order under this Division may be made without an injunction or another specified order.",
+      "passage_ids": [
+        "245(2)"
+      ]
+    },
+    {
+      "id": "acl_remedy_245_preservation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "divisionApplies"
+      ],
+      "formula": {
+        "var": "divisionApplies"
+      },
+      "review_note": "Nothing in this Division limits the generality of Division 2.",
+      "passage_ids": [
+        "245(3)"
+      ]
+    }
+  ]
+}

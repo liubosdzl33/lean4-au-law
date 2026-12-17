@@ -1,0 +1,151 @@
+{
+  "jobs": [
+    {
+      "name": "acl-remedy-241-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:2474d9dd905a4e5a90b387a7b33883ab7216bed99f646b42bfb20e7faebbbd3b",
+      "focus": "1",
+      "task": "Identify the accepted redress conditions that bind a non-party."
+    },
+    {
+      "name": "acl-remedy-241-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:2474d9dd905a4e5a90b387a7b33883ab7216bed99f646b42bfb20e7faebbbd3b",
+      "focus": "2",
+      "task": "Identify the effect of other orders for the same loss."
+    },
+    {
+      "name": "acl-remedy-241-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:2474d9dd905a4e5a90b387a7b33883ab7216bed99f646b42bfb20e7faebbbd3b",
+      "focus": "3",
+      "task": "Identify the bar on claims for the same loss."
+    },
+    {
+      "name": "acl-remedy-243",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:d1d374645a9012c2095df6e9a9cfd1726f504fa2fb87e21689618145b3a92500",
+      "focus": "",
+      "task": "Identify the listed kinds of orders and the section 239 damages exception."
+    },
+    {
+      "name": "acl-remedy-243a-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:c4a751bc3fdf500fe1798b2cdb6bf6b03367970fe7941d8b9edbae31bbde4f84",
+      "focus": "1",
+      "task": "Identify the unfair term order application and respondent conditions."
+    },
+    {
+      "name": "acl-remedy-243a-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:c4a751bc3fdf500fe1798b2cdb6bf6b03367970fe7941d8b9edbae31bbde4f84",
+      "focus": "2",
+      "task": "Identify the listed contract orders."
+    },
+    {
+      "name": "acl-remedy-243a-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:c4a751bc3fdf500fe1798b2cdb6bf6b03367970fe7941d8b9edbae31bbde4f84",
+      "focus": "3",
+      "task": "Identify the declaration-based time limit."
+    },
+    {
+      "name": "acl-remedy-243b-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+      "focus": "1",
+      "task": "Identify future and existing contract routes and similar term requirements."
+    },
+    {
+      "name": "acl-remedy-243b-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+      "focus": "2",
+      "task": "Identify the example injunction and contract orders."
+    },
+    {
+      "name": "acl-remedy-243b-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+      "focus": "3",
+      "task": "Identify the declaration-based time limit."
+    },
+    {
+      "name": "acl-remedy-243b-4",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:75e6267f56e7cfc14f8e9f868c2cafe45612d767662723b1bed0f0121564f3a8",
+      "focus": "4",
+      "task": "Identify who is bound by an order."
+    },
+    {
+      "name": "acl-remedy-245-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:3f6cc54a996e93cf23aeb6202e647e573d873691f7a75898030dbab9abb0e113",
+      "focus": "1",
+      "task": "Identify applications possible without an enforcement proceeding."
+    },
+    {
+      "name": "acl-remedy-245-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:3f6cc54a996e93cf23aeb6202e647e573d873691f7a75898030dbab9abb0e113",
+      "focus": "2",
+      "task": "Identify orders possible without an injunction or other order."
+    },
+    {
+      "name": "acl-remedy-246-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:08ef3f7e23901fd253de6a81ef3c5597429284b3b77f93d6a86b9e2757f2039c",
+      "focus": "1",
+      "task": "Identify regulator application and contravention conditions."
+    },
+    {
+      "name": "acl-remedy-246-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:08ef3f7e23901fd253de6a81ef3c5597429284b3b77f93d6a86b9e2757f2039c",
+      "focus": "2",
+      "task": "Identify non-punitive order types and the three year limit."
+    },
+    {
+      "name": "acl-remedy-246-2a",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:08ef3f7e23901fd253de6a81ef3c5597429284b3b77f93d6a86b9e2757f2039c",
+      "focus": "2A",
+      "task": "Identify protection of the third person engaged."
+    },
+    {
+      "name": "acl-remedy-246-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:08ef3f7e23901fd253de6a81ef3c5597429284b3b77f93d6a86b9e2757f2039c",
+      "focus": "3",
+      "task": "Identify preservation of other powers."
+    },
+    {
+      "name": "acl-remedy-250-1",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:b9ed98dd1513860a0c5fd14f97fc7f35f51fd8e49cad272e1c665e6d8325b583",
+      "focus": "1",
+      "task": "Identify consumer contract declaration applications."
+    },
+    {
+      "name": "acl-remedy-250-2",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:b9ed98dd1513860a0c5fd14f97fc7f35f51fd8e49cad272e1c665e6d8325b583",
+      "focus": "2",
+      "task": "Identify small business declaration applications."
+    },
+    {
+      "name": "acl-remedy-250-3",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:b9ed98dd1513860a0c5fd14f97fc7f35f51fd8e49cad272e1c665e6d8325b583",
+      "focus": "3",
+      "task": "Identify the standard form requirement."
+    },
+    {
+      "name": "acl-remedy-250-4",
+      "source_key": "competition-consumer-act-2010",
+      "provision_key": "v3:b9ed98dd1513860a0c5fd14f97fc7f35f51fd8e49cad272e1c665e6d8325b583",
+      "focus": "4",
+      "task": "Identify the Part 2-3 applicability requirement."
+    }
+  ]
+}

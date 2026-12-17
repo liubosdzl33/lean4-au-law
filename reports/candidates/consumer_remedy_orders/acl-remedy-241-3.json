@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:26:05.346305+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "241",
+  "provision_key": "v3:2474d9dd905a4e5a90b387a7b33883ab7216bed99f646b42bfb20e7faebbbd3b",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 241 When a non ‑ party is bound by a redress order etc.",
+  "extractor_version": 5,
+  "provision_sha256": "5c6ebe0ebda7b817fa1091de40fdda08a255c26c46a57fb668883809629f87d1",
+  "focus": "3",
+  "focus_span": {
+    "start": 584,
+    "end": 829,
+    "sha256": "ad695bb4321ee28060008d5f983f34db22cc2129e2e0060c1bb65ca6ab4c0a07"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the bar on claims for the same loss.",
+  "usage": {
+    "elapsed_ms": 2093.18,
+    "prompt_sha256": "dfac238f8c64ccb5af4e9ec1c0c90bbf6a62da1d122704a5e289b42c5b0f2845",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 396,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 153,
+    "load_duration_ns": 132483018
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2093.18,
+        "prompt_sha256": "dfac238f8c64ccb5af4e9ec1c0c90bbf6a62da1d122704a5e289b42c5b0f2845",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 396,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 153,
+        "load_duration_ns": 132483018
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "bar_on_claims_for_same_loss",
+    "meaning": "true means no claim, action or demand may be made or taken against the person by the non-party in relation to that loss or damage.",
+    "inputs": [
+      "notice_given",
+      "redress_order_bound"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "redress_order_bound",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "redress_order_bound",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3",
+    "limitations": [
+      "the specific conditions under which the bar applies are not modeled",
+      "the effect of other laws is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "redress_order_bound"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "redress_order_bound"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 584,
+    "end": 707,
+    "sha256": "8b43893761a7a5d1a925810239c8d41dbea58fe4f65401a4443f5229595d73f2"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

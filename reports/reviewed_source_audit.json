@@ -1,6 +1,6 @@
 {
-  "created_at_utc": "2026-12-17T21:21:01.539371+00:00",
-  "ledger_sha256": "1d6ee6f174282ddf45ecf2ee16d6da7d93e002d2d9aa67c91f1c8c61efbaea37",
+  "created_at_utc": "2026-12-17T21:28:20.697280+00:00",
+  "ledger_sha256": "b93807607ba948aa12516d86b6aa984cb82afd45f99e986b68944a0ef2b3e7a3",
   "manifest_sha256": "0855d4dd468b4eefd3cf049b64407351b9c9c7ef1d5c778934b96342d9904edb",
   "checked_in_lean_sha256": "86d797aa354eb920d2c302d80ba39a89ecba391a831c11029c91f299f16e05ec",
   "checked_in_module_sha256": {
@@ -9,7 +9,7 @@
     "Reviewed/SourceBankingAct1959.lean": "3591cfa65cc2d157deec048a240ed52561b117bb4b35247cdbc134bbd4913818",
     "Reviewed/SourceCommonwealthOfAustraliaConstitutionAct.lean": "2a8efd9e04465c2d85d799d32da49c19fa6294d3e13698bf2656ac1053fc0187",
     "Reviewed/SourceCompetitionAndConsumerRegulations2010.lean": "bb37e2eedc6bd5bbd08a3129f11e64d7b68c3dd5e5fbccbdaadab202739eb5b2",
-    "Reviewed/SourceCompetitionConsumerAct2010.lean": "07c92565e452a9d0e267102d81d844b59a1bedaef2efaf7987c0d9d8e9f4bbe7",
+    "Reviewed/SourceCompetitionConsumerAct2010.lean": "4f2d953fb63ba503848785e4f9fbc338b94943e9bfb21ee04f04ea3d14a7b1e6",
     "Reviewed/SourceCorporationsAct2001.lean": "f227ad82ace6d89ca7116d9dbe60069d94844512b33434f2e60cc30bb27bff5f",
     "Reviewed/SourceCorporationsRegulations2001.lean": "6a00b0f87196e8a0660cbff3f52ca83aa21b547a6bf240be0568ac7db9abe74d",
     "Reviewed/SourceCriminalCodeAct1995.lean": "b75227257ecc5a2f857ed205595d67b2e741aac90ab6b5dc384759e8dae63c1f",
@@ -28,8 +28,8 @@
     "Reviewed/SourceTaxationAdministrationAct1953.lean": "6488d5d65bf6e61c604071f58b5f66e8d26cb0c5d14923f25c6e356e99a25de3",
     "ReviewedRules.lean": "86d797aa354eb920d2c302d80ba39a89ecba391a831c11029c91f299f16e05ec"
   },
-  "rule_count": 4712,
-  "title_section_pairs": 1295,
+  "rule_count": 4763,
+  "title_section_pairs": 1302,
   "sources": [
     {
       "key": "acts-interpretation-act-1901",
@@ -144,6 +144,6 @@
     "lean_sha256": "f2a6b0b1862b4d04a482adc687ec93e460775b113d139ddb8c021e43bb086eef",
     "source_check_exit_code": 0
   },
-  "elapsed_seconds": 43.194,
+  "elapsed_seconds": 43.773,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

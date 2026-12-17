@@ -1,0 +1,115 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "241",
+  "provision_key": "v3:2474d9dd905a4e5a90b387a7b33883ab7216bed99f646b42bfb20e7faebbbd3b",
+  "provision_sha256": "5c6ebe0ebda7b817fa1091de40fdda08a255c26c46a57fb668883809629f87d1",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "241": {
+      "start": 0,
+      "end": 829,
+      "sha256": "5c6ebe0ebda7b817fa1091de40fdda08a255c26c46a57fb668883809629f87d1"
+    },
+    "241(1)": {
+      "start": 56,
+      "end": 455,
+      "sha256": "91271eb90d367357259e2e1365ef08353941eb55429e1a2f183f0d6d3b3f3bf1"
+    },
+    "241(2)": {
+      "start": 456,
+      "end": 583,
+      "sha256": "0302df06012deb3c93258b52d1b3df64083caba8d390d543d69b99a2363ec4eb"
+    },
+    "241(3)": {
+      "start": 584,
+      "end": 829,
+      "sha256": "ad695bb4321ee28060008d5f983f34db22cc2129e2e0060c1bb65ca6ab4c0a07"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_remedy_241_binding",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "order239",
+        "redressInAccordance",
+        "accepted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "order239"
+          },
+          {
+            "var": "redressInAccordance"
+          },
+          {
+            "var": "accepted"
+          }
+        ]
+      },
+      "review_note": "A non-party is bound where the loss has been redressed, prevented or reduced in accordance with the order and the non-party accepted it.",
+      "passage_ids": [
+        "241(1)"
+      ]
+    },
+    {
+      "id": "acl_remedy_241_other_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "otherOrder239",
+        "relatesToSameLoss",
+        "binding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherOrder239"
+          },
+          {
+            "var": "relatesToSameLoss"
+          },
+          {
+            "var": "binding"
+          }
+        ]
+      },
+      "review_note": "Other section 239 orders relating to that loss have no effect for the bound non-party.",
+      "passage_ids": [
+        "241(2)"
+      ]
+    },
+    {
+      "id": "acl_remedy_241_claim_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "binding",
+        "sameLoss",
+        "claimAgainstPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "binding"
+          },
+          {
+            "var": "sameLoss"
+          },
+          {
+            "var": "claimAgainstPerson"
+          }
+        ]
+      },
+      "review_note": "The bar concerns a claim, action or demand against the person for that loss, despite other Commonwealth, state or territory law.",
+      "passage_ids": [
+        "241(3)"
+      ]
+    }
+  ]
+}

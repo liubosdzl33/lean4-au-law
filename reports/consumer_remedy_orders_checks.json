@@ -1,0 +1,91 @@
+{
+  "model_sha256": "fc8b16429a30d3f847f767442c91bcb786e769b5635bd8e79454ede43edbe682",
+  "spec_sha256": {
+    "241": "8fd0996788e2e9b1418d1df45ec7e3dbd6ba4171631dbdc12150189ee8db611a",
+    "243": "fffc3e007b7ef493bec38d1211c2eb33809a51d9ec4a8f37347acae981baa47d",
+    "243A": "0e8d293ed8d1a8ddb3404554a26ac7ff7cf2a3198adefd4c7c714a337ba79554",
+    "243B": "950918b9bd0cc792f8332c3070510c6086c72fad8817bb94da735de0531c06a0",
+    "245": "f2e014e43d614a24d9a7bc06e3ebde8197e9e9dee916a3ef7b93cc14ee5c1250",
+    "246": "be53df9a9410567ce2e548a1054a3c4d62992e7cc12e39c2db5409c2d65ae61b",
+    "250": "31e7f67d658252f518cce808f7a3338fb1dcd11a68809453cd35136fd0c98872"
+  },
+  "scope": "Selected ACL order pathways. Findings and deadlines are supplied.",
+  "checks": [
+    {
+      "scenario": "binding241",
+      "assignments": 32
+    },
+    {
+      "scenario": "claim-bar241",
+      "assignments": 32
+    },
+    {
+      "scenario": "other-order241",
+      "assignments": 32
+    },
+    {
+      "scenario": "declaration250",
+      "assignments": 256
+    },
+    {
+      "scenario": "order243A",
+      "assignments": 2048
+    },
+    {
+      "scenario": "future243B",
+      "assignments": 2048
+    },
+    {
+      "scenario": "existing243B",
+      "assignments": 2048
+    },
+    {
+      "scenario": "order243B",
+      "assignments": 64
+    },
+    {
+      "scenario": "engage246",
+      "assignments": 128
+    },
+    {
+      "scenario": "listed-pay243",
+      "assignments": 16
+    },
+    {
+      "scenario": "listed-repair243",
+      "assignments": 16
+    },
+    {
+      "scenario": "listed-land243",
+      "assignments": 16
+    },
+    {
+      "scenario": "time-timely243A",
+      "assignments": 16
+    },
+    {
+      "scenario": "time-timely243B",
+      "assignments": 16
+    },
+    {
+      "scenario": "no-enforcement245",
+      "assignments": 16
+    },
+    {
+      "scenario": "no-other-relief245",
+      "assignments": 16
+    },
+    {
+      "scenario": "prevent246",
+      "assignments": 8
+    },
+    {
+      "scenario": "third-party246",
+      "assignments": 8
+    },
+    {
+      "scenario": "program246",
+      "assignments": 8
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T21:25:51.026284+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "241",
+  "provision_key": "v3:2474d9dd905a4e5a90b387a7b33883ab7216bed99f646b42bfb20e7faebbbd3b",
+  "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 2 — Remedies / Division 4 — Compensation orders etc. for injured persons and orders for non ‑ parties / section 241 When a non ‑ party is bound by a redress order etc.",
+  "extractor_version": 5,
+  "provision_sha256": "5c6ebe0ebda7b817fa1091de40fdda08a255c26c46a57fb668883809629f87d1",
+  "focus": "1",
+  "focus_span": {
+    "start": 56,
+    "end": 456,
+    "sha256": "c91b135f999e57f1043629b7481a92f057e994825e32b26f8f2762a5a5131581"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the accepted redress conditions that bind a non-party.",
+  "usage": {
+    "elapsed_ms": 3023.08,
+    "prompt_sha256": "39c687059eada6253ce6baf0bbb4a8feef99f4a01ac2efb5a35b5af751450b64",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 435,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 194,
+    "load_duration_ns": 130372855
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3023.08,
+        "prompt_sha256": "39c687059eada6253ce6baf0bbb4a8feef99f4a01ac2efb5a35b5af751450b64",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 435,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 194,
+        "load_duration_ns": 130372855
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "non_party_bound_by_redress_order",
+    "meaning": "true means the non-party is bound by the redress order under section 241(1) of the Competition and Consumer Act 2010",
+    "inputs": [
+      "loss_redressed_prevented_or_reduced",
+      "non_party_accepted_redress"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "loss_redressed_prevented_or_reduced",
+          "value": true
+        },
+        {
+          "input": "non_party_accepted_redress",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the nature of the contravening conduct or declared term",
+      "does not model the specifics of the redress order",
+      "does not model the legal status of the non-party"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "loss_redressed_prevented_or_reduced"
+      },
+      {
+        "var": "non_party_accepted_redress"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 56,
+    "end": 455,
+    "sha256": "91271eb90d367357259e2e1365ef08353941eb55429e1a2f183f0d6d3b3f3bf1"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

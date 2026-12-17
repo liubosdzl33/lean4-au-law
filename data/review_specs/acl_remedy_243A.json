@@ -1,0 +1,282 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "provision": "243A",
+  "provision_key": "v3:c4a751bc3fdf500fe1798b2cdb6bf6b03367970fe7941d8b9edbae31bbde4f84",
+  "provision_sha256": "582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "243A": {
+      "start": 0,
+      "end": 1820,
+      "sha256": "582015d84e38710646c24b10d2f2b897293bc8d1a53e109293a10270631b3953"
+    },
+    "243A(1)": {
+      "start": 71,
+      "end": 745,
+      "sha256": "d0cbdf8627b79bba3a926a870a12f443816d5b51d0c9ad0f2d114c942c6d6499"
+    },
+    "243A(2)": {
+      "start": 746,
+      "end": 1664,
+      "sha256": "74c246ccb852c32506da665ddde0f3f8c863036f2eb1465ac9d9ce2126956253"
+    },
+    "243A(3)": {
+      "start": 1665,
+      "end": 1820,
+      "sha256": "edbfd439891b99f31f31f1495c3f6ce4d3b9a2333b49b036df274b626f48a7c3"
+    }
+  },
+  "rules": [
+    {
+      "id": "acl_remedy_243a_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "declaration250",
+        "respondentParty",
+        "advantagedByTerm"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "declaration250"
+          },
+          {
+            "var": "respondentParty"
+          },
+          {
+            "var": "advantagedByTerm"
+          }
+        ]
+      },
+      "review_note": "A declaration and an advantaged party to the contract are required.",
+      "passage_ids": [
+        "243A(1)"
+      ]
+    },
+    {
+      "id": "acl_remedy_243a_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "partyApplies",
+        "regulatorApplies",
+        "onBehalfOfParty",
+        "writtenConsent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "partyApplies"
+          },
+          {
+            "and": [
+              {
+                "var": "regulatorApplies"
+              },
+              {
+                "var": "onBehalfOfParty"
+              },
+              {
+                "var": "writtenConsent"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A contract party may apply, or the regulator may apply on behalf of consenting parties.",
+      "passage_ids": [
+        "243A(1)"
+      ]
+    },
+    {
+      "id": "acl_remedy_243a_purpose",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "redressCausedLoss",
+        "preventOrReduceLikelyLoss"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "redressCausedLoss"
+          },
+          {
+            "var": "preventOrReduceLikelyLoss"
+          }
+        ]
+      },
+      "review_note": "The order must address loss caused or likely to be caused by the declared term.",
+      "passage_ids": [
+        "243A(1)"
+      ]
+    },
+    {
+      "id": "acl_remedy_243a_not_damages",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "awardOfDamages"
+      ],
+      "formula": {
+        "not": {
+          "var": "awardOfDamages"
+        }
+      },
+      "review_note": "An order under section 243A cannot award damages.",
+      "passage_ids": [
+        "243A(1)"
+      ]
+    },
+    {
+      "id": "acl_remedy_243a_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "declaration250",
+        "beforeEndSixYearsFromDeclaration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "declaration250"
+          },
+          {
+            "var": "beforeEndSixYearsFromDeclaration"
+          }
+        ]
+      },
+      "review_note": "The application may be made before the end of six years from the declaration.",
+      "passage_ids": [
+        "243A(3)"
+      ]
+    },
+    {
+      "id": "acl_remedy_243a_void",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "contractOrCollateral",
+        "voidOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractOrCollateral"
+          },
+          {
+            "var": "voidOrder"
+          }
+        ]
+      },
+      "review_note": "The listed examples include declaring all or part of a contract or collateral arrangement void.",
+      "passage_ids": [
+        "243A(2)"
+      ]
+    },
+    {
+      "id": "acl_remedy_243a_void_date",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "voidOrder",
+        "courtThinksFit",
+        "specifiedDateOrAbInitio"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "voidOrder"
+          },
+          {
+            "var": "courtThinksFit"
+          },
+          {
+            "var": "specifiedDateOrAbInitio"
+          }
+        ]
+      },
+      "review_note": "The court may give the void order retrospective effect if it thinks fit.",
+      "passage_ids": [
+        "243A(2)"
+      ]
+    },
+    {
+      "id": "acl_remedy_243a_vary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "contractOrCollateral",
+        "variationSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractOrCollateral"
+          },
+          {
+            "var": "variationSpecified"
+          }
+        ]
+      },
+      "review_note": "The listed examples include variation as specified.",
+      "passage_ids": [
+        "243A(2)"
+      ]
+    },
+    {
+      "id": "acl_remedy_243a_vary_date",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "variationOrder",
+        "courtThinksFit",
+        "specifiedDate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "variationOrder"
+          },
+          {
+            "var": "courtThinksFit"
+          },
+          {
+            "var": "specifiedDate"
+          }
+        ]
+      },
+      "review_note": "The court may declare the effective date of a variation, including an earlier date.",
+      "passage_ids": [
+        "243A(2)"
+      ]
+    },
+    {
+      "id": "acl_remedy_243a_refuse",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "contractOrCollateral",
+        "refusesEnforcement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contractOrCollateral"
+          },
+          {
+            "var": "refusesEnforcement"
+          }
+        ]
+      },
+      "review_note": "The listed examples include refusing enforcement of provisions.",
+      "passage_ids": [
+        "243A(2)"
+      ]
+    }
+  ]
+}

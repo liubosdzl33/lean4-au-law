@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "4477fd800a75921b0dcb6272719d64f4b90b0b0c02d811533b7a225d31b44725",
+  "scenarios_sha256": "19a90e7b250f69a627037a330df2b94854088b575834eb52052a5540bee7bc90",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -16515,6 +16515,202 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "237",
           "sha256": "b98acbd55bc2059fedda7e28b0a3f7d8638580879bf5de593f3eac25f53be256"
+        }
+      ]
+    },
+    {
+      "id": "acl-remedy-accepted-binding",
+      "interpretation": "Section 241 binding requires acceptance of the redress.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_remedy_241_binding",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "241",
+          "sha256": "0ef711e8d4a3d939a84cf01d32f9ee64c76374f04b95b5586a53aa6307b4c982"
+        }
+      ]
+    },
+    {
+      "id": "acl-remedy-claim-same-loss",
+      "interpretation": "The claim bar relates to the same loss.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_remedy_241_claim_bar",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "241",
+          "sha256": "9a3ba5c21a46d374d67cb02eda731047a275c0c24dcec8d3a7b52c57d1479d22"
+        }
+      ]
+    },
+    {
+      "id": "acl-remedy-party-order-no-damages",
+      "interpretation": "Section 243A excludes an award of damages.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_remedy_243a_not_damages",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "243A",
+          "sha256": "79e7cef7032b83b8fcfe2298962ecbddfb997c33232761025b233cfc10f99f3a"
+        }
+      ]
+    },
+    {
+      "id": "acl-remedy-nonparty-binding-distinct",
+      "interpretation": "Section 243B binds an affected person without requiring acceptance under section 241.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "order": true,
+          "affected": true,
+          "accepted": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_remedy_243b_binding",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "243B",
+          "sha256": "56296cd76a0c70a7f81e4d1dbfe40e3cd445028f56d48fa523ef0668eb998352"
+        }
+      ]
+    },
+    {
+      "id": "acl-remedy-future-standard-form",
+      "interpretation": "A qualifying contract must be standard form.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_remedy_243b_contract",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "243B",
+          "sha256": "004a80868234d7f9e99f8ea72a9262adceddf7c7801f6f0eba62cf1380963ec1"
+        }
+      ]
+    },
+    {
+      "id": "acl-remedy-small-business-entry",
+      "interpretation": "A party applying for a small business declaration must have been covered at entry.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 5,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_remedy_250_small_business",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "250",
+          "sha256": "9b2251580435553acc753d770f765d5f0d0b5950c5c9757390c747b36b0bc1fa"
+        }
+      ]
+    },
+    {
+      "id": "acl-remedy-declaration-standard",
+      "interpretation": "A section 250 declaration requires a standard form contract.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_remedy_250_declaration",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "250",
+          "sha256": "4e6672e059ad14ac884bfc4160e3603e8e899d9b46388feeae456d409b1c30b1"
+        }
+      ]
+    },
+    {
+      "id": "acl-remedy-preventive-duration",
+      "interpretation": "A preventive order under subsection 246(2)(b) cannot exceed three years.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_remedy_246_prevention",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "246",
+          "sha256": "57883b97df47426b22aefd62dc5a0aac838e3376fcfbd0c28e81a3106e5ee387"
+        }
+      ]
+    },
+    {
+      "id": "acl-remedy-engaged-third-person",
+      "interpretation": "The subsection 2A protection concerns the person to be engaged.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_remedy_246_third_party",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "246",
+          "sha256": "03be4e4e5a3406f467fbeb21a0db2114497f00ef87ff394b4ef2806a75e7939e"
+        }
+      ]
+    },
+    {
+      "id": "acl-remedy-pay-under239",
+      "interpretation": "Section 243(e) excludes a damages payment order under section 239.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "acl_remedy_243_pay",
+          "source_key": "competition-consumer-act-2010",
+          "provision": "243",
+          "sha256": "fd11349560e5d6cd2c3ba9d3ff2823c46fd6a8dfdcd8ad248d548920c4961b54"
         }
       ]
     }

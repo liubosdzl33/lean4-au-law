@@ -1,0 +1,7 @@
+-- Unreviewed candidate. This proves properties of the encoded formula only.
+namespace LeanAuLawCandidate
+def candidate_non_punitive_order_types_three_year_limit (arg_order_directing_service arg_order_requiring_engage_person arg_order_requiring_engage_class_person arg_order_ensuring_no_conduct arg_order_directing_compliance_program arg_order_directing_education_training arg_order_directing_revise_operations arg_order_requiring_disclose_information : Bool) : Bool :=
+  ((arg_order_directing_service && arg_order_requiring_engage_person && arg_order_requiring_engage_class_person) || (arg_order_ensuring_no_conduct && arg_order_directing_compliance_program && arg_order_directing_education_training && arg_order_directing_revise_operations) || arg_order_requiring_disclose_information)
+theorem candidate_non_punitive_order_types_three_year_limit_has_true_case : candidate_non_punitive_order_types_three_year_limit false false false false false false false true = true := by decide
+theorem candidate_non_punitive_order_types_three_year_limit_has_false_case : candidate_non_punitive_order_types_three_year_limit false false false false false false false false = false := by decide
+end LeanAuLawCandidate

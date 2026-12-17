@@ -25,6 +25,10 @@ jobs:
         run: lake env lean examples/ReadCivilHearsay.lean
       - name: Audit Lean axioms
         run: python3 tools/audit_lean_axioms.py
+      - name: Check privacy direct marketing interactions
+        run: |
+          python3 tools/check_privacy_marketing.py --check --verify-lean
+          python3 -m tools.compare_privacy_marketing --check --verify-lean
       - name: Check privacy collection and use interactions
         run: |
           python3 tools/check_privacy_collection.py --check --verify-lean
@@ -153,6 +157,8 @@ jobs:
       - name: Verify pinned privacy access sources on manual runs
         if: github.event_name == 'workflow_dispatch'
         run: |
+          python3 tools/verify_privacy_marketing_source.py
+          python3 tools/draft_privacy_marketing.py --check
           python3 tools/verify_privacy_collection_source.py
           python3 tools/draft_privacy_collection.py --check
           python3 tools/verify_privacy_access_source.py

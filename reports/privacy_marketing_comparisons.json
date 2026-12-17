@@ -1,0 +1,275 @@
+{
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "model_sha256": "3e485c51ca90766252e2052fa441952723139de3f6c2645277b5f7732e3d86f5",
+  "pins_sha256": "2bd479940f32b3c4590d80bcad763e09f5064acf5ebf1c8d4ec45622ef4e2ec7",
+  "drafts_sha256": "413d32344f57a48b3b3dde82e4d13a8fa4f0a7c747cd5008ac9c5733af52d821",
+  "comparisons": [
+    {
+      "clause": "7.1",
+      "assignments": 4,
+      "differences": 2,
+      "assumptions": "Assume an organisation and no exception. Compare the baseline prohibition.",
+      "counterexamples": [
+        {
+          "findings": {
+            "held": true,
+            "marketing": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "held": true,
+            "marketing": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "7.2",
+      "assignments": 16,
+      "differences": 0,
+      "assumptions": "Assume non-sensitive information and an organisation.",
+      "counterexamples": []
+    },
+    {
+      "clause": "7.3",
+      "assignments": 256,
+      "differences": 160,
+      "assumptions": "Assume non-sensitive information. Attention includes either statutory method. Origins are independent findings.",
+      "counterexamples": [
+        {
+          "findings": {
+            "individual": false,
+            "expected": false,
+            "third": false,
+            "consent": false,
+            "impracticable": false,
+            "simple": false,
+            "attention": true,
+            "noRequest": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "individual": false,
+            "expected": false,
+            "third": false,
+            "consent": false,
+            "impracticable": false,
+            "simple": true,
+            "attention": true,
+            "noRequest": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "individual": false,
+            "expected": false,
+            "third": false,
+            "consent": false,
+            "impracticable": true,
+            "simple": false,
+            "attention": true,
+            "noRequest": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "individual": false,
+            "expected": false,
+            "third": false,
+            "consent": false,
+            "impracticable": true,
+            "simple": true,
+            "attention": false,
+            "noRequest": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "individual": false,
+            "expected": false,
+            "third": false,
+            "consent": false,
+            "impracticable": true,
+            "simple": true,
+            "attention": false,
+            "noRequest": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "clause": "7.4",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "Assume sensitive information and consent to this use or disclosure for direct marketing.",
+      "counterexamples": []
+    },
+    {
+      "clause": "7.6",
+      "assignments": 16,
+      "differences": 8,
+      "assumptions": "Interpret the draft input as a request made, not as proof that a right exists.",
+      "counterexamples": [
+        {
+          "findings": {
+            "uses": false,
+            "own": false,
+            "facilitates": false,
+            "requested": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "uses": false,
+            "own": false,
+            "facilitates": true,
+            "requested": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "uses": false,
+            "own": true,
+            "facilitates": false,
+            "requested": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "uses": false,
+            "own": true,
+            "facilitates": true,
+            "requested": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "uses": true,
+            "own": false,
+            "facilitates": false,
+            "requested": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "clause": "7.7",
+      "assignments": 4,
+      "differences": 2,
+      "assumptions": "Compare 7.7(a) compliance. The draft does not model the requested source-response rule.",
+      "counterexamples": [
+        {
+          "findings": {
+            "stopRequest": false,
+            "timely": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "stopRequest": false,
+            "timely": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "7.8",
+      "assignments": 16,
+      "differences": 6,
+      "assumptions": "Each finding means the law applies to this extent. The other law must be prescribed.",
+      "counterexamples": [
+        {
+          "findings": {
+            "gambling": false,
+            "call": false,
+            "spam": true,
+            "other": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "gambling": false,
+            "call": true,
+            "spam": false,
+            "other": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "gambling": false,
+            "call": true,
+            "spam": true,
+            "other": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "gambling": true,
+            "call": false,
+            "spam": false,
+            "other": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "gambling": true,
+            "call": false,
+            "spam": true,
+            "other": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    }
+  ],
+  "uncompared": [
+    "7.5"
+  ],
+  "usage": {
+    "attempts": 10,
+    "missing_usage": 0,
+    "prompt_tokens": 4544,
+    "generated_tokens": 1790,
+    "elapsed_ms": 21966.16
+  },
+  "limits": "Finite supplied bindings do not establish legal fidelity. Drafts remain unreviewed."
+}

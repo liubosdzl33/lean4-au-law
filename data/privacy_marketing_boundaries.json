@@ -1,0 +1,24 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "source_url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub",
+  "extractor_version": 5,
+  "sections": {
+    "7": {
+      "provision_key": "v3:9c390c14fded09399c9d8db0659fcb869a202d6562395765ba887a39a24f1015",
+      "locator": "Schedule 1 — Australian Privacy Principles / Part 3 — Dealing with personal information / section 7 Australian Privacy Principle 7—direct marketing",
+      "text_sha256": "f60349ac85d393223f63f60b5185d7db821b997c6dff6205e27e9be1fcdba86e",
+      "clauses": {
+        "7.1": "f67569b36abb4f688c2b07d8563dfcba6168e5e9855c893baa7d94e6ea46a571",
+        "7.2": "94bb16b765a287225606f00873768d5dc42578c854aadbf6733e14529b881747",
+        "7.3": "0b35ddc79510f7ef8a325a3ab7f8935e4fd16f61d68dde71a8b91af42fdde5d5",
+        "7.4": "f36a3d17e280865226367bf9da6f153b42adfb6dc7408ddb959a4e1a97959ee4",
+        "7.5": "f4b6db26dc0abbe2cc5fe6c805b2850cf1e728bff2a2df8453f0b68629aa74e3",
+        "7.6": "edd094712a9b92ad5fdaca04e6f90a545cad65df12807cba531d4a921303e464",
+        "7.7": "3ff7af859f74dbada7dee1f2ded1d7647fbc8f9e2e3ba64f0420a88e163d62cb",
+        "7.8": "9b45508f64477fc284b34f418bd66584df481e2205db3253a4d6d1026297e369"
+      }
+    }
+  }
+}

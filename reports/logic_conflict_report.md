@@ -3957,3 +3957,12 @@ checks of collection, notice and secondary-use conditions. The
 six of the ten targeted drafts under the recorded bindings. These include
 mis-scoped alternatives in 3.1, 6.1 and 6.7. The checks concern supplied
 findings and do not establish a conflict in the legislation.
+
+
+## Privacy direct marketing
+
+The [APP 7 model](../docs/PRIVACY_DIRECT_MARKETING.md) adds 13 checks of
+marketing exceptions, opt-out requests and response duties. The
+[local comparisons](privacy_marketing_comparisons.json) show differences
+in five of seven compared drafts. Clause 7.5 failed draft validation.
+These differences concern candidate encodings and supplied findings.

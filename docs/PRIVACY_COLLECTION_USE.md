@@ -39,3 +39,5 @@ The source verifier loads the hash-pinned official compilation from the
 local cache or manifest URL. Draft checks make no model calls.
 
 For access and correction, see [APPs 12 and 13](PRIVACY_ACCESS_CORRECTION.md).
+
+For direct marketing, see [APP 7](PRIVACY_DIRECT_MARKETING.md).

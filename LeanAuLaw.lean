@@ -325,3 +325,5 @@ import LeanAuLaw.Victoria.ResidentialTenancySafetyRecords
 import LeanAuLaw.Commonwealth.PrivacyAccessCorrection
 
 import LeanAuLaw.Commonwealth.PrivacyCollectionUse
+
+import LeanAuLaw.Commonwealth.PrivacyDirectMarketing

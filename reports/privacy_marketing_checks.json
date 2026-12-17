@@ -1,0 +1,61 @@
+{
+  "model_sha256": "3e485c51ca90766252e2052fa441952723139de3f6c2645277b5f7732e3d86f5",
+  "pins_sha256": "2bd479940f32b3c4590d80bcad763e09f5064acf5ebf1c8d4ec45622ef4e2ec7",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "checks": [
+    {
+      "name": "route-7-2",
+      "assignments": 32
+    },
+    {
+      "name": "route-7-3",
+      "assignments": 512
+    },
+    {
+      "name": "route-7-4",
+      "assignments": 4
+    },
+    {
+      "name": "route-7-5",
+      "assignments": 8
+    },
+    {
+      "name": "scope-7-8",
+      "assignments": 4
+    },
+    {
+      "name": "restriction-7-1",
+      "assignments": 128
+    },
+    {
+      "name": "stop-own",
+      "assignments": 4
+    },
+    {
+      "name": "stop-facilitation",
+      "assignments": 4
+    },
+    {
+      "name": "source-right",
+      "assignments": 8
+    },
+    {
+      "name": "request-charges",
+      "assignments": 8
+    },
+    {
+      "name": "stop-timing",
+      "assignments": 4
+    },
+    {
+      "name": "source-timing",
+      "assignments": 16
+    },
+    {
+      "name": "composed-decision",
+      "assignments": 144,
+      "scope": "Singletons, pairs, all true and selected complete routes."
+    }
+  ],
+  "limits": "Supplied findings and extent of other-law application. No independent legal determination."
+}

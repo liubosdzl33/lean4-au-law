@@ -1,0 +1,849 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "92": "When is a residency right an exclusive occupancy right?",
+      "92A": "What does an exclusive occupancy right confer and can multiple residents hold it?",
+      "92B": "What does a shared room right confer?",
+      "92C": "What notice must a rooming house operator give a proposed resident?",
+      "93": "Can rights conferred on a rooming house resident by the Act be assigned or transferred?",
+      "93A": "What requirements apply to fixed term rooming house agreements and their terms?",
+      "94": "What agreements may a rooming house operator and resident enter and what limits apply?",
+      "94A": "When may the Tribunal invalidate or vary a term of a rooming house agreement?"
+    }
+  },
+  "drafts": {
+    "92": {
+      "binding": {
+        "section": "92",
+        "text_sha256": "18a3389b94cca0957efdf9f91135c7525bceddfeab4bc29a6a1aafe0c16afdc1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2734.93,
+            "prompt_sha256": "25e8590fb31f77572e246bb5d5797ac2f40490aa3c25156d8ef81667b6896899",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 706,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 244,
+            "load_duration_ns": 135385040
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_exclusive_occupancy_right",
+        "meaning": "true means the residency right is classified as an exclusive occupancy right under the Act",
+        "inputs": [
+          "notice_given",
+          "shared_room_right_under_94b",
+          "deemed_shared_room_right_under_530"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": false
+            },
+            {
+              "input": "shared_room_right_under_94b",
+              "value": false
+            },
+            {
+              "input": "deemed_shared_room_right_under_530",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L15, L16, L17",
+        "limitations": [
+          "the absence of notice_given, shared_room_right_under_94b, and deemed_shared_room_right_under_530 does not guarantee exclusivity, as other factors may apply",
+          "the Act does not explicitly list all conditions that may affect exclusivity",
+          "the interpretation of 'rooming house operator has given the resident a notice' may vary based on context and legal interpretation"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "notice_given"
+            }
+          },
+          {
+            "not": {
+              "var": "shared_room_right_under_94b"
+            }
+          },
+          {
+            "not": {
+              "var": "deemed_shared_room_right_under_530"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 492,
+        "end": 609,
+        "sha256": "ed3fd3061156e25ae51deaf87f47df3891d66b1710afac350740b9e62a108a26",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L15",
+          "L16",
+          "L17"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_exclusive_occupancy_right (arg_notice_given arg_shared_room_right_under_94b arg_deemed_shared_room_right_under_530 : Bool) : Bool :=\n  ((!arg_notice_given) && (!arg_shared_room_right_under_94b) && (!arg_deemed_shared_room_right_under_530))\ntheorem candidate_is_exclusive_occupancy_right_has_true_case : candidate_is_exclusive_occupancy_right false false false = true := by decide\ntheorem candidate_is_exclusive_occupancy_right_has_false_case : candidate_is_exclusive_occupancy_right false false true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "92A": {
+      "binding": {
+        "section": "92A",
+        "text_sha256": "fc6af18d41c3df93346ec1cf24ed6f813d9dc178a85570463938e89a476dee11"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1722.84,
+            "prompt_sha256": "b53ed3522ae0c9561a881392c2767f65e9627adb7ed16defff72b89d3eb8aa90",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 563,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 147,
+            "load_duration_ns": 132876464
+          }
+        }
+      ],
+      "candidate": {
+        "name": "exclusive_occupancy_right_confer",
+        "meaning": "true means the right to exclusive occupancy of the room is conferred on the resident",
+        "inputs": [
+          "exclusive_occupancy_right_confer"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "exclusive_occupancy_right_confer",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5",
+        "limitations": [
+          "does not model the legal status of multiple residents holding the right",
+          "does not model the conditions under which the right may be terminated",
+          "does not model the relationship between the right and other residency rights"
+        ]
+      },
+      "formula": {
+        "var": "exclusive_occupancy_right_confer"
+      },
+      "evidence": {
+        "start": 74,
+        "end": 145,
+        "sha256": "8aa569d87798d67787d3fad39a575b8efd7fcc8ac21c7004c20bd013eb564ace",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_exclusive_occupancy_right_confer (arg_exclusive_occupancy_right_confer : Bool) : Bool :=\n  arg_exclusive_occupancy_right_confer\ntheorem candidate_exclusive_occupancy_right_confer_has_true_case : candidate_exclusive_occupancy_right_confer true = true := by decide\ntheorem candidate_exclusive_occupancy_right_confer_has_false_case : candidate_exclusive_occupancy_right_confer false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "92B": {
+      "binding": {
+        "section": "92B",
+        "text_sha256": "83f40473a6beb83d293d93175396c7111de5852ccb3c1e9718dfa7fcb2900cbc"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2339.77,
+            "prompt_sha256": "d4eb5028c818101f36e9ea67aef916d81dd3e79f71009503f1d141b9f93939bb",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 472,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 193,
+            "load_duration_ns": 135479930
+          }
+        }
+      ],
+      "candidate": {
+        "name": "shared_room_right_confer",
+        "meaning": "true means the resident is entitled to occupy the room together with one or more other residents chosen by the rooming house operator",
+        "inputs": [
+          "notice_given",
+          "residency_agreement_signed",
+          "room_occupied"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "residency_agreement_signed",
+              "value": true
+            },
+            {
+              "input": "room_occupied",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5, L6",
+        "limitations": [
+          "does not model the legal consequences of conflicting shared room rights",
+          "does not model the process of determining which resident has priority",
+          "does not model the requirement for notice under section 92C"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "residency_agreement_signed"
+          },
+          {
+            "var": "room_occupied"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 256,
+        "end": 509,
+        "sha256": "c5f842c941c800ae70c4f7927bc0569ac34797ab67c7a29fcd333080bb7edb78",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_shared_room_right_confer (arg_notice_given arg_residency_agreement_signed arg_room_occupied : Bool) : Bool :=\n  (arg_notice_given && arg_residency_agreement_signed && arg_room_occupied)\ntheorem candidate_shared_room_right_confer_has_true_case : candidate_shared_room_right_confer true true true = true := by decide\ntheorem candidate_shared_room_right_confer_has_false_case : candidate_shared_room_right_confer false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "92C": {
+      "binding": {
+        "section": "92C",
+        "text_sha256": "1bbbeacdf39ab5f65d32f5dcf8191b204039cbbeeb2978a4766ae261f22df81b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5032.96,
+            "prompt_sha256": "3871764f8778d231a7d41bfd8e9f72cffe22939d84dc0ae70dce9baec790357a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 873,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 413,
+            "load_duration_ns": 129353491
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4686.11,
+            "prompt_sha256": "964901ab7ee2b8d5de9aefe35071171c1ce5a3ce2248136fa14719381837e665",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 890,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 350,
+            "load_duration_ns": 135818331
+          },
+          "error": "input does not affect the predicate: room_capacity_specified"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3708.88,
+            "prompt_sha256": "50b459b9f450e26227ef590de4d952bc28bfc9c2004bb19171b8f5570d5b4dac",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 894,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 297,
+            "load_duration_ns": 137025621
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_given",
+        "meaning": "true means the notice is given before the proposed resident commences occupation of a room",
+        "inputs": [
+          "notice_in_writing",
+          "residency_right_specified",
+          "date_stated",
+          "given_in_accordance",
+          "room_capacity_specified",
+          "no_notification_before_occupancy",
+          "operator_chooses_residents",
+          "rent_specified"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_in_writing",
+              "value": true
+            },
+            {
+              "input": "residency_right_specified",
+              "value": true
+            },
+            {
+              "input": "date_stated",
+              "value": true
+            },
+            {
+              "input": "given_in_accordance",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "room_capacity_specified",
+              "value": true
+            },
+            {
+              "input": "no_notification_before_occupancy",
+              "value": true
+            },
+            {
+              "input": "operator_chooses_residents",
+              "value": true
+            },
+            {
+              "input": "rent_specified",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7",
+        "limitations": [
+          "does not model the penalty for non-compliance",
+          "does not model the form of the notice",
+          "does not model the approval process by the Director"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_in_writing"
+              },
+              {
+                "var": "residency_right_specified"
+              },
+              {
+                "var": "date_stated"
+              },
+              {
+                "var": "given_in_accordance"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "room_capacity_specified"
+              },
+              {
+                "var": "no_notification_before_occupancy"
+              },
+              {
+                "var": "operator_chooses_residents"
+              },
+              {
+                "var": "rent_specified"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 340,
+        "end": 597,
+        "sha256": "27f83df839b4b248205ab4b32894f34f7b5cab928b97cc77ba2be6bbacb136c6",
+        "truth_table_rows": 256,
+        "true_rows": 31,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_given (arg_notice_in_writing arg_residency_right_specified arg_date_stated arg_given_in_accordance arg_room_capacity_specified arg_no_notification_before_occupancy arg_operator_chooses_residents arg_rent_specified : Bool) : Bool :=\n  ((arg_notice_in_writing && arg_residency_right_specified && arg_date_stated && arg_given_in_accordance) || (arg_room_capacity_specified && arg_no_notification_before_occupancy && arg_operator_chooses_residents && arg_rent_specified))\ntheorem candidate_notice_given_has_true_case : candidate_notice_given false false false false true true true true = true := by decide\ntheorem candidate_notice_given_has_false_case : candidate_notice_given false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "93": {
+      "binding": {
+        "section": "93",
+        "text_sha256": "3ff40712aa4e85d6d7015f7fc6525f2ebb30d1c09f867c6111c85d1f50b32da6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2012.83,
+            "prompt_sha256": "74a26b34510fa0814c55151ef50cdb68360ffe682b698c86370c65f2e51b05e9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 315,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 184,
+            "load_duration_ns": 130894691
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_rights_be_assigned",
+        "meaning": "true means the rights conferred on a rooming house resident by the Act are assignable or transferable",
+        "inputs": [
+          "rights_conferrable_by_act",
+          "assignable_or_transferable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rights_conferrable_by_act",
+              "value": true
+            },
+            {
+              "input": "assignable_or_transferable",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the text does not specify conditions under which rights might be assignable or transferable",
+          "the text does not distinguish between different types of rights or residents",
+          "the text does not address exceptions or limitations to the non-assignable nature of rights"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "rights_conferrable_by_act"
+          },
+          {
+            "var": "assignable_or_transferable"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 166,
+        "sha256": "37f6e65278c51314f24c1ab09c0d1b2cccc54075f64cb877c3cde0abac38ade0",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_rights_be_assigned (arg_rights_conferrable_by_act arg_assignable_or_transferable : Bool) : Bool :=\n  (arg_rights_conferrable_by_act && arg_assignable_or_transferable)\ntheorem candidate_can_rights_be_assigned_has_true_case : candidate_can_rights_be_assigned true true = true := by decide\ntheorem candidate_can_rights_be_assigned_has_false_case : candidate_can_rights_be_assigned false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "93A": {
+      "binding": {
+        "section": "93A",
+        "text_sha256": "7a2cc50b3351077278b150de8d2aad3fb9a5986cb1d3a0a2ac48fc330d377425"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2916.26,
+            "prompt_sha256": "3b760b343b114fad7d4079680754c48792e8d7160e80179d016493f97993bc8e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 609,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 268,
+            "load_duration_ns": 134592322
+          }
+        }
+      ],
+      "candidate": {
+        "name": "fixed_term_rooming_house_agreement_requirements",
+        "meaning": "true means the agreement meets all the requirements specified in the subsection",
+        "inputs": [
+          "agreement_in_writing",
+          "agreement_in_prescribed_form",
+          "terms_not_inconsistent_with_act",
+          "not_residential_rental_agreement",
+          "not_agreement_under_section_94_2"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agreement_in_writing",
+              "value": true
+            },
+            {
+              "input": "agreement_in_prescribed_form",
+              "value": true
+            },
+            {
+              "input": "terms_not_inconsistent_with_act",
+              "value": true
+            },
+            {
+              "input": "not_residential_rental_agreement",
+              "value": true
+            },
+            {
+              "input": "not_agreement_under_section_94_2",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L12, L13, L14",
+        "limitations": [
+          "does not model the consequences of invalid terms",
+          "does not model the process of entering into an agreement",
+          "does not model the definition of a rooming house operator",
+          "does not model the definition of a resident"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "agreement_in_writing"
+          },
+          {
+            "var": "agreement_in_prescribed_form"
+          },
+          {
+            "var": "terms_not_inconsistent_with_act"
+          },
+          {
+            "var": "not_residential_rental_agreement"
+          },
+          {
+            "var": "not_agreement_under_section_94_2"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 542,
+        "end": 712,
+        "sha256": "8d9d0d96120060d15f13d6231924f4a413b7dc0dd6e4e1acbc1fa20aa1ec1708",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L12",
+          "L13",
+          "L14"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_fixed_term_rooming_house_agreement_requirements (arg_agreement_in_writing arg_agreement_in_prescribed_form arg_terms_not_inconsistent_with_act arg_not_residential_rental_agreement arg_not_agreement_under_section_94_2 : Bool) : Bool :=\n  (arg_agreement_in_writing && arg_agreement_in_prescribed_form && arg_terms_not_inconsistent_with_act && arg_not_residential_rental_agreement && arg_not_agreement_under_section_94_2)\ntheorem candidate_fixed_term_rooming_house_agreement_requirements_has_true_case : candidate_fixed_term_rooming_house_agreement_requirements true true true true true = true := by decide\ntheorem candidate_fixed_term_rooming_house_agreement_requirements_has_false_case : candidate_fixed_term_rooming_house_agreement_requirements false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "94": {
+      "binding": {
+        "section": "94",
+        "text_sha256": "be73ad93e6c5bf3847e9bbd6cbeb52be4bc373ed997d099987a0446142c2d900"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5052.01,
+            "prompt_sha256": "0838134fce75060c2f917d962d34d4370e5b07bc23d849698801d04c91f961b3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1046,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 389,
+            "load_duration_ns": 134551183
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_enter_residential_rental_agreement",
+        "meaning": "true means the agreement is for a term of more than 5 years",
+        "inputs": [
+          "resident_includes_proposed_resident",
+          "agreement_not_being_residential_rental",
+          "term_or_condition_inconsistent_with_act",
+          "purports_to_restrict_exclude_or_modify_right"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agreement_not_being_residential_rental",
+              "value": true
+            },
+            {
+              "input": "term_or_condition_inconsistent_with_act",
+              "value": true
+            },
+            {
+              "input": "purports_to_restrict_exclude_or_modify_right",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "resident_includes_proposed_resident",
+              "value": true
+            },
+            {
+              "input": "agreement_not_being_residential_rental",
+              "value": true
+            },
+            {
+              "input": "term_or_condition_inconsistent_with_act",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "resident_includes_proposed_resident",
+              "value": true
+            },
+            {
+              "input": "agreement_not_being_residential_rental",
+              "value": true
+            },
+            {
+              "input": "purports_to_restrict_exclude_or_modify_right",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "resident_includes_proposed_resident",
+              "value": true
+            },
+            {
+              "input": "term_or_condition_inconsistent_with_act",
+              "value": true
+            },
+            {
+              "input": "purports_to_restrict_exclude_or_modify_right",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L46, L47, L48",
+        "limitations": [
+          "fixed_term_more_than_5_years",
+          "residential_rental_agreement_definition",
+          "rights_conferred_by_act"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "agreement_not_being_residential_rental"
+              },
+              {
+                "var": "term_or_condition_inconsistent_with_act"
+              },
+              {
+                "var": "purports_to_restrict_exclude_or_modify_right"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "resident_includes_proposed_resident"
+              },
+              {
+                "var": "agreement_not_being_residential_rental"
+              },
+              {
+                "var": "term_or_condition_inconsistent_with_act"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "resident_includes_proposed_resident"
+              },
+              {
+                "var": "agreement_not_being_residential_rental"
+              },
+              {
+                "var": "purports_to_restrict_exclude_or_modify_right"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "resident_includes_proposed_resident"
+              },
+              {
+                "var": "term_or_condition_inconsistent_with_act"
+              },
+              {
+                "var": "purports_to_restrict_exclude_or_modify_right"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 3174,
+        "end": 3248,
+        "sha256": "80e32024757587a751b5d9cfe9561ca687d6c41d6f9cd45b31e3ca5acba0cb10",
+        "truth_table_rows": 16,
+        "true_rows": 5,
+        "line_ids": [
+          "L46",
+          "L47",
+          "L48"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_enter_residential_rental_agreement (arg_resident_includes_proposed_resident arg_agreement_not_being_residential_rental arg_term_or_condition_inconsistent_with_act arg_purports_to_restrict_exclude_or_modify_right : Bool) : Bool :=\n  ((arg_agreement_not_being_residential_rental && arg_term_or_condition_inconsistent_with_act && arg_purports_to_restrict_exclude_or_modify_right) || (arg_resident_includes_proposed_resident && arg_agreement_not_being_residential_rental && arg_term_or_condition_inconsistent_with_act) || (arg_resident_includes_proposed_resident && arg_agreement_not_being_residential_rental && arg_purports_to_restrict_exclude_or_modify_right) || (arg_resident_includes_proposed_resident && arg_term_or_condition_inconsistent_with_act && arg_purports_to_restrict_exclude_or_modify_right))\ntheorem candidate_can_enter_residential_rental_agreement_has_true_case : candidate_can_enter_residential_rental_agreement false true true true = true := by decide\ntheorem candidate_can_enter_residential_rental_agreement_has_false_case : candidate_can_enter_residential_rental_agreement false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "94A": {
+      "binding": {
+        "section": "94A",
+        "text_sha256": "16ec271bcde9a1d36d15c50582bbe2a370580edd0432a0c87b7d3137b565d165"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2697.14,
+            "prompt_sha256": "09024c1681890db8e8baa1290af587c418139f49a01c9fcbc4ff3adac6fbd284",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 529,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 241,
+            "load_duration_ns": 137684145
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_tribunal_invalidate_or_vary_term",
+        "meaning": "true means the Tribunal may declare invalid or vary a term of the agreement",
+        "inputs": [
+          "application_made",
+          "term_is_harsh_or_unconscionable",
+          "court_would_grant_relief"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_made",
+              "value": true
+            },
+            {
+              "input": "term_is_harsh_or_unconscionable",
+              "value": true
+            },
+            {
+              "input": "court_would_grant_relief",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "application_made",
+              "value": true
+            },
+            {
+              "input": "term_is_harsh_or_unconscionable",
+              "value": true
+            },
+            {
+              "input": "court_would_grant_relief",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L12, L13, L14",
+        "limitations": [
+          "application_made is not explicitly defined in the source",
+          "term_is_harsh_or_unconscionable is not explicitly defined in the source",
+          "court_would_grant_relief is not explicitly defined in the source"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "application_made"
+              },
+              {
+                "var": "term_is_harsh_or_unconscionable"
+              },
+              {
+                "var": "court_would_grant_relief"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "application_made"
+              },
+              {
+                "var": "term_is_harsh_or_unconscionable"
+              },
+              {
+                "var": "court_would_grant_relief"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 510,
+        "end": 740,
+        "sha256": "84b971aef09d93e78e4cdc1ed464ec552fe2b651d64cf3911713bccc26f46331",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L12",
+          "L13",
+          "L14"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_tribunal_invalidate_or_vary_term (arg_application_made arg_term_is_harsh_or_unconscionable arg_court_would_grant_relief : Bool) : Bool :=\n  ((arg_application_made && arg_term_is_harsh_or_unconscionable && arg_court_would_grant_relief) || (arg_application_made && arg_term_is_harsh_or_unconscionable && arg_court_would_grant_relief))\ntheorem candidate_may_tribunal_invalidate_or_vary_term_has_true_case : candidate_may_tribunal_invalidate_or_vary_term true true true = true := by decide\ntheorem candidate_may_tribunal_invalidate_or_vary_term_has_false_case : candidate_may_tribunal_invalidate_or_vary_term false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

@@ -505,3 +505,26 @@ The model does not decide those facts or independently establish other rights.
 python3 tools/check_victoria_challenges.py --check --verify-lean
 python3 -m tools.draft_victoria --source challenges --check
 ```
+
+## Rooming-house residency
+
+[RoomingHouseResidency](../LeanAuLaw/Victoria/RoomingHouseResidency.lean)
+models sections 92–94A. Exclusive occupancy is the default unless a timely
+shared-right notice, a section 94B conversion or section 530 deeming applies.
+Multiple residents may hold exclusive occupancy together. A shared right
+involves one or more other residents chosen by the operator.
+
+Section 92C requires written notice in the Director's approved form.
+Shared notices also state capacity, the notification and selection
+arrangements, and both rents. The model separately checks statutory
+non-assignment, fixed-term form and invalid terms, section 94 agreement
+routes and the Tribunal's section 94A discretion.
+
+The caller supplies status, agreement classification, notice contents and
+Tribunal findings. The section 94B and 530 triggers are supplied findings.
+A valid form does not establish the validity of every term.
+
+```sh
+python3 tools/check_victoria_rooming.py --check --verify-lean
+python3 -m tools.draft_victoria --source rooming --check
+```

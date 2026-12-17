@@ -151,7 +151,11 @@ HEADINGS = {
     "91ZZT": "What can the Tribunal order?",
     "91ZZU": "Renter may challenge notice to vacate on grounds of",
     "91ZZV": "What can the Tribunal order?",
-    "92": "Residency right",
+    "92": "Residency right", "92A": "Exclusive occupancy right",
+    "92B": "Shared room right", "92C": "Notice to resident of residency right",
+    "93": "Rights cannot be assigned", "93A": "Fixed term rooming house agreements",
+    "94": "Power to enter agreements other than fixed term",
+    "94A": "Harsh and unconscionable terms", "94AB": "Additional terms for fixed term rooming house",
 }
 PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("51", "51A"), ("51A", "52"), ("52", "53"), ("53", "53A"),
@@ -189,6 +193,8 @@ PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("91ZZO", "91ZZP"), ("91ZZP", "91ZZQ"), ("91ZZQ", "91ZZR"),
     ("91ZZR", "91ZZS"), ("91ZZS", "91ZZT"), ("91ZZT", "91ZZU"),
     ("91ZZU", "91ZZV"), ("91ZZV", "92"),
+    ("92", "92A"), ("92A", "92B"), ("92B", "92C"), ("92C", "93"),
+    ("93", "93A"), ("93A", "94"), ("94", "94A"), ("94A", "94AB"),
 ]
 
 

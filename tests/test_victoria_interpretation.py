@@ -40,7 +40,8 @@ class VictorianInterpretationTests(unittest.TestCase):
                           "91ZZC", "91ZZE", "91ZZEA", "91ZZEB", "91ZZF", "91ZZG",
                           "91ZZH", "91ZZI", "91ZZJ", "91ZZK", "91ZZL", "91ZZM",
                           "91ZZN", "91ZZO", "91ZZP", "91ZZQ", "91ZZR", "91ZZS",
-                          "91ZZT", "91ZZU", "91ZZV"})
+                          "91ZZT", "91ZZU", "91ZZV", "92", "92A", "92B", "92C",
+                          "93", "93A", "94", "94A"})
         for field in ("version_id", "sha256", "url", "version_date"):
             self.assertIn(source[field], lean)
 

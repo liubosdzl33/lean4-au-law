@@ -1,0 +1,63 @@
+{
+  "model_sha256": "0466e274a669a3200a5eb73a8b3226343980f7c2128907e0046fab63dee1c5b1",
+  "scope_pins_sha256": "445c635467dfbfeec6caf893c73d139ea0401b5316c43aa2347621e4d996e9ec",
+  "scope": "Sections 92\u201394A. Status, form contents, agreement classification and Tribunal findings are supplied.",
+  "checks": [
+    {
+      "scenario": "right-classification",
+      "assignments": 8
+    },
+    {
+      "scenario": "occupancy",
+      "assignments": 32
+    },
+    {
+      "scenario": "notice-form",
+      "assignments": 1024
+    },
+    {
+      "scenario": "residence",
+      "assignments": 4
+    },
+    {
+      "scenario": "notice-duty",
+      "assignments": 2
+    },
+    {
+      "scenario": "notice-timing",
+      "assignments": 2
+    },
+    {
+      "scenario": "fixed-agreement",
+      "assignments": 32
+    },
+    {
+      "scenario": "fixed-form",
+      "assignments": 4
+    },
+    {
+      "scenario": "invalid-term",
+      "assignments": 16
+    },
+    {
+      "scenario": "other-agreement",
+      "assignments": 8
+    },
+    {
+      "scenario": "tribunal-discretion",
+      "assignments": 32
+    },
+    {
+      "scenario": "order-effect",
+      "assignments": 2
+    },
+    {
+      "scenario": "no-assignment",
+      "assignments": 1
+    },
+    {
+      "scenario": "residential-agreement",
+      "assignments": 96
+    }
+  ]
+}

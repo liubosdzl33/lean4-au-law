@@ -4701,3 +4701,21 @@ legal conclusion as an input. Five local drafts used 2,976 prompt tokens
 and 1,129 generated tokens across five recorded attempts. These differences
 concern draft encodings and supplied findings. They do not establish a
 conflict in the legislation.
+
+## Victorian rooming-house residency
+
+The [rooming checks](vic_rooming_checks.json) cover 1,263 finite assignments
+for sections 92–94A. Exclusive and shared rights are mutually exclusive in
+the classification model. Shared notice requirements apply in addition to
+the general form requirements. The five-year residential agreement boundary
+is checked separately from invalid terms and Tribunal discretion.
+
+The [local draft comparisons](vic_draft_comparisons.json) match section 92
+on the supplied domain and differ for 92C, 93A and 94A. The differences
+include missing Director approval or shared-notice conditions, omitted
+invalidity grounds and requiring both harshness and equitable relief.
+Sections 92A, 92B, 93 and 94 remain unbound because their draft inputs or
+meanings do not support a faithful comparison. Eight drafts used 6,897
+prompt and 2,726 generated tokens across ten recorded attempts. These
+findings concern draft encodings and supplied facts. They do not establish
+a conflict in the legislation.

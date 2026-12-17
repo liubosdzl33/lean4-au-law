@@ -441,3 +441,5 @@ import LeanAuLaw.Victoria.ResidentialTenancyHousingNotice
 import LeanAuLaw.Victoria.ResidentialTenancyNoticeLimits
 import LeanAuLaw.Victoria.ResidentialTenancyNoticeProcedure
 import LeanAuLaw.Victoria.ResidentialTenancyChallenges
+
+import LeanAuLaw.Victoria.RoomingHouseResidency

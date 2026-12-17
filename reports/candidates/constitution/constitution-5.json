@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:26:18.188918+00:00",
+  "source": {
+    "key": "commonwealth-of-australia-constitution-act",
+    "title": "Commonwealth of Australia Constitution Act",
+    "version_id": "C2013Q00005",
+    "url": "https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub",
+    "sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b"
+  },
+  "provision": "5",
+  "provision_key": "v3:b02fbf98c96d2d6b24fe3266fbdacc6661c3a76bc82664b8cd6d2f2d7498ab1f",
+  "locator": "Chapter I. — The Parliament. / Part I. — General. / section 5 Sessions of Parliament.",
+  "extractor_version": 5,
+  "provision_sha256": "47f4d31a79d86c48695a31220eed4c7839e4954a9f7160f9cbb5d5e9c46ecd0f",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 606,
+    "sha256": "47f4d31a79d86c48695a31220eed4c7839e4954a9f7160f9cbb5d5e9c46ecd0f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the deadline for summoning Parliament after a general election.",
+  "usage": {
+    "elapsed_ms": 2314.3,
+    "prompt_sha256": "139e05c1de221c9b26cda8814bf989ef10e4f7270bdde0790a686c01228808cf",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 413,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 215,
+    "load_duration_ns": 132270318
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2314.3,
+        "prompt_sha256": "139e05c1de221c9b26cda8814bf989ef10e4f7270bdde0790a686c01228808cf",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 413,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 215,
+        "load_duration_ns": 132270318
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "summoning_deadline",
+    "meaning": "true means the Parliament must be summoned to meet not later than thirty days after the day appointed for the return of the writs",
+    "inputs": [
+      "general_election_held",
+      "return_of_writs_day_set",
+      "parliament_summoned_within_thirty_days"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "general_election_held",
+          "value": true
+        },
+        {
+          "input": "return_of_writs_day_set",
+          "value": true
+        },
+        {
+          "input": "parliament_summoned_within_thirty_days",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5",
+    "limitations": [
+      "does not model the Governor-General's discretion in setting the return of writs day",
+      "does not model the mechanism for determining the return of writs day",
+      "does not model the consequences of failing to meet the deadline"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "general_election_held"
+      },
+      {
+        "var": "return_of_writs_day_set"
+      },
+      {
+        "var": "parliament_summoned_within_thirty_days"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 332,
+    "end": 479,
+    "sha256": "c9145e411ce6a02112c15403a79ff83a71716495cd89ec6ef59230f135756895"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

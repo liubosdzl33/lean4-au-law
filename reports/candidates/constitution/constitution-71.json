@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:26:48.725573+00:00",
+  "source": {
+    "key": "commonwealth-of-australia-constitution-act",
+    "title": "Commonwealth of Australia Constitution Act",
+    "version_id": "C2013Q00005",
+    "url": "https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub",
+    "sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b"
+  },
+  "provision": "71",
+  "provision_key": "v3:6556864936d00cf679e458af03adbba2daac84655d62f6cb75e9ab9589d78545",
+  "locator": "Chapter III. — The Judicature. / section 71 Judicial power and Courts.",
+  "extractor_version": 5,
+  "provision_sha256": "976a8aca85a05cddd83b5090ca15668af2d55cb68fcab0247d92cd8ca02aec7d",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 407,
+    "sha256": "976a8aca85a05cddd83b5090ca15668af2d55cb68fcab0247d92cd8ca02aec7d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the composition of the High Court.",
+  "usage": {
+    "elapsed_ms": 1775.6,
+    "prompt_sha256": "8856ecddc810e577978c0cc54d496a1b69a0f62058d02611d6b8de05067dddd3",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 358,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 149,
+    "load_duration_ns": 128957372
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1775.6,
+        "prompt_sha256": "8856ecddc810e577978c0cc54d496a1b69a0f62058d02611d6b8de05067dddd3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 358,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 149,
+        "load_duration_ns": 128957372
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "court_composition",
+    "meaning": "true means the High Court consists of a Chief Justice and at least two other Justices as prescribed by Parliament",
+    "inputs": [
+      "parliament_prescribes_composition"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "parliament_prescribes_composition",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the exact number of Justices beyond the minimum requirement",
+      "does not model the process by which Parliament prescribes the composition",
+      "does not model the role or qualifications of the Chief Justice or other Justices"
+    ]
+  },
+  "formula": {
+    "var": "parliament_prescribes_composition"
+  },
+  "evidence_span": {
+    "start": 31,
+    "end": 407,
+    "sha256": "0c672953dc540acadf9dde8a9dbcec00d4415c71ccc67e994e418102065166b0"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

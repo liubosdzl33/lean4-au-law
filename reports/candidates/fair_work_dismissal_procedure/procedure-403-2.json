@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:21:27.398952+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "403",
+  "provision_key": "v3:8fb71344ba9b8fc00379e7a855bdc591f6b3dcc0a3bf720e5a93d078f1ed6f69",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 403 Schedule of costs",
+  "extractor_version": 5,
+  "provision_sha256": "c7635f70c8484747d97b4b9dd9a57c9b701f39d681864983f8d98b47aed10d18",
+  "focus": "2",
+  "focus_span": {
+    "start": 415,
+    "end": 888,
+    "sha256": "a21b2e43648793652e11b156560499be2d59a23bba965c2825c3d73dadf21cea"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the limits on scheduled costs.",
+  "usage": {
+    "elapsed_ms": 1875.82,
+    "prompt_sha256": "b947326f692929a2a61d636bd1aa5547501f746499b44ea235aeb2873f6abb15",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 424,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 178,
+    "load_duration_ns": 131403989
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1875.82,
+        "prompt_sha256": "b947326f692929a2a61d636bd1aa5547501f746499b44ea235aeb2873f6abb15",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 424,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 178,
+        "load_duration_ns": 131403989
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "costs_limitation",
+    "meaning": "true means the FWC must not award costs in relation to an item at a rate or amount exceeding that in the schedule",
+    "inputs": [
+      "schedule_prescribed",
+      "item_in_schedule"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "schedule_prescribed",
+          "value": true
+        },
+        {
+          "input": "item_in_schedule",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "does not model the conditions under which a schedule is prescribed",
+      "does not model the conditions under which costs are awarded under section 611, 400A, or 401",
+      "does not model the full scope of items of expenditure"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "schedule_prescribed"
+      },
+      {
+        "var": "item_in_schedule"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 715,
+    "end": 888,
+    "sha256": "cc034957c6e892bff64cc6638e1799517057f1dd72c8149c45217fd4dc93cb93"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

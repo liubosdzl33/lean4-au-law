@@ -1,0 +1,66 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "403",
+  "provision_key": "v3:8fb71344ba9b8fc00379e7a855bdc591f6b3dcc0a3bf720e5a93d078f1ed6f69",
+  "provision_sha256": "c7635f70c8484747d97b4b9dd9a57c9b701f39d681864983f8d98b47aed10d18",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "403(1)": {
+      "start": 22,
+      "end": 414,
+      "sha256": "400a27a2abdd2fbe652e3fe14ec132a22c7100061eb4a77405c69b051defa660"
+    },
+    "403(2)": {
+      "start": 415,
+      "end": 888,
+      "sha256": "a21b2e43648793652e11b156560499be2d59a23bba965c2825c3d73dadf21cea"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_up_schedule_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "covered_expenditure"
+      ],
+      "formula": {
+        "var": "covered_expenditure"
+      },
+      "review_note": "A schedule may be prescribed for expenditure in covered costs matters, including non-professional representation.",
+      "passage_ids": [
+        "403(1)"
+      ]
+    },
+    {
+      "id": "fw_up_schedule_cap",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "schedule_prescribed",
+        "item_in_schedule",
+        "exceeds_rate_or_amount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "schedule_prescribed"
+          },
+          {
+            "var": "item_in_schedule"
+          },
+          {
+            "var": "exceeds_rate_or_amount"
+          }
+        ]
+      },
+      "review_note": "Where a schedule is prescribed, an item appearing in it must not be awarded above the scheduled rate or amount.",
+      "passage_ids": [
+        "403(2)"
+      ]
+    }
+  ]
+}

@@ -11357,6 +11357,405 @@ theorem fw_ud_preliminary_decisions_depends_on_redundancy_decided :
 theorem fw_ud_preliminary_decisions_rejecting_assignment :
     fw_ud_preliminary_decisions false false false false = false := rfl
 
+/- Reviewed on 2026-12-17. A conference or hearing is required to the extent that a Part 3-2 matter involves disputed facts, subject to subsection (2).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 397 Matters involving contested facts / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 84f903a415d007984b57778aa2b655907b3f827ab25306ff1a0180de2bf63735. -/
+def fw_up_contested (matter_under_part disputed_facts : Bool) : Bool :=
+  (matter_under_part && disputed_facts)
+theorem fw_up_contested_satisfying_assignment :
+    fw_up_contested true true = true := rfl
+theorem fw_up_contested_depends_on_matter_under_part :
+    (fw_up_contested false true = false) ∧
+      fw_up_contested true true = true := by constructor <;> rfl
+theorem fw_up_contested_depends_on_disputed_facts :
+    (fw_up_contested true false = false) ∧
+      fw_up_contested true true = true := by constructor <;> rfl
+theorem fw_up_contested_rejecting_assignment :
+    fw_up_contested false false = false := rfl
+
+/- Reviewed on 2026-12-17. A decision without conference or hearing may be made where the FWC considers absence adequate and the parties consent.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 397 Matters involving contested facts / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 84f903a415d007984b57778aa2b655907b3f827ab25306ff1a0180de2bf63735. -/
+def fw_up_paper_decision (adequate_without_parties parties_consent : Bool) : Bool :=
+  (adequate_without_parties && parties_consent)
+theorem fw_up_paper_decision_satisfying_assignment :
+    fw_up_paper_decision true true = true := rfl
+theorem fw_up_paper_decision_depends_on_adequate_without_parties :
+    (fw_up_paper_decision false true = false) ∧
+      fw_up_paper_decision true true = true := by constructor <;> rfl
+theorem fw_up_paper_decision_depends_on_parties_consent :
+    (fw_up_paper_decision true false = false) ∧
+      fw_up_paper_decision true true = true := by constructor <;> rfl
+theorem fw_up_paper_decision_rejecting_assignment :
+    fw_up_paper_decision false false = false := rfl
+
+/- Reviewed on 2026-12-17. A conference under this Part must be private.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 398 Conferences / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 285eeef898c6003d3495f2236673a679c11f2638c6289ffd3013113dbd2f0cff. -/
+def fw_up_conference_private (conference_under_part : Bool) : Bool :=
+  conference_under_part
+theorem fw_up_conference_private_satisfying_assignment :
+    fw_up_conference_private true = true := rfl
+theorem fw_up_conference_private_depends_on_conference_under_part :
+    (fw_up_conference_private false = false) ∧
+      fw_up_conference_private true = true := by constructor <;> rfl
+theorem fw_up_conference_private_rejecting_assignment :
+    fw_up_conference_private false = false := rfl
+
+/- Reviewed on 2026-12-17. The FWC must consider differences in parties’ circumstances when considering and informing itself about the application.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 398 Conferences / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 285eeef898c6003d3495f2236673a679c11f2638c6289ffd3013113dbd2f0cff. -/
+def fw_up_conference_circumstances (considered_circumstance_differences : Bool) : Bool :=
+  considered_circumstance_differences
+theorem fw_up_conference_circumstances_satisfying_assignment :
+    fw_up_conference_circumstances true = true := rfl
+theorem fw_up_conference_circumstances_depends_on_considered_circumstance_differences :
+    (fw_up_conference_circumstances false = false) ∧
+      fw_up_conference_circumstances true = true := by constructor <;> rfl
+theorem fw_up_conference_circumstances_rejecting_assignment :
+    fw_up_conference_circumstances false = false := rfl
+
+/- Reviewed on 2026-12-17. The FWC must consider the parties’ wishes about how it considers and informs itself about the application.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 398 Conferences / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 285eeef898c6003d3495f2236673a679c11f2638c6289ffd3013113dbd2f0cff. -/
+def fw_up_conference_wishes (considered_party_wishes : Bool) : Bool :=
+  considered_party_wishes
+theorem fw_up_conference_wishes_satisfying_assignment :
+    fw_up_conference_wishes true = true := rfl
+theorem fw_up_conference_wishes_depends_on_considered_party_wishes :
+    (fw_up_conference_wishes false = false) ∧
+      fw_up_conference_wishes true = true := by constructor <;> rfl
+theorem fw_up_conference_wishes_rejecting_assignment :
+    fw_up_conference_wishes false = false := rfl
+
+/- Reviewed on 2026-12-17. A hearing requires an appropriateness finding after considering the parties’ views and effective and efficient resolution.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 399 Hearings / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 852bb23d1ba8828264cf7b82b4c2ff4987bf923e12910d747e4f12338b733bfd. -/
+def fw_up_hearing_gate (appropriate views_considered efficiency_considered : Bool) : Bool :=
+  (appropriate && views_considered && efficiency_considered)
+theorem fw_up_hearing_gate_satisfying_assignment :
+    fw_up_hearing_gate true true true = true := rfl
+theorem fw_up_hearing_gate_depends_on_appropriate :
+    (fw_up_hearing_gate false true true = false) ∧
+      fw_up_hearing_gate true true true = true := by constructor <;> rfl
+theorem fw_up_hearing_gate_depends_on_views_considered :
+    (fw_up_hearing_gate true false true = false) ∧
+      fw_up_hearing_gate true true true = true := by constructor <;> rfl
+theorem fw_up_hearing_gate_depends_on_efficiency_considered :
+    (fw_up_hearing_gate true true false = false) ∧
+      fw_up_hearing_gate true true true = true := by constructor <;> rfl
+theorem fw_up_hearing_gate_rejecting_assignment :
+    fw_up_hearing_gate false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The FWC may omit parts of a matter from a hearing it holds.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 399 Hearings / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 852bb23d1ba8828264cf7b82b4c2ff4987bf923e12910d747e4f12338b733bfd. -/
+def fw_up_partial_hearing (hearing_held : Bool) : Bool :=
+  hearing_held
+theorem fw_up_partial_hearing_satisfying_assignment :
+    fw_up_partial_hearing true = true := rfl
+theorem fw_up_partial_hearing_depends_on_hearing_held :
+    (fw_up_partial_hearing false = false) ∧
+      fw_up_partial_hearing true = true := by constructor <;> rfl
+theorem fw_up_partial_hearing_rejecting_assignment :
+    fw_up_partial_hearing false = false := rfl
+
+/- Reviewed on 2026-12-17. A hearing may be decided on at any time for a matter under this Part.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 399 Hearings / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 852bb23d1ba8828264cf7b82b4c2ff4987bf923e12910d747e4f12338b733bfd. -/
+def fw_up_hearing_timing (matter_under_part : Bool) : Bool :=
+  matter_under_part
+theorem fw_up_hearing_timing_satisfying_assignment :
+    fw_up_hearing_timing true = true := rfl
+theorem fw_up_hearing_timing_depends_on_matter_under_part :
+    (fw_up_hearing_timing false = false) ∧
+      fw_up_hearing_timing true = true := by constructor <;> rfl
+theorem fw_up_hearing_timing_rejecting_assignment :
+    fw_up_hearing_timing false = false := rfl
+
+/- Reviewed on 2026-12-17. Permission to appeal under this Part requires the FWC to consider it in the public interest.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 400 Appeal rights / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 47896e955613c54763fa17f08161ec7900de18e650b214f4b3052cffd7c2c757. -/
+def fw_up_appeal_permission (decision_under_part public_interest : Bool) : Bool :=
+  (decision_under_part && public_interest)
+theorem fw_up_appeal_permission_satisfying_assignment :
+    fw_up_appeal_permission true true = true := rfl
+theorem fw_up_appeal_permission_depends_on_decision_under_part :
+    (fw_up_appeal_permission false true = false) ∧
+      fw_up_appeal_permission true true = true := by constructor <;> rfl
+theorem fw_up_appeal_permission_depends_on_public_interest :
+    (fw_up_appeal_permission true false = false) ∧
+      fw_up_appeal_permission true true = true := by constructor <;> rfl
+theorem fw_up_appeal_permission_rejecting_assignment :
+    fw_up_appeal_permission false false = false := rfl
+
+/- Reviewed on 2026-12-17. An appeal on a question of fact is limited to significant error of fact.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 400 Appeal rights / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 47896e955613c54763fa17f08161ec7900de18e650b214f4b3052cffd7c2c757. -/
+def fw_up_fact_appeal_bar (question_of_fact significant_error : Bool) : Bool :=
+  (question_of_fact && (!significant_error))
+theorem fw_up_fact_appeal_bar_satisfying_assignment :
+    fw_up_fact_appeal_bar true false = true := rfl
+theorem fw_up_fact_appeal_bar_depends_on_question_of_fact :
+    (fw_up_fact_appeal_bar false false = false) ∧
+      fw_up_fact_appeal_bar true false = true := by constructor <;> rfl
+theorem fw_up_fact_appeal_bar_depends_on_significant_error :
+    (fw_up_fact_appeal_bar true false = true) ∧
+      fw_up_fact_appeal_bar true true = false := by constructor <;> rfl
+theorem fw_up_fact_appeal_bar_rejecting_assignment :
+    fw_up_fact_appeal_bar false false = false := rfl
+
+/- Reviewed on 2026-12-17. The FWC may order party costs for costs caused by an unreasonable connected act or omission.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 400A Costs orders against parties / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 66f4d7a6169b6635659afb131fe726ec74da3a21612e616efee9217ce8f3638e. -/
+def fw_up_party_costs (other_party_costs fwc_satisfied_causation unreasonable_connected : Bool) : Bool :=
+  (other_party_costs && fwc_satisfied_causation && unreasonable_connected)
+theorem fw_up_party_costs_satisfying_assignment :
+    fw_up_party_costs true true true = true := rfl
+theorem fw_up_party_costs_depends_on_other_party_costs :
+    (fw_up_party_costs false true true = false) ∧
+      fw_up_party_costs true true true = true := by constructor <;> rfl
+theorem fw_up_party_costs_depends_on_fwc_satisfied_causation :
+    (fw_up_party_costs true false true = false) ∧
+      fw_up_party_costs true true true = true := by constructor <;> rfl
+theorem fw_up_party_costs_depends_on_unreasonable_connected :
+    (fw_up_party_costs true true false = false) ∧
+      fw_up_party_costs true true true = true := by constructor <;> rfl
+theorem fw_up_party_costs_rejecting_assignment :
+    fw_up_party_costs false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An order requires an application by the other party in accordance with section 402.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 400A Costs orders against parties / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 66f4d7a6169b6635659afb131fe726ec74da3a21612e616efee9217ce8f3638e. -/
+def fw_up_party_application (other_party_applied_402 : Bool) : Bool :=
+  other_party_applied_402
+theorem fw_up_party_application_satisfying_assignment :
+    fw_up_party_application true = true := rfl
+theorem fw_up_party_application_depends_on_other_party_applied_402 :
+    (fw_up_party_application false = false) ∧
+      fw_up_party_application true = true := by constructor <;> rfl
+theorem fw_up_party_application_rejecting_assignment :
+    fw_up_party_application false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 400A does not limit section 611 costs power.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 400A Costs orders against parties / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 66f4d7a6169b6635659afb131fe726ec74da3a21612e616efee9217ce8f3638e. -/
+def fw_up_party_611_preserved (section_611_power : Bool) : Bool :=
+  section_611_power
+theorem fw_up_party_611_preserved_satisfying_assignment :
+    fw_up_party_611_preserved true = true := rfl
+theorem fw_up_party_611_preserved_depends_on_section_611_power :
+    (fw_up_party_611_preserved false = false) ∧
+      fw_up_party_611_preserved true = true := by constructor <;> rfl
+theorem fw_up_party_611_preserved_rejecting_assignment :
+    fw_up_party_611_preserved false = false := rfl
+
+/- Reviewed on 2026-12-17. The section applies to an unfair dismissal application where a party engages a lawyer or paid agent and section 596 permission is required.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 401 Costs orders against lawyers and paid agents / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: bd8396a9b16cdf1de385658b1a9dede507f4b064b395b1e0542f96216f85e96d. -/
+def fw_up_representative_scope (application_394 party_engaged_representative permission_required_596 : Bool) : Bool :=
+  (application_394 && party_engaged_representative && permission_required_596)
+theorem fw_up_representative_scope_satisfying_assignment :
+    fw_up_representative_scope true true true = true := rfl
+theorem fw_up_representative_scope_depends_on_application_394 :
+    (fw_up_representative_scope false true true = false) ∧
+      fw_up_representative_scope true true true = true := by constructor <;> rfl
+theorem fw_up_representative_scope_depends_on_party_engaged_representative :
+    (fw_up_representative_scope true false true = false) ∧
+      fw_up_representative_scope true true true = true := by constructor <;> rfl
+theorem fw_up_representative_scope_depends_on_permission_required_596 :
+    (fw_up_representative_scope true true false = false) ∧
+      fw_up_representative_scope true true true = true := by constructor <;> rfl
+theorem fw_up_representative_scope_rejecting_assignment :
+    fw_up_representative_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The representative must have caused the other party’s costs through encouragement with apparent lack of reasonable prospects or unreasonable connected conduct.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 401 Costs orders against lawyers and paid agents / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: bd8396a9b16cdf1de385658b1a9dede507f4b064b395b1e0542f96216f85e96d. -/
+def fw_up_representative_ground (fwc_satisfied_causation encouraged no_prospect_apparent unreasonable_connected : Bool) : Bool :=
+  (fwc_satisfied_causation && ((encouraged && no_prospect_apparent) || unreasonable_connected))
+theorem fw_up_representative_ground_satisfying_assignment :
+    fw_up_representative_ground true false false true = true := rfl
+theorem fw_up_representative_ground_depends_on_fwc_satisfied_causation :
+    (fw_up_representative_ground false false false true = false) ∧
+      fw_up_representative_ground true false false true = true := by constructor <;> rfl
+theorem fw_up_representative_ground_depends_on_encouraged :
+    (fw_up_representative_ground true false true false = false) ∧
+      fw_up_representative_ground true true true false = true := by constructor <;> rfl
+theorem fw_up_representative_ground_depends_on_no_prospect_apparent :
+    (fw_up_representative_ground true true false false = false) ∧
+      fw_up_representative_ground true true true false = true := by constructor <;> rfl
+theorem fw_up_representative_ground_depends_on_unreasonable_connected :
+    (fw_up_representative_ground true false false false = false) ∧
+      fw_up_representative_ground true false false true = true := by constructor <;> rfl
+theorem fw_up_representative_ground_rejecting_assignment :
+    fw_up_representative_ground false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An order requires an application by the other party in accordance with section 402.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 401 Costs orders against lawyers and paid agents / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: bd8396a9b16cdf1de385658b1a9dede507f4b064b395b1e0542f96216f85e96d. -/
+def fw_up_representative_application (other_party_applied_402 : Bool) : Bool :=
+  other_party_applied_402
+theorem fw_up_representative_application_satisfying_assignment :
+    fw_up_representative_application true = true := rfl
+theorem fw_up_representative_application_depends_on_other_party_applied_402 :
+    (fw_up_representative_application false = false) ∧
+      fw_up_representative_application true = true := by constructor <;> rfl
+theorem fw_up_representative_application_rejecting_assignment :
+    fw_up_representative_application false = false := rfl
+
+/- Reviewed on 2026-12-17. Section 401 does not limit section 611 costs power.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 401 Costs orders against lawyers and paid agents / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: bd8396a9b16cdf1de385658b1a9dede507f4b064b395b1e0542f96216f85e96d. -/
+def fw_up_representative_611_preserved (section_611_power : Bool) : Bool :=
+  section_611_power
+theorem fw_up_representative_611_preserved_satisfying_assignment :
+    fw_up_representative_611_preserved true = true := rfl
+theorem fw_up_representative_611_preserved_depends_on_section_611_power :
+    (fw_up_representative_611_preserved false = false) ∧
+      fw_up_representative_611_preserved true = true := by constructor <;> rfl
+theorem fw_up_representative_611_preserved_rejecting_assignment :
+    fw_up_representative_611_preserved false = false := rfl
+
+/- Reviewed on 2026-12-17. An application for the specified costs orders must be made within 14 days after determination or discontinuance.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 402 Applications for costs orders.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5f26e02cd569409ba501fb79f53906a0f915b7a0f73fff4a0c08dbc09af2e2ed. -/
+/-- The source amount is expressed in days. -/
+def fw_up_cost_days : Nat := 14
+theorem fw_up_cost_days_equals_14 : fw_up_cost_days = 14 := rfl
+
+/- Reviewed on 2026-12-17. The 14-day application limit covers section 611 matters under this Part and sections 400A and 401.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 402 Applications for costs orders.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5f26e02cd569409ba501fb79f53906a0f915b7a0f73fff4a0c08dbc09af2e2ed. -/
+def fw_up_cost_application_scope (section_611_under_part section_400a section_401 : Bool) : Bool :=
+  (section_611_under_part || section_400a || section_401)
+theorem fw_up_cost_application_scope_satisfying_assignment :
+    fw_up_cost_application_scope false false true = true := rfl
+theorem fw_up_cost_application_scope_depends_on_section_611_under_part :
+    (fw_up_cost_application_scope false false false = false) ∧
+      fw_up_cost_application_scope true false false = true := by constructor <;> rfl
+theorem fw_up_cost_application_scope_depends_on_section_400a :
+    (fw_up_cost_application_scope false false false = false) ∧
+      fw_up_cost_application_scope false true false = true := by constructor <;> rfl
+theorem fw_up_cost_application_scope_depends_on_section_401 :
+    (fw_up_cost_application_scope false false false = false) ∧
+      fw_up_cost_application_scope false false true = true := by constructor <;> rfl
+theorem fw_up_cost_application_scope_rejecting_assignment :
+    fw_up_cost_application_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A schedule may be prescribed for expenditure in covered costs matters, including non-professional representation.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 403 Schedule of costs / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c7635f70c8484747d97b4b9dd9a57c9b701f39d681864983f8d98b47aed10d18. -/
+def fw_up_schedule_power (covered_expenditure : Bool) : Bool :=
+  covered_expenditure
+theorem fw_up_schedule_power_satisfying_assignment :
+    fw_up_schedule_power true = true := rfl
+theorem fw_up_schedule_power_depends_on_covered_expenditure :
+    (fw_up_schedule_power false = false) ∧
+      fw_up_schedule_power true = true := by constructor <;> rfl
+theorem fw_up_schedule_power_rejecting_assignment :
+    fw_up_schedule_power false = false := rfl
+
+/- Reviewed on 2026-12-17. Where a schedule is prescribed, an item appearing in it must not be awarded above the scheduled rate or amount.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 403 Schedule of costs / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c7635f70c8484747d97b4b9dd9a57c9b701f39d681864983f8d98b47aed10d18. -/
+def fw_up_schedule_cap (schedule_prescribed item_in_schedule exceeds_rate_or_amount : Bool) : Bool :=
+  (schedule_prescribed && item_in_schedule && exceeds_rate_or_amount)
+theorem fw_up_schedule_cap_satisfying_assignment :
+    fw_up_schedule_cap true true true = true := rfl
+theorem fw_up_schedule_cap_depends_on_schedule_prescribed :
+    (fw_up_schedule_cap false true true = false) ∧
+      fw_up_schedule_cap true true true = true := by constructor <;> rfl
+theorem fw_up_schedule_cap_depends_on_item_in_schedule :
+    (fw_up_schedule_cap true false true = false) ∧
+      fw_up_schedule_cap true true true = true := by constructor <;> rfl
+theorem fw_up_schedule_cap_depends_on_exceeds_rate_or_amount :
+    (fw_up_schedule_cap true true false = false) ∧
+      fw_up_schedule_cap true true true = true := by constructor <;> rfl
+theorem fw_up_schedule_cap_rejecting_assignment :
+    fw_up_schedule_cap false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Procedural rules may provide for security for costs in matters arising under this Part.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 404 Security for costs.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 5ac223d8a54933157a5f28e35298d94118fe0da9a53310c5eb7c364b6fb125f6. -/
+def fw_up_security_rule (matter_under_part procedural_rule_provides : Bool) : Bool :=
+  (matter_under_part && procedural_rule_provides)
+theorem fw_up_security_rule_satisfying_assignment :
+    fw_up_security_rule true true = true := rfl
+theorem fw_up_security_rule_depends_on_matter_under_part :
+    (fw_up_security_rule false true = false) ∧
+      fw_up_security_rule true true = true := by constructor <;> rfl
+theorem fw_up_security_rule_depends_on_procedural_rule_provides :
+    (fw_up_security_rule true false = false) ∧
+      fw_up_security_rule true true = true := by constructor <;> rfl
+theorem fw_up_security_rule_rejecting_assignment :
+    fw_up_security_rule false false = false := rfl
+
+/- Reviewed on 2026-12-17. A person subject to an order under this Part must not contravene a term. This is a civil remedy provision.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 405 Contravening orders under this Part.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 552ede194bb9d5102c57607ecf62bb6dd31b8ede4f882d971775e9b8484c2748. -/
+def fw_up_order_breach (order_under_part person_bound contravenes_term : Bool) : Bool :=
+  (order_under_part && person_bound && contravenes_term)
+theorem fw_up_order_breach_satisfying_assignment :
+    fw_up_order_breach true true true = true := rfl
+theorem fw_up_order_breach_depends_on_order_under_part :
+    (fw_up_order_breach false true true = false) ∧
+      fw_up_order_breach true true true = true := by constructor <;> rfl
+theorem fw_up_order_breach_depends_on_person_bound :
+    (fw_up_order_breach true false true = false) ∧
+      fw_up_order_breach true true true = true := by constructor <;> rfl
+theorem fw_up_order_breach_depends_on_contravenes_term :
+    (fw_up_order_breach true true false = false) ∧
+      fw_up_order_breach true true true = true := by constructor <;> rfl
+theorem fw_up_order_breach_rejecting_assignment :
+    fw_up_order_breach false false false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -17788,5 +18187,269 @@ theorem fw_ud_preliminary_decisions_input_assignments_are_distinct : (booleanAss
 theorem fw_ud_preliminary_decisions_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem fw_ud_preliminary_decisions_truth_table_true_count : booleanTrueCount fw_ud_preliminary_decisions_truth_table = 1 := by decide
 theorem fw_ud_preliminary_decisions_truth_table_false_count : booleanFalseCount fw_ud_preliminary_decisions_truth_table = 15 := by decide
+
+def fw_up_contested_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [matter_under_part, disputed_facts] =>
+        fw_up_contested matter_under_part disputed_facts
+    | _ => false)
+theorem fw_up_contested_truth_table_row_count : fw_up_contested_truth_table.length = 4 := by simp [fw_up_contested_truth_table, booleanAssignments_length]
+theorem fw_up_contested_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_up_contested_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_up_contested_truth_table_true_count : booleanTrueCount fw_up_contested_truth_table = 1 := by decide
+theorem fw_up_contested_truth_table_false_count : booleanFalseCount fw_up_contested_truth_table = 3 := by decide
+
+def fw_up_paper_decision_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [adequate_without_parties, parties_consent] =>
+        fw_up_paper_decision adequate_without_parties parties_consent
+    | _ => false)
+theorem fw_up_paper_decision_truth_table_row_count : fw_up_paper_decision_truth_table.length = 4 := by simp [fw_up_paper_decision_truth_table, booleanAssignments_length]
+theorem fw_up_paper_decision_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_up_paper_decision_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_up_paper_decision_truth_table_true_count : booleanTrueCount fw_up_paper_decision_truth_table = 1 := by decide
+theorem fw_up_paper_decision_truth_table_false_count : booleanFalseCount fw_up_paper_decision_truth_table = 3 := by decide
+
+def fw_up_conference_private_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [conference_under_part] =>
+        fw_up_conference_private conference_under_part
+    | _ => false)
+theorem fw_up_conference_private_truth_table_row_count : fw_up_conference_private_truth_table.length = 2 := by simp [fw_up_conference_private_truth_table, booleanAssignments_length]
+theorem fw_up_conference_private_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_up_conference_private_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_up_conference_private_truth_table_true_count : booleanTrueCount fw_up_conference_private_truth_table = 1 := by decide
+theorem fw_up_conference_private_truth_table_false_count : booleanFalseCount fw_up_conference_private_truth_table = 1 := by decide
+
+def fw_up_conference_circumstances_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [considered_circumstance_differences] =>
+        fw_up_conference_circumstances considered_circumstance_differences
+    | _ => false)
+theorem fw_up_conference_circumstances_truth_table_row_count : fw_up_conference_circumstances_truth_table.length = 2 := by simp [fw_up_conference_circumstances_truth_table, booleanAssignments_length]
+theorem fw_up_conference_circumstances_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_up_conference_circumstances_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_up_conference_circumstances_truth_table_true_count : booleanTrueCount fw_up_conference_circumstances_truth_table = 1 := by decide
+theorem fw_up_conference_circumstances_truth_table_false_count : booleanFalseCount fw_up_conference_circumstances_truth_table = 1 := by decide
+
+def fw_up_conference_wishes_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [considered_party_wishes] =>
+        fw_up_conference_wishes considered_party_wishes
+    | _ => false)
+theorem fw_up_conference_wishes_truth_table_row_count : fw_up_conference_wishes_truth_table.length = 2 := by simp [fw_up_conference_wishes_truth_table, booleanAssignments_length]
+theorem fw_up_conference_wishes_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_up_conference_wishes_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_up_conference_wishes_truth_table_true_count : booleanTrueCount fw_up_conference_wishes_truth_table = 1 := by decide
+theorem fw_up_conference_wishes_truth_table_false_count : booleanFalseCount fw_up_conference_wishes_truth_table = 1 := by decide
+
+def fw_up_hearing_gate_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [appropriate, views_considered, efficiency_considered] =>
+        fw_up_hearing_gate appropriate views_considered efficiency_considered
+    | _ => false)
+theorem fw_up_hearing_gate_truth_table_row_count : fw_up_hearing_gate_truth_table.length = 8 := by simp [fw_up_hearing_gate_truth_table, booleanAssignments_length]
+theorem fw_up_hearing_gate_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_up_hearing_gate_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_up_hearing_gate_truth_table_true_count : booleanTrueCount fw_up_hearing_gate_truth_table = 1 := by decide
+theorem fw_up_hearing_gate_truth_table_false_count : booleanFalseCount fw_up_hearing_gate_truth_table = 7 := by decide
+
+def fw_up_partial_hearing_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [hearing_held] =>
+        fw_up_partial_hearing hearing_held
+    | _ => false)
+theorem fw_up_partial_hearing_truth_table_row_count : fw_up_partial_hearing_truth_table.length = 2 := by simp [fw_up_partial_hearing_truth_table, booleanAssignments_length]
+theorem fw_up_partial_hearing_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_up_partial_hearing_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_up_partial_hearing_truth_table_true_count : booleanTrueCount fw_up_partial_hearing_truth_table = 1 := by decide
+theorem fw_up_partial_hearing_truth_table_false_count : booleanFalseCount fw_up_partial_hearing_truth_table = 1 := by decide
+
+def fw_up_hearing_timing_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [matter_under_part] =>
+        fw_up_hearing_timing matter_under_part
+    | _ => false)
+theorem fw_up_hearing_timing_truth_table_row_count : fw_up_hearing_timing_truth_table.length = 2 := by simp [fw_up_hearing_timing_truth_table, booleanAssignments_length]
+theorem fw_up_hearing_timing_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_up_hearing_timing_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_up_hearing_timing_truth_table_true_count : booleanTrueCount fw_up_hearing_timing_truth_table = 1 := by decide
+theorem fw_up_hearing_timing_truth_table_false_count : booleanFalseCount fw_up_hearing_timing_truth_table = 1 := by decide
+
+def fw_up_appeal_permission_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [decision_under_part, public_interest] =>
+        fw_up_appeal_permission decision_under_part public_interest
+    | _ => false)
+theorem fw_up_appeal_permission_truth_table_row_count : fw_up_appeal_permission_truth_table.length = 4 := by simp [fw_up_appeal_permission_truth_table, booleanAssignments_length]
+theorem fw_up_appeal_permission_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_up_appeal_permission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_up_appeal_permission_truth_table_true_count : booleanTrueCount fw_up_appeal_permission_truth_table = 1 := by decide
+theorem fw_up_appeal_permission_truth_table_false_count : booleanFalseCount fw_up_appeal_permission_truth_table = 3 := by decide
+
+def fw_up_fact_appeal_bar_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [question_of_fact, significant_error] =>
+        fw_up_fact_appeal_bar question_of_fact significant_error
+    | _ => false)
+theorem fw_up_fact_appeal_bar_truth_table_row_count : fw_up_fact_appeal_bar_truth_table.length = 4 := by simp [fw_up_fact_appeal_bar_truth_table, booleanAssignments_length]
+theorem fw_up_fact_appeal_bar_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_up_fact_appeal_bar_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_up_fact_appeal_bar_truth_table_true_count : booleanTrueCount fw_up_fact_appeal_bar_truth_table = 1 := by decide
+theorem fw_up_fact_appeal_bar_truth_table_false_count : booleanFalseCount fw_up_fact_appeal_bar_truth_table = 3 := by decide
+
+def fw_up_party_costs_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [other_party_costs, fwc_satisfied_causation, unreasonable_connected] =>
+        fw_up_party_costs other_party_costs fwc_satisfied_causation unreasonable_connected
+    | _ => false)
+theorem fw_up_party_costs_truth_table_row_count : fw_up_party_costs_truth_table.length = 8 := by simp [fw_up_party_costs_truth_table, booleanAssignments_length]
+theorem fw_up_party_costs_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_up_party_costs_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_up_party_costs_truth_table_true_count : booleanTrueCount fw_up_party_costs_truth_table = 1 := by decide
+theorem fw_up_party_costs_truth_table_false_count : booleanFalseCount fw_up_party_costs_truth_table = 7 := by decide
+
+def fw_up_party_application_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [other_party_applied_402] =>
+        fw_up_party_application other_party_applied_402
+    | _ => false)
+theorem fw_up_party_application_truth_table_row_count : fw_up_party_application_truth_table.length = 2 := by simp [fw_up_party_application_truth_table, booleanAssignments_length]
+theorem fw_up_party_application_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_up_party_application_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_up_party_application_truth_table_true_count : booleanTrueCount fw_up_party_application_truth_table = 1 := by decide
+theorem fw_up_party_application_truth_table_false_count : booleanFalseCount fw_up_party_application_truth_table = 1 := by decide
+
+def fw_up_party_611_preserved_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [section_611_power] =>
+        fw_up_party_611_preserved section_611_power
+    | _ => false)
+theorem fw_up_party_611_preserved_truth_table_row_count : fw_up_party_611_preserved_truth_table.length = 2 := by simp [fw_up_party_611_preserved_truth_table, booleanAssignments_length]
+theorem fw_up_party_611_preserved_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_up_party_611_preserved_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_up_party_611_preserved_truth_table_true_count : booleanTrueCount fw_up_party_611_preserved_truth_table = 1 := by decide
+theorem fw_up_party_611_preserved_truth_table_false_count : booleanFalseCount fw_up_party_611_preserved_truth_table = 1 := by decide
+
+def fw_up_representative_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [application_394, party_engaged_representative, permission_required_596] =>
+        fw_up_representative_scope application_394 party_engaged_representative permission_required_596
+    | _ => false)
+theorem fw_up_representative_scope_truth_table_row_count : fw_up_representative_scope_truth_table.length = 8 := by simp [fw_up_representative_scope_truth_table, booleanAssignments_length]
+theorem fw_up_representative_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_up_representative_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_up_representative_scope_truth_table_true_count : booleanTrueCount fw_up_representative_scope_truth_table = 1 := by decide
+theorem fw_up_representative_scope_truth_table_false_count : booleanFalseCount fw_up_representative_scope_truth_table = 7 := by decide
+
+def fw_up_representative_ground_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [fwc_satisfied_causation, encouraged, no_prospect_apparent, unreasonable_connected] =>
+        fw_up_representative_ground fwc_satisfied_causation encouraged no_prospect_apparent unreasonable_connected
+    | _ => false)
+theorem fw_up_representative_ground_truth_table_row_count : fw_up_representative_ground_truth_table.length = 16 := by simp [fw_up_representative_ground_truth_table, booleanAssignments_length]
+theorem fw_up_representative_ground_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_up_representative_ground_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_up_representative_ground_truth_table_true_count : booleanTrueCount fw_up_representative_ground_truth_table = 5 := by decide
+theorem fw_up_representative_ground_truth_table_false_count : booleanFalseCount fw_up_representative_ground_truth_table = 11 := by decide
+
+def fw_up_representative_application_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [other_party_applied_402] =>
+        fw_up_representative_application other_party_applied_402
+    | _ => false)
+theorem fw_up_representative_application_truth_table_row_count : fw_up_representative_application_truth_table.length = 2 := by simp [fw_up_representative_application_truth_table, booleanAssignments_length]
+theorem fw_up_representative_application_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_up_representative_application_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_up_representative_application_truth_table_true_count : booleanTrueCount fw_up_representative_application_truth_table = 1 := by decide
+theorem fw_up_representative_application_truth_table_false_count : booleanFalseCount fw_up_representative_application_truth_table = 1 := by decide
+
+def fw_up_representative_611_preserved_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [section_611_power] =>
+        fw_up_representative_611_preserved section_611_power
+    | _ => false)
+theorem fw_up_representative_611_preserved_truth_table_row_count : fw_up_representative_611_preserved_truth_table.length = 2 := by simp [fw_up_representative_611_preserved_truth_table, booleanAssignments_length]
+theorem fw_up_representative_611_preserved_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_up_representative_611_preserved_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_up_representative_611_preserved_truth_table_true_count : booleanTrueCount fw_up_representative_611_preserved_truth_table = 1 := by decide
+theorem fw_up_representative_611_preserved_truth_table_false_count : booleanFalseCount fw_up_representative_611_preserved_truth_table = 1 := by decide
+
+def fw_up_cost_application_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [section_611_under_part, section_400a, section_401] =>
+        fw_up_cost_application_scope section_611_under_part section_400a section_401
+    | _ => false)
+theorem fw_up_cost_application_scope_truth_table_row_count : fw_up_cost_application_scope_truth_table.length = 8 := by simp [fw_up_cost_application_scope_truth_table, booleanAssignments_length]
+theorem fw_up_cost_application_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_up_cost_application_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_up_cost_application_scope_truth_table_true_count : booleanTrueCount fw_up_cost_application_scope_truth_table = 7 := by decide
+theorem fw_up_cost_application_scope_truth_table_false_count : booleanFalseCount fw_up_cost_application_scope_truth_table = 1 := by decide
+
+def fw_up_schedule_power_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [covered_expenditure] =>
+        fw_up_schedule_power covered_expenditure
+    | _ => false)
+theorem fw_up_schedule_power_truth_table_row_count : fw_up_schedule_power_truth_table.length = 2 := by simp [fw_up_schedule_power_truth_table, booleanAssignments_length]
+theorem fw_up_schedule_power_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_up_schedule_power_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_up_schedule_power_truth_table_true_count : booleanTrueCount fw_up_schedule_power_truth_table = 1 := by decide
+theorem fw_up_schedule_power_truth_table_false_count : booleanFalseCount fw_up_schedule_power_truth_table = 1 := by decide
+
+def fw_up_schedule_cap_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [schedule_prescribed, item_in_schedule, exceeds_rate_or_amount] =>
+        fw_up_schedule_cap schedule_prescribed item_in_schedule exceeds_rate_or_amount
+    | _ => false)
+theorem fw_up_schedule_cap_truth_table_row_count : fw_up_schedule_cap_truth_table.length = 8 := by simp [fw_up_schedule_cap_truth_table, booleanAssignments_length]
+theorem fw_up_schedule_cap_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_up_schedule_cap_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_up_schedule_cap_truth_table_true_count : booleanTrueCount fw_up_schedule_cap_truth_table = 1 := by decide
+theorem fw_up_schedule_cap_truth_table_false_count : booleanFalseCount fw_up_schedule_cap_truth_table = 7 := by decide
+
+def fw_up_security_rule_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [matter_under_part, procedural_rule_provides] =>
+        fw_up_security_rule matter_under_part procedural_rule_provides
+    | _ => false)
+theorem fw_up_security_rule_truth_table_row_count : fw_up_security_rule_truth_table.length = 4 := by simp [fw_up_security_rule_truth_table, booleanAssignments_length]
+theorem fw_up_security_rule_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_up_security_rule_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_up_security_rule_truth_table_true_count : booleanTrueCount fw_up_security_rule_truth_table = 1 := by decide
+theorem fw_up_security_rule_truth_table_false_count : booleanFalseCount fw_up_security_rule_truth_table = 3 := by decide
+
+def fw_up_order_breach_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [order_under_part, person_bound, contravenes_term] =>
+        fw_up_order_breach order_under_part person_bound contravenes_term
+    | _ => false)
+theorem fw_up_order_breach_truth_table_row_count : fw_up_order_breach_truth_table.length = 8 := by simp [fw_up_order_breach_truth_table, booleanAssignments_length]
+theorem fw_up_order_breach_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_up_order_breach_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_up_order_breach_truth_table_true_count : booleanTrueCount fw_up_order_breach_truth_table = 1 := by decide
+theorem fw_up_order_breach_truth_table_false_count : booleanFalseCount fw_up_order_breach_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -18877,6 +18877,837 @@
       },
       "expect": "disjoint",
       "interpretation": "Section 396 requires the Commission to decide timeliness before considering the merits."
+    },
+    {
+      "id": "dismissal-procedure-paper-consent",
+      "variables": [
+        "adequate_without_parties",
+        "parties_consent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_up_paper_decision",
+          "inputs": {
+            "adequate_without_parties": {
+              "var": "adequate_without_parties"
+            },
+            "parties_consent": {
+              "var": "parties_consent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "parties_consent"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 397(2) requires party consent for a decision without conference or hearing."
+    },
+    {
+      "id": "dismissal-procedure-paper-adequacy",
+      "variables": [
+        "adequate_without_parties",
+        "parties_consent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_up_paper_decision",
+          "inputs": {
+            "adequate_without_parties": {
+              "var": "adequate_without_parties"
+            },
+            "parties_consent": {
+              "var": "parties_consent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "adequate_without_parties"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 397(2) requires the FWC to consider determination in the parties\u2019 absence adequate."
+    },
+    {
+      "id": "dismissal-procedure-contested-paper",
+      "variables": [
+        "matter_under_part",
+        "disputed_facts",
+        "adequate_without_parties",
+        "parties_consent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_up_contested",
+          "inputs": {
+            "matter_under_part": {
+              "var": "matter_under_part"
+            },
+            "disputed_facts": {
+              "var": "disputed_facts"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "fw_up_paper_decision",
+          "inputs": {
+            "adequate_without_parties": {
+              "var": "adequate_without_parties"
+            },
+            "parties_consent": {
+              "var": "parties_consent"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Section 397(2) permits a paper decision despite the subsection (1) conference or hearing requirement."
+    },
+    {
+      "id": "dismissal-procedure-hearing-views",
+      "variables": [
+        "appropriate",
+        "views_considered",
+        "efficiency_considered"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_up_hearing_gate",
+          "inputs": {
+            "appropriate": {
+              "var": "appropriate"
+            },
+            "views_considered": {
+              "var": "views_considered"
+            },
+            "efficiency_considered": {
+              "var": "efficiency_considered"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "views_considered"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 399(1) requires consideration of the parties\u2019 views."
+    },
+    {
+      "id": "dismissal-procedure-hearing-efficiency",
+      "variables": [
+        "appropriate",
+        "views_considered",
+        "efficiency_considered"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_up_hearing_gate",
+          "inputs": {
+            "appropriate": {
+              "var": "appropriate"
+            },
+            "views_considered": {
+              "var": "views_considered"
+            },
+            "efficiency_considered": {
+              "var": "efficiency_considered"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "efficiency_considered"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 399(1) requires consideration of effective and efficient resolution."
+    },
+    {
+      "id": "dismissal-procedure-appeal-public-interest",
+      "variables": [
+        "decision_under_part",
+        "public_interest"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_up_appeal_permission",
+          "inputs": {
+            "decision_under_part": {
+              "var": "decision_under_part"
+            },
+            "public_interest": {
+              "var": "public_interest"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "public_interest"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 400(1) requires a public interest finding for permission."
+    },
+    {
+      "id": "dismissal-procedure-fact-appeal-error",
+      "variables": [
+        "question_of_fact",
+        "significant_error"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_up_fact_appeal_bar",
+          "inputs": {
+            "question_of_fact": {
+              "var": "question_of_fact"
+            },
+            "significant_error": {
+              "var": "significant_error"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "significant_error"
+      },
+      "expect": "disjoint",
+      "interpretation": "The specific restriction in section 400(2) does not apply to a significant error of fact."
+    },
+    {
+      "id": "dismissal-procedure-party-costs-causation",
+      "variables": [
+        "other_party_costs",
+        "fwc_satisfied_causation",
+        "unreasonable_connected"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_up_party_costs",
+          "inputs": {
+            "other_party_costs": {
+              "var": "other_party_costs"
+            },
+            "fwc_satisfied_causation": {
+              "var": "fwc_satisfied_causation"
+            },
+            "unreasonable_connected": {
+              "var": "unreasonable_connected"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "fwc_satisfied_causation"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 400A requires satisfaction of causation."
+    },
+    {
+      "id": "dismissal-procedure-representative-ground-alternative",
+      "variables": [
+        "fwc_satisfied_causation",
+        "encouraged",
+        "no_prospect_apparent",
+        "unreasonable_connected"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_up_representative_ground",
+          "inputs": {
+            "fwc_satisfied_causation": {
+              "var": "fwc_satisfied_causation"
+            },
+            "encouraged": {
+              "var": "encouraged"
+            },
+            "no_prospect_apparent": {
+              "var": "no_prospect_apparent"
+            },
+            "unreasonable_connected": {
+              "var": "unreasonable_connected"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "encouraged"
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Unreasonable connected conduct is an alternative to the encouragement ground."
+    },
+    {
+      "id": "dismissal-procedure-representative-ground-causation",
+      "variables": [
+        "fwc_satisfied_causation",
+        "encouraged",
+        "no_prospect_apparent",
+        "unreasonable_connected"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_up_representative_ground",
+          "inputs": {
+            "fwc_satisfied_causation": {
+              "var": "fwc_satisfied_causation"
+            },
+            "encouraged": {
+              "var": "encouraged"
+            },
+            "no_prospect_apparent": {
+              "var": "no_prospect_apparent"
+            },
+            "unreasonable_connected": {
+              "var": "unreasonable_connected"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "fwc_satisfied_causation"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 401(1A) requires causation of the other party\u2019s costs."
+    },
+    {
+      "id": "dismissal-procedure-representative-permission",
+      "variables": [
+        "application_394",
+        "party_engaged_representative",
+        "permission_required_596"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_up_representative_scope",
+          "inputs": {
+            "application_394": {
+              "var": "application_394"
+            },
+            "party_engaged_representative": {
+              "var": "party_engaged_representative"
+            },
+            "permission_required_596": {
+              "var": "permission_required_596"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "permission_required_596"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 401 requires permission to be required under section 596."
+    },
+    {
+      "id": "dismissal-procedure-schedule-listed",
+      "variables": [
+        "schedule_prescribed",
+        "item_in_schedule",
+        "exceeds_rate_or_amount"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_up_schedule_cap",
+          "inputs": {
+            "schedule_prescribed": {
+              "var": "schedule_prescribed"
+            },
+            "item_in_schedule": {
+              "var": "item_in_schedule"
+            },
+            "exceeds_rate_or_amount": {
+              "var": "exceeds_rate_or_amount"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "item_in_schedule"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 403 caps listed items when a schedule is prescribed."
+    },
+    {
+      "id": "dismissal-procedure-order-bound",
+      "variables": [
+        "order_under_part",
+        "person_bound",
+        "contravenes_term"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "fw_up_order_breach",
+          "inputs": {
+            "order_under_part": {
+              "var": "order_under_part"
+            },
+            "person_bound": {
+              "var": "person_bound"
+            },
+            "contravenes_term": {
+              "var": "contravenes_term"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "person_bound"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 405 applies to a person bound by an order under the Part."
+    },
+    {
+      "id": "constitution-senate-default",
+      "variables": [
+        "parliament_otherwise_provides"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_quorum_default",
+          "inputs": {
+            "parliament_otherwise_provides": {
+              "var": "parliament_otherwise_provides"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "parliament_otherwise_provides"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 22 default quorum applies until Parliament otherwise provides."
+    },
+    {
+      "id": "constitution-dissolution-expiry",
+      "variables": [
+        "house_passed",
+        "senate_first_rejected",
+        "interval_three_months",
+        "same_or_next_session",
+        "repassed",
+        "senate_again_rejected",
+        "outside_last_six_months"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_deadlock_dissolution",
+          "inputs": {
+            "house_passed": {
+              "var": "house_passed"
+            },
+            "senate_first_rejected": {
+              "var": "senate_first_rejected"
+            },
+            "interval_three_months": {
+              "var": "interval_three_months"
+            },
+            "same_or_next_session": {
+              "var": "same_or_next_session"
+            },
+            "repassed": {
+              "var": "repassed"
+            },
+            "senate_again_rejected": {
+              "var": "senate_again_rejected"
+            },
+            "outside_last_six_months": {
+              "var": "outside_last_six_months"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "outside_last_six_months"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 57 forbids simultaneous dissolution within six months of expiry by effluxion of time."
+    },
+    {
+      "id": "constitution-joint-sitting-dissolution",
+      "variables": [
+        "dissolution_under_57",
+        "house_again_passed",
+        "senate_again_rejected"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_joint_sitting",
+          "inputs": {
+            "dissolution_under_57": {
+              "var": "dissolution_under_57"
+            },
+            "house_again_passed": {
+              "var": "house_again_passed"
+            },
+            "senate_again_rejected": {
+              "var": "senate_again_rejected"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "dissolution_under_57"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A section 57 joint sitting requires a qualifying dissolution and renewed disagreement."
+    },
+    {
+      "id": "constitution-minister-membership",
+      "variables": [
+        "after_first_election",
+        "minister",
+        "not_in_either_house",
+        "exceeds_three_months"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_minister_nonmember_limit",
+          "inputs": {
+            "after_first_election": {
+              "var": "after_first_election"
+            },
+            "minister": {
+              "var": "minister"
+            },
+            "not_in_either_house": {
+              "var": "not_in_either_house"
+            },
+            "exceeds_three_months": {
+              "var": "exceeds_three_months"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "exceeds_three_months"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 64 limits a non-member minister to three months after the first general election."
+    },
+    {
+      "id": "constitution-judicial-removal-session",
+      "variables": [
+        "gg_in_council",
+        "both_houses",
+        "same_session",
+        "proved_misbehaviour_or_incapacity"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_judicial_removal",
+          "inputs": {
+            "gg_in_council": {
+              "var": "gg_in_council"
+            },
+            "both_houses": {
+              "var": "both_houses"
+            },
+            "same_session": {
+              "var": "same_session"
+            },
+            "proved_misbehaviour_or_incapacity": {
+              "var": "proved_misbehaviour_or_incapacity"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "same_session"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 72 requires addresses from both Houses in the same session."
+    },
+    {
+      "id": "constitution-judicial-pay",
+      "variables": [
+        "in_office",
+        "remuneration_diminished"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_remuneration_bar",
+          "inputs": {
+            "in_office": {
+              "var": "in_office"
+            },
+            "remuneration_diminished": {
+              "var": "remuneration_diminished"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "in_office"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 72 protects remuneration during continuance in office."
+    },
+    {
+      "id": "constitution-original-additional",
+      "variables": [
+        "treaty",
+        "foreign_representative",
+        "commonwealth_party",
+        "interstate_dispute",
+        "constitutional_writ_officer",
+        "constitution_or_interpretation",
+        "commonwealth_law",
+        "admiralty",
+        "same_subject_different_states"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_original_jurisdiction",
+          "inputs": {
+            "treaty": {
+              "var": "treaty"
+            },
+            "foreign_representative": {
+              "var": "foreign_representative"
+            },
+            "commonwealth_party": {
+              "var": "commonwealth_party"
+            },
+            "interstate_dispute": {
+              "var": "interstate_dispute"
+            },
+            "constitutional_writ_officer": {
+              "var": "constitutional_writ_officer"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "constitution_additional_jurisdiction",
+          "inputs": {
+            "constitution_or_interpretation": {
+              "var": "constitution_or_interpretation"
+            },
+            "commonwealth_law": {
+              "var": "commonwealth_law"
+            },
+            "admiralty": {
+              "var": "admiralty"
+            },
+            "same_subject_different_states": {
+              "var": "same_subject_different_states"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Sections 75 and 76 categories can overlap. Section 76 permits legislation conferring jurisdiction."
+    },
+    {
+      "id": "constitution-jury-indictment",
+      "variables": [
+        "indictment",
+        "commonwealth_offence"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_jury",
+          "inputs": {
+            "indictment": {
+              "var": "indictment"
+            },
+            "commonwealth_offence": {
+              "var": "commonwealth_offence"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "indictment"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 80 jury requirement here concerns trials on indictment."
+    },
+    {
+      "id": "constitution-state-inconsistency",
+      "variables": [
+        "state_law",
+        "commonwealth_law",
+        "inconsistent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_state_invalid_extent",
+          "inputs": {
+            "state_law": {
+              "var": "state_law"
+            },
+            "commonwealth_law": {
+              "var": "commonwealth_law"
+            },
+            "inconsistent": {
+              "var": "inconsistent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "inconsistent"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 109 invalidity to the extent of inconsistency requires a supplied inconsistency finding."
+    },
+    {
+      "id": "constitution-referendum-national",
+      "variables": [
+        "majority_states_approve",
+        "majority_all_approve",
+        "affected_state_required",
+        "affected_state_approves"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_referendum_approval",
+          "inputs": {
+            "majority_states_approve": {
+              "var": "majority_states_approve"
+            },
+            "majority_all_approve": {
+              "var": "majority_all_approve"
+            },
+            "affected_state_required": {
+              "var": "affected_state_required"
+            },
+            "affected_state_approves": {
+              "var": "affected_state_approves"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "majority_all_approve"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 128 requires national approval as well as a majority of States."
+    },
+    {
+      "id": "constitution-referendum-affected-state",
+      "variables": [
+        "majority_states_approve",
+        "majority_all_approve",
+        "affected_state_required",
+        "affected_state_approves"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_referendum_approval",
+          "inputs": {
+            "majority_states_approve": {
+              "var": "majority_states_approve"
+            },
+            "majority_all_approve": {
+              "var": "majority_all_approve"
+            },
+            "affected_state_required": {
+              "var": "affected_state_required"
+            },
+            "affected_state_approves": {
+              "var": "affected_state_approves"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "affected_state_required"
+          },
+          {
+            "not": {
+              "var": "affected_state_approves"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A required affected State must approve under the final paragraph of section 128."
+    },
+    {
+      "id": "constitution-referendum-alternative",
+      "variables": [
+        "first_absolute",
+        "other_rejects_or_disagrees",
+        "interval_three_months",
+        "same_or_next_session",
+        "second_absolute",
+        "other_again_rejects_or_disagrees",
+        "absolute_each_house"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_deadlock_submission",
+          "inputs": {
+            "first_absolute": {
+              "var": "first_absolute"
+            },
+            "other_rejects_or_disagrees": {
+              "var": "other_rejects_or_disagrees"
+            },
+            "interval_three_months": {
+              "var": "interval_three_months"
+            },
+            "same_or_next_session": {
+              "var": "same_or_next_session"
+            },
+            "second_absolute": {
+              "var": "second_absolute"
+            },
+            "other_again_rejects_or_disagrees": {
+              "var": "other_again_rejects_or_disagrees"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "absolute_each_house"
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The alternative section 128 route can permit submission without ordinary passage by both Houses."
     }
   ]
 }

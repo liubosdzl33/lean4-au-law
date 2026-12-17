@@ -1,0 +1,73 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "64",
+  "provision_key": "v3:97120fda5403e6fb5452cef329ffa049b736e0531e5049e06be88134a8f9a155",
+  "provision_sha256": "92590639815112030e17e7ab4a2871c161af414c1328fd0c6a68c311ed0b430d",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "64": {
+      "start": 0,
+      "end": 597,
+      "sha256": "92590639815112030e17e7ab4a2871c161af414c1328fd0c6a68c311ed0b430d"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_minister_nonmember_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "after_first_election",
+        "minister",
+        "not_in_either_house",
+        "exceeds_three_months"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "after_first_election"
+          },
+          {
+            "var": "minister"
+          },
+          {
+            "var": "not_in_either_house"
+          },
+          {
+            "var": "exceeds_three_months"
+          }
+        ]
+      },
+      "review_note": "A minister who is neither senator nor representative cannot hold office longer than three months after the first general election.",
+      "passage_ids": [
+        "64"
+      ]
+    },
+    {
+      "id": "constitution_minister_appointment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "governor_general",
+        "department_office"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "governor_general"
+          },
+          {
+            "var": "department_office"
+          }
+        ]
+      },
+      "review_note": "The Governor-General may appoint officers to administer departments established by the Governor-General in Council.",
+      "passage_ids": [
+        "64"
+      ]
+    }
+  ]
+}

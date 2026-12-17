@@ -1,0 +1,127 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:26:39.112129+00:00",
+  "source": {
+    "key": "commonwealth-of-australia-constitution-act",
+    "title": "Commonwealth of Australia Constitution Act",
+    "version_id": "C2013Q00005",
+    "url": "https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub",
+    "sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b"
+  },
+  "provision": "61",
+  "provision_key": "v3:dc96b1ec2412f4d81dadfd8e197fd92895d78e257aee600a6e735f5bd97ec1c6",
+  "locator": "Chapter II. — The Executive Government. / section 61 Executive power.",
+  "extractor_version": 5,
+  "provision_sha256": "27b8f6962f28d723ac3db7523deb454eb96f47c0e59347ffc318993d28127f94",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 262,
+    "sha256": "27b8f6962f28d723ac3db7523deb454eb96f47c0e59347ffc318993d28127f94"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the scope of executive power.",
+  "usage": {
+    "elapsed_ms": 4203.16,
+    "prompt_sha256": "8f6a6884c3d3bab2bdbfc4981033dd207f169cd64bd231702bdaa4db28ef1571",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 320,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 298,
+    "load_duration_ns": 128246958
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4203.16,
+        "prompt_sha256": "8f6a6884c3d3bab2bdbfc4981033dd207f169cd64bd231702bdaa4db28ef1571",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 320,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 298,
+        "load_duration_ns": 128246958
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "identify_scope_of_executive_power",
+    "meaning": "true means the executive power of the Commonwealth is vested in the Queen and exercisable by the Governor-General as the Queen’s representative, and extends to the execution and maintenance of this Constitution and the laws of the Commonwealth",
+    "inputs": [
+      "queen_vested",
+      "governor_general_representative",
+      "execution_constitution",
+      "maintenance_constitution",
+      "execution_laws_commonwealth",
+      "maintenance_laws_commonwealth"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "queen_vested",
+          "value": true
+        },
+        {
+          "input": "governor_general_representative",
+          "value": true
+        },
+        {
+          "input": "execution_constitution",
+          "value": true
+        },
+        {
+          "input": "maintenance_constitution",
+          "value": true
+        },
+        {
+          "input": "execution_laws_commonwealth",
+          "value": true
+        },
+        {
+          "input": "maintenance_laws_commonwealth",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "the text does not specify the limits of executive power beyond the execution and maintenance of the Constitution and laws",
+      "the text does not address the delegation of power to other organs of the government",
+      "the text does not specify the relationship between executive power and other branches of government"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "queen_vested"
+      },
+      {
+        "var": "governor_general_representative"
+      },
+      {
+        "var": "execution_constitution"
+      },
+      {
+        "var": "maintenance_constitution"
+      },
+      {
+        "var": "execution_laws_commonwealth"
+      },
+      {
+        "var": "maintenance_laws_commonwealth"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 262,
+    "sha256": "27b8f6962f28d723ac3db7523deb454eb96f47c0e59347ffc318993d28127f94"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

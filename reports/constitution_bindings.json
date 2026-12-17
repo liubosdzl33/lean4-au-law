@@ -1,0 +1,782 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/constitution/constitution-23.json",
+      "candidate_sha256": "41939c1516bd6bbbf525d4c982d76b734ef705905e30b7a48a078bbc726de348",
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "version_id": "C2013Q00005",
+      "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+      "provision_key": "v3:550da67e0772989e03b33d3d4aa70f702f6ce334f2cb85fbdcc72babdb96a485",
+      "reviewed_rule": "constitution_senate_tie_negative",
+      "reviewed_formula_sha256": "81b55a252c4f745be6eabe5f4bcce2bddc0f34049c0846ea2ec3f5e7a8d89602",
+      "assumptions": "Both outputs describe the negative result of a tied Senate vote.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/constitution/constitution-64.json",
+      "candidate_sha256": "2831d565e671f3719983bcc44187d679aa6a82c4f0d3115acc7646ef357a9983",
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "version_id": "C2013Q00005",
+      "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+      "provision_key": "v3:97120fda5403e6fb5452cef329ffa049b736e0531e5049e06be88134a8f9a155",
+      "reviewed_rule": "constitution_minister_nonmember_limit",
+      "reviewed_formula_sha256": "ebcada5ad3bda7fca7c160d7af404c807f78165a499124932cb6f7941459d4dd",
+      "assumptions": "The person is a minister. The candidate omits the first general election condition.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "after": false,
+            "nonmember": true,
+            "over": true
+          },
+          "candidate_inputs": {
+            "minister_not_parliament": true,
+            "served_more_than_three_months": true
+          },
+          "reviewed_inputs": {
+            "after_first_election": false,
+            "minister": true,
+            "not_in_either_house": true,
+            "exceeds_three_months": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/constitution/constitution-71.json",
+      "candidate_sha256": "8eacc4b9e5b465837c7ffc5d680e3572539802eeb501491f1c07364110924610",
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "version_id": "C2013Q00005",
+      "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+      "provision_key": "v3:6556864936d00cf679e458af03adbba2daac84655d62f6cb75e9ab9589d78545",
+      "reviewed_rule": "constitution_high_court_composition",
+      "reviewed_formula_sha256": "b44690e2b132cd6a261ba02c9fb917013146208000df75539cb612db91b6b5c3",
+      "assumptions": "Parliamentary prescription and actual composition are separate supplied facts.",
+      "assignments": 8,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "chief": false,
+            "others": false,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "parliament_prescribes_composition": true
+          },
+          "reviewed_inputs": {
+            "chief_justice": false,
+            "other_justices_at_least_two": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "chief": false,
+            "others": true,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "parliament_prescribes_composition": true
+          },
+          "reviewed_inputs": {
+            "chief_justice": false,
+            "other_justices_at_least_two": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "chief": true,
+            "others": false,
+            "prescribed": true
+          },
+          "candidate_inputs": {
+            "parliament_prescribes_composition": true
+          },
+          "reviewed_inputs": {
+            "chief_justice": true,
+            "other_justices_at_least_two": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "chief": true,
+            "others": true,
+            "prescribed": false
+          },
+          "candidate_inputs": {
+            "parliament_prescribes_composition": false
+          },
+          "reviewed_inputs": {
+            "chief_justice": true,
+            "other_justices_at_least_two": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/constitution/constitution-75.json",
+      "candidate_sha256": "32264a12ef33385812fd79cd11bb5d2016dd54c2d209db890b9ba850739eb304",
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "version_id": "C2013Q00005",
+      "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+      "provision_key": "v3:6ee5dc7e21ac9580a15eb5c0d8463ff25ad916c4701bc93e6e869b31fa1735df",
+      "reviewed_rule": "constitution_original_jurisdiction",
+      "reviewed_formula_sha256": "73c0017094a351c17524187c981c24ff99a91e59211c629454e4503570847a1e",
+      "assumptions": "Each category is supplied in its constitutional sense. The writ must be sought against a Commonwealth officer.",
+      "assignments": 64,
+      "differences": 39,
+      "counterexamples": [
+        {
+          "assignment": {
+            "commonwealth": false,
+            "foreign": false,
+            "interstate": false,
+            "officer": false,
+            "treaty": true,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_matters": true,
+            "consul_representatives": false,
+            "commonwealth_party": false,
+            "state_resident_disputes": false,
+            "mandamus_prohibition_injunction": false
+          },
+          "reviewed_inputs": {
+            "treaty": true,
+            "foreign_representative": false,
+            "commonwealth_party": false,
+            "interstate_dispute": false,
+            "constitutional_writ_officer": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "foreign": false,
+            "interstate": false,
+            "officer": false,
+            "treaty": true,
+            "writ": true
+          },
+          "candidate_inputs": {
+            "treaty_matters": true,
+            "consul_representatives": false,
+            "commonwealth_party": false,
+            "state_resident_disputes": false,
+            "mandamus_prohibition_injunction": true
+          },
+          "reviewed_inputs": {
+            "treaty": true,
+            "foreign_representative": false,
+            "commonwealth_party": false,
+            "interstate_dispute": false,
+            "constitutional_writ_officer": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "foreign": false,
+            "interstate": false,
+            "officer": true,
+            "treaty": false,
+            "writ": true
+          },
+          "candidate_inputs": {
+            "treaty_matters": false,
+            "consul_representatives": false,
+            "commonwealth_party": false,
+            "state_resident_disputes": false,
+            "mandamus_prohibition_injunction": true
+          },
+          "reviewed_inputs": {
+            "treaty": false,
+            "foreign_representative": false,
+            "commonwealth_party": false,
+            "interstate_dispute": false,
+            "constitutional_writ_officer": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "foreign": false,
+            "interstate": false,
+            "officer": true,
+            "treaty": true,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_matters": true,
+            "consul_representatives": false,
+            "commonwealth_party": false,
+            "state_resident_disputes": false,
+            "mandamus_prohibition_injunction": false
+          },
+          "reviewed_inputs": {
+            "treaty": true,
+            "foreign_representative": false,
+            "commonwealth_party": false,
+            "interstate_dispute": false,
+            "constitutional_writ_officer": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "foreign": false,
+            "interstate": false,
+            "officer": true,
+            "treaty": true,
+            "writ": true
+          },
+          "candidate_inputs": {
+            "treaty_matters": true,
+            "consul_representatives": false,
+            "commonwealth_party": false,
+            "state_resident_disputes": false,
+            "mandamus_prohibition_injunction": true
+          },
+          "reviewed_inputs": {
+            "treaty": true,
+            "foreign_representative": false,
+            "commonwealth_party": false,
+            "interstate_dispute": false,
+            "constitutional_writ_officer": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "foreign": false,
+            "interstate": true,
+            "officer": false,
+            "treaty": false,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_matters": false,
+            "consul_representatives": false,
+            "commonwealth_party": false,
+            "state_resident_disputes": true,
+            "mandamus_prohibition_injunction": false
+          },
+          "reviewed_inputs": {
+            "treaty": false,
+            "foreign_representative": false,
+            "commonwealth_party": false,
+            "interstate_dispute": true,
+            "constitutional_writ_officer": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "foreign": false,
+            "interstate": true,
+            "officer": false,
+            "treaty": true,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_matters": true,
+            "consul_representatives": false,
+            "commonwealth_party": false,
+            "state_resident_disputes": true,
+            "mandamus_prohibition_injunction": false
+          },
+          "reviewed_inputs": {
+            "treaty": true,
+            "foreign_representative": false,
+            "commonwealth_party": false,
+            "interstate_dispute": true,
+            "constitutional_writ_officer": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "foreign": false,
+            "interstate": true,
+            "officer": true,
+            "treaty": false,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_matters": false,
+            "consul_representatives": false,
+            "commonwealth_party": false,
+            "state_resident_disputes": true,
+            "mandamus_prohibition_injunction": false
+          },
+          "reviewed_inputs": {
+            "treaty": false,
+            "foreign_representative": false,
+            "commonwealth_party": false,
+            "interstate_dispute": true,
+            "constitutional_writ_officer": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "foreign": false,
+            "interstate": true,
+            "officer": true,
+            "treaty": true,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_matters": true,
+            "consul_representatives": false,
+            "commonwealth_party": false,
+            "state_resident_disputes": true,
+            "mandamus_prohibition_injunction": false
+          },
+          "reviewed_inputs": {
+            "treaty": true,
+            "foreign_representative": false,
+            "commonwealth_party": false,
+            "interstate_dispute": true,
+            "constitutional_writ_officer": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "foreign": true,
+            "interstate": false,
+            "officer": false,
+            "treaty": false,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_matters": false,
+            "consul_representatives": true,
+            "commonwealth_party": false,
+            "state_resident_disputes": false,
+            "mandamus_prohibition_injunction": false
+          },
+          "reviewed_inputs": {
+            "treaty": false,
+            "foreign_representative": true,
+            "commonwealth_party": false,
+            "interstate_dispute": false,
+            "constitutional_writ_officer": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "foreign": true,
+            "interstate": false,
+            "officer": false,
+            "treaty": false,
+            "writ": true
+          },
+          "candidate_inputs": {
+            "treaty_matters": false,
+            "consul_representatives": true,
+            "commonwealth_party": false,
+            "state_resident_disputes": false,
+            "mandamus_prohibition_injunction": true
+          },
+          "reviewed_inputs": {
+            "treaty": false,
+            "foreign_representative": true,
+            "commonwealth_party": false,
+            "interstate_dispute": false,
+            "constitutional_writ_officer": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "foreign": true,
+            "interstate": false,
+            "officer": false,
+            "treaty": true,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_matters": true,
+            "consul_representatives": true,
+            "commonwealth_party": false,
+            "state_resident_disputes": false,
+            "mandamus_prohibition_injunction": false
+          },
+          "reviewed_inputs": {
+            "treaty": true,
+            "foreign_representative": true,
+            "commonwealth_party": false,
+            "interstate_dispute": false,
+            "constitutional_writ_officer": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "foreign": true,
+            "interstate": false,
+            "officer": false,
+            "treaty": true,
+            "writ": true
+          },
+          "candidate_inputs": {
+            "treaty_matters": true,
+            "consul_representatives": true,
+            "commonwealth_party": false,
+            "state_resident_disputes": false,
+            "mandamus_prohibition_injunction": true
+          },
+          "reviewed_inputs": {
+            "treaty": true,
+            "foreign_representative": true,
+            "commonwealth_party": false,
+            "interstate_dispute": false,
+            "constitutional_writ_officer": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "foreign": true,
+            "interstate": false,
+            "officer": true,
+            "treaty": false,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_matters": false,
+            "consul_representatives": true,
+            "commonwealth_party": false,
+            "state_resident_disputes": false,
+            "mandamus_prohibition_injunction": false
+          },
+          "reviewed_inputs": {
+            "treaty": false,
+            "foreign_representative": true,
+            "commonwealth_party": false,
+            "interstate_dispute": false,
+            "constitutional_writ_officer": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "foreign": true,
+            "interstate": false,
+            "officer": true,
+            "treaty": false,
+            "writ": true
+          },
+          "candidate_inputs": {
+            "treaty_matters": false,
+            "consul_representatives": true,
+            "commonwealth_party": false,
+            "state_resident_disputes": false,
+            "mandamus_prohibition_injunction": true
+          },
+          "reviewed_inputs": {
+            "treaty": false,
+            "foreign_representative": true,
+            "commonwealth_party": false,
+            "interstate_dispute": false,
+            "constitutional_writ_officer": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "foreign": true,
+            "interstate": false,
+            "officer": true,
+            "treaty": true,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_matters": true,
+            "consul_representatives": true,
+            "commonwealth_party": false,
+            "state_resident_disputes": false,
+            "mandamus_prohibition_injunction": false
+          },
+          "reviewed_inputs": {
+            "treaty": true,
+            "foreign_representative": true,
+            "commonwealth_party": false,
+            "interstate_dispute": false,
+            "constitutional_writ_officer": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "foreign": true,
+            "interstate": false,
+            "officer": true,
+            "treaty": true,
+            "writ": true
+          },
+          "candidate_inputs": {
+            "treaty_matters": true,
+            "consul_representatives": true,
+            "commonwealth_party": false,
+            "state_resident_disputes": false,
+            "mandamus_prohibition_injunction": true
+          },
+          "reviewed_inputs": {
+            "treaty": true,
+            "foreign_representative": true,
+            "commonwealth_party": false,
+            "interstate_dispute": false,
+            "constitutional_writ_officer": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "foreign": true,
+            "interstate": true,
+            "officer": false,
+            "treaty": false,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_matters": false,
+            "consul_representatives": true,
+            "commonwealth_party": false,
+            "state_resident_disputes": true,
+            "mandamus_prohibition_injunction": false
+          },
+          "reviewed_inputs": {
+            "treaty": false,
+            "foreign_representative": true,
+            "commonwealth_party": false,
+            "interstate_dispute": true,
+            "constitutional_writ_officer": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "foreign": true,
+            "interstate": true,
+            "officer": false,
+            "treaty": true,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_matters": true,
+            "consul_representatives": true,
+            "commonwealth_party": false,
+            "state_resident_disputes": true,
+            "mandamus_prohibition_injunction": false
+          },
+          "reviewed_inputs": {
+            "treaty": true,
+            "foreign_representative": true,
+            "commonwealth_party": false,
+            "interstate_dispute": true,
+            "constitutional_writ_officer": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "commonwealth": false,
+            "foreign": true,
+            "interstate": true,
+            "officer": true,
+            "treaty": false,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_matters": false,
+            "consul_representatives": true,
+            "commonwealth_party": false,
+            "state_resident_disputes": true,
+            "mandamus_prohibition_injunction": false
+          },
+          "reviewed_inputs": {
+            "treaty": false,
+            "foreign_representative": true,
+            "commonwealth_party": false,
+            "interstate_dispute": true,
+            "constitutional_writ_officer": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/constitution/constitution-76.json",
+      "candidate_sha256": "c030a71418fd5e0f1cec34ec22e73c2334b4c4ac59447c5ca901d5b640b4729d",
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "version_id": "C2013Q00005",
+      "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+      "provision_key": "v3:2afa063cbdc35d7743dbbfe463789eac693d187c1ec0be5da69ddbd9e45d4ccc",
+      "reviewed_rule": "constitution_additional_jurisdiction",
+      "reviewed_formula_sha256": "09c70f837b31f08de5f8113f9c639213ebbbead71c25cba693b85dd4e671342d",
+      "assumptions": "Compare category eligibility only. Section 76 permits Parliament to confer jurisdiction; it does not itself confer it.",
+      "assignments": 16,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "admiralty": false,
+            "constitution": false,
+            "law": true,
+            "states": false
+          },
+          "candidate_inputs": {
+            "constitution_matter": false,
+            "parliament_law": true,
+            "admiralty_matter": false,
+            "state_law_subject": false
+          },
+          "reviewed_inputs": {
+            "constitution_or_interpretation": false,
+            "commonwealth_law": true,
+            "admiralty": false,
+            "same_subject_different_states": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "admiralty": false,
+            "constitution": true,
+            "law": false,
+            "states": false
+          },
+          "candidate_inputs": {
+            "constitution_matter": true,
+            "parliament_law": false,
+            "admiralty_matter": false,
+            "state_law_subject": false
+          },
+          "reviewed_inputs": {
+            "constitution_or_interpretation": true,
+            "commonwealth_law": false,
+            "admiralty": false,
+            "same_subject_different_states": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/constitution/constitution-80.json",
+      "candidate_sha256": "580554dccc4edba8d86dfe0070cbdeb80b38462922b24816bd42340ddc22b01a",
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "version_id": "C2013Q00005",
+      "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+      "provision_key": "v3:fec72fb14596ab828b41f5d37e95f787e9372c6ee4ef86aea6b72f889374e127",
+      "reviewed_rule": "constitution_jury",
+      "reviewed_formula_sha256": "742feee436e17a070541ffddcc859c2c2c424c34fc7f196ef437489baeceae10",
+      "assumptions": "The candidate includes actual jury trial as a condition. The reviewed rule identifies when a jury is required.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "indictment": true,
+            "jury": false,
+            "offence": true
+          },
+          "candidate_inputs": {
+            "offence_against_commonwealth_law": true,
+            "trial_on_indictment": true,
+            "trial_by_jury": false
+          },
+          "reviewed_inputs": {
+            "indictment": true,
+            "commonwealth_offence": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/constitution/constitution-109.json",
+      "candidate_sha256": "372f7d743b62c6fd45c1987fe185e11b46d39b7222e79d28d670432a5fd7e10f",
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "version_id": "C2013Q00005",
+      "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+      "provision_key": "v3:ccdb27c251f6d701c8b485d2ff3bdb257c3c6e20d57d3c97d83a383c76fcb708",
+      "reviewed_rule": "constitution_state_invalid_extent",
+      "reviewed_formula_sha256": "b8610c5b382c4cc4cd1218db118fad57cba4d35fd72c27ab615aacbb8ab3298a",
+      "assumptions": "Laws are validly made and inconsistency is a supplied legal finding. The effect is limited to the extent of inconsistency.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "1de45f46f69d2d844c1d64cf8545f551abd5e5924ced6fd1f763160eee5c2b7b"
+}

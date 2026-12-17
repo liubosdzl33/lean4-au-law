@@ -7,6 +7,7 @@
       "commonwealth-of-australia-constitution-act",
       "competition-and-consumer-regulations-2010",
       "competition-consumer-act-2010",
+      "corporations-regulations-2001",
       "crimes-act-1914",
       "criminal-code-act-1995",
       "defence-act-1903",
@@ -17,24 +18,23 @@
       "national-disability-insurance-scheme-act-2013",
       "national-health-act-1953",
       "ndis-supports-for-participants-rules-2013",
-      "social-security-act-1991",
       "taxation-administration-act-1953"
     ],
-    "pending_segments": 8460
+    "pending_segments": 8374
   },
   "secondary": {
     "source_keys": [
       "biosecurity-act-2015",
       "commonwealth-electoral-act-1918",
       "corporations-act-2001",
-      "corporations-regulations-2001",
       "fair-work-act-2009",
       "family-law-act-1975",
       "migration-act-1958",
-      "migration-regulations-1994"
+      "migration-regulations-1994",
+      "social-security-act-1991"
     ],
-    "pending_segments": 8466
+    "pending_segments": 8367
   },
   "limits": "First-pass pending segments only. Failures, retries and differing source complexity are excluded. Stop workers and transfer checkpoints before changing ownership.",
-  "estimate_sha256": "c013bda4d6a8ec1220ed765cf7146e8737a415af19f571b7303d407c7c76dc2f"
+  "estimate_sha256": "a723bd9ac3c2c9ca4e655974b23689e47016e682928f79edc83d7dae3f6a8655"
 }

@@ -1,0 +1,112 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "57",
+  "provision_key": "v3:b38e1a76a247d6dbb734f4498b275b1fa15a58bac99e0eb4fb1c3c5230aed351",
+  "provision_sha256": "20884f9d54b4cfc98b2660e7ed9be72b9e84b2e2987fa52c37cb739a6d8c73ee",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "57": {
+      "start": 0,
+      "end": 1996,
+      "sha256": "20884f9d54b4cfc98b2660e7ed9be72b9e84b2e2987fa52c37cb739a6d8c73ee"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_deadlock_dissolution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "house_passed",
+        "senate_first_rejected",
+        "interval_three_months",
+        "same_or_next_session",
+        "repassed",
+        "senate_again_rejected",
+        "outside_last_six_months"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "house_passed"
+          },
+          {
+            "var": "senate_first_rejected"
+          },
+          {
+            "var": "interval_three_months"
+          },
+          {
+            "var": "same_or_next_session"
+          },
+          {
+            "var": "repassed"
+          },
+          {
+            "var": "senate_again_rejected"
+          },
+          {
+            "var": "outside_last_six_months"
+          }
+        ]
+      },
+      "review_note": "Simultaneous dissolution may follow the specified repeated disagreement, outside the last six months of the House term. Rejection includes failure to pass and unagreed amendments.",
+      "passage_ids": [
+        "57"
+      ]
+    },
+    {
+      "id": "constitution_joint_sitting",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "dissolution_under_57",
+        "house_again_passed",
+        "senate_again_rejected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dissolution_under_57"
+          },
+          {
+            "var": "house_again_passed"
+          },
+          {
+            "var": "senate_again_rejected"
+          }
+        ]
+      },
+      "review_note": "After a qualifying dissolution and renewed disagreement the Governor-General may convene a joint sitting.",
+      "passage_ids": [
+        "57"
+      ]
+    },
+    {
+      "id": "constitution_joint_passage",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "joint_sitting",
+        "absolute_total_majority"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "joint_sitting"
+          },
+          {
+            "var": "absolute_total_majority"
+          }
+        ]
+      },
+      "review_note": "At a joint sitting a proposed law affirmed by an absolute majority of the total membership of both Houses is taken as passed, with amendments carried by the same majority.",
+      "passage_ids": [
+        "57"
+      ]
+    }
+  ]
+}

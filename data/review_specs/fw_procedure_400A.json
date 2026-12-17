@@ -1,0 +1,86 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "400A",
+  "provision_key": "v3:9a9aa4b88cb8d3c05d1019191520bdecfc3a2d3983ae7f1bce22aca15406565b",
+  "provision_sha256": "66f4d7a6169b6635659afb131fe726ec74da3a21612e616efee9217ce8f3638e",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "400A(1)": {
+      "start": 34,
+      "end": 399,
+      "sha256": "fd18f5d48b45ce7d2861c237e3c45ccd733c7cbeeed37a130fd65f4b07f6f83c"
+    },
+    "400A(2)": {
+      "start": 400,
+      "end": 539,
+      "sha256": "ac03e73288256fad30d73acf7e2f53de039aa9beec7d99e802e0f83928750c2c"
+    },
+    "400A(3)": {
+      "start": 540,
+      "end": 621,
+      "sha256": "2ca90768452ad03b217ec29678c25dbc938e64025ec80ffbe160fbc2611d3b54"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_up_party_costs",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "other_party_costs",
+        "fwc_satisfied_causation",
+        "unreasonable_connected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "other_party_costs"
+          },
+          {
+            "var": "fwc_satisfied_causation"
+          },
+          {
+            "var": "unreasonable_connected"
+          }
+        ]
+      },
+      "review_note": "The FWC may order party costs for costs caused by an unreasonable connected act or omission.",
+      "passage_ids": [
+        "400A(1)"
+      ]
+    },
+    {
+      "id": "fw_up_party_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "other_party_applied_402"
+      ],
+      "formula": {
+        "var": "other_party_applied_402"
+      },
+      "review_note": "An order requires an application by the other party in accordance with section 402.",
+      "passage_ids": [
+        "400A(2)"
+      ]
+    },
+    {
+      "id": "fw_up_party_611_preserved",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "section_611_power"
+      ],
+      "formula": {
+        "var": "section_611_power"
+      },
+      "review_note": "Section 400A does not limit section 611 costs power.",
+      "passage_ids": [
+        "400A(3)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "128",
+  "provision_key": "v3:0dffa6c2dfc8f9c2d12774a83cb4ac5a873e032ba0ea041e2e21bb62bfae27d6",
+  "provision_sha256": "4cd6b6cd24ac078a6b35d2e2d223e7704656c375c4796058002d0c2234da9119",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "128": {
+      "start": 0,
+      "end": 2630,
+      "sha256": "4cd6b6cd24ac078a6b35d2e2d223e7704656c375c4796058002d0c2234da9119"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_ordinary_passage",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "absolute_each_house"
+      ],
+      "formula": {
+        "var": "absolute_each_house"
+      },
+      "review_note": "The ordinary alteration route requires an absolute majority in each House.",
+      "passage_ids": [
+        "128"
+      ]
+    },
+    {
+      "id": "constitution_deadlock_submission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "first_absolute",
+        "other_rejects_or_disagrees",
+        "interval_three_months",
+        "same_or_next_session",
+        "second_absolute",
+        "other_again_rejects_or_disagrees"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "first_absolute"
+          },
+          {
+            "var": "other_rejects_or_disagrees"
+          },
+          {
+            "var": "interval_three_months"
+          },
+          {
+            "var": "same_or_next_session"
+          },
+          {
+            "var": "second_absolute"
+          },
+          {
+            "var": "other_again_rejects_or_disagrees"
+          }
+        ]
+      },
+      "review_note": "The alternative route permits submission by the Governor-General after the specified repeated disagreement.",
+      "passage_ids": [
+        "128"
+      ]
+    },
+    {
+      "id": "constitution_referendum_approval",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "majority_states_approve",
+        "majority_all_approve",
+        "affected_state_required",
+        "affected_state_approves"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "majority_states_approve"
+          },
+          {
+            "var": "majority_all_approve"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "affected_state_required"
+                }
+              },
+              {
+                "var": "affected_state_approves"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Approval requires majorities in a majority of States and nationally, plus approval in each State for which the final paragraph requires it.",
+      "passage_ids": [
+        "128"
+      ]
+    },
+    {
+      "id": "constitution_referendum_min_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 2,
+      "unit": "months",
+      "review_note": "The ordinary submission window begins two months after passage through both Houses.",
+      "passage_ids": [
+        "128"
+      ]
+    },
+    {
+      "id": "constitution_referendum_max_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 6,
+      "unit": "months",
+      "review_note": "The ordinary submission window ends six months after passage through both Houses.",
+      "passage_ids": [
+        "128"
+      ]
+    }
+  ]
+}

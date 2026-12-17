@@ -1,0 +1,83 @@
+{
+  "jobs": [
+    {
+      "name": "procedure-397-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:036cf9c53742a5fe952f8cc54e69003ae7aa30ad628f32a98b1129d8cc441d57",
+      "focus": "2",
+      "task": "Identify the conditions for a decision without a conference or hearing."
+    },
+    {
+      "name": "procedure-398-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:96103232ae22d0ea406caf7111f072281f1281fbf0abdcfab24a0370134e5da2",
+      "focus": "2",
+      "task": "Identify the conference privacy requirement."
+    },
+    {
+      "name": "procedure-399-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:9810488a1aa61e2765c6dfdb86b4b0e93ffe13d9d5d848be3176949904e4e7cf",
+      "focus": "1",
+      "task": "Identify the requirements for holding a hearing."
+    },
+    {
+      "name": "procedure-400-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:5e9b1c2a0729bfef563ecb1b35fe5f40731cb71cb8ea7f8aba170c5ab2729214",
+      "focus": "1",
+      "task": "Identify the public interest condition for permission to appeal."
+    },
+    {
+      "name": "procedure-400-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:5e9b1c2a0729bfef563ecb1b35fe5f40731cb71cb8ea7f8aba170c5ab2729214",
+      "focus": "2",
+      "task": "Identify the limit on appeals on questions of fact."
+    },
+    {
+      "name": "procedure-400a-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:9a9aa4b88cb8d3c05d1019191520bdecfc3a2d3983ae7f1bce22aca15406565b",
+      "focus": "1",
+      "task": "Identify the conditions for a party costs order."
+    },
+    {
+      "name": "procedure-401-1",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:a566ff1a6a9ecf27cb96f0c3849b8aaa17c4584d0ac7fa713b0b477bed065ba3",
+      "focus": "1",
+      "task": "Identify when the representative costs section applies."
+    },
+    {
+      "name": "procedure-401-1a",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:a566ff1a6a9ecf27cb96f0c3849b8aaa17c4584d0ac7fa713b0b477bed065ba3",
+      "focus": "1A",
+      "task": "Identify the grounds for a representative costs order."
+    },
+    {
+      "name": "procedure-402",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:bda10a64b1d225fb62c957e686ffa9fefd174e93687cb8539ea7385cc3191773",
+      "focus": "",
+      "task": "Identify the deadline for costs applications."
+    },
+    {
+      "name": "procedure-403-2",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:8fb71344ba9b8fc00379e7a855bdc591f6b3dcc0a3bf720e5a93d078f1ed6f69",
+      "focus": "2",
+      "task": "Identify the limits on scheduled costs."
+    },
+    {
+      "name": "procedure-405",
+      "source_key": "fair-work-act-2009",
+      "provision_key": "v3:257ec82cec99c244d46fbbbaec89a037a2bdc463f08676f24e4e428ff21bb451",
+      "focus": "",
+      "task": "Identify the prohibition on contravening an order."
+    }
+  ],
+  "skipped": [],
+  "limits": "Unreviewed source-bound drafts."
+}

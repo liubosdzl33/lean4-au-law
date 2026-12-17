@@ -1,0 +1,86 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "399",
+  "provision_key": "v3:9810488a1aa61e2765c6dfdb86b4b0e93ffe13d9d5d848be3176949904e4e7cf",
+  "provision_sha256": "852bb23d1ba8828264cf7b82b4c2ff4987bf923e12910d747e4f12338b733bfd",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "399(1)": {
+      "start": 13,
+      "end": 306,
+      "sha256": "e10b401ac17f2cd58fd636ca9c3eecf755d7c698dac71f1c49ae316ed49b6a5e"
+    },
+    "399(2)": {
+      "start": 307,
+      "end": 460,
+      "sha256": "dc4adab51ff75979ae759c316e982fa5384559c286a644b76cc19b08a382e7b0"
+    },
+    "399(3)": {
+      "start": 461,
+      "end": 624,
+      "sha256": "827d63a7ba19f7545ce5d9d850ff28a46d6537bcf4389006bf99dbdaf5bf18a8"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_up_hearing_gate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "appropriate",
+        "views_considered",
+        "efficiency_considered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appropriate"
+          },
+          {
+            "var": "views_considered"
+          },
+          {
+            "var": "efficiency_considered"
+          }
+        ]
+      },
+      "review_note": "A hearing requires an appropriateness finding after considering the parties\u2019 views and effective and efficient resolution.",
+      "passage_ids": [
+        "399(1)"
+      ]
+    },
+    {
+      "id": "fw_up_partial_hearing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "hearing_held"
+      ],
+      "formula": {
+        "var": "hearing_held"
+      },
+      "review_note": "The FWC may omit parts of a matter from a hearing it holds.",
+      "passage_ids": [
+        "399(2)"
+      ]
+    },
+    {
+      "id": "fw_up_hearing_timing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "matter_under_part"
+      ],
+      "formula": {
+        "var": "matter_under_part"
+      },
+      "review_note": "A hearing may be decided on at any time for a matter under this Part.",
+      "passage_ids": [
+        "399(3)"
+      ]
+    }
+  ]
+}

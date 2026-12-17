@@ -1,0 +1,229 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/constitution/constitution-23.json",
+      "reviewed_rule": "constitution_senate_tie_negative",
+      "variables": [
+        "equal"
+      ],
+      "candidate_bindings": {
+        "votes_equal": {
+          "var": "equal"
+        }
+      },
+      "reviewed_bindings": {
+        "votes_equal": {
+          "var": "equal"
+        }
+      },
+      "assumptions": "Both outputs describe the negative result of a tied Senate vote."
+    },
+    {
+      "candidate": "reports/candidates/constitution/constitution-64.json",
+      "reviewed_rule": "constitution_minister_nonmember_limit",
+      "variables": [
+        "after",
+        "nonmember",
+        "over"
+      ],
+      "candidate_bindings": {
+        "minister_not_parliament": {
+          "var": "nonmember"
+        },
+        "served_more_than_three_months": {
+          "var": "over"
+        }
+      },
+      "reviewed_bindings": {
+        "after_first_election": {
+          "var": "after"
+        },
+        "minister": true,
+        "not_in_either_house": {
+          "var": "nonmember"
+        },
+        "exceeds_three_months": {
+          "var": "over"
+        }
+      },
+      "assumptions": "The person is a minister. The candidate omits the first general election condition."
+    },
+    {
+      "candidate": "reports/candidates/constitution/constitution-71.json",
+      "reviewed_rule": "constitution_high_court_composition",
+      "variables": [
+        "chief",
+        "others",
+        "prescribed"
+      ],
+      "candidate_bindings": {
+        "parliament_prescribes_composition": {
+          "var": "prescribed"
+        }
+      },
+      "reviewed_bindings": {
+        "chief_justice": {
+          "var": "chief"
+        },
+        "other_justices_at_least_two": {
+          "var": "others"
+        }
+      },
+      "assumptions": "Parliamentary prescription and actual composition are separate supplied facts."
+    },
+    {
+      "candidate": "reports/candidates/constitution/constitution-75.json",
+      "reviewed_rule": "constitution_original_jurisdiction",
+      "variables": [
+        "commonwealth",
+        "foreign",
+        "interstate",
+        "officer",
+        "treaty",
+        "writ"
+      ],
+      "candidate_bindings": {
+        "treaty_matters": {
+          "var": "treaty"
+        },
+        "consul_representatives": {
+          "var": "foreign"
+        },
+        "commonwealth_party": {
+          "var": "commonwealth"
+        },
+        "state_resident_disputes": {
+          "var": "interstate"
+        },
+        "mandamus_prohibition_injunction": {
+          "var": "writ"
+        }
+      },
+      "reviewed_bindings": {
+        "treaty": {
+          "var": "treaty"
+        },
+        "foreign_representative": {
+          "var": "foreign"
+        },
+        "commonwealth_party": {
+          "var": "commonwealth"
+        },
+        "interstate_dispute": {
+          "var": "interstate"
+        },
+        "constitutional_writ_officer": {
+          "and": [
+            {
+              "var": "writ"
+            },
+            {
+              "var": "officer"
+            }
+          ]
+        }
+      },
+      "assumptions": "Each category is supplied in its constitutional sense. The writ must be sought against a Commonwealth officer."
+    },
+    {
+      "candidate": "reports/candidates/constitution/constitution-76.json",
+      "reviewed_rule": "constitution_additional_jurisdiction",
+      "variables": [
+        "admiralty",
+        "constitution",
+        "law",
+        "states"
+      ],
+      "candidate_bindings": {
+        "constitution_matter": {
+          "var": "constitution"
+        },
+        "parliament_law": {
+          "var": "law"
+        },
+        "admiralty_matter": {
+          "var": "admiralty"
+        },
+        "state_law_subject": {
+          "var": "states"
+        }
+      },
+      "reviewed_bindings": {
+        "constitution_or_interpretation": {
+          "var": "constitution"
+        },
+        "commonwealth_law": {
+          "var": "law"
+        },
+        "admiralty": {
+          "var": "admiralty"
+        },
+        "same_subject_different_states": {
+          "var": "states"
+        }
+      },
+      "assumptions": "Compare category eligibility only. Section 76 permits Parliament to confer jurisdiction; it does not itself confer it."
+    },
+    {
+      "candidate": "reports/candidates/constitution/constitution-80.json",
+      "reviewed_rule": "constitution_jury",
+      "variables": [
+        "indictment",
+        "jury",
+        "offence"
+      ],
+      "candidate_bindings": {
+        "offence_against_commonwealth_law": {
+          "var": "offence"
+        },
+        "trial_on_indictment": {
+          "var": "indictment"
+        },
+        "trial_by_jury": {
+          "var": "jury"
+        }
+      },
+      "reviewed_bindings": {
+        "indictment": {
+          "var": "indictment"
+        },
+        "commonwealth_offence": {
+          "var": "offence"
+        }
+      },
+      "assumptions": "The candidate includes actual jury trial as a condition. The reviewed rule identifies when a jury is required."
+    },
+    {
+      "candidate": "reports/candidates/constitution/constitution-109.json",
+      "reviewed_rule": "constitution_state_invalid_extent",
+      "variables": [
+        "commonwealth",
+        "inconsistent",
+        "state"
+      ],
+      "candidate_bindings": {
+        "state_law_exists": {
+          "var": "state"
+        },
+        "commonwealth_law_exists": {
+          "var": "commonwealth"
+        },
+        "state_law_conflicts_with_commonwealth": {
+          "var": "inconsistent"
+        }
+      },
+      "reviewed_bindings": {
+        "state_law": {
+          "var": "state"
+        },
+        "commonwealth_law": {
+          "var": "commonwealth"
+        },
+        "inconsistent": {
+          "var": "inconsistent"
+        }
+      },
+      "assumptions": "Laws are validly made and inconsistency is a supplied legal finding. The effect is limited to the extent of inconsistency."
+    }
+  ]
+}

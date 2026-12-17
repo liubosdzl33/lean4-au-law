@@ -1,0 +1,68 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "7",
+  "provision_key": "v3:5693b85207aec7f721cbcbdde5806aa1436f67b1cf3333c0c7e4ab47f2d0ee30",
+  "provision_sha256": "2fcdfd658511cf4c608e2dab17258642995ff23d14e9dfc5696e5d5a39cf8a75",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "7": {
+      "start": 0,
+      "end": 1017,
+      "sha256": "2fcdfd658511cf4c608e2dab17258642995ff23d14e9dfc5696e5d5a39cf8a75"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_senate_election",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "direct_choice_state_people"
+      ],
+      "formula": {
+        "var": "direct_choice_state_people"
+      },
+      "review_note": "Senators for each State are directly chosen by its people, subject to constitutional provisions.",
+      "passage_ids": [
+        "7"
+      ]
+    },
+    {
+      "id": "constitution_senate_numbers_change",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "original_states_equal",
+        "at_least_six_each"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "original_states_equal"
+          },
+          {
+            "var": "at_least_six_each"
+          }
+        ]
+      },
+      "review_note": "Changes in senator numbers must maintain equal representation of Original States and at least six for each.",
+      "passage_ids": [
+        "7"
+      ]
+    },
+    {
+      "id": "constitution_senator_term",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 6,
+      "unit": "years",
+      "review_note": "The stated term of senators is six years, subject to other constitutional provisions.",
+      "passage_ids": [
+        "7"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "401",
+  "provision_key": "v3:a566ff1a6a9ecf27cb96f0c3849b8aaa17c4584d0ac7fa713b0b477bed065ba3",
+  "provision_sha256": "bd8396a9b16cdf1de385658b1a9dede507f4b064b395b1e0542f96216f85e96d",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "401(1)": {
+      "start": 49,
+      "end": 422,
+      "sha256": "c8ef8eb0584347cd22f646b859ad9a297434eeaf7cbe3aa4bd3b9fafe974c32a"
+    },
+    "401(1A)": {
+      "start": 423,
+      "end": 961,
+      "sha256": "63dee625997c0da1caa775b604645ed49f8d854c17d3b99639d95a5fe2ca2c2e"
+    },
+    "401(2)": {
+      "start": 962,
+      "end": 1099,
+      "sha256": "423ce12f789927a865aa33270edda7d7592349396200c8b91979853e3a644834"
+    },
+    "401(3)": {
+      "start": 1100,
+      "end": 1181,
+      "sha256": "2ca90768452ad03b217ec29678c25dbc938e64025ec80ffbe160fbc2611d3b54"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_up_representative_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "application_394",
+        "party_engaged_representative",
+        "permission_required_596"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "application_394"
+          },
+          {
+            "var": "party_engaged_representative"
+          },
+          {
+            "var": "permission_required_596"
+          }
+        ]
+      },
+      "review_note": "The section applies to an unfair dismissal application where a party engages a lawyer or paid agent and section 596 permission is required.",
+      "passage_ids": [
+        "401(1)"
+      ]
+    },
+    {
+      "id": "fw_up_representative_ground",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "fwc_satisfied_causation",
+        "encouraged",
+        "no_prospect_apparent",
+        "unreasonable_connected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fwc_satisfied_causation"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "encouraged"
+                  },
+                  {
+                    "var": "no_prospect_apparent"
+                  }
+                ]
+              },
+              {
+                "var": "unreasonable_connected"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The representative must have caused the other party\u2019s costs through encouragement with apparent lack of reasonable prospects or unreasonable connected conduct.",
+      "passage_ids": [
+        "401(1A)"
+      ]
+    },
+    {
+      "id": "fw_up_representative_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "other_party_applied_402"
+      ],
+      "formula": {
+        "var": "other_party_applied_402"
+      },
+      "review_note": "An order requires an application by the other party in accordance with section 402.",
+      "passage_ids": [
+        "401(2)"
+      ]
+    },
+    {
+      "id": "fw_up_representative_611_preserved",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "section_611_power"
+      ],
+      "formula": {
+        "var": "section_611_power"
+      },
+      "review_note": "Section 401 does not limit section 611 costs power.",
+      "passage_ids": [
+        "401(3)"
+      ]
+    }
+  ]
+}

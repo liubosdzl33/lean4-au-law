@@ -1,0 +1,53 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "6",
+  "provision_key": "v3:6773007cd88f04a9c833f9993ed04320e818a3bb6592a2bbad98cc65b32e56aa",
+  "provision_sha256": "1ea6478f0c59d7eb3f13b97081b9ea7c78694711739f31d0d347bf978fcfdce3",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "6": {
+      "start": 0,
+      "end": 247,
+      "sha256": "1ea6478f0c59d7eb3f13b97081b9ea7c78694711739f31d0d347bf978fcfdce3"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_session_interval",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 12,
+      "unit": "months",
+      "review_note": "Twelve months must not intervene between the last sitting of one session and first sitting of the next.",
+      "passage_ids": [
+        "6"
+      ]
+    },
+    {
+      "id": "constitution_annual_session",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "session_each_year",
+        "interval_compliant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "session_each_year"
+          },
+          {
+            "var": "interval_compliant"
+          }
+        ]
+      },
+      "review_note": "Section 6 requires at least an annual session and no intervening twelve months.",
+      "passage_ids": [
+        "6"
+      ]
+    }
+  ]
+}

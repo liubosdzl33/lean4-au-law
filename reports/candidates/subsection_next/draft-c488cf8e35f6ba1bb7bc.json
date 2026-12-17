@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:33:18.261242+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "1",
+  "provision_key": "v3:bd3d44aacf1bdacc12f075b0095887f24cc146a92cc0e8cee93caa48c3cc9285",
+  "locator": "Part 1 — Preliminary / section 1 Short title",
+  "extractor_version": 5,
+  "provision_sha256": "489c3af94e8afa6d0b14842e2c49611140bd6794affccfbc0d04347a7415cbfb",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 63,
+    "sha256": "489c3af94e8afa6d0b14842e2c49611140bd6794affccfbc0d04347a7415cbfb"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_c488cf8e35f6ba1bb7bc.",
+  "usage": {
+    "elapsed_ms": 2033.68,
+    "prompt_sha256": "a2e63e61ee3766d12c82940a8cc537751453473522db590f3a6df97031f18807",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 318,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 147,
+    "load_duration_ns": 130598315
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2033.68,
+        "prompt_sha256": "a2e63e61ee3766d12c82940a8cc537751453473522db590f3a6df97031f18807",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 318,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 147,
+        "load_duration_ns": 130598315
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_c488cf8e35f6ba1bb7bc",
+    "meaning": "the act is cited with the short title 'migration act 1958'",
+    "inputs": [
+      "short_title_cited"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "short_title_cited",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the legal effect of the citation",
+      "does not model the act's full title or other sections",
+      "does not model the implications of the citation in other legislation"
+    ]
+  },
+  "formula": {
+    "var": "short_title_cited"
+  },
+  "evidence_span": {
+    "start": 14,
+    "end": 63,
+    "sha256": "0d6fd89da80cbbdcf0f0d73d3edd2479883a07130683ec3312bd283298a2e2e6"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

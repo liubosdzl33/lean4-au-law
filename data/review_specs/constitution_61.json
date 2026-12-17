@@ -1,0 +1,49 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "61",
+  "provision_key": "v3:dc96b1ec2412f4d81dadfd8e197fd92895d78e257aee600a6e735f5bd97ec1c6",
+  "provision_sha256": "27b8f6962f28d723ac3db7523deb454eb96f47c0e59347ffc318993d28127f94",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "61": {
+      "start": 0,
+      "end": 262,
+      "sha256": "27b8f6962f28d723ac3db7523deb454eb96f47c0e59347ffc318993d28127f94"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_executive_exercise",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "governor_general_representative"
+      ],
+      "formula": {
+        "var": "governor_general_representative"
+      },
+      "review_note": "Executive power is vested in the Crown and exercisable by the Governor-General as representative.",
+      "passage_ids": [
+        "61"
+      ]
+    },
+    {
+      "id": "constitution_executive_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "execution_constitution_or_laws"
+      ],
+      "formula": {
+        "var": "execution_constitution_or_laws"
+      },
+      "review_note": "Section 61 extends executive power to execution and maintenance of the Constitution and Commonwealth laws.",
+      "passage_ids": [
+        "61"
+      ]
+    }
+  ]
+}

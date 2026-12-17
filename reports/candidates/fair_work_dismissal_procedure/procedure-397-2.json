@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:20:22.979117+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "397",
+  "provision_key": "v3:036cf9c53742a5fe952f8cc54e69003ae7aa30ad628f32a98b1129d8cc441d57",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 397 Matters involving contested facts",
+  "extractor_version": 5,
+  "provision_sha256": "84f903a415d007984b57778aa2b655907b3f827ab25306ff1a0180de2bf63735",
+  "focus": "2",
+  "focus_span": {
+    "start": 234,
+    "end": 631,
+    "sha256": "20f3c7828be44451e6cd2a3636a17548ba8e6f063bd1989c7b9ee049fcc94eb5"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the conditions for a decision without a conference or hearing.",
+  "usage": {
+    "elapsed_ms": 1832.85,
+    "prompt_sha256": "527a5e5e025a4ee79a8130597f90bdcbe9e1b7fa7b27686823d7cec7c414ecb1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 398,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 163,
+    "load_duration_ns": 137452574
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1832.85,
+        "prompt_sha256": "527a5e5e025a4ee79a8130597f90bdcbe9e1b7fa7b27686823d7cec7c414ecb1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 398,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 163,
+        "load_duration_ns": 137452574
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "decision_without_conference_hearing",
+    "meaning": "true means the FWC may make a decision without a conference or hearing",
+    "inputs": [
+      "notice_given",
+      "parties_consent"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "parties_consent",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the FWC must still determine the matter can be adequately resolved without the parties",
+      "the FWC's discretion is not explicitly modeled",
+      "the legal standard for 'adequately determined' is not quantified"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "parties_consent"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 234,
+    "end": 631,
+    "sha256": "20f3c7828be44451e6cd2a3636a17548ba8e6f063bd1989c7b9ee049fcc94eb5"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

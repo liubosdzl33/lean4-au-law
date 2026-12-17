@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:20:30.838843+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "398",
+  "provision_key": "v3:96103232ae22d0ea406caf7111f072281f1281fbf0abdcfab24a0370134e5da2",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 398 Conferences",
+  "extractor_version": 5,
+  "provision_sha256": "285eeef898c6003d3495f2236673a679c11f2638c6289ffd3013113dbd2f0cff",
+  "focus": "2",
+  "focus_span": {
+    "start": 149,
+    "end": 228,
+    "sha256": "1a4b5d34dc606ff833d34b94d5ac323d1c4b8f799aa8719c6888b9cbcd07faa2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the conference privacy requirement.",
+  "usage": {
+    "elapsed_ms": 1103.93,
+    "prompt_sha256": "14acc356a0293d024a3f7b223d1fcf908998d7c82650515cabf4df96299515f4",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 460,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 99,
+    "load_duration_ns": 137607151
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1350.76,
+        "prompt_sha256": "4a356589a75b5db57fa1eb46415ecf87150a6f02a3e20fe88513a862dfec29be",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 320,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 118,
+        "load_duration_ns": 140611139
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1103.93,
+        "prompt_sha256": "14acc356a0293d024a3f7b223d1fcf908998d7c82650515cabf4df96299515f4",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 460,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 99,
+        "load_duration_ns": 137607151
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "conference_privacy_requirement",
+    "meaning": "the conference must be conducted in private",
+    "inputs": [
+      "federal_worker_commission_conference"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "federal_worker_commission_conference",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the requirement does not specify conditions under which privacy may be waived",
+      "the requirement does not address the definition of 'private' in this context"
+    ]
+  },
+  "formula": {
+    "var": "federal_worker_commission_conference"
+  },
+  "evidence_span": {
+    "start": 149,
+    "end": 227,
+    "sha256": "d7a6725defaf16b34606ac061ab1a2430f7ababaab56677875ddb78adb5baad1"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

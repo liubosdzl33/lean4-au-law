@@ -1,0 +1,42 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "404",
+  "provision_key": "v3:92a2ede5a8bef01ba3fd4eb1712d1bf5e3db0d39fb7299adf31123aa9adfa41a",
+  "provision_sha256": "5ac223d8a54933157a5f28e35298d94118fe0da9a53310c5eb7c364b6fb125f6",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "404": {
+      "start": 0,
+      "end": 159,
+      "sha256": "5ac223d8a54933157a5f28e35298d94118fe0da9a53310c5eb7c364b6fb125f6"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_up_security_rule",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "matter_under_part",
+        "procedural_rule_provides"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "matter_under_part"
+          },
+          {
+            "var": "procedural_rule_provides"
+          }
+        ]
+      },
+      "review_note": "Procedural rules may provide for security for costs in matters arising under this Part.",
+      "passage_ids": [
+        "404"
+      ]
+    }
+  ]
+}

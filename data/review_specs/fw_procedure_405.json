@@ -1,0 +1,46 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "405",
+  "provision_key": "v3:257ec82cec99c244d46fbbbaec89a037a2bdc463f08676f24e4e428ff21bb451",
+  "provision_sha256": "552ede194bb9d5102c57607ecf62bb6dd31b8ede4f882d971775e9b8484c2748",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "405": {
+      "start": 0,
+      "end": 195,
+      "sha256": "552ede194bb9d5102c57607ecf62bb6dd31b8ede4f882d971775e9b8484c2748"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_up_order_breach",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "order_under_part",
+        "person_bound",
+        "contravenes_term"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "order_under_part"
+          },
+          {
+            "var": "person_bound"
+          },
+          {
+            "var": "contravenes_term"
+          }
+        ]
+      },
+      "review_note": "A person subject to an order under this Part must not contravene a term. This is a civil remedy provision.",
+      "passage_ids": [
+        "405"
+      ]
+    }
+  ]
+}

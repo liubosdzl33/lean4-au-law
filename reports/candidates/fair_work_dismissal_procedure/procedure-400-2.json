@@ -1,0 +1,93 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:20:50.776868+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "400",
+  "provision_key": "v3:5e9b1c2a0729bfef563ecb1b35fe5f40731cb71cb8ea7f8aba170c5ab2729214",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 400 Appeal rights",
+  "extractor_version": 5,
+  "provision_sha256": "47896e955613c54763fa17f08161ec7900de18e650b214f4b3052cffd7c2c757",
+  "focus": "2",
+  "focus_span": {
+    "start": 210,
+    "end": 476,
+    "sha256": "3e26d6890b1ee9a11cff3f77d5b1464ad9a79efd707823f404eb9a3e466ec7fb"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the limit on appeals on questions of fact.",
+  "usage": {
+    "elapsed_ms": 1231.11,
+    "prompt_sha256": "8877f0ae7e3b03376e9ea9461a2fd1d1cb2f8417efb305220f78bcb1733941d3",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 365,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 105,
+    "load_duration_ns": 130795348
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1231.11,
+        "prompt_sha256": "8877f0ae7e3b03376e9ea9461a2fd1d1cb2f8417efb305220f78bcb1733941d3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 365,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 105,
+        "load_duration_ns": 130795348
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "appeal_on_fact",
+    "meaning": "true means the appeal is on a question of fact and involves a significant error of fact",
+    "inputs": [
+      "appeal_on_fact",
+      "significant_error_fact"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "appeal_on_fact",
+          "value": true
+        },
+        {
+          "input": "significant_error_fact",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the scope of 'matter arising under this Part'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "appeal_on_fact"
+      },
+      {
+        "var": "significant_error_fact"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 210,
+    "end": 476,
+    "sha256": "3e26d6890b1ee9a11cff3f77d5b1464ad9a79efd707823f404eb9a3e466ec7fb"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

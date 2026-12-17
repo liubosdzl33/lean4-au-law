@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:21:20.942011+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "402",
+  "provision_key": "v3:bda10a64b1d225fb62c957e686ffa9fefd174e93687cb8539ea7385cc3191773",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 402 Applications for costs orders",
+  "extractor_version": 5,
+  "provision_sha256": "5f26e02cd569409ba501fb79f53906a0f915b7a0f73fff4a0c08dbc09af2e2ed",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 283,
+    "sha256": "5f26e02cd569409ba501fb79f53906a0f915b7a0f73fff4a0c08dbc09af2e2ed"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the deadline for costs applications.",
+  "usage": {
+    "elapsed_ms": 2109.54,
+    "prompt_sha256": "10ab60a74fbeb816b5fcba050fe67294bd4374ffed09bc06ae3ebc774fe83af2",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 388,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 171,
+    "load_duration_ns": 130777026
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2109.54,
+        "prompt_sha256": "10ab60a74fbeb816b5fcba050fe67294bd4374ffed09bc06ae3ebc774fe83af2",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 388,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 171,
+        "load_duration_ns": 130777026
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "costs_application_deadline",
+    "meaning": "true means the application for costs order is made within 14 days after the FWC determines the matter or the matter is discontinued.",
+    "inputs": [
+      "fwdetermines_matter",
+      "matter_discontinued"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "fwdetermines_matter",
+          "value": true
+        },
+        {
+          "input": "matter_discontinued",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3, L4",
+    "limitations": [
+      "does not model the exact date of the deadline",
+      "does not model the method of service or notice of application",
+      "does not model the consequences of missing the deadline"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "fwdetermines_matter"
+      },
+      {
+        "var": "matter_discontinued"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 34,
+    "end": 283,
+    "sha256": "73373b07d4f752b50c74cf4a6be38d4395e758f23ca3ffdc554f4ea3aaced524"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

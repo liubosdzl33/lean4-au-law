@@ -1,0 +1,261 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/fair_work_dismissal_procedure_checkpoint.json",
+      "sha256": "604c3b40ba909b50cc097f45c244d2ef140a1b854ba91d4d4da12c365aa2ed40",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "procedure-397-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1832.85,
+                "prompt_sha256": "527a5e5e025a4ee79a8130597f90bdcbe9e1b7fa7b27686823d7cec7c414ecb1",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 398,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 163,
+                "load_duration_ns": 137452574
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "procedure-398-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1350.76,
+                "prompt_sha256": "4a356589a75b5db57fa1eb46415ecf87150a6f02a3e20fe88513a862dfec29be",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 320,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 118,
+                "load_duration_ns": 140611139
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1103.93,
+                "prompt_sha256": "14acc356a0293d024a3f7b223d1fcf908998d7c82650515cabf4df96299515f4",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 460,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 99,
+                "load_duration_ns": 137607151
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "procedure-399-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2306.89,
+                "prompt_sha256": "65d76cb4b2cc6ca302a2a0d0581ffa55c765f7e2d70a389e8930038b6f20cd5c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 374,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 190,
+                "load_duration_ns": 129129547
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "procedure-400-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1468.15,
+                "prompt_sha256": "44b73a5592fcc1a0275fb952e3b01a5b6d2bda324a5aad576a646efca34850bd",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 350,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 131,
+                "load_duration_ns": 131557732
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "procedure-400-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1231.11,
+                "prompt_sha256": "8877f0ae7e3b03376e9ea9461a2fd1d1cb2f8417efb305220f78bcb1733941d3",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 365,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 105,
+                "load_duration_ns": 130795348
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "procedure-400a-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2499.89,
+                "prompt_sha256": "2e1c4ff2ab53cc67b0a20f3a17f81fd94053a302a19fdd73a9ccd1077aa3056c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 380,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 188,
+                "load_duration_ns": 132822564
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "procedure-401-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1965.31,
+                "prompt_sha256": "388816ce5abfd704a78623e67f4d70a9ad250d6836a4069bdc25b212a7146cab",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 405,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 187,
+                "load_duration_ns": 137808311
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "procedure-401-1a",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2172.76,
+                "prompt_sha256": "b6fe9252fdf991a614f36cb79fbf5bce562ac3d0497786960b8b98317813585f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 418,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 206,
+                "load_duration_ns": 130843995
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "procedure-402",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2109.54,
+                "prompt_sha256": "10ab60a74fbeb816b5fcba050fe67294bd4374ffed09bc06ae3ebc774fe83af2",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 388,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 171,
+                "load_duration_ns": 130777026
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "procedure-403-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1875.82,
+                "prompt_sha256": "b947326f692929a2a61d636bd1aa5547501f746499b44ea235aeb2873f6abb15",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 424,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 178,
+                "load_duration_ns": 131403989
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "procedure-405",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1613.16,
+                "prompt_sha256": "f0b79a1aad48e1c4a2aa59409359f73421c89e9a99da7d465e2546dd069f7966",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 365,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 132,
+                "load_duration_ns": 129577648
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2267.94,
+                "prompt_sha256": "52c679255907190a05d57be01ef2c0f5b7b139de621a5840b2b28d9fd1b0d67d",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 522,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 112,
+                "load_duration_ns": 130539972
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 13,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 5169,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 1980,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 23798.11,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

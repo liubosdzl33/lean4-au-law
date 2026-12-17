@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:26:29.138068+00:00",
+  "source": {
+    "key": "commonwealth-of-australia-constitution-act",
+    "title": "Commonwealth of Australia Constitution Act",
+    "version_id": "C2013Q00005",
+    "url": "https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub",
+    "sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b"
+  },
+  "provision": "23",
+  "provision_key": "v3:550da67e0772989e03b33d3d4aa70f702f6ce334f2cb85fbdcc72babdb96a485",
+  "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 23 Voting in Senate.",
+  "extractor_version": 5,
+  "provision_sha256": "99dd715c9cb23d253ae517ec02ad09c1684add947f132f832850d5969f794bc9",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 261,
+    "sha256": "99dd715c9cb23d253ae517ec02ad09c1684add947f132f832850d5969f794bc9"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the rule for equal votes in the Senate.",
+  "usage": {
+    "elapsed_ms": 1485.08,
+    "prompt_sha256": "cb9b321390dd4913497940c201863e36e5b44e38153fc4fdbe7441a09e4a0e09",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 336,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 128,
+    "load_duration_ns": 132604017
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1485.08,
+        "prompt_sha256": "cb9b321390dd4913497940c201863e36e5b44e38153fc4fdbe7441a09e4a0e09",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 336,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 128,
+        "load_duration_ns": 132604017
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "equal_votes_pass_negative",
+    "meaning": "true means the question passes in the negative when votes are equal",
+    "inputs": [
+      "votes_equal"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "votes_equal",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the process of determining votes are equal",
+      "does not model the role of the President in casting a vote",
+      "does not model the conditions under which votes are determined to be equal"
+    ]
+  },
+  "formula": {
+    "var": "votes_equal"
+  },
+  "evidence_span": {
+    "start": 22,
+    "end": 261,
+    "sha256": "d152e2f744aad25df5eac6c0a2103213a1725954ddbaa1387b90920243901f01"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

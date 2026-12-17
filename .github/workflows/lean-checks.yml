@@ -207,3 +207,12 @@ jobs:
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/fair_work_dismissal.json --output reports/fair_work_dismissal_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/fair_work_dismissal_checkpoint.json,reports/candidates/fair_work_dismissal --output reports/fair_work_dismissal_usage.json --check
           for candidate in reports/candidates/fair_work_dismissal/*.lean; do lake env lean "$candidate"; done
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/fair_work_dismissal_procedure.json --output reports/fair_work_dismissal_procedure_bindings.json --check
+          python3 tools/audit_draft_usage.py --batch reports/fair_work_dismissal_procedure_checkpoint.json,reports/candidates/fair_work_dismissal_procedure --output reports/fair_work_dismissal_procedure_usage.json --check
+          for candidate in reports/candidates/fair_work_dismissal_procedure/*.lean; do lake env lean "$candidate"; done
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/constitution.json --output reports/constitution_bindings.json --check
+          python3 tools/audit_draft_usage.py --batch reports/constitution_checkpoint.json,reports/candidates/constitution --output reports/constitution_usage.json --check
+          for candidate in reports/candidates/constitution/*.lean; do lake env lean "$candidate"; done
+          python3 tools/check_subsection_queue.py
+          python3 tools/audit_draft_usage.py --batch reports/subsection_next_checkpoint.json,reports/candidates/subsection_next --output reports/subsection_next_usage.json --check
+          for candidate in reports/candidates/subsection_next/*.lean; do lake env lean "$candidate"; done

@@ -1,0 +1,72 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "400",
+  "provision_key": "v3:5e9b1c2a0729bfef563ecb1b35fe5f40731cb71cb8ea7f8aba170c5ab2729214",
+  "provision_sha256": "47896e955613c54763fa17f08161ec7900de18e650b214f4b3052cffd7c2c757",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "400(1)": {
+      "start": 18,
+      "end": 209,
+      "sha256": "47e7f9fee659a596407c89b394e4182b752a3a215c53f5b4a93d398f7728632d"
+    },
+    "400(2)": {
+      "start": 210,
+      "end": 476,
+      "sha256": "3e26d6890b1ee9a11cff3f77d5b1464ad9a79efd707823f404eb9a3e466ec7fb"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_up_appeal_permission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "decision_under_part",
+        "public_interest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "decision_under_part"
+          },
+          {
+            "var": "public_interest"
+          }
+        ]
+      },
+      "review_note": "Permission to appeal under this Part requires the FWC to consider it in the public interest.",
+      "passage_ids": [
+        "400(1)"
+      ]
+    },
+    {
+      "id": "fw_up_fact_appeal_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "question_of_fact",
+        "significant_error"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "question_of_fact"
+          },
+          {
+            "not": {
+              "var": "significant_error"
+            }
+          }
+        ]
+      },
+      "review_note": "An appeal on a question of fact is limited to significant error of fact.",
+      "passage_ids": [
+        "400(2)"
+      ]
+    }
+  ]
+}

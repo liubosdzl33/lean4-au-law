@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:34:20.429241+00:00",
+  "source": {
+    "key": "banking-act-1959",
+    "title": "Banking Act 1959",
+    "version_id": "C2026C00104",
+    "url": "https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub",
+    "sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b"
+  },
+  "provision": "1",
+  "provision_key": "v3:f2a0580de182e65a3a8e3b53f625d8e24c1b0ea7a3d7c14c68b7708aa838cbfe",
+  "locator": "Part I — Preliminary / section 1 Short title",
+  "extractor_version": 5,
+  "provision_sha256": "9f28daea3e2a840c6a6dc31f95e7fcb06c23b5afe3fa8e471c2521b643d667f7",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 61,
+    "sha256": "9f28daea3e2a840c6a6dc31f95e7fcb06c23b5afe3fa8e471c2521b643d667f7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_ed60f248908f38ead8e6.",
+  "usage": {
+    "elapsed_ms": 1547.84,
+    "prompt_sha256": "b1c890571aeb239d3e48ed257401f987dbc5b5078e2c2d2a615e4754d3843d60",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 318,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 145,
+    "load_duration_ns": 139763411
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1547.84,
+        "prompt_sha256": "b1c890571aeb239d3e48ed257401f987dbc5b5078e2c2d2a615e4754d3843d60",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 318,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 145,
+        "load_duration_ns": 139763411
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_ed60f248908f38ead8e6",
+    "meaning": "the act is cited as the banking act 1959",
+    "inputs": [
+      "short_title_stated"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "short_title_stated",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the legal effect of the citation",
+      "does not model the act's provisions or application",
+      "does not model the relationship to other legislation"
+    ]
+  },
+  "formula": {
+    "var": "short_title_stated"
+  },
+  "evidence_span": {
+    "start": 14,
+    "end": 61,
+    "sha256": "b33db7fb3643cc9551b4214feb7ffe6725fb1a005f94b0caea1bb366bea76e0e"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

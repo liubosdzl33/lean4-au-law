@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:26:44.548257+00:00",
+  "source": {
+    "key": "commonwealth-of-australia-constitution-act",
+    "title": "Commonwealth of Australia Constitution Act",
+    "version_id": "C2013Q00005",
+    "url": "https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub",
+    "sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b"
+  },
+  "provision": "64",
+  "provision_key": "v3:97120fda5403e6fb5452cef329ffa049b736e0531e5049e06be88134a8f9a155",
+  "locator": "Chapter II. — The Executive Government. / section 64 Ministers of State.",
+  "extractor_version": 5,
+  "provision_sha256": "92590639815112030e17e7ab4a2871c161af414c1328fd0c6a68c311ed0b430d",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 597,
+    "sha256": "92590639815112030e17e7ab4a2871c161af414c1328fd0c6a68c311ed0b430d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the limit for ministers who are not members of Parliament.",
+  "usage": {
+    "elapsed_ms": 2013.16,
+    "prompt_sha256": "21a907157586809802e46a7119ee873b9d101cd1ebf72ce0325ad01c7168d734",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 395,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 176,
+    "load_duration_ns": 129836573
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2013.16,
+        "prompt_sha256": "21a907157586809802e46a7119ee873b9d101cd1ebf72ce0325ad01c7168d734",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 395,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 176,
+        "load_duration_ns": 129836573
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "minister_not_parliament_limit",
+    "meaning": "true means the minister is not a member of Parliament and has served more than three months",
+    "inputs": [
+      "minister_not_parliament",
+      "served_more_than_three_months"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "minister_not_parliament",
+          "value": true
+        },
+        {
+          "input": "served_more_than_three_months",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5",
+    "limitations": [
+      "does not model the exception for becoming a senator or member of the House of Representatives after three months",
+      "does not model the condition of being a 'Minister of State' explicitly",
+      "does not model the 'first general election' condition"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "minister_not_parliament"
+      },
+      {
+        "var": "served_more_than_three_months"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 409,
+    "end": 597,
+    "sha256": "29a1357f4d7cbc1c90b988d943cca88ea3c7904210f0df9fd874fe6ce162d0ca"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,241 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/fair_work_dismissal_procedure/procedure-397-2.json",
+      "reviewed_rule": "fw_up_paper_decision",
+      "variables": [
+        "adequate",
+        "consent",
+        "notice"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "parties_consent": {
+          "var": "consent"
+        }
+      },
+      "reviewed_bindings": {
+        "adequate_without_parties": {
+          "var": "adequate"
+        },
+        "parties_consent": {
+          "var": "consent"
+        }
+      },
+      "assumptions": "Notice and adequacy are independent. The candidate substitutes notice for adequacy."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal_procedure/procedure-398-2.json",
+      "reviewed_rule": "fw_up_conference_private",
+      "variables": [
+        "conference"
+      ],
+      "candidate_bindings": {
+        "federal_worker_commission_conference": {
+          "var": "conference"
+        }
+      },
+      "reviewed_bindings": {
+        "conference_under_part": {
+          "var": "conference"
+        }
+      },
+      "assumptions": "The conference is in a matter under this Part. Both outputs represent the privacy obligation."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal_procedure/procedure-399-1.json",
+      "reviewed_rule": "fw_up_hearing_gate",
+      "variables": [
+        "appropriate",
+        "efficient",
+        "notice",
+        "views"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "parties_views_considered": {
+          "var": "views"
+        },
+        "hearing_effective_efficient": {
+          "var": "efficient"
+        }
+      },
+      "reviewed_bindings": {
+        "appropriate": {
+          "var": "appropriate"
+        },
+        "views_considered": {
+          "var": "views"
+        },
+        "efficiency_considered": {
+          "var": "efficient"
+        }
+      },
+      "assumptions": "Efficiency is a finding considered by the FWC. The candidate adds notice and omits appropriateness."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal_procedure/procedure-400-1.json",
+      "reviewed_rule": "fw_up_appeal_permission",
+      "variables": [
+        "public",
+        "rights"
+      ],
+      "candidate_bindings": {
+        "appeal_rights_exist": {
+          "var": "rights"
+        }
+      },
+      "reviewed_bindings": {
+        "decision_under_part": true,
+        "public_interest": {
+          "var": "public"
+        }
+      },
+      "assumptions": "The decision is under this Part. The candidate\u2019s general appeal-rights flag is independent of the public-interest finding."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal_procedure/procedure-400a-1.json",
+      "reviewed_rule": "fw_up_party_costs",
+      "variables": [
+        "causation",
+        "costs",
+        "notice",
+        "party",
+        "unreasonable"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "unreasonable_act": {
+          "var": "unreasonable"
+        },
+        "costs_incurred": {
+          "var": "costs"
+        },
+        "party_to_matter": {
+          "var": "party"
+        }
+      },
+      "reviewed_bindings": {
+        "other_party_costs": {
+          "var": "costs"
+        },
+        "fwc_satisfied_causation": {
+          "var": "causation"
+        },
+        "unreasonable_connected": {
+          "var": "unreasonable"
+        }
+      },
+      "assumptions": "The party is within scope and the unreasonable act is connected. Notice and causation are independent."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal_procedure/procedure-401-1.json",
+      "reviewed_rule": "fw_up_representative_scope",
+      "variables": [
+        "application",
+        "notice",
+        "permission",
+        "representative"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "party_engaged_representative": {
+          "var": "representative"
+        },
+        "permission_required": {
+          "var": "permission"
+        }
+      },
+      "reviewed_bindings": {
+        "application_394": {
+          "var": "application"
+        },
+        "party_engaged_representative": {
+          "var": "representative"
+        },
+        "permission_required_596": {
+          "var": "permission"
+        }
+      },
+      "assumptions": "Permission is under section 596. Notice is independent of a section 394 application."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal_procedure/procedure-401-1a.json",
+      "reviewed_rule": "fw_up_representative_ground",
+      "variables": [
+        "causation",
+        "costs",
+        "encouraged",
+        "noProspect",
+        "notice",
+        "unreasonable"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "no_reasonable_prospect": {
+          "var": "noProspect"
+        },
+        "unreasonable_act": {
+          "var": "unreasonable"
+        },
+        "costs_incurred": {
+          "var": "costs"
+        }
+      },
+      "reviewed_bindings": {
+        "fwc_satisfied_causation": {
+          "var": "causation"
+        },
+        "encouraged": {
+          "var": "encouraged"
+        },
+        "no_prospect_apparent": {
+          "var": "noProspect"
+        },
+        "unreasonable_connected": {
+          "var": "unreasonable"
+        }
+      },
+      "assumptions": "The lack of prospects was reasonably apparent and unreasonable conduct connected. Notice, encouragement and causation are independent."
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal_procedure/procedure-403-2.json",
+      "reviewed_rule": "fw_up_schedule_cap",
+      "variables": [
+        "exceeds",
+        "item",
+        "schedule"
+      ],
+      "candidate_bindings": {
+        "schedule_prescribed": {
+          "var": "schedule"
+        },
+        "item_in_schedule": {
+          "var": "item"
+        }
+      },
+      "reviewed_bindings": {
+        "schedule_prescribed": {
+          "var": "schedule"
+        },
+        "item_in_schedule": {
+          "var": "item"
+        },
+        "exceeds_rate_or_amount": {
+          "var": "exceeds"
+        }
+      },
+      "assumptions": "The reviewed output identifies a prohibited excess. The candidate omits whether the amount exceeds the scheduled limit."
+    }
+  ]
+}

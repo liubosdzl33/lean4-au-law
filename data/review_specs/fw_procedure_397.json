@@ -1,0 +1,70 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "397",
+  "provision_key": "v3:036cf9c53742a5fe952f8cc54e69003ae7aa30ad628f32a98b1129d8cc441d57",
+  "provision_sha256": "84f903a415d007984b57778aa2b655907b3f827ab25306ff1a0180de2bf63735",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "397(1)": {
+      "start": 38,
+      "end": 233,
+      "sha256": "1515488868af4c3ce843812d568dbd3db3f6eb6fc782af7d3a7032cf0a7a96e6"
+    },
+    "397(2)": {
+      "start": 234,
+      "end": 631,
+      "sha256": "20f3c7828be44451e6cd2a3636a17548ba8e6f063bd1989c7b9ee049fcc94eb5"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_up_contested",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "matter_under_part",
+        "disputed_facts"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "matter_under_part"
+          },
+          {
+            "var": "disputed_facts"
+          }
+        ]
+      },
+      "review_note": "A conference or hearing is required to the extent that a Part 3-2 matter involves disputed facts, subject to subsection (2).",
+      "passage_ids": [
+        "397(1)"
+      ]
+    },
+    {
+      "id": "fw_up_paper_decision",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "adequate_without_parties",
+        "parties_consent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adequate_without_parties"
+          },
+          {
+            "var": "parties_consent"
+          }
+        ]
+      },
+      "review_note": "A decision without conference or hearing may be made where the FWC considers absence adequate and the parties consent.",
+      "passage_ids": [
+        "397(2)"
+      ]
+    }
+  ]
+}

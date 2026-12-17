@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:21:05.966286+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "400A",
+  "provision_key": "v3:9a9aa4b88cb8d3c05d1019191520bdecfc3a2d3983ae7f1bce22aca15406565b",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 400A Costs orders against parties",
+  "extractor_version": 5,
+  "provision_sha256": "66f4d7a6169b6635659afb131fe726ec74da3a21612e616efee9217ce8f3638e",
+  "focus": "1",
+  "focus_span": {
+    "start": 34,
+    "end": 400,
+    "sha256": "704a56ebff9e16fbaf75aa77be8167903cd17c42ad03482fb87ee6ca11cb4300"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the conditions for a party costs order.",
+  "usage": {
+    "elapsed_ms": 2499.89,
+    "prompt_sha256": "2e1c4ff2ab53cc67b0a20f3a17f81fd94053a302a19fdd73a9ccd1077aa3056c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 380,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 188,
+    "load_duration_ns": 132822564
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2499.89,
+        "prompt_sha256": "2e1c4ff2ab53cc67b0a20f3a17f81fd94053a302a19fdd73a9ccd1077aa3056c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 380,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 188,
+        "load_duration_ns": 132822564
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "costs_order_eligibility",
+    "meaning": "true means the FWC may make a costs order against a party",
+    "inputs": [
+      "notice_given",
+      "unreasonable_act",
+      "costs_incurred",
+      "party_to_matter"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "unreasonable_act",
+          "value": true
+        },
+        {
+          "input": "costs_incurred",
+          "value": true
+        },
+        {
+          "input": "party_to_matter",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific act or omission must be unreasonable",
+      "the costs must be directly connected to the matter",
+      "the FWC's discretion is not explicitly modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "unreasonable_act"
+      },
+      {
+        "var": "costs_incurred"
+      },
+      {
+        "var": "party_to_matter"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 34,
+    "end": 399,
+    "sha256": "fd18f5d48b45ce7d2861c237e3c45ccd733c7cbeeed37a130fd65f4b07f6f83c"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:33:27.086783+00:00",
+  "source": {
+    "key": "migration-regulations-1994",
+    "title": "Migration Regulations 1994",
+    "version_id": "F2026C01289",
+    "url": "https://www.legislation.gov.au/F1996B03551/2026-11-28/2026-11-28/text/original/epub",
+    "sha256": "becfcc572b045a52c0a2e8de2ed3ce4982d9ae273143ce26ab67d1151887f16f"
+  },
+  "provision": "1.01",
+  "provision_key": "v3:edb5772281dd25d8fe7ba519445c92ca8dd7387186ff32c42e088c06ab25d7f7",
+  "locator": "Part 1 — Preliminary / Division 1.1 — Introductory / section 1.01 Name of Regulations",
+  "extractor_version": 5,
+  "provision_sha256": "44c46755cec232013f513684158e3d144bd1a8507812d04875e4b93afd950a40",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 79,
+    "sha256": "44c46755cec232013f513684158e3d144bd1a8507812d04875e4b93afd950a40"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_910e930ce514ae64d24e.",
+  "usage": {
+    "elapsed_ms": 1727.28,
+    "prompt_sha256": "4f4303e8c38bd2c535844b6b724575e529d185308703fe23f11c2f97e6876969",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 338,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 157,
+    "load_duration_ns": 136038767
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1727.28,
+        "prompt_sha256": "4f4303e8c38bd2c535844b6b724575e529d185308703fe23f11c2f97e6876969",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 338,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 157,
+        "load_duration_ns": 136038767
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_910e930ce514ae64d24e",
+    "meaning": "true means the regulations are named as specified",
+    "inputs": [
+      "regulations_named_migration_regulations_1994"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "regulations_named_migration_regulations_1994",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the legal effect of the regulation name",
+      "does not model the historical context or other sections",
+      "does not model the application of the regulations"
+    ]
+  },
+  "formula": {
+    "var": "regulations_named_migration_regulations_1994"
+  },
+  "evidence_span": {
+    "start": 25,
+    "end": 79,
+    "sha256": "8fe38ec120a308585fd0538bbac05161fbc091ee3ce67d367b6ea0d7d92451f8"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

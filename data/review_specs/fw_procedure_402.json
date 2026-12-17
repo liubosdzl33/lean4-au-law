@@ -1,0 +1,57 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "402",
+  "provision_key": "v3:bda10a64b1d225fb62c957e686ffa9fefd174e93687cb8539ea7385cc3191773",
+  "provision_sha256": "5f26e02cd569409ba501fb79f53906a0f915b7a0f73fff4a0c08dbc09af2e2ed",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "402": {
+      "start": 0,
+      "end": 283,
+      "sha256": "5f26e02cd569409ba501fb79f53906a0f915b7a0f73fff4a0c08dbc09af2e2ed"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_up_cost_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 14,
+      "unit": "days",
+      "review_note": "An application for the specified costs orders must be made within 14 days after determination or discontinuance.",
+      "passage_ids": [
+        "402"
+      ]
+    },
+    {
+      "id": "fw_up_cost_application_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "section_611_under_part",
+        "section_400a",
+        "section_401"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "section_611_under_part"
+          },
+          {
+            "var": "section_400a"
+          },
+          {
+            "var": "section_401"
+          }
+        ]
+      },
+      "review_note": "The 14-day application limit covers section 611 matters under this Part and sections 400A and 401.",
+      "passage_ids": [
+        "402"
+      ]
+    }
+  ]
+}

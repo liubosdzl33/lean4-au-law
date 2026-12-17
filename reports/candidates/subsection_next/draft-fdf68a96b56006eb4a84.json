@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:34:14.304967+00:00",
+  "source": {
+    "key": "taxation-administration-act-1953",
+    "title": "Taxation Administration Act 1953",
+    "version_id": "C2026C00516",
+    "url": "https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+  },
+  "provision": "1",
+  "provision_key": "v3:1c986307502dbdebd671707c0dcf39155107e9185147f1760485537937fef89a",
+  "locator": "Part I — Preliminary / section 1 Short title",
+  "extractor_version": 5,
+  "provision_sha256": "aee726ac22595f0c3540f7646854ce98b98efeddc2625d8d3d262517d29eaf7f",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 77,
+    "sha256": "aee726ac22595f0c3540f7646854ce98b98efeddc2625d8d3d262517d29eaf7f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_fdf68a96b56006eb4a84.",
+  "usage": {
+    "elapsed_ms": 1512.69,
+    "prompt_sha256": "0bc87b31af131fb4720dea4cf0f51a88d2f95468f8a61ae29421a5d2f343ac12",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 323,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 138,
+    "load_duration_ns": 129872892
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1512.69,
+        "prompt_sha256": "0bc87b31af131fb4720dea4cf0f51a88d2f95468f8a61ae29421a5d2f343ac12",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 323,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 138,
+        "load_duration_ns": 129872892
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_fdf68a96b56006eb4a84",
+    "meaning": "the act is cited as the taxation administration act 1953",
+    "inputs": [
+      "short_title_stated"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "short_title_stated",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model citation in other jurisdictions",
+      "does not model historical references",
+      "does not model alternative titles"
+    ]
+  },
+  "formula": {
+    "var": "short_title_stated"
+  },
+  "evidence_span": {
+    "start": 14,
+    "end": 77,
+    "sha256": "a9fbaa2530ddb526f8861afc685ad0991c5cdd267f9f519a40f5cb5e0a8e6e44"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

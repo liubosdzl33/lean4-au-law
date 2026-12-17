@@ -1,0 +1,122 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:33:56.545755+00:00",
+  "source": {
+    "key": "ndis-supports-for-participants-rules-2013",
+    "title": "National Disability Insurance Scheme (Supports for Participants) Rules 2013",
+    "version_id": "F2025C00323",
+    "url": "https://www.legislation.gov.au/F2013L01063/2025-03-04/2025-03-04/text/original/pdf",
+    "sha256": "90cc7a07cef371989890b2239fb414031ef3905c28441492687ac886dd7ed8b9"
+  },
+  "provision": "1.1",
+  "provision_key": "v3:54a6efb68c8c4fb217c8887cbb2fe08a8a645e2f6ca96571c554df4df8eeb19b",
+  "locator": "PDF line 119, section 1.1 These Rules are about assessment and determination of the reasonable and necessary",
+  "extractor_version": 5,
+  "provision_sha256": "bb203a037fe813269e2b5064b4a7f61b58e0f6670427e3946eb60bec73cb8453",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 195,
+    "sha256": "bb203a037fe813269e2b5064b4a7f61b58e0f6670427e3946eb60bec73cb8453"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_063641def59432ae0985.",
+  "usage": {
+    "elapsed_ms": 2998.71,
+    "prompt_sha256": "411bb217d9fc78813992476a3ff4245b24c305fe20e00ae4384c068b78f7aa21",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 364,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 231,
+    "load_duration_ns": 132941765
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2998.71,
+        "prompt_sha256": "411bb217d9fc78813992476a3ff4245b24c305fe20e00ae4384c068b78f7aa21",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 364,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 231,
+        "load_duration_ns": 132941765
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_063641def59432ae0985",
+    "meaning": "the reasonable and necessary supports are determined for participants under the NDIS",
+    "inputs": [
+      "assessment_conducted",
+      "determination_made",
+      "support_funded",
+      "support_provided"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "assessment_conducted",
+          "value": true
+        },
+        {
+          "input": "determination_made",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "support_funded",
+          "value": true
+        },
+        {
+          "input": "support_provided",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the nature of the support is not modeled",
+      "the criteria for 'reasonable and necessary' are not explicitly defined in the inputs",
+      "the relationship between assessment and determination is not fully captured",
+      "the distinction between funded and provided supports is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "assessment_conducted"
+          },
+          {
+            "var": "determination_made"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "support_funded"
+          },
+          {
+            "var": "support_provided"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 195,
+    "sha256": "bb203a037fe813269e2b5064b4a7f61b58e0f6670427e3946eb60bec73cb8453"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

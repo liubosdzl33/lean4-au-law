@@ -128,18 +128,18 @@
       "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_ed60f248908f38ead8e6."
     },
     {
+      "name": "draft-f85a30c4c0b810199c43",
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision_key": "v3:d2b70370132e6e8f8db99927a55cfb3bb673d1d4cdf237feb8816d25c46e7889",
+      "focus": "",
+      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_f85a30c4c0b810199c43."
+    },
+    {
       "name": "draft-8bda79586057d2524eb9",
       "source_key": "acts-interpretation-act-1901",
       "provision_key": "v3:47de82f3edff5b5835785ee83fb41ca4045a479038051dc50e7cd6fdc4a43eb2",
       "focus": "",
       "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_8bda79586057d2524eb9."
-    },
-    {
-      "name": "draft-7a5106bdf13d37cdc528",
-      "source_key": "competition-consumer-act-2010",
-      "provision_key": "v3:b66cb1cad7114750375993885545a16a8719e6a122c56d2edb00ebc4e0b07055",
-      "focus": "",
-      "task": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_7a5106bdf13d37cdc528."
     }
   ],
   "skipped": [
@@ -157,5 +157,5 @@
     }
   ],
   "limits": "Drafts require independent source review.",
-  "worklist_sha256": "05c0651b7a553cfc7e46db828e01cebae6535ad3bae9be9602fdf3905329f1bf"
+  "worklist_sha256": "891e1bfb624dcee4a58a5439382a856d691efcd3ed4176e2f02196ce306c7595"
 }

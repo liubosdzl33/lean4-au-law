@@ -1,15 +1,15 @@
 {
-  "created_at_utc": "2026-12-17T01:13:30.059201+00:00",
-  "manifest_sha256": "1903106c780b30581767463629d68ee6dd53fc9617f4a743a86f1d73fcb81139",
-  "ledger_sha256": "9582c1c3a05ff998ea8f64f16ebab8394d61e997110963b8c7813b483e829d5e",
+  "created_at_utc": "2026-12-17T01:29:19.665421+00:00",
+  "manifest_sha256": "653d021cbc9224c265d8c2decb00d49dc7c3bb5d68e925bbcc4a656cdafc05ff",
+  "ledger_sha256": "409e4d4388056c76cd924d97944c2569451686f9e39ec5be1d08eaaf6dcc13d6",
   "extractor_version": 5,
-  "source_count": 18,
+  "source_count": 19,
   "summary": {
-    "extracted_headings": 23111,
-    "headings_with_matching_rules": 1024,
-    "headings_without_matching_rules": 22087,
-    "reviewed_rules": 3648,
-    "matched_rules": 3648,
+    "extracted_headings": 23248,
+    "headings_with_matching_rules": 1052,
+    "headings_without_matching_rules": 22196,
+    "reviewed_rules": 3709,
+    "matched_rules": 3709,
     "unmatched_rules": 0
   },
   "sources": [
@@ -84,10 +84,10 @@
       "version_id": "C2026C00355",
       "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
       "extracted_headings": 1696,
-      "headings_with_matching_rules": 167,
-      "headings_without_matching_rules": 1529,
-      "reviewed_rules": 614,
-      "matched_rules": 614,
+      "headings_with_matching_rules": 177,
+      "headings_without_matching_rules": 1519,
+      "reviewed_rules": 637,
+      "matched_rules": 637,
       "unmatched_rule_ids": []
     },
     {
@@ -209,6 +209,17 @@
       "headings_without_matching_rules": 232,
       "reviewed_rules": 98,
       "matched_rules": 98,
+      "unmatched_rule_ids": []
+    },
+    {
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "version_id": "C2013Q00005",
+      "sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+      "extracted_headings": 137,
+      "headings_with_matching_rules": 18,
+      "headings_without_matching_rules": 119,
+      "reviewed_rules": 38,
+      "matched_rules": 38,
       "unmatched_rule_ids": []
     }
   ],

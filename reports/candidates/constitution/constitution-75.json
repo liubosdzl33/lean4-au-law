@@ -1,0 +1,130 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:26:55.369035+00:00",
+  "source": {
+    "key": "commonwealth-of-australia-constitution-act",
+    "title": "Commonwealth of Australia Constitution Act",
+    "version_id": "C2013Q00005",
+    "url": "https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub",
+    "sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b"
+  },
+  "provision": "75",
+  "provision_key": "v3:6ee5dc7e21ac9580a15eb5c0d8463ff25ad916c4701bc93e6e869b31fa1735df",
+  "locator": "Chapter III. — The Judicature. / section 75 Original jurisdiction of High Court.",
+  "extractor_version": 5,
+  "provision_sha256": "0572c52484d27dbf99777895d0275b26a48af9c80752b2a083e050c1cfe44abb",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 545,
+    "sha256": "0572c52484d27dbf99777895d0275b26a48af9c80752b2a083e050c1cfe44abb"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the categories of original jurisdiction.",
+  "usage": {
+    "elapsed_ms": 3350.41,
+    "prompt_sha256": "c018540579b057aabf1b871259ed1c07fe46eab2efd132eea17f50ba28209914",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 411,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 280,
+    "load_duration_ns": 129099536
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3350.41,
+        "prompt_sha256": "c018540579b057aabf1b871259ed1c07fe46eab2efd132eea17f50ba28209914",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 411,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 280,
+        "load_duration_ns": 129099536
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "original_jurisdiction_categories",
+    "meaning": "true means the High Court has original jurisdiction in the specified categories",
+    "inputs": [
+      "treaty_matters",
+      "consul_representatives",
+      "commonwealth_party",
+      "state_resident_disputes",
+      "mandamus_prohibition_injunction"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "treaty_matters",
+          "value": true
+        },
+        {
+          "input": "consul_representatives",
+          "value": true
+        },
+        {
+          "input": "commonwealth_party",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "state_resident_disputes",
+          "value": true
+        },
+        {
+          "input": "mandamus_prohibition_injunction",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6, L7, L8",
+    "limitations": [
+      "does not model the definition of 'treaty'",
+      "does not model the definition of 'consul or other representatives of other countries'",
+      "does not model the definition of 'residents of different States'",
+      "does not model the definition of 'writ of Mandamus or prohibition or an injunction'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "treaty_matters"
+          },
+          {
+            "var": "consul_representatives"
+          },
+          {
+            "var": "commonwealth_party"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "state_resident_disputes"
+          },
+          {
+            "var": "mandamus_prohibition_injunction"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 545,
+    "sha256": "0572c52484d27dbf99777895d0275b26a48af9c80752b2a083e050c1cfe44abb"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 11,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

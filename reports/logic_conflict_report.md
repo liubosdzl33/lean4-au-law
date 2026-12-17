@@ -3528,3 +3528,11 @@ bindings. These checks do not establish nationwide legal consistency.
 ## Fair Work unfair dismissal
 
 The [unfair dismissal increment](../docs/FAIR_WORK_UNFAIR_DISMISSAL.md) adds 14 checks for protection, exclusions, overrides, remedies and preliminary decisions. These checks use supplied findings. The fixed-term avoidance and redundancy redeployment overlaps are intended statutory overrides.
+
+## Fair Work unfair dismissal procedure
+
+The [procedure increment](../docs/FAIR_WORK_UNFAIR_DISMISSAL_PROCEDURE.md) adds 13 checks for contested facts, paper decisions, hearings, appeals, costs and orders. The paper-decision overlap is an intended exception.
+
+## Commonwealth Constitution
+
+The [constitutional model](../docs/COMMONWEALTH_CONSTITUTION.md) adds 12 checks for parliamentary procedure, judicial powers, inconsistency and constitutional alteration. Sections 75 and 76 may overlap in subject matter. Section 76 requires a separate conferral of jurisdiction.

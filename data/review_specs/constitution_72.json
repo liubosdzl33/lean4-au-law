@@ -1,0 +1,84 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "72",
+  "provision_key": "v3:a2fe509a54740ddc7dec9c8468aa0e0011e8a52a40b723df21829a5ffd9cba44",
+  "provision_sha256": "db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "72": {
+      "start": 0,
+      "end": 2348,
+      "sha256": "db07e4ce87d52f0cb4710f197bf8772ad39076a3439a2474927ad482c33ef158"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_judicial_removal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "gg_in_council",
+        "both_houses",
+        "same_session",
+        "proved_misbehaviour_or_incapacity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "gg_in_council"
+          },
+          {
+            "var": "both_houses"
+          },
+          {
+            "var": "same_session"
+          },
+          {
+            "var": "proved_misbehaviour_or_incapacity"
+          }
+        ]
+      },
+      "review_note": "Removal requires the Governor-General in Council on an address from both Houses in the same session for proved misbehaviour or incapacity.",
+      "passage_ids": [
+        "72"
+      ]
+    },
+    {
+      "id": "constitution_remuneration_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "in_office",
+        "remuneration_diminished"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "in_office"
+          },
+          {
+            "var": "remuneration_diminished"
+          }
+        ]
+      },
+      "review_note": "Judicial remuneration must not be diminished during continuance in office.",
+      "passage_ids": [
+        "72"
+      ]
+    },
+    {
+      "id": "constitution_high_court_retirement",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 70,
+      "unit": "years",
+      "review_note": "The High Court appointment expires at age seventy and appointment at or above that age is prohibited, subject to transitional provisions.",
+      "passage_ids": [
+        "72"
+      ]
+    }
+  ]
+}

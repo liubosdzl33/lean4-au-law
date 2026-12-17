@@ -1,0 +1,97 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:26:22.795037+00:00",
+  "source": {
+    "key": "commonwealth-of-australia-constitution-act",
+    "title": "Commonwealth of Australia Constitution Act",
+    "version_id": "C2013Q00005",
+    "url": "https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub",
+    "sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b"
+  },
+  "provision": "22",
+  "provision_key": "v3:bdefe70f11a38e2d862f588f401fa5917739c1fb891fe0dea142d80ce29e3907",
+  "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 22 Quorum.",
+  "extractor_version": 5,
+  "provision_sha256": "2569f4cd311e509d5168d6165e3a357985e2163bfecfe799977de3f2da4a3c29",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 212,
+    "sha256": "2569f4cd311e509d5168d6165e3a357985e2163bfecfe799977de3f2da4a3c29"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the default Senate quorum.",
+  "usage": {
+    "elapsed_ms": 2032.17,
+    "prompt_sha256": "389cabf0027b0f838a8d4068d31af1884604d90a36102e3e5996027b21baf0e1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 320,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 158,
+    "load_duration_ns": 131085714
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2032.17,
+        "prompt_sha256": "389cabf0027b0f838a8d4068d31af1884604d90a36102e3e5996027b21baf0e1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 320,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 158,
+        "load_duration_ns": 131085714
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "senate_quorum_default",
+    "meaning": "true means a meeting of the Senate can proceed with at least one-third of the whole number of senators present",
+    "inputs": [
+      "parliament_provides",
+      "senators_present"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "parliament_provides",
+          "value": false
+        },
+        {
+          "input": "senators_present",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the exact number of senators",
+      "does not model the mechanism for determining the whole number of senators",
+      "does not model the effect of a quorum being met"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "parliament_provides"
+        }
+      },
+      {
+        "var": "senators_present"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 12,
+    "end": 212,
+    "sha256": "814b80ccb94fc7d32162697eedab43b45a83de38beb81a34db95a3bdddd5f2ad"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

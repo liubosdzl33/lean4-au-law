@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:20:42.238555+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "400",
+  "provision_key": "v3:5e9b1c2a0729bfef563ecb1b35fe5f40731cb71cb8ea7f8aba170c5ab2729214",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 400 Appeal rights",
+  "extractor_version": 5,
+  "provision_sha256": "47896e955613c54763fa17f08161ec7900de18e650b214f4b3052cffd7c2c757",
+  "focus": "1",
+  "focus_span": {
+    "start": 18,
+    "end": 210,
+    "sha256": "e4f9019f659203017a9186198fc4bbcd9ee5ef3327335e28f975ec7e225059dc"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the public interest condition for permission to appeal.",
+  "usage": {
+    "elapsed_ms": 1468.15,
+    "prompt_sha256": "44b73a5592fcc1a0275fb952e3b01a5b6d2bda324a5aad576a646efca34850bd",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 350,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 131,
+    "load_duration_ns": 131557732
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1468.15,
+        "prompt_sha256": "44b73a5592fcc1a0275fb952e3b01a5b6d2bda324a5aad576a646efca34850bd",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 350,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 131,
+        "load_duration_ns": 131557732
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "public_interest_condition",
+    "meaning": "true means the FWC considers it in the public interest to grant permission to appeal",
+    "inputs": [
+      "appeal_rights_exist"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "appeal_rights_exist",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the FWC's discretion is not modeled",
+      "the definition of 'public interest' is not explicitly modeled",
+      "the criteria for determining public interest are not fully captured"
+    ]
+  },
+  "formula": {
+    "var": "appeal_rights_exist"
+  },
+  "evidence_span": {
+    "start": 18,
+    "end": 209,
+    "sha256": "47e7f9fee659a596407c89b394e4182b752a3a215c53f5b4a93d398f7728632d"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

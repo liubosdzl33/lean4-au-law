@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:33:01.812480+00:00",
+  "source": {
+    "key": "governor-general-act-1974",
+    "title": "Governor-General Act 1974",
+    "version_id": "C2026C00257",
+    "url": "https://www.legislation.gov.au/C2004A00075/2026-07-01/2026-07-01/text/original/pdf",
+    "sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f"
+  },
+  "provision": "1",
+  "provision_key": "v3:e8e650d214656c5fc625b0989ffd4107d11ffb182b72fc8ceb210b969e9347f5",
+  "locator": "PDF line 148, section 1 Short title",
+  "extractor_version": 6,
+  "provision_sha256": "e211a2969aadbefff4ea2664d97b8afc5321eb802c2b164dd80dca1982fb009c",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 69,
+    "sha256": "e211a2969aadbefff4ea2664d97b8afc5321eb802c2b164dd80dca1982fb009c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_ca87868d1c874cf26579.",
+  "usage": {
+    "elapsed_ms": 1869.08,
+    "prompt_sha256": "2aa122c0fc691efeb1da9416b6109d26df1eb9ab4627b908e9925fc7b06a0dc8",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 322,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 154,
+    "load_duration_ns": 133763149
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1869.08,
+        "prompt_sha256": "2aa122c0fc691efeb1da9416b6109d26df1eb9ab4627b908e9925fc7b06a0dc8",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 322,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 154,
+        "load_duration_ns": 133763149
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_ca87868d1c874cf26579",
+    "meaning": "true means the Act is officially named as the Governor-General Act 1974",
+    "inputs": [
+      "short_title_cited"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "short_title_cited",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the legal authority or enforcement of the Act",
+      "does not model the historical context or prior legislation",
+      "does not model the application or interpretation of the Act"
+    ]
+  },
+  "formula": {
+    "var": "short_title_cited"
+  },
+  "evidence_span": {
+    "start": 14,
+    "end": 69,
+    "sha256": "0a32c08455d4e1f238fe1f1cc51022a14765bf2adbb2a3100c4fb4bf58b19183"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

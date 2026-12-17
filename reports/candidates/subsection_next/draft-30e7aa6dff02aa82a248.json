@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:32:34.987859+00:00",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "provision": "1",
+  "provision_key": "v3:bc400d329c197b99af4865f0810b6628ee6afb214d13ce52299087473748eecb",
+  "locator": "section 1 Short title",
+  "extractor_version": 5,
+  "provision_sha256": "c77b8d80aa172bb3344e75acce646c7a3e26161693fbc830224d238d14e9c7dc",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 67,
+    "sha256": "c77b8d80aa172bb3344e75acce646c7a3e26161693fbc830224d238d14e9c7dc"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_30e7aa6dff02aa82a248.",
+  "usage": {
+    "elapsed_ms": 1555.79,
+    "prompt_sha256": "d285abed48fbbebd4b4f87511f7db8404e35a8542f0dc831b2c0d0761dc67d13",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 314,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 141,
+    "load_duration_ns": 132131171
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1555.79,
+        "prompt_sha256": "d285abed48fbbebd4b4f87511f7db8404e35a8542f0dc831b2c0d0761dc67d13",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 314,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 141,
+        "load_duration_ns": 132131171
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_30e7aa6dff02aa82a248",
+    "meaning": "the act may be cited as the criminal code act 1995",
+    "inputs": [
+      "short_title_defined"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "short_title_defined",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the legal effect of the short title",
+      "does not model the citation requirements beyond the title",
+      "does not model the application of the act"
+    ]
+  },
+  "formula": {
+    "var": "short_title_defined"
+  },
+  "evidence_span": {
+    "start": 14,
+    "end": 67,
+    "sha256": "5893f74f14b8d8b0a415c1e4260e8216df24f3269d6a4c8a42137af2d4266467"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

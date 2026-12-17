@@ -1,0 +1,864 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/fair_work_dismissal_procedure/procedure-397-2.json",
+      "candidate_sha256": "448c7ef6cf590e6926f2e9c2cd1f8d54a34661c7674e52982c030c81a7e9b783",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:036cf9c53742a5fe952f8cc54e69003ae7aa30ad628f32a98b1129d8cc441d57",
+      "reviewed_rule": "fw_up_paper_decision",
+      "reviewed_formula_sha256": "bd055003ae8afaeb06782e206d59ee118146fa6dfb04dd3ad88adb51c0384145",
+      "assumptions": "Notice and adequacy are independent. The candidate substitutes notice for adequacy.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "adequate": false,
+            "consent": true,
+            "notice": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "parties_consent": true
+          },
+          "reviewed_inputs": {
+            "adequate_without_parties": false,
+            "parties_consent": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "adequate": true,
+            "consent": true,
+            "notice": false
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "parties_consent": true
+          },
+          "reviewed_inputs": {
+            "adequate_without_parties": true,
+            "parties_consent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal_procedure/procedure-398-2.json",
+      "candidate_sha256": "941df02b683249e2d47a1e6107ca85b0b27e07f2ad130a68ac79827e746c7118",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:96103232ae22d0ea406caf7111f072281f1281fbf0abdcfab24a0370134e5da2",
+      "reviewed_rule": "fw_up_conference_private",
+      "reviewed_formula_sha256": "d19ed42ca90ee55ebb35a6069531f681ac09b5335658bb4e6828075fb8bbf2b1",
+      "assumptions": "The conference is in a matter under this Part. Both outputs represent the privacy obligation.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal_procedure/procedure-399-1.json",
+      "candidate_sha256": "866e8fad66265c9897f63823dbd891f03c7af57ffa4a518a32699b1f2d35ab1a",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:9810488a1aa61e2765c6dfdb86b4b0e93ffe13d9d5d848be3176949904e4e7cf",
+      "reviewed_rule": "fw_up_hearing_gate",
+      "reviewed_formula_sha256": "04ade675ff3a0fd2335942b8c9b1213df85bdf27ddbf2d6b2ec53f3cb62d1c00",
+      "assumptions": "Efficiency is a finding considered by the FWC. The candidate adds notice and omits appropriateness.",
+      "assignments": 16,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "appropriate": false,
+            "efficient": true,
+            "notice": true,
+            "views": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "parties_views_considered": true,
+            "hearing_effective_efficient": true
+          },
+          "reviewed_inputs": {
+            "appropriate": false,
+            "views_considered": true,
+            "efficiency_considered": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "appropriate": true,
+            "efficient": true,
+            "notice": false,
+            "views": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "parties_views_considered": true,
+            "hearing_effective_efficient": true
+          },
+          "reviewed_inputs": {
+            "appropriate": true,
+            "views_considered": true,
+            "efficiency_considered": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal_procedure/procedure-400-1.json",
+      "candidate_sha256": "c8abaf03e0e6d8f2e9dc3f351d745a94ebf1f5fb1481af9b96bc6367eae69aa9",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:5e9b1c2a0729bfef563ecb1b35fe5f40731cb71cb8ea7f8aba170c5ab2729214",
+      "reviewed_rule": "fw_up_appeal_permission",
+      "reviewed_formula_sha256": "4601efdaab73bcd69111a51ffd1b0cc36eac8d15f988947a4c56b9814a66fd52",
+      "assumptions": "The decision is under this Part. The candidate’s general appeal-rights flag is independent of the public-interest finding.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "public": false,
+            "rights": true
+          },
+          "candidate_inputs": {
+            "appeal_rights_exist": true
+          },
+          "reviewed_inputs": {
+            "decision_under_part": true,
+            "public_interest": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "public": true,
+            "rights": false
+          },
+          "candidate_inputs": {
+            "appeal_rights_exist": false
+          },
+          "reviewed_inputs": {
+            "decision_under_part": true,
+            "public_interest": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal_procedure/procedure-400a-1.json",
+      "candidate_sha256": "fd45ed90a1255a12bbc14e939cbc12514cf4c91fafa650c80d48852c58311e92",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:9a9aa4b88cb8d3c05d1019191520bdecfc3a2d3983ae7f1bce22aca15406565b",
+      "reviewed_rule": "fw_up_party_costs",
+      "reviewed_formula_sha256": "0fef47d93cbec2c1067ef2931f23c4a3638a7a18f0baf1031e2ffb4da5417166",
+      "assumptions": "The party is within scope and the unreasonable act is connected. Notice and causation are independent.",
+      "assignments": 32,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "causation": false,
+            "costs": true,
+            "notice": true,
+            "party": true,
+            "unreasonable": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "unreasonable_act": true,
+            "costs_incurred": true,
+            "party_to_matter": true
+          },
+          "reviewed_inputs": {
+            "other_party_costs": true,
+            "fwc_satisfied_causation": false,
+            "unreasonable_connected": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "causation": true,
+            "costs": true,
+            "notice": false,
+            "party": false,
+            "unreasonable": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "unreasonable_act": true,
+            "costs_incurred": true,
+            "party_to_matter": false
+          },
+          "reviewed_inputs": {
+            "other_party_costs": true,
+            "fwc_satisfied_causation": true,
+            "unreasonable_connected": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "causation": true,
+            "costs": true,
+            "notice": false,
+            "party": true,
+            "unreasonable": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "unreasonable_act": true,
+            "costs_incurred": true,
+            "party_to_matter": true
+          },
+          "reviewed_inputs": {
+            "other_party_costs": true,
+            "fwc_satisfied_causation": true,
+            "unreasonable_connected": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "causation": true,
+            "costs": true,
+            "notice": true,
+            "party": false,
+            "unreasonable": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "unreasonable_act": true,
+            "costs_incurred": true,
+            "party_to_matter": false
+          },
+          "reviewed_inputs": {
+            "other_party_costs": true,
+            "fwc_satisfied_causation": true,
+            "unreasonable_connected": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal_procedure/procedure-401-1.json",
+      "candidate_sha256": "f87d1664f58923e2c08ae87aff440f236364e7b1d742ab6fea19ac1a8fc7a150",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:a566ff1a6a9ecf27cb96f0c3849b8aaa17c4584d0ac7fa713b0b477bed065ba3",
+      "reviewed_rule": "fw_up_representative_scope",
+      "reviewed_formula_sha256": "b4aced59cde4152926ddc26b739d8d1946dc05bd840dd0a403e688a0dbb41644",
+      "assumptions": "Permission is under section 596. Notice is independent of a section 394 application.",
+      "assignments": 16,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "application": false,
+            "notice": true,
+            "permission": true,
+            "representative": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "party_engaged_representative": true,
+            "permission_required": true
+          },
+          "reviewed_inputs": {
+            "application_394": false,
+            "party_engaged_representative": true,
+            "permission_required_596": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "application": true,
+            "notice": false,
+            "permission": true,
+            "representative": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "party_engaged_representative": true,
+            "permission_required": true
+          },
+          "reviewed_inputs": {
+            "application_394": true,
+            "party_engaged_representative": true,
+            "permission_required_596": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal_procedure/procedure-401-1a.json",
+      "candidate_sha256": "b2bc493adbbfdf6d57dea9612a393bd649085826141292587d271af3acebb04c",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:a566ff1a6a9ecf27cb96f0c3849b8aaa17c4584d0ac7fa713b0b477bed065ba3",
+      "reviewed_rule": "fw_up_representative_ground",
+      "reviewed_formula_sha256": "b6bf0c6271e8e1cd7ff13c1b87df53281c2124abf1e9504967820b513e252abd",
+      "assumptions": "The lack of prospects was reasonably apparent and unreasonable conduct connected. Notice, encouragement and causation are independent.",
+      "assignments": 64,
+      "differences": 24,
+      "counterexamples": [
+        {
+          "assignment": {
+            "causation": false,
+            "costs": false,
+            "encouraged": false,
+            "noProspect": true,
+            "notice": true,
+            "unreasonable": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "no_reasonable_prospect": true,
+            "unreasonable_act": false,
+            "costs_incurred": false
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_causation": false,
+            "encouraged": false,
+            "no_prospect_apparent": true,
+            "unreasonable_connected": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "causation": false,
+            "costs": false,
+            "encouraged": false,
+            "noProspect": true,
+            "notice": true,
+            "unreasonable": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "no_reasonable_prospect": true,
+            "unreasonable_act": true,
+            "costs_incurred": false
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_causation": false,
+            "encouraged": false,
+            "no_prospect_apparent": true,
+            "unreasonable_connected": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "causation": false,
+            "costs": false,
+            "encouraged": true,
+            "noProspect": true,
+            "notice": true,
+            "unreasonable": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "no_reasonable_prospect": true,
+            "unreasonable_act": false,
+            "costs_incurred": false
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_causation": false,
+            "encouraged": true,
+            "no_prospect_apparent": true,
+            "unreasonable_connected": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "causation": false,
+            "costs": false,
+            "encouraged": true,
+            "noProspect": true,
+            "notice": true,
+            "unreasonable": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "no_reasonable_prospect": true,
+            "unreasonable_act": true,
+            "costs_incurred": false
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_causation": false,
+            "encouraged": true,
+            "no_prospect_apparent": true,
+            "unreasonable_connected": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "causation": false,
+            "costs": true,
+            "encouraged": false,
+            "noProspect": false,
+            "notice": false,
+            "unreasonable": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "no_reasonable_prospect": false,
+            "unreasonable_act": true,
+            "costs_incurred": true
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_causation": false,
+            "encouraged": false,
+            "no_prospect_apparent": false,
+            "unreasonable_connected": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "causation": false,
+            "costs": true,
+            "encouraged": false,
+            "noProspect": false,
+            "notice": true,
+            "unreasonable": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "no_reasonable_prospect": false,
+            "unreasonable_act": true,
+            "costs_incurred": true
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_causation": false,
+            "encouraged": false,
+            "no_prospect_apparent": false,
+            "unreasonable_connected": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "causation": false,
+            "costs": true,
+            "encouraged": false,
+            "noProspect": true,
+            "notice": false,
+            "unreasonable": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "no_reasonable_prospect": true,
+            "unreasonable_act": true,
+            "costs_incurred": true
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_causation": false,
+            "encouraged": false,
+            "no_prospect_apparent": true,
+            "unreasonable_connected": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "causation": false,
+            "costs": true,
+            "encouraged": false,
+            "noProspect": true,
+            "notice": true,
+            "unreasonable": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "no_reasonable_prospect": true,
+            "unreasonable_act": false,
+            "costs_incurred": true
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_causation": false,
+            "encouraged": false,
+            "no_prospect_apparent": true,
+            "unreasonable_connected": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "causation": false,
+            "costs": true,
+            "encouraged": false,
+            "noProspect": true,
+            "notice": true,
+            "unreasonable": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "no_reasonable_prospect": true,
+            "unreasonable_act": true,
+            "costs_incurred": true
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_causation": false,
+            "encouraged": false,
+            "no_prospect_apparent": true,
+            "unreasonable_connected": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "causation": false,
+            "costs": true,
+            "encouraged": true,
+            "noProspect": false,
+            "notice": false,
+            "unreasonable": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "no_reasonable_prospect": false,
+            "unreasonable_act": true,
+            "costs_incurred": true
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_causation": false,
+            "encouraged": true,
+            "no_prospect_apparent": false,
+            "unreasonable_connected": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "causation": false,
+            "costs": true,
+            "encouraged": true,
+            "noProspect": false,
+            "notice": true,
+            "unreasonable": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "no_reasonable_prospect": false,
+            "unreasonable_act": true,
+            "costs_incurred": true
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_causation": false,
+            "encouraged": true,
+            "no_prospect_apparent": false,
+            "unreasonable_connected": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "causation": false,
+            "costs": true,
+            "encouraged": true,
+            "noProspect": true,
+            "notice": false,
+            "unreasonable": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "no_reasonable_prospect": true,
+            "unreasonable_act": true,
+            "costs_incurred": true
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_causation": false,
+            "encouraged": true,
+            "no_prospect_apparent": true,
+            "unreasonable_connected": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "causation": false,
+            "costs": true,
+            "encouraged": true,
+            "noProspect": true,
+            "notice": true,
+            "unreasonable": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "no_reasonable_prospect": true,
+            "unreasonable_act": false,
+            "costs_incurred": true
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_causation": false,
+            "encouraged": true,
+            "no_prospect_apparent": true,
+            "unreasonable_connected": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "causation": false,
+            "costs": true,
+            "encouraged": true,
+            "noProspect": true,
+            "notice": true,
+            "unreasonable": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "no_reasonable_prospect": true,
+            "unreasonable_act": true,
+            "costs_incurred": true
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_causation": false,
+            "encouraged": true,
+            "no_prospect_apparent": true,
+            "unreasonable_connected": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "causation": true,
+            "costs": false,
+            "encouraged": false,
+            "noProspect": false,
+            "notice": false,
+            "unreasonable": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "no_reasonable_prospect": false,
+            "unreasonable_act": true,
+            "costs_incurred": false
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_causation": true,
+            "encouraged": false,
+            "no_prospect_apparent": false,
+            "unreasonable_connected": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "causation": true,
+            "costs": false,
+            "encouraged": false,
+            "noProspect": false,
+            "notice": true,
+            "unreasonable": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "no_reasonable_prospect": false,
+            "unreasonable_act": true,
+            "costs_incurred": false
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_causation": true,
+            "encouraged": false,
+            "no_prospect_apparent": false,
+            "unreasonable_connected": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "causation": true,
+            "costs": false,
+            "encouraged": false,
+            "noProspect": true,
+            "notice": false,
+            "unreasonable": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "no_reasonable_prospect": true,
+            "unreasonable_act": true,
+            "costs_incurred": false
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_causation": true,
+            "encouraged": false,
+            "no_prospect_apparent": true,
+            "unreasonable_connected": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "causation": true,
+            "costs": false,
+            "encouraged": false,
+            "noProspect": true,
+            "notice": true,
+            "unreasonable": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "no_reasonable_prospect": true,
+            "unreasonable_act": false,
+            "costs_incurred": false
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_causation": true,
+            "encouraged": false,
+            "no_prospect_apparent": true,
+            "unreasonable_connected": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "causation": true,
+            "costs": false,
+            "encouraged": true,
+            "noProspect": false,
+            "notice": false,
+            "unreasonable": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "no_reasonable_prospect": false,
+            "unreasonable_act": true,
+            "costs_incurred": false
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_causation": true,
+            "encouraged": true,
+            "no_prospect_apparent": false,
+            "unreasonable_connected": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "causation": true,
+            "costs": false,
+            "encouraged": true,
+            "noProspect": false,
+            "notice": true,
+            "unreasonable": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "no_reasonable_prospect": false,
+            "unreasonable_act": true,
+            "costs_incurred": false
+          },
+          "reviewed_inputs": {
+            "fwc_satisfied_causation": true,
+            "encouraged": true,
+            "no_prospect_apparent": false,
+            "unreasonable_connected": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/fair_work_dismissal_procedure/procedure-403-2.json",
+      "candidate_sha256": "b7b9d309d0a383d27baa17db4327cbf7d372ba21965e2171e9a7fbb9b0d832f4",
+      "source_key": "fair-work-act-2009",
+      "version_id": "C2026C00355",
+      "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+      "provision_key": "v3:8fb71344ba9b8fc00379e7a855bdc591f6b3dcc0a3bf720e5a93d078f1ed6f69",
+      "reviewed_rule": "fw_up_schedule_cap",
+      "reviewed_formula_sha256": "61294bca1304dc7a211f7d98205e6313a323b06dfa82415ad0a2b5b6bd82771e",
+      "assumptions": "The reviewed output identifies a prohibited excess. The candidate omits whether the amount exceeds the scheduled limit.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "exceeds": false,
+            "item": true,
+            "schedule": true
+          },
+          "candidate_inputs": {
+            "schedule_prescribed": true,
+            "item_in_schedule": true
+          },
+          "reviewed_inputs": {
+            "schedule_prescribed": true,
+            "item_in_schedule": true,
+            "exceeds_rate_or_amount": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "c1a2978b63b19e1994411d64474a66a679d34b2cf170c5560550c6c3628d69e5"
+}

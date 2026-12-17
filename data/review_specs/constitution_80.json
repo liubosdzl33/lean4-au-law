@@ -1,0 +1,96 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "80",
+  "provision_key": "v3:fec72fb14596ab828b41f5d37e95f787e9372c6ee4ef86aea6b72f889374e127",
+  "provision_sha256": "f5add35b8bbf7c04ea732a1584542350b073b650784eb0d89ac8e49b5b25daaf",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "80": {
+      "start": 0,
+      "end": 324,
+      "sha256": "f5add35b8bbf7c04ea732a1584542350b073b650784eb0d89ac8e49b5b25daaf"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_jury",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "indictment",
+        "commonwealth_offence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "indictment"
+          },
+          {
+            "var": "commonwealth_offence"
+          }
+        ]
+      },
+      "review_note": "Trial on indictment of an offence against Commonwealth law shall be by jury.",
+      "passage_ids": [
+        "80"
+      ]
+    },
+    {
+      "id": "constitution_state_venue",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "covered_trial",
+        "offence_in_state",
+        "trial_in_that_state"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "covered_trial"
+          },
+          {
+            "var": "offence_in_state"
+          },
+          {
+            "var": "trial_in_that_state"
+          }
+        ]
+      },
+      "review_note": "A covered trial for an offence committed in a State is to be held in that State.",
+      "passage_ids": [
+        "80"
+      ]
+    },
+    {
+      "id": "constitution_other_venue",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "covered_trial",
+        "outside_states",
+        "parliament_prescribed_place"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "covered_trial"
+          },
+          {
+            "var": "outside_states"
+          },
+          {
+            "var": "parliament_prescribed_place"
+          }
+        ]
+      },
+      "review_note": "For a covered offence outside any State, venue is as Parliament prescribes.",
+      "passage_ids": [
+        "80"
+      ]
+    }
+  ]
+}

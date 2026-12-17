@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "262d01da7e4552a8607d8175d977aa1b5311e512a501f6ab40a7e049181a2d43",
+  "scenarios_sha256": "50c760101e7c16ad97235ce0b8cbdf74c36259cd13cf31eeaac7c8ffd8f8ee09",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -11388,6 +11388,579 @@
           "source_key": "fair-work-act-2009",
           "provision": "396",
           "sha256": "5a1bbc95d8c610b064707f44aff46875d4d1b5f32b721283918e18c0916f25f7"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-procedure-paper-consent",
+      "interpretation": "Section 397(2) requires party consent for a decision without conference or hearing.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_up_paper_decision",
+          "source_key": "fair-work-act-2009",
+          "provision": "397",
+          "sha256": "006e98859055cde0c4d631e53a3dca0a5f2c89f4899040851b53d635db8abac4"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-procedure-paper-adequacy",
+      "interpretation": "Section 397(2) requires the FWC to consider determination in the parties’ absence adequate.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_up_paper_decision",
+          "source_key": "fair-work-act-2009",
+          "provision": "397",
+          "sha256": "006e98859055cde0c4d631e53a3dca0a5f2c89f4899040851b53d635db8abac4"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-procedure-contested-paper",
+      "interpretation": "Section 397(2) permits a paper decision despite the subsection (1) conference or hearing requirement.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 4,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "matter_under_part": true,
+          "disputed_facts": true,
+          "adequate_without_parties": true,
+          "parties_consent": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_up_contested",
+          "source_key": "fair-work-act-2009",
+          "provision": "397",
+          "sha256": "8a8cb690e492e6563d3d1d46a51a73afc007fd121ebee1f001feed4653822cdf"
+        },
+        {
+          "id": "fw_up_paper_decision",
+          "source_key": "fair-work-act-2009",
+          "provision": "397",
+          "sha256": "006e98859055cde0c4d631e53a3dca0a5f2c89f4899040851b53d635db8abac4"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-procedure-hearing-views",
+      "interpretation": "Section 399(1) requires consideration of the parties’ views.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_up_hearing_gate",
+          "source_key": "fair-work-act-2009",
+          "provision": "399",
+          "sha256": "a8422952c276aee513584ed61a7374c796b90578a4610e6311f1d3f3b68b481a"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-procedure-hearing-efficiency",
+      "interpretation": "Section 399(1) requires consideration of effective and efficient resolution.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_up_hearing_gate",
+          "source_key": "fair-work-act-2009",
+          "provision": "399",
+          "sha256": "a8422952c276aee513584ed61a7374c796b90578a4610e6311f1d3f3b68b481a"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-procedure-appeal-public-interest",
+      "interpretation": "Section 400(1) requires a public interest finding for permission.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_up_appeal_permission",
+          "source_key": "fair-work-act-2009",
+          "provision": "400",
+          "sha256": "ad57f936b9819255d810c775422cf213a722951d1a892ffb407dc720ebb9e23e"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-procedure-fact-appeal-error",
+      "interpretation": "The specific restriction in section 400(2) does not apply to a significant error of fact.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_up_fact_appeal_bar",
+          "source_key": "fair-work-act-2009",
+          "provision": "400",
+          "sha256": "38e90580862ff3c9632ee4db94718cecf41d4567e82eb105b0afdd58e5f8da4f"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-procedure-party-costs-causation",
+      "interpretation": "Section 400A requires satisfaction of causation.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_up_party_costs",
+          "source_key": "fair-work-act-2009",
+          "provision": "400A",
+          "sha256": "1f6ef500a161b1416889dad23035cd53a56f061a2cb029affa2d6839b6af80cd"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-procedure-representative-ground-alternative",
+      "interpretation": "Unreasonable connected conduct is an alternative to the encouragement ground.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 5,
+      "barred": 8,
+      "overlap": 2,
+      "witnesses": [
+        {
+          "fwc_satisfied_causation": true,
+          "encouraged": false,
+          "no_prospect_apparent": false,
+          "unreasonable_connected": true
+        },
+        {
+          "fwc_satisfied_causation": true,
+          "encouraged": false,
+          "no_prospect_apparent": true,
+          "unreasonable_connected": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_up_representative_ground",
+          "source_key": "fair-work-act-2009",
+          "provision": "401",
+          "sha256": "030008ed7b76c273df062c200679f24d44bd7a87d7a9aaa610265061586de323"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-procedure-representative-ground-causation",
+      "interpretation": "Section 401(1A) requires causation of the other party’s costs.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 5,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_up_representative_ground",
+          "source_key": "fair-work-act-2009",
+          "provision": "401",
+          "sha256": "030008ed7b76c273df062c200679f24d44bd7a87d7a9aaa610265061586de323"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-procedure-representative-permission",
+      "interpretation": "Section 401 requires permission to be required under section 596.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_up_representative_scope",
+          "source_key": "fair-work-act-2009",
+          "provision": "401",
+          "sha256": "3e485d84745de7e16a1b384322badc35255376e71247e999a2413faf716ff92a"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-procedure-schedule-listed",
+      "interpretation": "Section 403 caps listed items when a schedule is prescribed.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_up_schedule_cap",
+          "source_key": "fair-work-act-2009",
+          "provision": "403",
+          "sha256": "02887c7d40b9fac03e54ea97a84fdbc1ab2247a923e9d32d5fb03c53de346fe1"
+        }
+      ]
+    },
+    {
+      "id": "dismissal-procedure-order-bound",
+      "interpretation": "Section 405 applies to a person bound by an order under the Part.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "fw_up_order_breach",
+          "source_key": "fair-work-act-2009",
+          "provision": "405",
+          "sha256": "e2cf455ca7e0a9e97fd9a7459b8f0ce899442c0bcc04779b88efebe9b84eface"
+        }
+      ]
+    },
+    {
+      "id": "constitution-senate-default",
+      "interpretation": "Section 22 default quorum applies until Parliament otherwise provides.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_quorum_default",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "22",
+          "sha256": "7ffbbba59cbb1a82e2427f99de7c6ee8200285ee94fb6057c5dd16633318bee7"
+        }
+      ]
+    },
+    {
+      "id": "constitution-dissolution-expiry",
+      "interpretation": "Section 57 forbids simultaneous dissolution within six months of expiry by effluxion of time.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 1,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_deadlock_dissolution",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "57",
+          "sha256": "72dad3c33a5c0a00b9f3078746a5269a491444c05496d6fcd94f964c54fd6273"
+        }
+      ]
+    },
+    {
+      "id": "constitution-joint-sitting-dissolution",
+      "interpretation": "A section 57 joint sitting requires a qualifying dissolution and renewed disagreement.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_joint_sitting",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "57",
+          "sha256": "ae19a4084260f9a2025079c72abece48890fa6b8c34e021da1deb69560231608"
+        }
+      ]
+    },
+    {
+      "id": "constitution-minister-membership",
+      "interpretation": "Section 64 limits a non-member minister to three months after the first general election.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_minister_nonmember_limit",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "64",
+          "sha256": "5b96b6aacffe2b7acd3af68e84c51f967e589bb975527bb6987fd1431f3c4976"
+        }
+      ]
+    },
+    {
+      "id": "constitution-judicial-removal-session",
+      "interpretation": "Section 72 requires addresses from both Houses in the same session.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_judicial_removal",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "72",
+          "sha256": "3120d10e493b851af6cbc12d702b74feb2d2c2348bf13e61fe2b3f88d5725b08"
+        }
+      ]
+    },
+    {
+      "id": "constitution-judicial-pay",
+      "interpretation": "Section 72 protects remuneration during continuance in office.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_remuneration_bar",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "72",
+          "sha256": "4cce94e011874b68a13d10212fb619412ed68133de58c7439afae92fff966374"
+        }
+      ]
+    },
+    {
+      "id": "constitution-original-additional",
+      "interpretation": "Sections 75 and 76 categories can overlap. Section 76 permits legislation conferring jurisdiction.",
+      "expect": "overlap",
+      "assignments": 512,
+      "enabled": 496,
+      "barred": 480,
+      "overlap": 465,
+      "witnesses": [
+        {
+          "treaty": false,
+          "foreign_representative": false,
+          "commonwealth_party": false,
+          "interstate_dispute": false,
+          "constitutional_writ_officer": true,
+          "constitution_or_interpretation": false,
+          "commonwealth_law": false,
+          "admiralty": false,
+          "same_subject_different_states": true
+        },
+        {
+          "treaty": false,
+          "foreign_representative": false,
+          "commonwealth_party": false,
+          "interstate_dispute": false,
+          "constitutional_writ_officer": true,
+          "constitution_or_interpretation": false,
+          "commonwealth_law": false,
+          "admiralty": true,
+          "same_subject_different_states": false
+        },
+        {
+          "treaty": false,
+          "foreign_representative": false,
+          "commonwealth_party": false,
+          "interstate_dispute": false,
+          "constitutional_writ_officer": true,
+          "constitution_or_interpretation": false,
+          "commonwealth_law": false,
+          "admiralty": true,
+          "same_subject_different_states": true
+        },
+        {
+          "treaty": false,
+          "foreign_representative": false,
+          "commonwealth_party": false,
+          "interstate_dispute": false,
+          "constitutional_writ_officer": true,
+          "constitution_or_interpretation": false,
+          "commonwealth_law": true,
+          "admiralty": false,
+          "same_subject_different_states": false
+        },
+        {
+          "treaty": false,
+          "foreign_representative": false,
+          "commonwealth_party": false,
+          "interstate_dispute": false,
+          "constitutional_writ_officer": true,
+          "constitution_or_interpretation": false,
+          "commonwealth_law": true,
+          "admiralty": false,
+          "same_subject_different_states": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_additional_jurisdiction",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "76",
+          "sha256": "c3112c34faa4c90d79c6d1afaa2707838b50b7f2af9e1b7445c6bd54aa0d945d"
+        },
+        {
+          "id": "constitution_original_jurisdiction",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "75",
+          "sha256": "9a8a2685ebb2a2adda8fb75c625a9d360b9a74b0c94479eef469111d5b7149de"
+        }
+      ]
+    },
+    {
+      "id": "constitution-jury-indictment",
+      "interpretation": "Section 80 jury requirement here concerns trials on indictment.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_jury",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "80",
+          "sha256": "67100857d2be5aae3e4bf92df871a9a7945d01215f87a3b41ad9db525c9045d5"
+        }
+      ]
+    },
+    {
+      "id": "constitution-state-inconsistency",
+      "interpretation": "Section 109 invalidity to the extent of inconsistency requires a supplied inconsistency finding.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_state_invalid_extent",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "109",
+          "sha256": "e4e80f2c5ce59cac0d4279df64ff4e07582909268e729aa9bd979892a8d98ddb"
+        }
+      ]
+    },
+    {
+      "id": "constitution-referendum-national",
+      "interpretation": "Section 128 requires national approval as well as a majority of States.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_referendum_approval",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "128",
+          "sha256": "9d1404d2822afecbb6272ec28db3dc5273f78f8b0d56be92f603f82a2cf1750b"
+        }
+      ]
+    },
+    {
+      "id": "constitution-referendum-affected-state",
+      "interpretation": "A required affected State must approve under the final paragraph of section 128.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_referendum_approval",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "128",
+          "sha256": "9d1404d2822afecbb6272ec28db3dc5273f78f8b0d56be92f603f82a2cf1750b"
+        }
+      ]
+    },
+    {
+      "id": "constitution-referendum-alternative",
+      "interpretation": "The alternative section 128 route can permit submission without ordinary passage by both Houses.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 2,
+      "barred": 64,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "first_absolute": true,
+          "other_rejects_or_disagrees": true,
+          "interval_three_months": true,
+          "same_or_next_session": true,
+          "second_absolute": true,
+          "other_again_rejects_or_disagrees": true,
+          "absolute_each_house": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_deadlock_submission",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "128",
+          "sha256": "fa6bf971b2b9b1c0569f7f9711b373e03a9a7350baf061fccb58ee39b1365fd0"
         }
       ]
     }

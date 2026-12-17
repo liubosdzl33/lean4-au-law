@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:32:38.506577+00:00",
+  "source": {
+    "key": "evidence-act-1995",
+    "title": "Evidence Act 1995",
+    "version_id": "C2025C00340",
+    "url": "https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+  },
+  "provision": "1",
+  "provision_key": "v3:7fc0cddd9ec3d73783d17ea00acdcf396db2a03c265775312122bbc0c0eb414e",
+  "locator": "Chapter 1 — Preliminary / Part 1.1 — Formal matters / section 1 Short title",
+  "extractor_version": 5,
+  "provision_sha256": "a76fe39d319a3727023650d437503897ebf88810ff4cc615e11f0ec703235b39",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 62,
+    "sha256": "a76fe39d319a3727023650d437503897ebf88810ff4cc615e11f0ec703235b39"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_5384514aecdacfa3c1a2.",
+  "usage": {
+    "elapsed_ms": 1571.19,
+    "prompt_sha256": "eeee35a87de1d8fcc80c218a0d92ad4d8fc0769f939e03b3e669d20bc0bf7333",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 328,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 146,
+    "load_duration_ns": 132416025
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1571.19,
+        "prompt_sha256": "eeee35a87de1d8fcc80c218a0d92ad4d8fc0769f939e03b3e669d20bc0bf7333",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 328,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 146,
+        "load_duration_ns": 132416025
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_5384514aecdacfa3c1a2",
+    "meaning": "the act is cited with the short title 'evidence act 1995'",
+    "inputs": [
+      "short_title_cited"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "short_title_cited",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the legal effect of the citation",
+      "does not model the requirement for citation in official documents",
+      "does not model the consequences of failure to cite"
+    ]
+  },
+  "formula": {
+    "var": "short_title_cited"
+  },
+  "evidence_span": {
+    "start": 14,
+    "end": 62,
+    "sha256": "d0819d49c93c007aae2e158dc4c9dffc0cb86efff5468fea205ae8203934ab00"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

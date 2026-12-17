@@ -1,0 +1,83 @@
+{
+  "jobs": [
+    {
+      "name": "constitution-5",
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision_key": "v3:b02fbf98c96d2d6b24fe3266fbdacc6661c3a76bc82664b8cd6d2f2d7498ab1f",
+      "focus": "",
+      "task": "Identify the deadline for summoning Parliament after a general election."
+    },
+    {
+      "name": "constitution-22",
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision_key": "v3:bdefe70f11a38e2d862f588f401fa5917739c1fb891fe0dea142d80ce29e3907",
+      "focus": "",
+      "task": "Identify the default Senate quorum."
+    },
+    {
+      "name": "constitution-23",
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision_key": "v3:550da67e0772989e03b33d3d4aa70f702f6ce334f2cb85fbdcc72babdb96a485",
+      "focus": "",
+      "task": "Identify the rule for equal votes in the Senate."
+    },
+    {
+      "name": "constitution-28",
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision_key": "v3:e4f405abd14cc2621eb9540a35bace268f00b8b09d6d67fe5a1f606850cf7eb7",
+      "focus": "",
+      "task": "Identify the duration and early dissolution of the House."
+    },
+    {
+      "name": "constitution-61",
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision_key": "v3:dc96b1ec2412f4d81dadfd8e197fd92895d78e257aee600a6e735f5bd97ec1c6",
+      "focus": "",
+      "task": "Identify the scope of executive power."
+    },
+    {
+      "name": "constitution-64",
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision_key": "v3:97120fda5403e6fb5452cef329ffa049b736e0531e5049e06be88134a8f9a155",
+      "focus": "",
+      "task": "Identify the limit for ministers who are not members of Parliament."
+    },
+    {
+      "name": "constitution-71",
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision_key": "v3:6556864936d00cf679e458af03adbba2daac84655d62f6cb75e9ab9589d78545",
+      "focus": "",
+      "task": "Identify the composition of the High Court."
+    },
+    {
+      "name": "constitution-75",
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision_key": "v3:6ee5dc7e21ac9580a15eb5c0d8463ff25ad916c4701bc93e6e869b31fa1735df",
+      "focus": "",
+      "task": "Identify the categories of original jurisdiction."
+    },
+    {
+      "name": "constitution-76",
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision_key": "v3:2afa063cbdc35d7743dbbfe463789eac693d187c1ec0be5da69ddbd9e45d4ccc",
+      "focus": "",
+      "task": "Identify the categories for additional jurisdiction."
+    },
+    {
+      "name": "constitution-80",
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision_key": "v3:fec72fb14596ab828b41f5d37e95f787e9372c6ee4ef86aea6b72f889374e127",
+      "focus": "",
+      "task": "Identify the jury trial requirement."
+    },
+    {
+      "name": "constitution-109",
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision_key": "v3:ccdb27c251f6d701c8b485d2ff3bdb257c3c6e20d57d3c97d83a383c76fcb708",
+      "focus": "",
+      "task": "Identify the rule for inconsistent State laws."
+    }
+  ],
+  "skipped": [],
+  "limits": "Unreviewed source-bound drafts."
+}

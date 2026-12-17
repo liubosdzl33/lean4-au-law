@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:34:25.878500+00:00",
+  "source": {
+    "key": "commonwealth-of-australia-constitution-act",
+    "title": "Commonwealth of Australia Constitution Act",
+    "version_id": "C2013Q00005",
+    "url": "https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub",
+    "sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b"
+  },
+  "provision": "1",
+  "provision_key": "v3:d2b70370132e6e8f8db99927a55cfb3bb673d1d4cdf237feb8816d25c46e7889",
+  "locator": "section 1 Short title.",
+  "extractor_version": 5,
+  "provision_sha256": "6c096d68d33ca94d92b957585a59eca2ce21bd687ebf90d327bbffddb0410738",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 88,
+    "sha256": "6c096d68d33ca94d92b957585a59eca2ce21bd687ebf90d327bbffddb0410738"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_f85a30c4c0b810199c43.",
+  "usage": {
+    "elapsed_ms": 1595.7,
+    "prompt_sha256": "7519473f44ec32adbb69324753566d4c0a67efd1708985d4ed1ddac515b40ec1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 312,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 144,
+    "load_duration_ns": 133261175
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1595.7,
+        "prompt_sha256": "7519473f44ec32adbb69324753566d4c0a67efd1708985d4ed1ddac515b40ec1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 312,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 144,
+        "load_duration_ns": 133261175
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_f85a30c4c0b810199c43",
+    "meaning": "true means the Act is officially named as the Commonwealth of Australia Constitution Act",
+    "inputs": [
+      "title_assigned"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "title_assigned",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the legal effect of the title assignment",
+      "does not model the process of assigning the title",
+      "does not model the authority under which the title is assigned"
+    ]
+  },
+  "formula": {
+    "var": "title_assigned"
+  },
+  "evidence_span": {
+    "start": 16,
+    "end": 88,
+    "sha256": "b060498c0e23583f07d10e9330e0c0ffbdce7b4a5644e2b76877ff735cb1a09e"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

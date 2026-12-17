@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:32:29.976363+00:00",
+  "source": {
+    "key": "corporations-regulations-2001",
+    "title": "Corporations Regulations 2001",
+    "version_id": "F2026C00854",
+    "url": "https://www.legislation.gov.au/F2001B00274/2026-09-01/2026-09-01/text/original/epub",
+    "sha256": "daf6e4010510d27ddbf2b61b2e5cb62a2314b8c989afb74a85b36f75b5eff340"
+  },
+  "provision": "1.0.01",
+  "provision_key": "v3:81029143b8beded1a4f6ae0c63465709d398da4d3c6dc3a973af3c55ad60d31e",
+  "locator": "Chapter 1 — Introductory / Part 1.0 — Miscellaneous / section 1.0.01 Name of Regulations",
+  "extractor_version": 5,
+  "provision_sha256": "5451880c4bc47ac0b045c4801180bd8b98de58935688a615a8595a8094799628",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 84,
+    "sha256": "5451880c4bc47ac0b045c4801180bd8b98de58935688a615a8595a8094799628"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_e76f8d06401e008f26ff.",
+  "usage": {
+    "elapsed_ms": 1732.66,
+    "prompt_sha256": "e0891b9519fe65c00bb6b4c559665da33091f5654b6f15c9d9d306e4a3087bc0",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 345,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 160,
+    "load_duration_ns": 131242717
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1732.66,
+        "prompt_sha256": "e0891b9519fe65c00bb6b4c559665da33091f5654b6f15c9d9d306e4a3087bc0",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 345,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 160,
+        "load_duration_ns": 131242717
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_e76f8d06401e008f26ff",
+    "meaning": "true means the regulations are named as stated",
+    "inputs": [
+      "regulations_named_corporations_regulations_2001"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "regulations_named_corporations_regulations_2001",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the legal effect of the regulation name",
+      "does not model the application of the regulations",
+      "does not model the scope of the regulations"
+    ]
+  },
+  "formula": {
+    "var": "regulations_named_corporations_regulations_2001"
+  },
+  "evidence_span": {
+    "start": 27,
+    "end": 84,
+    "sha256": "d782c3a41989ef299bd935e68dd50c0d88fe7a6a1c567d08f3fe761c51e7f27e"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

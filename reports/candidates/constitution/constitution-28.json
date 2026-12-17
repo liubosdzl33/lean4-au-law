@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:26:33.045168+00:00",
+  "source": {
+    "key": "commonwealth-of-australia-constitution-act",
+    "title": "Commonwealth of Australia Constitution Act",
+    "version_id": "C2013Q00005",
+    "url": "https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub",
+    "sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b"
+  },
+  "provision": "28",
+  "provision_key": "v3:e4f405abd14cc2621eb9540a35bace268f00b8b09d6d67fe5a1f606850cf7eb7",
+  "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 28 Duration of House of Representatives.",
+  "extractor_version": 5,
+  "provision_sha256": "b58543057099c2dc720db4be38abcb328e8d1fd3dc9eb96336b8e32b0f72210e",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 208,
+    "sha256": "b58543057099c2dc720db4be38abcb328e8d1fd3dc9eb96336b8e32b0f72210e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the duration and early dissolution of the House.",
+  "usage": {
+    "elapsed_ms": 1042.6,
+    "prompt_sha256": "cfbd2a61803c1cdca1c8eb6d93b56c5e1e4e869caf9fae1bafc413ba51396f4f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 325,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 87,
+    "load_duration_ns": 132047341
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1042.6,
+        "prompt_sha256": "cfbd2a61803c1cdca1c8eb6d93b56c5e1e4e869caf9fae1bafc413ba51396f4f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 325,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 87,
+        "load_duration_ns": 132047341
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "dissolution_early",
+    "meaning": "true means the House is dissolved before completing three years",
+    "inputs": [
+      "governor_general_action"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "governor_general_action",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "duration_of_term_not_specified",
+      "constitutional_provisions_not_explicitly_referenced"
+    ]
+  },
+  "formula": {
+    "var": "governor_general_action"
+  },
+  "evidence_span": {
+    "start": 42,
+    "end": 208,
+    "sha256": "0de1ca961174eba4a25b50f0138fc8bfefaa77137cc2e7c2477055c4da6422c5"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

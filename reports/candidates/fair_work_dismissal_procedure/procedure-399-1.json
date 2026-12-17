@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:20:38.042425+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "399",
+  "provision_key": "v3:9810488a1aa61e2765c6dfdb86b4b0e93ffe13d9d5d848be3176949904e4e7cf",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 399 Hearings",
+  "extractor_version": 5,
+  "provision_sha256": "852bb23d1ba8828264cf7b82b4c2ff4987bf923e12910d747e4f12338b733bfd",
+  "focus": "1",
+  "focus_span": {
+    "start": 13,
+    "end": 307,
+    "sha256": "b182721445816dd31b15932c9b3cdb60c3884f163838097fcbcddcc67bacb35f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the requirements for holding a hearing.",
+  "usage": {
+    "elapsed_ms": 2306.89,
+    "prompt_sha256": "65d76cb4b2cc6ca302a2a0d0581ffa55c765f7e2d70a389e8930038b6f20cd5c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 374,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 190,
+    "load_duration_ns": 129129547
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2306.89,
+        "prompt_sha256": "65d76cb4b2cc6ca302a2a0d0581ffa55c765f7e2d70a389e8930038b6f20cd5c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 374,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 190,
+        "load_duration_ns": 129129547
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "hearing_required",
+    "meaning": "true means the FWC must hold a hearing as per the condition in subsection 1",
+    "inputs": [
+      "notice_given",
+      "parties_views_considered",
+      "hearing_effective_efficient"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "parties_views_considered",
+          "value": true
+        },
+        {
+          "input": "hearing_effective_efficient",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the FWC's discretion to determine appropriateness",
+      "does not model the specific criteria for 'most effective and efficient'",
+      "does not model the interaction between the listed factors"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "parties_views_considered"
+      },
+      {
+        "var": "hearing_effective_efficient"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 13,
+    "end": 306,
+    "sha256": "e10b401ac17f2cd58fd636ca9c3eecf755d7c698dac71f1c49ae316ed49b6a5e"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,45 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "28",
+  "provision_key": "v3:e4f405abd14cc2621eb9540a35bace268f00b8b09d6d67fe5a1f606850cf7eb7",
+  "provision_sha256": "b58543057099c2dc720db4be38abcb328e8d1fd3dc9eb96336b8e32b0f72210e",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "28": {
+      "start": 0,
+      "end": 208,
+      "sha256": "b58543057099c2dc720db4be38abcb328e8d1fd3dc9eb96336b8e32b0f72210e"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_house_term",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 3,
+      "unit": "years",
+      "review_note": "The House continues for three years from first meeting unless sooner dissolved.",
+      "passage_ids": [
+        "28"
+      ]
+    },
+    {
+      "id": "constitution_early_dissolution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "governor_general"
+      ],
+      "formula": {
+        "var": "governor_general"
+      },
+      "review_note": "Section 28 permits earlier dissolution by the Governor-General.",
+      "passage_ids": [
+        "28"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:21:33.599620+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "405",
+  "provision_key": "v3:257ec82cec99c244d46fbbbaec89a037a2bdc463f08676f24e4e428ff21bb451",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 405 Contravening orders under this Part",
+  "extractor_version": 5,
+  "provision_sha256": "552ede194bb9d5102c57607ecf62bb6dd31b8ede4f882d971775e9b8484c2748",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 195,
+    "sha256": "552ede194bb9d5102c57607ecf62bb6dd31b8ede4f882d971775e9b8484c2748"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the prohibition on contravening an order.",
+  "usage": {
+    "elapsed_ms": 2267.94,
+    "prompt_sha256": "52c679255907190a05d57be01ef2c0f5b7b139de621a5840b2b28d9fd1b0d67d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 522,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 112,
+    "load_duration_ns": 130539972
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1613.16,
+        "prompt_sha256": "f0b79a1aad48e1c4a2aa59409359f73421c89e9a99da7d465e2546dd069f7966",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 365,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 132,
+        "load_duration_ns": 129577648
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2267.94,
+        "prompt_sha256": "52c679255907190a05d57be01ef2c0f5b7b139de621a5840b2b28d9fd1b0d67d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 522,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 112,
+        "load_duration_ns": 130539972
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "prohibition_on_contra_vening_order",
+    "meaning": "true means the person is prohibited from contravening a term of the order",
+    "inputs": [
+      "order_applies",
+      "order_term_exists"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "order_applies",
+          "value": true
+        },
+        {
+          "input": "order_term_exists",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the nature of the order is not modeled",
+      "the consequences of contravention are not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "order_applies"
+      },
+      {
+        "var": "order_term_exists"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 40,
+    "end": 130,
+    "sha256": "9e32a9ac801099a8d8b722e488906211af6ba879c4c5635b99379e02064c2fc9"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

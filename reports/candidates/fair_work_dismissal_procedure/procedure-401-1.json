@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:21:10.883294+00:00",
+  "source": {
+    "key": "fair-work-act-2009",
+    "title": "Fair Work Act 2009",
+    "version_id": "C2026C00355",
+    "url": "https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub",
+    "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+  },
+  "provision": "401",
+  "provision_key": "v3:a566ff1a6a9ecf27cb96f0c3849b8aaa17c4584d0ac7fa713b0b477bed065ba3",
+  "locator": "Chapter 3 — Rights and responsibilities of employees, employers, organisations etc. / Part 3 ‑ 2 — Unfair dismissal / Division 5 — Procedural matters / section 401 Costs orders against lawyers and paid agents",
+  "extractor_version": 5,
+  "provision_sha256": "bd8396a9b16cdf1de385658b1a9dede507f4b064b395b1e0542f96216f85e96d",
+  "focus": "1",
+  "focus_span": {
+    "start": 49,
+    "end": 423,
+    "sha256": "4bef0952c847e3cc6258d787bdd7d76935448cf87081fc95ddca8ff27f57c745"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify when the representative costs section applies.",
+  "usage": {
+    "elapsed_ms": 1965.31,
+    "prompt_sha256": "388816ce5abfd704a78623e67f4d70a9ad250d6836a4069bdc25b212a7146cab",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 405,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 187,
+    "load_duration_ns": 137808311
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1965.31,
+        "prompt_sha256": "388816ce5abfd704a78623e67f4d70a9ad250d6836a4069bdc25b212a7146cab",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 405,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 187,
+        "load_duration_ns": 137808311
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "rep_costs_applies",
+    "meaning": "true means the representative costs section applies when all conditions are met.",
+    "inputs": [
+      "notice_given",
+      "party_engaged_representative",
+      "permission_required"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "party_engaged_representative",
+          "value": true
+        },
+        {
+          "input": "permission_required",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "does not model the specific content of section 394 or section 596",
+      "does not model the definition of 'lawyer' or 'paid agent'",
+      "does not model the FWC’s permission process"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "party_engaged_representative"
+      },
+      {
+        "var": "permission_required"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 49,
+    "end": 422,
+    "sha256": "c8ef8eb0584347cd22f646b859ad9a297434eeaf7cbe3aa4bd3b9fafe974c32a"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

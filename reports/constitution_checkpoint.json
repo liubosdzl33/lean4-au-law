@@ -1,0 +1,62 @@
+{
+  "updated_at_utc": "2026-12-17T01:27:16.409621+00:00",
+  "jobs_sha256": "7c25fe7cfdb5a927f56d3e4b964572f6fee878fac085856df64ae23e58a46097",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "constitution-5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "df6a6c9beea9daf1ebc64d00080e1c8d13211cf49f010dcc70ec1966640e9e9c"
+    },
+    {
+      "name": "constitution-22",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d691b2e267a94346a0dbf2bad674ce0729efdf338c55230f1cacb7cc00b8a5c3"
+    },
+    {
+      "name": "constitution-23",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "41939c1516bd6bbbf525d4c982d76b734ef705905e30b7a48a078bbc726de348"
+    },
+    {
+      "name": "constitution-28",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8e7d1736a1acb3a7bbb007e8348a32ca66df1011eb211d8fa096a82048f8ab69"
+    },
+    {
+      "name": "constitution-61",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d6dc970bb33b3ac47ca4689cc996e9d3822067824a80d8b2f44b3e4d7265504b"
+    },
+    {
+      "name": "constitution-64",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2831d565e671f3719983bcc44187d679aa6a82c4f0d3115acc7646ef357a9983"
+    },
+    {
+      "name": "constitution-71",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8eacc4b9e5b465837c7ffc5d680e3572539802eeb501491f1c07364110924610"
+    },
+    {
+      "name": "constitution-75",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "32264a12ef33385812fd79cd11bb5d2016dd54c2d209db890b9ba850739eb304"
+    },
+    {
+      "name": "constitution-76",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c030a71418fd5e0f1cec34ec22e73c2334b4c4ac59447c5ca901d5b640b4729d"
+    },
+    {
+      "name": "constitution-80",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "580554dccc4edba8d86dfe0070cbdeb80b38462922b24816bd42340ddc22b01a"
+    },
+    {
+      "name": "constitution-109",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "372f7d743b62c6fd45c1987fe185e11b46d39b7222e79d28d670432a5fd7e10f"
+    }
+  ]
+}

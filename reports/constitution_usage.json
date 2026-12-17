@@ -1,0 +1,237 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/constitution_checkpoint.json",
+      "sha256": "fe7f6757056ea7baf532262d3cb55e38e4413493ee43ed41d0568c77bd488598",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "constitution-5",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2314.3,
+                "prompt_sha256": "139e05c1de221c9b26cda8814bf989ef10e4f7270bdde0790a686c01228808cf",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 413,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 215,
+                "load_duration_ns": 132270318
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "constitution-22",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2032.17,
+                "prompt_sha256": "389cabf0027b0f838a8d4068d31af1884604d90a36102e3e5996027b21baf0e1",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 320,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 158,
+                "load_duration_ns": 131085714
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "constitution-23",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1485.08,
+                "prompt_sha256": "cb9b321390dd4913497940c201863e36e5b44e38153fc4fdbe7441a09e4a0e09",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 336,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 128,
+                "load_duration_ns": 132604017
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "constitution-28",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1042.6,
+                "prompt_sha256": "cfbd2a61803c1cdca1c8eb6d93b56c5e1e4e869caf9fae1bafc413ba51396f4f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 325,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 87,
+                "load_duration_ns": 132047341
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "constitution-61",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 4203.16,
+                "prompt_sha256": "8f6a6884c3d3bab2bdbfc4981033dd207f169cd64bd231702bdaa4db28ef1571",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 320,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 298,
+                "load_duration_ns": 128246958
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "constitution-64",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2013.16,
+                "prompt_sha256": "21a907157586809802e46a7119ee873b9d101cd1ebf72ce0325ad01c7168d734",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 395,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 176,
+                "load_duration_ns": 129836573
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "constitution-71",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1775.6,
+                "prompt_sha256": "8856ecddc810e577978c0cc54d496a1b69a0f62058d02611d6b8de05067dddd3",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 358,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 149,
+                "load_duration_ns": 128957372
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "constitution-75",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3350.41,
+                "prompt_sha256": "c018540579b057aabf1b871259ed1c07fe46eab2efd132eea17f50ba28209914",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 411,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 280,
+                "load_duration_ns": 129099536
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "constitution-76",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1845.68,
+                "prompt_sha256": "33f92c02adf1387aedf1bafa9d83fbce26dcb3714547b7627208140788d0298a",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 365,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 171,
+                "load_duration_ns": 133012235
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "constitution-80",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2087.99,
+                "prompt_sha256": "9c5bb883ed26b242a3a750bf94a5c46b99e493161705d8b16b9b46245588bee1",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 338,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 198,
+                "load_duration_ns": 127016372
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "constitution-109",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1969.24,
+                "prompt_sha256": "79ea34d9e18e947aa10d2f65e8a0b78ba79b5fac399cce905d5e5241aeae2e49",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 320,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 179,
+                "load_duration_ns": 129553239
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 11,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 3901,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 2039,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 24119.39,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

@@ -1,0 +1,34 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "1",
+  "provision_key": "v3:177e9f5297826ac278629f3c48367e41002308de042e39909025bb4b73202639",
+  "provision_sha256": "5fd8dd7575e8a962fe13118ff7cdc7fe7ce3ab121a515e3a52b3fa4ce027b57f",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "1": {
+      "start": 0,
+      "end": 271,
+      "sha256": "5fd8dd7575e8a962fe13118ff7cdc7fe7ce3ab121a515e3a52b3fa4ce027b57f"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_legislative_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "federal_parliament"
+      ],
+      "formula": {
+        "var": "federal_parliament"
+      },
+      "review_note": "Section 1 vests Commonwealth legislative power in the Federal Parliament, comprising the Crown, Senate and House.",
+      "passage_ids": [
+        "1"
+      ]
+    }
+  ]
+}

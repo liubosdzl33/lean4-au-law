@@ -1,0 +1,54 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "75",
+  "provision_key": "v3:6ee5dc7e21ac9580a15eb5c0d8463ff25ad916c4701bc93e6e869b31fa1735df",
+  "provision_sha256": "0572c52484d27dbf99777895d0275b26a48af9c80752b2a083e050c1cfe44abb",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "75": {
+      "start": 0,
+      "end": 545,
+      "sha256": "0572c52484d27dbf99777895d0275b26a48af9c80752b2a083e050c1cfe44abb"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_original_jurisdiction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "treaty",
+        "foreign_representative",
+        "commonwealth_party",
+        "interstate_dispute",
+        "constitutional_writ_officer"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "treaty"
+          },
+          {
+            "var": "foreign_representative"
+          },
+          {
+            "var": "commonwealth_party"
+          },
+          {
+            "var": "interstate_dispute"
+          },
+          {
+            "var": "constitutional_writ_officer"
+          }
+        ]
+      },
+      "review_note": "Section 75 confers original jurisdiction in the listed categories. Each category is a supplied legal classification.",
+      "passage_ids": [
+        "75"
+      ]
+    }
+  ]
+}

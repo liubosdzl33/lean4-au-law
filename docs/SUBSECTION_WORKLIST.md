@@ -13,7 +13,7 @@ across sources. These are parser units and can include notes or introductions.
 Legacy rules without passage links cannot be localized. Cross-provision
 references do not count as local text coverage. The
 [example inventory](../reports/next_subsection_batch.json) contains the first
-50 queued units and summaries for the 18 pinned sources. Regenerate it after
+50 queued units and summaries for the 19 pinned sources. Regenerate it after
 changing the manifest, ledger or evidence.
 
 ```sh
@@ -47,3 +47,9 @@ comparisons differ under the supplied assumptions. One comparison has no
 differences over its limited domain. Some input combinations may be
 unrealistic. No drafts were promoted. A reviewer must check the source,
 exceptions, cross-references and assumptions before accepting a rule.
+
+## Current queue
+
+The refreshed [worklist](../reports/next_subsection_batch.json) binds the current ledger and 19 sources. Its [first 20 runnable jobs](../data/draft_jobs/next_subsection.json) use the source-bound builder. All 20 jobs produced Lean-checked, unreviewed drafts. The [checkpoint](../reports/subsection_next_checkpoint.json) and [usage report](../reports/subsection_next_usage.json) record 7,262 prompt tokens, 3,053 generated tokens and 36.0 seconds of model-call time. Drafts require source review before promotion.
+
+Run `python3 tools/check_subsection_queue.py` to check the current worklist and job bindings against the ledger without fetching sources. The job builder additionally checks the pinned source text.

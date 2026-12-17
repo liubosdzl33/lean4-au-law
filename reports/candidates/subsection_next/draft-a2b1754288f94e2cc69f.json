@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:32:25.635687+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "1",
+  "provision_key": "v3:7fd1c6817b5a9bde316f58fa0ec79f52aaec98483f69f1d7c362d9e3874613cd",
+  "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 1 Short title",
+  "extractor_version": 5,
+  "provision_sha256": "5353cffeba22d463d187a8a9d7ee6f368f0fd91c2a546b9c6622ae9d56da21c1",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 66,
+    "sha256": "5353cffeba22d463d187a8a9d7ee6f368f0fd91c2a546b9c6622ae9d56da21c1"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_a2b1754288f94e2cc69f.",
+  "usage": {
+    "elapsed_ms": 1936.46,
+    "prompt_sha256": "a665275c4381d2f58b4bb125eb4ebb09c71db392cf6bf878f7e089f86e60f37f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 332,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 152,
+    "load_duration_ns": 125616682
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1936.46,
+        "prompt_sha256": "a665275c4381d2f58b4bb125eb4ebb09c71db392cf6bf878f7e089f86e60f37f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 332,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 152,
+        "load_duration_ns": 125616682
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_a2b1754288f94e2cc69f",
+    "meaning": "true means the Act is cited as the Corporations Act 2001",
+    "inputs": [
+      "short_title_stated"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "short_title_stated",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the citation does not address corporate governance or regulatory compliance",
+      "the rule does not model the legal effect of the citation",
+      "the rule does not model the application of the Act to corporations"
+    ]
+  },
+  "formula": {
+    "var": "short_title_stated"
+  },
+  "evidence_span": {
+    "start": 14,
+    "end": 66,
+    "sha256": "32ec7728775e316ca51f8bb39b9703e9c58a72a4eb4071c1afb04a87a3bbdae7"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

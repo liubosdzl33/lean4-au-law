@@ -1,0 +1,79 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "398",
+  "provision_key": "v3:96103232ae22d0ea406caf7111f072281f1281fbf0abdcfab24a0370134e5da2",
+  "provision_sha256": "285eeef898c6003d3495f2236673a679c11f2638c6289ffd3013113dbd2f0cff",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "398(1)": {
+      "start": 16,
+      "end": 148,
+      "sha256": "c573c2320c538ca191d7fd378869f81dbb71772b6e91df587a1cb0d1a8265a15"
+    },
+    "398(2)": {
+      "start": 149,
+      "end": 227,
+      "sha256": "d7a6725defaf16b34606ac061ab1a2430f7ababaab56677875ddb78adb5baad1"
+    },
+    "398(3)": {
+      "start": 228,
+      "end": 421,
+      "sha256": "f41faeb450107c56f7472213f9fd52bc23fc0b586a2655743699a39ad0c1e1ec"
+    },
+    "398(4)": {
+      "start": 422,
+      "end": 614,
+      "sha256": "c6650926a8ea153fbe88b28fb103d0d959332e55a82f8277ba2eac8d11273c05"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_up_conference_private",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "conference_under_part"
+      ],
+      "formula": {
+        "var": "conference_under_part"
+      },
+      "review_note": "A conference under this Part must be private.",
+      "passage_ids": [
+        "398(2)"
+      ]
+    },
+    {
+      "id": "fw_up_conference_circumstances",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "considered_circumstance_differences"
+      ],
+      "formula": {
+        "var": "considered_circumstance_differences"
+      },
+      "review_note": "The FWC must consider differences in parties\u2019 circumstances when considering and informing itself about the application.",
+      "passage_ids": [
+        "398(3)"
+      ]
+    },
+    {
+      "id": "fw_up_conference_wishes",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "considered_party_wishes"
+      ],
+      "formula": {
+        "var": "considered_party_wishes"
+      },
+      "review_note": "The FWC must consider the parties\u2019 wishes about how it considers and informs itself about the application.",
+      "passage_ids": [
+        "398(4)"
+      ]
+    }
+  ]
+}

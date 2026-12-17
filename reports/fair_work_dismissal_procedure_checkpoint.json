@@ -1,0 +1,62 @@
+{
+  "updated_at_utc": "2026-12-17T01:21:33.613720+00:00",
+  "jobs_sha256": "c336375196aec5a8cb4e798cd050f02a1a26bfa86b00f5d06cf12484db0a0aa3",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "procedure-397-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "448c7ef6cf590e6926f2e9c2cd1f8d54a34661c7674e52982c030c81a7e9b783"
+    },
+    {
+      "name": "procedure-398-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "941df02b683249e2d47a1e6107ca85b0b27e07f2ad130a68ac79827e746c7118"
+    },
+    {
+      "name": "procedure-399-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "866e8fad66265c9897f63823dbd891f03c7af57ffa4a518a32699b1f2d35ab1a"
+    },
+    {
+      "name": "procedure-400-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c8abaf03e0e6d8f2e9dc3f351d745a94ebf1f5fb1481af9b96bc6367eae69aa9"
+    },
+    {
+      "name": "procedure-400-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0ff2b99e2b0ee7f5a493c60bfe2c7ac1369625d696a13a1593546665698c6729"
+    },
+    {
+      "name": "procedure-400a-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fd45ed90a1255a12bbc14e939cbc12514cf4c91fafa650c80d48852c58311e92"
+    },
+    {
+      "name": "procedure-401-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f87d1664f58923e2c08ae87aff440f236364e7b1d742ab6fea19ac1a8fc7a150"
+    },
+    {
+      "name": "procedure-401-1a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b2bc493adbbfdf6d57dea9612a393bd649085826141292587d271af3acebb04c"
+    },
+    {
+      "name": "procedure-402",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a64beb95a182be508340061436326a142819f9ec7e04410e2adf4a890acd816c"
+    },
+    {
+      "name": "procedure-403-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b7b9d309d0a383d27baa17db4327cbf7d372ba21965e2171e9a7fbb9b0d832f4"
+    },
+    {
+      "name": "procedure-405",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "33db47b2969ea0702fcf19938421ddbc9eda62c474351af6594adebf996abeef"
+    }
+  ]
+}

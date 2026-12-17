@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:27:16.395988+00:00",
+  "source": {
+    "key": "commonwealth-of-australia-constitution-act",
+    "title": "Commonwealth of Australia Constitution Act",
+    "version_id": "C2013Q00005",
+    "url": "https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub",
+    "sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b"
+  },
+  "provision": "109",
+  "provision_key": "v3:ccdb27c251f6d701c8b485d2ff3bdb257c3c6e20d57d3c97d83a383c76fcb708",
+  "locator": "Chapter V. — The States. / section 109 Inconsistency of laws.",
+  "extractor_version": 5,
+  "provision_sha256": "b09b9b97f8b1a4983abcd9be0e2076f534c6df53624b1cc954088de58a139dc0",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 193,
+    "sha256": "b09b9b97f8b1a4983abcd9be0e2076f534c6df53624b1cc954088de58a139dc0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the rule for inconsistent State laws.",
+  "usage": {
+    "elapsed_ms": 1969.24,
+    "prompt_sha256": "79ea34d9e18e947aa10d2f65e8a0b78ba79b5fac399cce905d5e5241aeae2e49",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 320,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 179,
+    "load_duration_ns": 129553239
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1969.24,
+        "prompt_sha256": "79ea34d9e18e947aa10d2f65e8a0b78ba79b5fac399cce905d5e5241aeae2e49",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 320,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 179,
+        "load_duration_ns": 129553239
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "state_law_inconsistent_with_commonwealth",
+    "meaning": "true means the State law is inconsistent with a Commonwealth law",
+    "inputs": [
+      "state_law_exists",
+      "commonwealth_law_exists",
+      "state_law_conflicts_with_commonwealth"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "state_law_exists",
+          "value": true
+        },
+        {
+          "input": "commonwealth_law_exists",
+          "value": true
+        },
+        {
+          "input": "state_law_conflicts_with_commonwealth",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the specific content of the laws",
+      "does not model the process of determining inconsistency",
+      "does not model the consequences beyond invalidity"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "state_law_exists"
+      },
+      {
+        "var": "commonwealth_law_exists"
+      },
+      {
+        "var": "state_law_conflicts_with_commonwealth"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 28,
+    "end": 193,
+    "sha256": "2181a73bfeddffb1e23e445258effc5890dec67f8c5c333b5c42d608462ef234"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

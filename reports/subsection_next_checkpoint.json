@@ -1,0 +1,107 @@
+{
+  "updated_at_utc": "2026-12-17T01:34:30.846292+00:00",
+  "jobs_sha256": "542cb624bee9ee9951320c149d1b13e4012d5b1d38040306059ea3c60d7b3c3b",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "draft-6d15c3f9d29f5a41f264",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0be0290f3e346dc7aa84d03607b7cbd6ac08d81e4b1224d01651e503a3005e67"
+    },
+    {
+      "name": "draft-7cc5c6f46be08ac16cdc",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a62bb33a8d296509d61127b18e145d0f978ef6deb04d69936dab80f7f32371da"
+    },
+    {
+      "name": "draft-a2b1754288f94e2cc69f",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "be436a59354711d14f00460ddf2c1fe02a6baebf95b138aca2593fba576aeab1"
+    },
+    {
+      "name": "draft-e76f8d06401e008f26ff",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c76390da3836427d2bf6f177b7123bae2f58b1452c097ed6e3aaff4bfbe4420a"
+    },
+    {
+      "name": "draft-30e7aa6dff02aa82a248",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "88a7155324904fde2f2cbc8c037a6145806e9efb92d2f1770f639f3274ec96ae"
+    },
+    {
+      "name": "draft-5384514aecdacfa3c1a2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1c45cb6561872d7c8deec8e4d9e8e612e6e17ac88aa860e14cd50227299e55da"
+    },
+    {
+      "name": "draft-516dca1873aafc3211d3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0a2ffcc90d74b8ccc47592ff70aa119a96c0d692e459c225e119842f4bc2429c"
+    },
+    {
+      "name": "draft-7899a57a0f5e1fa68d9a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8ae608b246a9987d56f4eb8706b95aaf5da139658bcd838f7250bacca5714b61"
+    },
+    {
+      "name": "draft-ca87868d1c874cf26579",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b635e69cd0327c09e9616cb2a7a331716cbaf1c1ed1040da3157f834f895b44f"
+    },
+    {
+      "name": "draft-42b76b534427ea31964b",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6e5fb49569ed3d6d9a906846198c5c1bbec062312387d02daa1a5be40df6aa1d"
+    },
+    {
+      "name": "draft-c488cf8e35f6ba1bb7bc",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "69bfd67c5f288a0fb0b3107093ac419ab989f9c91adbc7094bda2070ac43d8aa"
+    },
+    {
+      "name": "draft-910e930ce514ae64d24e",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d53d1de416b46edf3d99acf4660158abf45d356a7a16299154f996d172d978c6"
+    },
+    {
+      "name": "draft-22d022da2a45d4b3a5e4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2d8914743762654e9647aad0e34e45628e9662136245a3c145d70a51c7e50e28"
+    },
+    {
+      "name": "draft-063641def59432ae0985",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4fd730e25c5db28e45f4020bf8e3bb23e9aad67e563c14891d70fdbbd6d21cf3"
+    },
+    {
+      "name": "draft-3cd36fbf376829ccecce",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "893c02bbf69f3c88c8a979c13928da5e8df90c0545a72972b0ee9622db85442d"
+    },
+    {
+      "name": "draft-49d50c86757049e9ddf3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "07ae60bfb6e16066355ac6f45bb00c9681cb9c6515f40eaddab5894abbbd161d"
+    },
+    {
+      "name": "draft-fdf68a96b56006eb4a84",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "db31c074fc5092bf664b3bc1e205f8190bf95ff9cd97956c92ffa1d369757cd9"
+    },
+    {
+      "name": "draft-ed60f248908f38ead8e6",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5c0bd151e6521d595c8cbf9b9f462b460f8cd61af3a5cad06af3b44fa6dd7fd0"
+    },
+    {
+      "name": "draft-f85a30c4c0b810199c43",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a9704cad7ce886de4ed53f01cf06b531026c7e6e03821c8842ffb8ab69acd670"
+    },
+    {
+      "name": "draft-8bda79586057d2524eb9",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2df45e5e18e97b428b35bbc98b2b191813df86bd16d426b5be76fc9ee36dbd59"
+    }
+  ]
+}

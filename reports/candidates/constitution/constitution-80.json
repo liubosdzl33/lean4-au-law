@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:27:12.452609+00:00",
+  "source": {
+    "key": "commonwealth-of-australia-constitution-act",
+    "title": "Commonwealth of Australia Constitution Act",
+    "version_id": "C2013Q00005",
+    "url": "https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub",
+    "sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b"
+  },
+  "provision": "80",
+  "provision_key": "v3:fec72fb14596ab828b41f5d37e95f787e9372c6ee4ef86aea6b72f889374e127",
+  "locator": "Chapter III. — The Judicature. / section 80 Trial by jury.",
+  "extractor_version": 5,
+  "provision_sha256": "f5add35b8bbf7c04ea732a1584542350b073b650784eb0d89ac8e49b5b25daaf",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 324,
+    "sha256": "f5add35b8bbf7c04ea732a1584542350b073b650784eb0d89ac8e49b5b25daaf"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the jury trial requirement.",
+  "usage": {
+    "elapsed_ms": 2087.99,
+    "prompt_sha256": "9c5bb883ed26b242a3a750bf94a5c46b99e493161705d8b16b9b46245588bee1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 338,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 198,
+    "load_duration_ns": 127016372
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2087.99,
+        "prompt_sha256": "9c5bb883ed26b242a3a750bf94a5c46b99e493161705d8b16b9b46245588bee1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 338,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 198,
+        "load_duration_ns": 127016372
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "jury_trial_required",
+    "meaning": "true means the trial on indictment of an offence against a Commonwealth law must be by jury",
+    "inputs": [
+      "offence_against_commonwealth_law",
+      "trial_on_indictment",
+      "trial_by_jury"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "offence_against_commonwealth_law",
+          "value": true
+        },
+        {
+          "input": "trial_on_indictment",
+          "value": true
+        },
+        {
+          "input": "trial_by_jury",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "does not model the location of the trial",
+      "does not model the Parliament's power to prescribe places for trials outside States",
+      "does not model the requirement that the trial be held in the State where the offence was committed"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "offence_against_commonwealth_law"
+      },
+      {
+        "var": "trial_on_indictment"
+      },
+      {
+        "var": "trial_by_jury"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 324,
+    "sha256": "f5add35b8bbf7c04ea732a1584542350b073b650784eb0d89ac8e49b5b25daaf"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

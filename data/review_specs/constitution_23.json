@@ -1,0 +1,49 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "23",
+  "provision_key": "v3:550da67e0772989e03b33d3d4aa70f702f6ce334f2cb85fbdcc72babdb96a485",
+  "provision_sha256": "99dd715c9cb23d253ae517ec02ad09c1684add947f132f832850d5969f794bc9",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "23": {
+      "start": 0,
+      "end": 261,
+      "sha256": "99dd715c9cb23d253ae517ec02ad09c1684add947f132f832850d5969f794bc9"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_senate_tie_negative",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "votes_equal"
+      ],
+      "formula": {
+        "var": "votes_equal"
+      },
+      "review_note": "An equal vote determines the question in the negative.",
+      "passage_ids": [
+        "23"
+      ]
+    },
+    {
+      "id": "constitution_president_vote",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "president"
+      ],
+      "formula": {
+        "var": "president"
+      },
+      "review_note": "The Senate President is entitled to a vote in all cases.",
+      "passage_ids": [
+        "23"
+      ]
+    }
+  ]
+}

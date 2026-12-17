@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T01:32:09.607494+00:00",
+  "source": {
+    "key": "competition-consumer-act-2010",
+    "title": "Competition and Consumer Act 2010",
+    "version_id": "C2026C00486",
+    "url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+    "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+  },
+  "provision": "1",
+  "provision_key": "v3:939918e8efdf64112ba1a701886b46043031e10119ce12b0cb313d78aad97d90",
+  "locator": "Chapter 1 — Preliminary / Part I — Preliminary / section 1 Short title",
+  "extractor_version": 5,
+  "provision_sha256": "d2b016c6901780b8613c2ed83f2dcc262466e44bd276f258c7c4559e8316f96e",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 78,
+    "sha256": "d2b016c6901780b8613c2ed83f2dcc262466e44bd276f258c7c4559e8316f96e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose one Boolean rule explicitly supported by this source span. Preserve conditions and exceptions. Name the rule draft_7cc5c6f46be08ac16cdc.",
+  "usage": {
+    "elapsed_ms": 1930.03,
+    "prompt_sha256": "9abde0d3a25ffd9a4fd4c39f4050936f199d5dc3976fed110b8a17a46db93596",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 328,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 151,
+    "load_duration_ns": 131745321
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1930.03,
+        "prompt_sha256": "9abde0d3a25ffd9a4fd4c39f4050936f199d5dc3976fed110b8a17a46db93596",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 328,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 151,
+        "load_duration_ns": 131745321
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_7cc5c6f46be08ac16cdc",
+    "meaning": "the act is cited by its full title",
+    "inputs": [
+      "title_cited_as_competition_and_consumer_act_2010"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "title_cited_as_competition_and_consumer_act_2010",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model citation in other contexts",
+      "does not model enforcement mechanisms",
+      "does not model definitions of terms"
+    ]
+  },
+  "formula": {
+    "var": "title_cited_as_competition_and_consumer_act_2010"
+  },
+  "evidence_span": {
+    "start": 14,
+    "end": 78,
+    "sha256": "8dc909d1a1791e9c2050f3e82702ca644fd4fae8b7c7e971e90506deb2df34f2"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

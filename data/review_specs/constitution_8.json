@@ -1,0 +1,49 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "8",
+  "provision_key": "v3:c7e6eae84477b7948f0b602b4d36d92ece8deb32e33238da5ec0acca2ffe1217",
+  "provision_sha256": "70cee2eef3f0fc88f3a1651dccac28ef1f35daebf5933dc3b9bca133164b4867",
+  "reviewed_on": "2026-12-17",
+  "extractor_version": 5,
+  "passages": {
+    "8": {
+      "start": 0,
+      "end": 308,
+      "sha256": "70cee2eef3f0fc88f3a1651dccac28ef1f35daebf5933dc3b9bca133164b4867"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_senate_vote_once",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "votes_only_once"
+      ],
+      "formula": {
+        "var": "votes_only_once"
+      },
+      "review_note": "An elector votes only once in choosing senators.",
+      "passage_ids": [
+        "8"
+      ]
+    },
+    {
+      "id": "constitution_senate_qualification",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "house_elector_qualification"
+      ],
+      "formula": {
+        "var": "house_elector_qualification"
+      },
+      "review_note": "Senate elector qualifications follow those prescribed for House electors in the State.",
+      "passage_ids": [
+        "8"
+      ]
+    }
+  ]
+}

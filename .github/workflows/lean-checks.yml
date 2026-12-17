@@ -38,6 +38,11 @@ jobs:
         run: |
           python3 -m tools.verify_corporate_meeting_versions --check
           python3 -m tools.check_corporate_meetings --check --verify-lean
+      - name: Check meeting notice content and delivery
+        run: |
+          python3 -m tools.check_meeting_notices --check --verify-lean
+          python3 -m tools.check_boolean_draft_artifacts --directory reports/candidates/meeting_notices --sections 249J 249K 249L --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/meeting_notices.json --output reports/meeting_notices_bindings.json --check
       - name: Check member resolution and statement rules
         run: |
           python3 -m tools.check_member_resolutions --check --verify-lean

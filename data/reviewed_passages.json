@@ -4379,6 +4379,69 @@
               "sha256": "d8358392fbb190c806474e90635cf0dff169ab57a757d99508224931c4aa2794"
             }
           }
+        },
+        "249J": {
+          "provision_key": "v3:7728c0c23d0d006c8ee3576cff788508685152e32fdb9c0d731f21e98524a904",
+          "text_sha256": "05918126a9e99ce706eead482c7cbd1df2a01f2d20d4296202f0d3a193830126",
+          "passages": {
+            "249J(1)": {
+              "start": 105,
+              "end": 375,
+              "sha256": "3ef5a1fd778737ca95677176462d0d9f6d910611cd351bb75dcb81d90e15670c"
+            },
+            "249J(2)": {
+              "start": 376,
+              "end": 497,
+              "sha256": "a8e76e7c909f2822324fcfdff3c5705a070c438874e22c69ae55bc18fab734f2"
+            },
+            "249J(3)": {
+              "start": 498,
+              "end": 1002,
+              "sha256": "383d415f4b92c8fcc15f892d77bb2cd99287bb616c3bf23503b1ba287b16b9e5"
+            },
+            "249J(4)": {
+              "start": 1003,
+              "end": 1560,
+              "sha256": "30ea2627ab553b479301cb483256e9bc8350edd3379fbb982b037e964a0c7404"
+            }
+          }
+        },
+        "249K": {
+          "provision_key": "v3:365ef7f0c36f1fb795aa2ed96f88d1d77bb43b1b8038061b73c78eb2802f8f55",
+          "text_sha256": "80b271003182d5bde856175edab53f6c9a8967da07311464b4f03ed49b89d9fb",
+          "passages": {
+            "249K(1)": {
+              "start": 57,
+              "end": 477,
+              "sha256": "653269d902d774736666ed61ac1c18b89e9d05e67364478f81b8f92ac063691c"
+            },
+            "249K(2)": {
+              "start": 478,
+              "end": 619,
+              "sha256": "c345867a3c17f8110300469dd62ce17bd56fa47c5974fac7cc545d7f876efc38"
+            }
+          }
+        },
+        "249L": {
+          "provision_key": "v3:08e4113d1179bb9a4167d1c216b196dc385570ac5c8db61fe2d682a6b0afeee8",
+          "text_sha256": "9f6032e4100c061ef57bfe6ec4a08f1d729db8ecf9f3b79af669fe44749047d7",
+          "passages": {
+            "249L(1)": {
+              "start": 47,
+              "end": 1333,
+              "sha256": "17c958fd257e698aea1a7c1e4042c3ab0627e63c546952c1a3b5d3672d8fe9c5"
+            },
+            "249L(2)": {
+              "start": 1334,
+              "end": 2098,
+              "sha256": "2e8218edd08b046d4fb45d2f3849df95dd444c744183e170580f9aa74f20e799"
+            },
+            "249L(3)": {
+              "start": 2099,
+              "end": 2223,
+              "sha256": "a69a451395de0798f571385d812674f3d3a690d4bf241c5a1b65eeec6ba05eeb"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -5498,6 +5561,60 @@
         ],
         "corp_member_statement_distribution_excused": [
           "249P(9)"
+        ],
+        "corp_notice_individual_member": [
+          "249J(1)"
+        ],
+        "corp_notice_individual_director": [
+          "249J(1)"
+        ],
+        "corp_notice_joint_first": [
+          "249J(2)"
+        ],
+        "corp_notice_delivery": [
+          "249J(3)"
+        ],
+        "corp_notice_post_deeming": [
+          "249J(4)"
+        ],
+        "corp_notice_electronic_deeming": [
+          "249J(4)"
+        ],
+        "corp_notice_auditor_notice": [
+          "249K(1)"
+        ],
+        "corp_notice_auditor_communications": [
+          "249K(1)"
+        ],
+        "corp_notice_auditor_strict_liability": [
+          "249K(2)"
+        ],
+        "corp_notice_single_location": [
+          "249L(1)"
+        ],
+        "corp_notice_multiple_locations": [
+          "249L(1)"
+        ],
+        "corp_notice_virtual_access": [
+          "249L(1)"
+        ],
+        "corp_notice_business": [
+          "249L(1)"
+        ],
+        "corp_notice_special_resolution": [
+          "249L(1)"
+        ],
+        "corp_notice_proxy": [
+          "249L(1)"
+        ],
+        "corp_notice_listed_remuneration": [
+          "249L(2)"
+        ],
+        "corp_notice_listed_spill": [
+          "249L(2)"
+        ],
+        "corp_notice_clear_notice": [
+          "249L(3)"
         ]
       }
     },

@@ -1,0 +1,97 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T14:17:53.393398+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "249K",
+  "provision_key": "v3:365ef7f0c36f1fb795aa2ed96f88d1d77bb43b1b8038061b73c78eb2802f8f55",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249K Auditor entitled to notice and other communications",
+  "extractor_version": 5,
+  "provision_sha256": "80b271003182d5bde856175edab53f6c9a8967da07311464b4f03ed49b89d9fb",
+  "focus": "1",
+  "focus_span": {
+    "start": 57,
+    "end": 478,
+    "sha256": "20411c5eee29e5bf067a16ab74c2052debc62b2e6187d31463953a4e9989f017"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name the rule auditor_notice. Return true if the company satisfies its duty to give general-meeting notice to its auditor in the same way as a member, or no auditor exists.",
+  "usage": {
+    "elapsed_ms": 2239.32,
+    "prompt_sha256": "bbf7fcfd2583e8c289e28579fb0e5c9640ba7f0972d2afa917c0e518c6e54654",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 445,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 171,
+    "load_duration_ns": 134313464
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2239.32,
+        "prompt_sha256": "bbf7fcfd2583e8c289e28579fb0e5c9640ba7f0972d2afa917c0e518c6e54654",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 445,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 171,
+        "load_duration_ns": 134313464
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "auditor_notice",
+    "meaning": "true means the company satisfies its duty to give general-meeting notice to its auditor in the same way as a member, or no auditor exists.",
+    "inputs": [
+      "auditor_exists",
+      "notice_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "auditor_exists",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "no mention of exceptions or conditions beyond the presence of an auditor and notice method",
+      "no explicit guidance on what constitutes 'same way' for notice",
+      "no mention of representative attendance affecting notice duty"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "not": {
+          "var": "auditor_exists"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 57,
+    "end": 319,
+    "sha256": "3c2b0a6dd88ac4d2a57aa04d5d892a854917d4f352897cce13bc452fb00daf26"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

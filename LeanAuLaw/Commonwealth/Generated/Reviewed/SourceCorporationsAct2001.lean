@@ -7269,6 +7269,354 @@ theorem corp_member_statement_distribution_excused_depends_on_sufficientSumGiven
 theorem corp_member_statement_distribution_excused_rejecting_assignment :
     corp_member_statement_distribution_excused false false false false = false := rfl
 
+/- Reviewed on 2026-12-18. Individual notice is required for each voting member. One joint member suffices for a joint membership, subject to (2).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249J Notice of meetings of members to members and directors / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 05918126a9e99ce706eead482c7cbd1df2a01f2d20d4296202f0d3a193830126. -/
+def corp_notice_individual_member (entitledToVote jointMember noticeGivenToThisMember noticeGivenToAnotherJointMember : Bool) : Bool :=
+  ((!entitledToVote) || noticeGivenToThisMember || (jointMember && noticeGivenToAnotherJointMember))
+theorem corp_notice_individual_member_satisfying_assignment :
+    corp_notice_individual_member false false false false = true := rfl
+theorem corp_notice_individual_member_depends_on_entitledToVote :
+    (corp_notice_individual_member false false false false = true) ∧
+      corp_notice_individual_member true false false false = false := by constructor <;> rfl
+theorem corp_notice_individual_member_depends_on_jointMember :
+    (corp_notice_individual_member true false false true = false) ∧
+      corp_notice_individual_member true true false true = true := by constructor <;> rfl
+theorem corp_notice_individual_member_depends_on_noticeGivenToThisMember :
+    (corp_notice_individual_member true false false false = false) ∧
+      corp_notice_individual_member true false true false = true := by constructor <;> rfl
+theorem corp_notice_individual_member_depends_on_noticeGivenToAnotherJointMember :
+    (corp_notice_individual_member true true false false = false) ∧
+      corp_notice_individual_member true true false true = true := by constructor <;> rfl
+theorem corp_notice_individual_member_rejecting_assignment :
+    corp_notice_individual_member true false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Each director must receive written notice individually. Written form is a separate input finding.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249J Notice of meetings of members to members and directors / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 05918126a9e99ce706eead482c7cbd1df2a01f2d20d4296202f0d3a193830126. -/
+def corp_notice_individual_director (director noticeGiven : Bool) : Bool :=
+  ((!director) || noticeGiven)
+theorem corp_notice_individual_director_satisfying_assignment :
+    corp_notice_individual_director false false = true := rfl
+theorem corp_notice_individual_director_depends_on_director :
+    (corp_notice_individual_director false false = true) ∧
+      corp_notice_individual_director true false = false := by constructor <;> rfl
+theorem corp_notice_individual_director_depends_on_noticeGiven :
+    (corp_notice_individual_director true false = false) ∧
+      corp_notice_individual_director true true = true := by constructor <;> rfl
+theorem corp_notice_individual_director_rejecting_assignment :
+    corp_notice_individual_director true false = false := rfl
+
+/- Reviewed on 2026-12-18. The replaceable rule directs notice to the first named joint member when it applies.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249J Notice of meetings of members to members and directors / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 05918126a9e99ce706eead482c7cbd1df2a01f2d20d4296202f0d3a193830126. -/
+def corp_notice_joint_first (jointMembership replaceableRuleApplies firstRegisteredNotified : Bool) : Bool :=
+  ((!jointMembership) || (!replaceableRuleApplies) || firstRegisteredNotified)
+theorem corp_notice_joint_first_satisfying_assignment :
+    corp_notice_joint_first false false false = true := rfl
+theorem corp_notice_joint_first_depends_on_jointMembership :
+    (corp_notice_joint_first false true false = true) ∧
+      corp_notice_joint_first true true false = false := by constructor <;> rfl
+theorem corp_notice_joint_first_depends_on_replaceableRuleApplies :
+    (corp_notice_joint_first true false false = true) ∧
+      corp_notice_joint_first true true false = false := by constructor <;> rfl
+theorem corp_notice_joint_first_depends_on_firstRegisteredNotified :
+    (corp_notice_joint_first true true false = false) ∧
+      corp_notice_joint_first true true true = true := by constructor <;> rfl
+theorem corp_notice_joint_first_rejecting_assignment :
+    corp_notice_joint_first true true false = false := rfl
+
+/- Reviewed on 2026-12-18. A member may be notified personally, by qualifying post, under 110D(1)(b)-(d), or by another constitutionally permitted means.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249J Notice of meetings of members to members and directors / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 05918126a9e99ce706eead482c7cbd1df2a01f2d20d4296202f0d3a193830126. -/
+def corp_notice_delivery (personally postToRegisterOrNominatedAddress method110D constitutionPermits : Bool) : Bool :=
+  (personally || postToRegisterOrNominatedAddress || method110D || constitutionPermits)
+theorem corp_notice_delivery_satisfying_assignment :
+    corp_notice_delivery false false false true = true := rfl
+theorem corp_notice_delivery_depends_on_personally :
+    (corp_notice_delivery false false false false = false) ∧
+      corp_notice_delivery true false false false = true := by constructor <;> rfl
+theorem corp_notice_delivery_depends_on_postToRegisterOrNominatedAddress :
+    (corp_notice_delivery false false false false = false) ∧
+      corp_notice_delivery false true false false = true := by constructor <;> rfl
+theorem corp_notice_delivery_depends_on_method110D :
+    (corp_notice_delivery false false false false = false) ∧
+      corp_notice_delivery false false true false = true := by constructor <;> rfl
+theorem corp_notice_delivery_depends_on_constitutionPermits :
+    (corp_notice_delivery false false false false = false) ∧
+      corp_notice_delivery false false false true = true := by constructor <;> rfl
+theorem corp_notice_delivery_rejecting_assignment :
+    corp_notice_delivery false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Under the replaceable rule, either qualifying postal route deems notice given three days after posting. The date calculation is separate.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249J Notice of meetings of members to members and directors / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 05918126a9e99ce706eead482c7cbd1df2a01f2d20d4296202f0d3a193830126. -/
+def corp_notice_post_deeming (postedNotice posted110DInformation : Bool) : Bool :=
+  (postedNotice || posted110DInformation)
+theorem corp_notice_post_deeming_satisfying_assignment :
+    corp_notice_post_deeming false true = true := rfl
+theorem corp_notice_post_deeming_depends_on_postedNotice :
+    (corp_notice_post_deeming false false = false) ∧
+      corp_notice_post_deeming true false = true := by constructor <;> rfl
+theorem corp_notice_post_deeming_depends_on_posted110DInformation :
+    (corp_notice_post_deeming false false = false) ∧
+      corp_notice_post_deeming false true = true := by constructor <;> rfl
+theorem corp_notice_post_deeming_rejecting_assignment :
+    corp_notice_post_deeming false false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified electronic and information routes deem notice given on the next business day. The applicable route and date are supplied.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249J Notice of meetings of members to members and directors / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 05918126a9e99ce706eead482c7cbd1df2a01f2d20d4296202f0d3a193830126. -/
+def corp_notice_electronic_deeming (electronic110Dc information110Dd : Bool) : Bool :=
+  (electronic110Dc || information110Dd)
+theorem corp_notice_electronic_deeming_satisfying_assignment :
+    corp_notice_electronic_deeming false true = true := rfl
+theorem corp_notice_electronic_deeming_depends_on_electronic110Dc :
+    (corp_notice_electronic_deeming false false = false) ∧
+      corp_notice_electronic_deeming true false = true := by constructor <;> rfl
+theorem corp_notice_electronic_deeming_depends_on_information110Dd :
+    (corp_notice_electronic_deeming false false = false) ∧
+      corp_notice_electronic_deeming false true = true := by constructor <;> rfl
+theorem corp_notice_electronic_deeming_rejecting_assignment :
+    corp_notice_electronic_deeming false false = false := rfl
+
+/- Reviewed on 2026-12-18. A company must give its auditor general-meeting notice in the same way a member is entitled to receive it.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249K Auditor entitled to notice and other communications / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 80b271003182d5bde856175edab53f6c9a8967da07311464b4f03ed49b89d9fb. -/
+def corp_notice_auditor_notice (auditorExists noticeGivenSameWayAsMember : Bool) : Bool :=
+  ((!auditorExists) || noticeGivenSameWayAsMember)
+theorem corp_notice_auditor_notice_satisfying_assignment :
+    corp_notice_auditor_notice false false = true := rfl
+theorem corp_notice_auditor_notice_depends_on_auditorExists :
+    (corp_notice_auditor_notice false false = true) ∧
+      corp_notice_auditor_notice true false = false := by constructor <;> rfl
+theorem corp_notice_auditor_notice_depends_on_noticeGivenSameWayAsMember :
+    (corp_notice_auditor_notice true false = false) ∧
+      corp_notice_auditor_notice true true = true := by constructor <;> rfl
+theorem corp_notice_auditor_notice_rejecting_assignment :
+    corp_notice_auditor_notice true false = false := rfl
+
+/- Reviewed on 2026-12-18. The auditor also receives other communications relating to the meeting that a member is entitled to receive.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249K Auditor entitled to notice and other communications / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 80b271003182d5bde856175edab53f6c9a8967da07311464b4f03ed49b89d9fb. -/
+def corp_notice_auditor_communications (auditorExists allMemberCommunicationsGiven : Bool) : Bool :=
+  ((!auditorExists) || allMemberCommunicationsGiven)
+theorem corp_notice_auditor_communications_satisfying_assignment :
+    corp_notice_auditor_communications false false = true := rfl
+theorem corp_notice_auditor_communications_depends_on_auditorExists :
+    (corp_notice_auditor_communications false false = true) ∧
+      corp_notice_auditor_communications true false = false := by constructor <;> rfl
+theorem corp_notice_auditor_communications_depends_on_allMemberCommunicationsGiven :
+    (corp_notice_auditor_communications true false = false) ∧
+      corp_notice_auditor_communications true true = true := by constructor <;> rfl
+theorem corp_notice_auditor_communications_rejecting_assignment :
+    corp_notice_auditor_communications true false = false := rfl
+
+/- Reviewed on 2026-12-18. An offence based on subsection (1) is strict liability. Whether an offence exists is supplied.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249K Auditor entitled to notice and other communications / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 80b271003182d5bde856175edab53f6c9a8967da07311464b4f03ed49b89d9fb. -/
+def corp_notice_auditor_strict_liability (offenceBasedOnSubsection1 : Bool) : Bool :=
+  offenceBasedOnSubsection1
+theorem corp_notice_auditor_strict_liability_satisfying_assignment :
+    corp_notice_auditor_strict_liability true = true := rfl
+theorem corp_notice_auditor_strict_liability_depends_on_offenceBasedOnSubsection1 :
+    (corp_notice_auditor_strict_liability false = false) ∧
+      corp_notice_auditor_strict_liability true = true := by constructor <;> rfl
+theorem corp_notice_auditor_strict_liability_rejecting_assignment :
+    corp_notice_auditor_strict_liability false = false := rfl
+
+/- Reviewed on 2026-12-18. Where there is one physical location for entitled attendees, include date, time and place.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249L Contents of notice of meetings of members / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9f6032e4100c061ef57bfe6ec4a08f1d729db8ecf9f3b79af669fe44749047d7. -/
+def corp_notice_single_location (onePhysicalLocation dateTimePlaceIncluded : Bool) : Bool :=
+  ((!onePhysicalLocation) || dateTimePlaceIncluded)
+theorem corp_notice_single_location_satisfying_assignment :
+    corp_notice_single_location false false = true := rfl
+theorem corp_notice_single_location_depends_on_onePhysicalLocation :
+    (corp_notice_single_location false false = true) ∧
+      corp_notice_single_location true false = false := by constructor <;> rfl
+theorem corp_notice_single_location_depends_on_dateTimePlaceIncluded :
+    (corp_notice_single_location true false = false) ∧
+      corp_notice_single_location true true = true := by constructor <;> rfl
+theorem corp_notice_single_location_rejecting_assignment :
+    corp_notice_single_location true false = false := rfl
+
+/- Reviewed on 2026-12-18. Where there are two or more physical locations, include date and time at each and the main location.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249L Contents of notice of meetings of members / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9f6032e4100c061ef57bfe6ec4a08f1d729db8ecf9f3b79af669fe44749047d7. -/
+def corp_notice_multiple_locations (multiplePhysicalLocations dateTimeEachAndMainIncluded : Bool) : Bool :=
+  ((!multiplePhysicalLocations) || dateTimeEachAndMainIncluded)
+theorem corp_notice_multiple_locations_satisfying_assignment :
+    corp_notice_multiple_locations false false = true := rfl
+theorem corp_notice_multiple_locations_depends_on_multiplePhysicalLocations :
+    (corp_notice_multiple_locations false false = true) ∧
+      corp_notice_multiple_locations true false = false := by constructor <;> rfl
+theorem corp_notice_multiple_locations_depends_on_dateTimeEachAndMainIncluded :
+    (corp_notice_multiple_locations true false = false) ∧
+      corp_notice_multiple_locations true true = true := by constructor <;> rfl
+theorem corp_notice_multiple_locations_rejecting_assignment :
+    corp_notice_multiple_locations true false = false := rfl
+
+/- Reviewed on 2026-12-18. Where virtual meeting technology is used, include sufficient information to participate.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249L Contents of notice of meetings of members / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9f6032e4100c061ef57bfe6ec4a08f1d729db8ecf9f3b79af669fe44749047d7. -/
+def corp_notice_virtual_access (virtualTechnologyUsed sufficientParticipationInformation : Bool) : Bool :=
+  ((!virtualTechnologyUsed) || sufficientParticipationInformation)
+theorem corp_notice_virtual_access_satisfying_assignment :
+    corp_notice_virtual_access false false = true := rfl
+theorem corp_notice_virtual_access_depends_on_virtualTechnologyUsed :
+    (corp_notice_virtual_access false false = true) ∧
+      corp_notice_virtual_access true false = false := by constructor <;> rfl
+theorem corp_notice_virtual_access_depends_on_sufficientParticipationInformation :
+    (corp_notice_virtual_access true false = false) ∧
+      corp_notice_virtual_access true true = true := by constructor <;> rfl
+theorem corp_notice_virtual_access_rejecting_assignment :
+    corp_notice_virtual_access true false = false := rfl
+
+/- Reviewed on 2026-12-18. The notice must state the general nature of the meeting business.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249L Contents of notice of meetings of members / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9f6032e4100c061ef57bfe6ec4a08f1d729db8ecf9f3b79af669fe44749047d7. -/
+def corp_notice_business (generalNatureBusinessIncluded : Bool) : Bool :=
+  generalNatureBusinessIncluded
+theorem corp_notice_business_satisfying_assignment :
+    corp_notice_business true = true := rfl
+theorem corp_notice_business_depends_on_generalNatureBusinessIncluded :
+    (corp_notice_business false = false) ∧
+      corp_notice_business true = true := by constructor <;> rfl
+theorem corp_notice_business_rejecting_assignment :
+    corp_notice_business false = false := rfl
+
+/- Reviewed on 2026-12-18. If a special resolution is proposed, state the intention and the resolution.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249L Contents of notice of meetings of members / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9f6032e4100c061ef57bfe6ec4a08f1d729db8ecf9f3b79af669fe44749047d7. -/
+def corp_notice_special_resolution (specialResolutionProposed intentionAndResolutionStated : Bool) : Bool :=
+  ((!specialResolutionProposed) || intentionAndResolutionStated)
+theorem corp_notice_special_resolution_satisfying_assignment :
+    corp_notice_special_resolution false false = true := rfl
+theorem corp_notice_special_resolution_depends_on_specialResolutionProposed :
+    (corp_notice_special_resolution false false = true) ∧
+      corp_notice_special_resolution true false = false := by constructor <;> rfl
+theorem corp_notice_special_resolution_depends_on_intentionAndResolutionStated :
+    (corp_notice_special_resolution true false = false) ∧
+      corp_notice_special_resolution true true = true := by constructor <;> rfl
+theorem corp_notice_special_resolution_rejecting_assignment :
+    corp_notice_special_resolution true false = false := rfl
+
+/- Reviewed on 2026-12-18. Where proxy appointment is available, state the right, whether membership is required and the two-proxy voting allocation information.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249L Contents of notice of meetings of members / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9f6032e4100c061ef57bfe6ec4a08f1d729db8ecf9f3b79af669fe44749047d7. -/
+def corp_notice_proxy (memberMayAppointProxy rightStated membershipRequirementStated twoProxyInformationStated : Bool) : Bool :=
+  ((!memberMayAppointProxy) || (rightStated && membershipRequirementStated && twoProxyInformationStated))
+theorem corp_notice_proxy_satisfying_assignment :
+    corp_notice_proxy false false false false = true := rfl
+theorem corp_notice_proxy_depends_on_memberMayAppointProxy :
+    (corp_notice_proxy false false false false = true) ∧
+      corp_notice_proxy true false false false = false := by constructor <;> rfl
+theorem corp_notice_proxy_depends_on_rightStated :
+    (corp_notice_proxy true false true true = false) ∧
+      corp_notice_proxy true true true true = true := by constructor <;> rfl
+theorem corp_notice_proxy_depends_on_membershipRequirementStated :
+    (corp_notice_proxy true true false true = false) ∧
+      corp_notice_proxy true true true true = true := by constructor <;> rfl
+theorem corp_notice_proxy_depends_on_twoProxyInformationStated :
+    (corp_notice_proxy true true true false = false) ∧
+      corp_notice_proxy true true true true = true := by constructor <;> rfl
+theorem corp_notice_proxy_rejecting_assignment :
+    corp_notice_proxy true false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The listed-company AGM notice must inform members that the 250R(2) resolution will be put.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249L Contents of notice of meetings of members / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9f6032e4100c061ef57bfe6ec4a08f1d729db8ecf9f3b79af669fe44749047d7. -/
+def corp_notice_listed_remuneration (listedCompanyAGM remunerationResolutionInforming : Bool) : Bool :=
+  ((!listedCompanyAGM) || remunerationResolutionInforming)
+theorem corp_notice_listed_remuneration_satisfying_assignment :
+    corp_notice_listed_remuneration false false = true := rfl
+theorem corp_notice_listed_remuneration_depends_on_listedCompanyAGM :
+    (corp_notice_listed_remuneration false false = true) ∧
+      corp_notice_listed_remuneration true false = false := by constructor <;> rfl
+theorem corp_notice_listed_remuneration_depends_on_remunerationResolutionInforming :
+    (corp_notice_listed_remuneration true false = false) ∧
+      corp_notice_listed_remuneration true true = true := by constructor <;> rfl
+theorem corp_notice_listed_remuneration_rejecting_assignment :
+    corp_notice_listed_remuneration true false = false := rfl
+
+/- Reviewed on 2026-12-18. When the prior AGM had at least 25% against adoption and the preceding AGM did not, explain 250V(1) and the conditional spill resolution.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249L Contents of notice of meetings of members / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9f6032e4100c061ef57bfe6ec4a08f1d729db8ecf9f3b79af669fe44749047d7. -/
+def corp_notice_listed_spill (listedCompanyAGM priorStrikeWithoutEarlierStrike circumstancesExplained conditionalSpillResolutionStated : Bool) : Bool :=
+  ((!listedCompanyAGM) || (!priorStrikeWithoutEarlierStrike) || (circumstancesExplained && conditionalSpillResolutionStated))
+theorem corp_notice_listed_spill_satisfying_assignment :
+    corp_notice_listed_spill false false false false = true := rfl
+theorem corp_notice_listed_spill_depends_on_listedCompanyAGM :
+    (corp_notice_listed_spill false true false false = true) ∧
+      corp_notice_listed_spill true true false false = false := by constructor <;> rfl
+theorem corp_notice_listed_spill_depends_on_priorStrikeWithoutEarlierStrike :
+    (corp_notice_listed_spill true false false false = true) ∧
+      corp_notice_listed_spill true true false false = false := by constructor <;> rfl
+theorem corp_notice_listed_spill_depends_on_circumstancesExplained :
+    (corp_notice_listed_spill true true false true = false) ∧
+      corp_notice_listed_spill true true true true = true := by constructor <;> rfl
+theorem corp_notice_listed_spill_depends_on_conditionalSpillResolutionStated :
+    (corp_notice_listed_spill true true true false = false) ∧
+      corp_notice_listed_spill true true true true = true := by constructor <;> rfl
+theorem corp_notice_listed_spill_rejecting_assignment :
+    corp_notice_listed_spill true true false false = false := rfl
+
+/- Reviewed on 2026-12-18. Notice information must be worded and presented clearly, concisely and effectively.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249L Contents of notice of meetings of members / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9f6032e4100c061ef57bfe6ec4a08f1d729db8ecf9f3b79af669fe44749047d7. -/
+def corp_notice_clear_notice (clear concise effective : Bool) : Bool :=
+  (clear && concise && effective)
+theorem corp_notice_clear_notice_satisfying_assignment :
+    corp_notice_clear_notice true true true = true := rfl
+theorem corp_notice_clear_notice_depends_on_clear :
+    (corp_notice_clear_notice false true true = false) ∧
+      corp_notice_clear_notice true true true = true := by constructor <;> rfl
+theorem corp_notice_clear_notice_depends_on_concise :
+    (corp_notice_clear_notice true false true = false) ∧
+      corp_notice_clear_notice true true true = true := by constructor <;> rfl
+theorem corp_notice_clear_notice_depends_on_effective :
+    (corp_notice_clear_notice true true false = false) ∧
+      corp_notice_clear_notice true true true = true := by constructor <;> rfl
+theorem corp_notice_clear_notice_rejecting_assignment :
+    corp_notice_clear_notice false false false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -11840,5 +12188,221 @@ theorem corp_member_statement_distribution_excused_input_assignments_are_distinc
 theorem corp_member_statement_distribution_excused_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem corp_member_statement_distribution_excused_truth_table_true_count : booleanTrueCount corp_member_statement_distribution_excused_truth_table = 13 := by decide
 theorem corp_member_statement_distribution_excused_truth_table_false_count : booleanFalseCount corp_member_statement_distribution_excused_truth_table = 3 := by decide
+
+def corp_notice_individual_member_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [entitledToVote, jointMember, noticeGivenToThisMember, noticeGivenToAnotherJointMember] =>
+        corp_notice_individual_member entitledToVote jointMember noticeGivenToThisMember noticeGivenToAnotherJointMember
+    | _ => false)
+theorem corp_notice_individual_member_truth_table_row_count : corp_notice_individual_member_truth_table.length = 16 := by simp [corp_notice_individual_member_truth_table, booleanAssignments_length]
+theorem corp_notice_individual_member_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_notice_individual_member_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_notice_individual_member_truth_table_true_count : booleanTrueCount corp_notice_individual_member_truth_table = 13 := by decide
+theorem corp_notice_individual_member_truth_table_false_count : booleanFalseCount corp_notice_individual_member_truth_table = 3 := by decide
+
+def corp_notice_individual_director_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [director, noticeGiven] =>
+        corp_notice_individual_director director noticeGiven
+    | _ => false)
+theorem corp_notice_individual_director_truth_table_row_count : corp_notice_individual_director_truth_table.length = 4 := by simp [corp_notice_individual_director_truth_table, booleanAssignments_length]
+theorem corp_notice_individual_director_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_notice_individual_director_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_notice_individual_director_truth_table_true_count : booleanTrueCount corp_notice_individual_director_truth_table = 3 := by decide
+theorem corp_notice_individual_director_truth_table_false_count : booleanFalseCount corp_notice_individual_director_truth_table = 1 := by decide
+
+def corp_notice_joint_first_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [jointMembership, replaceableRuleApplies, firstRegisteredNotified] =>
+        corp_notice_joint_first jointMembership replaceableRuleApplies firstRegisteredNotified
+    | _ => false)
+theorem corp_notice_joint_first_truth_table_row_count : corp_notice_joint_first_truth_table.length = 8 := by simp [corp_notice_joint_first_truth_table, booleanAssignments_length]
+theorem corp_notice_joint_first_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_notice_joint_first_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_notice_joint_first_truth_table_true_count : booleanTrueCount corp_notice_joint_first_truth_table = 7 := by decide
+theorem corp_notice_joint_first_truth_table_false_count : booleanFalseCount corp_notice_joint_first_truth_table = 1 := by decide
+
+def corp_notice_delivery_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [personally, postToRegisterOrNominatedAddress, method110D, constitutionPermits] =>
+        corp_notice_delivery personally postToRegisterOrNominatedAddress method110D constitutionPermits
+    | _ => false)
+theorem corp_notice_delivery_truth_table_row_count : corp_notice_delivery_truth_table.length = 16 := by simp [corp_notice_delivery_truth_table, booleanAssignments_length]
+theorem corp_notice_delivery_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_notice_delivery_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_notice_delivery_truth_table_true_count : booleanTrueCount corp_notice_delivery_truth_table = 15 := by decide
+theorem corp_notice_delivery_truth_table_false_count : booleanFalseCount corp_notice_delivery_truth_table = 1 := by decide
+
+def corp_notice_post_deeming_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [postedNotice, posted110DInformation] =>
+        corp_notice_post_deeming postedNotice posted110DInformation
+    | _ => false)
+theorem corp_notice_post_deeming_truth_table_row_count : corp_notice_post_deeming_truth_table.length = 4 := by simp [corp_notice_post_deeming_truth_table, booleanAssignments_length]
+theorem corp_notice_post_deeming_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_notice_post_deeming_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_notice_post_deeming_truth_table_true_count : booleanTrueCount corp_notice_post_deeming_truth_table = 3 := by decide
+theorem corp_notice_post_deeming_truth_table_false_count : booleanFalseCount corp_notice_post_deeming_truth_table = 1 := by decide
+
+def corp_notice_electronic_deeming_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [electronic110Dc, information110Dd] =>
+        corp_notice_electronic_deeming electronic110Dc information110Dd
+    | _ => false)
+theorem corp_notice_electronic_deeming_truth_table_row_count : corp_notice_electronic_deeming_truth_table.length = 4 := by simp [corp_notice_electronic_deeming_truth_table, booleanAssignments_length]
+theorem corp_notice_electronic_deeming_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_notice_electronic_deeming_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_notice_electronic_deeming_truth_table_true_count : booleanTrueCount corp_notice_electronic_deeming_truth_table = 3 := by decide
+theorem corp_notice_electronic_deeming_truth_table_false_count : booleanFalseCount corp_notice_electronic_deeming_truth_table = 1 := by decide
+
+def corp_notice_auditor_notice_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [auditorExists, noticeGivenSameWayAsMember] =>
+        corp_notice_auditor_notice auditorExists noticeGivenSameWayAsMember
+    | _ => false)
+theorem corp_notice_auditor_notice_truth_table_row_count : corp_notice_auditor_notice_truth_table.length = 4 := by simp [corp_notice_auditor_notice_truth_table, booleanAssignments_length]
+theorem corp_notice_auditor_notice_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_notice_auditor_notice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_notice_auditor_notice_truth_table_true_count : booleanTrueCount corp_notice_auditor_notice_truth_table = 3 := by decide
+theorem corp_notice_auditor_notice_truth_table_false_count : booleanFalseCount corp_notice_auditor_notice_truth_table = 1 := by decide
+
+def corp_notice_auditor_communications_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [auditorExists, allMemberCommunicationsGiven] =>
+        corp_notice_auditor_communications auditorExists allMemberCommunicationsGiven
+    | _ => false)
+theorem corp_notice_auditor_communications_truth_table_row_count : corp_notice_auditor_communications_truth_table.length = 4 := by simp [corp_notice_auditor_communications_truth_table, booleanAssignments_length]
+theorem corp_notice_auditor_communications_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_notice_auditor_communications_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_notice_auditor_communications_truth_table_true_count : booleanTrueCount corp_notice_auditor_communications_truth_table = 3 := by decide
+theorem corp_notice_auditor_communications_truth_table_false_count : booleanFalseCount corp_notice_auditor_communications_truth_table = 1 := by decide
+
+def corp_notice_auditor_strict_liability_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceBasedOnSubsection1] =>
+        corp_notice_auditor_strict_liability offenceBasedOnSubsection1
+    | _ => false)
+theorem corp_notice_auditor_strict_liability_truth_table_row_count : corp_notice_auditor_strict_liability_truth_table.length = 2 := by simp [corp_notice_auditor_strict_liability_truth_table, booleanAssignments_length]
+theorem corp_notice_auditor_strict_liability_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_notice_auditor_strict_liability_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_notice_auditor_strict_liability_truth_table_true_count : booleanTrueCount corp_notice_auditor_strict_liability_truth_table = 1 := by decide
+theorem corp_notice_auditor_strict_liability_truth_table_false_count : booleanFalseCount corp_notice_auditor_strict_liability_truth_table = 1 := by decide
+
+def corp_notice_single_location_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [onePhysicalLocation, dateTimePlaceIncluded] =>
+        corp_notice_single_location onePhysicalLocation dateTimePlaceIncluded
+    | _ => false)
+theorem corp_notice_single_location_truth_table_row_count : corp_notice_single_location_truth_table.length = 4 := by simp [corp_notice_single_location_truth_table, booleanAssignments_length]
+theorem corp_notice_single_location_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_notice_single_location_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_notice_single_location_truth_table_true_count : booleanTrueCount corp_notice_single_location_truth_table = 3 := by decide
+theorem corp_notice_single_location_truth_table_false_count : booleanFalseCount corp_notice_single_location_truth_table = 1 := by decide
+
+def corp_notice_multiple_locations_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [multiplePhysicalLocations, dateTimeEachAndMainIncluded] =>
+        corp_notice_multiple_locations multiplePhysicalLocations dateTimeEachAndMainIncluded
+    | _ => false)
+theorem corp_notice_multiple_locations_truth_table_row_count : corp_notice_multiple_locations_truth_table.length = 4 := by simp [corp_notice_multiple_locations_truth_table, booleanAssignments_length]
+theorem corp_notice_multiple_locations_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_notice_multiple_locations_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_notice_multiple_locations_truth_table_true_count : booleanTrueCount corp_notice_multiple_locations_truth_table = 3 := by decide
+theorem corp_notice_multiple_locations_truth_table_false_count : booleanFalseCount corp_notice_multiple_locations_truth_table = 1 := by decide
+
+def corp_notice_virtual_access_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [virtualTechnologyUsed, sufficientParticipationInformation] =>
+        corp_notice_virtual_access virtualTechnologyUsed sufficientParticipationInformation
+    | _ => false)
+theorem corp_notice_virtual_access_truth_table_row_count : corp_notice_virtual_access_truth_table.length = 4 := by simp [corp_notice_virtual_access_truth_table, booleanAssignments_length]
+theorem corp_notice_virtual_access_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_notice_virtual_access_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_notice_virtual_access_truth_table_true_count : booleanTrueCount corp_notice_virtual_access_truth_table = 3 := by decide
+theorem corp_notice_virtual_access_truth_table_false_count : booleanFalseCount corp_notice_virtual_access_truth_table = 1 := by decide
+
+def corp_notice_business_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [generalNatureBusinessIncluded] =>
+        corp_notice_business generalNatureBusinessIncluded
+    | _ => false)
+theorem corp_notice_business_truth_table_row_count : corp_notice_business_truth_table.length = 2 := by simp [corp_notice_business_truth_table, booleanAssignments_length]
+theorem corp_notice_business_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_notice_business_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_notice_business_truth_table_true_count : booleanTrueCount corp_notice_business_truth_table = 1 := by decide
+theorem corp_notice_business_truth_table_false_count : booleanFalseCount corp_notice_business_truth_table = 1 := by decide
+
+def corp_notice_special_resolution_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specialResolutionProposed, intentionAndResolutionStated] =>
+        corp_notice_special_resolution specialResolutionProposed intentionAndResolutionStated
+    | _ => false)
+theorem corp_notice_special_resolution_truth_table_row_count : corp_notice_special_resolution_truth_table.length = 4 := by simp [corp_notice_special_resolution_truth_table, booleanAssignments_length]
+theorem corp_notice_special_resolution_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_notice_special_resolution_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_notice_special_resolution_truth_table_true_count : booleanTrueCount corp_notice_special_resolution_truth_table = 3 := by decide
+theorem corp_notice_special_resolution_truth_table_false_count : booleanFalseCount corp_notice_special_resolution_truth_table = 1 := by decide
+
+def corp_notice_proxy_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [memberMayAppointProxy, rightStated, membershipRequirementStated, twoProxyInformationStated] =>
+        corp_notice_proxy memberMayAppointProxy rightStated membershipRequirementStated twoProxyInformationStated
+    | _ => false)
+theorem corp_notice_proxy_truth_table_row_count : corp_notice_proxy_truth_table.length = 16 := by simp [corp_notice_proxy_truth_table, booleanAssignments_length]
+theorem corp_notice_proxy_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_notice_proxy_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_notice_proxy_truth_table_true_count : booleanTrueCount corp_notice_proxy_truth_table = 9 := by decide
+theorem corp_notice_proxy_truth_table_false_count : booleanFalseCount corp_notice_proxy_truth_table = 7 := by decide
+
+def corp_notice_listed_remuneration_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [listedCompanyAGM, remunerationResolutionInforming] =>
+        corp_notice_listed_remuneration listedCompanyAGM remunerationResolutionInforming
+    | _ => false)
+theorem corp_notice_listed_remuneration_truth_table_row_count : corp_notice_listed_remuneration_truth_table.length = 4 := by simp [corp_notice_listed_remuneration_truth_table, booleanAssignments_length]
+theorem corp_notice_listed_remuneration_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_notice_listed_remuneration_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_notice_listed_remuneration_truth_table_true_count : booleanTrueCount corp_notice_listed_remuneration_truth_table = 3 := by decide
+theorem corp_notice_listed_remuneration_truth_table_false_count : booleanFalseCount corp_notice_listed_remuneration_truth_table = 1 := by decide
+
+def corp_notice_listed_spill_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [listedCompanyAGM, priorStrikeWithoutEarlierStrike, circumstancesExplained, conditionalSpillResolutionStated] =>
+        corp_notice_listed_spill listedCompanyAGM priorStrikeWithoutEarlierStrike circumstancesExplained conditionalSpillResolutionStated
+    | _ => false)
+theorem corp_notice_listed_spill_truth_table_row_count : corp_notice_listed_spill_truth_table.length = 16 := by simp [corp_notice_listed_spill_truth_table, booleanAssignments_length]
+theorem corp_notice_listed_spill_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_notice_listed_spill_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_notice_listed_spill_truth_table_true_count : booleanTrueCount corp_notice_listed_spill_truth_table = 13 := by decide
+theorem corp_notice_listed_spill_truth_table_false_count : booleanFalseCount corp_notice_listed_spill_truth_table = 3 := by decide
+
+def corp_notice_clear_notice_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [clear, concise, effective] =>
+        corp_notice_clear_notice clear concise effective
+    | _ => false)
+theorem corp_notice_clear_notice_truth_table_row_count : corp_notice_clear_notice_truth_table.length = 8 := by simp [corp_notice_clear_notice_truth_table, booleanAssignments_length]
+theorem corp_notice_clear_notice_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_notice_clear_notice_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_notice_clear_notice_truth_table_true_count : booleanTrueCount corp_notice_clear_notice_truth_table = 1 := by decide
+theorem corp_notice_clear_notice_truth_table_false_count : booleanFalseCount corp_notice_clear_notice_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

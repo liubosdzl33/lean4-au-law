@@ -1,0 +1,204 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "249J",
+  "provision_key": "v3:7728c0c23d0d006c8ee3576cff788508685152e32fdb9c0d731f21e98524a904",
+  "provision_sha256": "05918126a9e99ce706eead482c7cbd1df2a01f2d20d4296202f0d3a193830126",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "249J(1)": {
+      "start": 105,
+      "end": 375,
+      "sha256": "3ef5a1fd778737ca95677176462d0d9f6d910611cd351bb75dcb81d90e15670c"
+    },
+    "249J(2)": {
+      "start": 376,
+      "end": 497,
+      "sha256": "a8e76e7c909f2822324fcfdff3c5705a070c438874e22c69ae55bc18fab734f2"
+    },
+    "249J(3)": {
+      "start": 498,
+      "end": 1002,
+      "sha256": "383d415f4b92c8fcc15f892d77bb2cd99287bb616c3bf23503b1ba287b16b9e5"
+    },
+    "249J(4)": {
+      "start": 1003,
+      "end": 1560,
+      "sha256": "30ea2627ab553b479301cb483256e9bc8350edd3379fbb982b037e964a0c7404"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_notice_individual_member",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "entitledToVote",
+        "jointMember",
+        "noticeGivenToThisMember",
+        "noticeGivenToAnotherJointMember"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "entitledToVote"
+            }
+          },
+          {
+            "var": "noticeGivenToThisMember"
+          },
+          {
+            "and": [
+              {
+                "var": "jointMember"
+              },
+              {
+                "var": "noticeGivenToAnotherJointMember"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Individual notice is required for each voting member. One joint member suffices for a joint membership, subject to (2).",
+      "passage_ids": [
+        "249J(1)"
+      ]
+    },
+    {
+      "id": "corp_notice_individual_director",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "director",
+        "noticeGiven"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "director"
+            }
+          },
+          {
+            "var": "noticeGiven"
+          }
+        ]
+      },
+      "review_note": "Each director must receive written notice individually. Written form is a separate input finding.",
+      "passage_ids": [
+        "249J(1)"
+      ]
+    },
+    {
+      "id": "corp_notice_joint_first",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "jointMembership",
+        "replaceableRuleApplies",
+        "firstRegisteredNotified"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "jointMembership"
+            }
+          },
+          {
+            "not": {
+              "var": "replaceableRuleApplies"
+            }
+          },
+          {
+            "var": "firstRegisteredNotified"
+          }
+        ]
+      },
+      "review_note": "The replaceable rule directs notice to the first named joint member when it applies.",
+      "passage_ids": [
+        "249J(2)"
+      ]
+    },
+    {
+      "id": "corp_notice_delivery",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "personally",
+        "postToRegisterOrNominatedAddress",
+        "method110D",
+        "constitutionPermits"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "personally"
+          },
+          {
+            "var": "postToRegisterOrNominatedAddress"
+          },
+          {
+            "var": "method110D"
+          },
+          {
+            "var": "constitutionPermits"
+          }
+        ]
+      },
+      "review_note": "A member may be notified personally, by qualifying post, under 110D(1)(b)-(d), or by another constitutionally permitted means.",
+      "passage_ids": [
+        "249J(3)"
+      ]
+    },
+    {
+      "id": "corp_notice_post_deeming",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "postedNotice",
+        "posted110DInformation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "postedNotice"
+          },
+          {
+            "var": "posted110DInformation"
+          }
+        ]
+      },
+      "review_note": "Under the replaceable rule, either qualifying postal route deems notice given three days after posting. The date calculation is separate.",
+      "passage_ids": [
+        "249J(4)"
+      ]
+    },
+    {
+      "id": "corp_notice_electronic_deeming",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "electronic110Dc",
+        "information110Dd"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "electronic110Dc"
+          },
+          {
+            "var": "information110Dd"
+          }
+        ]
+      },
+      "review_note": "The specified electronic and information routes deem notice given on the next business day. The applicable route and date are supplied.",
+      "passage_ids": [
+        "249J(4)"
+      ]
+    }
+  ]
+}

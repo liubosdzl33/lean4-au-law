@@ -1,10 +1,22 @@
 # Preliminary Australian law logic conflict check
 
-**Prepared:** 18 December 2026, with the corporate meeting and NT commencement pilots
+**Prepared:** 18 December 2026, with corporate meeting and NT commencement pilots
 **Scope:** selected, source-pinned Commonwealth provisions plus narrow South
 Australian, Western Australian, Victorian, Queensland, Tasmanian and
 Northern Territory pilots represented in Lean; this is not a review of all
 Australian legislation.
+
+## Meeting notice content and delivery
+
+The [notice model](../docs/MEETING_NOTICES.md) checks 400 synthetic cases.
+It distinguishes the replaceable first-registered joint-member rule from
+the individual-notice requirement, and postal day counting from the
+business-day routes. Listed-company AGM notice obligations depend on
+supplied voting history. These checks do not determine the effect of a
+notice defect under section 1322. The
+[local draft comparisons](meeting_notices_bindings.json) show 16 differences
+in 28 assignments under the recorded mappings. These are differences in
+draft encodings, not established contradictions in the legislation.
 
 ## Members’ resolutions and statements
 

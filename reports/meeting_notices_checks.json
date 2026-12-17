@@ -1,0 +1,12 @@
+{
+  "module": "LeanAuLaw.Commonwealth.MeetingNotices",
+  "finite_comparisons": {
+    "recipients": 64,
+    "delivery": 16,
+    "deeming": 216,
+    "auditor": 8,
+    "content": 96
+  },
+  "generated_lean_sha256": "5995620164adb1bdf54be1b850b860a5fd5aa38a8a62bd0f321f586a0cd271fb",
+  "limits": "Supplied legal classifications and a synthetic calendar. Other disclosure requirements, replaceable-rule changes and section 1322 remain outside the model."
+}

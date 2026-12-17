@@ -1,0 +1,369 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/meeting_notices/249J.json",
+      "candidate_sha256": "49bbdfa59a377cd6b85bbdaf9cb6c53646be47e2a5322fbaaf7ca5bb27a8ed6c",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:7728c0c23d0d006c8ee3576cff788508685152e32fdb9c0d731f21e98524a904",
+      "reviewed_rule": "corp_notice_joint_first",
+      "reviewed_formula_sha256": "8b10e8755c3674936de17f17c11deef4c287934bf0e0c35de77774b6d0c33c1f",
+      "assumptions": "Notice given is interpreted as notice to the first registered joint member. The draft has no separate applicability input.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "jointMembership": false,
+            "replaceableRuleApplies": false,
+            "firstRegisteredNotified": false
+          },
+          "candidate_inputs": {
+            "notice_given": false
+          },
+          "reviewed_inputs": {
+            "jointMembership": false,
+            "replaceableRuleApplies": false,
+            "firstRegisteredNotified": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "jointMembership": false,
+            "replaceableRuleApplies": true,
+            "firstRegisteredNotified": false
+          },
+          "candidate_inputs": {
+            "notice_given": false
+          },
+          "reviewed_inputs": {
+            "jointMembership": false,
+            "replaceableRuleApplies": true,
+            "firstRegisteredNotified": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "jointMembership": true,
+            "replaceableRuleApplies": false,
+            "firstRegisteredNotified": false
+          },
+          "candidate_inputs": {
+            "notice_given": false
+          },
+          "reviewed_inputs": {
+            "jointMembership": true,
+            "replaceableRuleApplies": false,
+            "firstRegisteredNotified": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/meeting_notices/249K.json",
+      "candidate_sha256": "0b09830ba88963e9f8212bb1412be3750453a28006988f8d2edf21ddd8f463e0",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:365ef7f0c36f1fb795aa2ed96f88d1d77bb43b1b8038061b73c78eb2802f8f55",
+      "reviewed_rule": "corp_notice_auditor_notice",
+      "reviewed_formula_sha256": "d0e39fa366925ad9161c97ca3b8525784162044f80cc75e513c5c0e8660caffa",
+      "assumptions": "Notice given means general-meeting notice given in the same way as a member is entitled to receive it. Other communications are outside this comparison.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "auditorExists": false,
+            "noticeGivenSameWayAsMember": false
+          },
+          "candidate_inputs": {
+            "auditor_exists": false,
+            "notice_given": false
+          },
+          "reviewed_inputs": {
+            "auditorExists": false,
+            "noticeGivenSameWayAsMember": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "auditorExists": true,
+            "noticeGivenSameWayAsMember": true
+          },
+          "candidate_inputs": {
+            "auditor_exists": true,
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "auditorExists": true,
+            "noticeGivenSameWayAsMember": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/meeting_notices/249L.json",
+      "candidate_sha256": "8bc4dfe3b14263fd02a78e8586c0a370adb8377648c3531e5b9132e683390bda",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:08e4113d1179bb9a4167d1c216b196dc385570ac5c8db61fe2d682a6b0afeee8",
+      "reviewed_rule": "corp_notice_listed_spill",
+      "reviewed_formula_sha256": "303ec264575f85b6bd01de29ef0ed5065aab8aa6275ef104087f3f6161388761",
+      "assumptions": "The prior vote input is interpreted as the full qualifying history. Inclusion is interpreted as stating the conditional spill resolution. The draft has no input for explaining the circumstances.",
+      "assignments": 16,
+      "differences": 11,
+      "counterexamples": [
+        {
+          "assignment": {
+            "listedCompanyAGM": false,
+            "priorStrikeWithoutEarlierStrike": false,
+            "circumstancesExplained": false,
+            "conditionalSpillResolutionStated": false
+          },
+          "candidate_inputs": {
+            "spill_requirement_applies": false,
+            "previous_agm_vote_against": false,
+            "spill_resolution_included": false
+          },
+          "reviewed_inputs": {
+            "listedCompanyAGM": false,
+            "priorStrikeWithoutEarlierStrike": false,
+            "circumstancesExplained": false,
+            "conditionalSpillResolutionStated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "listedCompanyAGM": false,
+            "priorStrikeWithoutEarlierStrike": false,
+            "circumstancesExplained": false,
+            "conditionalSpillResolutionStated": true
+          },
+          "candidate_inputs": {
+            "spill_requirement_applies": false,
+            "previous_agm_vote_against": false,
+            "spill_resolution_included": true
+          },
+          "reviewed_inputs": {
+            "listedCompanyAGM": false,
+            "priorStrikeWithoutEarlierStrike": false,
+            "circumstancesExplained": false,
+            "conditionalSpillResolutionStated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "listedCompanyAGM": false,
+            "priorStrikeWithoutEarlierStrike": false,
+            "circumstancesExplained": true,
+            "conditionalSpillResolutionStated": false
+          },
+          "candidate_inputs": {
+            "spill_requirement_applies": false,
+            "previous_agm_vote_against": false,
+            "spill_resolution_included": false
+          },
+          "reviewed_inputs": {
+            "listedCompanyAGM": false,
+            "priorStrikeWithoutEarlierStrike": false,
+            "circumstancesExplained": true,
+            "conditionalSpillResolutionStated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "listedCompanyAGM": false,
+            "priorStrikeWithoutEarlierStrike": false,
+            "circumstancesExplained": true,
+            "conditionalSpillResolutionStated": true
+          },
+          "candidate_inputs": {
+            "spill_requirement_applies": false,
+            "previous_agm_vote_against": false,
+            "spill_resolution_included": true
+          },
+          "reviewed_inputs": {
+            "listedCompanyAGM": false,
+            "priorStrikeWithoutEarlierStrike": false,
+            "circumstancesExplained": true,
+            "conditionalSpillResolutionStated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "listedCompanyAGM": false,
+            "priorStrikeWithoutEarlierStrike": true,
+            "circumstancesExplained": false,
+            "conditionalSpillResolutionStated": false
+          },
+          "candidate_inputs": {
+            "spill_requirement_applies": false,
+            "previous_agm_vote_against": true,
+            "spill_resolution_included": false
+          },
+          "reviewed_inputs": {
+            "listedCompanyAGM": false,
+            "priorStrikeWithoutEarlierStrike": true,
+            "circumstancesExplained": false,
+            "conditionalSpillResolutionStated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "listedCompanyAGM": false,
+            "priorStrikeWithoutEarlierStrike": true,
+            "circumstancesExplained": true,
+            "conditionalSpillResolutionStated": false
+          },
+          "candidate_inputs": {
+            "spill_requirement_applies": false,
+            "previous_agm_vote_against": true,
+            "spill_resolution_included": false
+          },
+          "reviewed_inputs": {
+            "listedCompanyAGM": false,
+            "priorStrikeWithoutEarlierStrike": true,
+            "circumstancesExplained": true,
+            "conditionalSpillResolutionStated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "listedCompanyAGM": true,
+            "priorStrikeWithoutEarlierStrike": false,
+            "circumstancesExplained": false,
+            "conditionalSpillResolutionStated": false
+          },
+          "candidate_inputs": {
+            "spill_requirement_applies": false,
+            "previous_agm_vote_against": false,
+            "spill_resolution_included": false
+          },
+          "reviewed_inputs": {
+            "listedCompanyAGM": true,
+            "priorStrikeWithoutEarlierStrike": false,
+            "circumstancesExplained": false,
+            "conditionalSpillResolutionStated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "listedCompanyAGM": true,
+            "priorStrikeWithoutEarlierStrike": false,
+            "circumstancesExplained": false,
+            "conditionalSpillResolutionStated": true
+          },
+          "candidate_inputs": {
+            "spill_requirement_applies": false,
+            "previous_agm_vote_against": false,
+            "spill_resolution_included": true
+          },
+          "reviewed_inputs": {
+            "listedCompanyAGM": true,
+            "priorStrikeWithoutEarlierStrike": false,
+            "circumstancesExplained": false,
+            "conditionalSpillResolutionStated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "listedCompanyAGM": true,
+            "priorStrikeWithoutEarlierStrike": false,
+            "circumstancesExplained": true,
+            "conditionalSpillResolutionStated": false
+          },
+          "candidate_inputs": {
+            "spill_requirement_applies": false,
+            "previous_agm_vote_against": false,
+            "spill_resolution_included": false
+          },
+          "reviewed_inputs": {
+            "listedCompanyAGM": true,
+            "priorStrikeWithoutEarlierStrike": false,
+            "circumstancesExplained": true,
+            "conditionalSpillResolutionStated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "listedCompanyAGM": true,
+            "priorStrikeWithoutEarlierStrike": false,
+            "circumstancesExplained": true,
+            "conditionalSpillResolutionStated": true
+          },
+          "candidate_inputs": {
+            "spill_requirement_applies": false,
+            "previous_agm_vote_against": false,
+            "spill_resolution_included": true
+          },
+          "reviewed_inputs": {
+            "listedCompanyAGM": true,
+            "priorStrikeWithoutEarlierStrike": false,
+            "circumstancesExplained": true,
+            "conditionalSpillResolutionStated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "listedCompanyAGM": true,
+            "priorStrikeWithoutEarlierStrike": true,
+            "circumstancesExplained": true,
+            "conditionalSpillResolutionStated": true
+          },
+          "candidate_inputs": {
+            "spill_requirement_applies": true,
+            "previous_agm_vote_against": true,
+            "spill_resolution_included": true
+          },
+          "reviewed_inputs": {
+            "listedCompanyAGM": true,
+            "priorStrikeWithoutEarlierStrike": true,
+            "circumstancesExplained": true,
+            "conditionalSpillResolutionStated": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "c777dd0915bb9670140e0a61532bdeeddc574c7d7dacea397a611af88f02bfc3"
+}

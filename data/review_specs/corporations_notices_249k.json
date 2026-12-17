@@ -1,0 +1,89 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "249K",
+  "provision_key": "v3:365ef7f0c36f1fb795aa2ed96f88d1d77bb43b1b8038061b73c78eb2802f8f55",
+  "provision_sha256": "80b271003182d5bde856175edab53f6c9a8967da07311464b4f03ed49b89d9fb",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "249K(1)": {
+      "start": 57,
+      "end": 477,
+      "sha256": "653269d902d774736666ed61ac1c18b89e9d05e67364478f81b8f92ac063691c"
+    },
+    "249K(2)": {
+      "start": 478,
+      "end": 619,
+      "sha256": "c345867a3c17f8110300469dd62ce17bd56fa47c5974fac7cc545d7f876efc38"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_notice_auditor_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "auditorExists",
+        "noticeGivenSameWayAsMember"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "auditorExists"
+            }
+          },
+          {
+            "var": "noticeGivenSameWayAsMember"
+          }
+        ]
+      },
+      "review_note": "A company must give its auditor general-meeting notice in the same way a member is entitled to receive it.",
+      "passage_ids": [
+        "249K(1)"
+      ]
+    },
+    {
+      "id": "corp_notice_auditor_communications",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "auditorExists",
+        "allMemberCommunicationsGiven"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "auditorExists"
+            }
+          },
+          {
+            "var": "allMemberCommunicationsGiven"
+          }
+        ]
+      },
+      "review_note": "The auditor also receives other communications relating to the meeting that a member is entitled to receive.",
+      "passage_ids": [
+        "249K(1)"
+      ]
+    },
+    {
+      "id": "corp_notice_auditor_strict_liability",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "offenceBasedOnSubsection1"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsection1"
+      },
+      "review_note": "An offence based on subsection (1) is strict liability. Whether an offence exists is supplied.",
+      "passage_ids": [
+        "249K(2)"
+      ]
+    }
+  ]
+}

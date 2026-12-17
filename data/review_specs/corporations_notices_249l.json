@@ -1,0 +1,272 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "249L",
+  "provision_key": "v3:08e4113d1179bb9a4167d1c216b196dc385570ac5c8db61fe2d682a6b0afeee8",
+  "provision_sha256": "9f6032e4100c061ef57bfe6ec4a08f1d729db8ecf9f3b79af669fe44749047d7",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "249L(1)": {
+      "start": 47,
+      "end": 1333,
+      "sha256": "17c958fd257e698aea1a7c1e4042c3ab0627e63c546952c1a3b5d3672d8fe9c5"
+    },
+    "249L(2)": {
+      "start": 1334,
+      "end": 2098,
+      "sha256": "2e8218edd08b046d4fb45d2f3849df95dd444c744183e170580f9aa74f20e799"
+    },
+    "249L(3)": {
+      "start": 2099,
+      "end": 2223,
+      "sha256": "a69a451395de0798f571385d812674f3d3a690d4bf241c5a1b65eeec6ba05eeb"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_notice_single_location",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "onePhysicalLocation",
+        "dateTimePlaceIncluded"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "onePhysicalLocation"
+            }
+          },
+          {
+            "var": "dateTimePlaceIncluded"
+          }
+        ]
+      },
+      "review_note": "Where there is one physical location for entitled attendees, include date, time and place.",
+      "passage_ids": [
+        "249L(1)"
+      ]
+    },
+    {
+      "id": "corp_notice_multiple_locations",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "multiplePhysicalLocations",
+        "dateTimeEachAndMainIncluded"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "multiplePhysicalLocations"
+            }
+          },
+          {
+            "var": "dateTimeEachAndMainIncluded"
+          }
+        ]
+      },
+      "review_note": "Where there are two or more physical locations, include date and time at each and the main location.",
+      "passage_ids": [
+        "249L(1)"
+      ]
+    },
+    {
+      "id": "corp_notice_virtual_access",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "virtualTechnologyUsed",
+        "sufficientParticipationInformation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "virtualTechnologyUsed"
+            }
+          },
+          {
+            "var": "sufficientParticipationInformation"
+          }
+        ]
+      },
+      "review_note": "Where virtual meeting technology is used, include sufficient information to participate.",
+      "passage_ids": [
+        "249L(1)"
+      ]
+    },
+    {
+      "id": "corp_notice_business",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "generalNatureBusinessIncluded"
+      ],
+      "formula": {
+        "var": "generalNatureBusinessIncluded"
+      },
+      "review_note": "The notice must state the general nature of the meeting business.",
+      "passage_ids": [
+        "249L(1)"
+      ]
+    },
+    {
+      "id": "corp_notice_special_resolution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "specialResolutionProposed",
+        "intentionAndResolutionStated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "specialResolutionProposed"
+            }
+          },
+          {
+            "var": "intentionAndResolutionStated"
+          }
+        ]
+      },
+      "review_note": "If a special resolution is proposed, state the intention and the resolution.",
+      "passage_ids": [
+        "249L(1)"
+      ]
+    },
+    {
+      "id": "corp_notice_proxy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "memberMayAppointProxy",
+        "rightStated",
+        "membershipRequirementStated",
+        "twoProxyInformationStated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "memberMayAppointProxy"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "rightStated"
+              },
+              {
+                "var": "membershipRequirementStated"
+              },
+              {
+                "var": "twoProxyInformationStated"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Where proxy appointment is available, state the right, whether membership is required and the two-proxy voting allocation information.",
+      "passage_ids": [
+        "249L(1)"
+      ]
+    },
+    {
+      "id": "corp_notice_listed_remuneration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "listedCompanyAGM",
+        "remunerationResolutionInforming"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "listedCompanyAGM"
+            }
+          },
+          {
+            "var": "remunerationResolutionInforming"
+          }
+        ]
+      },
+      "review_note": "The listed-company AGM notice must inform members that the 250R(2) resolution will be put.",
+      "passage_ids": [
+        "249L(2)"
+      ]
+    },
+    {
+      "id": "corp_notice_listed_spill",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "listedCompanyAGM",
+        "priorStrikeWithoutEarlierStrike",
+        "circumstancesExplained",
+        "conditionalSpillResolutionStated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "listedCompanyAGM"
+            }
+          },
+          {
+            "not": {
+              "var": "priorStrikeWithoutEarlierStrike"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "circumstancesExplained"
+              },
+              {
+                "var": "conditionalSpillResolutionStated"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "When the prior AGM had at least 25% against adoption and the preceding AGM did not, explain 250V(1) and the conditional spill resolution.",
+      "passage_ids": [
+        "249L(2)"
+      ]
+    },
+    {
+      "id": "corp_notice_clear_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "clear",
+        "concise",
+        "effective"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "clear"
+          },
+          {
+            "var": "concise"
+          },
+          {
+            "var": "effective"
+          }
+        ]
+      },
+      "review_note": "Notice information must be worded and presented clearly, concisely and effectively.",
+      "passage_ids": [
+        "249L(3)"
+      ]
+    }
+  ]
+}

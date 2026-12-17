@@ -137,10 +137,13 @@ request, voting and notice routes under sections 249D–249HA.
 The [member resolutions model](docs/MEMBER_RESOLUTIONS.md) covers selected
 request, distribution and expense routes under sections 249N–249P.
 
+The [meeting notices model](docs/MEETING_NOTICES.md) covers selected
+recipient, delivery and content rules under sections 249J–249L.
+
 ## Current scope
 
-The pinned-source audit currently matches **1,137 of 23,600 extracted
-heading candidates**, with **4,029** source-linked rule records. These
+The pinned-source audit currently matches **1,140 of 23,600 extracted
+heading candidates**, with **4,047** source-linked rule records. These
 figures describe the parser and ledger, not the proportion of Australian
 law formally verified. A matched heading can still contain unmodeled
 conditions. National coverage is incomplete. A [provisional NSW interpretation model](docs/NSW_INTERPRETATION.md) is tracked separately pending source-byte verification. The [WA statutory powers pilot](docs/WESTERN_AUSTRALIA_STATUTORY_POWERS.md) is tracked separately. The [Victorian models](docs/VICTORIA_FORMALISATION.md) and [Queensland models](docs/QUEENSLAND_FORMALISATION.md) are tracked separately. See the

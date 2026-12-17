@@ -135617,6 +135617,538 @@
       "excerpt_sha256": "c0562dbff6249eee2f8df944ff1f78e0d5c044a17f212e4ca42b7dc22f39b1f0",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 4 — Members’ rights to put resolutions etc. at general meetings / section 249P Members’ statements to be distributed / subsection (9)"
+    },
+    {
+      "id": "corp_notice_individual_member",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Individual notice is required for each voting member. One joint member suffices for a joint membership, subject to (2).",
+      "boolean_inputs": [
+        "entitledToVote",
+        "jointMember",
+        "noticeGivenToThisMember",
+        "noticeGivenToAnotherJointMember"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "entitledToVote"
+            }
+          },
+          {
+            "var": "noticeGivenToThisMember"
+          },
+          {
+            "and": [
+              {
+                "var": "jointMember"
+              },
+              {
+                "var": "noticeGivenToAnotherJointMember"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249J",
+      "provision_key": "v3:7728c0c23d0d006c8ee3576cff788508685152e32fdb9c0d731f21e98524a904",
+      "extractor_version": 5,
+      "excerpt_sha256": "05918126a9e99ce706eead482c7cbd1df2a01f2d20d4296202f0d3a193830126",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249J Notice of meetings of members to members and directors / subsection (1)"
+    },
+    {
+      "id": "corp_notice_individual_director",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Each director must receive written notice individually. Written form is a separate input finding.",
+      "boolean_inputs": [
+        "director",
+        "noticeGiven"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "director"
+            }
+          },
+          {
+            "var": "noticeGiven"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249J",
+      "provision_key": "v3:7728c0c23d0d006c8ee3576cff788508685152e32fdb9c0d731f21e98524a904",
+      "extractor_version": 5,
+      "excerpt_sha256": "05918126a9e99ce706eead482c7cbd1df2a01f2d20d4296202f0d3a193830126",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249J Notice of meetings of members to members and directors / subsection (1)"
+    },
+    {
+      "id": "corp_notice_joint_first",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The replaceable rule directs notice to the first named joint member when it applies.",
+      "boolean_inputs": [
+        "jointMembership",
+        "replaceableRuleApplies",
+        "firstRegisteredNotified"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "jointMembership"
+            }
+          },
+          {
+            "not": {
+              "var": "replaceableRuleApplies"
+            }
+          },
+          {
+            "var": "firstRegisteredNotified"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249J",
+      "provision_key": "v3:7728c0c23d0d006c8ee3576cff788508685152e32fdb9c0d731f21e98524a904",
+      "extractor_version": 5,
+      "excerpt_sha256": "05918126a9e99ce706eead482c7cbd1df2a01f2d20d4296202f0d3a193830126",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249J Notice of meetings of members to members and directors / subsection (2)"
+    },
+    {
+      "id": "corp_notice_delivery",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A member may be notified personally, by qualifying post, under 110D(1)(b)-(d), or by another constitutionally permitted means.",
+      "boolean_inputs": [
+        "personally",
+        "postToRegisterOrNominatedAddress",
+        "method110D",
+        "constitutionPermits"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "personally"
+          },
+          {
+            "var": "postToRegisterOrNominatedAddress"
+          },
+          {
+            "var": "method110D"
+          },
+          {
+            "var": "constitutionPermits"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249J",
+      "provision_key": "v3:7728c0c23d0d006c8ee3576cff788508685152e32fdb9c0d731f21e98524a904",
+      "extractor_version": 5,
+      "excerpt_sha256": "05918126a9e99ce706eead482c7cbd1df2a01f2d20d4296202f0d3a193830126",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249J Notice of meetings of members to members and directors / subsection (3)"
+    },
+    {
+      "id": "corp_notice_post_deeming",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Under the replaceable rule, either qualifying postal route deems notice given three days after posting. The date calculation is separate.",
+      "boolean_inputs": [
+        "postedNotice",
+        "posted110DInformation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "postedNotice"
+          },
+          {
+            "var": "posted110DInformation"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249J",
+      "provision_key": "v3:7728c0c23d0d006c8ee3576cff788508685152e32fdb9c0d731f21e98524a904",
+      "extractor_version": 5,
+      "excerpt_sha256": "05918126a9e99ce706eead482c7cbd1df2a01f2d20d4296202f0d3a193830126",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249J Notice of meetings of members to members and directors / subsection (4)"
+    },
+    {
+      "id": "corp_notice_electronic_deeming",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified electronic and information routes deem notice given on the next business day. The applicable route and date are supplied.",
+      "boolean_inputs": [
+        "electronic110Dc",
+        "information110Dd"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "electronic110Dc"
+          },
+          {
+            "var": "information110Dd"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249J",
+      "provision_key": "v3:7728c0c23d0d006c8ee3576cff788508685152e32fdb9c0d731f21e98524a904",
+      "extractor_version": 5,
+      "excerpt_sha256": "05918126a9e99ce706eead482c7cbd1df2a01f2d20d4296202f0d3a193830126",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249J Notice of meetings of members to members and directors / subsection (4)"
+    },
+    {
+      "id": "corp_notice_auditor_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A company must give its auditor general-meeting notice in the same way a member is entitled to receive it.",
+      "boolean_inputs": [
+        "auditorExists",
+        "noticeGivenSameWayAsMember"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "auditorExists"
+            }
+          },
+          {
+            "var": "noticeGivenSameWayAsMember"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249K",
+      "provision_key": "v3:365ef7f0c36f1fb795aa2ed96f88d1d77bb43b1b8038061b73c78eb2802f8f55",
+      "extractor_version": 5,
+      "excerpt_sha256": "80b271003182d5bde856175edab53f6c9a8967da07311464b4f03ed49b89d9fb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249K Auditor entitled to notice and other communications / subsection (1)"
+    },
+    {
+      "id": "corp_notice_auditor_communications",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The auditor also receives other communications relating to the meeting that a member is entitled to receive.",
+      "boolean_inputs": [
+        "auditorExists",
+        "allMemberCommunicationsGiven"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "auditorExists"
+            }
+          },
+          {
+            "var": "allMemberCommunicationsGiven"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249K",
+      "provision_key": "v3:365ef7f0c36f1fb795aa2ed96f88d1d77bb43b1b8038061b73c78eb2802f8f55",
+      "extractor_version": 5,
+      "excerpt_sha256": "80b271003182d5bde856175edab53f6c9a8967da07311464b4f03ed49b89d9fb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249K Auditor entitled to notice and other communications / subsection (1)"
+    },
+    {
+      "id": "corp_notice_auditor_strict_liability",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offence based on subsection (1) is strict liability. Whether an offence exists is supplied.",
+      "boolean_inputs": [
+        "offenceBasedOnSubsection1"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsection1"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249K",
+      "provision_key": "v3:365ef7f0c36f1fb795aa2ed96f88d1d77bb43b1b8038061b73c78eb2802f8f55",
+      "extractor_version": 5,
+      "excerpt_sha256": "80b271003182d5bde856175edab53f6c9a8967da07311464b4f03ed49b89d9fb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249K Auditor entitled to notice and other communications / subsection (2)"
+    },
+    {
+      "id": "corp_notice_single_location",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where there is one physical location for entitled attendees, include date, time and place.",
+      "boolean_inputs": [
+        "onePhysicalLocation",
+        "dateTimePlaceIncluded"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "onePhysicalLocation"
+            }
+          },
+          {
+            "var": "dateTimePlaceIncluded"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249L",
+      "provision_key": "v3:08e4113d1179bb9a4167d1c216b196dc385570ac5c8db61fe2d682a6b0afeee8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f6032e4100c061ef57bfe6ec4a08f1d729db8ecf9f3b79af669fe44749047d7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249L Contents of notice of meetings of members / subsection (1)"
+    },
+    {
+      "id": "corp_notice_multiple_locations",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where there are two or more physical locations, include date and time at each and the main location.",
+      "boolean_inputs": [
+        "multiplePhysicalLocations",
+        "dateTimeEachAndMainIncluded"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "multiplePhysicalLocations"
+            }
+          },
+          {
+            "var": "dateTimeEachAndMainIncluded"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249L",
+      "provision_key": "v3:08e4113d1179bb9a4167d1c216b196dc385570ac5c8db61fe2d682a6b0afeee8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f6032e4100c061ef57bfe6ec4a08f1d729db8ecf9f3b79af669fe44749047d7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249L Contents of notice of meetings of members / subsection (1)"
+    },
+    {
+      "id": "corp_notice_virtual_access",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where virtual meeting technology is used, include sufficient information to participate.",
+      "boolean_inputs": [
+        "virtualTechnologyUsed",
+        "sufficientParticipationInformation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "virtualTechnologyUsed"
+            }
+          },
+          {
+            "var": "sufficientParticipationInformation"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249L",
+      "provision_key": "v3:08e4113d1179bb9a4167d1c216b196dc385570ac5c8db61fe2d682a6b0afeee8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f6032e4100c061ef57bfe6ec4a08f1d729db8ecf9f3b79af669fe44749047d7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249L Contents of notice of meetings of members / subsection (1)"
+    },
+    {
+      "id": "corp_notice_business",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice must state the general nature of the meeting business.",
+      "boolean_inputs": [
+        "generalNatureBusinessIncluded"
+      ],
+      "formula": {
+        "var": "generalNatureBusinessIncluded"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249L",
+      "provision_key": "v3:08e4113d1179bb9a4167d1c216b196dc385570ac5c8db61fe2d682a6b0afeee8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f6032e4100c061ef57bfe6ec4a08f1d729db8ecf9f3b79af669fe44749047d7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249L Contents of notice of meetings of members / subsection (1)"
+    },
+    {
+      "id": "corp_notice_special_resolution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If a special resolution is proposed, state the intention and the resolution.",
+      "boolean_inputs": [
+        "specialResolutionProposed",
+        "intentionAndResolutionStated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "specialResolutionProposed"
+            }
+          },
+          {
+            "var": "intentionAndResolutionStated"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249L",
+      "provision_key": "v3:08e4113d1179bb9a4167d1c216b196dc385570ac5c8db61fe2d682a6b0afeee8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f6032e4100c061ef57bfe6ec4a08f1d729db8ecf9f3b79af669fe44749047d7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249L Contents of notice of meetings of members / subsection (1)"
+    },
+    {
+      "id": "corp_notice_proxy",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where proxy appointment is available, state the right, whether membership is required and the two-proxy voting allocation information.",
+      "boolean_inputs": [
+        "memberMayAppointProxy",
+        "rightStated",
+        "membershipRequirementStated",
+        "twoProxyInformationStated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "memberMayAppointProxy"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "rightStated"
+              },
+              {
+                "var": "membershipRequirementStated"
+              },
+              {
+                "var": "twoProxyInformationStated"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249L",
+      "provision_key": "v3:08e4113d1179bb9a4167d1c216b196dc385570ac5c8db61fe2d682a6b0afeee8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f6032e4100c061ef57bfe6ec4a08f1d729db8ecf9f3b79af669fe44749047d7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249L Contents of notice of meetings of members / subsection (1)"
+    },
+    {
+      "id": "corp_notice_listed_remuneration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed-company AGM notice must inform members that the 250R(2) resolution will be put.",
+      "boolean_inputs": [
+        "listedCompanyAGM",
+        "remunerationResolutionInforming"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "listedCompanyAGM"
+            }
+          },
+          {
+            "var": "remunerationResolutionInforming"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249L",
+      "provision_key": "v3:08e4113d1179bb9a4167d1c216b196dc385570ac5c8db61fe2d682a6b0afeee8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f6032e4100c061ef57bfe6ec4a08f1d729db8ecf9f3b79af669fe44749047d7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249L Contents of notice of meetings of members / subsection (2)"
+    },
+    {
+      "id": "corp_notice_listed_spill",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "When the prior AGM had at least 25% against adoption and the preceding AGM did not, explain 250V(1) and the conditional spill resolution.",
+      "boolean_inputs": [
+        "listedCompanyAGM",
+        "priorStrikeWithoutEarlierStrike",
+        "circumstancesExplained",
+        "conditionalSpillResolutionStated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "listedCompanyAGM"
+            }
+          },
+          {
+            "not": {
+              "var": "priorStrikeWithoutEarlierStrike"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "circumstancesExplained"
+              },
+              {
+                "var": "conditionalSpillResolutionStated"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249L",
+      "provision_key": "v3:08e4113d1179bb9a4167d1c216b196dc385570ac5c8db61fe2d682a6b0afeee8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f6032e4100c061ef57bfe6ec4a08f1d729db8ecf9f3b79af669fe44749047d7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249L Contents of notice of meetings of members / subsection (2)"
+    },
+    {
+      "id": "corp_notice_clear_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notice information must be worded and presented clearly, concisely and effectively.",
+      "boolean_inputs": [
+        "clear",
+        "concise",
+        "effective"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "clear"
+          },
+          {
+            "var": "concise"
+          },
+          {
+            "var": "effective"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249L",
+      "provision_key": "v3:08e4113d1179bb9a4167d1c216b196dc385570ac5c8db61fe2d682a6b0afeee8",
+      "extractor_version": 5,
+      "excerpt_sha256": "9f6032e4100c061ef57bfe6ec4a08f1d729db8ecf9f3b79af669fe44749047d7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249L Contents of notice of meetings of members / subsection (3)"
     }
   ]
 }

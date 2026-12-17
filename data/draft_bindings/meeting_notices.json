@@ -1,0 +1,98 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/meeting_notices/249J.json",
+      "reviewed_rule": "corp_notice_joint_first",
+      "variables": [
+        "jointMembership",
+        "replaceableRuleApplies",
+        "firstRegisteredNotified"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "firstRegisteredNotified"
+        }
+      },
+      "reviewed_bindings": {
+        "jointMembership": {
+          "var": "jointMembership"
+        },
+        "replaceableRuleApplies": {
+          "var": "replaceableRuleApplies"
+        },
+        "firstRegisteredNotified": {
+          "var": "firstRegisteredNotified"
+        }
+      },
+      "assumptions": "Notice given is interpreted as notice to the first registered joint member. The draft has no separate applicability input."
+    },
+    {
+      "candidate": "reports/candidates/meeting_notices/249K.json",
+      "reviewed_rule": "corp_notice_auditor_notice",
+      "variables": [
+        "auditorExists",
+        "noticeGivenSameWayAsMember"
+      ],
+      "candidate_bindings": {
+        "auditor_exists": {
+          "var": "auditorExists"
+        },
+        "notice_given": {
+          "var": "noticeGivenSameWayAsMember"
+        }
+      },
+      "reviewed_bindings": {
+        "auditorExists": {
+          "var": "auditorExists"
+        },
+        "noticeGivenSameWayAsMember": {
+          "var": "noticeGivenSameWayAsMember"
+        }
+      },
+      "assumptions": "Notice given means general-meeting notice given in the same way as a member is entitled to receive it. Other communications are outside this comparison."
+    },
+    {
+      "candidate": "reports/candidates/meeting_notices/249L.json",
+      "reviewed_rule": "corp_notice_listed_spill",
+      "variables": [
+        "listedCompanyAGM",
+        "priorStrikeWithoutEarlierStrike",
+        "circumstancesExplained",
+        "conditionalSpillResolutionStated"
+      ],
+      "candidate_bindings": {
+        "spill_requirement_applies": {
+          "and": [
+            {
+              "var": "listedCompanyAGM"
+            },
+            {
+              "var": "priorStrikeWithoutEarlierStrike"
+            }
+          ]
+        },
+        "previous_agm_vote_against": {
+          "var": "priorStrikeWithoutEarlierStrike"
+        },
+        "spill_resolution_included": {
+          "var": "conditionalSpillResolutionStated"
+        }
+      },
+      "reviewed_bindings": {
+        "listedCompanyAGM": {
+          "var": "listedCompanyAGM"
+        },
+        "priorStrikeWithoutEarlierStrike": {
+          "var": "priorStrikeWithoutEarlierStrike"
+        },
+        "circumstancesExplained": {
+          "var": "circumstancesExplained"
+        },
+        "conditionalSpillResolutionStated": {
+          "var": "conditionalSpillResolutionStated"
+        }
+      },
+      "assumptions": "The prior vote input is interpreted as the full qualifying history. Inclusion is interpreted as stating the conditional spill resolution. The draft has no input for explaining the circumstances."
+    }
+  ]
+}

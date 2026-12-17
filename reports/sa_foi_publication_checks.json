@@ -1,0 +1,103 @@
+{
+  "model_sha256": "2a623dd6bd38396b2f533285c05f58d24b755a9f82de6131a5aff1737f57053d",
+  "pins_sha256": "a7f3d20354926cc7cda486aa767f122fbc566691b69b12c05c2f1760e51ef485",
+  "act_sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
+  "regulations_sha256": "ba7817a05ef1ffb82bdf64b460c60c314ef8dd7215c00a2178b7e4869515c834",
+  "checks": [
+    {
+      "name": "part2Applies",
+      "assignments": 16,
+      "coverage": "exhaustive"
+    },
+    {
+      "name": "publicationResponsibleMinister",
+      "assignments": 4,
+      "coverage": "exhaustive"
+    },
+    {
+      "name": "publicationResponsibleAgency",
+      "assignments": 4,
+      "coverage": "exhaustive"
+    },
+    {
+      "name": "prescribedPublicationMethod",
+      "assignments": 4,
+      "coverage": "exhaustive"
+    },
+    {
+      "name": "policyDocument",
+      "assignments": 8,
+      "coverage": "exhaustive"
+    },
+    {
+      "name": "describeAssociatedBody",
+      "assignments": 16,
+      "coverage": "exhaustive"
+    },
+    {
+      "name": "publicationItemRequired",
+      "assignments": 4,
+      "coverage": "exhaustive"
+    },
+    {
+      "name": "policyStatementComplete",
+      "assignments": 16,
+      "coverage": "exhaustive"
+    },
+    {
+      "name": "publicationAvailabilityCompliant",
+      "assignments": 16,
+      "coverage": "exhaustive"
+    },
+    {
+      "name": "policyDeletionPermitted",
+      "assignments": 4,
+      "coverage": "exhaustive"
+    },
+    {
+      "name": "shouldRefrainFromDetrimentalEnforcement",
+      "assignments": 8,
+      "coverage": "exhaustive"
+    },
+    {
+      "name": "principalOfficer",
+      "assignments": 32,
+      "coverage": "exhaustive"
+    },
+    {
+      "name": "statementContentsComplete",
+      "coverage": "singletons, pairs and all true",
+      "assignments": 136
+    },
+    {
+      "name": "general regulations 3A and 4 bodies",
+      "assignments": 14
+    },
+    {
+      "name": "general regulations 3B and 3C designations",
+      "assignments": 32
+    },
+    {
+      "name": "publication interval boundary",
+      "assignments": 5
+    },
+    {
+      "name": "deposit grounds and aggregate cap",
+      "assignments": 3072
+    },
+    {
+      "name": "deposit notice and cap interaction",
+      "assignments": 16
+    },
+    {
+      "name": "depositIntervalExcluded",
+      "assignments": 4,
+      "coverage": "exhaustive"
+    },
+    {
+      "name": "deposit payment boundary",
+      "assignments": 25
+    }
+  ],
+  "limits": "The caller supplies agency classifications, exemption findings, elapsed time and reasonable amounts. Checks concern encoded rules."
+}

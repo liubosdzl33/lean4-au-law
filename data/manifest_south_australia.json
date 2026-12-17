@@ -88,6 +88,23 @@
       "local_cache_path": "~/.cache/lean-au-law/sources/south-australia/foi-exempt-agency-regulations-2023/current-auth.pdf",
       "cached_outside_repository": true,
       "source_notice": "The authorised PDF incorporates the variation commencing 9 July 2026, including regulation 14."
+    },
+    {
+      "key": "sa-foi-general-regulations-2017",
+      "title": "Freedom of Information (General) Regulations 2017",
+      "official_item_path": "/C/R/freedom-of-information-general-regulations-2017",
+      "version_id": "3.10.2024",
+      "version_date": "2024-10-03",
+      "status": "Current (Authorised)",
+      "status_as_at": "2026-12-17",
+      "format": "pdf",
+      "url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/freedom-of-information-general-regulations-2017/current/2017.253.auth.pdf",
+      "sha256": "ba7817a05ef1ffb82bdf64b460c60c314ef8dd7215c00a2178b7e4869515c834",
+      "source_bytes": 195757,
+      "page_count": 4,
+      "local_cache_path": "~/.cache/lean-au-law/sources/south-australia/foi-general-regulations-2017/current-auth.pdf",
+      "cached_outside_repository": true,
+      "source_notice": "The official authorised PDF incorporates the 3 October 2024 variation to prescribed bodies."
     }
   ]
 }

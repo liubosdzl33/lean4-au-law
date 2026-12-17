@@ -1,0 +1,211 @@
+{
+  "pins_sha256": "c9d91399423652107ba9e8fff8a3899295f8c27d11b30954fad87c25a2066e87",
+  "model_sha256": "34249d1c9b061b26654ffc5c8fe3ee128722dea43a6d5f3fed7765324e270f67",
+  "drafts_sha256": "a2ff47a8170095ced4ac53b50403a4b082d9b60cd926c827ba52133b201daaac",
+  "comparisons": [
+    {
+      "clause": "22(2)",
+      "assignments": 8,
+      "differences": 6,
+      "assumptions": "An applicant requested a particular form; the grounds concern that form.",
+      "counterexamples": [
+        {
+          "findings": {
+            "unreasonably_divert_resources": false,
+            "detrimental_preservation": false,
+            "infringement_copyright": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "unreasonably_divert_resources": false,
+            "detrimental_preservation": true,
+            "infringement_copyright": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "unreasonably_divert_resources": false,
+            "detrimental_preservation": true,
+            "infringement_copyright": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "unreasonably_divert_resources": true,
+            "detrimental_preservation": false,
+            "infringement_copyright": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "unreasonably_divert_resources": true,
+            "detrimental_preservation": false,
+            "infringement_copyright": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "22(4)",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "The question is whether an agreed form is permitted, with no State Records custody issue.",
+      "counterexamples": []
+    },
+    {
+      "clause": "22(5)",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "The charge is payable in respect of the application or access; the result is permission to refuse.",
+      "counterexamples": []
+    },
+    {
+      "clause": "23(1)",
+      "assignments": 4,
+      "differences": 2,
+      "assumptions": "The result means written notification is required.",
+      "counterexamples": [
+        {
+          "findings": {
+            "determination_made": false,
+            "document_not_held": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "determination_made": true,
+            "document_not_held": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "23(3)",
+      "assignments": 8,
+      "differences": 3,
+      "assumptions": "The document is exempt for any indicated reason; the result means neither-confirm-nor-deny is permitted or required. Safety determines the mandatory case.",
+      "counterexamples": [
+        {
+          "findings": {
+            "criminal_investigation": false,
+            "law_enforcement": false,
+            "prejudice_safety": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "criminal_investigation": false,
+            "law_enforcement": true,
+            "prejudice_safety": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "criminal_investigation": true,
+            "law_enforcement": false,
+            "prejudice_safety": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "23(4)",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "The finding means including the matter would make the notice exempt. The result means omission is permitted.",
+      "counterexamples": []
+    },
+    {
+      "clause": "25(2)",
+      "assignments": 4,
+      "differences": 1,
+      "assumptions": "The document is covered by section 25 and the council exception does not apply. Consultation requires steps, regardless of the eventual exemption finding.",
+      "counterexamples": [
+        {
+          "findings": {
+            "reasonably_practicable_steps_taken": true,
+            "exempt_document_by_virtue_of_clause_5_schedule_1": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "25(2a)",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "The agency is a council; the document is otherwise within section 25. The result means the consultation exception applies.",
+      "counterexamples": []
+    },
+    {
+      "clause": "26(2)",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "The document concerns personal affairs and access is not being given to the person concerned.",
+      "counterexamples": []
+    },
+    {
+      "clause": "26(5)",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "The person is deceased. The result means a qualifying representative is available; the model separately selects the preferred representative.",
+      "counterexamples": []
+    },
+    {
+      "clause": "27(3)",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "The document is covered and views have been sought. The result means notice and deferral are required.",
+      "counterexamples": []
+    },
+    {
+      "clause": "28(3)",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "The document is covered and views have been sought. The result means notice and deferral are required.",
+      "counterexamples": []
+    }
+  ],
+  "uncompared": {
+    "22(1)": "No sufficiently precise mapping to the model.",
+    "22(2a)": "No sufficiently precise mapping to the model.",
+    "22(3)": "No sufficiently precise mapping to the model.",
+    "23(2)": "Draft validation failed.",
+    "24": "No sufficiently precise mapping to the model.",
+    "25(3)": "No sufficiently precise mapping to the model.",
+    "26(3)": "No sufficiently precise mapping to the model.",
+    "26(4)": "Draft validation failed.",
+    "27(2)": "No sufficiently precise mapping to the model.",
+    "28(2)": "No sufficiently precise mapping to the model."
+  },
+  "usage": {
+    "attempts": 27,
+    "missing_usage": 1,
+    "prompt_tokens": 10279,
+    "generated_tokens": 3718,
+    "elapsed_ms": 47038.79
+  },
+  "limits": "Comparisons use supplied assumptions. Differences do not establish conflicts in the legislation."
+}

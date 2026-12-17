@@ -1,0 +1,67 @@
+{
+  "key": "sa-freedom-of-information-act-1991",
+  "version_id": "21.10.2021",
+  "source_sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
+  "source_url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/freedom-of-information-act-1991/current/1991.20.auth.pdf",
+  "entries": {
+    "22": {
+      "text_sha256": "ec815e7cdda83a33c3c62041af3acbccff86f4468add9f44ef7cd6fec58b5c50",
+      "subsections": {
+        "1": "20435f705ce5ac565e875244ecf0475feb5eeff4dbbac0be6b4edcb4354ddcde",
+        "2": "77b26129b5749c1535afae35b49e1c5a16d3221f7511043786f384fd09b2650f",
+        "2a": "dcb2c454eae7d57f9d0af3e253ca7fdb52d53020cdf19cd3390a01be4126f2ec",
+        "3": "53e63615b5756590ab7a24addc950cb80b853155b9869d606a9af42d11288dc8",
+        "4": "f04e8936a43eb6f96651875ec95efe63a7764bf723a07b0da2f8c5a663058b68",
+        "5": "5f0ee7020eb0a9445ff3918ad8660ce5f8f0a47d4d4ab08351a34338c3fc2b8d"
+      }
+    },
+    "23": {
+      "text_sha256": "4f9015969dc8927a52d9deb0294148fb6d33aa66ccb5693336b52e8d1aed507a",
+      "subsections": {
+        "1": "d77344087da121d27d8c95944f7c76785f74008890ebdf7a13e9fe4297244456",
+        "2": "cec147c9fffc1a24b119e2ba58b8e3dbc11794ca30d0075109e139d4f152e418",
+        "3": "66442fd6e7788fe39550da164594a26a08c1ca88df3f474478785b3b1ca069f1",
+        "4": "acd11dcd4b6df10e3c67f61d967fd096eea00056fc0e521933d2b75b127a373e"
+      }
+    },
+    "24": {
+      "text_sha256": "24bd2a42ca4eb7e0058503e51c4ade67d4c853fe90cc9c1803144a72ffdf0a7f",
+      "subsections": {}
+    },
+    "25": {
+      "text_sha256": "59add478f1f286362599a1d17867ebe8afe0355eb7ea62e7e2bbce9ef5335039",
+      "subsections": {
+        "1": "8197719f06745cda646245e4664c61ae3c065bf15d98fd5780d84b9fb78c3aa6",
+        "2": "ca5661c2733450d90e5100d7c3e50be53cc02d48a85fb05c72678717b4483317",
+        "2a": "f58b86d558118803e186cc633347289b5e53055ebcb5eb88a2defa868a4fbf6f",
+        "3": "a8c796b666ff7c34dff3cf6e336e40c79f3d7d4231683f597a82ae90f36d4136"
+      }
+    },
+    "26": {
+      "text_sha256": "aca6a10b4ada970d715d6bd6fa627ca4dd6fee73dca3aa4da24aaa5a23dc8611",
+      "subsections": {
+        "1": "9ebf19e7278afd4d4e8e8446de53307d654101c33ffb28b13bbaf618adf8be47",
+        "2": "6dbe41eecc5b14b3b473f28507a63e9d64918f4ec4ba4f439d64d53df12c6c8d",
+        "3": "0bf04068a6105ccb2615464d7195ed821c2d8508bfe5ed7f2667492ea8364fc1",
+        "4": "5128f809684571805f8f0b9aa7dab10735a946606cdd6d06188254a23bd69ac9",
+        "5": "f2107d51de7e8f03dc77286cb1a7a011d664423320764744da107804d4e654b0"
+      }
+    },
+    "27": {
+      "text_sha256": "a870ba98f2a0c8c1594609815042fb7b9f924995fb302a1b63110cf61fabeff5",
+      "subsections": {
+        "1": "7cab685864a47d2939ec3f1a17e108b2fa32a1d184e47951a2039a7d298d5f66",
+        "2": "741760e103a578907c7380dff297f0d948a9ce2566240fa6714ff600c4bb280e",
+        "3": "81b9c122c7ecd61d7d01f57a82ff0ba92a05a46fada0098017a64964a8bf6d01"
+      }
+    },
+    "28": {
+      "text_sha256": "d6af1e5163b245795a15061ee112b3fbabab15d3e1ab568276d7e5906a2e05a0",
+      "subsections": {
+        "1": "ca2b2187caa18b34b5aeea302eb6d9785fe6e968e97ba4b44db72e6d9df559ca",
+        "2": "b5ece2b22c73804141570de9d324d3923dcf3b4a4c8f6ca413c0a073c8f7a880",
+        "3": "0bd08f48aab739df23e655962abccf8137b71344da62cd6042e4b875661062e5"
+      }
+    }
+  }
+}

@@ -4071,3 +4071,17 @@ encoded rules. Twenty-nine drafts passed structural and Lean checks and five
 failed. The comparison records 47 attempts, 18,825 prompt tokens and 8,406
 generated tokens. One attempt lacked usage data. Differences require review
 and do not establish conflicts in the legislation.
+
+## South Australian FOI publication and consultation
+
+The [publication checks](sa_foi_publication_checks.json) add 20 groups for
+sections 9–11 and 17 and the General Regulations. The [consultation checks](sa_foi_consultation_checks.json)
+add 16 groups for sections 22–28. The latter include a check that an expired
+review period cannot cure missing required consultation.
+
+The [publication](sa_foi_publication_comparisons.json) and
+[consultation](sa_foi_consultation_comparisons.json) draft comparisons find
+differences in five of ten and four of twelve comparable drafts respectively.
+These are model or binding discrepancies. The reports do not establish
+conflicts in the legislation. The [section inventory](sa_foi_section_coverage.json)
+links selected conditions to 39 of 54 sections, with 15 unlinked.

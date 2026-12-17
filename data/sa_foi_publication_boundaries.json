@@ -1,0 +1,83 @@
+{
+  "extractor_version": 1,
+  "act": {
+    "key": "sa-freedom-of-information-act-1991",
+    "version_id": "21.10.2021",
+    "source_sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
+    "source_url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/freedom-of-information-act-1991/current/1991.20.auth.pdf",
+    "entries": {
+      "9": {
+        "text_sha256": "107d94b0280fb3a3fd38a8832c3f81d035fac4f8018c53306f13bd9af9c5b0fe",
+        "subsections": {
+          "1": "953ff0268cef014960798a93ee1850741c987e74387e8acf8b92a18308a19d53",
+          "1a": "b552dd3f13655407b66af5a1fb8d7e3f3f735c0086a9345f0f714c4d79eed688",
+          "2": "2f8af16a79ecee92a5e5ef22b27e9e72ce194f6c65f2727f28411be7a1aae709",
+          "3": "5b833fbc4f4cb9cbf833a2cd34cd5ddd6eddaa25f9adc128cc4a391849e42ae6",
+          "4": "781f4190106f26e63c0d505514e7502f8853d947381c98b30cb3463e57e48aa5"
+        }
+      },
+      "10": {
+        "text_sha256": "7b4b495d53463f34f9779c8afeb4c8a5d280352032a9e8f59d178ac994af435c",
+        "subsections": {
+          "1": "6b264d7cee6284e8b89dd4474613171c38d44738154eca002d33a83a3a80367a",
+          "2": "efcb480e40549d8deee4c962ea4a382e4733e9619a2d5a7da6ce4a19b37ed43a",
+          "3": "0fdc89f91114cf0125dd51523195591f14b12b4bc41ae491f0b6b6a70cc13f2a"
+        }
+      },
+      "11": {
+        "text_sha256": "36c5060ba3f8cee0ec7a53c067883ee8b7a1bf3a32056c387f44acb9de159e98",
+        "subsections": {}
+      },
+      "17": {
+        "text_sha256": "9ba5bdca7df2afc205f6826ec6314b791b33040335b9e95b96f9d4e76fab4e2b",
+        "subsections": {
+          "1": "515d304422475913e09d907ededfd71361c13eca1fa8350d9ea50257b50e7501",
+          "2": "d351caa278e8a57f8b2d5b39b8a4a9b77413d0d1ac95647541122d4906308f91",
+          "3": "bf50b5aa133e18000f04ccafc7c22fd81948da5a700e12d422dcdda48d5222b8",
+          "4": "6cc68d76e94dbbc6807b4726167e8feaf4f1da8f4cbe88b1efcf718aa10ec4eb",
+          "5": "4f45c3053399d4c2834f1f794a1b440a4d905978352190a3095edddf5c76113b",
+          "6": "77e57709e95068d74b849bc2b633e9a4ef61cad8cafbb583dab4873808ebcec4"
+        }
+      }
+    }
+  },
+  "regulations": {
+    "key": "sa-foi-general-regulations-2017",
+    "version_id": "3.10.2024",
+    "source_sha256": "ba7817a05ef1ffb82bdf64b460c60c314ef8dd7215c00a2178b7e4869515c834",
+    "source_url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/freedom-of-information-general-regulations-2017/current/2017.253.auth.pdf",
+    "entries": {
+      "1": {
+        "text_sha256": "e3acd18461527ff85ec17f716f57620636f35b18e8d0a11242a7870d31b1ec37",
+        "subsections": {}
+      },
+      "3": {
+        "text_sha256": "e87bba5bb620e541407791d9a78c73be43820a502998d9ca0b7c54bf1a6670a3",
+        "subsections": {}
+      },
+      "3A": {
+        "text_sha256": "41408f6f954120fb75a3b32ba74e866d31428d29bbea44001a17a5e3b17e4c8f",
+        "subsections": {}
+      },
+      "3B": {
+        "text_sha256": "ddf618330c1466b5e956691ee113908483ba4a5a951d2327cbd2461cb20ba63c",
+        "subsections": {}
+      },
+      "3C": {
+        "text_sha256": "d24852ad3eff6b58ccdd034ca5cc3f83775c7b94b47d004d03afb0d93d71a9d3",
+        "subsections": {
+          "1": "9890aabeaab5bd4d0604c756771116debf6b82939aa18d958e28cdfa53ae13a1",
+          "2": "d1f7dac4a0b889bb62c7f3496b06ace2799465cdba317c1e7bee87b0594066ef"
+        }
+      },
+      "4": {
+        "text_sha256": "0fe721ac9b50f985382fd5043bb2bd7e97430d71a4d7a2902478f1f2ecab4cf4",
+        "subsections": {}
+      },
+      "5": {
+        "text_sha256": "f664d571a6ba38eaf83f2e363bf324da09c9210d1451bb0c537b0b36331f3fa5",
+        "subsections": {}
+      }
+    }
+  }
+}

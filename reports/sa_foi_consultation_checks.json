@@ -1,0 +1,73 @@
+{
+  "model_sha256": "34249d1c9b061b26654ffc5c8fe3ee128722dea43a6d5f3fed7765324e270f67",
+  "pins_sha256": "c9d91399423652107ba9e8fff8a3899295f8c27d11b30954fad87c25a2066e87",
+  "source_sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
+  "checks": [
+    {
+      "name": "alternativeFormPermitted",
+      "assignments": 8
+    },
+    {
+      "name": "requestedFormCompliant",
+      "assignments": 64
+    },
+    {
+      "name": "unpaidChargeRefusal",
+      "assignments": 4
+    },
+    {
+      "name": "determinationNoticeRequired",
+      "assignments": 4
+    },
+    {
+      "name": "neitherConfirmPermitted",
+      "assignments": 2
+    },
+    {
+      "name": "neitherConfirmRequired",
+      "assignments": 4
+    },
+    {
+      "name": "noticeItemRequired",
+      "assignments": 4
+    },
+    {
+      "name": "mayGiveAfterConsultation",
+      "assignments": 4
+    },
+    {
+      "name": "mayReleaseAfterReview",
+      "assignments": 16
+    },
+    {
+      "name": "medicalPractitionerRoute",
+      "assignments": 16
+    },
+    {
+      "name": "consultationReleaseAllowed",
+      "assignments": 64
+    },
+    {
+      "name": "consultation exceptions and notice triggers",
+      "assignments": 160
+    },
+    {
+      "name": "access forms",
+      "assignments": 512
+    },
+    {
+      "name": "notice contents",
+      "coverage": "up to two missing fields and all missing",
+      "assignments": 2440
+    },
+    {
+      "name": "alternative charge cap",
+      "assignments": 64
+    },
+    {
+      "name": "deceased consultation representative",
+      "assignments": 4
+    }
+  ],
+  "limits": "Document classification, reasonable steps, opinions and review status are supplied."
+}

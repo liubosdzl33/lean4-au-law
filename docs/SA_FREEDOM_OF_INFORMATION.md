@@ -109,3 +109,65 @@ checks and five failed. The local Qwen3 8B run recorded 47 attempts,
 18,825 prompt tokens and 8,406 generated tokens, with one attempt missing
 usage data. The remaining drafts lack a sufficiently precise comparison
 binding or failed validation. All drafts remain unreviewed.
+
+## Publication and advance deposits
+
+The [publication model](../LeanAuLaw/SouthAustralia/FreedomOfInformationPublication.lean)
+covers sections 9–11 and 17. It distinguishes the annual statement duty,
+its content, inspection and purchase availability, conditional omission,
+and the recommendation against detrimental enforcement of an unavailable
+policy. The [General Regulations 2017](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/freedom-of-information-general-regulations-2017/current/2017.253.auth.pdf)
+are pinned at the authorised 3 October 2024 version. Regulations 3A–5
+identify prescribed bodies, designated principal officers and publication
+through an annual report or agency website.
+
+Deposit calculations use a common integer unit. The further-deposit ground
+uses amounts paid, while the aggregate cap uses amounts requested. The model
+assumes the agency has made the relevant opinion and reasonableness findings.
+
+The [publication checks](../reports/sa_foi_publication_checks.json) cover 20
+groups. Of 20 local drafts, 19 passed structural and Lean checks and one
+failed. The [comparison](../reports/sa_foi_publication_comparisons.json)
+covers ten drafts, five with differences under the recorded assumptions.
+
+## Access forms, notices and consultation
+
+The [consultation model](../LeanAuLaw/SouthAustralia/FreedomOfInformationConsultation.lean)
+covers selected conditions in sections 22–28. It distinguishes a requested
+access form from grounds for using another form, caps the charge for an
+alternative, and models notice contents, neither-confirm-nor-deny, third-party
+consultation and review holds. Section 26 has a route for views that could
+not be obtained after reasonable steps. Sections 27 and 28 do not have that
+additional route. Findings about the document, the affected person and
+reasonable steps are supplied.
+
+The [consultation checks](../reports/sa_foi_consultation_checks.json) cover
+16 groups. Of 22 local drafts, 20 passed structural and Lean checks and two
+failed. The [comparison](../reports/sa_foi_consultation_comparisons.json)
+covers 12 drafts, four with differences. The two comparisons record 50
+attempts and one missing usage record. Draft differences require review and
+do not establish conflicts in the Act.
+
+## Section inventory
+
+The [section inventory](../reports/sa_foi_section_coverage.json) links selected
+conditions to 39 of 54 Act sections. Fifteen have no section link, including
+the objects, principles, amendment notices, restricted-document proceedings,
+fees and reporting provisions. A link can cover only part of a section.
+The inventory does not count Schedule 1 or Schedule 2 as sections and does
+not establish complete legal fidelity.
+
+Reproduce the source, model and draft checks after building Lean
+
+```sh
+python3 -m tools.verify_sa_foi_publication --download
+python3 -m tools.verify_sa_foi_consultation --download
+lake build
+python3 -m tools.check_sa_foi_publication --check --verify-lean
+python3 -m tools.check_sa_foi_consultation --check --verify-lean
+python3 -m tools.compare_sa_foi_publication --check --verify-lean
+python3 -m tools.compare_sa_foi_consultation --check --verify-lean
+python3 -m tools.audit_sa_foi_inventory --check --verify-source
+python3 tools/draft_sa_foi_publication.py --check
+python3 tools/draft_sa_foi_consultation.py --check
+```

@@ -1,0 +1,221 @@
+{
+  "pins_sha256": "a7f3d20354926cc7cda486aa767f122fbc566691b69b12c05c2f1760e51ef485",
+  "model_sha256": "2a623dd6bd38396b2f533285c05f58d24b755a9f82de6131a5aff1737f57053d",
+  "drafts_sha256": "cb849fa389045a2bbe6a609584858e450d8e7fedaefebaa30156f2334a38cc9e",
+  "comparisons": [
+    {
+      "clause": "act:9(4)",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "Including the item would make the statement exempt; the item would otherwise be required.",
+      "counterexamples": []
+    },
+    {
+      "clause": "act:10(1)",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "Each finding means the relevant copies are available for both inspection and purchase.",
+      "counterexamples": []
+    },
+    {
+      "clause": "act:10(2)",
+      "assignments": 4,
+      "differences": 1,
+      "assumptions": "Only Schedule 1 clauses 9 and 10 could make the policy document exempt. Neither alone permits deletion.",
+      "counterexamples": [
+        {
+          "findings": {
+            "exempt_by_clause_9": true,
+            "exempt_by_clause_10": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "clause": "act:11",
+      "assignments": 16,
+      "differences": 0,
+      "assumptions": "Conditions met refers to the conditions of the regulatory exemption.",
+      "counterexamples": []
+    },
+    {
+      "clause": "act:17(1)",
+      "assignments": 4,
+      "differences": 0,
+      "assumptions": "Cost means the likely cost in the agency's opinion; amounts encode the strict comparison only.",
+      "counterexamples": []
+    },
+    {
+      "clause": "act:17(2)",
+      "assignments": 2,
+      "differences": 0,
+      "assumptions": "The finding is the agency's opinion of likely cost exceeding the fee plus deposits paid.",
+      "counterexamples": []
+    },
+    {
+      "clause": "act:17(6)",
+      "assignments": 4,
+      "differences": 3,
+      "assumptions": "Payment means payment in accordance with the request; the result concerns exclusion of the interval.",
+      "counterexamples": [
+        {
+          "findings": {
+            "request_made": false,
+            "advance_deposit_paid": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "request_made": true,
+            "advance_deposit_paid": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "request_made": true,
+            "advance_deposit_paid": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "reg:3A",
+      "assignments": 4,
+      "differences": 2,
+      "assumptions": "Each identity includes the qualifications under the Planning, Development and Infrastructure Act.",
+      "counterexamples": [
+        {
+          "findings": {
+            "is_joint_planning_board": false,
+            "is_subsidiary_of_joint_planning_board": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "is_joint_planning_board": true,
+            "is_subsidiary_of_joint_planning_board": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "reg:4",
+      "assignments": 32,
+      "differences": 30,
+      "assumptions": "The final identity includes a joint planning board or its subsidiary, as specified in regulation 4.",
+      "counterexamples": [
+        {
+          "findings": {
+            "flinders_university": false,
+            "university_of_adelaide": false,
+            "university_of_south_australia": false,
+            "adelaide_university": false,
+            "joint_planning_board_subsidary": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "flinders_university": false,
+            "university_of_adelaide": false,
+            "university_of_south_australia": false,
+            "adelaide_university": true,
+            "joint_planning_board_subsidary": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "flinders_university": false,
+            "university_of_adelaide": false,
+            "university_of_south_australia": false,
+            "adelaide_university": true,
+            "joint_planning_board_subsidary": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "flinders_university": false,
+            "university_of_adelaide": false,
+            "university_of_south_australia": true,
+            "adelaide_university": false,
+            "joint_planning_board_subsidary": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "flinders_university": false,
+            "university_of_adelaide": false,
+            "university_of_south_australia": true,
+            "adelaide_university": false,
+            "joint_planning_board_subsidary": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "reg:5",
+      "assignments": 4,
+      "differences": 2,
+      "assumptions": "The annual report or website contains the statement; the website is maintained by the agency.",
+      "counterexamples": [
+        {
+          "findings": {
+            "annual_report_used": false,
+            "website_maintained": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "annual_report_used": true,
+            "website_maintained": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    }
+  ],
+  "uncompared": {
+    "act:9(1)": "No sufficiently precise mapping to the model.",
+    "act:9(1a)": "No sufficiently precise mapping to the model.",
+    "act:9(2)": "Draft validation failed.",
+    "act:9(3)": "No sufficiently precise mapping to the model.",
+    "act:10(3)": "No sufficiently precise mapping to the model.",
+    "act:17(3)": "No sufficiently precise mapping to the model.",
+    "act:17(4)": "No sufficiently precise mapping to the model.",
+    "act:17(5)": "No sufficiently precise mapping to the model.",
+    "reg:3B": "No sufficiently precise mapping to the model.",
+    "reg:3C": "No sufficiently precise mapping to the model."
+  },
+  "usage": {
+    "attempts": 23,
+    "missing_usage": 0,
+    "prompt_tokens": 9647,
+    "generated_tokens": 3868,
+    "elapsed_ms": 53809.06
+  },
+  "limits": "Comparisons use supplied assumptions. Differences do not establish conflicts in the legislation."
+}

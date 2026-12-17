@@ -1,0 +1,224 @@
+{
+  "source_key": "sa-freedom-of-information-act-1991",
+  "version_id": "21.10.2021",
+  "source_sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
+  "source_url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/freedom-of-information-act-1991/current/1991.20.auth.pdf",
+  "sections": {
+    "1": {
+      "title": "Short title",
+      "text_sha256": "494034f3d44b8e428d82324ab790b406ff13684c2107342fec761ee3c207cba0"
+    },
+    "3": {
+      "title": "Objects",
+      "text_sha256": "387e51a0d52e8443175177dcafb16e444eb8a1a3c0368c95977d0ed2b8c5ad63"
+    },
+    "3A": {
+      "title": "Principles of administration",
+      "text_sha256": "90755c2d58b001c3c98ef9efc43b3df1e14fef845665efedd36b2b9066f9e290"
+    },
+    "4": {
+      "title": "Interpretation",
+      "text_sha256": "0cd417bd9d07b5c29323d0c6fbea83f1a768c2b571f834bc1fde4a41be65622f"
+    },
+    "5": {
+      "title": "Act binds Crown",
+      "text_sha256": "813f26c78faea16a87f9e743904043ff9710c6ae2dd2d8b5c9c83844a291ee8e"
+    },
+    "5A": {
+      "title": "Act not to apply to Parliament or parliamentary committees",
+      "text_sha256": "7c8165c77e11305d16e7eefeebe6dcfd43a1132308152c6d185b09634109caf8"
+    },
+    "6": {
+      "title": "Act not to apply to judicial functions of courts and tribunals",
+      "text_sha256": "94f0cede1bf95255ff4e9b222f7ac5934378634d3a8f5d47ee93164770d73a26"
+    },
+    "7": {
+      "title": "Documents in State Records",
+      "text_sha256": "718b9990c3f02b43aa8325c8352dc7ae5e52cefca82859239706140ff5500465"
+    },
+    "8": {
+      "title": "Defunct agencies",
+      "text_sha256": "bbbc2f89d6f9ef7473a431ebec3c9c193ff5c31f2255219c0884b940dd1e3239"
+    },
+    "9": {
+      "title": "Publication of information concerning agencies",
+      "text_sha256": "107d94b0280fb3a3fd38a8832c3f81d035fac4f8018c53306f13bd9af9c5b0fe"
+    },
+    "10": {
+      "title": "Availability of information statement and policy documents",
+      "text_sha256": "7b4b495d53463f34f9779c8afeb4c8a5d280352032a9e8f59d178ac994af435c"
+    },
+    "11": {
+      "title": "Application of this Part",
+      "text_sha256": "36c5060ba3f8cee0ec7a53c067883ee8b7a1bf3a32056c387f44acb9de159e98"
+    },
+    "12": {
+      "title": "Right of access to agencies' documents",
+      "text_sha256": "8725d7406ae81cfe1f95586c95d78238d0ce2442388fed860bb62428ceecfc5c"
+    },
+    "13": {
+      "title": "Applications for access to agencies' documents",
+      "text_sha256": "fe71852218a7c6dc900871ced65690eb7946862b74efd8b88ff20f37a53da607"
+    },
+    "14": {
+      "title": "Applications to be dealt with by certain persons and within certain time",
+      "text_sha256": "708eeba600c89aa5eaa57bff2d3276ad292f6ecc41f4ab0db2b5372048868b18"
+    },
+    "14A": {
+      "title": "Extension of time limit",
+      "text_sha256": "bca38067d6b8d3e85b4ebad32158486ae38ebc4a0080b9c612000a79965e64be"
+    },
+    "15": {
+      "title": "Incomplete and wrongly directed applications",
+      "text_sha256": "8e5b30cc3389be12578026680625d2d6c0bfff74232d25d8e9c877d21e03c3a5"
+    },
+    "16": {
+      "title": "Transfer of applications",
+      "text_sha256": "3c3d2ba7560e239c6ba293e01b0388127c2f6590cbe78ca2b1353412cacf7987"
+    },
+    "17": {
+      "title": "Agencies may require advance deposits",
+      "text_sha256": "9ba5bdca7df2afc205f6826ec6314b791b33040335b9e95b96f9d4e76fab4e2b"
+    },
+    "18": {
+      "title": "Agencies may refuse to deal with certain applications",
+      "text_sha256": "7aa4e8bd63802f7b91b9819a9d05e10a34279fd5beddb3520b45a4c7a2befcc4"
+    },
+    "19": {
+      "title": "Determination of applications",
+      "text_sha256": "d849448de79a428b273a959e06b0e3cfd497b187d59593e6d98699049c415da1"
+    },
+    "20": {
+      "title": "Refusal of access",
+      "text_sha256": "1168d0cfe403fd4edd4701f0cda647a7da5608ad27ebe28960a6fc5c251dc508"
+    },
+    "21": {
+      "title": "Deferral of access",
+      "text_sha256": "3e055e0a8edd890926e29a040b7d9e8f37b344f0a797f168c7f527e5e4dc4a0a"
+    },
+    "22": {
+      "title": "Forms of access",
+      "text_sha256": "ec815e7cdda83a33c3c62041af3acbccff86f4468add9f44ef7cd6fec58b5c50"
+    },
+    "23": {
+      "title": "Notices of determination",
+      "text_sha256": "4f9015969dc8927a52d9deb0294148fb6d33aa66ccb5693336b52e8d1aed507a"
+    },
+    "24": {
+      "title": "Division to be read subject to Division 2",
+      "text_sha256": "24bd2a42ca4eb7e0058503e51c4ade67d4c853fe90cc9c1803144a72ffdf0a7f"
+    },
+    "25": {
+      "title": "Documents affecting inter-governmental or local governmental relations",
+      "text_sha256": "59add478f1f286362599a1d17867ebe8afe0355eb7ea62e7e2bbce9ef5335039"
+    },
+    "26": {
+      "title": "Documents affecting personal affairs",
+      "text_sha256": "aca6a10b4ada970d715d6bd6fa627ca4dd6fee73dca3aa4da24aaa5a23dc8611"
+    },
+    "27": {
+      "title": "Documents affecting business affairs",
+      "text_sha256": "a870ba98f2a0c8c1594609815042fb7b9f924995fb302a1b63110cf61fabeff5"
+    },
+    "28": {
+      "title": "Documents affecting the conduct of research",
+      "text_sha256": "d6af1e5163b245795a15061ee112b3fbabab15d3e1ab568276d7e5906a2e05a0"
+    },
+    "29": {
+      "title": "Internal review",
+      "text_sha256": "a9f9fd845376de4e03472ca5a07d9069e548d25ace6c60cf450168fe9801914b"
+    },
+    "30": {
+      "title": "Right to apply for amendment of agencies' records",
+      "text_sha256": "a4fc6367539c14cf8ec4c54251d2ace635cd1f8c5a07b5066a47f0a2bd533525"
+    },
+    "31": {
+      "title": "Applications for amendment of agencies' records",
+      "text_sha256": "eac41d848790185bf8b868c200ad12661926451c94254f878ddb0939f10fdf27"
+    },
+    "32": {
+      "title": "Persons by whom applications to be dealt with etc",
+      "text_sha256": "0c5e8dfc3da49624fca701e4c509cf1a0a25dfb808df8d447d76d4b58d60c618"
+    },
+    "33": {
+      "title": "Incomplete applications",
+      "text_sha256": "4b672fd8959923ebbff1b28071eeb10ca6b0ce6d8fc9a0a74d61b56b24f15190"
+    },
+    "34": {
+      "title": "Determination of applications",
+      "text_sha256": "0c5b3cca0fe0f68b0900ff331e9ebed0e059623d695cc5ee957f5777894b1e07"
+    },
+    "35": {
+      "title": "Refusal to amend records",
+      "text_sha256": "40a30036aff29990376a03b06bb4fe134f514876109dc24a429d7cf9924bf22c"
+    },
+    "36": {
+      "title": "Notices of determination",
+      "text_sha256": "14875eaa3b0f7651d68f3ce453195f4ad589f1507bd85b1e6c39270388e4e92a"
+    },
+    "37": {
+      "title": "Notations to be added to records",
+      "text_sha256": "516d0c47c5d5eb9b6db37aae128cccc29786289d4bdbbd0acd9dd45a668955ed"
+    },
+    "38": {
+      "title": "Internal review",
+      "text_sha256": "9d91e1aafbadd4fd02665168a222b82e70c3719c99dc052744a5aa2d94b532f8"
+    },
+    "39": {
+      "title": "External review",
+      "text_sha256": "71ee63ce1e267610502c245c5d4cab1ec9cebcb1ba8d3cbfcad4837f2713c87f"
+    },
+    "40": {
+      "title": "Reviews by SACAT",
+      "text_sha256": "80b3f64e1fddf344714e4a37b26918d035acb95d94844302e1582c1110c5fef2"
+    },
+    "41": {
+      "title": "Consideration of restricted documents",
+      "text_sha256": "77d16f45359069ec1839f7947843aa89ae1b11d0990a6d439f6c27c64d221428"
+    },
+    "42": {
+      "title": "Disciplinary actions",
+      "text_sha256": "18f9044581d26ea665e0dcbfdadde5dd37c7d5e1bac5e95e1691567fb80adbc3"
+    },
+    "47": {
+      "title": "Service of notices",
+      "text_sha256": "81ef2c8cce77887f2bfafb79e3b7e75e63ab6dd16f0b0b2d339e37bb53d442f0"
+    },
+    "48": {
+      "title": "Burden of proof",
+      "text_sha256": "4b836a5c1fa31680d5e1b50960bcc084b3434416e13f07410a1b566f3d06bf35"
+    },
+    "49": {
+      "title": "Agency taken to have made determinations",
+      "text_sha256": "561da4fb465d600f34f76810675fb27c79dcea5338ee9795fb83ce6e7e28c56c"
+    },
+    "50": {
+      "title": "Protection in respect of actions for defamation or breach of confidence",
+      "text_sha256": "c980d4283d7e6f9a4493078e9317e6b4343d8e04906f02d82fecaa1d8883df41"
+    },
+    "51": {
+      "title": "Protection in respect of certain criminal actions",
+      "text_sha256": "17192510f305edb497adac910c848799dd315bfcf056670d99e5150ab4d39759"
+    },
+    "52": {
+      "title": "Personal liability",
+      "text_sha256": "cf1ac508e0761fd9f65ea754c53bed1fbc133b6609e962f46aca22ff71d5ebf2"
+    },
+    "53": {
+      "title": "Fees and charges",
+      "text_sha256": "55d143632d838660c9a8e00f4570c4bb501df553d4fd1c8107ed6fb2dc40141a"
+    },
+    "54": {
+      "title": "Reports to Parliament",
+      "text_sha256": "9819522e2b2d8f14da8f6569d900d2137159b6cf3fadf0af53053de0ee6e0e87"
+    },
+    "54A": {
+      "title": "Training to be provided to agencies",
+      "text_sha256": "ad322d0b380837c274c521bdae600fca14d057e013483a3ae81d644940c52467"
+    },
+    "55": {
+      "title": "Regulations",
+      "text_sha256": "914318890b789835a8d7cdd90a1138c6824766d86df55bd1e6e09a6bb9669afd"
+    }
+  }
+}

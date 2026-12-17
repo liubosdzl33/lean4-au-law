@@ -338,3 +338,21 @@ the content of an order. Sections 91V onwards remain outside this increment.
 ```sh
 python3 tools/check_victoria_creation.py --check --verify-lean
 ```
+
+## Violence-related tenancy applications
+
+Sections 91V–91Y are modeled in
+[ResidentialTenancyProtection](../LeanAuLaw/Victoria/ResidentialTenancyProtection.lean).
+The screens distinguish specified parties and non-parties, termination-only
+and replacement orders, signing of a replacement agreement, and restrictions
+on personal cross-examination. The exclusion test applies only when the
+relevant exclusion exists. Findings about violence, hardship, protected status
+and relevant considerations are supplied by the caller.
+
+The model does not assess allegations, decide applications, calculate business
+days, or determine liability. Section 91W orders remain discretionary.
+
+```sh
+python3 tools/check_victoria_protection.py --check --verify-lean
+python3 -m tools.draft_victoria --source creation-protection --check
+```

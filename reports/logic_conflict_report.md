@@ -4571,3 +4571,19 @@ strict comparison in section 91U.
 No conflict was found in these screens. The checks use supplied legal findings
 and do not establish the validity of an actual application or order. No local
 model draft comparison was run for this increment.
+
+## Victorian violence-related tenancy applications
+
+The [protection checks](vic_protection_checks.json) cover 324 finite
+assignments for sections 91V–91Y. The screens preserve the conditional
+exclusion test, the signing trigger for replacement agreements, and the
+leave restriction on personal cross-examination.
+
+The [local draft comparisons](vic_draft_comparisons.json) found differences
+in sections 91S, 91W and 91Y under the documented bindings. The 91S draft
+requires all alternative events, the 91W draft requires exclusion even when
+none exists, and the 91Y draft requires both protection routes. Section 91X
+was left unbound because the draft lacks the section 91W order trigger.
+Nine local draft records used 12,462 prompt and 2,500 generated tokens across
+10 recorded attempts. These are draft discrepancies and supplied-finding
+checks. They do not establish conflicts in the legislation.

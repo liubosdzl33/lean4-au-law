@@ -1,0 +1,67 @@
+{
+  "model_sha256": "00e54466c8f79031b801c9d76dd55bf9ba725a4e75719a6bf181c1bfc3de97b7",
+  "scope_pins_sha256": "965b0b611815900c9b33d35448f55f2f6de9c70c428a46cd0cfa07f4a3ba5457",
+  "scope": "Sections 91V\u201391Y. Protection, hardship, relevance and other legal findings are supplied. Orders remain discretionary.",
+  "checks": [
+    {
+      "scenario": "party",
+      "assignments": 8
+    },
+    {
+      "scenario": "non-party",
+      "assignments": 16
+    },
+    {
+      "scenario": "child-representative",
+      "assignments": 8
+    },
+    {
+      "scenario": "no-consent",
+      "assignments": 2
+    },
+    {
+      "scenario": "exclusion",
+      "assignments": 4
+    },
+    {
+      "scenario": "termination-order",
+      "assignments": 32
+    },
+    {
+      "scenario": "replacement-order",
+      "assignments": 64
+    },
+    {
+      "scenario": "considerations",
+      "assignments": 128
+    },
+    {
+      "scenario": "signing",
+      "assignments": 4
+    },
+    {
+      "scenario": "rent-frequency",
+      "assignments": 2
+    },
+    {
+      "scenario": "liability",
+      "assignments": 2
+    },
+    {
+      "scenario": "compensation",
+      "assignments": 2
+    },
+    {
+      "scenario": "cross-examination",
+      "assignments": 32
+    },
+    {
+      "scenario": "term-limit",
+      "assignments": 18
+    },
+    {
+      "scenario": "hearing-deadline",
+      "assignments": 2
+    }
+  ]
+}

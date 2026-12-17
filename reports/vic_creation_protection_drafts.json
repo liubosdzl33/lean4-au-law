@@ -1,0 +1,897 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "91Q": "When does section 91Q(1) deem a periodic agreement to arise?",
+      "91R": "When does section 91R(1) make the sub-renter the provider's renter?",
+      "91S": "When is an application under section 91S available?",
+      "91T": "When may the Tribunal make an order under section 91T(1)?",
+      "91U": "When may the Tribunal make an order under section 91U?",
+      "91V": "When is a party specified under section 91V(2)(a)?",
+      "91W": "When may the Tribunal make a termination-only order under section 91W(1)?",
+      "91X": "When may the Tribunal determine liability under section 91X(1)?",
+      "91Y": "When is personal cross-examination prohibited under section 91Y(1)?"
+    }
+  },
+  "drafts": {
+    "91Q": {
+      "binding": {
+        "section": "91Q",
+        "text_sha256": "04f247e426fac6665f18e73bbde20c4045be820d7f2306d1823fd1a41a044b21"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3766.34,
+            "prompt_sha256": "7f691ba6c62e058a681fd2295d78ff0c6a964448d879ed89fc389976b13e8b86",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1064,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 272,
+            "load_duration_ns": 131011319
+          }
+        }
+      ],
+      "candidate": {
+        "name": "periodic_agreement_arises",
+        "meaning": "true means the periodic agreement arises under s 91Q(1) as defined",
+        "inputs": [
+          "term_ends",
+          "continues_occupation",
+          "not_as_renter_fixed_term",
+          "fixed_term_more_than_5_years",
+          "extension_not_allowed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "term_ends",
+              "value": true
+            },
+            {
+              "input": "continues_occupation",
+              "value": true
+            },
+            {
+              "input": "not_as_renter_fixed_term",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "term_ends",
+              "value": true
+            },
+            {
+              "input": "continues_occupation",
+              "value": true
+            },
+            {
+              "input": "fixed_term_more_than_5_years",
+              "value": true
+            },
+            {
+              "input": "extension_not_allowed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5",
+        "limitations": [
+          "does not model the exact terms of the agreement",
+          "does not model the application of the Tribunal under s 91Q(4)",
+          "does not model the conditions under s 91Q(3)"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "term_ends"
+              },
+              {
+                "var": "continues_occupation"
+              },
+              {
+                "var": "not_as_renter_fixed_term"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "term_ends"
+              },
+              {
+                "var": "continues_occupation"
+              },
+              {
+                "var": "fixed_term_more_than_5_years"
+              },
+              {
+                "var": "extension_not_allowed"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 83,
+        "end": 244,
+        "sha256": "18a171a254c7d2117422d3b932c24337e4c3db5d3d40b9eb9814259d62aa7cb8",
+        "truth_table_rows": 32,
+        "true_rows": 5,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_periodic_agreement_arises (arg_term_ends arg_continues_occupation arg_not_as_renter_fixed_term arg_fixed_term_more_than_5_years arg_extension_not_allowed : Bool) : Bool :=\n  ((arg_term_ends && arg_continues_occupation && arg_not_as_renter_fixed_term) || (arg_term_ends && arg_continues_occupation && arg_fixed_term_more_than_5_years && arg_extension_not_allowed))\ntheorem candidate_periodic_agreement_arises_has_true_case : candidate_periodic_agreement_arises true true false true true = true := by decide\ntheorem candidate_periodic_agreement_arises_has_false_case : candidate_periodic_agreement_arises false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91R": {
+      "binding": {
+        "section": "91R",
+        "text_sha256": "812d6dff359aceaa117cf6ba4260c6bc1f67b23ca5c02cec4df8819e197d62f8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2865.08,
+            "prompt_sha256": "df831afc2d13d6f4e9c7b930dc83398de2cf573a1b76d53e6824dedeb1258ca9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 799,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 241,
+            "load_duration_ns": 127121784
+          }
+        }
+      ],
+      "candidate": {
+        "name": "when_sub_renter_becomes_provider_renter",
+        "meaning": "true means the sub-renter becomes the provider's renter under section 91R(1) of the Residential Tenancies Act 1997",
+        "inputs": [
+          "possession_of_premises",
+          "sub_rental_agreement_granted_by_renter",
+          "head_agreement_terminated",
+          "sub_agreement_not_terminated_per_act"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "possession_of_premises",
+              "value": true
+            },
+            {
+              "input": "sub_rental_agreement_granted_by_renter",
+              "value": true
+            },
+            {
+              "input": "head_agreement_terminated",
+              "value": true
+            },
+            {
+              "input": "sub_agreement_not_terminated_per_act",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L9, L10, L11",
+        "limitations": [
+          "the legal effect of the sub-rental agreement is not modeled",
+          "the conditions of termination are not fully modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "possession_of_premises"
+          },
+          {
+            "var": "sub_rental_agreement_granted_by_renter"
+          },
+          {
+            "var": "head_agreement_terminated"
+          },
+          {
+            "var": "sub_agreement_not_terminated_per_act"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 619,
+        "end": 813,
+        "sha256": "b1e559ca152c3b63562eb7727558adf5060947be61fee03cac1f7eaaef58dfd2",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L9",
+          "L10",
+          "L11"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_when_sub_renter_becomes_provider_renter (arg_possession_of_premises arg_sub_rental_agreement_granted_by_renter arg_head_agreement_terminated arg_sub_agreement_not_terminated_per_act : Bool) : Bool :=\n  (arg_possession_of_premises && arg_sub_rental_agreement_granted_by_renter && arg_head_agreement_terminated && arg_sub_agreement_not_terminated_per_act)\ntheorem candidate_when_sub_renter_becomes_provider_renter_has_true_case : candidate_when_sub_renter_becomes_provider_renter true true true true = true := by decide\ntheorem candidate_when_sub_renter_becomes_provider_renter_has_false_case : candidate_when_sub_renter_becomes_provider_renter false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91S": {
+      "binding": {
+        "section": "91S",
+        "text_sha256": "458197cd9400a85c9d3880a121e9ac08ac2658e619efec8d02eb13fdf85f833f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3060.84,
+            "prompt_sha256": "5a53e327d392665eb05704e0cdd0eaff1b595a01f22287c717c4889c32694705",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 756,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 258,
+            "load_duration_ns": 134162920
+          }
+        }
+      ],
+      "candidate": {
+        "name": "application_available",
+        "meaning": "true means the application is available under section 91S",
+        "inputs": [
+          "application_for_possession_order",
+          "renter_abandoned_premises",
+          "renter_delivered_vacant_possession",
+          "renter_gave_intention_to_vacate",
+          "renter_died_no_surviving_renter"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_for_possession_order",
+              "value": true
+            },
+            {
+              "input": "renter_abandoned_premises",
+              "value": true
+            },
+            {
+              "input": "renter_delivered_vacant_possession",
+              "value": true
+            },
+            {
+              "input": "renter_gave_intention_to_vacate",
+              "value": true
+            },
+            {
+              "input": "renter_died_no_surviving_renter",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L15, L16, L17",
+        "limitations": [
+          "residing_in_rented_premises",
+          "principal_place_of_residence",
+          "not_party_to_residential_rental_agreement"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_for_possession_order"
+          },
+          {
+            "var": "renter_abandoned_premises"
+          },
+          {
+            "var": "renter_delivered_vacant_possession"
+          },
+          {
+            "var": "renter_gave_intention_to_vacate"
+          },
+          {
+            "var": "renter_died_no_surviving_renter"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 703,
+        "end": 885,
+        "sha256": "66abe609651d946ede13d0d141fa1437e321415a9419558f4fe0f245cc25d529",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L15",
+          "L16",
+          "L17"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_application_available (arg_application_for_possession_order arg_renter_abandoned_premises arg_renter_delivered_vacant_possession arg_renter_gave_intention_to_vacate arg_renter_died_no_surviving_renter : Bool) : Bool :=\n  (arg_application_for_possession_order && arg_renter_abandoned_premises && arg_renter_delivered_vacant_possession && arg_renter_gave_intention_to_vacate && arg_renter_died_no_surviving_renter)\ntheorem candidate_application_available_has_true_case : candidate_application_available true true true true true = true := by decide\ntheorem candidate_application_available_has_false_case : candidate_application_available false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91T": {
+      "binding": {
+        "section": "91T",
+        "text_sha256": "2082edd5d91818785752ed56b14f44a5a81b97d5c24f5b0dac9f71174e9c9b33"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2558.63,
+            "prompt_sha256": "66b176e6c90ebc8a8f41df896f85f12ede058bcf9a34861ce0181283d21b23f9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 696,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 177,
+            "load_duration_ns": 135756782
+          }
+        }
+      ],
+      "candidate": {
+        "name": "order_may_be_made",
+        "meaning": "true means the Tribunal may make an order under section 91T(1) based on the stated conditions",
+        "inputs": [
+          "applicant_comply_with_duties",
+          "applicant_severe_hardship",
+          "hardship_greater_than_provider"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "applicant_comply_with_duties",
+              "value": true
+            },
+            {
+              "input": "applicant_severe_hardship",
+              "value": true
+            },
+            {
+              "input": "hardship_greater_than_provider",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11, L12",
+        "limitations": [
+          "terms_and_conditions_not_modelled",
+          "time_limit_not_modelled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "applicant_comply_with_duties"
+          },
+          {
+            "var": "applicant_severe_hardship"
+          },
+          {
+            "var": "hardship_greater_than_provider"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 701,
+        "end": 880,
+        "sha256": "f8a1a7eec795c9509b42d690ae84601d6882cee04ca9bf4888de3b4a50eb3a89",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_order_may_be_made (arg_applicant_comply_with_duties arg_applicant_severe_hardship arg_hardship_greater_than_provider : Bool) : Bool :=\n  (arg_applicant_comply_with_duties && arg_applicant_severe_hardship && arg_hardship_greater_than_provider)\ntheorem candidate_order_may_be_made_has_true_case : candidate_order_may_be_made true true true = true := by decide\ntheorem candidate_order_may_be_made_has_false_case : candidate_order_may_be_made false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91U": {
+      "binding": {
+        "section": "91U",
+        "text_sha256": "f7ecfbe78dbb2812d3e2b499b153d8349288a3c28fb053bb0e79088907b7c63a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2529.81,
+            "prompt_sha256": "c6ebc471f37be2299e972abd15f823cfdd4d9ebc0cb5f125733433ab445696dc",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 869,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 212,
+            "load_duration_ns": 130353248
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_tribunal_make_order",
+        "meaning": "true means the Tribunal may make an order under section 91U",
+        "inputs": [
+          "application_made",
+          "unforeseen_change_circumstances",
+          "severe_hardship_applicant_greater",
+          "hardship_other_party_less"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_made",
+              "value": true
+            },
+            {
+              "input": "unforeseen_change_circumstances",
+              "value": true
+            },
+            {
+              "input": "severe_hardship_applicant_greater",
+              "value": true
+            },
+            {
+              "input": "hardship_other_party_less",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L23, L24, L25",
+        "limitations": [
+          "does not model the nature of the hardship",
+          "does not model the process of applying",
+          "does not model the compensation determination process"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_made"
+          },
+          {
+            "var": "unforeseen_change_circumstances"
+          },
+          {
+            "var": "severe_hardship_applicant_greater"
+          },
+          {
+            "var": "hardship_other_party_less"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1575,
+        "end": 1808,
+        "sha256": "b7171a178424d3f8cc1a4b2af25d93c6a9d93b128ea7abe1439f659f77c980f5",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L23",
+          "L24",
+          "L25"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_tribunal_make_order (arg_application_made arg_unforeseen_change_circumstances arg_severe_hardship_applicant_greater arg_hardship_other_party_less : Bool) : Bool :=\n  (arg_application_made && arg_unforeseen_change_circumstances && arg_severe_hardship_applicant_greater && arg_hardship_other_party_less)\ntheorem candidate_may_tribunal_make_order_has_true_case : candidate_may_tribunal_make_order true true true true = true := by decide\ntheorem candidate_may_tribunal_make_order_has_false_case : candidate_may_tribunal_make_order false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91V": {
+      "binding": {
+        "section": "91V",
+        "text_sha256": "e85253e560c7e51ddf01a9a1d5165cf114c82299ba0f1fb5819d948c0a99773a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3371.58,
+            "prompt_sha256": "c68aa452d3960c2a698b52fd690d4087f70213986924200479b679484c12d0b2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1554,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 259,
+            "load_duration_ns": 128546910
+          }
+        }
+      ],
+      "candidate": {
+        "name": "party_specified_91v_2_a",
+        "meaning": "true means the person is a party to the existing residential rental agreement and has been or is being subjected to family violence by another party to the agreement, or is a protected person under a personal safety intervention order made against another party to the agreement",
+        "inputs": [
+          "party_to_existing_agreement",
+          "subjected_to_family_violence",
+          "protected_person_order"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "party_to_existing_agreement",
+              "value": true
+            },
+            {
+              "input": "subjected_to_family_violence",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "party_to_existing_agreement",
+              "value": true
+            },
+            {
+              "input": "protected_person_order",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L26, L27, L28",
+        "limitations": [
+          "does not model the definition of 'family violence' or 'personal safety intervention order'",
+          "does not model the process of applying to the Tribunal",
+          "does not model the requirement for a 'residential rental agreement' to exist"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "party_to_existing_agreement"
+              },
+              {
+                "var": "subjected_to_family_violence"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "party_to_existing_agreement"
+              },
+              {
+                "var": "protected_person_order"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1218,
+        "end": 1327,
+        "sha256": "dde07d6bb991e335d0c04c205aec74e4e1b2cbae3bdfb3d5a1f6d20028c58ec5",
+        "truth_table_rows": 8,
+        "true_rows": 3,
+        "line_ids": [
+          "L26",
+          "L27",
+          "L28"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_party_specified_91v_2_a (arg_party_to_existing_agreement arg_subjected_to_family_violence arg_protected_person_order : Bool) : Bool :=\n  ((arg_party_to_existing_agreement && arg_subjected_to_family_violence) || (arg_party_to_existing_agreement && arg_protected_person_order))\ntheorem candidate_party_specified_91v_2_a_has_true_case : candidate_party_specified_91v_2_a true false true = true := by decide\ntheorem candidate_party_specified_91v_2_a_has_false_case : candidate_party_specified_91v_2_a false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91W": {
+      "binding": {
+        "section": "91W",
+        "text_sha256": "48dd83ed6295d9bfde78165b14b45a865663a4534037914b50fddc8c1957388f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5420.41,
+            "prompt_sha256": "d08561a8127ef702b8a8e7382d774dfe640e20f1bb87a258d5949f42f8781dd0",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 2440,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 332,
+            "load_duration_ns": 129154745
+          },
+          "error": "meaning must be a short statement of the predicate"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4356.55,
+            "prompt_sha256": "538e88a911ac1d9fad3971b9071cde42de3a415567966e6e7bda20dad07c8d7e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 2459,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 317,
+            "load_duration_ns": 133483300
+          }
+        }
+      ],
+      "candidate": {
+        "name": "termination_only_order",
+        "meaning": "the tribunal may make a termination-only order under section 91W(1)",
+        "inputs": [
+          "application_under_91v1a",
+          "satisfied_matters_1b",
+          "severe_hardship_specified_person",
+          "hardship_greater_than_provider",
+          "exclusion_under_violence_order",
+          "reasonable_to_terminate",
+          "interests_of_other_renters"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_under_91v1a",
+              "value": true
+            },
+            {
+              "input": "satisfied_matters_1b",
+              "value": true
+            },
+            {
+              "input": "severe_hardship_specified_person",
+              "value": true
+            },
+            {
+              "input": "hardship_greater_than_provider",
+              "value": true
+            },
+            {
+              "input": "exclusion_under_violence_order",
+              "value": true
+            },
+            {
+              "input": "reasonable_to_terminate",
+              "value": true
+            },
+            {
+              "input": "interests_of_other_renters",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5",
+        "limitations": [
+          "does not model the legal reasoning process",
+          "does not model the Tribunal's discretion",
+          "does not model the interaction between subsections",
+          "does not model the application of 'reasonable' in subsection (1B)(d) and (2)(e)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_under_91v1a"
+          },
+          {
+            "var": "satisfied_matters_1b"
+          },
+          {
+            "var": "severe_hardship_specified_person"
+          },
+          {
+            "var": "hardship_greater_than_provider"
+          },
+          {
+            "var": "exclusion_under_violence_order"
+          },
+          {
+            "var": "reasonable_to_terminate"
+          },
+          {
+            "var": "interests_of_other_renters"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 153,
+        "end": 387,
+        "sha256": "8a874c0ae0a87168d95da9034dcbfaef4c05fea2024cb3c6004bd5a2575dc53f",
+        "truth_table_rows": 128,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_termination_only_order (arg_application_under_91v1a arg_satisfied_matters_1b arg_severe_hardship_specified_person arg_hardship_greater_than_provider arg_exclusion_under_violence_order arg_reasonable_to_terminate arg_interests_of_other_renters : Bool) : Bool :=\n  (arg_application_under_91v1a && arg_satisfied_matters_1b && arg_severe_hardship_specified_person && arg_hardship_greater_than_provider && arg_exclusion_under_violence_order && arg_reasonable_to_terminate && arg_interests_of_other_renters)\ntheorem candidate_termination_only_order_has_true_case : candidate_termination_only_order true true true true true true true = true := by decide\ntheorem candidate_termination_only_order_has_false_case : candidate_termination_only_order false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91X": {
+      "binding": {
+        "section": "91X",
+        "text_sha256": "2038c61b7fa8fb06da754821a289bcd1ee1034b6cc53e52c0797ca3b1f565211"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2885.2,
+            "prompt_sha256": "5bd6afb415e9074a011bce089a07dd8951490e9cd0f3ba8c001cbde2393c911e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 778,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 228,
+            "load_duration_ns": 130004741
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_determine_liability",
+        "meaning": "true means the Tribunal may determine liability under section 91X(1) as per the condition stated",
+        "inputs": [
+          "notice_given",
+          "agreement_terminated",
+          "bond_paid",
+          "outstanding_rent",
+          "damage_caused",
+          "outstanding_utility_charges"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "agreement_terminated",
+              "value": true
+            },
+            {
+              "input": "bond_paid",
+              "value": true
+            },
+            {
+              "input": "outstanding_rent",
+              "value": true
+            },
+            {
+              "input": "damage_caused",
+              "value": true
+            },
+            {
+              "input": "outstanding_utility_charges",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "early_termination_compensation_not_allowed",
+          "adjournment_for_inspection_allowed"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "agreement_terminated"
+          },
+          {
+            "var": "bond_paid"
+          },
+          {
+            "var": "outstanding_rent"
+          },
+          {
+            "var": "damage_caused"
+          },
+          {
+            "var": "outstanding_utility_charges"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 141,
+        "sha256": "4c253aa663fee7c4a6c7cfafa077bcf6a9174973c1472f4d04176652119ece0d",
+        "truth_table_rows": 64,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_determine_liability (arg_notice_given arg_agreement_terminated arg_bond_paid arg_outstanding_rent arg_damage_caused arg_outstanding_utility_charges : Bool) : Bool :=\n  (arg_notice_given && arg_agreement_terminated && arg_bond_paid && arg_outstanding_rent && arg_damage_caused && arg_outstanding_utility_charges)\ntheorem candidate_may_determine_liability_has_true_case : candidate_may_determine_liability true true true true true true = true := by decide\ntheorem candidate_may_determine_liability_has_false_case : candidate_may_determine_liability false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91Y": {
+      "binding": {
+        "section": "91Y",
+        "text_sha256": "59359cbd1f0d6a09d54bf0f705449814d0348e9b51724e9a1911a7c4601a7adb"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2491.94,
+            "prompt_sha256": "7e787277da048cdffa129d6f9f1e84626c7c0dd7eec47397e9a48311bdd80ad6",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1047,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 204,
+            "load_duration_ns": 131117605
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prohibited_cross_examination",
+        "meaning": "true means personal cross-examination is prohibited under section 91Y(1) when the conditions in subsection (1)(a) or (1)(b) are met",
+        "inputs": [
+          "person_subjected_to_family_violence",
+          "protected_person_under_psi_order"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "person_subjected_to_family_violence",
+              "value": true
+            },
+            {
+              "input": "protected_person_under_psi_order",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the Tribunal's discretion to grant leave under subsection (1)",
+          "does not model the conditions under subsection (1)(c)",
+          "does not model the specific matters under subsection (1)(a) and (1)(b)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "person_subjected_to_family_violence"
+          },
+          {
+            "var": "protected_person_under_psi_order"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 234,
+        "sha256": "b885b177eaea51e8c797ce8c58ec8f759c7055daae73bd5fc239441a603ec097",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prohibited_cross_examination (arg_person_subjected_to_family_violence arg_protected_person_under_psi_order : Bool) : Bool :=\n  (arg_person_subjected_to_family_violence && arg_protected_person_under_psi_order)\ntheorem candidate_prohibited_cross_examination_has_true_case : candidate_prohibited_cross_examination true true = true := by decide\ntheorem candidate_prohibited_cross_examination_has_false_case : candidate_prohibited_cross_examination false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

@@ -111,6 +111,13 @@
       "generated_tokens": 4127,
       "model_elapsed_ms": 56703.81,
       "missing_usage_attempts": 0
+    },
+    "creation_protection": {
+      "recorded_attempts": 10,
+      "prompt_tokens": 12462,
+      "generated_tokens": 2500,
+      "model_elapsed_ms": 33306.38,
+      "missing_usage_attempts": 0
     }
   },
   "uncompared": [
@@ -133,6 +140,12 @@
       "source": "safety_records",
       "section": "68C",
       "status": "failed"
+    },
+    {
+      "source": "creation_protection",
+      "section": "91X",
+      "status": "unbound",
+      "reason": "Draft inputs do not represent the making of a section 91W order, the statutory trigger."
     },
     {
       "source": "termination",
@@ -159,7 +172,8 @@
     "assignment": "6a300dc55d3e46f15672b3e8236b6e565f8521cf44509aa32becf6bd756de118",
     "entry": "a33222b77fb272f615b77f490c2847afc71eaac547b4473c9214df96db08996f",
     "entry_remedies": "3812c6cb9f2759400a41096b3477f05e05771a12ff484ecb44be285aaf651213",
-    "termination": "436c50ac9064fbf43b381ae6cfcf04b9ee89ecd98e96367184a5586f15267e6a"
+    "termination": "436c50ac9064fbf43b381ae6cfcf04b9ee89ecd98e96367184a5586f15267e6a",
+    "creation_protection": "1f9b30f796a7425fc5a0c3b03b7d83b28eb6a108ab6c3868d9cfcc5355d547f4"
   },
   "lean_sha256": {
     "InterpretationOfLegislationAct1984": "4dda4c3c86a06d5eefa6cd2aca00438e122607b6473e8d9fe12c310060488b32",
@@ -177,7 +191,9 @@
     "ResidentialTenancyAssignment": "e9afa3cf73f76155ffb3d32abe1982d62c0adabcca578e9efd41d178337a3a76",
     "ResidentialTenancyEntry": "8253aec43834353542fa55a216a58d641a17a146a2d83c574022eed2db0a5965",
     "ResidentialTenancyEntryRemedies": "1ab08ca1a9b06080ada226f585028834d8ff3b72f93d2e8d3d62bc87e8017d76",
-    "ResidentialTenancyTermination": "f104f0a01f958b13a068ef506ab391b9f60196a0bfbb3400008bbdc051acdfb6"
+    "ResidentialTenancyTermination": "f104f0a01f958b13a068ef506ab391b9f60196a0bfbb3400008bbdc051acdfb6",
+    "ResidentialTenancyCreation": "3959734a7790311453b1abc367c98d8abe89320f6f0225730dae9d4f990d1097",
+    "ResidentialTenancyProtection": "00e54466c8f79031b801c9d76dd55bf9ba725a4e75719a6bf181c1bfc3de97b7"
   },
   "comparisons": [
     {
@@ -2889,6 +2905,201 @@
           },
           "draft": true,
           "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "creation_protection",
+      "section": "91Q",
+      "assumptions": "Occupation and extension findings use the statutory meanings.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "creation_protection",
+      "section": "91R",
+      "assumptions": "Possession and a valid sub-agreement are supplied findings.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "creation_protection",
+      "section": "91S",
+      "assumptions": "Assume principal residence, non-party status and no section 91R creation.",
+      "assignments": 32,
+      "differences": 30,
+      "counterexamples": [
+        {
+          "findings": {
+            "possession": false,
+            "abandoned": false,
+            "vacant": false,
+            "notice": false,
+            "death": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "possession": false,
+            "abandoned": false,
+            "vacant": false,
+            "notice": true,
+            "death": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "possession": false,
+            "abandoned": false,
+            "vacant": false,
+            "notice": true,
+            "death": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "possession": false,
+            "abandoned": false,
+            "vacant": true,
+            "notice": false,
+            "death": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "possession": false,
+            "abandoned": false,
+            "vacant": true,
+            "notice": false,
+            "death": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "possession": false,
+            "abandoned": false,
+            "vacant": true,
+            "notice": true,
+            "death": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "possession": false,
+            "abandoned": false,
+            "vacant": true,
+            "notice": true,
+            "death": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "possession": false,
+            "abandoned": true,
+            "vacant": false,
+            "notice": false,
+            "death": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "creation_protection",
+      "section": "91T",
+      "assumptions": "Assume a valid section 91S application.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "creation_protection",
+      "section": "91U",
+      "assumptions": "Assume a fixed-term agreement and application by a party. Hardship is compared strictly.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "creation_protection",
+      "section": "91V",
+      "assumptions": "Compare the existing-party route only. Protection and violence must relate to another party.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "creation_protection",
+      "section": "91W",
+      "assumptions": "Compare termination-only orders; severe hardship includes the dependent-child route. Reasonableness of exclusion is conditional.",
+      "assignments": 64,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "application": true,
+            "severe": true,
+            "greater": true,
+            "excluded": false,
+            "reasonable": false,
+            "others": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "application": true,
+            "severe": true,
+            "greater": true,
+            "excluded": false,
+            "reasonable": true,
+            "others": true
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "creation_protection",
+      "section": "91Y",
+      "assumptions": "Compare permission without leave in a relevant proceeding by the person against whom protection applies.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "subjected": false,
+            "protected": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "subjected": true,
+            "protected": false
+          },
+          "draft": false,
+          "lean_reference": true
         }
       ]
     }

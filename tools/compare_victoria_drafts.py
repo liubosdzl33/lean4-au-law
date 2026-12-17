@@ -31,6 +31,7 @@ MODELS = {
     "entry": ROOT / "reports/vic_entry_drafts.json",
     "entry_remedies": ROOT / "reports/vic_entry_remedies_drafts.json",
     "termination": ROOT / "reports/vic_termination_drafts.json",
+    "creation_protection": ROOT / "reports/vic_creation_protection_drafts.json",
 }
 OUT = ROOT / "reports/vic_draft_comparisons.json"
 
@@ -605,9 +606,63 @@ def cases():
                      f"{b(x['obtains'])} {b(x['entered'])} {b(x['grounds'])}",
            "Compare subsection (2). The draft omits provider, contrary-to-Act and possession findings.")
 
+    yield ("creation_protection", "91Q", ["ended", "occupation", "notFixed", "long", "outside"],
+           lambda x: dict(zip(("term_ends", "continues_occupation", "not_as_renter_fixed_term",
+                               "fixed_term_more_than_5_years", "extension_not_allowed"), x.values(), strict=True)),
+           lambda x: x["ended"] and x["occupation"] and (x["notFixed"] or (x["long"] and x["outside"])),
+           lambda x: f"periodicCreated {b(x['ended'])} {b(x['occupation'])} {b(x['notFixed'])} {b(x['long'])} {b(x['outside'])}",
+           "Occupation and extension findings use the statutory meanings.")
+    yield ("creation_protection", "91R", ["possession", "sub", "headEnded", "subContinues"],
+           lambda x: dict(zip(("possession_of_premises", "sub_rental_agreement_granted_by_renter",
+                               "head_agreement_terminated", "sub_agreement_not_terminated_per_act"), x.values(), strict=True)),
+           lambda x: all(x.values()),
+           lambda x: f"subAgreementBecomesHead {b(x['possession'] and x['sub'])} {b(x['headEnded'])} {b(x['subContinues'])}",
+           "Possession and a valid sub-agreement are supplied findings.")
+    yield ("creation_protection", "91S", ["possession", "abandoned", "vacant", "notice", "death"],
+           lambda x: dict(zip(("application_for_possession_order", "renter_abandoned_premises",
+                               "renter_delivered_vacant_possession", "renter_gave_intention_to_vacate",
+                               "renter_died_no_surviving_renter"), x.values(), strict=True)),
+           lambda x: any(x.values()),
+           lambda x: f"creationApplicationAvailable true true {b(x['possession'])} {b(x['abandoned'])} {b(x['vacant'])} {b(x['notice'])} {b(x['death'])} false",
+           "Assume principal residence, non-party status and no section 91R creation.")
+    yield ("creation_protection", "91T", ["compliance", "severe", "greater"],
+           lambda x: dict(zip(("applicant_comply_with_duties", "applicant_severe_hardship",
+                               "hardship_greater_than_provider"), x.values(), strict=True)),
+           lambda x: all(x.values()),
+           lambda x: f"creationOrderAvailable true {b(x['compliance'])} {b(x['severe'])} {b(x['greater'])}",
+           "Assume a valid section 91S application.")
+    yield ("creation_protection", "91U", ["application", "unforeseen", "severe", "greater"],
+           lambda x: {"application_made": x["application"], "unforeseen_change_circumstances": x["unforeseen"],
+                      "severe_hardship_applicant_greater": x["severe"] and x["greater"],
+                      "hardship_other_party_less": x["greater"]},
+           lambda x: all(x.values()),
+           lambda x: f"hardshipOrderAvailable true {b(x['application'])} {b(x['unforeseen'])} {b(x['severe'])} {b(x['greater'])}",
+           "Assume a fixed-term agreement and application by a party. Hardship is compared strictly.")
+    yield ("creation_protection", "91V", ["party", "subjected", "protected"],
+           lambda x: {"party_to_existing_agreement": x["party"], "subjected_to_family_violence": x["subjected"],
+                      "protected_person_order": x["protected"]},
+           lambda x: x["party"] and (x["subjected"] or x["protected"]),
+           lambda x: f"specifiedParty {b(x['party'])} {b(x['subjected'])} {b(x['protected'])}",
+           "Compare the existing-party route only. Protection and violence must relate to another party.")
+    yield ("creation_protection", "91W", ["application", "severe", "greater", "excluded", "reasonable", "others"],
+           lambda x: {"application_under_91v1a": x["application"],
+                      "satisfied_matters_1b": x["severe"] and x["greater"] and (not x["excluded"] or x["reasonable"]) and x["others"],
+                      "severe_hardship_specified_person": x["severe"], "hardship_greater_than_provider": x["greater"],
+                      "exclusion_under_violence_order": x["excluded"], "reasonable_to_terminate": x["reasonable"],
+                      "interests_of_other_renters": x["others"]},
+           lambda x: x["application"] and x["severe"] and x["greater"] and (not x["excluded"] or x["reasonable"]) and x["others"],
+           lambda x: f"terminationOrderAvailable {b(x['application'])} {b(x['severe'])} {b(x['greater'])} (exclusionReasonable {b(x['excluded'])} {b(x['reasonable'])}) {b(x['others'])}",
+           "Compare termination-only orders; severe hardship includes the dependent-child route. Reasonableness of exclusion is conditional.")
+    yield ("creation_protection", "91Y", ["subjected", "protected"],
+           lambda x: {"person_subjected_to_family_violence": x["subjected"],
+                      "protected_person_under_psi_order": x["protected"]},
+           lambda x: x["subjected"] or x["protected"],
+           lambda x: f"!personalCrossExaminationAllowed {b(x['subjected'] or x['protected'])} true false false false",
+           "Compare permission without leave in a relevant proceeding by the person against whom protection applies.")
 
 
 UNBOUND = {
+    ("creation_protection", "91X"): "Draft inputs do not represent the making of a section 91W order, the statutory trigger.",
     ("termination", "91B"): "Draft inputs do not represent the statutory termination basis.",
 }
 
@@ -643,7 +698,7 @@ def compare(verify_lean: bool) -> dict:
                          "locks": "ResidentialTenancyLocks", "pets": "ResidentialTenancyPets", "repairs": "ResidentialTenancyRepairs",
                          "rent_account": "ResidentialTenancyRentAccount", "assignment": "ResidentialTenancyAssignment", "entry": "ResidentialTenancyEntry",
                          "entry_remedies": "ResidentialTenancyEntryRemedies",
-                         "termination": "ResidentialTenancyTermination"}[source]
+                         "termination": "ResidentialTenancyTermination", "creation_protection": "ResidentialTenancyProtection"}[source]
             assertions.append(f"example : ({lean(values)}) = {b(expected)} := by decide")
             # Each assertion is scoped to the correct source namespace below.
             assertions[-1] = f"open {VIC}.{namespace} in\n{assertions[-1]}"
@@ -669,7 +724,9 @@ def compare(verify_lean: bool) -> dict:
                   "import LeanAuLaw.Victoria.ResidentialTenancyAssignment\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyEntry\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyEntryRemedies\n"
-                  "import LeanAuLaw.Victoria.ResidentialTenancyTermination\n")
+                  "import LeanAuLaw.Victoria.ResidentialTenancyTermination\n"
+                  "import LeanAuLaw.Victoria.ResidentialTenancyProtection\n"
+                  "open LeanAuLaw.Victoria.ResidentialTenancyCreation\n")
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
             f.write(header + "\n".join(assertions) + "\n")
             f.flush()
@@ -695,7 +752,7 @@ def compare(verify_lean: bool) -> dict:
             "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
             "draft_sha256": {k: digest(p) for k, p in MODELS.items()},
             "lean_sha256": {n: digest(ROOT / f"LeanAuLaw/Victoria/{n}.lean") for n in
-                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount", "ResidentialTenancyAssignment", "ResidentialTenancyEntry", "ResidentialTenancyEntryRemedies", "ResidentialTenancyTermination")},
+                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount", "ResidentialTenancyAssignment", "ResidentialTenancyEntry", "ResidentialTenancyEntryRemedies", "ResidentialTenancyTermination", "ResidentialTenancyCreation", "ResidentialTenancyProtection")},
             "comparisons": rows}
 
 

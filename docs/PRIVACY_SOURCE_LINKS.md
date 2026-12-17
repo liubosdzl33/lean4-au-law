@@ -3,7 +3,7 @@
 The [source-link report](../reports/privacy_source_links.json) connects
 Schedule 1 APPs 1–13 of the Privacy Act, compilation C2026C00555, to the shared
 reviewed-rule ledger. Each clause is bound to an extracted source span and
-fingerprint. The existing privacy models supply the corresponding legal findings.
+fingerprint. The existing privacy models take legal findings as inputs.
 
 [Transparency source proofs](../LeanAuLaw/Commonwealth/PrivacyTransparencySource.lean),
 [collection and use source proofs](../LeanAuLaw/Commonwealth/PrivacyCollectionSource.lean),

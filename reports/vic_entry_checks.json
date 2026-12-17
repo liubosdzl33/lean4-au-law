@@ -1,0 +1,107 @@
+{
+  "model_sha256": "8253aec43834353542fa55a216a58d641a17a146a2d83c574022eed2db0a5965",
+  "scope_pins_sha256": "68e29e8b942de42ed944ebdd666f634f0be1f73e09955346e91eaabece08cce0",
+  "scope": "Sections 85\u201389A. Service, legal classifications and calendar findings are supplied.",
+  "checks": [
+    {
+      "scenario": "agreed",
+      "assignments": 4
+    },
+    {
+      "scenario": "noticed",
+      "assignments": 16
+    },
+    {
+      "scenario": "renter-ground",
+      "assignments": 4
+    },
+    {
+      "scenario": "sale-ground",
+      "assignments": 8
+    },
+    {
+      "scenario": "routine-ground",
+      "assignments": 16
+    },
+    {
+      "scenario": "frequency-duration",
+      "assignments": 16
+    },
+    {
+      "scenario": "renter-limits",
+      "assignments": 8
+    },
+    {
+      "scenario": "sale-limits",
+      "assignments": 16
+    },
+    {
+      "scenario": "representative-details",
+      "assignments": 16
+    },
+    {
+      "scenario": "sales-compensation",
+      "assignments": 2
+    },
+    {
+      "scenario": "entry",
+      "assignments": 16
+    },
+    {
+      "scenario": "manner",
+      "assignments": 8
+    },
+    {
+      "scenario": "representative-name",
+      "assignments": 4
+    },
+    {
+      "scenario": "notice-content",
+      "assignments": 32
+    },
+    {
+      "scenario": "delivery",
+      "assignments": 8
+    },
+    {
+      "scenario": "permit-duty",
+      "assignments": 4
+    },
+    {
+      "scenario": "advertising-entry",
+      "assignments": 4
+    },
+    {
+      "scenario": "possession-ground",
+      "assignments": 16
+    },
+    {
+      "scenario": "written-objection",
+      "assignments": 8
+    },
+    {
+      "scenario": "review-request",
+      "assignments": 2
+    },
+    {
+      "scenario": "after-review",
+      "assignments": 8
+    },
+    {
+      "scenario": "old-consent",
+      "assignments": 4
+    },
+    {
+      "scenario": "use-consent",
+      "assignments": 16
+    },
+    {
+      "scenario": "notice-boundaries",
+      "assignments": 120
+    },
+    {
+      "scenario": "notice-entry-interaction",
+      "assignments": 256
+    }
+  ]
+}

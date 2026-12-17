@@ -4510,3 +4510,17 @@ The [draft comparisons](vic_draft_comparisons.json) found differences for
 sections 81 and 82 under the supplied bindings. The section 83 Boolean
 gate agrees, but its description overstates the effect of reasonable
 withholding. No draft is approved by these comparisons.
+
+## Victorian entry and advertising images
+
+The [entry checks](vic_entry_checks.json) cover 612 assignments. Notice
+periods vary by purpose. Showing limits, protected-person arrangements and
+Tribunal restrictions remain separate from the notice period. Written
+objection to an advertising image blocks production when a section 89A(3)
+ground applies.
+
+The [draft comparisons](vic_draft_comparisons.json) found differences for
+sections 86, 87, 89 and 89A under the stated bindings. They concern routine
+inspection limits, staying beyond the entry purpose, the effect of an order
+and grounds for an image objection. The comparisons use supplied findings
+and do not establish conflicts in the legislation.

@@ -28,6 +28,7 @@ MODELS = {
     "repairs": ROOT / "reports/vic_repairs_drafts.json",
     "rent_account": ROOT / "reports/vic_rent_account_drafts.json",
     "assignment": ROOT / "reports/vic_assignment_drafts.json",
+    "entry": ROOT / "reports/vic_entry_drafts.json",
 }
 OUT = ROOT / "reports/vic_draft_comparisons.json"
 
@@ -469,6 +470,44 @@ def cases():
            "Payment means a fee for consent paid to the provider. Only the refund application is compared.")
 
 
+    yield ("entry", "85", ["purpose", "valid", "period"],
+           lambda x: {"purpose_set_out_in_86_1_d_or_f": x["purpose"],
+                      "notice_given_in_accordance_with_88": x["valid"],
+                      "renter_notified_at_least_7_days_before_entry": x["period"]},
+           lambda x: all(x.values()),
+           lambda x: f"({b(x['purpose'])} && {b(x['valid'])} && "
+                     f"noticePeriodMet .routineInspection 0 (if {b(x['period'])} then 7 else 6))",
+           "Compare the seven-day notice gate for valuation or routine inspection only.")
+    yield ("entry", "86", ["required", "sixMonths", "first", "threeMonths"],
+           lambda x: {"inspection_required_for_routine": x["required"],
+                      "inspection_not_done_in_last_6_months": x["sixMonths"],
+                      "first_tenancy_month_complete": x["threeMonths"]},
+           lambda x: x["required"] and x["sixMonths"] and (not x["first"] or x["threeMonths"]),
+           lambda x: f"routineGround {b(x['required'])} {b(x['sixMonths'])} {b(x['first'])} {b(x['threeMonths'])}",
+           "Generously bind the draft's month finding to the end of the first three months. First agreement remains a separate finding.")
+    yield ("entry", "87", ["reasonable", "consent"],
+           lambda x: {"reasonably_manner": x["reasonable"], "no_unauthorized_stay": x["consent"]},
+           lambda x: x["reasonable"] and x["consent"],
+           lambda x: f"mannerCompliant {b(x['reasonable'])} false {b(x['consent'])}",
+           "Assume a stay longer than necessary. Interpret no unauthorized stay as renter consent to that longer stay.")
+    yield ("entry", "88", ["proceedings", "details"],
+           lambda x: {"section_86_1_g_applies": x["proceedings"], "contact_details_given": x["details"]},
+           lambda x: all(x.values()),
+           lambda x: f"representativeNameRequired {b(x['proceedings'])} {b(x['details'])}",
+           "Compare the conditional requirement to name the excluded renter's representative.")
+    yield ("entry", "89", ["compliant", "noOrder", "right"],
+           lambda x: {"duty_to_permit_entry": x["compliant"], "no_order_under_3": x["noOrder"],
+                      "entry_right_exists": x["right"]},
+           lambda x: x["compliant"] and x["noOrder"] and x["right"],
+           lambda x: f"permitEntryDuty {b(x['compliant'] and x['right'])} {b(not x['noOrder'])}",
+           "Assume no order means this entry is not prohibited. The draft's duty input is interpreted as compliance with the Division.")
+    yield ("entry", "89A", ["written", "possession", "risk"],
+           lambda x: {"written_objection_given": x["written"]},
+           lambda x: x["written"] and (x["possession"] or x["risk"]),
+           lambda x: f"writtenObjectionBlocksProduction {b(x['written'])} {b(x['possession'])} {b(x['risk'])}",
+           "Written objection alone is insufficient without a ground under section 89A(3).")
+
+
 def digest(path: Path) -> str:
     return sha256(path.read_bytes()).hexdigest()
 
@@ -498,7 +537,7 @@ def compare(verify_lean: bool) -> dict:
                          "maintenance": "ResidentialTenancyMaintenance",
                          "safety_records": "ResidentialTenancySafetyRecords",
                          "locks": "ResidentialTenancyLocks", "pets": "ResidentialTenancyPets", "repairs": "ResidentialTenancyRepairs",
-                         "rent_account": "ResidentialTenancyRentAccount", "assignment": "ResidentialTenancyAssignment"}[source]
+                         "rent_account": "ResidentialTenancyRentAccount", "assignment": "ResidentialTenancyAssignment", "entry": "ResidentialTenancyEntry"}[source]
             assertions.append(f"example : ({lean(values)}) = {b(expected)} := by decide")
             # Each assertion is scoped to the correct source namespace below.
             assertions[-1] = f"open {VIC}.{namespace} in\n{assertions[-1]}"
@@ -521,7 +560,8 @@ def compare(verify_lean: bool) -> dict:
                   "import LeanAuLaw.Victoria.ResidentialTenancyPets\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyRepairs\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyRentAccount\n"
-                  "import LeanAuLaw.Victoria.ResidentialTenancyAssignment\n")
+                  "import LeanAuLaw.Victoria.ResidentialTenancyAssignment\n"
+                  "import LeanAuLaw.Victoria.ResidentialTenancyEntry\n")
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
             f.write(header + "\n".join(assertions) + "\n")
             f.flush()
@@ -544,7 +584,7 @@ def compare(verify_lean: bool) -> dict:
             "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
             "draft_sha256": {k: digest(p) for k, p in MODELS.items()},
             "lean_sha256": {n: digest(ROOT / f"LeanAuLaw/Victoria/{n}.lean") for n in
-                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount", "ResidentialTenancyAssignment")},
+                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount", "ResidentialTenancyAssignment", "ResidentialTenancyEntry")},
             "comparisons": rows}
 
 

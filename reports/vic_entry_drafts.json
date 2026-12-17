@@ -1,0 +1,512 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "85": "What notice period applies to entry for a routine inspection under section 85(b)(iv)?",
+      "86": "When is routine inspection permitted under section 86(1)(f) and (3)?",
+      "87": "When may a person stay longer than necessary under section 87?",
+      "88": "What must a notice under section 88 state when section 86(1)(g) applies?",
+      "89": "When must the renter permit entry under section 89(1), subject to an order under (3)?",
+      "89A": "When does a written objection block production under section 89A(3) and (6)?"
+    }
+  },
+  "drafts": {
+    "85": {
+      "binding": {
+        "section": "85",
+        "text_sha256": "efef91481e3eb253c3dbddebf62e19b63811c7a689330ddb26c0ee8fe74f76ec"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3165.5,
+            "prompt_sha256": "775faa4815c9875dd76cd1033088a5e6eee279c453f75dfde85e98aff7e8dbca",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 860,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 254,
+            "load_duration_ns": 130540001
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_period_for_entry_routine_inspection",
+        "meaning": "true means the notice period is 7 days",
+        "inputs": [
+          "purpose_set_out_in_86_1_d_or_f",
+          "notice_given_in_accordance_with_88",
+          "renter_notified_at_least_7_days_before_entry"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "purpose_set_out_in_86_1_d_or_f",
+              "value": true
+            },
+            {
+              "input": "notice_given_in_accordance_with_88",
+              "value": true
+            },
+            {
+              "input": "renter_notified_at_least_7_days_before_entry",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L33, L34, L35",
+        "limitations": [
+          "does not model the exact wording of section 86(1)(d) or (f)",
+          "does not model the exact process of giving notice in accordance with section 88",
+          "does not model the definition of 'renter'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "purpose_set_out_in_86_1_d_or_f"
+          },
+          {
+            "var": "notice_given_in_accordance_with_88"
+          },
+          {
+            "var": "renter_notified_at_least_7_days_before_entry"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 2008,
+        "end": 2167,
+        "sha256": "eaaceee1703e62b7f56bb3fde41706ad71f00d3ccffb1316748de6061d7be4be",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L33",
+          "L34",
+          "L35"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_period_for_entry_routine_inspection (arg_purpose_set_out_in_86_1_d_or_f arg_notice_given_in_accordance_with_88 arg_renter_notified_at_least_7_days_before_entry : Bool) : Bool :=\n  (arg_purpose_set_out_in_86_1_d_or_f && arg_notice_given_in_accordance_with_88 && arg_renter_notified_at_least_7_days_before_entry)\ntheorem candidate_notice_period_for_entry_routine_inspection_has_true_case : candidate_notice_period_for_entry_routine_inspection true true true = true := by decide\ntheorem candidate_notice_period_for_entry_routine_inspection_has_false_case : candidate_notice_period_for_entry_routine_inspection false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "86": {
+      "binding": {
+        "section": "86",
+        "text_sha256": "8e1c3773d0867736f1ce9a585ea4360969ca899256b1337da3fc32a6904c63b5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4357.15,
+            "prompt_sha256": "1764adf2dee8493cdacb9f0affa0c292521e956973b3cff5cfcb6d451446acc1",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 2496,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 280,
+            "load_duration_ns": 132921178
+          },
+          "error": "input does not affect the predicate: tenancy_duration"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4444.96,
+            "prompt_sha256": "093a7492a5ce4e4da97f5df690ef7f42b9e284c8ac7d7d53e1596e8a49544493",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 2516,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 286,
+            "load_duration_ns": 136058024
+          },
+          "error": "input does not affect the predicate: tenancy_start_date"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3046.58,
+            "prompt_sha256": "a77a58155333037494619a434c41d0939b6b926a255cd2aaf9f95bad43b0faaf",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 2517,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 225,
+            "load_duration_ns": 140223730
+          }
+        }
+      ],
+      "candidate": {
+        "name": "inspection_permitted",
+        "meaning": "true means entry is permitted under section 86(1)(f) and (3) for routine inspection",
+        "inputs": [
+          "inspection_required_for_routine",
+          "inspection_not_done_in_last_6_months",
+          "first_tenancy_month_complete"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "inspection_required_for_routine",
+              "value": true
+            },
+            {
+              "input": "inspection_not_done_in_last_6_months",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "first_tenancy_month_complete",
+              "value": true
+            },
+            {
+              "input": "inspection_required_for_routine",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L45, L46, L47",
+        "limitations": [
+          "does not model the definition of 'routine inspection'",
+          "does not model the conditions for 'inspection required for routine'",
+          "does not model the exact timing of 'first tenancy month'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "inspection_required_for_routine"
+              },
+              {
+                "var": "inspection_not_done_in_last_6_months"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "first_tenancy_month_complete"
+              },
+              {
+                "var": "inspection_required_for_routine"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 2676,
+        "end": 2897,
+        "sha256": "00b01b67c89b8756094f899b52354a942edd6e4081dc6b2287e041afe31db69d",
+        "truth_table_rows": 8,
+        "true_rows": 3,
+        "line_ids": [
+          "L45",
+          "L46",
+          "L47"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_inspection_permitted (arg_inspection_required_for_routine arg_inspection_not_done_in_last_6_months arg_first_tenancy_month_complete : Bool) : Bool :=\n  ((arg_inspection_required_for_routine && arg_inspection_not_done_in_last_6_months) || (arg_first_tenancy_month_complete && arg_inspection_required_for_routine))\ntheorem candidate_inspection_permitted_has_true_case : candidate_inspection_permitted true false true = true := by decide\ntheorem candidate_inspection_permitted_has_false_case : candidate_inspection_permitted false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "87": {
+      "binding": {
+        "section": "87",
+        "text_sha256": "29b01302e5da7a1b92b545a0144dcf89c43fd56a391e93cf7b00ebecb61cf806"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1906.75,
+            "prompt_sha256": "ce4226fee129e63f25ddbb4c04779e022f35966a4cecfc67ee27729a68e87228",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 399,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 146,
+            "load_duration_ns": 130611144
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_stay_longer_than_necessary",
+        "meaning": "true means the person is allowed to stay longer than necessary under section 87",
+        "inputs": [
+          "reasonably_manner",
+          "no_unauthorized_stay"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reasonably_manner",
+              "value": true
+            },
+            {
+              "input": "no_unauthorized_stay",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7",
+        "limitations": [
+          "does_not_include_renter_consent",
+          "does_not_include_authorized_stay"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "reasonably_manner"
+          },
+          {
+            "not": {
+              "var": "no_unauthorized_stay"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 199,
+        "end": 361,
+        "sha256": "4c8f156ae45d64e5f1a1368bcfd5edb470a908dbfb453141cb2e6514968df718",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_stay_longer_than_necessary (arg_reasonably_manner arg_no_unauthorized_stay : Bool) : Bool :=\n  (arg_reasonably_manner && (!arg_no_unauthorized_stay))\ntheorem candidate_may_stay_longer_than_necessary_has_true_case : candidate_may_stay_longer_than_necessary true false = true := by decide\ntheorem candidate_may_stay_longer_than_necessary_has_false_case : candidate_may_stay_longer_than_necessary false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "88": {
+      "binding": {
+        "section": "88",
+        "text_sha256": "fa345154b89efb04b6fd9f247112bcb1b1490ce0b7c927ff907cffefd221b4cb"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2811.01,
+            "prompt_sha256": "483af222208539b9a893fdd74390bbc9bfa97d649542e6122af67a1e2db3a54b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 732,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 177,
+            "load_duration_ns": 140440061
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_must_state_representative_name",
+        "meaning": "true means the notice must include the name of the excluded renter's representative if any",
+        "inputs": [
+          "section_86_1_g_applies",
+          "contact_details_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "section_86_1_g_applies",
+              "value": true
+            },
+            {
+              "input": "contact_details_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L21, L22, L23",
+        "limitations": [
+          "does not model the exact wording of the reason for entry",
+          "does not model the method of delivery",
+          "does not model the requirement for the notice to be in writing"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "section_86_1_g_applies"
+          },
+          {
+            "var": "contact_details_given"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1134,
+        "end": 1367,
+        "sha256": "cd72635905b124063ab7b7552dbc5765ffbcae790684fcfb469a349d34796eb1",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L21",
+          "L22",
+          "L23"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_must_state_representative_name (arg_section_86_1_g_applies arg_contact_details_given : Bool) : Bool :=\n  (arg_section_86_1_g_applies && arg_contact_details_given)\ntheorem candidate_notice_must_state_representative_name_has_true_case : candidate_notice_must_state_representative_name true true = true := by decide\ntheorem candidate_notice_must_state_representative_name_has_false_case : candidate_notice_must_state_representative_name false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "89": {
+      "binding": {
+        "section": "89",
+        "text_sha256": "50e7d52fcf2171206221fdb2b11bee3817c7717a7aa8323623150fc44ad6c675"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2852.82,
+            "prompt_sha256": "06605cdc4b5a520c90c883e8516885ae79917d577c9ded28e9074504ad2c629e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 734,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 197,
+            "load_duration_ns": 137859626
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_permit_entry",
+        "meaning": "true means the renter must permit entry as required by the duty in subsection (1)",
+        "inputs": [
+          "duty_to_permit_entry",
+          "no_order_under_3",
+          "entry_right_exists"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "duty_to_permit_entry",
+              "value": true
+            },
+            {
+              "input": "no_order_under_3",
+              "value": false
+            },
+            {
+              "input": "entry_right_exists",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the Tribunal's discretion under subsection (2) and (3)",
+          "does not model the conditions under which an order may be made",
+          "does not model the effect of a contravention under Part 5"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "duty_to_permit_entry"
+          },
+          {
+            "not": {
+              "var": "no_order_under_3"
+            }
+          },
+          {
+            "var": "entry_right_exists"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 233,
+        "sha256": "8a8901a094215253e9a93cec5adc3b96ea908ad201cd52a3b9f27dc4e40dc86f",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_permit_entry (arg_duty_to_permit_entry arg_no_order_under_3 arg_entry_right_exists : Bool) : Bool :=\n  (arg_duty_to_permit_entry && (!arg_no_order_under_3) && arg_entry_right_exists)\ntheorem candidate_must_permit_entry_has_true_case : candidate_must_permit_entry true false true = true := by decide\ntheorem candidate_must_permit_entry_has_false_case : candidate_must_permit_entry false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "89A": {
+      "binding": {
+        "section": "89A",
+        "text_sha256": "1a4cd96a7186d954dc2b2b37b3bfa9bce87e34709d4c7758e1e49519c4d517de"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3018.31,
+            "prompt_sha256": "3757de80dfb91e24974163aec78de8a994d299cd321479d193655342a6b66d5d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1337,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 188,
+            "load_duration_ns": 133297558
+          }
+        }
+      ],
+      "candidate": {
+        "name": "written_objection_blocks_production",
+        "meaning": "true means the renter has given written objection under subsection (3) and production is blocked under subsection (6)",
+        "inputs": [
+          "written_objection_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "written_objection_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L52, L53",
+        "limitations": [
+          "does not model the conditions under subsection (3) that trigger the written objection",
+          "does not model the process of providing notice under section 85(b)(ii)",
+          "does not model the requirement to make a reasonable attempt to agree on a suitable time under subsection (2)",
+          "does not model the review and consent process under subsection (4) and (5)"
+        ]
+      },
+      "formula": {
+        "var": "written_objection_given"
+      },
+      "evidence": {
+        "start": 3080,
+        "end": 3177,
+        "sha256": "07f4e84f8260f134cc88a4d22eecd896de03138de76ea5f779c2037bb07e98bc",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L52",
+          "L53"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_written_objection_blocks_production (arg_written_objection_given : Bool) : Bool :=\n  arg_written_objection_given\ntheorem candidate_written_objection_blocks_production_has_true_case : candidate_written_objection_blocks_production true = true := by decide\ntheorem candidate_written_objection_blocks_production_has_false_case : candidate_written_objection_blocks_production false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

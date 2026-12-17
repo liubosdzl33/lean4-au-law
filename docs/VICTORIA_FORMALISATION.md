@@ -194,6 +194,21 @@ The interaction reports hash their own section pins and source metadata.
 The full source verifier still checks every pinned section. Extending the
 index therefore leaves unrelated reports valid.
 
+The [entry model](../LeanAuLaw/Victoria/ResidentialTenancyEntry.lean)
+covers selected rules in sections 85–89A. It separates agreed and noticed
+entry, purpose-specific notice periods, showing limits, entry manner and
+advertising-image protections. The Tribunal's order can restrict entry.
+The model takes service, protected-person status, calendar calculations and
+legal classifications as supplied findings. The section 88 delivery model
+covers its stated postal and personal routes. Other service provisions,
+including section 506, need separate assessment.
+
+The [entry checks](../reports/vic_entry_checks.json) cover 612 assignments.
+The [draft comparisons](../reports/vic_draft_comparisons.json) identify
+differences for sections 86, 87, 89 and 89A under the supplied bindings.
+The section 86 comparison maps the draft's month finding to the end of
+the first three months. That mapping is an assumption.
+
 ## Local drafting
 
 Run `python3 tools/draft_victoria.py --source interpretation` or use
@@ -253,4 +268,12 @@ Use `--check` to validate saved drafts without inference.
 
 ```sh
 python3 tools/check_victoria_assignment.py --check --verify-lean
+```
+
+For entry and advertising images, run
+`python3 -m tools.draft_victoria --source entry`.
+Use `--check` to validate saved drafts without inference.
+
+```sh
+python3 tools/check_victoria_entry.py --check --verify-lean
 ```

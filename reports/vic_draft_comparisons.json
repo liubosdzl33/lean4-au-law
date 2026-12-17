@@ -13,17 +13,26 @@
       "generated_tokens": 1405,
       "model_elapsed_ms": 17144.44,
       "missing_usage_attempts": 0
+    },
+    "rent_orders": {
+      "recorded_attempts": 8,
+      "prompt_tokens": 7935,
+      "generated_tokens": 2871,
+      "model_elapsed_ms": 38158.5,
+      "missing_usage_attempts": 0
     }
   },
   "method": "Finite comparison under supplied findings. Reference outputs checked against Lean with --verify-lean.",
   "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
   "draft_sha256": {
     "interpretation": "45b2c1d154bdfa80fef58bbd7fdc5548cb4633f16db4c25b551642cc5f3ddbc7",
-    "tenancies": "83f82a65c5ea88aea9bc828295d4a5687e044437f1f7849a84a56eadd5b9a558"
+    "tenancies": "83f82a65c5ea88aea9bc828295d4a5687e044437f1f7849a84a56eadd5b9a558",
+    "rent_orders": "bb40f0102513b720bf2363bcd9254efc6408c9323b96323ed896b19fc4cf317b"
   },
   "lean_sha256": {
     "InterpretationOfLegislationAct1984": "4dda4c3c86a06d5eefa6cd2aca00438e122607b6473e8d9fe12c310060488b32",
-    "ResidentialTenanciesAct1997": "7b93a533b5db71b45ea5a5c3fc3e98fd66df46754d18bd47eddea9940fe3901e"
+    "ResidentialTenanciesAct1997": "7b93a533b5db71b45ea5a5c3fc3e98fd66df46754d18bd47eddea9940fe3901e",
+    "ResidentialTenanciesRentOrders": "a874a213b9ae13a541c317b0befd077de8812ca564427f7aad8d259acd28554a"
   },
   "comparisons": [
     {
@@ -346,6 +355,250 @@
             "excessive": true,
             "leave": true,
             "afterThirty": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "rent_orders",
+      "section": "47",
+      "assumptions": "Treat excessive and reasonable payment as supplied findings. A section 46 application is required.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "application": false,
+            "excessive": true,
+            "reasonable": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "rent_orders",
+      "section": "48",
+      "assumptions": "Compare power to include a refund, assuming the underlying Tribunal application. The amount is a separate calculation.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "order": true,
+            "difference": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "rent_orders",
+      "section": "49",
+      "assumptions": "Rent owing alone does not identify taking or disposing of goods on account of that rent.",
+      "assignments": 16,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "findings": {
+            "goods": false,
+            "action": false,
+            "owing": true,
+            "account": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "goods": false,
+            "action": false,
+            "owing": true,
+            "account": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "goods": false,
+            "action": true,
+            "owing": true,
+            "account": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "goods": false,
+            "action": true,
+            "owing": true,
+            "account": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "goods": true,
+            "action": false,
+            "owing": true,
+            "account": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "goods": true,
+            "action": false,
+            "owing": true,
+            "account": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "goods": true,
+            "action": true,
+            "owing": true,
+            "account": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "rent_orders",
+      "section": "50",
+      "assumptions": "Assume a qualifying good-faith payment. The next-business-day route applies if the agreement was not entered within the period.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "findings": {
+            "within": false,
+            "later": false,
+            "ended": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "within": true,
+            "later": false,
+            "ended": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "within": true,
+            "later": true,
+            "ended": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "rent_orders",
+      "section": "51",
+      "assumptions": "Compare subsection 51(2). A charge is demanded or received from a proposed renter for inspection.",
+      "assignments": 32,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "findings": {
+            "demand": false,
+            "proposed": false,
+            "requested": true,
+            "inspection": true,
+            "separate": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "demand": false,
+            "proposed": true,
+            "requested": true,
+            "inspection": true,
+            "separate": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "demand": true,
+            "proposed": false,
+            "requested": true,
+            "inspection": true,
+            "separate": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "demand": true,
+            "proposed": true,
+            "requested": false,
+            "inspection": true,
+            "separate": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "demand": true,
+            "proposed": true,
+            "requested": false,
+            "inspection": true,
+            "separate": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "demand": true,
+            "proposed": true,
+            "requested": true,
+            "inspection": true,
+            "separate": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "rent_orders",
+      "section": "51A",
+      "assumptions": "The fee must relate to an application or rent payment.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "adi": false,
+            "prescribed": true,
+            "demand": true,
+            "application": false
           },
           "draft": true,
           "lean_reference": false

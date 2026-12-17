@@ -1,0 +1,494 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "47": "When must the Tribunal declare rent excessive under subsection 47(3)? Use short input names.",
+      "48": "When may an order include a refund under subsection 48(1)?",
+      "49": "When is taking or disposing of a renter's goods prohibited under section 49?",
+      "50": "When must a good-faith payment be refunded on the next business day under paragraph 50(b)?",
+      "51": "When does subsection 51(2) prohibit a charge for inspection?",
+      "51A": "When does section 51A prohibit a fee? Include the ADI exception."
+    }
+  },
+  "drafts": {
+    "47": {
+      "binding": {
+        "section": "47",
+        "text_sha256": "6701734ab35096a78866402d5fa748737e00be64e086bfc80e101eabde15d1d4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 13405.22,
+            "prompt_sha256": "9d8ee309d98af69ed44124e177fca42f043a70d3de454eeddc7c185d3248b497",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1627,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 900,
+            "load_duration_ns": 137126379
+          },
+          "error": "candidate fields do not match the schema"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 11887.46,
+            "prompt_sha256": "d47929591f9b000f918004e2ad600101df9bad34744f85c9ce04f80bd4e88eeb",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1644,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 900,
+            "load_duration_ns": 135915326
+          },
+          "error": "candidate fields do not match the schema"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2588.42,
+            "prompt_sha256": "d47929591f9b000f918004e2ad600101df9bad34744f85c9ce04f80bd4e88eeb",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1644,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 207,
+            "load_duration_ns": 134679092
+          }
+        }
+      ],
+      "candidate": {
+        "name": "gate_47_3",
+        "meaning": "The Tribunal must declare rent excessive if it is satisfied that the rent or proposed rent is more than that which should reasonably be paid by a renter",
+        "inputs": [
+          "rent_excessive",
+          "renter_reasonable_payment"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rent_excessive",
+              "value": true
+            },
+            {
+              "input": "renter_reasonable_payment",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L22, L23",
+        "limitations": [
+          "the factors listed in subsection 47(3)(a) to (j) are not modeled as inputs",
+          "the legal reasoning process of 'satisfied' is not captured as a Boolean condition",
+          "the Tribunal's discretion in interpreting 'reasonably be paid' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "rent_excessive"
+          },
+          {
+            "not": {
+              "var": "renter_reasonable_payment"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1200,
+        "end": 1338,
+        "sha256": "4944fb8b66a7d39a68895dbb94fbafe3f53aadbca5a404cb683c0c6bf9169c10",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L22",
+          "L23"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_gate_47_3 (arg_rent_excessive arg_renter_reasonable_payment : Bool) : Bool :=\n  (arg_rent_excessive && (!arg_renter_reasonable_payment))\ntheorem candidate_gate_47_3_has_true_case : candidate_gate_47_3 true false = true := by decide\ntheorem candidate_gate_47_3_has_false_case : candidate_gate_47_3 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "48": {
+      "binding": {
+        "section": "48",
+        "text_sha256": "56b343c068605c3cd1e0d720ee11461dbd397e4ae88d0fbc520d413ad6fb407e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2572.82,
+            "prompt_sha256": "ebf0396cf2ebe3ed15554e082422e42c9a4aee241ea1606b7b1374f80dccbd64",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 710,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 221,
+            "load_duration_ns": 137116083
+          }
+        }
+      ],
+      "candidate": {
+        "name": "refund_in_order",
+        "meaning": "true means the Tribunal may include a refund provision in the order under subsection 48(1) when the conditions in subsection 48(1) are met",
+        "inputs": [
+          "order_under_47",
+          "difference_between_rent_amounts",
+          "application_to_tribunal"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "order_under_47",
+              "value": true
+            },
+            {
+              "input": "difference_between_rent_amounts",
+              "value": true
+            },
+            {
+              "input": "application_to_tribunal",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L4, L17, L18, L24, L25",
+        "limitations": [
+          "the exact calculation of the difference between rent amounts is not modeled",
+          "the procedural aspects of the application to the Tribunal are not modeled",
+          "the legal effect of the refund provision is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "order_under_47"
+          },
+          {
+            "var": "difference_between_rent_amounts"
+          },
+          {
+            "var": "application_to_tribunal"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 37,
+        "end": 1657,
+        "sha256": "8878d85e3ef1473b6ea17a7fe0fa97d7215f7b52d1ac64bca4e37a96ef912287",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L4",
+          "L17",
+          "L18",
+          "L24",
+          "L25"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_refund_in_order (arg_order_under_47 arg_difference_between_rent_amounts arg_application_to_tribunal : Bool) : Bool :=\n  (arg_order_under_47 && arg_difference_between_rent_amounts && arg_application_to_tribunal)\ntheorem candidate_refund_in_order_has_true_case : candidate_refund_in_order true true true = true := by decide\ntheorem candidate_refund_in_order_has_false_case : candidate_refund_in_order false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "49": {
+      "binding": {
+        "section": "49",
+        "text_sha256": "00bf147a2f7a42ea3e6e3f78a0ac35a9f6bcb0fc76c6abd4df31b828d3e42f90"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1900.74,
+            "prompt_sha256": "27b43f6903347cb22376b53acafba8f238bcec7d2855ce7dffdd815bd4b4a8d8",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 422,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 160,
+            "load_duration_ns": 136957039
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prohibited_to_take_renter_goods",
+        "meaning": "true means the landlord is prohibited from taking or disposing of a renter's goods because the action is taken on account of any rent owing by the renter",
+        "inputs": [
+          "rent_owing"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rent_owing",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6",
+        "limitations": [
+          "does not model the definition of 'renter's goods'",
+          "does not model the definition of 'take or dispose of'",
+          "does not model the context of 'on account of any rent owing'"
+        ]
+      },
+      "formula": {
+        "var": "rent_owing"
+      },
+      "evidence": {
+        "start": 95,
+        "end": 248,
+        "sha256": "394797ff5d339c48720ae2730a9c84e35f3fee9865eab082a9ce686e5a7712bc",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prohibited_to_take_renter_goods (arg_rent_owing : Bool) : Bool :=\n  arg_rent_owing\ntheorem candidate_prohibited_to_take_renter_goods_has_true_case : candidate_prohibited_to_take_renter_goods true = true := by decide\ntheorem candidate_prohibited_to_take_renter_goods_has_false_case : candidate_prohibited_to_take_renter_goods false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "50": {
+      "binding": {
+        "section": "50",
+        "text_sha256": "77a9dd1df0a45e0270e3b3c57e73d911313cdc07675b35bbb9858db76240cb92"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2064.14,
+            "prompt_sha256": "5e9dafefa67b528edc32c4025847b0abcf897288e5f6da5a17751d5289b68a8b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 546,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 178,
+            "load_duration_ns": 133888589
+          }
+        }
+      ],
+      "candidate": {
+        "name": "refund_required",
+        "meaning": "true means the good-faith payment must be refunded on the next business day under paragraph 50(b)",
+        "inputs": [
+          "agreement_entered_into",
+          "period_exceeded"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agreement_entered_into",
+              "value": true
+            },
+            {
+              "input": "period_exceeded",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L12, L13, L14",
+        "limitations": [
+          "the exact definition of 'next business day' is not modeled",
+          "the definition of 'good faith' is not modeled",
+          "the consequences of not refunding are not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "agreement_entered_into"
+          },
+          {
+            "var": "period_exceeded"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 623,
+        "end": 834,
+        "sha256": "552768336c192cb117c5d8d9bf33b040cf07933264f7c3a33ed894a2a62c5f1d",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L12",
+          "L13",
+          "L14"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_refund_required (arg_agreement_entered_into arg_period_exceeded : Bool) : Bool :=\n  (arg_agreement_entered_into && arg_period_exceeded)\ntheorem candidate_refund_required_has_true_case : candidate_refund_required true true = true := by decide\ntheorem candidate_refund_required_has_false_case : candidate_refund_required false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "51": {
+      "binding": {
+        "section": "51",
+        "text_sha256": "00a284283eb2f955295dd03c48a3b62622bf322a610af3b5a24d94a2b1f7ed3c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2030.37,
+            "prompt_sha256": "23d742c21ade19e1780784a973eae7d154cd4ff6701e3357acc0ac448dffbe7e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 835,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 166,
+            "load_duration_ns": 138657910
+          }
+        }
+      ],
+      "candidate": {
+        "name": "charge_prohibited_for_inspection",
+        "meaning": "true means a charge is prohibited for inspection under subsection 51(2)",
+        "inputs": [
+          "renter_inspection_requested",
+          "charge_related_to_inspection",
+          "not_part_of_rental_agreement"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "renter_inspection_requested",
+              "value": true
+            },
+            {
+              "input": "charge_related_to_inspection",
+              "value": true
+            },
+            {
+              "input": "not_part_of_rental_agreement",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L13, L15",
+        "limitations": [
+          "the definition of 'inspection' is not modeled",
+          "the context of 'proposed residential rental agreement' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "renter_inspection_requested"
+          },
+          {
+            "var": "charge_related_to_inspection"
+          },
+          {
+            "var": "not_part_of_rental_agreement"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 564,
+        "end": 990,
+        "sha256": "20cd7ea33c99fd1c06092d6637d4a75678cc7743d59e34388365becc5257f712",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L13",
+          "L15"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_charge_prohibited_for_inspection (arg_renter_inspection_requested arg_charge_related_to_inspection arg_not_part_of_rental_agreement : Bool) : Bool :=\n  (arg_renter_inspection_requested && arg_charge_related_to_inspection && arg_not_part_of_rental_agreement)\ntheorem candidate_charge_prohibited_for_inspection_has_true_case : candidate_charge_prohibited_for_inspection true true true = true := by decide\ntheorem candidate_charge_prohibited_for_inspection_has_false_case : candidate_charge_prohibited_for_inspection false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "51A": {
+      "binding": {
+        "section": "51A",
+        "text_sha256": "cc6f5ed7f6ed05c693a273b5958acd708664f9e39567425414f5e1ac51b02b59"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1709.33,
+            "prompt_sha256": "2b9e52b9b2ef822c63f34831e01d75643e8f9ec6fb6f247b5762c34f12576eea",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 507,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 139,
+            "load_duration_ns": 137355360
+          }
+        }
+      ],
+      "candidate": {
+        "name": "fee_prohibited",
+        "meaning": "true means the fee is prohibited unless the ADI exception applies",
+        "inputs": [
+          "person_is_adi",
+          "matter_is_prescribed",
+          "action_is_demand_or_receive"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "person_is_adi",
+              "value": false
+            },
+            {
+              "input": "matter_is_prescribed",
+              "value": true
+            },
+            {
+              "input": "action_is_demand_or_receive",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L7",
+        "limitations": [
+          "the specific prescribed matters are not modeled",
+          "the definition of ADI is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "person_is_adi"
+            }
+          },
+          {
+            "var": "matter_is_prescribed"
+          },
+          {
+            "var": "action_is_demand_or_receive"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 301,
+        "end": 532,
+        "sha256": "9b0591cd2b88511771c7ce725709cccab83176df64155ea74cd95a2ca0be9cb7",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_fee_prohibited (arg_person_is_adi arg_matter_is_prescribed arg_action_is_demand_or_receive : Bool) : Bool :=\n  ((!arg_person_is_adi) && arg_matter_is_prescribed && arg_action_is_demand_or_receive)\ntheorem candidate_fee_prohibited_has_true_case : candidate_fee_prohibited false true true = true := by decide\ntheorem candidate_fee_prohibited_has_false_case : candidate_fee_prohibited false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

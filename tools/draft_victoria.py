@@ -39,20 +39,32 @@ TENANCY_JOBS = {
 }
 
 
+RENT_ORDER_JOBS = {
+    "47": "When must the Tribunal declare rent excessive under subsection 47(3)? Use short input names.",
+    "48": "When may an order include a refund under subsection 48(1)?",
+    "49": "When is taking or disposing of a renter's goods prohibited under section 49?",
+    "50": "When must a good-faith payment be refunded on the next business day under paragraph 50(b)?",
+    "51": "When does subsection 51(2) prohibit a charge for inspection?",
+    "51A": "When does section 51A prohibit a fee? Include the ADI exception.",
+}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="qwen3:8b")
-    parser.add_argument("--source", choices=("interpretation", "tenancies"), default="interpretation")
+    parser.add_argument("--source", choices=("interpretation", "tenancies", "rent-orders"), default="interpretation")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--check", action="store_true", help="verify recorded candidates without model calls")
     args = parser.parse_args()
-    if args.source == "tenancies":
+    if args.source in ("tenancies", "rent-orders"):
         from tools.verify_victoria_tenancies import KEY, PINS as TENANCY_PINS, evidence, section_texts as tenancy_texts
         source, payload = read_source(key=KEY)
         if evidence(source, payload) != json.loads(TENANCY_PINS.read_text()):
             raise ValueError("tenancy section fingerprints differ")
-        sections, jobs = tenancy_texts(payload), TENANCY_JOBS
-        args.output = args.output or ROOT / "reports/vic_tenancies_drafts.json"
+        sections = tenancy_texts(payload)
+        jobs = TENANCY_JOBS if args.source == "tenancies" else RENT_ORDER_JOBS
+        default_report = "vic_tenancies_drafts.json" if args.source == "tenancies" else "vic_rent_orders_drafts.json"
+        args.output = args.output or ROOT / "reports" / default_report
     else:
         source, payload = read_source()
         sections, jobs = section_texts(payload), JOBS

@@ -1,0 +1,114 @@
+{
+  "source_key": "vic-residential-tenancies-act-1997",
+  "version_id": "115",
+  "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+  "section_sha256": {
+    "47": "b171dceb2da1d0464657a756871d792ca8808d5db0704c06ecc261e917588355",
+    "48": "4727a37b1a6f1573e230a998c46afd46eb5ce06fcb039e57aae16381830120ef",
+    "49": "75ea818b1eb2a4ee9adb5ae3bc2ed046b0d13f88e12f3bad164ee732c3c270f8",
+    "50": "dc53226ac334c77e5771fda6126f5979e8190b80b3ed6aa8f37193b2035a8e13",
+    "51": "4e13e817d44d559cf81b3d068edeb4324727c7c6a7c00eb56aebfeb4f2875dd4",
+    "51A": "8f5b6ebc9b2011332a6b36a2247ae608d6b3912f628ea584d40959e8f72fca21"
+  },
+  "model_sha256": "a874a213b9ae13a541c317b0befd077de8812ca564427f7aad8d259acd28554a",
+  "checks": [
+    {
+      "id": "order-versus-dismissal",
+      "assignments": 16,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "A required declaration excludes dismissal on the same finding."
+    },
+    {
+      "id": "report-consideration",
+      "assignments": 4,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "An obtained report must be considered."
+    },
+    {
+      "id": "required-order-with-ignored-report",
+      "assignments": 4,
+      "overlap": 1,
+      "expected": "overlap",
+      "witnesses": [
+        {
+          "application": true,
+          "considered": false
+        }
+      ],
+      "interpretation": "A procedural failure can coexist with the duty to declare; validity needs separate review."
+    },
+    {
+      "id": "cap-outside-period",
+      "assignments": 8,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "The section 47(4) restriction applies during the twelve-month period."
+    },
+    {
+      "id": "refund-without-order",
+      "assignments": 2,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "A refund order under section 48 requires an order under section 47."
+    },
+    {
+      "id": "deposit-deadlines",
+      "assignments": 16,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "The agreement and next-business-day routes are mutually exclusive."
+    },
+    {
+      "id": "adi-fee-exception",
+      "assignments": 16,
+      "overlap": 0,
+      "expected": "disjoint",
+      "witnesses": [],
+      "interpretation": "An ADI is excluded from the section 51A prohibition."
+    },
+    {
+      "id": "premium-and-adi",
+      "assignments": 64,
+      "overlap": 1,
+      "expected": "overlap",
+      "witnesses": [
+        {
+          "adi": true,
+          "demand": true,
+          "renter": true,
+          "charge": true,
+          "agreement": true,
+          "premium": true
+        }
+      ],
+      "interpretation": "The section 51 premium prohibition can apply to an ADI."
+    },
+    {
+      "id": "premium-and-prescribed-fee",
+      "assignments": 256,
+      "overlap": 1,
+      "expected": "overlap",
+      "witnesses": [
+        {
+          "adi": false,
+          "demand": true,
+          "renter": true,
+          "charge": true,
+          "agreement": true,
+          "premium": true,
+          "prescribed": true,
+          "application": true
+        }
+      ],
+      "interpretation": "If a fee satisfies both classifications, both prohibitions can apply."
+    }
+  ],
+  "limits": "Finite checks of supplied findings and classifications. Overlap is not a finding of statutory conflict."
+}

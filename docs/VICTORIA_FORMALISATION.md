@@ -24,6 +24,13 @@ restrictions, receipt timing, fixed-term increases and routes to the
 Tribunal. Prescribed amounts, exemptions, dates and legal findings are inputs.
 The model does not calculate calendar dates or decide individual disputes.
 
+The [rent-order model](../LeanAuLaw/Victoria/ResidentialTenanciesRentOrders.lean)
+extends sections 47–51A. It distinguishes mandatory declarations from
+dismissal, report consideration, the 12-month cap, discretionary refunds,
+deposit deadlines and prohibited charges. Amounts and calendar findings
+are supplied. The Tribunal's substantive findings and prescribed matters
+require separate assessment.
+
 These are selected provision screens. Neither Act is completely formalised.
 The [Victorian logic report](../reports/victoria_logic_report.md) records
 the checks and the limits of the draft comparisons.
@@ -38,6 +45,8 @@ python3 -m tools.verify_victoria_tenancies --download
 lake build
 python3 tools/draft_victoria.py --check
 python3 tools/draft_victoria.py --source tenancies --check
+python3 tools/draft_victoria.py --source rent-orders --check
+python3 tools/check_victoria_rent_orders.py --check --verify-lean
 python3 -m tools.compare_victoria_drafts --check --verify-lean
 ```
 
@@ -49,7 +58,7 @@ The draft check revalidates saved candidates and does not call a model.
 ## Local drafting
 
 Run `python3 tools/draft_victoria.py --source interpretation` or use
-`--source tenancies` to generate missing drafts with Qwen3 8B. Each call
+`--source tenancies` or `--source rent-orders` to generate missing drafts with Qwen3 8B. Each call
 shares the local model workload lock. Existing records are reused. Use
 `--output` to keep a separate run. Candidates remain unapproved until reviewed.
 

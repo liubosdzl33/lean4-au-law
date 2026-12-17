@@ -18,8 +18,14 @@ HEADINGS = {
     "42": "Where and how is rent to be paid?", "43": "Receipts for rent",
     "44": "Rent increases", "45": "Renter may complain to Director about excessive",
     "46": "Application to Tribunal about excessive rent", "47": "What can the Tribunal order?",
+    "48": "Tribunal can order refund of rent", "49": "Renter's goods not to be taken for rent",
+    "50": "Application and holding deposits", "51": "Certain charges prohibited",
+    "51A": "Certain application and rent payment fees",
+    "52": "Renter's liability for various utility charges",
 }
-PAIRS = [(str(n), str(n + 1)) for n in range(39, 47)]
+PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
+    ("51", "51A"), ("51A", "52"),
+]
 
 
 def section_texts(payload: bytes) -> dict[str, str]:

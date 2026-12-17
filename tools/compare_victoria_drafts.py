@@ -17,6 +17,7 @@ VIC = "LeanAuLaw.Victoria"
 MODELS = {
     "interpretation": ROOT / "reports/vic_interpretation_drafts.json",
     "tenancies": ROOT / "reports/vic_tenancies_drafts.json",
+    "rent_orders": ROOT / "reports/vic_rent_orders_drafts.json",
 }
 OUT = ROOT / "reports/vic_draft_comparisons.json"
 
@@ -86,6 +87,44 @@ def cases():
                      f"{b(x['leave'])} (if {b(x['afterThirty'])} then 31 else 30)",
            "Compare the no-report route. The supplied day is 31 or 30 after notice, and leave is independent.")
 
+    yield ("rent_orders", "47", ["application", "excessive", "reasonable"],
+           lambda x: {"rent_excessive": x["excessive"], "renter_reasonable_payment": x["reasonable"]},
+           lambda x: x["application"] and x["excessive"] and not x["reasonable"],
+           lambda x: f"declarationRequired (Hearing.mk {b(x['application'])} false false "
+                     f"({b(x['excessive'])} && !{b(x['reasonable'])}))",
+           "Treat excessive and reasonable payment as supplied findings. A section 46 application is required.")
+    yield ("rent_orders", "48", ["order", "difference"],
+           lambda x: {"order_under_47": x["order"], "difference_between_rent_amounts": x["difference"],
+                      "application_to_tribunal": True},
+           lambda x: x["order"], lambda x: f"refundOrderPermitted {b(x['order'])}",
+           "Compare power to include a refund, assuming the underlying Tribunal application. The amount is a separate calculation.")
+    yield ("rent_orders", "49", ["goods", "action", "owing", "account"],
+           lambda x: {"rent_owing": x["owing"]},
+           lambda x: x["goods"] and x["action"] and x["owing"] and x["account"],
+           lambda x: f"goodsActionRestricted {b(x['goods'])} {b(x['action'])} "
+                     f"({b(x['owing'])} && {b(x['account'])})",
+           "Rent owing alone does not identify taking or disposing of goods on account of that rent.")
+    yield ("rent_orders", "50", ["within", "later", "ended"],
+           lambda x: {"agreement_entered_into": x["within"] or x["later"], "period_exceeded": x["ended"]},
+           lambda x: x["ended"] and not x["within"],
+           lambda x: f"({b(x['ended'])} && decide (depositRefundTime true true true "
+                     f"{b(x['within'])} = .nextBusinessDayAfterPeriod))",
+           "Assume a qualifying good-faith payment. The next-business-day route applies if the agreement was not entered within the period.")
+    yield ("rent_orders", "51", ["demand", "proposed", "requested", "inspection", "separate"],
+           lambda x: {"renter_inspection_requested": x["requested"],
+                      "charge_related_to_inspection": x["inspection"],
+                      "not_part_of_rental_agreement": x["separate"]},
+           lambda x: x["demand"] and x["proposed"] and x["inspection"],
+           lambda x: f"inspectionChargeRestricted {b(x['demand'])} {b(x['proposed'])} {b(x['inspection'])}",
+           "Compare subsection 51(2). A charge is demanded or received from a proposed renter for inspection.")
+    yield ("rent_orders", "51A", ["adi", "prescribed", "demand", "application"],
+           lambda x: {"person_is_adi": x["adi"], "matter_is_prescribed": x["prescribed"],
+                      "action_is_demand_or_receive": x["demand"]},
+           lambda x: not x["adi"] and x["prescribed"] and x["demand"] and x["application"],
+           lambda x: f"prescribedFeeRestricted {b(x['adi'])} {b(x['demand'])} "
+                     f"{b(x['prescribed'])} {b(x['application'])}",
+           "The fee must relate to an application or rent payment.")
+
 
 def digest(path: Path) -> str:
     return sha256(path.read_bytes()).hexdigest()
@@ -107,7 +146,9 @@ def compare(verify_lean: bool) -> dict:
                 raise ValueError(f"candidate inputs differ: {source} {section}")
             result = evaluate_boolean_formula(draft["formula"], candidate_inputs)
             expected = reference(values)
-            namespace = "InterpretationOfLegislationAct1984" if source == "interpretation" else "ResidentialTenanciesAct1997"
+            namespace = {"interpretation": "InterpretationOfLegislationAct1984",
+                         "tenancies": "ResidentialTenanciesAct1997",
+                         "rent_orders": "ResidentialTenanciesRentOrders"}[source]
             assertions.append(f"example : ({lean(values)}) = {b(expected)} := by decide")
             # Each assertion is scoped to the correct source namespace below.
             assertions[-1] = f"open {VIC}.{namespace} in\n{assertions[-1]}"
@@ -119,7 +160,8 @@ def compare(verify_lean: bool) -> dict:
                      "counterexamples": differences[:8]})
     if verify_lean:
         header = ("import LeanAuLaw.Victoria.InterpretationOfLegislationAct1984\n"
-                  "import LeanAuLaw.Victoria.ResidentialTenanciesAct1997\n")
+                  "import LeanAuLaw.Victoria.ResidentialTenanciesAct1997\n"
+                  "import LeanAuLaw.Victoria.ResidentialTenanciesRentOrders\n")
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
             f.write(header + "\n".join(assertions) + "\n")
             f.flush()
@@ -140,7 +182,7 @@ def compare(verify_lean: bool) -> dict:
             "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
             "draft_sha256": {k: digest(p) for k, p in MODELS.items()},
             "lean_sha256": {n: digest(ROOT / f"LeanAuLaw/Victoria/{n}.lean") for n in
-                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997")},
+                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders")},
             "comparisons": rows}
 
 

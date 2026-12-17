@@ -1,7 +1,7 @@
 # Victorian logic check
 
 The [interpretation and tenancies models](../docs/VICTORIA_FORMALISATION.md)
-cover selected rules in 17 pinned sections. They are tracked separately from
+cover selected rules in 23 pinned sections. They are tracked separately from
 the Commonwealth heading totals.
 
 Lean checks the proofs for commencement and expiry boundaries, interpretation
@@ -9,7 +9,7 @@ preferences, advance-rent restrictions, receipt deadlines, rent increases and
 Tribunal routes. The models use supplied findings and leave other provisions
 and exceptions for further review.
 
-The [draft comparisons](vic_draft_comparisons.json) check nine local drafts
+The [draft comparisons](vic_draft_comparisons.json) check 15 local drafts
 against explicit Lean screens. The comparison program also verifies the
 reference outputs in Lean. The observed differences include
 
@@ -25,3 +25,18 @@ reference outputs in Lean. The observed differences include
 Section 45 agrees on its restricted comparison domain. Draft disagreements
 are evidence of model errors under the stated bindings. They do not establish
 contradictions in the legislation. Independent legal review remains necessary.
+
+
+## Rent orders and charges
+
+The [rent-order model](../LeanAuLaw/Victoria/ResidentialTenanciesRentOrders.lean)
+covers selected rules in sections 47–51A. The
+[interaction report](vic_rent_orders_checks.json) checks nine combinations
+of findings, including mandatory declarations versus dismissal and the
+ADI exception. The program checks the reference outputs in Lean.
+
+Six additional Qwen3 drafts are recorded with usage in the comparison report.
+Their findings require the stated assumptions. The section 50 draft, for
+example, does not distinguish an agreement made within the period from one
+made later. These results concern candidate encodings and do not establish
+conflicts in the Act.

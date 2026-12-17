@@ -1,0 +1,71 @@
+{
+  "model_sha256": "f8b5382a75e7c6c332af832bfc6ef2075060b60e67847a385d80da3786d92b93",
+  "scope_pins_sha256": "f0c2710c55ebdf24fce5eba348fc9551be4c7c9658190eeae2da7c959959c77c",
+  "scope": "Sections 91ZI\u201391ZQ. Legal findings, distinct occasions, dates and Tribunal assessments are supplied.",
+  "checks": [
+    {
+      "scenario": "damage",
+      "assignments": 16
+    },
+    {
+      "scenario": "danger",
+      "assignments": 8
+    },
+    {
+      "scenario": "threat",
+      "assignments": 8
+    },
+    {
+      "scenario": "condition",
+      "assignments": 4
+    },
+    {
+      "scenario": "successive",
+      "assignments": 32
+    },
+    {
+      "scenario": "illegal-purpose",
+      "assignments": 8
+    },
+    {
+      "scenario": "dismiss-continue",
+      "assignments": 8
+    },
+    {
+      "scenario": "plan-breach",
+      "assignments": 4
+    },
+    {
+      "scenario": "bond",
+      "assignments": 2
+    },
+    {
+      "scenario": "tribunal-order",
+      "assignments": 2
+    },
+    {
+      "scenario": "occasion-class",
+      "assignments": 8
+    },
+    {
+      "scenario": "possession-application",
+      "assignments": 24
+    },
+    {
+      "scenario": "tribunal-options",
+      "assignments": 24
+    },
+    {
+      "scenario": "notice-and-payment",
+      "assignments": 30
+    },
+    {
+      "scenario": "rent-amount-and-period",
+      "assignments": 29
+    },
+    {
+      "scenario": "notice-dates",
+      "assignments": 84
+    }
+  ]
+}

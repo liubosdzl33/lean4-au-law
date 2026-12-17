@@ -34,6 +34,7 @@ MODELS = {
     "creation_protection": ROOT / "reports/vic_creation_protection_drafts.json",
     "sda": ROOT / "reports/vic_sda_drafts.json",
     "vacating": ROOT / "reports/vic_vacating_drafts.json",
+    "provider_notice": ROOT / "reports/vic_provider_notice_drafts.json",
 }
 OUT = ROOT / "reports/vic_draft_comparisons.json"
 
@@ -735,6 +736,56 @@ def cases():
            lambda x: f"advanceRentApplies {b(x['abandoned'])} {b(x['received'])} {b(x['unaccrued'])}",
            "Compare subsection (1) applicability. Loss limits the amount retained, not applicability.")
 
+    yield ("provider_notice", "91ZI", ["renter", "visitor", "damage", "intent", "serious", "premises", "safety", "common"],
+           lambda x: {"damage_caused": x["damage"], "visitor_involved": x["visitor"],
+                      "intentional_or_reckless": x["intent"], "serious_damage": x["serious"],
+                      "safety_equipment": x["safety"], "common_areas": x["common"]},
+           lambda x: (x["renter"] or x["visitor"]) and x["damage"] and x["intent"] and x["serious"] and (x["premises"] or x["safety"] or x["common"]),
+           lambda x: f"damageGround {b(x['renter'] or x['visitor'])} {b(x['intent'])} {b(x['damage'] and x['serious'])} {b(x['premises'] or x['safety'] or x['common'])}",
+           "Compare serious damage grounds. Safety equipment is part of the premises; the renter can act without a visitor.")
+    yield ("provider_notice", "91ZJ", ["actor", "endangered", "leaveNotice"],
+           lambda x: {"renter_or_visitor_endangers_safety": x["actor"] and x["endangered"],
+                      "notice_to_leave_368_not_given": not x["leaveNotice"]},
+           lambda x: x["actor"] and x["endangered"] and not x["leaveNotice"],
+           lambda x: f"dangerGround {b(x['actor'])} {b(x['endangered'])} {b(x['leaveNotice'])}",
+           "The endangered person is within the listed classes; the section 368 notice concerns the same act.")
+    yield ("provider_notice", "91ZK", ["provider", "contractor"],
+           lambda x: {"threatened_provider_or_agent": x["provider"], "threatened_contractor_or_employee": x["contractor"]},
+           lambda x: any(x.values()),
+           lambda x: f"threatenedGround true true {b(x['provider'] or x['contractor'])}",
+           "Assume a renter or other occupant and serious threats or intimidation of a listed person.")
+
+    yield ("provider_notice", "91ZL", ["unfit", "unsafe"],
+           lambda x: {"premises_unfit_habitation": x["unfit"], "premises_destroyed_unsafe": x["unsafe"]},
+           lambda x: any(x.values()), lambda x: f"conditionGround {b(x['unfit'])} {b(x['unsafe'])}",
+           "Either unfitness or destruction rendering premises unsafe is sufficient.")
+    yield ("provider_notice", "91ZM", ["firstFour", "pays", "timely"],
+           lambda x: {"rent_paid_on_or_before_termination_date": x["pays"] and x["timely"],
+                      "first_to_fourth_occasion_of_non_payment": x["firstFour"], "renter_pays_unpaid_rent": x["pays"]},
+           lambda x: all(x.values()),
+           lambda x: f"(noticeSurvivesPayment .{'firstFour' if x['firstFour'] else 'fifth'} {b(x['pays'] and x['timely'])} == some false)",
+           "Assume a valid notice on one of the first five distinct occasions. Payment must be in full by the deadline.")
+    yield ("provider_notice", "91ZN", ["breached", "notice"],
+           lambda x: {"bond_payment_failure": x["breached"], "notice_given": x["notice"]},
+           lambda x: x["breached"], lambda x: f"bondGround {b(x['breached'])}",
+           "Compare power to give notice under subsection (1), independent of whether it has been given.")
+    yield ("provider_notice", "91ZO", ["complies"],
+           lambda x: {"comply_with_order": x["complies"]}, lambda x: not x["complies"],
+           lambda x: f"tribunalOrderGround {b(not x['complies'])}",
+           "Assume the order is under section 212.")
+    yield ("provider_notice", "91ZP", ["current", "prior", "notified", "currentNotice", "complied"],
+           lambda x: {"breach_of_duty_occurred": x["current"], "previous_breach_occurred_twice": x["prior"],
+                      "breach_notice_given_each_time": x["notified"],
+                      "renter_not_complied_with_notice": x["currentNotice"] and not x["complied"]},
+           lambda x: x["current"] and x["prior"] and x["notified"] and (not x["currentNotice"] or not x["complied"]),
+           lambda x: f"successiveRenterGround {b(x['current'])} {b(x['prior'])} {b(x['notified'])} {b(x['currentNotice'])} {b(x['complied'])}",
+           "Prior breaches concern the same duty and notices cover both. Compliance is within the required time.")
+    yield ("provider_notice", "91ZQ", ["used", "permitted", "illegal", "timely"],
+           lambda x: {"illegal_use_detected": (x["used"] or x["permitted"]) and x["illegal"], "notice_period_met": x["timely"]},
+           lambda x: (x["used"] or x["permitted"]) and x["illegal"] and x["timely"],
+           lambda x: f"fourteenOrLater (illegalPurposeGround {b(x['used'])} {b(x['permitted'])} {b(x['illegal'])}) 0 {14 if x['timely'] else 13}",
+           "Compare grounds and the 14-day date. Detection means a supplied finding of illegal use or permitted use.")
+
 UNBOUND = {
     ("creation_protection", "91X"): "Draft inputs do not represent the making of a section 91W order, the statutory trigger.",
     ("termination", "91B"): "Draft inputs do not represent the statutory termination basis.",
@@ -772,7 +823,7 @@ def compare(verify_lean: bool) -> dict:
                          "locks": "ResidentialTenancyLocks", "pets": "ResidentialTenancyPets", "repairs": "ResidentialTenancyRepairs",
                          "rent_account": "ResidentialTenancyRentAccount", "assignment": "ResidentialTenancyAssignment", "entry": "ResidentialTenancyEntry",
                          "entry_remedies": "ResidentialTenancyEntryRemedies",
-                         "termination": "ResidentialTenancyTermination", "creation_protection": "ResidentialTenancyProtection", "sda": "ResidentialTenancySda", "vacating": "ResidentialTenancyVacating"}[source]
+                         "termination": "ResidentialTenancyTermination", "creation_protection": "ResidentialTenancyProtection", "sda": "ResidentialTenancySda", "vacating": "ResidentialTenancyVacating", "provider_notice": "ResidentialTenancyProviderNotice"}[source]
             assertions.append(f"example : ({lean(values)}) = {b(expected)} := by decide")
             # Each assertion is scoped to the correct source namespace below.
             assertions[-1] = f"open {VIC}.{namespace} in\n{assertions[-1]}"
@@ -802,6 +853,7 @@ def compare(verify_lean: bool) -> dict:
                   "import LeanAuLaw.Victoria.ResidentialTenancyProtection\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancySda\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyVacating\n"
+                  "import LeanAuLaw.Victoria.ResidentialTenancyProviderNotice\n"
                   "open LeanAuLaw.Victoria.ResidentialTenancyCreation\n")
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
             f.write(header + "\n".join(assertions) + "\n")
@@ -828,7 +880,7 @@ def compare(verify_lean: bool) -> dict:
             "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
             "draft_sha256": {k: digest(p) for k, p in MODELS.items()},
             "lean_sha256": {n: digest(ROOT / f"LeanAuLaw/Victoria/{n}.lean") for n in
-                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount", "ResidentialTenancyAssignment", "ResidentialTenancyEntry", "ResidentialTenancyEntryRemedies", "ResidentialTenancyTermination", "ResidentialTenancyCreation", "ResidentialTenancyProtection", "ResidentialTenancySda", "ResidentialTenancyVacating")},
+                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount", "ResidentialTenancyAssignment", "ResidentialTenancyEntry", "ResidentialTenancyEntryRemedies", "ResidentialTenancyTermination", "ResidentialTenancyCreation", "ResidentialTenancyProtection", "ResidentialTenancySda", "ResidentialTenancyVacating", "ResidentialTenancyProviderNotice")},
             "comparisons": rows}
 
 

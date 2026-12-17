@@ -4617,3 +4617,20 @@ section 91ZH distinction between applicability and the loss cap. Nine drafts
 used 9,993 prompt tokens and 3,108 generated tokens across 11 recorded attempts.
 These results concern encodings and supplied findings. They do not establish
 a conflict in the legislation or verify every notice requirement.
+
+## Victorian provider notices
+
+The [provider notice checks](vic_provider_notice_checks.json) cover 291 finite
+assignments for sections 91ZI–91ZQ. A Lean theorem confirms agreement between
+the renter and provider habitability screens. Payment by the deadline
+nullifies a first-to-fourth notice, while the fifth remains in effect and
+does not use the section 331 payment-plan route.
+
+The [local draft comparisons](vic_draft_comparisons.json) found differences
+in sections 91ZI, 91ZK, 91ZL, 91ZN and 91ZP under the recorded bindings.
+Examples include requiring both alternative condition grounds and treating
+current noncompliance alone as sufficient for successive breach. The section
+91ZN draft also requires a notice already to have been given for permission
+to give one. Nine local drafts used 7,360 prompt tokens and 2,073 generated
+tokens across 10 recorded attempts. These are encoding differences and scoped
+checks, not proof of a conflict in the legislation.

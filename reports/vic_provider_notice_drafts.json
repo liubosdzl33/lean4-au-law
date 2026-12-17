@@ -1,0 +1,765 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "91ZI": "When may a provider give a notice under section 91ZI(1)?",
+      "91ZJ": "When may a provider give a notice under section 91ZJ(1) and (3)?",
+      "91ZK": "When may a provider give a notice under section 91ZK(1)?",
+      "91ZL": "When may a provider give a notice under section 91ZL(1)?",
+      "91ZM": "When is a section 91ZM notice of no effect after rent is paid?",
+      "91ZN": "When may a provider give a notice under section 91ZN(1)?",
+      "91ZO": "When may a provider give a notice under section 91ZO(1)?",
+      "91ZP": "When may a provider give a notice under section 91ZP(1) and (2)?",
+      "91ZQ": "When may a provider give a notice under section 91ZQ(1)?"
+    }
+  },
+  "drafts": {
+    "91ZI": {
+      "binding": {
+        "section": "91ZI",
+        "text_sha256": "b4f2bfb83b6d382aa1bde2032d0a25bb8421d249f3ce0b757779c6b2224e47fd"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3851.45,
+            "prompt_sha256": "f5cb79254138965d1661c71b15015373ab94be3e04f0ef7b207d1a9cbdd62086",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 516,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 258,
+            "load_duration_ns": 131003541
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_given",
+        "meaning": "true means the provider gives a notice to vacate as specified in the subsection",
+        "inputs": [
+          "damage_caused",
+          "visitor_involved",
+          "intentional_or_reckless",
+          "serious_damage",
+          "safety_equipment",
+          "common_areas"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "damage_caused",
+              "value": true
+            },
+            {
+              "input": "visitor_involved",
+              "value": true
+            },
+            {
+              "input": "intentional_or_reckless",
+              "value": true
+            },
+            {
+              "input": "serious_damage",
+              "value": true
+            },
+            {
+              "input": "safety_equipment",
+              "value": true
+            },
+            {
+              "input": "common_areas",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5",
+        "limitations": [
+          "the notice must be given in accordance with the requirements of the Act",
+          "the damage must be serious and not minor or accidental",
+          "the provider must have a valid reason to terminate the tenancy",
+          "the notice must specify a termination date as per subsection (1)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "damage_caused"
+          },
+          {
+            "var": "visitor_involved"
+          },
+          {
+            "var": "intentional_or_reckless"
+          },
+          {
+            "var": "serious_damage"
+          },
+          {
+            "var": "safety_equipment"
+          },
+          {
+            "var": "common_areas"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 41,
+        "end": 209,
+        "sha256": "c1f7648ee4bd0a779fac0ec1f83efbbd1d43799e8a67f57862d8370388746a7d",
+        "truth_table_rows": 64,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_given (arg_damage_caused arg_visitor_involved arg_intentional_or_reckless arg_serious_damage arg_safety_equipment arg_common_areas : Bool) : Bool :=\n  (arg_damage_caused && arg_visitor_involved && arg_intentional_or_reckless && arg_serious_damage && arg_safety_equipment && arg_common_areas)\ntheorem candidate_notice_given_has_true_case : candidate_notice_given true true true true true true = true := by decide\ntheorem candidate_notice_given_has_false_case : candidate_notice_given false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZJ": {
+      "binding": {
+        "section": "91ZJ",
+        "text_sha256": "e23f438006f8c7ef9426a98070de995ea1fa198920440e9ac8ca430ac30f59bf"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3618.02,
+            "prompt_sha256": "5ad89fe2c1de27e14a13967226d57b663f922f3b22de2e14c86fea324d30f34b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 700,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 297,
+            "load_duration_ns": 129171222
+          },
+          "error": "input does not affect the predicate: notice_given_368"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2071.75,
+            "prompt_sha256": "ff3ca94ef246ec125ccfe660185d55a7cbdbd2ab337b22a2132e021948b3a332",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 723,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 198,
+            "load_duration_ns": 140107965
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_give_notice_91zj",
+        "meaning": "true means the provider may give a notice under section 91ZJ(1) and (3) as per the conditions stated",
+        "inputs": [
+          "renter_or_visitor_endangers_safety",
+          "notice_to_leave_368_not_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "renter_or_visitor_endangers_safety",
+              "value": true
+            },
+            {
+              "input": "notice_to_leave_368_not_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7",
+        "limitations": [
+          "does not model the exact nature of the endangerment",
+          "does not model the specific safety concerns listed in the subsection",
+          "does not model the exact wording of the termination date in subsection (2)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "renter_or_visitor_endangers_safety"
+          },
+          {
+            "var": "notice_to_leave_368_not_given"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 64,
+        "end": 233,
+        "sha256": "1730cba3ce5ef6e9aeda56b89c794fcc4189455d92034882eb6ae4bfbd9f59eb",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_give_notice_91zj (arg_renter_or_visitor_endangers_safety arg_notice_to_leave_368_not_given : Bool) : Bool :=\n  (arg_renter_or_visitor_endangers_safety && arg_notice_to_leave_368_not_given)\ntheorem candidate_may_give_notice_91zj_has_true_case : candidate_may_give_notice_91zj true true = true := by decide\ntheorem candidate_may_give_notice_91zj_has_false_case : candidate_may_give_notice_91zj false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZK": {
+      "binding": {
+        "section": "91ZK",
+        "text_sha256": "6afa70c214d87858738d98d6afdf4a6e0d1cbba04ace156a22aacb5db01f162a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2374.65,
+            "prompt_sha256": "7ac49292c5a873c1f089c8f9c7deee6e84522a0f963544f21dd85d40db6ed225",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 549,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 179,
+            "load_duration_ns": 129959682
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_give_notice",
+        "meaning": "true means the provider may give a notice to vacate under section 91ZK(1) as per the condition stated.",
+        "inputs": [
+          "threatened_provider_or_agent",
+          "threatened_contractor_or_employee"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "threatened_provider_or_agent",
+              "value": true
+            },
+            {
+              "input": "threatened_contractor_or_employee",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "threatened_provider_or_agent",
+              "value": true
+            },
+            {
+              "input": "threatened_contractor_or_employee",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8, L9, L10",
+        "limitations": [
+          "the notice must specify a termination date not less than 14 days after the notice is given (L15, L16, L17)"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "threatened_provider_or_agent"
+              },
+              {
+                "var": "threatened_contractor_or_employee"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "threatened_provider_or_agent"
+              },
+              {
+                "var": "threatened_contractor_or_employee"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 557,
+        "end": 743,
+        "sha256": "2e9d5bcac83573b19bd4b2f760beee1a8d0bbb6cf3c9d1ebfd4ada439f154e76",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L8",
+          "L9",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_give_notice (arg_threatened_provider_or_agent arg_threatened_contractor_or_employee : Bool) : Bool :=\n  ((arg_threatened_provider_or_agent && arg_threatened_contractor_or_employee) || (arg_threatened_provider_or_agent && arg_threatened_contractor_or_employee))\ntheorem candidate_may_give_notice_has_true_case : candidate_may_give_notice true true = true := by decide\ntheorem candidate_may_give_notice_has_false_case : candidate_may_give_notice false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZL": {
+      "binding": {
+        "section": "91ZL",
+        "text_sha256": "679e5561c860f4f1a3a477732dcf1e1a5fd2f16ed51b552643a7973702d5140c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2212.57,
+            "prompt_sha256": "f78ef6ae0053a6da14554034f4ff886eee0c1f6f5a70620de800a6c48bde3a3c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 576,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 182,
+            "load_duration_ns": 137555580
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_give_notice",
+        "meaning": "true means the provider may give a notice to vacate under section 91ZL(1) based on the condition stated",
+        "inputs": [
+          "premises_unfit_habitation",
+          "premises_destroyed_unsafe"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "premises_unfit_habitation",
+              "value": true
+            },
+            {
+              "input": "premises_destroyed_unsafe",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L8, L9",
+        "limitations": [
+          "does not model the legal authority or jurisdictional context",
+          "does not model the notice specification in subsection (2)",
+          "does not model the amendment history or legislative context"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "premises_unfit_habitation"
+          },
+          {
+            "var": "premises_destroyed_unsafe"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 474,
+        "end": 718,
+        "sha256": "d80e13764ea8a69623181774145c09345738075e4ee983fb421803fa41f25030",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L7",
+          "L8",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_give_notice (arg_premises_unfit_habitation arg_premises_destroyed_unsafe : Bool) : Bool :=\n  (arg_premises_unfit_habitation && arg_premises_destroyed_unsafe)\ntheorem candidate_may_give_notice_has_true_case : candidate_may_give_notice true true = true := by decide\ntheorem candidate_may_give_notice_has_false_case : candidate_may_give_notice false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZM": {
+      "binding": {
+        "section": "91ZM",
+        "text_sha256": "3ba46e099698954d5a613e8e762641227eceb208dfa7fe0b16f4e9ad3a395e25"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3123.22,
+            "prompt_sha256": "cce021e615444c98766d4ba4b3f61f4bff7a4adb0719779a628a9c8ffd3d3ab8",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 2051,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 230,
+            "load_duration_ns": 132681111
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_of_no_effect_after_rent_paid",
+        "meaning": "the notice is of no effect",
+        "inputs": [
+          "rent_paid_on_or_before_termination_date",
+          "first_to_fourth_occasion_of_non_payment",
+          "renter_pays_unpaid_rent"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rent_paid_on_or_before_termination_date",
+              "value": true
+            },
+            {
+              "input": "first_to_fourth_occasion_of_non_payment",
+              "value": true
+            },
+            {
+              "input": "renter_pays_unpaid_rent",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L12, L13, L14",
+        "limitations": [
+          "does not model the definition of 'occasion of non-payment of rent'",
+          "does not model the definition of 'rent' under subsections (8) and (9)",
+          "does not model the requirement for a separate notice for each occasion",
+          "does not model the 14-day termination notice requirement"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "rent_paid_on_or_before_termination_date"
+          },
+          {
+            "var": "first_to_fourth_occasion_of_non_payment"
+          },
+          {
+            "var": "renter_pays_unpaid_rent"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 440,
+        "end": 680,
+        "sha256": "7a08df618b4f11b7f091d3833f93cc3b6bbbbcb2a0c1971fbce4a9e2b041f3b8",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L12",
+          "L13",
+          "L14"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_of_no_effect_after_rent_paid (arg_rent_paid_on_or_before_termination_date arg_first_to_fourth_occasion_of_non_payment arg_renter_pays_unpaid_rent : Bool) : Bool :=\n  (arg_rent_paid_on_or_before_termination_date && arg_first_to_fourth_occasion_of_non_payment && arg_renter_pays_unpaid_rent)\ntheorem candidate_notice_of_no_effect_after_rent_paid_has_true_case : candidate_notice_of_no_effect_after_rent_paid true true true = true := by decide\ntheorem candidate_notice_of_no_effect_after_rent_paid_has_false_case : candidate_notice_of_no_effect_after_rent_paid false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZN": {
+      "binding": {
+        "section": "91ZN",
+        "text_sha256": "3e9acbbd7383e068a8d5f0583b37eec1eba5c8afcc3cd1fc66ce68f19b62e865"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2016.49,
+            "prompt_sha256": "1ebc1369b80d9b822d23152900ff823b074a598aeb55d0a120126f9e8858d27f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 487,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 179,
+            "load_duration_ns": 137754770
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_give_notice",
+        "meaning": "true means the provider may give a notice to vacate under section 91ZN(1) as per the conditions stated",
+        "inputs": [
+          "bond_payment_failure",
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "bond_payment_failure",
+              "value": true
+            },
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the specific provision of the rental agreement relating to bond payment must be identified",
+          "the notice must specify a termination date not less than 14 days after the notice is given",
+          "the failure to pay the bond must be a provision of the rental agreement"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "bond_payment_failure"
+          },
+          {
+            "var": "notice_given"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 235,
+        "sha256": "188644b78c3164b00047ca4a253cf7d2917cb74a83d07b2371dfc838af97987a",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_give_notice (arg_bond_payment_failure arg_notice_given : Bool) : Bool :=\n  (arg_bond_payment_failure && arg_notice_given)\ntheorem candidate_may_give_notice_has_true_case : candidate_may_give_notice true true = true := by decide\ntheorem candidate_may_give_notice_has_false_case : candidate_may_give_notice false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZO": {
+      "binding": {
+        "section": "91ZO",
+        "text_sha256": "f08b850b9b3fe3c291dfcb3ca375498bbe0125ac54af3dbda171eee45071e72f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1518.72,
+            "prompt_sha256": "48bf8dbcdd3979266132e5324ed8fb2a2494d76bf794564d2d86ccbe6fc73137",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 485,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 121,
+            "load_duration_ns": 129680739
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_give_notice",
+        "meaning": "true means the provider may give a notice to vacate",
+        "inputs": [
+          "comply_with_order"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "comply_with_order",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7",
+        "limitations": [
+          "notice_must_specify_termination_date",
+          "termination_date_not_less_than_14_days"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "comply_with_order"
+        }
+      },
+      "evidence": {
+        "start": 315,
+        "end": 556,
+        "sha256": "3448d45bd648b5953e49db19f4a243b60ed3447b48d8469714dda0f38c84d8c4",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_give_notice (arg_comply_with_order : Bool) : Bool :=\n  (!arg_comply_with_order)\ntheorem candidate_may_give_notice_has_true_case : candidate_may_give_notice false = true := by decide\ntheorem candidate_may_give_notice_has_false_case : candidate_may_give_notice true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZP": {
+      "binding": {
+        "section": "91ZP",
+        "text_sha256": "599e6b2b70cb46a165ebbe232bb5c99d494b1c5c5b56fe8aff9740bdfc53231b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3513.27,
+            "prompt_sha256": "952cfea1998c1396d88d472f4aa56d69031bf5c48ff54747264267708abddac9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 768,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 253,
+            "load_duration_ns": 129033857
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_provider_give_vacate_notice",
+        "meaning": "true means the provider may give a notice to vacate under section 91ZP(1) and (2) as per the conditions",
+        "inputs": [
+          "breach_of_duty_occurred",
+          "previous_breach_occurred_twice",
+          "breach_notice_given_each_time",
+          "renter_not_complied_with_notice"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "breach_of_duty_occurred",
+              "value": true
+            },
+            {
+              "input": "previous_breach_occurred_twice",
+              "value": true
+            },
+            {
+              "input": "breach_notice_given_each_time",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "renter_not_complied_with_notice",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the exact timing of breach notices and compliance is not modeled",
+          "the legal interpretation of 'breach of duty provision' is not modeled",
+          "the effect of 'amended by' clauses is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "breach_of_duty_occurred"
+              },
+              {
+                "var": "previous_breach_occurred_twice"
+              },
+              {
+                "var": "breach_notice_given_each_time"
+              }
+            ]
+          },
+          {
+            "var": "renter_not_complied_with_notice"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 235,
+        "sha256": "8c8e3e92b92ebbe2c604db899850b5c54ef2600dbee18dc1f164509fdf0c8f3d",
+        "truth_table_rows": 16,
+        "true_rows": 9,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_provider_give_vacate_notice (arg_breach_of_duty_occurred arg_previous_breach_occurred_twice arg_breach_notice_given_each_time arg_renter_not_complied_with_notice : Bool) : Bool :=\n  ((arg_breach_of_duty_occurred && arg_previous_breach_occurred_twice && arg_breach_notice_given_each_time) || arg_renter_not_complied_with_notice)\ntheorem candidate_can_provider_give_vacate_notice_has_true_case : candidate_can_provider_give_vacate_notice false false false true = true := by decide\ntheorem candidate_can_provider_give_vacate_notice_has_false_case : candidate_can_provider_give_vacate_notice false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91ZQ": {
+      "binding": {
+        "section": "91ZQ",
+        "text_sha256": "6516737970673dab822591980769c5c5b854cef820acfc708b8c6af05f9c7532"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1980.47,
+            "prompt_sha256": "04c003b9dfe25d3a1591a043d235aa703c113c36458ee1705c2bee1b87462827",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 505,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 176,
+            "load_duration_ns": 132238769
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_give_notice",
+        "meaning": "true means the provider may give a notice to vacate under section 91ZQ(1) as per the legal conditions",
+        "inputs": [
+          "illegal_use_detected",
+          "notice_period_met"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "illegal_use_detected",
+              "value": true
+            },
+            {
+              "input": "notice_period_met",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7",
+        "limitations": [
+          "does not model the definition of 'illegal purpose' at common law or under an Act",
+          "does not model the specific Acts or laws referenced in L10",
+          "does not model the exact legal process for determining illegal use"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "illegal_use_detected"
+          },
+          {
+            "var": "notice_period_met"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 93,
+        "end": 263,
+        "sha256": "e0b5a879c47f6cb7afd808354d89fd4f6f157eb763d31ee4b937a0900cbd2290",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_give_notice (arg_illegal_use_detected arg_notice_period_met : Bool) : Bool :=\n  (arg_illegal_use_detected && arg_notice_period_met)\ntheorem candidate_may_give_notice_has_true_case : candidate_may_give_notice true true = true := by decide\ntheorem candidate_may_give_notice_has_false_case : candidate_may_give_notice false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

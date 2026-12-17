@@ -132,6 +132,13 @@
       "generated_tokens": 3108,
       "model_elapsed_ms": 41555.85,
       "missing_usage_attempts": 0
+    },
+    "provider_notice": {
+      "recorded_attempts": 10,
+      "prompt_tokens": 7360,
+      "generated_tokens": 2073,
+      "model_elapsed_ms": 26280.61,
+      "missing_usage_attempts": 0
     }
   },
   "uncompared": [
@@ -189,7 +196,8 @@
     "termination": "436c50ac9064fbf43b381ae6cfcf04b9ee89ecd98e96367184a5586f15267e6a",
     "creation_protection": "1f9b30f796a7425fc5a0c3b03b7d83b28eb6a108ab6c3868d9cfcc5355d547f4",
     "sda": "34b420fd602984dc9b28557680e92176457a037b13475b48a77163f5921e29fc",
-    "vacating": "73b9b314323710d12ba5291f2653df5e47dc0052add9295502cd35e3e80f0a16"
+    "vacating": "73b9b314323710d12ba5291f2653df5e47dc0052add9295502cd35e3e80f0a16",
+    "provider_notice": "10e9d45f0343dfb733d3c304e99ab4c7aabd241eb70408211bbbdd8146c675a0"
   },
   "lean_sha256": {
     "InterpretationOfLegislationAct1984": "4dda4c3c86a06d5eefa6cd2aca00438e122607b6473e8d9fe12c310060488b32",
@@ -211,7 +219,8 @@
     "ResidentialTenancyCreation": "3959734a7790311453b1abc367c98d8abe89320f6f0225730dae9d4f990d1097",
     "ResidentialTenancyProtection": "00e54466c8f79031b801c9d76dd55bf9ba725a4e75719a6bf181c1bfc3de97b7",
     "ResidentialTenancySda": "6c35f72e4cafe6231788d98be007d28c41c2e88569d664549be3d049507c9545",
-    "ResidentialTenancyVacating": "eeeb81fab38d25827a1c4b59383e53e4a5ac06c014bbc28104b84960deb15eaf"
+    "ResidentialTenancyVacating": "eeeb81fab38d25827a1c4b59383e53e4a5ac06c014bbc28104b84960deb15eaf",
+    "ResidentialTenancyProviderNotice": "f8b5382a75e7c6c332af832bfc6ef2075060b60e67847a385d80da3786d92b93"
   },
   "comparisons": [
     {
@@ -3581,6 +3590,323 @@
           "lean_reference": true
         }
       ]
+    },
+    {
+      "source": "provider_notice",
+      "section": "91ZI",
+      "assumptions": "Compare serious damage grounds. Safety equipment is part of the premises; the renter can act without a visitor.",
+      "assignments": 256,
+      "differences": 17,
+      "counterexamples": [
+        {
+          "findings": {
+            "renter": false,
+            "visitor": true,
+            "damage": true,
+            "intent": true,
+            "serious": true,
+            "premises": false,
+            "safety": false,
+            "common": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "renter": false,
+            "visitor": true,
+            "damage": true,
+            "intent": true,
+            "serious": true,
+            "premises": false,
+            "safety": true,
+            "common": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "renter": false,
+            "visitor": true,
+            "damage": true,
+            "intent": true,
+            "serious": true,
+            "premises": true,
+            "safety": false,
+            "common": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "renter": false,
+            "visitor": true,
+            "damage": true,
+            "intent": true,
+            "serious": true,
+            "premises": true,
+            "safety": false,
+            "common": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "renter": false,
+            "visitor": true,
+            "damage": true,
+            "intent": true,
+            "serious": true,
+            "premises": true,
+            "safety": true,
+            "common": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "renter": true,
+            "visitor": false,
+            "damage": true,
+            "intent": true,
+            "serious": true,
+            "premises": false,
+            "safety": false,
+            "common": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "renter": true,
+            "visitor": false,
+            "damage": true,
+            "intent": true,
+            "serious": true,
+            "premises": false,
+            "safety": true,
+            "common": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "renter": true,
+            "visitor": false,
+            "damage": true,
+            "intent": true,
+            "serious": true,
+            "premises": false,
+            "safety": true,
+            "common": true
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "provider_notice",
+      "section": "91ZJ",
+      "assumptions": "The endangered person is within the listed classes; the section 368 notice concerns the same act.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "provider_notice",
+      "section": "91ZK",
+      "assumptions": "Assume a renter or other occupant and serious threats or intimidation of a listed person.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "provider": false,
+            "contractor": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "provider": true,
+            "contractor": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "provider_notice",
+      "section": "91ZL",
+      "assumptions": "Either unfitness or destruction rendering premises unsafe is sufficient.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "unfit": false,
+            "unsafe": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "unfit": true,
+            "unsafe": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "provider_notice",
+      "section": "91ZM",
+      "assumptions": "Assume a valid notice on one of the first five distinct occasions. Payment must be in full by the deadline.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "provider_notice",
+      "section": "91ZN",
+      "assumptions": "Compare power to give notice under subsection (1), independent of whether it has been given.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "breached": true,
+            "notice": false
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "provider_notice",
+      "section": "91ZO",
+      "assumptions": "Assume the order is under section 212.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "provider_notice",
+      "section": "91ZP",
+      "assumptions": "Prior breaches concern the same duty and notices cover both. Compliance is within the required time.",
+      "assignments": 32,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "findings": {
+            "current": false,
+            "prior": false,
+            "notified": false,
+            "currentNotice": true,
+            "complied": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "current": false,
+            "prior": false,
+            "notified": true,
+            "currentNotice": true,
+            "complied": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "current": false,
+            "prior": true,
+            "notified": false,
+            "currentNotice": true,
+            "complied": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "current": false,
+            "prior": true,
+            "notified": true,
+            "currentNotice": true,
+            "complied": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "current": true,
+            "prior": false,
+            "notified": false,
+            "currentNotice": true,
+            "complied": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "current": true,
+            "prior": false,
+            "notified": true,
+            "currentNotice": true,
+            "complied": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "current": true,
+            "prior": true,
+            "notified": false,
+            "currentNotice": true,
+            "complied": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "current": true,
+            "prior": true,
+            "notified": true,
+            "currentNotice": true,
+            "complied": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "provider_notice",
+      "section": "91ZQ",
+      "assumptions": "Compare grounds and the 14-day date. Detection means a supplied finding of illegal use or permitted use.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
     }
   ]
 }

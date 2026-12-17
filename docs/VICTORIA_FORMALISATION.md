@@ -395,3 +395,22 @@ determine the validity of a notice under the whole Act.
 python3 tools/check_victoria_vacating.py --check --verify-lean
 python3 -m tools.draft_victoria --source vacating --check
 ```
+
+## Provider notices and rent non-payment
+
+Sections 91ZI–91ZQ are modeled in
+[ResidentialTenancyProviderNotice](../LeanAuLaw/Victoria/ResidentialTenancyProviderNotice.lean).
+The screens cover grounds, notice timing, successive breaches and the
+different consequences of the first four and fifth non-payment occasions.
+The non-payment model excludes amounts owing under a Tribunal payment plan
+from the 14-day rent threshold. It uses completed calendar months for the
+12-month period index and supplied distinct occasions.
+
+The model assumes valid service and supplied legal findings. It does not
+calculate actual rent arrears, determine whether occasions are distinct, or
+decide a possession application. A Tribunal order remains discretionary.
+
+```sh
+python3 tools/check_victoria_provider_notice.py --check --verify-lean
+python3 -m tools.draft_victoria --source provider-notice --check
+```

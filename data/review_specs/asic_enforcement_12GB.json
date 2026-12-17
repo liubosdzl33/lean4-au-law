@@ -1,0 +1,382 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GB",
+  "provision_key": "v3:081df2d506292923124a70e4997d88a4d72095fdf52cfff0f26f4691558843c9",
+  "provision_sha256": "ff182304b143765b809e17aef238c559998810907153555884c680ed85a00158",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GB": {
+      "start": 0,
+      "end": 4958,
+      "sha256": "ff182304b143765b809e17aef238c559998810907153555884c680ed85a00158"
+    },
+    "12GB(1)": {
+      "start": 42,
+      "end": 321,
+      "sha256": "67bace6b5a697f3935da4176c9cda484bef90f11772ab06ebf194377f9ed1ed7"
+    },
+    "12GB(1AA)": {
+      "start": 322,
+      "end": 423,
+      "sha256": "889d572f7b5cfa0d19995dc09f75e9b26426f5057a4e16f2e03199e64708d1d3"
+    },
+    "12GB(1AB)": {
+      "start": 424,
+      "end": 481,
+      "sha256": "0c8208ac283b626b641dcbcceacf9ae9d65af7c2ff49889d40c7c5f7b2f7c166"
+    },
+    "12GB(1A)": {
+      "start": 482,
+      "end": 884,
+      "sha256": "97e989147afd3781a39b296f8db48b5700fba2bd609731125b7186760ac44053"
+    },
+    "12GB(1B)": {
+      "start": 885,
+      "end": 1258,
+      "sha256": "c7f0a3e71bdb7e5c909c81f9fcceb76e640f5243f844c04c2a03aece6c38d9ca"
+    },
+    "12GB(2)": {
+      "start": 1259,
+      "end": 1895,
+      "sha256": "8e9da4e1ea20c1f821cab8e910a99642a929dc8fd9044d427cbb9c79f02d4f7b"
+    },
+    "12GB(2A)": {
+      "start": 1896,
+      "end": 2401,
+      "sha256": "4f5806139dfc31970a7604b8196c5da78e4a6b9cd1c3cf0c3d89f5cc81e421f0"
+    },
+    "12GB(2B)": {
+      "start": 2402,
+      "end": 2679,
+      "sha256": "cb9645a8154c6b16f5f355d9409797cc32c58515da4a9e456952a0bf3306f082"
+    },
+    "12GB(3)": {
+      "start": 2680,
+      "end": 3992,
+      "sha256": "cc4203add76c632c0b5c0f9eb720cd1897f38633652ed3ddfc913afba9890d26"
+    },
+    "12GB(4)": {
+      "start": 3993,
+      "end": 4592,
+      "sha256": "46f0e56ae291c0ff8d0c56a54e94b300ea5b70ddd82fb9eaf392602c04f08d6d"
+    },
+    "12GB(5)": {
+      "start": 4593,
+      "end": 4824,
+      "sha256": "4523c37794f30dd355b96b0cfc88db5d891f87a6cc0cba00fdd93399da72a66b"
+    },
+    "12GB(6)": {
+      "start": 4825,
+      "end": 4958,
+      "sha256": "f745ca5dac37f348b9dc8bac9b40a2bcaf43a44643b740f8172a64d111575d4e"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gb_offence_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "subdivisionDExcept12DA",
+        "subdivisionDA",
+        "contravenes",
+        "attempts",
+        "involved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "subdivisionDExcept12DA"
+              },
+              {
+                "var": "subdivisionDA"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "contravenes"
+              },
+              {
+                "var": "attempts"
+              },
+              {
+                "var": "involved"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection (1) specifies contravention, attempt or involvement for the covered provisions, subject to the Code and other requirements.",
+      "passage_ids": [
+        "12GB(1)"
+      ]
+    },
+    {
+      "id": "asic_12gb_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 2000,
+      "unit": "penalty_units",
+      "review_note": "Subsection (1) specifies 2,000 penalty units.",
+      "passage_ids": [
+        "12GB(1)"
+      ]
+    },
+    {
+      "id": "asic_12gb_special_offence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1AA",
+      "boolean_inputs": [
+        "contravenes12DMC"
+      ],
+      "formula": {
+        "var": "contravenes12DMC"
+      },
+      "review_note": "Subsection (1AA) specifies the contravention of section 12DMC. Subsection (1AB) makes that offence strict liability.",
+      "passage_ids": [
+        "12GB(1AA)"
+      ]
+    },
+    {
+      "id": "asic_12gb_special_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1AA",
+      "value": 60,
+      "unit": "penalty_units",
+      "review_note": "Subsection (1AA) specifies 60 penalty units.",
+      "passage_ids": [
+        "12GB(1AA)"
+      ]
+    },
+    {
+      "id": "asic_12gb_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1AB",
+      "boolean_inputs": [
+        "offenceUnder1AA"
+      ],
+      "formula": {
+        "var": "offenceUnder1AA"
+      },
+      "review_note": "Subsection (1AB) specifies strict liability for subsection (1AA).",
+      "passage_ids": [
+        "12GB(1AB)"
+      ]
+    },
+    {
+      "id": "asic_12gb_aiding",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "paragraph1c",
+        "aidingAbettingCounsellingProcuring",
+        "coveredProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "paragraph1c"
+          },
+          {
+            "var": "aidingAbettingCounsellingProcuring"
+          },
+          {
+            "var": "coveredProvision"
+          }
+        ]
+      },
+      "review_note": "The specified Code subsections 11.2(2)–(5) apply to the specified involvement limb in the same way as to Code 11.2(1).",
+      "passage_ids": [
+        "12GB(1A)"
+      ]
+    },
+    {
+      "id": "asic_12gb_conspiring",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1B",
+      "boolean_inputs": [
+        "paragraph1c",
+        "conspiring",
+        "coveredProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "paragraph1c"
+          },
+          {
+            "var": "conspiring"
+          },
+          {
+            "var": "coveredProvision"
+          }
+        ]
+      },
+      "review_note": "The specified Code subsections 11.5(2)–(5) apply to the specified involvement limb in the same way as to Code 11.5(1).",
+      "passage_ids": [
+        "12GB(1B)"
+      ]
+    },
+    {
+      "id": "asic_12gb_group",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "multipleSubsection1Convictions",
+        "sameProvision",
+        "similarNature",
+        "sameTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multipleSubsection1Convictions"
+          },
+          {
+            "var": "sameProvision"
+          },
+          {
+            "var": "similarNature"
+          },
+          {
+            "var": "sameTime"
+          }
+        ]
+      },
+      "review_note": "For two or more subsection (1) convictions for the same provision, the aggregate fine is capped at one applicable maximum where the Court finds like nature and time.",
+      "passage_ids": [
+        "12GB(2)"
+      ]
+    },
+    {
+      "id": "asic_12gb_group_special",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2A",
+      "boolean_inputs": [
+        "multipleSubsection1AAConvictions",
+        "similarNature",
+        "sameTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multipleSubsection1AAConvictions"
+          },
+          {
+            "var": "similarNature"
+          },
+          {
+            "var": "sameTime"
+          }
+        ]
+      },
+      "review_note": "For two or more subsection (1AA) convictions, the aggregate fine is capped at one applicable maximum where the Court finds like nature and time.",
+      "passage_ids": [
+        "12GB(2A)"
+      ]
+    },
+    {
+      "id": "asic_12gb_prior",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "currentConviction",
+        "coveredProvision",
+        "priorFine",
+        "sameProvision",
+        "similarNature",
+        "sameTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "currentConviction"
+          },
+          {
+            "var": "coveredProvision"
+          },
+          {
+            "var": "priorFine"
+          },
+          {
+            "var": "sameProvision"
+          },
+          {
+            "var": "similarNature"
+          },
+          {
+            "var": "sameTime"
+          }
+        ]
+      },
+      "review_note": "A matching prior fine limits the new fine to the excess, if any, of the applicable maximum over matching prior fines. Other fines do not prevent this rule.",
+      "passage_ids": [
+        "12GB(3)"
+      ]
+    },
+    {
+      "id": "asic_12gb_orders",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "proceedingsUnder12GB",
+        "contraveningSubdivisionDOrDA"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceedingsUnder12GB"
+          },
+          {
+            "var": "contraveningSubdivisionDOrDA"
+          }
+        ]
+      },
+      "review_note": "In the specified proceedings the Court may grant the specified injunction or make non-punitive or adverse publicity orders, subject to the referenced sections.",
+      "passage_ids": [
+        "12GB(4)"
+      ]
+    },
+    {
+      "id": "asic_12gb_code_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "offenceUnder1Or1AA",
+        "codeProvisionWithinListedScope"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offenceUnder1Or1AA"
+          },
+          {
+            "var": "codeProvisionWithinListedScope"
+          }
+        ]
+      },
+      "review_note": "Code sections 11.1–11.4 and 11.6 to the extent it applies to them do not apply in relation to these offences, subject to the specific adaptations in (1A) and (1B).",
+      "passage_ids": [
+        "12GB(5)"
+      ]
+    },
+    {
+      "id": "asic_12gb_prosecution_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": "6",
+      "value": 3,
+      "unit": "years",
+      "review_note": "A prosecution under subsection (1) or (1AA) may commence within three years after commission.",
+      "passage_ids": [
+        "12GB(6)"
+      ]
+    }
+  ]
+}

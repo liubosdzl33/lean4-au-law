@@ -1,0 +1,34 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GBC",
+  "provision_key": "v3:9c27615ecfb4b6384957d9eab51b8a4b9d3941dfeedbe06bdbf10abc3c7e814e",
+  "provision_sha256": "8ec23731883164b2c490cd52bd5ce6897b1407fa71a40d6df0c95fe9c8b4a4bb",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GBC": {
+      "start": 0,
+      "end": 161,
+      "sha256": "8ec23731883164b2c490cd52bd5ce6897b1407fa71a40d6df0c95fe9c8b4a4bb"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gbc_cap",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "penaltyAtMostApplicableMaximum"
+      ],
+      "formula": {
+        "var": "penaltyAtMostApplicableMaximum"
+      },
+      "review_note": "The cap is the pecuniary penalty applicable to the contravention of the civil penalty provision. The applicable amount must be established separately.",
+      "passage_ids": [
+        "12GBC"
+      ]
+    }
+  ]
+}

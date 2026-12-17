@@ -1,0 +1,134 @@
+{
+  "model_sha256": "4f59f200595bce97b5000c85b4526874b00fb39383b621ac516d9d885feae380",
+  "spec_sha256": {
+    "12GA": "563edbc5efc932addb5bd2b7745a3cf18397e896b211d0128797b4eff1531857",
+    "12GB": "04742e51362f5be130ce0a6bf45256e44fc920be606ac0cd4cec884df734e2d4",
+    "12GBA": "8e17eb4a19cf15d710c3d88cb3a8532f2d919a3ba854cca2582afde71f90edd8",
+    "12GBB": "4807d71f8cd16128aa282761ade347fb832b49145410f289171a5ce261edbde2",
+    "12GBC": "4ca72cb1eca11a17aea89db252a2f918709706b24fc5b2ad89fc043b80931ebe"
+  },
+  "draft_sha256": "dd731a7e01a99ffbec2022842f164626fb3a97f7e8c9ac3644375bca1ee5ea2a",
+  "checks": [
+    {
+      "scenario": "courtMeaning",
+      "assignments": 4
+    },
+    {
+      "scenario": "federalCourtMeaning",
+      "assignments": 4
+    },
+    {
+      "scenario": "judgmentMeaning",
+      "assignments": 4
+    },
+    {
+      "scenario": "codeExclusion",
+      "assignments": 4
+    },
+    {
+      "scenario": "conclusiveEvidence",
+      "assignments": 4
+    },
+    {
+      "scenario": "penaltyOrderAvailable",
+      "assignments": 4
+    },
+    {
+      "scenario": "otherOrdersAvailable",
+      "assignments": 4
+    },
+    {
+      "scenario": "declarationRequired",
+      "assignments": 8
+    },
+    {
+      "scenario": "general-offence",
+      "assignments": 32
+    },
+    {
+      "scenario": "specialOffenceScreen",
+      "assignments": 2
+    },
+    {
+      "scenario": "strictLiabilitySpecified",
+      "assignments": 2
+    },
+    {
+      "scenario": "codeAidingAdaptation",
+      "assignments": 8
+    },
+    {
+      "scenario": "codeConspiracyAdaptation",
+      "assignments": 8
+    },
+    {
+      "scenario": "civilProvision",
+      "assignments": 40
+    },
+    {
+      "scenario": "declarationComplete",
+      "assignments": 16
+    },
+    {
+      "scenario": "penalty-factors",
+      "assignments": 128
+    },
+    {
+      "scenario": "aggregate-cap",
+      "assignments": 64
+    },
+    {
+      "scenario": "prior-cap",
+      "assignments": 128
+    },
+    {
+      "scenario": "multiple-prior-fines",
+      "assignments": 1
+    },
+    {
+      "scenario": "maximum",
+      "assignments": 36
+    },
+    {
+      "scenario": "order-permitted",
+      "assignments": 64
+    },
+    {
+      "scenario": "application-scope",
+      "assignments": 8
+    },
+    {
+      "scenario": "time-limit",
+      "assignments": 12
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "12GA",
+      "note": "The draft omits judgment and the contrary-intention qualification."
+    },
+    {
+      "provision": "12GB",
+      "note": "The draft omits the 12DA exclusion, special Code adaptations, distinct grouping and prior-fine limits, orders and time limit."
+    },
+    {
+      "provision": "12GBA",
+      "note": "The draft omits the defined provision groups and limits on which matters are conclusive."
+    },
+    {
+      "provision": "12GBB",
+      "note": "The draft omits several mandatory considerations and the distinction between eligibility and discretion."
+    },
+    {
+      "provision": "12GBC",
+      "note": "The draft correctly identifies the relative cap. The amount requires a separate finding for the particular contravention."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3646,
+    "generated_tokens": 808,
+    "load_duration_ns": 660075852,
+    "total_duration_ns": 9498793523
+  },
+  "limits": "Court findings, applicable maxima, event ordering and calendar adjustments are supplied. Checks test encodings."
+}

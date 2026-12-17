@@ -5007,3 +5007,12 @@ before the limitation is applied. Protection removes invalidity only where
 the specified limitation is the sole ground. The buyer's established
 unfairness or unreasonableness excludes that protection. These results
 depend on the supplied findings.
+
+## ASIC enforcement
+
+The [enforcement model](../docs/ASIC_ENFORCEMENT.md) adds sections
+12GA–12GBC. The [interaction checks](rule_conflict_checks.json) show
+that the general and special offence screens can coincide on supplied
+facts. They also check the 12DA exclusion, the aggregate fine time
+condition and the pecuniary penalty ceiling. These screens do not
+determine guilt, double punishment or the appropriate penalty.

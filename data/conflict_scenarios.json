@@ -30301,6 +30301,187 @@
       },
       "expect": "disjoint",
       "interpretation": "The buyer establishing that reliance is not fair or reasonable removes the 12EC protection."
+    },
+    {
+      "id": "asic-12gb-general-special-overlap",
+      "variables": [
+        "d",
+        "da",
+        "contravenes",
+        "attempts",
+        "involved",
+        "dmc"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gb_offence_scope",
+          "inputs": {
+            "subdivisionDExcept12DA": {
+              "var": "d"
+            },
+            "subdivisionDA": {
+              "var": "da"
+            },
+            "contravenes": {
+              "var": "contravenes"
+            },
+            "attempts": {
+              "var": "attempts"
+            },
+            "involved": {
+              "var": "involved"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12gb_special_offence",
+          "inputs": {
+            "contravenes12DMC": {
+              "var": "dmc"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The general and 12DMC screens can coincide on supplied facts. This does not determine double punishment or guilt."
+    },
+    {
+      "id": "asic-12gb-excluded-12da",
+      "variables": [
+        "d",
+        "da",
+        "contravenes",
+        "attempts",
+        "involved",
+        "only12DA"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gb_offence_scope",
+          "inputs": {
+            "subdivisionDExcept12DA": {
+              "var": "d"
+            },
+            "subdivisionDA": {
+              "var": "da"
+            },
+            "contravenes": {
+              "var": "contravenes"
+            },
+            "attempts": {
+              "var": "attempts"
+            },
+            "involved": {
+              "var": "involved"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "only12DA"
+          },
+          {
+            "not": {
+              "var": "d"
+            }
+          },
+          {
+            "not": {
+              "var": "da"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 12DA alone does not activate the general offence screen."
+    },
+    {
+      "id": "asic-12gb-group-time",
+      "variables": [
+        "multiple",
+        "same",
+        "nature",
+        "time"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gb_group",
+          "inputs": {
+            "multipleSubsection1Convictions": {
+              "var": "multiple"
+            },
+            "sameProvision": {
+              "var": "same"
+            },
+            "similarNature": {
+              "var": "nature"
+            },
+            "sameTime": {
+              "var": "time"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "time"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The aggregate cap requires a Court finding of the same or approximately the same time."
+    },
+    {
+      "id": "asic-12gbb-cap",
+      "variables": [
+        "declaration",
+        "same",
+        "withinMaximum"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_12gbb_order",
+              "inputs": {
+                "declaration12GBA": {
+                  "var": "declaration"
+                },
+                "samePersonAndProvision": {
+                  "var": "same"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "asic_12gbc_cap",
+              "inputs": {
+                "penaltyAtMostApplicableMaximum": {
+                  "var": "withinMaximum"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "asic_12gbc_cap",
+            "inputs": {
+              "penaltyAtMostApplicableMaximum": {
+                "var": "withinMaximum"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An eligible pecuniary order must also respect the applicable maximum."
     }
   ]
 }

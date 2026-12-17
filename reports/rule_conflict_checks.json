@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "ad4866f5d10ef312b20266b1c8c954c16289cc6a411e4dd82f6cd008df25965d",
+  "scenarios_sha256": "50ed0d97e187fce2d1d58bb28798bb70942fae77c6dd9504f678d24cd0f9418f",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -18107,6 +18107,135 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "12EC",
           "sha256": "9e217afd2977aa8b18ebe4d704f452aa12215543e37cd9dff267ebddc943ce20"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gb-general-special-overlap",
+      "interpretation": "The general and 12DMC screens can coincide on supplied facts. This does not determine double punishment or guilt.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 42,
+      "barred": 32,
+      "overlap": 21,
+      "witnesses": [
+        {
+          "d": false,
+          "da": true,
+          "contravenes": false,
+          "attempts": false,
+          "involved": true,
+          "dmc": true
+        },
+        {
+          "d": false,
+          "da": true,
+          "contravenes": false,
+          "attempts": true,
+          "involved": false,
+          "dmc": true
+        },
+        {
+          "d": false,
+          "da": true,
+          "contravenes": false,
+          "attempts": true,
+          "involved": true,
+          "dmc": true
+        },
+        {
+          "d": false,
+          "da": true,
+          "contravenes": true,
+          "attempts": false,
+          "involved": false,
+          "dmc": true
+        },
+        {
+          "d": false,
+          "da": true,
+          "contravenes": true,
+          "attempts": false,
+          "involved": true,
+          "dmc": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gb_offence_scope",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GB",
+          "sha256": "01b17c221f9e6a8c1f2e8c3115ee7f8074a8dae3d1d6a79aca95a661ccc4d56b"
+        },
+        {
+          "id": "asic_12gb_special_offence",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GB",
+          "sha256": "d12f3b26eef68ac5379c0b6e3726bac33e6ad78183f661527f1060d6e5ef4601"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gb-excluded-12da",
+      "interpretation": "Section 12DA alone does not activate the general offence screen.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 42,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gb_offence_scope",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GB",
+          "sha256": "01b17c221f9e6a8c1f2e8c3115ee7f8074a8dae3d1d6a79aca95a661ccc4d56b"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gb-group-time",
+      "interpretation": "The aggregate cap requires a Court finding of the same or approximately the same time.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gb_group",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GB",
+          "sha256": "3e1f20f4a8e344b2610933d55cab0c23f63a44a1712e00bf1d36b47f5c561b6e"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gbb-cap",
+      "interpretation": "An eligible pecuniary order must also respect the applicable maximum.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gbb_order",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GBB",
+          "sha256": "c431184cde6f31d110b85866bc510ba397e0e004a5136bc0c21aed248b5e0a6b"
+        },
+        {
+          "id": "asic_12gbc_cap",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GBC",
+          "sha256": "9f8b81fbb44a7b503380403a45d24826cf0d570c7c4c26cca1b33ec3792e1d02"
         }
       ]
     }

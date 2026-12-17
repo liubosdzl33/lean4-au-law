@@ -1,0 +1,140 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GBB",
+  "provision_key": "v3:be2388c6ab587a0bbbd6456d45ef46fe63a62426a19b47561955611b29b1d3ec",
+  "provision_sha256": "fc166cc9df9c2289606dc9cd288a51a5a7d21591e94547deb99b2a382baf07f8",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GBB": {
+      "start": 0,
+      "end": 1361,
+      "sha256": "fc166cc9df9c2289606dc9cd288a51a5a7d21591e94547deb99b2a382baf07f8"
+    },
+    "12GBB(1)": {
+      "start": 53,
+      "end": 214,
+      "sha256": "9b2190c69cf000b4e2b659fe2bb8ed74ac9f969e65642f5e3be3c07efaf45800"
+    },
+    "12GBB(2)": {
+      "start": 215,
+      "end": 342,
+      "sha256": "c9c9622e5753c0c1e98fbb0c7f777bc121ef2f6f1ef55b0aec112a1058f65d4b"
+    },
+    "12GBB(3)": {
+      "start": 343,
+      "end": 621,
+      "sha256": "5dd68a3af82dc77725aa246af586508dbcf326fd0c578e42c7a3a882bf94c793"
+    },
+    "12GBB(4)": {
+      "start": 622,
+      "end": 716,
+      "sha256": "b6d443829cba57557c6016cf0100f21dd80b6c1cf82d9f17d7e0bb3494f76478"
+    },
+    "12GBB(5)": {
+      "start": 717,
+      "end": 1361,
+      "sha256": "bedd63450504e0630027b55125f0ba142b59729d2d227b03ff0946e2318155cd"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gbb_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "asicApplicant",
+        "allegedCivilContravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicApplicant"
+          },
+          {
+            "var": "allegedCivilContravention"
+          }
+        ]
+      },
+      "review_note": "ASIC may apply for an order to pay the Commonwealth a pecuniary penalty.",
+      "passage_ids": [
+        "12GBB(1)"
+      ]
+    },
+    {
+      "id": "asic_12gbb_application_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 6,
+      "unit": "years",
+      "review_note": "ASIC must apply within six years of the alleged contravention.",
+      "passage_ids": [
+        "12GBB(2)"
+      ]
+    },
+    {
+      "id": "asic_12gbb_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "declaration12GBA",
+        "samePersonAndProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "declaration12GBA"
+          },
+          {
+            "var": "samePersonAndProvision"
+          }
+        ]
+      },
+      "review_note": "After the matching declaration the Court may order an appropriate penalty up to the applicable maximum.",
+      "passage_ids": [
+        "12GBB(3)"
+      ]
+    },
+    {
+      "id": "asic_12gbb_factors",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "allRelevantMatters",
+        "natureAndExtent",
+        "lossOrDamage",
+        "circumstances",
+        "priorSimilarFindings",
+        "trusteeImpactIfApplicable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allRelevantMatters"
+          },
+          {
+            "var": "natureAndExtent"
+          },
+          {
+            "var": "lossOrDamage"
+          },
+          {
+            "var": "circumstances"
+          },
+          {
+            "var": "priorSimilarFindings"
+          },
+          {
+            "var": "trusteeImpactIfApplicable"
+          }
+        ]
+      },
+      "review_note": "The Court must consider all relevant matters including the listed matters, with beneficiary impact for a trustee of a registrable superannuation entity.",
+      "passage_ids": [
+        "12GBB(5)"
+      ]
+    }
+  ]
+}

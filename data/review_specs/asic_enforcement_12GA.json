@@ -1,0 +1,88 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GA",
+  "provision_key": "v3:77400832d8c239dcd4a4b6541fb8fea949f808c9e8fd8894d304e2beb395c365",
+  "provision_sha256": "f44963777437ccb90c087f936a59ec05dbdefdcfc6b2b932b85efe093f4b6400",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GA": {
+      "start": 0,
+      "end": 399,
+      "sha256": "f44963777437ccb90c087f936a59ec05dbdefdcfc6b2b932b85efe093f4b6400"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12ga_court",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noContraryIntention",
+        "courtHasJurisdiction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noContraryIntention"
+          },
+          {
+            "var": "courtHasJurisdiction"
+          }
+        ]
+      },
+      "review_note": "Unless a contrary intention appears, Court in relation to a matter means any court having jurisdiction in the matter.",
+      "passage_ids": [
+        "12GA"
+      ]
+    },
+    {
+      "id": "asic_12ga_federal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noContraryIntention",
+        "federalCourtOfAustralia"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noContraryIntention"
+          },
+          {
+            "var": "federalCourtOfAustralia"
+          }
+        ]
+      },
+      "review_note": "Federal Court means the Federal Court of Australia unless a contrary intention appears.",
+      "passage_ids": [
+        "12GA"
+      ]
+    },
+    {
+      "id": "asic_12ga_judgment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noContraryIntention",
+        "judgmentDecreeOrOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noContraryIntention"
+          },
+          {
+            "var": "judgmentDecreeOrOrder"
+          }
+        ]
+      },
+      "review_note": "Judgment includes a judgment, decree or order whether final or interlocutory, absent contrary intention.",
+      "passage_ids": [
+        "12GA"
+      ]
+    }
+  ]
+}

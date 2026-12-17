@@ -1738,6 +1738,501 @@ theorem asic_12ed_insurance_depends_on_providedOrToBeProvidedUnderInsurance :
 theorem asic_12ed_insurance_rejecting_assignment :
     asic_12ed_insurance false = false := rfl
 
+/- Reviewed on 2026-12-18. Unless a contrary intention appears, Court in relation to a matter means any court having jurisdiction in the matter.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GA Interpretation.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f44963777437ccb90c087f936a59ec05dbdefdcfc6b2b932b85efe093f4b6400. -/
+def asic_12ga_court (noContraryIntention courtHasJurisdiction : Bool) : Bool :=
+  (noContraryIntention && courtHasJurisdiction)
+theorem asic_12ga_court_satisfying_assignment :
+    asic_12ga_court true true = true := rfl
+theorem asic_12ga_court_depends_on_noContraryIntention :
+    (asic_12ga_court false true = false) ∧
+      asic_12ga_court true true = true := by constructor <;> rfl
+theorem asic_12ga_court_depends_on_courtHasJurisdiction :
+    (asic_12ga_court true false = false) ∧
+      asic_12ga_court true true = true := by constructor <;> rfl
+theorem asic_12ga_court_rejecting_assignment :
+    asic_12ga_court false false = false := rfl
+
+/- Reviewed on 2026-12-18. Federal Court means the Federal Court of Australia unless a contrary intention appears.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GA Interpretation.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f44963777437ccb90c087f936a59ec05dbdefdcfc6b2b932b85efe093f4b6400. -/
+def asic_12ga_federal (noContraryIntention federalCourtOfAustralia : Bool) : Bool :=
+  (noContraryIntention && federalCourtOfAustralia)
+theorem asic_12ga_federal_satisfying_assignment :
+    asic_12ga_federal true true = true := rfl
+theorem asic_12ga_federal_depends_on_noContraryIntention :
+    (asic_12ga_federal false true = false) ∧
+      asic_12ga_federal true true = true := by constructor <;> rfl
+theorem asic_12ga_federal_depends_on_federalCourtOfAustralia :
+    (asic_12ga_federal true false = false) ∧
+      asic_12ga_federal true true = true := by constructor <;> rfl
+theorem asic_12ga_federal_rejecting_assignment :
+    asic_12ga_federal false false = false := rfl
+
+/- Reviewed on 2026-12-18. Judgment includes a judgment, decree or order whether final or interlocutory, absent contrary intention.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GA Interpretation.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f44963777437ccb90c087f936a59ec05dbdefdcfc6b2b932b85efe093f4b6400. -/
+def asic_12ga_judgment (noContraryIntention judgmentDecreeOrOrder : Bool) : Bool :=
+  (noContraryIntention && judgmentDecreeOrOrder)
+theorem asic_12ga_judgment_satisfying_assignment :
+    asic_12ga_judgment true true = true := rfl
+theorem asic_12ga_judgment_depends_on_noContraryIntention :
+    (asic_12ga_judgment false true = false) ∧
+      asic_12ga_judgment true true = true := by constructor <;> rfl
+theorem asic_12ga_judgment_depends_on_judgmentDecreeOrOrder :
+    (asic_12ga_judgment true false = false) ∧
+      asic_12ga_judgment true true = true := by constructor <;> rfl
+theorem asic_12ga_judgment_rejecting_assignment :
+    asic_12ga_judgment false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) specifies contravention, attempt or involvement for the covered provisions, subject to the Code and other requirements.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GB Offences against Subdivision D or DA / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff182304b143765b809e17aef238c559998810907153555884c680ed85a00158. -/
+def asic_12gb_offence_scope (subdivisionDExcept12DA subdivisionDA contravenes attempts involved : Bool) : Bool :=
+  ((subdivisionDExcept12DA || subdivisionDA) && (contravenes || attempts || involved))
+theorem asic_12gb_offence_scope_satisfying_assignment :
+    asic_12gb_offence_scope false true false false true = true := rfl
+theorem asic_12gb_offence_scope_depends_on_subdivisionDExcept12DA :
+    (asic_12gb_offence_scope false false false false true = false) ∧
+      asic_12gb_offence_scope true false false false true = true := by constructor <;> rfl
+theorem asic_12gb_offence_scope_depends_on_subdivisionDA :
+    (asic_12gb_offence_scope false false false false true = false) ∧
+      asic_12gb_offence_scope false true false false true = true := by constructor <;> rfl
+theorem asic_12gb_offence_scope_depends_on_contravenes :
+    (asic_12gb_offence_scope false true false false false = false) ∧
+      asic_12gb_offence_scope false true true false false = true := by constructor <;> rfl
+theorem asic_12gb_offence_scope_depends_on_attempts :
+    (asic_12gb_offence_scope false true false false false = false) ∧
+      asic_12gb_offence_scope false true false true false = true := by constructor <;> rfl
+theorem asic_12gb_offence_scope_depends_on_involved :
+    (asic_12gb_offence_scope false true false false false = false) ∧
+      asic_12gb_offence_scope false true false false true = true := by constructor <;> rfl
+theorem asic_12gb_offence_scope_rejecting_assignment :
+    asic_12gb_offence_scope false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) specifies 2,000 penalty units.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GB Offences against Subdivision D or DA / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff182304b143765b809e17aef238c559998810907153555884c680ed85a00158. -/
+/-- The source amount is expressed in penalty_units. -/
+def asic_12gb_penalty_units : Nat := 2000
+theorem asic_12gb_penalty_units_equals_2000 : asic_12gb_penalty_units = 2000 := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1AA) specifies the contravention of section 12DMC. Subsection (1AB) makes that offence strict liability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GB Offences against Subdivision D or DA / subsection (1AA).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff182304b143765b809e17aef238c559998810907153555884c680ed85a00158. -/
+def asic_12gb_special_offence (contravenes12DMC : Bool) : Bool :=
+  contravenes12DMC
+theorem asic_12gb_special_offence_satisfying_assignment :
+    asic_12gb_special_offence true = true := rfl
+theorem asic_12gb_special_offence_depends_on_contravenes12DMC :
+    (asic_12gb_special_offence false = false) ∧
+      asic_12gb_special_offence true = true := by constructor <;> rfl
+theorem asic_12gb_special_offence_rejecting_assignment :
+    asic_12gb_special_offence false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1AA) specifies 60 penalty units.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GB Offences against Subdivision D or DA / subsection (1AA).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff182304b143765b809e17aef238c559998810907153555884c680ed85a00158. -/
+/-- The source amount is expressed in penalty_units. -/
+def asic_12gb_special_penalty_units : Nat := 60
+theorem asic_12gb_special_penalty_units_equals_60 : asic_12gb_special_penalty_units = 60 := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1AB) specifies strict liability for subsection (1AA).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GB Offences against Subdivision D or DA / subsection (1AB).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff182304b143765b809e17aef238c559998810907153555884c680ed85a00158. -/
+def asic_12gb_strict (offenceUnder1AA : Bool) : Bool :=
+  offenceUnder1AA
+theorem asic_12gb_strict_satisfying_assignment :
+    asic_12gb_strict true = true := rfl
+theorem asic_12gb_strict_depends_on_offenceUnder1AA :
+    (asic_12gb_strict false = false) ∧
+      asic_12gb_strict true = true := by constructor <;> rfl
+theorem asic_12gb_strict_rejecting_assignment :
+    asic_12gb_strict false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified Code subsections 11.2(2)–(5) apply to the specified involvement limb in the same way as to Code 11.2(1).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GB Offences against Subdivision D or DA / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff182304b143765b809e17aef238c559998810907153555884c680ed85a00158. -/
+def asic_12gb_aiding (paragraph1c aidingAbettingCounsellingProcuring coveredProvision : Bool) : Bool :=
+  (paragraph1c && aidingAbettingCounsellingProcuring && coveredProvision)
+theorem asic_12gb_aiding_satisfying_assignment :
+    asic_12gb_aiding true true true = true := rfl
+theorem asic_12gb_aiding_depends_on_paragraph1c :
+    (asic_12gb_aiding false true true = false) ∧
+      asic_12gb_aiding true true true = true := by constructor <;> rfl
+theorem asic_12gb_aiding_depends_on_aidingAbettingCounsellingProcuring :
+    (asic_12gb_aiding true false true = false) ∧
+      asic_12gb_aiding true true true = true := by constructor <;> rfl
+theorem asic_12gb_aiding_depends_on_coveredProvision :
+    (asic_12gb_aiding true true false = false) ∧
+      asic_12gb_aiding true true true = true := by constructor <;> rfl
+theorem asic_12gb_aiding_rejecting_assignment :
+    asic_12gb_aiding false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified Code subsections 11.5(2)–(5) apply to the specified involvement limb in the same way as to Code 11.5(1).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GB Offences against Subdivision D or DA / subsection (1B).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff182304b143765b809e17aef238c559998810907153555884c680ed85a00158. -/
+def asic_12gb_conspiring (paragraph1c conspiring coveredProvision : Bool) : Bool :=
+  (paragraph1c && conspiring && coveredProvision)
+theorem asic_12gb_conspiring_satisfying_assignment :
+    asic_12gb_conspiring true true true = true := rfl
+theorem asic_12gb_conspiring_depends_on_paragraph1c :
+    (asic_12gb_conspiring false true true = false) ∧
+      asic_12gb_conspiring true true true = true := by constructor <;> rfl
+theorem asic_12gb_conspiring_depends_on_conspiring :
+    (asic_12gb_conspiring true false true = false) ∧
+      asic_12gb_conspiring true true true = true := by constructor <;> rfl
+theorem asic_12gb_conspiring_depends_on_coveredProvision :
+    (asic_12gb_conspiring true true false = false) ∧
+      asic_12gb_conspiring true true true = true := by constructor <;> rfl
+theorem asic_12gb_conspiring_rejecting_assignment :
+    asic_12gb_conspiring false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For two or more subsection (1) convictions for the same provision, the aggregate fine is capped at one applicable maximum where the Court finds like nature and time.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GB Offences against Subdivision D or DA / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff182304b143765b809e17aef238c559998810907153555884c680ed85a00158. -/
+def asic_12gb_group (multipleSubsection1Convictions sameProvision similarNature sameTime : Bool) : Bool :=
+  (multipleSubsection1Convictions && sameProvision && similarNature && sameTime)
+theorem asic_12gb_group_satisfying_assignment :
+    asic_12gb_group true true true true = true := rfl
+theorem asic_12gb_group_depends_on_multipleSubsection1Convictions :
+    (asic_12gb_group false true true true = false) ∧
+      asic_12gb_group true true true true = true := by constructor <;> rfl
+theorem asic_12gb_group_depends_on_sameProvision :
+    (asic_12gb_group true false true true = false) ∧
+      asic_12gb_group true true true true = true := by constructor <;> rfl
+theorem asic_12gb_group_depends_on_similarNature :
+    (asic_12gb_group true true false true = false) ∧
+      asic_12gb_group true true true true = true := by constructor <;> rfl
+theorem asic_12gb_group_depends_on_sameTime :
+    (asic_12gb_group true true true false = false) ∧
+      asic_12gb_group true true true true = true := by constructor <;> rfl
+theorem asic_12gb_group_rejecting_assignment :
+    asic_12gb_group false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For two or more subsection (1AA) convictions, the aggregate fine is capped at one applicable maximum where the Court finds like nature and time.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GB Offences against Subdivision D or DA / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff182304b143765b809e17aef238c559998810907153555884c680ed85a00158. -/
+def asic_12gb_group_special (multipleSubsection1AAConvictions similarNature sameTime : Bool) : Bool :=
+  (multipleSubsection1AAConvictions && similarNature && sameTime)
+theorem asic_12gb_group_special_satisfying_assignment :
+    asic_12gb_group_special true true true = true := rfl
+theorem asic_12gb_group_special_depends_on_multipleSubsection1AAConvictions :
+    (asic_12gb_group_special false true true = false) ∧
+      asic_12gb_group_special true true true = true := by constructor <;> rfl
+theorem asic_12gb_group_special_depends_on_similarNature :
+    (asic_12gb_group_special true false true = false) ∧
+      asic_12gb_group_special true true true = true := by constructor <;> rfl
+theorem asic_12gb_group_special_depends_on_sameTime :
+    (asic_12gb_group_special true true false = false) ∧
+      asic_12gb_group_special true true true = true := by constructor <;> rfl
+theorem asic_12gb_group_special_rejecting_assignment :
+    asic_12gb_group_special false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A matching prior fine limits the new fine to the excess, if any, of the applicable maximum over matching prior fines. Other fines do not prevent this rule.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GB Offences against Subdivision D or DA / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff182304b143765b809e17aef238c559998810907153555884c680ed85a00158. -/
+def asic_12gb_prior (currentConviction coveredProvision priorFine sameProvision similarNature sameTime : Bool) : Bool :=
+  (currentConviction && coveredProvision && priorFine && sameProvision && similarNature && sameTime)
+theorem asic_12gb_prior_satisfying_assignment :
+    asic_12gb_prior true true true true true true = true := rfl
+theorem asic_12gb_prior_depends_on_currentConviction :
+    (asic_12gb_prior false true true true true true = false) ∧
+      asic_12gb_prior true true true true true true = true := by constructor <;> rfl
+theorem asic_12gb_prior_depends_on_coveredProvision :
+    (asic_12gb_prior true false true true true true = false) ∧
+      asic_12gb_prior true true true true true true = true := by constructor <;> rfl
+theorem asic_12gb_prior_depends_on_priorFine :
+    (asic_12gb_prior true true false true true true = false) ∧
+      asic_12gb_prior true true true true true true = true := by constructor <;> rfl
+theorem asic_12gb_prior_depends_on_sameProvision :
+    (asic_12gb_prior true true true false true true = false) ∧
+      asic_12gb_prior true true true true true true = true := by constructor <;> rfl
+theorem asic_12gb_prior_depends_on_similarNature :
+    (asic_12gb_prior true true true true false true = false) ∧
+      asic_12gb_prior true true true true true true = true := by constructor <;> rfl
+theorem asic_12gb_prior_depends_on_sameTime :
+    (asic_12gb_prior true true true true true false = false) ∧
+      asic_12gb_prior true true true true true true = true := by constructor <;> rfl
+theorem asic_12gb_prior_rejecting_assignment :
+    asic_12gb_prior false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. In the specified proceedings the Court may grant the specified injunction or make non-punitive or adverse publicity orders, subject to the referenced sections.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GB Offences against Subdivision D or DA / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff182304b143765b809e17aef238c559998810907153555884c680ed85a00158. -/
+def asic_12gb_orders (proceedingsUnder12GB contraveningSubdivisionDOrDA : Bool) : Bool :=
+  (proceedingsUnder12GB && contraveningSubdivisionDOrDA)
+theorem asic_12gb_orders_satisfying_assignment :
+    asic_12gb_orders true true = true := rfl
+theorem asic_12gb_orders_depends_on_proceedingsUnder12GB :
+    (asic_12gb_orders false true = false) ∧
+      asic_12gb_orders true true = true := by constructor <;> rfl
+theorem asic_12gb_orders_depends_on_contraveningSubdivisionDOrDA :
+    (asic_12gb_orders true false = false) ∧
+      asic_12gb_orders true true = true := by constructor <;> rfl
+theorem asic_12gb_orders_rejecting_assignment :
+    asic_12gb_orders false false = false := rfl
+
+/- Reviewed on 2026-12-18. Code sections 11.1–11.4 and 11.6 to the extent it applies to them do not apply in relation to these offences, subject to the specific adaptations in (1A) and (1B).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GB Offences against Subdivision D or DA / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff182304b143765b809e17aef238c559998810907153555884c680ed85a00158. -/
+def asic_12gb_code_exclusion (offenceUnder1Or1AA codeProvisionWithinListedScope : Bool) : Bool :=
+  (offenceUnder1Or1AA && codeProvisionWithinListedScope)
+theorem asic_12gb_code_exclusion_satisfying_assignment :
+    asic_12gb_code_exclusion true true = true := rfl
+theorem asic_12gb_code_exclusion_depends_on_offenceUnder1Or1AA :
+    (asic_12gb_code_exclusion false true = false) ∧
+      asic_12gb_code_exclusion true true = true := by constructor <;> rfl
+theorem asic_12gb_code_exclusion_depends_on_codeProvisionWithinListedScope :
+    (asic_12gb_code_exclusion true false = false) ∧
+      asic_12gb_code_exclusion true true = true := by constructor <;> rfl
+theorem asic_12gb_code_exclusion_rejecting_assignment :
+    asic_12gb_code_exclusion false false = false := rfl
+
+/- Reviewed on 2026-12-18. A prosecution under subsection (1) or (1AA) may commence within three years after commission.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GB Offences against Subdivision D or DA / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff182304b143765b809e17aef238c559998810907153555884c680ed85a00158. -/
+/-- The source amount is expressed in years. -/
+def asic_12gb_prosecution_years : Nat := 3
+theorem asic_12gb_prosecution_years_equals_3 : asic_12gb_prosecution_years = 3 := rfl
+
+/- Reviewed on 2026-12-18. ASIC may apply to a Court for a declaration of contravention of a civil penalty provision.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GBA Declaration of contravention of civil penalty provision / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c85831fcc70cf7dce31c9d4bb41a2ef56c4700c955db2ab7c2f121267a0a85fa. -/
+def asic_12gba_application (asicApplicant civilPenaltyProvision : Bool) : Bool :=
+  (asicApplicant && civilPenaltyProvision)
+theorem asic_12gba_application_satisfying_assignment :
+    asic_12gba_application true true = true := rfl
+theorem asic_12gba_application_depends_on_asicApplicant :
+    (asic_12gba_application false true = false) ∧
+      asic_12gba_application true true = true := by constructor <;> rfl
+theorem asic_12gba_application_depends_on_civilPenaltyProvision :
+    (asic_12gba_application true false = false) ∧
+      asic_12gba_application true true = true := by constructor <;> rfl
+theorem asic_12gba_application_rejecting_assignment :
+    asic_12gba_application false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC must apply within six years of the alleged contravention.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GBA Declaration of contravention of civil penalty provision / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c85831fcc70cf7dce31c9d4bb41a2ef56c4700c955db2ab7c2f121267a0a85fa. -/
+/-- The source amount is expressed in years. -/
+def asic_12gba_application_years : Nat := 6
+theorem asic_12gba_application_years_equals_6 : asic_12gba_application_years = 6 := rfl
+
+/- Reviewed on 2026-12-18. The Court must make the declaration if satisfied of the contravention, in the context of a proper application.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GBA Declaration of contravention of civil penalty provision / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c85831fcc70cf7dce31c9d4bb41a2ef56c4700c955db2ab7c2f121267a0a85fa. -/
+def asic_12gba_declaration (civilPenaltyProvision courtSatisfiedPersonContravened : Bool) : Bool :=
+  (civilPenaltyProvision && courtSatisfiedPersonContravened)
+theorem asic_12gba_declaration_satisfying_assignment :
+    asic_12gba_declaration true true = true := rfl
+theorem asic_12gba_declaration_depends_on_civilPenaltyProvision :
+    (asic_12gba_declaration false true = false) ∧
+      asic_12gba_declaration true true = true := by constructor <;> rfl
+theorem asic_12gba_declaration_depends_on_courtSatisfiedPersonContravened :
+    (asic_12gba_declaration true false = false) ∧
+      asic_12gba_declaration true true = true := by constructor <;> rfl
+theorem asic_12gba_declaration_rejecting_assignment :
+    asic_12gba_declaration false false = false := rfl
+
+/- Reviewed on 2026-12-18. The declaration must specify the Court, provision, person and conduct.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GBA Declaration of contravention of civil penalty provision / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c85831fcc70cf7dce31c9d4bb41a2ef56c4700c955db2ab7c2f121267a0a85fa. -/
+def asic_12gba_contents (court provision person conduct : Bool) : Bool :=
+  (court && provision && person && conduct)
+theorem asic_12gba_contents_satisfying_assignment :
+    asic_12gba_contents true true true true = true := rfl
+theorem asic_12gba_contents_depends_on_court :
+    (asic_12gba_contents false true true true = false) ∧
+      asic_12gba_contents true true true true = true := by constructor <;> rfl
+theorem asic_12gba_contents_depends_on_provision :
+    (asic_12gba_contents true false true true = false) ∧
+      asic_12gba_contents true true true true = true := by constructor <;> rfl
+theorem asic_12gba_contents_depends_on_person :
+    (asic_12gba_contents true true false true = false) ∧
+      asic_12gba_contents true true true true = true := by constructor <;> rfl
+theorem asic_12gba_contents_depends_on_conduct :
+    (asic_12gba_contents true true true false = false) ∧
+      asic_12gba_contents true true true true = true := by constructor <;> rfl
+theorem asic_12gba_contents_rejecting_assignment :
+    asic_12gba_contents false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The declaration is conclusive evidence of the matters in subsection (4).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GBA Declaration of contravention of civil penalty provision / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c85831fcc70cf7dce31c9d4bb41a2ef56c4700c955db2ab7c2f121267a0a85fa. -/
+def asic_12gba_evidence (validDeclaration matterSpecifiedInSubsection4 : Bool) : Bool :=
+  (validDeclaration && matterSpecifiedInSubsection4)
+theorem asic_12gba_evidence_satisfying_assignment :
+    asic_12gba_evidence true true = true := rfl
+theorem asic_12gba_evidence_depends_on_validDeclaration :
+    (asic_12gba_evidence false true = false) ∧
+      asic_12gba_evidence true true = true := by constructor <;> rfl
+theorem asic_12gba_evidence_depends_on_matterSpecifiedInSubsection4 :
+    (asic_12gba_evidence true false = false) ∧
+      asic_12gba_evidence true true = true := by constructor <;> rfl
+theorem asic_12gba_evidence_rejecting_assignment :
+    asic_12gba_evidence false false = false := rfl
+
+/- Reviewed on 2026-12-18. The listed subdivisions define civil penalty provisions, excluding section 12DA from Subdivision D.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GBA Declaration of contravention of civil penalty provision / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c85831fcc70cf7dce31c9d4bb41a2ef56c4700c955db2ab7c2f121267a0a85fa. -/
+def asic_12gba_civil (subdivisionBA subdivisionC subdivisionDExcept12DA subdivisionDA subdivisionGC : Bool) : Bool :=
+  (subdivisionBA || subdivisionC || subdivisionDExcept12DA || subdivisionDA || subdivisionGC)
+theorem asic_12gba_civil_satisfying_assignment :
+    asic_12gba_civil false false false false true = true := rfl
+theorem asic_12gba_civil_depends_on_subdivisionBA :
+    (asic_12gba_civil false false false false false = false) ∧
+      asic_12gba_civil true false false false false = true := by constructor <;> rfl
+theorem asic_12gba_civil_depends_on_subdivisionC :
+    (asic_12gba_civil false false false false false = false) ∧
+      asic_12gba_civil false true false false false = true := by constructor <;> rfl
+theorem asic_12gba_civil_depends_on_subdivisionDExcept12DA :
+    (asic_12gba_civil false false false false false = false) ∧
+      asic_12gba_civil false false true false false = true := by constructor <;> rfl
+theorem asic_12gba_civil_depends_on_subdivisionDA :
+    (asic_12gba_civil false false false false false = false) ∧
+      asic_12gba_civil false false false true false = true := by constructor <;> rfl
+theorem asic_12gba_civil_depends_on_subdivisionGC :
+    (asic_12gba_civil false false false false false = false) ∧
+      asic_12gba_civil false false false false true = true := by constructor <;> rfl
+theorem asic_12gba_civil_rejecting_assignment :
+    asic_12gba_civil false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may apply for an order to pay the Commonwealth a pecuniary penalty.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GBB Pecuniary penalty orders / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: fc166cc9df9c2289606dc9cd288a51a5a7d21591e94547deb99b2a382baf07f8. -/
+def asic_12gbb_application (asicApplicant allegedCivilContravention : Bool) : Bool :=
+  (asicApplicant && allegedCivilContravention)
+theorem asic_12gbb_application_satisfying_assignment :
+    asic_12gbb_application true true = true := rfl
+theorem asic_12gbb_application_depends_on_asicApplicant :
+    (asic_12gbb_application false true = false) ∧
+      asic_12gbb_application true true = true := by constructor <;> rfl
+theorem asic_12gbb_application_depends_on_allegedCivilContravention :
+    (asic_12gbb_application true false = false) ∧
+      asic_12gbb_application true true = true := by constructor <;> rfl
+theorem asic_12gbb_application_rejecting_assignment :
+    asic_12gbb_application false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC must apply within six years of the alleged contravention.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GBB Pecuniary penalty orders / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: fc166cc9df9c2289606dc9cd288a51a5a7d21591e94547deb99b2a382baf07f8. -/
+/-- The source amount is expressed in years. -/
+def asic_12gbb_application_years : Nat := 6
+theorem asic_12gbb_application_years_equals_6 : asic_12gbb_application_years = 6 := rfl
+
+/- Reviewed on 2026-12-18. After the matching declaration the Court may order an appropriate penalty up to the applicable maximum.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GBB Pecuniary penalty orders / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: fc166cc9df9c2289606dc9cd288a51a5a7d21591e94547deb99b2a382baf07f8. -/
+def asic_12gbb_order (declaration12GBA samePersonAndProvision : Bool) : Bool :=
+  (declaration12GBA && samePersonAndProvision)
+theorem asic_12gbb_order_satisfying_assignment :
+    asic_12gbb_order true true = true := rfl
+theorem asic_12gbb_order_depends_on_declaration12GBA :
+    (asic_12gbb_order false true = false) ∧
+      asic_12gbb_order true true = true := by constructor <;> rfl
+theorem asic_12gbb_order_depends_on_samePersonAndProvision :
+    (asic_12gbb_order true false = false) ∧
+      asic_12gbb_order true true = true := by constructor <;> rfl
+theorem asic_12gbb_order_rejecting_assignment :
+    asic_12gbb_order false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Court must consider all relevant matters including the listed matters, with beneficiary impact for a trustee of a registrable superannuation entity.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GBB Pecuniary penalty orders / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: fc166cc9df9c2289606dc9cd288a51a5a7d21591e94547deb99b2a382baf07f8. -/
+def asic_12gbb_factors (allRelevantMatters natureAndExtent lossOrDamage circumstances priorSimilarFindings trusteeImpactIfApplicable : Bool) : Bool :=
+  (allRelevantMatters && natureAndExtent && lossOrDamage && circumstances && priorSimilarFindings && trusteeImpactIfApplicable)
+theorem asic_12gbb_factors_satisfying_assignment :
+    asic_12gbb_factors true true true true true true = true := rfl
+theorem asic_12gbb_factors_depends_on_allRelevantMatters :
+    (asic_12gbb_factors false true true true true true = false) ∧
+      asic_12gbb_factors true true true true true true = true := by constructor <;> rfl
+theorem asic_12gbb_factors_depends_on_natureAndExtent :
+    (asic_12gbb_factors true false true true true true = false) ∧
+      asic_12gbb_factors true true true true true true = true := by constructor <;> rfl
+theorem asic_12gbb_factors_depends_on_lossOrDamage :
+    (asic_12gbb_factors true true false true true true = false) ∧
+      asic_12gbb_factors true true true true true true = true := by constructor <;> rfl
+theorem asic_12gbb_factors_depends_on_circumstances :
+    (asic_12gbb_factors true true true false true true = false) ∧
+      asic_12gbb_factors true true true true true true = true := by constructor <;> rfl
+theorem asic_12gbb_factors_depends_on_priorSimilarFindings :
+    (asic_12gbb_factors true true true true false true = false) ∧
+      asic_12gbb_factors true true true true true true = true := by constructor <;> rfl
+theorem asic_12gbb_factors_depends_on_trusteeImpactIfApplicable :
+    (asic_12gbb_factors true true true true true false = false) ∧
+      asic_12gbb_factors true true true true true true = true := by constructor <;> rfl
+theorem asic_12gbb_factors_rejecting_assignment :
+    asic_12gbb_factors false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The cap is the pecuniary penalty applicable to the contravention of the civil penalty provision. The applicable amount must be established separately.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GBC Maximum pecuniary penalty.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 8ec23731883164b2c490cd52bd5ce6897b1407fa71a40d6df0c95fe9c8b4a4bb. -/
+def asic_12gbc_cap (penaltyAtMostApplicableMaximum : Bool) : Bool :=
+  penaltyAtMostApplicableMaximum
+theorem asic_12gbc_cap_satisfying_assignment :
+    asic_12gbc_cap true = true := rfl
+theorem asic_12gbc_cap_depends_on_penaltyAtMostApplicableMaximum :
+    (asic_12gbc_cap false = false) ∧
+      asic_12gbc_cap true = true := by constructor <;> rfl
+theorem asic_12gbc_cap_rejecting_assignment :
+    asic_12gbc_cap false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -2685,5 +3180,269 @@ theorem asic_12ed_insurance_input_assignments_are_distinct : (booleanAssignments
 theorem asic_12ed_insurance_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem asic_12ed_insurance_truth_table_true_count : booleanTrueCount asic_12ed_insurance_truth_table = 1 := by decide
 theorem asic_12ed_insurance_truth_table_false_count : booleanFalseCount asic_12ed_insurance_truth_table = 1 := by decide
+
+def asic_12ga_court_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noContraryIntention, courtHasJurisdiction] =>
+        asic_12ga_court noContraryIntention courtHasJurisdiction
+    | _ => false)
+theorem asic_12ga_court_truth_table_row_count : asic_12ga_court_truth_table.length = 4 := by simp [asic_12ga_court_truth_table, booleanAssignments_length]
+theorem asic_12ga_court_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12ga_court_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12ga_court_truth_table_true_count : booleanTrueCount asic_12ga_court_truth_table = 1 := by decide
+theorem asic_12ga_court_truth_table_false_count : booleanFalseCount asic_12ga_court_truth_table = 3 := by decide
+
+def asic_12ga_federal_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noContraryIntention, federalCourtOfAustralia] =>
+        asic_12ga_federal noContraryIntention federalCourtOfAustralia
+    | _ => false)
+theorem asic_12ga_federal_truth_table_row_count : asic_12ga_federal_truth_table.length = 4 := by simp [asic_12ga_federal_truth_table, booleanAssignments_length]
+theorem asic_12ga_federal_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12ga_federal_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12ga_federal_truth_table_true_count : booleanTrueCount asic_12ga_federal_truth_table = 1 := by decide
+theorem asic_12ga_federal_truth_table_false_count : booleanFalseCount asic_12ga_federal_truth_table = 3 := by decide
+
+def asic_12ga_judgment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [noContraryIntention, judgmentDecreeOrOrder] =>
+        asic_12ga_judgment noContraryIntention judgmentDecreeOrOrder
+    | _ => false)
+theorem asic_12ga_judgment_truth_table_row_count : asic_12ga_judgment_truth_table.length = 4 := by simp [asic_12ga_judgment_truth_table, booleanAssignments_length]
+theorem asic_12ga_judgment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12ga_judgment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12ga_judgment_truth_table_true_count : booleanTrueCount asic_12ga_judgment_truth_table = 1 := by decide
+theorem asic_12ga_judgment_truth_table_false_count : booleanFalseCount asic_12ga_judgment_truth_table = 3 := by decide
+
+def asic_12gb_offence_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [subdivisionDExcept12DA, subdivisionDA, contravenes, attempts, involved] =>
+        asic_12gb_offence_scope subdivisionDExcept12DA subdivisionDA contravenes attempts involved
+    | _ => false)
+theorem asic_12gb_offence_scope_truth_table_row_count : asic_12gb_offence_scope_truth_table.length = 32 := by simp [asic_12gb_offence_scope_truth_table, booleanAssignments_length]
+theorem asic_12gb_offence_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_12gb_offence_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_12gb_offence_scope_truth_table_true_count : booleanTrueCount asic_12gb_offence_scope_truth_table = 21 := by decide
+theorem asic_12gb_offence_scope_truth_table_false_count : booleanFalseCount asic_12gb_offence_scope_truth_table = 11 := by decide
+
+def asic_12gb_special_offence_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [contravenes12DMC] =>
+        asic_12gb_special_offence contravenes12DMC
+    | _ => false)
+theorem asic_12gb_special_offence_truth_table_row_count : asic_12gb_special_offence_truth_table.length = 2 := by simp [asic_12gb_special_offence_truth_table, booleanAssignments_length]
+theorem asic_12gb_special_offence_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gb_special_offence_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gb_special_offence_truth_table_true_count : booleanTrueCount asic_12gb_special_offence_truth_table = 1 := by decide
+theorem asic_12gb_special_offence_truth_table_false_count : booleanFalseCount asic_12gb_special_offence_truth_table = 1 := by decide
+
+def asic_12gb_strict_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceUnder1AA] =>
+        asic_12gb_strict offenceUnder1AA
+    | _ => false)
+theorem asic_12gb_strict_truth_table_row_count : asic_12gb_strict_truth_table.length = 2 := by simp [asic_12gb_strict_truth_table, booleanAssignments_length]
+theorem asic_12gb_strict_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gb_strict_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gb_strict_truth_table_true_count : booleanTrueCount asic_12gb_strict_truth_table = 1 := by decide
+theorem asic_12gb_strict_truth_table_false_count : booleanFalseCount asic_12gb_strict_truth_table = 1 := by decide
+
+def asic_12gb_aiding_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [paragraph1c, aidingAbettingCounsellingProcuring, coveredProvision] =>
+        asic_12gb_aiding paragraph1c aidingAbettingCounsellingProcuring coveredProvision
+    | _ => false)
+theorem asic_12gb_aiding_truth_table_row_count : asic_12gb_aiding_truth_table.length = 8 := by simp [asic_12gb_aiding_truth_table, booleanAssignments_length]
+theorem asic_12gb_aiding_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gb_aiding_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gb_aiding_truth_table_true_count : booleanTrueCount asic_12gb_aiding_truth_table = 1 := by decide
+theorem asic_12gb_aiding_truth_table_false_count : booleanFalseCount asic_12gb_aiding_truth_table = 7 := by decide
+
+def asic_12gb_conspiring_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [paragraph1c, conspiring, coveredProvision] =>
+        asic_12gb_conspiring paragraph1c conspiring coveredProvision
+    | _ => false)
+theorem asic_12gb_conspiring_truth_table_row_count : asic_12gb_conspiring_truth_table.length = 8 := by simp [asic_12gb_conspiring_truth_table, booleanAssignments_length]
+theorem asic_12gb_conspiring_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gb_conspiring_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gb_conspiring_truth_table_true_count : booleanTrueCount asic_12gb_conspiring_truth_table = 1 := by decide
+theorem asic_12gb_conspiring_truth_table_false_count : booleanFalseCount asic_12gb_conspiring_truth_table = 7 := by decide
+
+def asic_12gb_group_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [multipleSubsection1Convictions, sameProvision, similarNature, sameTime] =>
+        asic_12gb_group multipleSubsection1Convictions sameProvision similarNature sameTime
+    | _ => false)
+theorem asic_12gb_group_truth_table_row_count : asic_12gb_group_truth_table.length = 16 := by simp [asic_12gb_group_truth_table, booleanAssignments_length]
+theorem asic_12gb_group_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12gb_group_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12gb_group_truth_table_true_count : booleanTrueCount asic_12gb_group_truth_table = 1 := by decide
+theorem asic_12gb_group_truth_table_false_count : booleanFalseCount asic_12gb_group_truth_table = 15 := by decide
+
+def asic_12gb_group_special_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [multipleSubsection1AAConvictions, similarNature, sameTime] =>
+        asic_12gb_group_special multipleSubsection1AAConvictions similarNature sameTime
+    | _ => false)
+theorem asic_12gb_group_special_truth_table_row_count : asic_12gb_group_special_truth_table.length = 8 := by simp [asic_12gb_group_special_truth_table, booleanAssignments_length]
+theorem asic_12gb_group_special_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gb_group_special_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gb_group_special_truth_table_true_count : booleanTrueCount asic_12gb_group_special_truth_table = 1 := by decide
+theorem asic_12gb_group_special_truth_table_false_count : booleanFalseCount asic_12gb_group_special_truth_table = 7 := by decide
+
+def asic_12gb_prior_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [currentConviction, coveredProvision, priorFine, sameProvision, similarNature, sameTime] =>
+        asic_12gb_prior currentConviction coveredProvision priorFine sameProvision similarNature sameTime
+    | _ => false)
+theorem asic_12gb_prior_truth_table_row_count : asic_12gb_prior_truth_table.length = 64 := by simp [asic_12gb_prior_truth_table, booleanAssignments_length]
+theorem asic_12gb_prior_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_12gb_prior_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_12gb_prior_truth_table_true_count : booleanTrueCount asic_12gb_prior_truth_table = 1 := by decide
+theorem asic_12gb_prior_truth_table_false_count : booleanFalseCount asic_12gb_prior_truth_table = 63 := by decide
+
+def asic_12gb_orders_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [proceedingsUnder12GB, contraveningSubdivisionDOrDA] =>
+        asic_12gb_orders proceedingsUnder12GB contraveningSubdivisionDOrDA
+    | _ => false)
+theorem asic_12gb_orders_truth_table_row_count : asic_12gb_orders_truth_table.length = 4 := by simp [asic_12gb_orders_truth_table, booleanAssignments_length]
+theorem asic_12gb_orders_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gb_orders_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gb_orders_truth_table_true_count : booleanTrueCount asic_12gb_orders_truth_table = 1 := by decide
+theorem asic_12gb_orders_truth_table_false_count : booleanFalseCount asic_12gb_orders_truth_table = 3 := by decide
+
+def asic_12gb_code_exclusion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [offenceUnder1Or1AA, codeProvisionWithinListedScope] =>
+        asic_12gb_code_exclusion offenceUnder1Or1AA codeProvisionWithinListedScope
+    | _ => false)
+theorem asic_12gb_code_exclusion_truth_table_row_count : asic_12gb_code_exclusion_truth_table.length = 4 := by simp [asic_12gb_code_exclusion_truth_table, booleanAssignments_length]
+theorem asic_12gb_code_exclusion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gb_code_exclusion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gb_code_exclusion_truth_table_true_count : booleanTrueCount asic_12gb_code_exclusion_truth_table = 1 := by decide
+theorem asic_12gb_code_exclusion_truth_table_false_count : booleanFalseCount asic_12gb_code_exclusion_truth_table = 3 := by decide
+
+def asic_12gba_application_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [asicApplicant, civilPenaltyProvision] =>
+        asic_12gba_application asicApplicant civilPenaltyProvision
+    | _ => false)
+theorem asic_12gba_application_truth_table_row_count : asic_12gba_application_truth_table.length = 4 := by simp [asic_12gba_application_truth_table, booleanAssignments_length]
+theorem asic_12gba_application_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gba_application_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gba_application_truth_table_true_count : booleanTrueCount asic_12gba_application_truth_table = 1 := by decide
+theorem asic_12gba_application_truth_table_false_count : booleanFalseCount asic_12gba_application_truth_table = 3 := by decide
+
+def asic_12gba_declaration_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [civilPenaltyProvision, courtSatisfiedPersonContravened] =>
+        asic_12gba_declaration civilPenaltyProvision courtSatisfiedPersonContravened
+    | _ => false)
+theorem asic_12gba_declaration_truth_table_row_count : asic_12gba_declaration_truth_table.length = 4 := by simp [asic_12gba_declaration_truth_table, booleanAssignments_length]
+theorem asic_12gba_declaration_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gba_declaration_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gba_declaration_truth_table_true_count : booleanTrueCount asic_12gba_declaration_truth_table = 1 := by decide
+theorem asic_12gba_declaration_truth_table_false_count : booleanFalseCount asic_12gba_declaration_truth_table = 3 := by decide
+
+def asic_12gba_contents_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [court, provision, person, conduct] =>
+        asic_12gba_contents court provision person conduct
+    | _ => false)
+theorem asic_12gba_contents_truth_table_row_count : asic_12gba_contents_truth_table.length = 16 := by simp [asic_12gba_contents_truth_table, booleanAssignments_length]
+theorem asic_12gba_contents_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12gba_contents_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12gba_contents_truth_table_true_count : booleanTrueCount asic_12gba_contents_truth_table = 1 := by decide
+theorem asic_12gba_contents_truth_table_false_count : booleanFalseCount asic_12gba_contents_truth_table = 15 := by decide
+
+def asic_12gba_evidence_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [validDeclaration, matterSpecifiedInSubsection4] =>
+        asic_12gba_evidence validDeclaration matterSpecifiedInSubsection4
+    | _ => false)
+theorem asic_12gba_evidence_truth_table_row_count : asic_12gba_evidence_truth_table.length = 4 := by simp [asic_12gba_evidence_truth_table, booleanAssignments_length]
+theorem asic_12gba_evidence_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gba_evidence_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gba_evidence_truth_table_true_count : booleanTrueCount asic_12gba_evidence_truth_table = 1 := by decide
+theorem asic_12gba_evidence_truth_table_false_count : booleanFalseCount asic_12gba_evidence_truth_table = 3 := by decide
+
+def asic_12gba_civil_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [subdivisionBA, subdivisionC, subdivisionDExcept12DA, subdivisionDA, subdivisionGC] =>
+        asic_12gba_civil subdivisionBA subdivisionC subdivisionDExcept12DA subdivisionDA subdivisionGC
+    | _ => false)
+theorem asic_12gba_civil_truth_table_row_count : asic_12gba_civil_truth_table.length = 32 := by simp [asic_12gba_civil_truth_table, booleanAssignments_length]
+theorem asic_12gba_civil_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_12gba_civil_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_12gba_civil_truth_table_true_count : booleanTrueCount asic_12gba_civil_truth_table = 31 := by decide
+theorem asic_12gba_civil_truth_table_false_count : booleanFalseCount asic_12gba_civil_truth_table = 1 := by decide
+
+def asic_12gbb_application_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [asicApplicant, allegedCivilContravention] =>
+        asic_12gbb_application asicApplicant allegedCivilContravention
+    | _ => false)
+theorem asic_12gbb_application_truth_table_row_count : asic_12gbb_application_truth_table.length = 4 := by simp [asic_12gbb_application_truth_table, booleanAssignments_length]
+theorem asic_12gbb_application_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gbb_application_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gbb_application_truth_table_true_count : booleanTrueCount asic_12gbb_application_truth_table = 1 := by decide
+theorem asic_12gbb_application_truth_table_false_count : booleanFalseCount asic_12gbb_application_truth_table = 3 := by decide
+
+def asic_12gbb_order_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [declaration12GBA, samePersonAndProvision] =>
+        asic_12gbb_order declaration12GBA samePersonAndProvision
+    | _ => false)
+theorem asic_12gbb_order_truth_table_row_count : asic_12gbb_order_truth_table.length = 4 := by simp [asic_12gbb_order_truth_table, booleanAssignments_length]
+theorem asic_12gbb_order_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gbb_order_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gbb_order_truth_table_true_count : booleanTrueCount asic_12gbb_order_truth_table = 1 := by decide
+theorem asic_12gbb_order_truth_table_false_count : booleanFalseCount asic_12gbb_order_truth_table = 3 := by decide
+
+def asic_12gbb_factors_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [allRelevantMatters, natureAndExtent, lossOrDamage, circumstances, priorSimilarFindings, trusteeImpactIfApplicable] =>
+        asic_12gbb_factors allRelevantMatters natureAndExtent lossOrDamage circumstances priorSimilarFindings trusteeImpactIfApplicable
+    | _ => false)
+theorem asic_12gbb_factors_truth_table_row_count : asic_12gbb_factors_truth_table.length = 64 := by simp [asic_12gbb_factors_truth_table, booleanAssignments_length]
+theorem asic_12gbb_factors_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_12gbb_factors_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_12gbb_factors_truth_table_true_count : booleanTrueCount asic_12gbb_factors_truth_table = 1 := by decide
+theorem asic_12gbb_factors_truth_table_false_count : booleanFalseCount asic_12gbb_factors_truth_table = 63 := by decide
+
+def asic_12gbc_cap_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [penaltyAtMostApplicableMaximum] =>
+        asic_12gbc_cap penaltyAtMostApplicableMaximum
+    | _ => false)
+theorem asic_12gbc_cap_truth_table_row_count : asic_12gbc_cap_truth_table.length = 2 := by simp [asic_12gbc_cap_truth_table, booleanAssignments_length]
+theorem asic_12gbc_cap_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gbc_cap_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gbc_cap_truth_table_true_count : booleanTrueCount asic_12gbc_cap_truth_table = 1 := by decide
+theorem asic_12gbc_cap_truth_table_false_count : booleanFalseCount asic_12gbc_cap_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

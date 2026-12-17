@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+For additional machines, see [remote drafting workers](REMOTE_WORKERS.md).
+
 The [Social Security assessment increment](SOCIAL_ASSESSMENT.md) adds
 15 source-bound rules across seven sections. The latest audit matches
 3,806 rules and 1,084 of 23,248 heading candidates, leaving 22,164 without

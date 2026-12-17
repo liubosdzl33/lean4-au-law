@@ -4541,3 +4541,21 @@ The [draft comparisons](vic_draft_comparisons.json) found differences in
 sections 90 and 91A. The draft gates omit loss or the entrant and
 noncompliance findings under the supplied bindings. Section 91 agrees
 under the assumption of a valid application.
+
+## Victorian termination routes
+
+The [termination checks](vic_termination_checks.json) cover 494 assignments.
+Section 91D requires both vacation and consent, and the consent is irrevocable.
+Section 91G requires loss of possession because of subletting, a valid notice
+and expiry of the notice period. Section 91N uses the earliest valid supplied
+date for a sole renter. A licensing event alone does not terminate under
+section 91O.
+
+Section 91P(2) has an abandonment exception that does not extend to
+section 91P(1). Reasonable grounds to believe abandonment are a supplied
+finding. These checks do not determine criminal guilt.
+
+The [local draft comparisons](vic_draft_comparisons.json) found differences
+for several gates, including alternative section 91L grounds and section 91O.
+Section 91B was left unbound because its draft has no statutory-basis input.
+These differences concern draft encodings under the stated assumptions.

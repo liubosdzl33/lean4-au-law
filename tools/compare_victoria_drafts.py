@@ -30,6 +30,7 @@ MODELS = {
     "assignment": ROOT / "reports/vic_assignment_drafts.json",
     "entry": ROOT / "reports/vic_entry_drafts.json",
     "entry_remedies": ROOT / "reports/vic_entry_remedies_drafts.json",
+    "termination": ROOT / "reports/vic_termination_drafts.json",
 }
 OUT = ROOT / "reports/vic_draft_comparisons.json"
 
@@ -528,6 +529,89 @@ def cases():
            "The draft gate omits the provider or agent and noncompliant entry conditions. These are independent supplied findings.")
 
 
+    yield ("termination", "91C", ["agreement"],
+           lambda x: {"agreement_exists": x["agreement"], "provider_consent": x["agreement"],
+                      "renter_consent": x["agreement"]},
+           lambda x: x["agreement"], lambda x: f"terminationByAgreement {b(x['agreement'])}",
+           "Treat agreement as mutual consent of provider and renter.")
+    yield ("termination", "91D", ["vacated", "consent"],
+           lambda x: {"renter_vacates": x["vacated"], "consent_given": x["consent"]},
+           lambda x: all(x.values()), lambda x: f"terminationByConsent {b(x['vacated'])} {b(x['consent'])}",
+           "Compare vacation with the provider's consent.")
+    yield ("termination", "91E", ["vacateNotice", "intentionNotice", "vacated", "section334"],
+           lambda x: {"notice_to_vacate_given": x["vacateNotice"],
+                      "renter_vacates_on_or_after_termination_date": x["vacated"],
+                      "termination_date_specified_in_notice": True},
+           lambda x: (x["vacateNotice"] or x["intentionNotice"]) and (x["vacated"] or x["section334"]),
+           lambda x: f"terminationAfterNotice {b(x['vacateNotice'] or x['intentionNotice'])} "
+                     f"{b(x['vacated'])} {b(x['section334'])}",
+           "Assume notices are valid and specify a date. Compare section 91E(1) only.")
+    yield ("termination", "91F", ["abandoned"],
+           lambda x: {"renter_abandons_premises": x["abandoned"]},
+           lambda x: x["abandoned"], lambda x: f"terminationByAbandonment {b(x['abandoned'])}",
+           "Abandonment is a supplied legal finding.")
+    yield ("termination", "91G", ["notice", "sublet", "lost", "because", "expired"],
+           lambda x: {"notice_given": x["notice"], "subletting_occurred": x["sublet"], "possession_lost": x["lost"]},
+           lambda x: x["notice"] and x["sublet"] and x["lost"] and x["because"] and x["expired"],
+           lambda x: f"terminationAfterSublet {b(x['sublet'] and x['lost'] and x['because'])} "
+                     f"{b(x['notice'])} {b(x['expired'])}",
+           "Notice means a valid division notice. Loss of possession must result from subletting and the period must expire.")
+    for section, inputs in (("91H", ("notice_given", "renter_vacates_after_date", "termination_by_section_334")),
+                            ("91I", ("notice_to_vacate_given", "renter_vacates_on_or_after_termination_date", "agreement_terminates_per_section_334"))):
+        yield ("termination", section, ["notice", "vacated", "section334"],
+               lambda x, keys=inputs: dict(zip(keys, x.values(), strict=True)),
+               lambda x: x["notice"] and (x["vacated"] or x["section334"]),
+               lambda x: f"terminationAfterNotice {b(x['notice'])} {b(x['vacated'])} {b(x['section334'])}",
+               "Assume the notice complies with the applicable owner or mortgagee provision. Vacation includes the specified date.")
+    yield ("termination", "91J", ["vested"],
+           lambda x: {"interests_vested_one_person": x["vested"]},
+           lambda x: x["vested"], lambda x: f"mergerMayTerminate {b(x['vested'])}",
+           "Compare a possible merger basis, without asserting automatic termination.")
+    yield ("termination", "91K", ["given", "repudiated", "accepted", "exists", "established"],
+           lambda x: {"disclaimer_given": x["given"], "renter_repudiated": x["repudiated"],
+                      "provider_accepted": x["accepted"], "agreement_exists": x["exists"]},
+           lambda x: x["established"], lambda x: f"disclaimerMayTerminate {b(x['established'])}",
+           "Disclaimer is a supplied legal finding. Accepted repudiation is an example, not the only route.")
+    yield ("termination", "91L", ["notice", "repair", "unfit", "unsafe", "vacant", "legal", "standards", "other", "notEntered"],
+           lambda x: {"notice_given": x["notice"], "premises_not_in_good_repair": x["repair"],
+                      "premises_unfit_for_habitation": x["unfit"], "premises_destroyed_or_unsafe": x["unsafe"],
+                      "premises_not_vacant": x["vacant"], "premises_not_legally_available": x["legal"],
+                      "premises_do_not_meet_rental_standards": x["standards"], "premises_unavailable_for_occupation": x["other"]},
+           lambda x: x["notEntered"] and x["notice"] and any(x[k] for k in ("repair", "unfit", "unsafe", "vacant", "legal", "standards", "other")),
+           lambda x: f"renterBeforePossession {b(x['notEntered'])} {b(x['notice'])} "
+                     f"(renterGround {' '.join(b(x[k]) for k in ('repair', 'unfit', 'unsafe', 'vacant', 'legal', 'standards', 'other'))})",
+           "Grounds are alternatives and the renter must not have entered possession.")
+    yield ("termination", "91M", ["notice", "notEntered", "unfit", "unsafe"],
+           lambda x: {"notice_given": x["notice"], "renter_not_in_possession": x["notEntered"],
+                      "reason_for_termination": x["unfit"] or x["unsafe"]},
+           lambda x: x["notice"] and x["notEntered"] and (x["unfit"] or x["unsafe"]),
+           lambda x: f"providerBeforePossession {b(x['notEntered'])} {b(x['notice'])} {b(x['unfit'])} {b(x['unsafe'])}",
+           "The draft's reason means unfitness or destruction rendering the premises unsafe.")
+    yield ("termination", "91N", ["notice", "locatable", "unable"],
+           lambda x: {"notice_to_vacate_given": x["notice"], "legal_representative_locatable": x["locatable"]},
+           lambda x: not x["locatable"] and x["unable"],
+           lambda x: f"deathTribunalApplicationPermitted true {b(not x['locatable'])} {b(x['unable'])}",
+           "Assume a sole renter died. Inability to give notice because the representative or kin cannot be located is required.")
+    yield ("termination", "91O", ["refused", "expired", "cancelled"],
+           lambda x: {"licence_application_refused": x["refused"], "licence_expires": x["expired"],
+                      "licence_canceled_by_tribunal": x["cancelled"]},
+           lambda x: False,
+           lambda x: f"licenceEventAloneTerminates {b(x['refused'])} {b(x['expired'])} {b(x['cancelled'])}",
+           "Compare termination solely because of the licensing events.")
+    yield ("termination", "91P", ["entered", "provider", "contrary", "obtains", "grounds"],
+           lambda x: {"entry_peaceable_or_not": x["entered"], "reasonable_grounds_to_believe_abandoned": x["grounds"]},
+           lambda x: x["provider"] and x["contrary"] and x["obtains"] and x["entered"] and not x["grounds"],
+           lambda x: f"possessionByEntryProhibited {b(x['provider'])} {b(x['contrary'])} "
+                     f"{b(x['obtains'])} {b(x['entered'])} {b(x['grounds'])}",
+           "Compare subsection (2). The draft omits provider, contrary-to-Act and possession findings.")
+
+
+
+UNBOUND = {
+    ("termination", "91B"): "Draft inputs do not represent the statutory termination basis.",
+}
+
+
 def digest(path: Path) -> str:
     return sha256(path.read_bytes()).hexdigest()
 
@@ -558,7 +642,8 @@ def compare(verify_lean: bool) -> dict:
                          "safety_records": "ResidentialTenancySafetyRecords",
                          "locks": "ResidentialTenancyLocks", "pets": "ResidentialTenancyPets", "repairs": "ResidentialTenancyRepairs",
                          "rent_account": "ResidentialTenancyRentAccount", "assignment": "ResidentialTenancyAssignment", "entry": "ResidentialTenancyEntry",
-                         "entry_remedies": "ResidentialTenancyEntryRemedies"}[source]
+                         "entry_remedies": "ResidentialTenancyEntryRemedies",
+                         "termination": "ResidentialTenancyTermination"}[source]
             assertions.append(f"example : ({lean(values)}) = {b(expected)} := by decide")
             # Each assertion is scoped to the correct source namespace below.
             assertions[-1] = f"open {VIC}.{namespace} in\n{assertions[-1]}"
@@ -583,7 +668,8 @@ def compare(verify_lean: bool) -> dict:
                   "import LeanAuLaw.Victoria.ResidentialTenancyRentAccount\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyAssignment\n"
                   "import LeanAuLaw.Victoria.ResidentialTenancyEntry\n"
-                  "import LeanAuLaw.Victoria.ResidentialTenancyEntryRemedies\n")
+                  "import LeanAuLaw.Victoria.ResidentialTenancyEntryRemedies\n"
+                  "import LeanAuLaw.Victoria.ResidentialTenancyTermination\n")
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as f:
             f.write(header + "\n".join(assertions) + "\n")
             f.flush()
@@ -602,11 +688,14 @@ def compare(verify_lean: bool) -> dict:
                                                     for a in draft["attempts"])}
     return {"usage": usage, "uncompared": [{"source": source, "section": section, "status": draft["status"]}
             for source, report in reports.items() for section, draft in report["drafts"].items()
-            if draft["status"] != "unreviewed"], "method": "Finite comparison under supplied findings. Reference outputs checked against Lean with --verify-lean.",
+            if draft["status"] != "unreviewed"] + [
+                {"source": source, "section": section, "status": "unbound", "reason": reason}
+                for (source, section), reason in UNBOUND.items() if section in reports[source]["drafts"]
+            ], "method": "Finite comparison under supplied findings. Reference outputs checked against Lean with --verify-lean.",
             "limits": "Agreement on a domain does not establish legal completeness. Drafts remain unapproved.",
             "draft_sha256": {k: digest(p) for k, p in MODELS.items()},
             "lean_sha256": {n: digest(ROOT / f"LeanAuLaw/Victoria/{n}.lean") for n in
-                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount", "ResidentialTenancyAssignment", "ResidentialTenancyEntry", "ResidentialTenancyEntryRemedies")},
+                            ("InterpretationOfLegislationAct1984", "ResidentialTenanciesAct1997", "ResidentialTenanciesRentOrders", "ResidentialTenancyUtilities", "ResidentialTenancyDuties", "ResidentialTenancyProvision", "ResidentialTenancyMaintenance", "ResidentialTenancySafetyRecords", "ResidentialTenancyLocks", "ResidentialTenancyPets", "ResidentialTenancyRepairs", "ResidentialTenancyRentAccount", "ResidentialTenancyAssignment", "ResidentialTenancyEntry", "ResidentialTenancyEntryRemedies", "ResidentialTenancyTermination")},
             "comparisons": rows}
 
 

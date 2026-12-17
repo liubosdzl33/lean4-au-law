@@ -80,6 +80,17 @@ HEADINGS = {
     "91": "What if a person exercising right of entry fails to",
     "91A": "Offence relating to entering rented premises",
     "91B": "Termination of residential rental agreement",
+    "91C": "Termination by agreement", "91D": "Termination by consent",
+    "91E": "Termination after notice to vacate", "91F": "Termination by abandonment",
+    "91G": "Termination where premises are sub-let",
+    "91H": "Termination where residential rental provider not",
+    "91I": "Termination by mortgagee", "91J": "Termination by merger",
+    "91K": "Termination by disclaimer", "91L": "Termination by renter before possession",
+    "91M": "Termination by residential rental provider before",
+    "91N": "Termination after death of sole renter",
+    "91O": "Residential rental agreement—cancellation of",
+    "91P": "Offence to obtain possession etc. of premises",
+    "91Q": "Creation of periodic residential rental agreement",
 }
 PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("51", "51A"), ("51A", "52"), ("52", "53"), ("53", "53A"),
@@ -96,6 +107,10 @@ PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("73", "74"), ("74", "75"), ("75", "75A"), ("75A", "76"), ("76", "77"), ("77", "78"), ("78", "79"), ("79", "80"), ("80", "81"),
     ("81", "82"), ("82", "83"), ("83", "84"), ("84", "85"), ("85", "86"), ("86", "87"),
     ("87", "88"), ("88", "89"), ("89", "89A"), ("89A", "90"), ("90", "91"), ("91", "91A"), ("91A", "91B"),
+    ("91B", "91C"), ("91C", "91D"), ("91D", "91E"), ("91E", "91F"),
+    ("91F", "91G"), ("91G", "91H"), ("91H", "91I"), ("91I", "91J"),
+    ("91J", "91K"), ("91K", "91L"), ("91L", "91M"), ("91M", "91N"),
+    ("91N", "91O"), ("91O", "91P"), ("91P", "91Q"),
 ]
 
 

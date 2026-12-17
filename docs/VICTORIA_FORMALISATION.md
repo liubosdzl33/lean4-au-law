@@ -221,6 +221,23 @@ The [remedy checks](../reports/vic_entry_remedies_checks.json) cover
 90 application includes loss, while the order provision expressly refers
 to a damage finding. The treatment of loss alone needs legal interpretation.
 
+The [termination model](../LeanAuLaw/Victoria/ResidentialTenancyTermination.lean)
+covers selected rules in sections 91B–91P. It separates permitted bases,
+agreement and consent, notice and abandonment, pre-possession grounds,
+and the special sole-renter death routes. It computes the earliest supplied
+death termination date and the special rooming-house date. It also models
+the section 91P prohibitions and the limited abandonment exception.
+
+The [termination checks](../reports/vic_termination_checks.json) cover
+494 assignments, including date combinations. Notice validity, legal
+findings and the external section 334 and Parts 7–8 routes are supplied.
+A possible merger or disclaimer basis does not establish termination.
+
+The [draft comparisons](../reports/vic_draft_comparisons.json) distinguish
+alternative pre-possession grounds, notice events and the licence exception.
+Section 91B remains unbound because the draft lacks a statutory-basis input.
+These are selected gates, not complete interpretations of each section.
+
 ## Local drafting
 
 Run `python3 tools/draft_victoria.py --source interpretation` or use
@@ -296,4 +313,11 @@ Use `--check` to validate saved drafts without inference.
 
 ```sh
 python3 tools/check_victoria_entry_remedies.py --check --verify-lean
+```
+
+For termination, run `python3 -m tools.draft_victoria --source termination`.
+Use `--check` to validate saved drafts without inference.
+
+```sh
+python3 tools/check_victoria_termination.py --check --verify-lean
 ```

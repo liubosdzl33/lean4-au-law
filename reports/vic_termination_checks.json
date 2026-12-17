@@ -1,0 +1,95 @@
+{
+  "model_sha256": "f104f0a01f958b13a068ef506ab391b9f60196a0bfbb3400008bbdc051acdfb6",
+  "scope_pins_sha256": "dd129b1edd9cfc276ba5a7fce40b34e5d0faa90e6e13a6087fcfd20fd3f160da",
+  "scope": "Sections 91B\u201391P. Notice validity, legal findings and dates are supplied.",
+  "checks": [
+    {
+      "scenario": "agreement",
+      "assignments": 2
+    },
+    {
+      "scenario": "consent",
+      "assignments": 4
+    },
+    {
+      "scenario": "withdrawal",
+      "assignments": 4
+    },
+    {
+      "scenario": "notice",
+      "assignments": 8
+    },
+    {
+      "scenario": "abandonment",
+      "assignments": 2
+    },
+    {
+      "scenario": "sublet",
+      "assignments": 8
+    },
+    {
+      "scenario": "merger",
+      "assignments": 2
+    },
+    {
+      "scenario": "disclaimer",
+      "assignments": 2
+    },
+    {
+      "scenario": "renter-before",
+      "assignments": 8
+    },
+    {
+      "scenario": "renter-grounds",
+      "assignments": 128
+    },
+    {
+      "scenario": "provider-before",
+      "assignments": 16
+    },
+    {
+      "scenario": "sole-death",
+      "assignments": 4
+    },
+    {
+      "scenario": "death-application",
+      "assignments": 8
+    },
+    {
+      "scenario": "estate-rent",
+      "assignments": 8
+    },
+    {
+      "scenario": "licence-alone",
+      "assignments": 8
+    },
+    {
+      "scenario": "compelled",
+      "assignments": 8
+    },
+    {
+      "scenario": "possession-entry",
+      "assignments": 32
+    },
+    {
+      "scenario": "basis",
+      "assignments": 8
+    },
+    {
+      "scenario": "death-notice-routes",
+      "assignments": 16
+    },
+    {
+      "scenario": "earliest-death-date",
+      "assignments": 162
+    },
+    {
+      "scenario": "rooming-date",
+      "assignments": 54
+    },
+    {
+      "scenario": "penalty-units",
+      "assignments": 2
+    }
+  ]
+}

@@ -1,0 +1,1300 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "91B": "Which statutory bases permit termination under section 91B?",
+      "91C": "When may the parties terminate by agreement under section 91C?",
+      "91D": "When does termination occur under section 91D(1)?",
+      "91E": "When does the general notice route in section 91E(1) terminate the agreement?",
+      "91F": "When does abandonment terminate the agreement under section 91F?",
+      "91G": "When does subletting lead to termination under section 91G?",
+      "91H": "When does the owner notice route under section 91H terminate the agreement?",
+      "91I": "When does the mortgagee notice route under section 91I terminate the agreement?",
+      "91J": "When may an agreement terminate by merger under section 91J?",
+      "91K": "When may an agreement terminate by disclaimer under section 91K?",
+      "91L": "When does the renter's pre-possession notice terminate under section 91L?",
+      "91M": "When does the provider's pre-possession notice terminate under section 91M?",
+      "91N": "When does section 91N(4) allow a provider to apply to the Tribunal?",
+      "91O": "Does a licence event alone terminate the agreement under section 91O?",
+      "91P": "When does section 91P(2) prohibit obtaining possession by entry?"
+    }
+  },
+  "drafts": {
+    "91B": {
+      "binding": {
+        "section": "91B",
+        "text_sha256": "02bddbbb94f50b7e8defca8103788f032ee4c6ac503b048ee0e49f70b9d53fc9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2566.06,
+            "prompt_sha256": "45c30c7b4aac268273d17a729e6a529b34bdc19d16ac1740af2eb551287b0a5a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 431,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 222,
+            "load_duration_ns": 134305223
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3609.03,
+            "prompt_sha256": "58fad7e333809b206c5da661d2fc09225d8ae4eeb58f771ca81356fcbeb8e114",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 448,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 218,
+            "load_duration_ns": 129536195
+          }
+        }
+      ],
+      "candidate": {
+        "name": "statutory_bases_permit_termination",
+        "meaning": "true means the termination is permitted under the statutory bases specified in the subsection",
+        "inputs": [
+          "notice_given",
+          "rent_paid",
+          "agreement_signed",
+          "law_not_conflict"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "rent_paid",
+              "value": true
+            },
+            {
+              "input": "agreement_signed",
+              "value": true
+            },
+            {
+              "input": "law_not_conflict",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5, L6",
+        "limitations": [
+          "does not model the specific statutory bases listed in the subsection",
+          "does not model the requirement for termination to be in accordance with the Division or Part 7 or 8",
+          "does not model the effect of the inserted amendment by No. 45/2018"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "rent_paid"
+          },
+          {
+            "var": "agreement_signed"
+          },
+          {
+            "var": "law_not_conflict"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 229,
+        "end": 460,
+        "sha256": "f4fa0bab9e2c17c87cead3f279d8f90e6f58993efdf4093814d84f11d53d9683",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_statutory_bases_permit_termination (arg_notice_given arg_rent_paid arg_agreement_signed arg_law_not_conflict : Bool) : Bool :=\n  (arg_notice_given && arg_rent_paid && arg_agreement_signed && arg_law_not_conflict)\ntheorem candidate_statutory_bases_permit_termination_has_true_case : candidate_statutory_bases_permit_termination true true true true = true := by decide\ntheorem candidate_statutory_bases_permit_termination_has_false_case : candidate_statutory_bases_permit_termination false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91C": {
+      "binding": {
+        "section": "91C",
+        "text_sha256": "00b334025aa92a13874a26c7f5be44f8e2b149f112496917b50d0ad58c38a839"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2301.45,
+            "prompt_sha256": "332d722c53ca888b6f5001f2dbbf310e725485560def02974bd61b3c62750c0d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 414,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 178,
+            "load_duration_ns": 137986969
+          }
+        }
+      ],
+      "candidate": {
+        "name": "termination_by_agreement",
+        "meaning": "true means the parties may terminate the agreement by mutual consent",
+        "inputs": [
+          "agreement_exists",
+          "provider_consent",
+          "renter_consent"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "agreement_exists",
+              "value": true
+            },
+            {
+              "input": "provider_consent",
+              "value": true
+            },
+            {
+              "input": "renter_consent",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5, L6",
+        "limitations": [
+          "does not model the legal requirements for a valid agreement",
+          "does not model the conditions under which the agreement may be formed",
+          "does not model the effect of amendments or references to other sections"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "agreement_exists"
+          },
+          {
+            "var": "provider_consent"
+          },
+          {
+            "var": "renter_consent"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 229,
+        "end": 460,
+        "sha256": "3a576f22aa74eba8f48594d9cc8f0e0e392f94030fbe4875ba3b123af3f4b3a2",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_termination_by_agreement (arg_agreement_exists arg_provider_consent arg_renter_consent : Bool) : Bool :=\n  (arg_agreement_exists && arg_provider_consent && arg_renter_consent)\ntheorem candidate_termination_by_agreement_has_true_case : candidate_termination_by_agreement true true true = true := by decide\ntheorem candidate_termination_by_agreement_has_false_case : candidate_termination_by_agreement false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91D": {
+      "binding": {
+        "section": "91D",
+        "text_sha256": "94d77fa248014dc621a97ace8a313c9b29c408d30695b05a76265f3c2bf08056"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2475.09,
+            "prompt_sha256": "0fc35f77c133c6020ec0045fda44f4520673c7590ef97261f5f7e1036df4db6f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 511,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 182,
+            "load_duration_ns": 129533233
+          }
+        }
+      ],
+      "candidate": {
+        "name": "termination_occurs",
+        "meaning": "true means the renter vacates the rented premises with the consent of the residential rental provider",
+        "inputs": [
+          "renter_vacates",
+          "consent_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "renter_vacates",
+              "value": true
+            },
+            {
+              "input": "consent_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5, L6",
+        "limitations": [
+          "does not model the legal effect of the termination",
+          "does not model the requirement for the consent to be in writing",
+          "does not model the requirement for the vacating to be complete",
+          "does not model the requirement for the agreement to be a residential rental agreement"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "renter_vacates"
+          },
+          {
+            "var": "consent_given"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 229,
+        "end": 460,
+        "sha256": "cfe53a9d5e909615905bddd67a97ac9e95496ff427d8cc72e1fb479fab19c53d",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_termination_occurs (arg_renter_vacates arg_consent_given : Bool) : Bool :=\n  (arg_renter_vacates && arg_consent_given)\ntheorem candidate_termination_occurs_has_true_case : candidate_termination_occurs true true = true := by decide\ntheorem candidate_termination_occurs_has_false_case : candidate_termination_occurs false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91E": {
+      "binding": {
+        "section": "91E",
+        "text_sha256": "e4fe6c2dbe29b364f6c0377aa11ae1f0610e98bf034f27c6afb24b5ef1344fcc"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3089.08,
+            "prompt_sha256": "932984b746980033a3805e793cfbe64b032567bb0d03a861efc7561fa116ad50",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 789,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 233,
+            "load_duration_ns": 130685552
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_to_vacate_terminates_agreement",
+        "meaning": "true means the residential rental agreement terminates when the renter vacates the premises on or after the termination date specified in the notice",
+        "inputs": [
+          "notice_to_vacate_given",
+          "renter_vacates_on_or_after_termination_date",
+          "termination_date_specified_in_notice"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_to_vacate_given",
+              "value": true
+            },
+            {
+              "input": "renter_vacates_on_or_after_termination_date",
+              "value": true
+            },
+            {
+              "input": "termination_date_specified_in_notice",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11, L12",
+        "limitations": [
+          "does not model the effect of section 334 termination",
+          "does not model the fixed term agreement termination in subsection (2)",
+          "does not model the notice of intention to vacate under section 91Z(3)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_to_vacate_given"
+          },
+          {
+            "var": "renter_vacates_on_or_after_termination_date"
+          },
+          {
+            "var": "termination_date_specified_in_notice"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 409,
+        "end": 607,
+        "sha256": "6ebee554db4a7e4ae8586eb9ee7b900a73cab0106db1b92fbb35cc24ffb3f934",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_to_vacate_terminates_agreement (arg_notice_to_vacate_given arg_renter_vacates_on_or_after_termination_date arg_termination_date_specified_in_notice : Bool) : Bool :=\n  (arg_notice_to_vacate_given && arg_renter_vacates_on_or_after_termination_date && arg_termination_date_specified_in_notice)\ntheorem candidate_notice_to_vacate_terminates_agreement_has_true_case : candidate_notice_to_vacate_terminates_agreement true true true = true := by decide\ntheorem candidate_notice_to_vacate_terminates_agreement_has_false_case : candidate_notice_to_vacate_terminates_agreement false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91F": {
+      "binding": {
+        "section": "91F",
+        "text_sha256": "0e98aaf72950f89d5237a4ec658592a0b75871b69f1bd69ff11337032f67a3a2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2120.6,
+            "prompt_sha256": "e3a44fa8df55e6433eb206ae5ffc9880c49cd5b14c9df2d03f3c8f24587d7a84",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 480,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 139,
+            "load_duration_ns": 131094751
+          }
+        }
+      ],
+      "candidate": {
+        "name": "abandonment_terminates_agreement",
+        "meaning": "true means the renter has abandoned the rented premises as defined by the Act",
+        "inputs": [
+          "renter_abandons_premises"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "renter_abandons_premises",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6",
+        "limitations": [
+          "abandonment must be clear and unequivocal",
+          "no mention of notice period or formal process",
+          "no indication of whether landlord must accept abandonment"
+        ]
+      },
+      "formula": {
+        "var": "renter_abandons_premises"
+      },
+      "evidence": {
+        "start": 160,
+        "end": 224,
+        "sha256": "dabde3961978c51cbcf31e0bed5268686012b98d9e9478e6a859150cc4792509",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_abandonment_terminates_agreement (arg_renter_abandons_premises : Bool) : Bool :=\n  arg_renter_abandons_premises\ntheorem candidate_abandonment_terminates_agreement_has_true_case : candidate_abandonment_terminates_agreement true = true := by decide\ntheorem candidate_abandonment_terminates_agreement_has_false_case : candidate_abandonment_terminates_agreement false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91G": {
+      "binding": {
+        "section": "91G",
+        "text_sha256": "c43a2850f7aafab51f08424bc6fa616f4b0b33795ca123b394e46ff52cab48fb"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2467.06,
+            "prompt_sha256": "aa7c284ecf0987bfb283a4e1207c2cb0ccc5f68d00d3a5175650291d483ded26",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 536,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 173,
+            "load_duration_ns": 130338642
+          }
+        }
+      ],
+      "candidate": {
+        "name": "termination_due_to_subletting",
+        "meaning": "true means the subletting leads to termination as per the condition in the subsection",
+        "inputs": [
+          "notice_given",
+          "subletting_occurred",
+          "possession_lost"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "subletting_occurred",
+              "value": true
+            },
+            {
+              "input": "possession_lost",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L8, L9",
+        "limitations": [
+          "the notice period must have expired",
+          "the subletting must be the reason for possession loss",
+          "the notice must be under this Division"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "subletting_occurred"
+          },
+          {
+            "var": "possession_lost"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 455,
+        "end": 690,
+        "sha256": "f6e3294fbe6328f70ae0d824fd1bb35770b7825e16e1765f33c01eb8d559e0b7",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L7",
+          "L8",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_termination_due_to_subletting (arg_notice_given arg_subletting_occurred arg_possession_lost : Bool) : Bool :=\n  (arg_notice_given && arg_subletting_occurred && arg_possession_lost)\ntheorem candidate_termination_due_to_subletting_has_true_case : candidate_termination_due_to_subletting true true true = true := by decide\ntheorem candidate_termination_due_to_subletting_has_false_case : candidate_termination_due_to_subletting false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91H": {
+      "binding": {
+        "section": "91H",
+        "text_sha256": "93eb6a068559164192a17e2dc38be9b68336abfba2cda3d275e939833b86b207"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2762.8,
+            "prompt_sha256": "06bf5fdd8aedc1468d44ec00b3c074ef0bbcbee70baec7e4723f9ddfec66c865",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 502,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 221,
+            "load_duration_ns": 132575438
+          }
+        }
+      ],
+      "candidate": {
+        "name": "termination_by_owner_notice",
+        "meaning": "true means the owner's notice under section 91H terminates the agreement",
+        "inputs": [
+          "notice_given",
+          "renter_vacates_after_date",
+          "termination_by_section_334"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "renter_vacates_after_date",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "termination_by_section_334",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7",
+        "limitations": [
+          "does not model the exact content of section 91ZZJ",
+          "does not model the exact conditions of section 334",
+          "does not model the legal effect of 'inserted by No. 45/2018'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "renter_vacates_after_date"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "termination_by_section_334"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 302,
+        "end": 534,
+        "sha256": "acc58ed73b35d12e921fea7bb48d08c2a9b47ffe125cc184ee7fb2baa606e24a",
+        "truth_table_rows": 8,
+        "true_rows": 3,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_termination_by_owner_notice (arg_notice_given arg_renter_vacates_after_date arg_termination_by_section_334 : Bool) : Bool :=\n  ((arg_notice_given && arg_renter_vacates_after_date) || (arg_notice_given && arg_termination_by_section_334))\ntheorem candidate_termination_by_owner_notice_has_true_case : candidate_termination_by_owner_notice true false true = true := by decide\ntheorem candidate_termination_by_owner_notice_has_false_case : candidate_termination_by_owner_notice false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91I": {
+      "binding": {
+        "section": "91I",
+        "text_sha256": "78fa61a75826ab4b29c1601940c03299ca30146b025e3512b37a1c5998fcc998"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3381.94,
+            "prompt_sha256": "b48ec4f50a4095db1a3389eba4a1f20f4bbdcb5d90788d43d7dbe84438a103e8",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 567,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 248,
+            "load_duration_ns": 136190485
+          }
+        }
+      ],
+      "candidate": {
+        "name": "mortgagee_notice_route_terminates_agreement",
+        "meaning": "true means the mortgagee notice route under section 91I terminates the agreement",
+        "inputs": [
+          "notice_to_vacate_given",
+          "renter_vacates_on_or_after_termination_date",
+          "agreement_terminates_per_section_334"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_to_vacate_given",
+              "value": true
+            },
+            {
+              "input": "renter_vacates_on_or_after_termination_date",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "notice_to_vacate_given",
+              "value": true
+            },
+            {
+              "input": "agreement_terminates_per_section_334",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5, L6",
+        "limitations": [
+          "does not model the exact content of the notice_to_vacate_given",
+          "does not model the exact content of the termination_date",
+          "does not model the exact conditions under section 334"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_to_vacate_given"
+              },
+              {
+                "var": "renter_vacates_on_or_after_termination_date"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "notice_to_vacate_given"
+              },
+              {
+                "var": "agreement_terminates_per_section_334"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 226,
+        "end": 454,
+        "sha256": "880b0ea928b4c9e41568e15c0a3e2e0cb848dce7be2eb7b725605ffd4ce5a1db",
+        "truth_table_rows": 8,
+        "true_rows": 3,
+        "line_ids": [
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_mortgagee_notice_route_terminates_agreement (arg_notice_to_vacate_given arg_renter_vacates_on_or_after_termination_date arg_agreement_terminates_per_section_334 : Bool) : Bool :=\n  ((arg_notice_to_vacate_given && arg_renter_vacates_on_or_after_termination_date) || (arg_notice_to_vacate_given && arg_agreement_terminates_per_section_334))\ntheorem candidate_mortgagee_notice_route_terminates_agreement_has_true_case : candidate_mortgagee_notice_route_terminates_agreement true false true = true := by decide\ntheorem candidate_mortgagee_notice_route_terminates_agreement_has_false_case : candidate_mortgagee_notice_route_terminates_agreement false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91J": {
+      "binding": {
+        "section": "91J",
+        "text_sha256": "f7b1f174afa279a2bb7c91bb44b99a89409393e1cdd05f1a438c8a25d017734b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2752.85,
+            "prompt_sha256": "baed1f1ce8b99670b513b6326a8a80e76463f0c19e7a5c24a9aa65315f4d002f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 417,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 149,
+            "load_duration_ns": 130711658
+          }
+        }
+      ],
+      "candidate": {
+        "name": "termination_by_merger",
+        "meaning": "true means the interests of the residential rental provider and the renter become vested in one person",
+        "inputs": [
+          "interests_vested_one_person"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "interests_vested_one_person",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6, L7",
+        "limitations": [
+          "the specific conditions under which the merger occurs are not modeled",
+          "the legal effect of merger on the agreement is not modeled",
+          "the process of vesting interests is not modeled"
+        ]
+      },
+      "formula": {
+        "var": "interests_vested_one_person"
+      },
+      "evidence": {
+        "start": 214,
+        "end": 342,
+        "sha256": "0d599b04a2ea1eae1ec401d9060b48a6eab63c8d3a21116255d7e7a7ca1a9fe1",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_termination_by_merger (arg_interests_vested_one_person : Bool) : Bool :=\n  arg_interests_vested_one_person\ntheorem candidate_termination_by_merger_has_true_case : candidate_termination_by_merger true = true := by decide\ntheorem candidate_termination_by_merger_has_false_case : candidate_termination_by_merger false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91K": {
+      "binding": {
+        "section": "91K",
+        "text_sha256": "f6d84ddf74ea0df2bf640253ecfaadb793ecf571bd7a4df08a52b2a505fb9d6f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2718.9,
+            "prompt_sha256": "2d6d35a25ea700e00747b6ef24f6cb73e69021151ef6211b6b41633ef266c934",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 428,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 196,
+            "load_duration_ns": 148606474
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_terminate_by_disclaimer",
+        "meaning": "true means the agreement may terminate by disclaimer as per the statutory provision",
+        "inputs": [
+          "disclaimer_given",
+          "renter_repudiated",
+          "provider_accepted",
+          "agreement_exists"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "disclaimer_given",
+              "value": true
+            },
+            {
+              "input": "renter_repudiated",
+              "value": true
+            },
+            {
+              "input": "provider_accepted",
+              "value": true
+            },
+            {
+              "input": "agreement_exists",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7",
+        "limitations": [
+          "does not model the specific legal conditions for repudiation",
+          "does not model the exact procedural requirements for disclaimer",
+          "does not model the timing or notice periods for disclaimer"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "disclaimer_given"
+          },
+          {
+            "var": "renter_repudiated"
+          },
+          {
+            "var": "provider_accepted"
+          },
+          {
+            "var": "agreement_exists"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 82,
+        "end": 244,
+        "sha256": "8105d4e83e35cf01a7bd79f81b2f7e45563ccdde4b53edc9d106c77aef68e7ad",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_terminate_by_disclaimer (arg_disclaimer_given arg_renter_repudiated arg_provider_accepted arg_agreement_exists : Bool) : Bool :=\n  (arg_disclaimer_given && arg_renter_repudiated && arg_provider_accepted && arg_agreement_exists)\ntheorem candidate_may_terminate_by_disclaimer_has_true_case : candidate_may_terminate_by_disclaimer true true true true = true := by decide\ntheorem candidate_may_terminate_by_disclaimer_has_false_case : candidate_may_terminate_by_disclaimer false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91L": {
+      "binding": {
+        "section": "91L",
+        "text_sha256": "dfe6ded9ad427f925671b4f82381fd2fbe274a9bd7aa02aba2795cbc5af177ab"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 8957.89,
+            "prompt_sha256": "496de7242ff49627ece1f58a8f2a8340b87c351f8b12cba50e9a1a386eaa52af",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 678,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 621,
+            "load_duration_ns": 131419008
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5035.01,
+            "prompt_sha256": "a51f7826a283574fa0ac7a34416487260bfc808f899a5723cca655920d531c8b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 698,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 388,
+            "load_duration_ns": 143088360
+          }
+        }
+      ],
+      "candidate": {
+        "name": "renter_prepossession_notice_terminates",
+        "meaning": "the renter's pre-possession notice terminates when the conditions in section 91L are met",
+        "inputs": [
+          "notice_given",
+          "premises_not_in_good_repair",
+          "premises_unfit_for_habitation",
+          "premises_destroyed_or_unsafe",
+          "premises_not_vacant",
+          "premises_not_legally_available",
+          "premises_do_not_meet_rental_standards",
+          "premises_unavailable_for_occupation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "premises_not_in_good_repair",
+              "value": true
+            },
+            {
+              "input": "premises_unfit_for_habitation",
+              "value": true
+            },
+            {
+              "input": "premises_destroyed_or_unsafe",
+              "value": true
+            },
+            {
+              "input": "premises_not_vacant",
+              "value": true
+            },
+            {
+              "input": "premises_not_legally_available",
+              "value": true
+            },
+            {
+              "input": "premises_do_not_meet_rental_standards",
+              "value": true
+            },
+            {
+              "input": "premises_unavailable_for_occupation",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7",
+        "limitations": [
+          "the exact timing of notice is not modeled",
+          "the legal interpretation of 'good repair' or 'unfit for habitation' is not modeled",
+          "the requirement for the renter to have not entered into possession is not modeled",
+          "the notice must be given to the residential rental provider, which is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "premises_not_in_good_repair"
+          },
+          {
+            "var": "premises_unfit_for_habitation"
+          },
+          {
+            "var": "premises_destroyed_or_unsafe"
+          },
+          {
+            "var": "premises_not_vacant"
+          },
+          {
+            "var": "premises_not_legally_available"
+          },
+          {
+            "var": "premises_do_not_meet_rental_standards"
+          },
+          {
+            "var": "premises_unavailable_for_occupation"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 96,
+        "end": 265,
+        "sha256": "4158dd9baee943def7a30cd22d34c63de2b1c19edee94a90a6dcdf8786fd6a02",
+        "truth_table_rows": 256,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_renter_prepossession_notice_terminates (arg_notice_given arg_premises_not_in_good_repair arg_premises_unfit_for_habitation arg_premises_destroyed_or_unsafe arg_premises_not_vacant arg_premises_not_legally_available arg_premises_do_not_meet_rental_standards arg_premises_unavailable_for_occupation : Bool) : Bool :=\n  (arg_notice_given && arg_premises_not_in_good_repair && arg_premises_unfit_for_habitation && arg_premises_destroyed_or_unsafe && arg_premises_not_vacant && arg_premises_not_legally_available && arg_premises_do_not_meet_rental_standards && arg_premises_unavailable_for_occupation)\ntheorem candidate_renter_prepossession_notice_terminates_has_true_case : candidate_renter_prepossession_notice_terminates true true true true true true true true = true := by decide\ntheorem candidate_renter_prepossession_notice_terminates_has_false_case : candidate_renter_prepossession_notice_terminates false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91M": {
+      "binding": {
+        "section": "91M",
+        "text_sha256": "b9043cdb87f479240ebeb97ddc1ac65c3235e4a3083ad73378b26f5953580f77"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2497.74,
+            "prompt_sha256": "7e4e6ad774f18476ff5c048a214281f56941e537c833aba5ccf5a9bfb8c44e4d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 506,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 208,
+            "load_duration_ns": 134176971
+          }
+        }
+      ],
+      "candidate": {
+        "name": "termination_by_provider",
+        "meaning": "true means the residential rental agreement terminates when the provider has given notice of termination to the renter",
+        "inputs": [
+          "notice_given",
+          "renter_not_in_possession",
+          "reason_for_termination"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "renter_not_in_possession",
+              "value": true
+            },
+            {
+              "input": "reason_for_termination",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the exact legal definition of 'unfit for human habitation' or 'destroyed totally or to such an extent as to be rendered unsafe'",
+          "does not model the timing or duration of the notice period",
+          "does not model the effect of any statutory amendments or exceptions"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "renter_not_in_possession"
+          },
+          {
+            "var": "reason_for_termination"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 231,
+        "sha256": "e1f0fa051458ce10f34b4423a95d61c47c143257d1c9c0e7496d0d72e65623fe",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_termination_by_provider (arg_notice_given arg_renter_not_in_possession arg_reason_for_termination : Bool) : Bool :=\n  (arg_notice_given && arg_renter_not_in_possession && arg_reason_for_termination)\ntheorem candidate_termination_by_provider_has_true_case : candidate_termination_by_provider true true true = true := by decide\ntheorem candidate_termination_by_provider_has_false_case : candidate_termination_by_provider false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91N": {
+      "binding": {
+        "section": "91N",
+        "text_sha256": "9901fda3ca2dca5324968101f2b6b9283cf195ae32da9f1fcde4baa58885ed52"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2681.64,
+            "prompt_sha256": "5a5d6d9dd69e013243f3a48b97057acddff791cc26c45a7c4f051265168275d3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1335,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 131187940
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2142.94,
+            "prompt_sha256": "b692d54887cb61f1263e5b62037d7049338aded59d022b1fdfc61b7a0dcf3e44",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1352,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 177,
+            "load_duration_ns": 131274693
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_provider_apply_to_tribunal",
+        "meaning": "true means the provider is unable to give notice to vacate under subsection (3) because the legal personal representative or next of kin cannot be located",
+        "inputs": [
+          "notice_to_vacate_given",
+          "legal_representative_locatable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_to_vacate_given",
+              "value": false
+            },
+            {
+              "input": "legal_representative_locatable",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L38",
+        "limitations": [
+          "does not model the Tribunal's discretion in making orders",
+          "does not model the requirement for a termination date",
+          "does not model the distinction between fixed and periodic agreements"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "notice_to_vacate_given"
+            }
+          },
+          {
+            "not": {
+              "var": "legal_representative_locatable"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 2219,
+        "end": 2276,
+        "sha256": "f3a539ea4bddce2128e365866f3dd1c7444514ee2327d48d0cb64386f7ab4a46",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_provider_apply_to_tribunal (arg_notice_to_vacate_given arg_legal_representative_locatable : Bool) : Bool :=\n  ((!arg_notice_to_vacate_given) && (!arg_legal_representative_locatable))\ntheorem candidate_can_provider_apply_to_tribunal_has_true_case : candidate_can_provider_apply_to_tribunal false false = true := by decide\ntheorem candidate_can_provider_apply_to_tribunal_has_false_case : candidate_can_provider_apply_to_tribunal false true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91O": {
+      "binding": {
+        "section": "91O",
+        "text_sha256": "93b1fd1b276cb2ae05bedb22a536e57f9fb396a7df5278dde0217b86f4bd6169"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2536.07,
+            "prompt_sha256": "1a6f66906d7d861a64e2aca0d6d5fa7ab4bcbce4f21b9ca0e6e9862352bec795",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 613,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 193,
+            "load_duration_ns": 133851261
+          }
+        }
+      ],
+      "candidate": {
+        "name": "licence_event_alone_terminates_agreement",
+        "meaning": "true means a licence event alone causes termination of the agreement",
+        "inputs": [
+          "licence_application_refused",
+          "licence_expires",
+          "licence_canceled_by_tribunal"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "licence_application_refused",
+              "value": true
+            },
+            {
+              "input": "licence_expires",
+              "value": true
+            },
+            {
+              "input": "licence_canceled_by_tribunal",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6, L7, L8",
+        "limitations": [
+          "does not model the effect of other termination conditions",
+          "does not model the effect of the Rooming House Operators Act 2016",
+          "does not model the effect of the Tribunal's discretion"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "licence_application_refused"
+          },
+          {
+            "var": "licence_expires"
+          },
+          {
+            "var": "licence_canceled_by_tribunal"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 393,
+        "end": 634,
+        "sha256": "45a9d1e1bb37afc55f05b3198dcf211cae4a9cecb956c6dd8623058793287906",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L6",
+          "L7",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_licence_event_alone_terminates_agreement (arg_licence_application_refused arg_licence_expires arg_licence_canceled_by_tribunal : Bool) : Bool :=\n  (arg_licence_application_refused && arg_licence_expires && arg_licence_canceled_by_tribunal)\ntheorem candidate_licence_event_alone_terminates_agreement_has_true_case : candidate_licence_event_alone_terminates_agreement true true true = true := by decide\ntheorem candidate_licence_event_alone_terminates_agreement_has_false_case : candidate_licence_event_alone_terminates_agreement false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "91P": {
+      "binding": {
+        "section": "91P",
+        "text_sha256": "976234d449dc29dd6425cf27b3110edfb7eec46da06a6d30bc9d4c46260731ad"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2607.66,
+            "prompt_sha256": "2d6bcc94d08fb85667c9509bb1f252b5a91e26d434955c7bbd39ece2ba42699c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 780,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 181,
+            "load_duration_ns": 132377840
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prohibit_obtaining_possession_by_entry",
+        "meaning": "true means the residential rental provider or person acting on behalf of them is prohibited from obtaining possession by entry",
+        "inputs": [
+          "entry_peaceable_or_not",
+          "reasonable_grounds_to_believe_abandoned"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "entry_peaceable_or_not",
+              "value": true
+            },
+            {
+              "input": "reasonable_grounds_to_believe_abandoned",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L21, L22",
+        "limitations": [
+          "does not model the definition of 'reasonable grounds to believe abandoned'",
+          "does not model the definition of 'entry' in legal terms",
+          "does not model the penalty structure"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "entry_peaceable_or_not"
+          },
+          {
+            "not": {
+              "var": "reasonable_grounds_to_believe_abandoned"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1279,
+        "end": 1401,
+        "sha256": "7cf9b37a95393edfec66e005614a68f13b6e9a1f4cc7a2f0d01188c7950b3890",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L21",
+          "L22"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prohibit_obtaining_possession_by_entry (arg_entry_peaceable_or_not arg_reasonable_grounds_to_believe_abandoned : Bool) : Bool :=\n  (arg_entry_peaceable_or_not && (!arg_reasonable_grounds_to_believe_abandoned))\ntheorem candidate_prohibit_obtaining_possession_by_entry_has_true_case : candidate_prohibit_obtaining_possession_by_entry true false = true := by decide\ntheorem candidate_prohibit_obtaining_possession_by_entry_has_false_case : candidate_prohibit_obtaining_possession_by_entry false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

@@ -104,6 +104,13 @@
       "generated_tokens": 572,
       "model_elapsed_ms": 7709.7,
       "missing_usage_attempts": 0
+    },
+    "termination": {
+      "recorded_attempts": 18,
+      "prompt_tokens": 11485,
+      "generated_tokens": 4127,
+      "model_elapsed_ms": 56703.81,
+      "missing_usage_attempts": 0
     }
   },
   "uncompared": [
@@ -126,6 +133,12 @@
       "source": "safety_records",
       "section": "68C",
       "status": "failed"
+    },
+    {
+      "source": "termination",
+      "section": "91B",
+      "status": "unbound",
+      "reason": "Draft inputs do not represent the statutory termination basis."
     }
   ],
   "method": "Finite comparison under supplied findings. Reference outputs checked against Lean with --verify-lean.",
@@ -145,7 +158,8 @@
     "rent_account": "22ada48b7c66a7722f48164606316fe0f4d09b15ebea4486e5be5fed73da7da8",
     "assignment": "6a300dc55d3e46f15672b3e8236b6e565f8521cf44509aa32becf6bd756de118",
     "entry": "a33222b77fb272f615b77f490c2847afc71eaac547b4473c9214df96db08996f",
-    "entry_remedies": "3812c6cb9f2759400a41096b3477f05e05771a12ff484ecb44be285aaf651213"
+    "entry_remedies": "3812c6cb9f2759400a41096b3477f05e05771a12ff484ecb44be285aaf651213",
+    "termination": "436c50ac9064fbf43b381ae6cfcf04b9ee89ecd98e96367184a5586f15267e6a"
   },
   "lean_sha256": {
     "InterpretationOfLegislationAct1984": "4dda4c3c86a06d5eefa6cd2aca00438e122607b6473e8d9fe12c310060488b32",
@@ -162,7 +176,8 @@
     "ResidentialTenancyRentAccount": "dca01d70160865f41ee5bfff224eb826f4cf2f5ee86a83b5e1ac6079c8e53550",
     "ResidentialTenancyAssignment": "e9afa3cf73f76155ffb3d32abe1982d62c0adabcca578e9efd41d178337a3a76",
     "ResidentialTenancyEntry": "8253aec43834353542fa55a216a58d641a17a146a2d83c574022eed2db0a5965",
-    "ResidentialTenancyEntryRemedies": "1ab08ca1a9b06080ada226f585028834d8ff3b72f93d2e8d3d62bc87e8017d76"
+    "ResidentialTenancyEntryRemedies": "1ab08ca1a9b06080ada226f585028834d8ff3b72f93d2e8d3d62bc87e8017d76",
+    "ResidentialTenancyTermination": "f104f0a01f958b13a068ef506ab391b9f60196a0bfbb3400008bbdc051acdfb6"
   },
   "comparisons": [
     {
@@ -2357,6 +2372,520 @@
             "providerEntered": true,
             "contrary": false,
             "excuse": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "termination",
+      "section": "91C",
+      "assumptions": "Treat agreement as mutual consent of provider and renter.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "termination",
+      "section": "91D",
+      "assumptions": "Compare vacation with the provider's consent.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "termination",
+      "section": "91E",
+      "assumptions": "Assume notices are valid and specify a date. Compare section 91E(1) only.",
+      "assignments": 16,
+      "differences": 5,
+      "counterexamples": [
+        {
+          "findings": {
+            "vacateNotice": false,
+            "intentionNotice": true,
+            "vacated": false,
+            "section334": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "vacateNotice": false,
+            "intentionNotice": true,
+            "vacated": true,
+            "section334": false
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "vacateNotice": false,
+            "intentionNotice": true,
+            "vacated": true,
+            "section334": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "vacateNotice": true,
+            "intentionNotice": false,
+            "vacated": false,
+            "section334": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "vacateNotice": true,
+            "intentionNotice": true,
+            "vacated": false,
+            "section334": true
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "termination",
+      "section": "91F",
+      "assumptions": "Abandonment is a supplied legal finding.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "termination",
+      "section": "91G",
+      "assumptions": "Notice means a valid division notice. Loss of possession must result from subletting and the period must expire.",
+      "assignments": 32,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice": true,
+            "sublet": true,
+            "lost": true,
+            "because": false,
+            "expired": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "sublet": true,
+            "lost": true,
+            "because": false,
+            "expired": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "sublet": true,
+            "lost": true,
+            "because": true,
+            "expired": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "termination",
+      "section": "91H",
+      "assumptions": "Assume the notice complies with the applicable owner or mortgagee provision. Vacation includes the specified date.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "termination",
+      "section": "91I",
+      "assumptions": "Assume the notice complies with the applicable owner or mortgagee provision. Vacation includes the specified date.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "termination",
+      "section": "91J",
+      "assumptions": "Compare a possible merger basis, without asserting automatic termination.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "termination",
+      "section": "91K",
+      "assumptions": "Disclaimer is a supplied legal finding. Accepted repudiation is an example, not the only route.",
+      "assignments": 32,
+      "differences": 16,
+      "counterexamples": [
+        {
+          "findings": {
+            "given": false,
+            "repudiated": false,
+            "accepted": false,
+            "exists": false,
+            "established": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "given": false,
+            "repudiated": false,
+            "accepted": false,
+            "exists": true,
+            "established": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "given": false,
+            "repudiated": false,
+            "accepted": true,
+            "exists": false,
+            "established": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "given": false,
+            "repudiated": false,
+            "accepted": true,
+            "exists": true,
+            "established": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "given": false,
+            "repudiated": true,
+            "accepted": false,
+            "exists": false,
+            "established": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "given": false,
+            "repudiated": true,
+            "accepted": false,
+            "exists": true,
+            "established": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "given": false,
+            "repudiated": true,
+            "accepted": true,
+            "exists": false,
+            "established": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "given": false,
+            "repudiated": true,
+            "accepted": true,
+            "exists": true,
+            "established": true
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "termination",
+      "section": "91L",
+      "assumptions": "Grounds are alternatives and the renter must not have entered possession.",
+      "assignments": 512,
+      "differences": 127,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice": true,
+            "repair": false,
+            "unfit": false,
+            "unsafe": false,
+            "vacant": false,
+            "legal": false,
+            "standards": false,
+            "other": true,
+            "notEntered": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "notice": true,
+            "repair": false,
+            "unfit": false,
+            "unsafe": false,
+            "vacant": false,
+            "legal": false,
+            "standards": true,
+            "other": false,
+            "notEntered": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "notice": true,
+            "repair": false,
+            "unfit": false,
+            "unsafe": false,
+            "vacant": false,
+            "legal": false,
+            "standards": true,
+            "other": true,
+            "notEntered": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "notice": true,
+            "repair": false,
+            "unfit": false,
+            "unsafe": false,
+            "vacant": false,
+            "legal": true,
+            "standards": false,
+            "other": false,
+            "notEntered": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "notice": true,
+            "repair": false,
+            "unfit": false,
+            "unsafe": false,
+            "vacant": false,
+            "legal": true,
+            "standards": false,
+            "other": true,
+            "notEntered": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "notice": true,
+            "repair": false,
+            "unfit": false,
+            "unsafe": false,
+            "vacant": false,
+            "legal": true,
+            "standards": true,
+            "other": false,
+            "notEntered": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "notice": true,
+            "repair": false,
+            "unfit": false,
+            "unsafe": false,
+            "vacant": false,
+            "legal": true,
+            "standards": true,
+            "other": true,
+            "notEntered": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "notice": true,
+            "repair": false,
+            "unfit": false,
+            "unsafe": false,
+            "vacant": true,
+            "legal": false,
+            "standards": false,
+            "other": false,
+            "notEntered": true
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "termination",
+      "section": "91M",
+      "assumptions": "The draft's reason means unfitness or destruction rendering the premises unsafe.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "source": "termination",
+      "section": "91N",
+      "assumptions": "Assume a sole renter died. Inability to give notice because the representative or kin cannot be located is required.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice": false,
+            "locatable": false,
+            "unable": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "locatable": false,
+            "unable": true
+          },
+          "draft": false,
+          "lean_reference": true
+        }
+      ]
+    },
+    {
+      "source": "termination",
+      "section": "91O",
+      "assumptions": "Compare termination solely because of the licensing events.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "refused": true,
+            "expired": true,
+            "cancelled": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "termination",
+      "section": "91P",
+      "assumptions": "Compare subsection (2). The draft omits provider, contrary-to-Act and possession findings.",
+      "assignments": 32,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "findings": {
+            "entered": true,
+            "provider": false,
+            "contrary": false,
+            "obtains": false,
+            "grounds": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "entered": true,
+            "provider": false,
+            "contrary": false,
+            "obtains": true,
+            "grounds": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "entered": true,
+            "provider": false,
+            "contrary": true,
+            "obtains": false,
+            "grounds": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "entered": true,
+            "provider": false,
+            "contrary": true,
+            "obtains": true,
+            "grounds": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "entered": true,
+            "provider": true,
+            "contrary": false,
+            "obtains": false,
+            "grounds": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "entered": true,
+            "provider": true,
+            "contrary": false,
+            "obtains": true,
+            "grounds": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "entered": true,
+            "provider": true,
+            "contrary": true,
+            "obtains": false,
+            "grounds": false
           },
           "draft": true,
           "lean_reference": false

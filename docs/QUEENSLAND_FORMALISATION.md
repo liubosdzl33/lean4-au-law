@@ -492,3 +492,25 @@ relevant statutory scope, notice contents and causation findings. An earlier
 attempt stopped after one model request because Lean was missing from PATH.
 Its usage was not saved. The drafting tool now checks for Lean before requesting
 a model response.
+
+
+## Termination notice procedure
+
+[TerminationNoticeProcedure.lean](../LeanAuLaw/Queensland/TerminationNoticeProcedure.lean)
+covers selected rules in sections 324A–328. The model distinguishes the earliest
+qualifying end date from the default after a sole tenant dies. It checks notice
+fields, specified handover-day objections and minimum remedy periods. Calendar
+month boundaries, qualifying notices and other legal findings are supplied.
+
+Run `python3 tools/draft_queensland.py --source tenancies --notice-procedure`
+to generate local drafts. Add `--check` to validate stored records.
+Run `python3 -m tools.compare_queensland_notice_procedure --check --verify-lean`
+to reproduce the [restricted comparisons](../reports/qld_notice_procedure_comparisons.json).
+
+Qwen3 8B recorded 14 attempts, 15,845 prompt tokens, 4,563 generated tokens
+and 64.67 seconds of model-call time, including retries. Five candidates
+passed validation. Section 325 describes the approved form itself, which the
+draft's notice-content inputs cannot establish. Section 324A differs on three
+assignments. Sections 326 and 327 are compared under the stated form and
+ground assumptions. Section 328 is compared for four- and five-day periods
+and long moveable tenancies.

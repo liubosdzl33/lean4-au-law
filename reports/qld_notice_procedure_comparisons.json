@@ -1,0 +1,85 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "167c1f1a80ab5bf7e3572fae2e13f18ad34502355006d0506183e75599b20946",
+  "lean_sha256": "465ae8052b619525acbc84053c705bb6de053579c291fd5a4f04a1d3f32e7430",
+  "usage": {
+    "attempts": 14,
+    "missing_usage": 0,
+    "prompt_tokens": 15845,
+    "generated_tokens": 4563,
+    "model_elapsed_ms": 64665.41
+  },
+  "comparisons": [
+    {
+      "section": "324A",
+      "status": "unreviewed",
+      "assumptions": "The sole tenant died; notices, agreement and application qualify under subsection (1). Both tenancy types have a default.",
+      "assignments": 32,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice_given_by_representative_or_relative": false,
+            "notice_given_by_lessor": false,
+            "agreement_made": false,
+            "application_made": false,
+            "agreement_type_short_tenancy": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_given_by_representative_or_relative": true,
+            "notice_given_by_lessor": true,
+            "agreement_made": true,
+            "application_made": true,
+            "agreement_type_short_tenancy": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice_given_by_representative_or_relative": true,
+            "notice_given_by_lessor": true,
+            "agreement_made": true,
+            "application_made": true,
+            "agreement_type_short_tenancy": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "325",
+      "status": "unreviewed",
+      "limitation": "Notice contents do not establish what the approved form provides for."
+    },
+    {
+      "section": "326",
+      "status": "unreviewed",
+      "assumptions": "The form requires an attachment. The handover day requires vacant possession to the lessor. Subsection (2) is checked separately.",
+      "assignments": 128,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "327",
+      "status": "unreviewed",
+      "assumptions": "Only notices stating a ground are considered; vacant possession is to the lessor on the specified day.",
+      "assignments": 64,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "328",
+      "status": "unreviewed",
+      "assumptions": "Long tenancies here are long moveable tenancies. The period is five days when flagged, otherwise four.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

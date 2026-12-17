@@ -3677,3 +3677,14 @@ checks selected rules in sections 317–320. The
 assignments in the section 318 draft. The other three drafts agree on the
 restricted domains. These results assume the relevant statutory scope and do
 not establish a conflict between provisions.
+
+
+## Queensland termination notice procedure
+
+The [procedure model](../LeanAuLaw/Queensland/TerminationNoticeProcedure.lean)
+checks selected rules in sections 324A–328. The
+[restricted comparisons](qld_notice_procedure_comparisons.json) find three
+differing assignments for the section 324A draft. Section 325 cannot be
+compared from the draft's notice-content inputs. The other three drafts agree
+on the restricted domains. These findings concern draft encodings and do not
+establish a conflict between statutory provisions.

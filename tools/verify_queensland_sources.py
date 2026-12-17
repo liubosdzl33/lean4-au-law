@@ -399,6 +399,16 @@ _rooming["headings"].update({
 })
 _rooming["pairs"].extend(zip(["317", "318", "319", "320"], ["318", "319", "320", "321"]))
 
+_rooming["headings"].update({
+    "324A": "Death of sole tenant",
+    "325": "Notice to remedy breach",
+    "326": "Notice to leave",
+    "327": "Notice of intention to leave",
+    "328": "Allowed remedy period",
+    "333": "Withdrawing notice to leave for unremedied breach",
+})
+_rooming["pairs"].extend(zip(["324A", "325", "326", "327", "328"], ["325", "326", "327", "328", "333"]))
+
 
 def read_source(key: str, download: bool = False) -> tuple[dict, bytes]:
     source = next(s for s in json.loads(MANIFEST.read_text())["sources"] if s["key"] == key)

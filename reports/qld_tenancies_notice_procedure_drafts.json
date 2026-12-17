@@ -1,0 +1,1145 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "324A": "When does the default end date apply after the death of a sole tenant?",
+      "325": "What must the approved form for a notice to remedy breach provide for?",
+      "326": "What must a notice to leave include under subsection 326(1)?",
+      "327": "What must a notice of intention to leave include under subsection 327(1)?",
+      "328": "When is an allowed remedy period of five days sufficient?"
+    }
+  },
+  "drafts": {
+    "324A": {
+      "binding": {
+        "section": "324A",
+        "text_sha256": "48c83ac1443acc1e849f0bd88db1b8f4b4788b8447214587d37fa8774e316f67"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 6105.13,
+            "prompt_sha256": "332d39323ef4812a3e542476834cc19f74f7d9a3f692f0b2e60c976f0eb48fbf",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 720,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 416,
+            "load_duration_ns": 137750491
+          },
+          "candidate": {
+            "name": "default_end_date_applies",
+            "meaning": "true means the default end date applies after the death of a sole tenant",
+            "inputs": [
+              "notice_given_by_representative_or_relative",
+              "notice_given_by_lessor",
+              "agreement_made",
+              "application_made",
+              "agreement_type_short_tenancy"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given_by_representative_or_relative",
+                  "value": true
+                },
+                {
+                  "input": "notice_given_by_lessor",
+                  "value": true
+                },
+                {
+                  "input": "agreement_made",
+                  "value": true
+                },
+                {
+                  "input": "application_made",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "agreement_type_short_tenancy",
+                  "value": true
+                },
+                {
+                  "input": "notice_given_by_representative_or_relative",
+                  "value": false
+                },
+                {
+                  "input": "notice_given_by_lessor",
+                  "value": false
+                },
+                {
+                  "input": "agreement_made",
+                  "value": false
+                },
+                {
+                  "input": "application_made",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26, L27, L28, L29",
+            "limitations": [
+              "the exact day of death is not modeled",
+              "the definition of 'short tenancy (moveable dwelling)' is not modeled",
+              "the role of the tribunal is not modeled",
+              "the withdrawal of notice or application is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5429.07,
+            "prompt_sha256": "86f825efdc0a8161bf47f322ee464305ee1d493fdb5a44d9f895d1da27034965",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1139,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 375,
+            "load_duration_ns": 131415121
+          },
+          "candidate": {
+            "name": "default_end_date_applies",
+            "meaning": "true means the default end date applies after the death of a sole tenant",
+            "inputs": [
+              "notice_given_by_representative_or_relative",
+              "notice_given_by_lessor",
+              "agreement_made",
+              "application_made",
+              "agreement_type_short_tenancy"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given_by_representative_or_relative",
+                  "value": true
+                },
+                {
+                  "input": "notice_given_by_lessor",
+                  "value": true
+                },
+                {
+                  "input": "agreement_made",
+                  "value": true
+                },
+                {
+                  "input": "application_made",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "agreement_type_short_tenancy",
+                  "value": true
+                },
+                {
+                  "input": "notice_given_by_representative_or_relative",
+                  "value": false
+                },
+                {
+                  "input": "notice_given_by_lessor",
+                  "value": false
+                },
+                {
+                  "input": "agreement_made",
+                  "value": false
+                },
+                {
+                  "input": "application_made",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19",
+            "limitations": [
+              "the exact day of death is not modeled",
+              "the definition of 'short tenancy (moveable dwelling)' is not modeled",
+              "the role of the tribunal is not modeled",
+              "the withdrawal of notice or application is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4562.03,
+            "prompt_sha256": "f6b7baa122ad104dd6b64cf906c3f69c36bb2677de9b921b0a68bfd5572cbc9e",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1099,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 334,
+            "load_duration_ns": 133988052
+          },
+          "candidate": {
+            "name": "default_end_date_applies",
+            "meaning": "true means the default end date applies after the death of a sole tenant",
+            "inputs": [
+              "notice_given_by_representative_or_relative",
+              "notice_given_by_lessor",
+              "agreement_made",
+              "application_made",
+              "agreement_type_short_tenancy"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "notice_given_by_representative_or_relative",
+                  "value": true
+                },
+                {
+                  "input": "notice_given_by_lessor",
+                  "value": true
+                },
+                {
+                  "input": "agreement_made",
+                  "value": true
+                },
+                {
+                  "input": "application_made",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "agreement_type_short_tenancy",
+                  "value": true
+                },
+                {
+                  "input": "notice_given_by_representative_or_relative",
+                  "value": false
+                },
+                {
+                  "input": "notice_given_by_lessor",
+                  "value": false
+                },
+                {
+                  "input": "agreement_made",
+                  "value": false
+                },
+                {
+                  "input": "application_made",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19",
+            "limitations": [
+              "the exact day of death is not modeled",
+              "the definition of 'short tenancy (moveable dwelling)' is not modeled",
+              "the role of the tribunal is not modeled",
+              "the withdrawal of notice or application is not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3468.68,
+            "prompt_sha256": "0256502b138ae5c5f701d8f9560c4e7af7049dc1e1fe486896c35fcaa4ec1ee5",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1123,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 276,
+            "load_duration_ns": 133104957
+          }
+        }
+      ],
+      "candidate": {
+        "name": "default_end_date_applies",
+        "meaning": "true means the default end date applies after the death of a sole tenant",
+        "inputs": [
+          "notice_given_by_representative_or_relative",
+          "notice_given_by_lessor",
+          "agreement_made",
+          "application_made",
+          "agreement_type_short_tenancy"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given_by_representative_or_relative",
+              "value": true
+            },
+            {
+              "input": "notice_given_by_lessor",
+              "value": true
+            },
+            {
+              "input": "agreement_made",
+              "value": true
+            },
+            {
+              "input": "application_made",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "agreement_type_short_tenancy",
+              "value": true
+            },
+            {
+              "input": "notice_given_by_representative_or_relative",
+              "value": false
+            },
+            {
+              "input": "notice_given_by_lessor",
+              "value": false
+            },
+            {
+              "input": "agreement_made",
+              "value": false
+            },
+            {
+              "input": "application_made",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the exact day of death is not modeled",
+          "the definition of 'short tenancy (moveable dwelling)' is not modeled",
+          "the role of the tribunal is not modeled",
+          "the withdrawal of notice or application is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_given_by_representative_or_relative"
+              },
+              {
+                "var": "notice_given_by_lessor"
+              },
+              {
+                "var": "agreement_made"
+              },
+              {
+                "var": "application_made"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "agreement_type_short_tenancy"
+              },
+              {
+                "not": {
+                  "var": "notice_given_by_representative_or_relative"
+                }
+              },
+              {
+                "not": {
+                  "var": "notice_given_by_lessor"
+                }
+              },
+              {
+                "not": {
+                  "var": "agreement_made"
+                }
+              },
+              {
+                "not": {
+                  "var": "application_made"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 149,
+        "sha256": "12851b14c88e2afa2d73a577ab1a318b3b0f579f8691b9c6fb63f8aa84850537",
+        "truth_table_rows": 32,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_default_end_date_applies (arg_notice_given_by_representative_or_relative arg_notice_given_by_lessor arg_agreement_made arg_application_made arg_agreement_type_short_tenancy : Bool) : Bool :=\n  ((arg_notice_given_by_representative_or_relative && arg_notice_given_by_lessor && arg_agreement_made && arg_application_made) || (arg_agreement_type_short_tenancy && (!arg_notice_given_by_representative_or_relative) && (!arg_notice_given_by_lessor) && (!arg_agreement_made) && (!arg_application_made)))\ntheorem candidate_default_end_date_applies_has_true_case : candidate_default_end_date_applies false false false false true = true := by decide\ntheorem candidate_default_end_date_applies_has_false_case : candidate_default_end_date_applies false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "325": {
+      "binding": {
+        "section": "325",
+        "text_sha256": "8ad275f38115faf48c47a4835e035d1988d8f2fe53b18a0f7dac45514e78574f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3016.31,
+            "prompt_sha256": "f6e813037ea4337ff82c4d5d01869aa2ac20ad14ac839eb17d5db4a874dc305a",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 382,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 223,
+            "load_duration_ns": 129847636
+          }
+        }
+      ],
+      "candidate": {
+        "name": "approved_form_provides",
+        "meaning": "true means the approved form provides for the notice to be signed by or for the party giving the notice, to include particulars of the breach, and to state the day by which the party to whom the notice is directed is required to remedy the breach",
+        "inputs": [
+          "notice_signed",
+          "particulars_included",
+          "day_stated"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_signed",
+              "value": true
+            },
+            {
+              "input": "particulars_included",
+              "value": true
+            },
+            {
+              "input": "day_stated",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4, L5, L6",
+        "limitations": [
+          "does not model the content or form of the breach particulars",
+          "does not model the legal consequences of failing to comply with the approved form",
+          "does not model the process for verifying compliance with the approved form"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_signed"
+          },
+          {
+            "var": "particulars_included"
+          },
+          {
+            "var": "day_stated"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 33,
+        "end": 378,
+        "sha256": "7163d11e3440706104e85f9ae021a1e4de34c30cd945878e25504f3e8fe45150",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_approved_form_provides (arg_notice_signed arg_particulars_included arg_day_stated : Bool) : Bool :=\n  (arg_notice_signed && arg_particulars_included && arg_day_stated)\ntheorem candidate_approved_form_provides_has_true_case : candidate_approved_form_provides true true true = true := by decide\ntheorem candidate_approved_form_provides_has_false_case : candidate_approved_form_provides false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "326": {
+      "binding": {
+        "section": "326",
+        "text_sha256": "d831408e5d2205ade50a85fe93e43169461f238da22ef283990944154bed68e2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5381.11,
+            "prompt_sha256": "67af2d69c10020b710a7a25fce080774363bb8a9fbb81471c60e97b4416dd7d9",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1209,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 365,
+            "load_duration_ns": 136596332
+          },
+          "candidate": {
+            "name": "notice_to_leave_include",
+            "meaning": "true means the notice to leave includes all the elements specified in subsection 326(1) of the Residential Tenancies and Rooming Accommodation Act 2008",
+            "inputs": [
+              "approved_form",
+              "lessor_signature",
+              "premises_identified",
+              "handover_day_specified",
+              "ground_stated",
+              "ground_particulars_given",
+              "required_information_accompanied"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "approved_form",
+                  "value": true
+                },
+                {
+                  "input": "lessor_signature",
+                  "value": true
+                },
+                {
+                  "input": "premises_identified",
+                  "value": true
+                },
+                {
+                  "input": "handover_day_specified",
+                  "value": true
+                },
+                {
+                  "input": "ground_stated",
+                  "value": true
+                },
+                {
+                  "input": "ground_particulars_given",
+                  "value": true
+                },
+                {
+                  "input": "required_information_accompanied",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13",
+            "limitations": [
+              "the requirement for the notice to be in the approved form is not defined in the source text",
+              "the definition of 'approved form' is not provided",
+              "the requirement to 'state the ground on which the notice is given' is not elaborated",
+              "the requirement to 'give particulars of the ground' is not defined",
+              "the requirement to 'accompany information' is not specified"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5389.73,
+            "prompt_sha256": "520f1a9ac9ae86ecc434bd7a2da886eee58f9ed2bd837b3539b5222665efc167",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1585,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 369,
+            "load_duration_ns": 135619447
+          },
+          "candidate": {
+            "name": "notice_to_leave_include",
+            "meaning": "true means the notice to leave includes all the elements specified in subsection 326(1) of the Residential Tenancies and Rooming Accommodation Act 2008",
+            "inputs": [
+              "approved_form",
+              "lessor_signature",
+              "premises_identified",
+              "handover_day_specified",
+              "ground_stated",
+              "ground_particulars_given",
+              "required_information_accompanied"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "approved_form",
+                  "value": true
+                },
+                {
+                  "input": "lessor_signature",
+                  "value": true
+                },
+                {
+                  "input": "premises_identified",
+                  "value": true
+                },
+                {
+                  "input": "handover_day_specified",
+                  "value": true
+                },
+                {
+                  "input": "ground_stated",
+                  "value": true
+                },
+                {
+                  "input": "ground_particulars_given",
+                  "value": true
+                },
+                {
+                  "input": "required_information_accompanied",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13",
+            "limitations": [
+              "the requirement for the notice to be in the approved form is not defined in the source text",
+              "the definition of 'approved form' is not provided",
+              "the requirement to 'state the ground on which the notice is given' is not elaborated",
+              "the requirement to 'give particulars of the ground' is not defined",
+              "the requirement to 'accompany information' is not specified"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5091.02,
+            "prompt_sha256": "520f1a9ac9ae86ecc434bd7a2da886eee58f9ed2bd837b3539b5222665efc167",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1585,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 369,
+            "load_duration_ns": 139624359
+          },
+          "candidate": {
+            "name": "notice_to_leave_include",
+            "meaning": "true means the notice to leave includes all the elements specified in subsection 326(1) of the Residential Tenancies and Rooming Accommodation Act 2008",
+            "inputs": [
+              "approved_form",
+              "lessor_signature",
+              "premises_identified",
+              "handover_day_specified",
+              "ground_stated",
+              "ground_particulars_given",
+              "required_information_accompanied"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "approved_form",
+                  "value": true
+                },
+                {
+                  "input": "lessor_signature",
+                  "value": true
+                },
+                {
+                  "input": "premises_identified",
+                  "value": true
+                },
+                {
+                  "input": "handover_day_specified",
+                  "value": true
+                },
+                {
+                  "input": "ground_stated",
+                  "value": true
+                },
+                {
+                  "input": "ground_particulars_given",
+                  "value": true
+                },
+                {
+                  "input": "required_information_accompanied",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13",
+            "limitations": [
+              "the requirement for the notice to be in the approved form is not defined in the source text",
+              "the definition of 'approved form' is not provided",
+              "the requirement to 'state the ground on which the notice is given' is not elaborated",
+              "the requirement to 'give particulars of the ground' is not defined",
+              "the requirement to 'accompany information' is not specified"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4806.1,
+            "prompt_sha256": "9d71cc3890d716b7298cf5130d3d7ddbb34f5c09ce0ec6c26f4ae784aa1d0588",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1609,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 334,
+            "load_duration_ns": 131756196
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_to_leave_include",
+        "meaning": "true means the notice to leave includes all the elements specified in subsection 326(1) of the Residential Tenancies and Rooming Accommodation Act 2008",
+        "inputs": [
+          "approved_form",
+          "lessor_signature",
+          "premises_identified",
+          "handover_day_specified",
+          "ground_stated",
+          "ground_particulars_given",
+          "required_information_accompanied"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "approved_form",
+              "value": true
+            },
+            {
+              "input": "lessor_signature",
+              "value": true
+            },
+            {
+              "input": "premises_identified",
+              "value": true
+            },
+            {
+              "input": "handover_day_specified",
+              "value": true
+            },
+            {
+              "input": "ground_stated",
+              "value": true
+            },
+            {
+              "input": "ground_particulars_given",
+              "value": true
+            },
+            {
+              "input": "required_information_accompanied",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the requirement for the notice to be in the approved form is not defined in the source text",
+          "the definition of 'approved form' is not provided",
+          "the requirement to 'state the ground on which the notice is given' is not elaborated",
+          "the requirement to 'give particulars of the ground' is not defined",
+          "the requirement to 'accompany information' is not specified"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "approved_form"
+          },
+          {
+            "var": "lessor_signature"
+          },
+          {
+            "var": "premises_identified"
+          },
+          {
+            "var": "handover_day_specified"
+          },
+          {
+            "var": "ground_stated"
+          },
+          {
+            "var": "ground_particulars_given"
+          },
+          {
+            "var": "required_information_accompanied"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 119,
+        "sha256": "28af4e68e3dd0bfd04e870e7e95a32ee4c4816b517069c849d74daa77d87d945",
+        "truth_table_rows": 128,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_to_leave_include (arg_approved_form arg_lessor_signature arg_premises_identified arg_handover_day_specified arg_ground_stated arg_ground_particulars_given arg_required_information_accompanied : Bool) : Bool :=\n  (arg_approved_form && arg_lessor_signature && arg_premises_identified && arg_handover_day_specified && arg_ground_stated && arg_ground_particulars_given && arg_required_information_accompanied)\ntheorem candidate_notice_to_leave_include_has_true_case : candidate_notice_to_leave_include true true true true true true true = true := by decide\ntheorem candidate_notice_to_leave_include_has_false_case : candidate_notice_to_leave_include false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "327": {
+      "binding": {
+        "section": "327",
+        "text_sha256": "8f7c59a3053be39f59d3c6995f38d0ea4003ff2d09c55c0c0c778d95fe21d934"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4750.48,
+            "prompt_sha256": "a14f7e43f7796f6355c8ec429dfccc0d6be75501a12e17bcc9e32bf7e9b26cef",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 994,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 326,
+            "load_duration_ns": 130495176
+          },
+          "candidate": {
+            "name": "notice_of_intention_to_leave_include",
+            "meaning": "true means the notice includes all the required elements under subsection 327(1)",
+            "inputs": [
+              "approved_form",
+              "signed_by_or_for_tenant",
+              "identify_premises",
+              "state_intends_handing_over_vacant_possession",
+              "state_ground_or_without_ground",
+              "particulars_of_ground_if_not_without_ground"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "approved_form",
+                  "value": true
+                },
+                {
+                  "input": "signed_by_or_for_tenant",
+                  "value": true
+                },
+                {
+                  "input": "identify_premises",
+                  "value": true
+                },
+                {
+                  "input": "state_intends_handing_over_vacant_possession",
+                  "value": true
+                },
+                {
+                  "input": "state_ground_or_without_ground",
+                  "value": true
+                },
+                {
+                  "input": "particulars_of_ground_if_not_without_ground",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12",
+            "limitations": [
+              "handover_day_not_before_minimum_notice_period",
+              "handover_day_for_end_of_short_tenancy",
+              "notice_not_ineffective_for_periodic_agreement",
+              "notice_not_ineffective_for_fixed_term_agreement",
+              "minimum_notice_period_definition"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4706.39,
+            "prompt_sha256": "ce880216398457773ed8d6c9c25a95b33aaf28dc3c8f88e94cb63b76cf68e4a3",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1329,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 326,
+            "load_duration_ns": 133386961
+          },
+          "candidate": {
+            "name": "notice_of_intention_to_leave_include",
+            "meaning": "true means the notice includes all the required elements under subsection 327(1)",
+            "inputs": [
+              "approved_form",
+              "signed_by_or_for_tenant",
+              "identify_premises",
+              "state_intends_handing_over_vacant_possession",
+              "state_ground_or_without_ground",
+              "particulars_of_ground_if_not_without_ground"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "approved_form",
+                  "value": true
+                },
+                {
+                  "input": "signed_by_or_for_tenant",
+                  "value": true
+                },
+                {
+                  "input": "identify_premises",
+                  "value": true
+                },
+                {
+                  "input": "state_intends_handing_over_vacant_possession",
+                  "value": true
+                },
+                {
+                  "input": "state_ground_or_without_ground",
+                  "value": true
+                },
+                {
+                  "input": "particulars_of_ground_if_not_without_ground",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12",
+            "limitations": [
+              "handover_day_not_before_minimum_notice_period",
+              "handover_day_for_end_of_short_tenancy",
+              "notice_not_ineffective_for_periodic_agreement",
+              "notice_not_ineffective_for_fixed_term_agreement",
+              "minimum_notice_period_definition"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4491.44,
+            "prompt_sha256": "ce880216398457773ed8d6c9c25a95b33aaf28dc3c8f88e94cb63b76cf68e4a3",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1329,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 326,
+            "load_duration_ns": 140178258
+          },
+          "candidate": {
+            "name": "notice_of_intention_to_leave_include",
+            "meaning": "true means the notice includes all the required elements under subsection 327(1)",
+            "inputs": [
+              "approved_form",
+              "signed_by_or_for_tenant",
+              "identify_premises",
+              "state_intends_handing_over_vacant_possession",
+              "state_ground_or_without_ground",
+              "particulars_of_ground_if_not_without_ground"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "approved_form",
+                  "value": true
+                },
+                {
+                  "input": "signed_by_or_for_tenant",
+                  "value": true
+                },
+                {
+                  "input": "identify_premises",
+                  "value": true
+                },
+                {
+                  "input": "state_intends_handing_over_vacant_possession",
+                  "value": true
+                },
+                {
+                  "input": "state_ground_or_without_ground",
+                  "value": true
+                },
+                {
+                  "input": "particulars_of_ground_if_not_without_ground",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12",
+            "limitations": [
+              "handover_day_not_before_minimum_notice_period",
+              "handover_day_for_end_of_short_tenancy",
+              "notice_not_ineffective_for_periodic_agreement",
+              "notice_not_ineffective_for_fixed_term_agreement",
+              "minimum_notice_period_definition"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3867.22,
+            "prompt_sha256": "097ec144db1fa9331d1cc0ec121c533eb39672c7e24c8d46022add5c2d245e3a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1353,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 287,
+            "load_duration_ns": 131290408
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_of_intention_to_leave_include",
+        "meaning": "true means the notice includes all the required elements under subsection 327(1)",
+        "inputs": [
+          "approved_form",
+          "signed_by_or_for_tenant",
+          "identify_premises",
+          "state_intends_handing_over_vacant_possession",
+          "state_ground_or_without_ground",
+          "particulars_of_ground_if_not_without_ground"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "approved_form",
+              "value": true
+            },
+            {
+              "input": "signed_by_or_for_tenant",
+              "value": true
+            },
+            {
+              "input": "identify_premises",
+              "value": true
+            },
+            {
+              "input": "state_intends_handing_over_vacant_possession",
+              "value": true
+            },
+            {
+              "input": "state_ground_or_without_ground",
+              "value": true
+            },
+            {
+              "input": "particulars_of_ground_if_not_without_ground",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "handover_day_not_before_minimum_notice_period",
+          "handover_day_for_end_of_short_tenancy",
+          "notice_not_ineffective_for_periodic_agreement",
+          "notice_not_ineffective_for_fixed_term_agreement",
+          "minimum_notice_period_definition"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "approved_form"
+          },
+          {
+            "var": "signed_by_or_for_tenant"
+          },
+          {
+            "var": "identify_premises"
+          },
+          {
+            "var": "state_intends_handing_over_vacant_possession"
+          },
+          {
+            "var": "state_ground_or_without_ground"
+          },
+          {
+            "var": "particulars_of_ground_if_not_without_ground"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 145,
+        "sha256": "6a6fc1257de133e9fa44b35adaea5ce3a4cb848499d981d6c5381620af9ecf9b",
+        "truth_table_rows": 64,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_of_intention_to_leave_include (arg_approved_form arg_signed_by_or_for_tenant arg_identify_premises arg_state_intends_handing_over_vacant_possession arg_state_ground_or_without_ground arg_particulars_of_ground_if_not_without_ground : Bool) : Bool :=\n  (arg_approved_form && arg_signed_by_or_for_tenant && arg_identify_premises && arg_state_intends_handing_over_vacant_possession && arg_state_ground_or_without_ground && arg_particulars_of_ground_if_not_without_ground)\ntheorem candidate_notice_of_intention_to_leave_include_has_true_case : candidate_notice_of_intention_to_leave_include true true true true true true = true := by decide\ntheorem candidate_notice_of_intention_to_leave_include_has_false_case : candidate_notice_of_intention_to_leave_include false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "328": {
+      "binding": {
+        "section": "328",
+        "text_sha256": "f0a9a203fe5adeac2dee268457bc65f49abb85de8d2782f86d7bebb641bfb70f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3600.7,
+            "prompt_sha256": "58ef0951d35c2a827a0730b4c35052dfb2e669481a79aaf1ea5efa543c540c15",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 389,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 237,
+            "load_duration_ns": 133843308
+          }
+        }
+      ],
+      "candidate": {
+        "name": "allowed_remedy_period_sufficient",
+        "meaning": "true means the allowed remedy period of five days is sufficient for the purpose of the notice to remedy breach under subsection (2) of section 328",
+        "inputs": [
+          "notice_given",
+          "breach_of_rent_term",
+          "agreement_long_tenancy",
+          "remedy_period_ends_after_5_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "breach_of_rent_term",
+              "value": true
+            },
+            {
+              "input": "agreement_long_tenancy",
+              "value": true
+            },
+            {
+              "input": "remedy_period_ends_after_5_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L8",
+        "limitations": [
+          "does not model the exact legal reasoning for sufficiency of the five-day period",
+          "does not model the context of the breach or the nature of the agreement",
+          "does not model the relationship between the notice and the remedy period"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "breach_of_rent_term"
+          },
+          {
+            "var": "agreement_long_tenancy"
+          },
+          {
+            "var": "remedy_period_ends_after_5_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 393,
+        "end": 517,
+        "sha256": "896a6026a6b958c3099e9b8a5eda898781313b686ea9fe95e4cde0e1c1577f3b",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L7",
+          "L8"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_allowed_remedy_period_sufficient (arg_notice_given arg_breach_of_rent_term arg_agreement_long_tenancy arg_remedy_period_ends_after_5_days : Bool) : Bool :=\n  (arg_notice_given && arg_breach_of_rent_term && arg_agreement_long_tenancy && arg_remedy_period_ends_after_5_days)\ntheorem candidate_allowed_remedy_period_sufficient_has_true_case : candidate_allowed_remedy_period_sufficient true true true true = true := by decide\ntheorem candidate_allowed_remedy_period_sufficient_has_false_case : candidate_allowed_remedy_period_sufficient false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

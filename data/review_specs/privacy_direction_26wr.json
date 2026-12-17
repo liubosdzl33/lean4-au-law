@@ -1,0 +1,326 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "26WR",
+  "provision_key": "v3:47f65d259eac87763c3a1a0ef5b0d9a5ae4323d60799bdeae7e4ae70e8e86dd7",
+  "provision_sha256": "c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "26WR": {
+      "start": 0,
+      "end": 3719,
+      "sha256": "c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10"
+    },
+    "26WR(1)": {
+      "start": 67,
+      "end": 402,
+      "sha256": "24e4db9258792b6082a561534ee09da792ce27825bd4b36dbb0b6bd55222dd21"
+    },
+    "26WR(2)": {
+      "start": 403,
+      "end": 1361,
+      "sha256": "58817e8351e432773b53f56aef4beac8ad4249cb254035a7cd319e7fd2bebe28"
+    },
+    "26WR(3)": {
+      "start": 1362,
+      "end": 1583,
+      "sha256": "ad22a16fe2b546dcc0775dc78621b6147a05211c8a8d6eb8f2cc5732bbe8c763"
+    },
+    "26WR(4)": {
+      "start": 1584,
+      "end": 2061,
+      "sha256": "0610b87f710c7bd89b1ccb9fd53cca9b57c6f52f6970f64b3d41124a979cc346"
+    },
+    "26WR(5)": {
+      "start": 2062,
+      "end": 2305,
+      "sha256": "67522d3b875cb3a95c44078699cd7519e5af290ed31a44b3ce52d3ab920b758e"
+    },
+    "26WR(6)": {
+      "start": 2306,
+      "end": 2799,
+      "sha256": "e9d289eb6a05a62248c2ac0f57d0bbffae2e1d3e2aeea47895449f22f3198064"
+    },
+    "26WR(7)": {
+      "start": 2800,
+      "end": 2889,
+      "sha256": "e4593d28fe65dbf353e92affe3c73ecb0df86ce89fa3903a349023450d173edc"
+    },
+    "26WR(8)": {
+      "start": 2890,
+      "end": 3331,
+      "sha256": "91d44460c2739032ca7832e982174dcd6c1c5d428703a9eed98d076408467193"
+    },
+    "26WR(9)": {
+      "start": 3332,
+      "end": 3601,
+      "sha256": "a0e6f088bc19dc789a2eccf477a1e3015b257f67e40dfef8e272bc45e08c4b38"
+    },
+    "26WR(10)": {
+      "start": 3602,
+      "end": 3719,
+      "sha256": "c638400d5dbbf2f6d86e0bfce3bb7d208ad187e37c636ecc011d5e765aceab3f"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_dir_ground",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "commissionerAware",
+        "reasonableGroundsBreach"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commissionerAware"
+          },
+          {
+            "var": "reasonableGroundsBreach"
+          }
+        ]
+      },
+      "review_note": "The Commissioner may give a written direction on awareness of reasonable grounds to believe an eligible breach happened.",
+      "passage_ids": [
+        "26WR(1)"
+      ]
+    },
+    {
+      "id": "privacy_dir_direct_all",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "practicableAll",
+        "reasonableStepsAll"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "practicableAll"
+          },
+          {
+            "var": "reasonableStepsAll"
+          }
+        ]
+      },
+      "review_note": "The direction may require reasonable notification steps to each relevant individual where practicable.",
+      "passage_ids": [
+        "26WR(2)"
+      ]
+    },
+    {
+      "id": "privacy_dir_direct_risk",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "practicableRisk",
+        "reasonableStepsRisk"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "practicableRisk"
+          },
+          {
+            "var": "reasonableStepsRisk"
+          }
+        ]
+      },
+      "review_note": "The alternative direct route concerns each individual at risk where practicable.",
+      "passage_ids": [
+        "26WR(2)"
+      ]
+    },
+    {
+      "id": "privacy_dir_publication",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "practicableAll",
+        "practicableRisk",
+        "websiteIfAny",
+        "reasonablePublicity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "practicableAll"
+            }
+          },
+          {
+            "not": {
+              "var": "practicableRisk"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "websiteIfAny"
+              },
+              {
+                "var": "reasonablePublicity"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Publication on the website if any and reasonable publicity are required if neither direct route applies.",
+      "passage_ids": [
+        "26WR(2)"
+      ]
+    },
+    {
+      "id": "privacy_dir_invitation",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "invitedInSpecifiedPeriod"
+      ],
+      "formula": {
+        "var": "invitedInSpecifiedPeriod"
+      },
+      "review_note": "Before giving a direction the Commissioner must invite a submission within the specified period.",
+      "passage_ids": [
+        "26WR(3)"
+      ]
+    },
+    {
+      "id": "privacy_dir_statement",
+      "subsection": "4",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "identityContact",
+        "breachDescription",
+        "informationKinds",
+        "recommendations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "identityContact"
+          },
+          {
+            "var": "breachDescription"
+          },
+          {
+            "var": "informationKinds"
+          },
+          {
+            "var": "recommendations"
+          }
+        ]
+      },
+      "review_note": "The statement must include the entity details, breach description, information kinds and recommendations.",
+      "passage_ids": [
+        "26WR(4)"
+      ]
+    },
+    {
+      "id": "privacy_dir_extra",
+      "subsection": "5",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "specifiedInformation",
+        "relatesToBreach"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedInformation"
+          },
+          {
+            "var": "relatesToBreach"
+          }
+        ]
+      },
+      "review_note": "The direction may require specified information relating to the breach.",
+      "passage_ids": [
+        "26WR(5)"
+      ]
+    },
+    {
+      "id": "privacy_dir_regard",
+      "subsection": "6",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "regardRelevantAdvice",
+        "regardTimelySubmission",
+        "regardOtherRelevantMatters"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regardRelevantAdvice"
+          },
+          {
+            "var": "regardTimelySubmission"
+          },
+          {
+            "var": "regardOtherRelevantMatters"
+          }
+        ]
+      },
+      "review_note": "In deciding, regard is required to relevant enforcement or ASD advice, timely responsive submissions and other matters the Commissioner considers relevant. Subsection (7) permits other advice.",
+      "passage_ids": [
+        "26WR(6)"
+      ]
+    },
+    {
+      "id": "privacy_dir_other_entities",
+      "subsection": "8",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "awareReasonableSameEventOtherEntities"
+      ],
+      "formula": {
+        "var": "awareReasonableSameEventOtherEntities"
+      },
+      "review_note": "Where aware of reasonable grounds for the same event involving other entities, the direction may require their identity and contact details.",
+      "passage_ids": [
+        "26WR(8)"
+      ]
+    },
+    {
+      "id": "privacy_dir_normal_method",
+      "subsection": "9",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "normallyCommunicatesByMethod"
+      ],
+      "formula": {
+        "var": "normallyCommunicatesByMethod"
+      },
+      "review_note": "The direct notification may use a method normally used with the individual.",
+      "passage_ids": [
+        "26WR(9)"
+      ]
+    },
+    {
+      "id": "privacy_dir_timely",
+      "subsection": "10",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "directionComplied",
+        "asSoonAsPracticable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directionComplied"
+          },
+          {
+            "var": "asSoonAsPracticable"
+          }
+        ]
+      },
+      "review_note": "The entity must comply as soon as practicable after the direction is given.",
+      "passage_ids": [
+        "26WR(10)"
+      ]
+    }
+  ]
+}

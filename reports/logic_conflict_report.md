@@ -4388,3 +4388,17 @@ regulation 89A draft omitted the reversal and error qualification. The
 reviewed screens preserve these distinctions. No contradiction was found in
 the encoded properties. Actual classifications and calendar dates remain
 supplied findings.
+
+## Privacy directions and information notices
+
+The [direction model](../docs/DATA_BREACH_DIRECTIONS.md) checks the relationship
+between a direction, the enforcement exception and secrecy restrictions.
+Ordinary restrictions remain partial. Prescribed inconsistency can disapply
+the relevant copy or notification duty. The information power is bounded by
+section 70, and notice details retain the statutory alternatives.
+
+The local draft omitted the reasonable-grounds qualification in section
+26WS and treated place and manner as cumulative in section 26WU. The reviewed
+checks preserve those distinctions. No conflict was found in these encoded
+conditions. Legal findings and the extent of ordinary inconsistency remain
+external.

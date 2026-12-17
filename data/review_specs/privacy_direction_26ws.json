@@ -1,0 +1,42 @@
+{
+  "source_key": "privacy-act-1988",
+  "version_id": "C2026C00555",
+  "source_sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
+  "provision": "26WS",
+  "provision_key": "v3:0fc3514da4afee29dffe57db961961f2c2fc16f865a02c8538015e37270d4fed",
+  "provision_sha256": "7d4f9f8bb1a265667bedd1abafc62a58c9524d49a33f4ab083da18430ee34063",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "26WS": {
+      "start": 0,
+      "end": 417,
+      "sha256": "7d4f9f8bb1a265667bedd1abafc62a58c9524d49a33f4ab083da18430ee34063"
+    }
+  },
+  "rules": [
+    {
+      "id": "privacy_dir_enforcement_exempt",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "enforcementBody",
+        "ceoReasonableBeliefPrejudice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enforcementBody"
+          },
+          {
+            "var": "ceoReasonableBeliefPrejudice"
+          }
+        ]
+      },
+      "review_note": "An enforcement body need not comply where its CEO reasonably believes compliance would likely prejudice its enforcement-related activities.",
+      "passage_ids": [
+        "26WS"
+      ]
+    }
+  ]
+}

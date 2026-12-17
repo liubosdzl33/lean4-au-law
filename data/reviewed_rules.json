@@ -148405,6 +148405,718 @@
       "excerpt_sha256": "7d2d8b0de83aaf1490de7cb02b763acea4b407a3c46634deb28a883a93a263a7",
       "reviewed_on": "2026-12-18",
       "locator": "Part 6 — Australian Consumer Law / section 89C Application of Division 3A of Part 3 ‑ 2 of the Australian Consumer Law to gift cards / subsection (3)"
+    },
+    {
+      "id": "privacy_dir_ground",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commissioner may give a written direction on awareness of reasonable grounds to believe an eligible breach happened.",
+      "boolean_inputs": [
+        "commissionerAware",
+        "reasonableGroundsBreach"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commissionerAware"
+          },
+          {
+            "var": "reasonableGroundsBreach"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WR",
+      "provision_key": "v3:47f65d259eac87763c3a1a0ef5b0d9a5ae4323d60799bdeae7e4ae70e8e86dd7",
+      "extractor_version": 5,
+      "excerpt_sha256": "c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (1)"
+    },
+    {
+      "id": "privacy_dir_direct_all",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The direction may require reasonable notification steps to each relevant individual where practicable.",
+      "boolean_inputs": [
+        "practicableAll",
+        "reasonableStepsAll"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "practicableAll"
+          },
+          {
+            "var": "reasonableStepsAll"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WR",
+      "provision_key": "v3:47f65d259eac87763c3a1a0ef5b0d9a5ae4323d60799bdeae7e4ae70e8e86dd7",
+      "extractor_version": 5,
+      "excerpt_sha256": "c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (2)"
+    },
+    {
+      "id": "privacy_dir_direct_risk",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The alternative direct route concerns each individual at risk where practicable.",
+      "boolean_inputs": [
+        "practicableRisk",
+        "reasonableStepsRisk"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "practicableRisk"
+          },
+          {
+            "var": "reasonableStepsRisk"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WR",
+      "provision_key": "v3:47f65d259eac87763c3a1a0ef5b0d9a5ae4323d60799bdeae7e4ae70e8e86dd7",
+      "extractor_version": 5,
+      "excerpt_sha256": "c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (2)"
+    },
+    {
+      "id": "privacy_dir_publication",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Publication on the website if any and reasonable publicity are required if neither direct route applies.",
+      "boolean_inputs": [
+        "practicableAll",
+        "practicableRisk",
+        "websiteIfAny",
+        "reasonablePublicity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "practicableAll"
+            }
+          },
+          {
+            "not": {
+              "var": "practicableRisk"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "websiteIfAny"
+              },
+              {
+                "var": "reasonablePublicity"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WR",
+      "provision_key": "v3:47f65d259eac87763c3a1a0ef5b0d9a5ae4323d60799bdeae7e4ae70e8e86dd7",
+      "extractor_version": 5,
+      "excerpt_sha256": "c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (2)"
+    },
+    {
+      "id": "privacy_dir_invitation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Before giving a direction the Commissioner must invite a submission within the specified period.",
+      "boolean_inputs": [
+        "invitedInSpecifiedPeriod"
+      ],
+      "formula": {
+        "var": "invitedInSpecifiedPeriod"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WR",
+      "provision_key": "v3:47f65d259eac87763c3a1a0ef5b0d9a5ae4323d60799bdeae7e4ae70e8e86dd7",
+      "extractor_version": 5,
+      "excerpt_sha256": "c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (3)"
+    },
+    {
+      "id": "privacy_dir_statement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The statement must include the entity details, breach description, information kinds and recommendations.",
+      "boolean_inputs": [
+        "identityContact",
+        "breachDescription",
+        "informationKinds",
+        "recommendations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "identityContact"
+          },
+          {
+            "var": "breachDescription"
+          },
+          {
+            "var": "informationKinds"
+          },
+          {
+            "var": "recommendations"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WR",
+      "provision_key": "v3:47f65d259eac87763c3a1a0ef5b0d9a5ae4323d60799bdeae7e4ae70e8e86dd7",
+      "extractor_version": 5,
+      "excerpt_sha256": "c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (4)"
+    },
+    {
+      "id": "privacy_dir_extra",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The direction may require specified information relating to the breach.",
+      "boolean_inputs": [
+        "specifiedInformation",
+        "relatesToBreach"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedInformation"
+          },
+          {
+            "var": "relatesToBreach"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WR",
+      "provision_key": "v3:47f65d259eac87763c3a1a0ef5b0d9a5ae4323d60799bdeae7e4ae70e8e86dd7",
+      "extractor_version": 5,
+      "excerpt_sha256": "c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (5)"
+    },
+    {
+      "id": "privacy_dir_regard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In deciding, regard is required to relevant enforcement or ASD advice, timely responsive submissions and other matters the Commissioner considers relevant. Subsection (7) permits other advice.",
+      "boolean_inputs": [
+        "regardRelevantAdvice",
+        "regardTimelySubmission",
+        "regardOtherRelevantMatters"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regardRelevantAdvice"
+          },
+          {
+            "var": "regardTimelySubmission"
+          },
+          {
+            "var": "regardOtherRelevantMatters"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WR",
+      "provision_key": "v3:47f65d259eac87763c3a1a0ef5b0d9a5ae4323d60799bdeae7e4ae70e8e86dd7",
+      "extractor_version": 5,
+      "excerpt_sha256": "c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (6)"
+    },
+    {
+      "id": "privacy_dir_other_entities",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where aware of reasonable grounds for the same event involving other entities, the direction may require their identity and contact details.",
+      "boolean_inputs": [
+        "awareReasonableSameEventOtherEntities"
+      ],
+      "formula": {
+        "var": "awareReasonableSameEventOtherEntities"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WR",
+      "provision_key": "v3:47f65d259eac87763c3a1a0ef5b0d9a5ae4323d60799bdeae7e4ae70e8e86dd7",
+      "extractor_version": 5,
+      "excerpt_sha256": "c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (8)"
+    },
+    {
+      "id": "privacy_dir_normal_method",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The direct notification may use a method normally used with the individual.",
+      "boolean_inputs": [
+        "normallyCommunicatesByMethod"
+      ],
+      "formula": {
+        "var": "normallyCommunicatesByMethod"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WR",
+      "provision_key": "v3:47f65d259eac87763c3a1a0ef5b0d9a5ae4323d60799bdeae7e4ae70e8e86dd7",
+      "extractor_version": 5,
+      "excerpt_sha256": "c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (9)"
+    },
+    {
+      "id": "privacy_dir_timely",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The entity must comply as soon as practicable after the direction is given.",
+      "boolean_inputs": [
+        "directionComplied",
+        "asSoonAsPracticable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directionComplied"
+          },
+          {
+            "var": "asSoonAsPracticable"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WR",
+      "provision_key": "v3:47f65d259eac87763c3a1a0ef5b0d9a5ae4323d60799bdeae7e4ae70e8e86dd7",
+      "extractor_version": 5,
+      "excerpt_sha256": "c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (10)"
+    },
+    {
+      "id": "privacy_dir_enforcement_exempt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An enforcement body need not comply where its CEO reasonably believes compliance would likely prejudice its enforcement-related activities.",
+      "boolean_inputs": [
+        "enforcementBody",
+        "ceoReasonableBeliefPrejudice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "enforcementBody"
+          },
+          {
+            "var": "ceoReasonableBeliefPrejudice"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WS",
+      "provision_key": "v3:0fc3514da4afee29dffe57db961961f2c2fc16f865a02c8538015e37270d4fed",
+      "extractor_version": 5,
+      "excerpt_sha256": "7d4f9f8bb1a265667bedd1abafc62a58c9524d49a33f4ab083da18430ee34063",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WS Exception—enforcement related activities"
+    },
+    {
+      "id": "privacy_dir_secrecy_definition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A secrecy provision is in another Commonwealth law and prohibits or regulates use or disclosure.",
+      "boolean_inputs": [
+        "commonwealthLawExcludingAct",
+        "regulatesUseDisclosure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthLawExcludingAct"
+          },
+          {
+            "var": "regulatesUseDisclosure"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WT",
+      "provision_key": "v3:eeb00ca595cc95ce5552d1d03ed52854b764935225c00c9dae08b38379f79721",
+      "extractor_version": 5,
+      "excerpt_sha256": "299a41b2d3429bfe6e36aaa3604744008c5e5c74bf65f929c95144c48f4404d4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WT Exception—inconsistency with secrecy provisions / subsection (1)"
+    },
+    {
+      "id": "privacy_dir_secrecy_extent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An ordinary secrecy provision limits the copy or notification requirement to the extent of inconsistency.",
+      "boolean_inputs": [
+        "secrecy",
+        "notPrescribed",
+        "inconsistent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secrecy"
+          },
+          {
+            "var": "notPrescribed"
+          },
+          {
+            "var": "inconsistent"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WT",
+      "provision_key": "v3:eeb00ca595cc95ce5552d1d03ed52854b764935225c00c9dae08b38379f79721",
+      "extractor_version": 5,
+      "excerpt_sha256": "299a41b2d3429bfe6e36aaa3604744008c5e5c74bf65f929c95144c48f4404d4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WT Exception—inconsistency with secrecy provisions / subsection (2)"
+    },
+    {
+      "id": "privacy_dir_prescribed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A prescribed secrecy provision is one specified in regulations.",
+      "boolean_inputs": [
+        "secrecy",
+        "specifiedInRegulations"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "secrecy"
+          },
+          {
+            "var": "specifiedInRegulations"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WT",
+      "provision_key": "v3:eeb00ca595cc95ce5552d1d03ed52854b764935225c00c9dae08b38379f79721",
+      "extractor_version": 5,
+      "excerpt_sha256": "299a41b2d3429bfe6e36aaa3604744008c5e5c74bf65f929c95144c48f4404d4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WT Exception—inconsistency with secrecy provisions / subsection (3)"
+    },
+    {
+      "id": "privacy_dir_no_authority",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The direction provisions are not authority for use or disclosure for a prescribed secrecy provision.",
+      "boolean_inputs": [
+        "prescribed"
+      ],
+      "formula": {
+        "var": "prescribed"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WT",
+      "provision_key": "v3:eeb00ca595cc95ce5552d1d03ed52854b764935225c00c9dae08b38379f79721",
+      "extractor_version": 5,
+      "excerpt_sha256": "299a41b2d3429bfe6e36aaa3604744008c5e5c74bf65f929c95144c48f4404d4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WT Exception—inconsistency with secrecy provisions / subsection (4)"
+    },
+    {
+      "id": "privacy_dir_secrecy_whole",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Any inconsistency with a prescribed provision disapplies the relevant copy or notification requirement for that statement.",
+      "boolean_inputs": [
+        "prescribed",
+        "inconsistent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribed"
+          },
+          {
+            "var": "inconsistent"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WT",
+      "provision_key": "v3:eeb00ca595cc95ce5552d1d03ed52854b764935225c00c9dae08b38379f79721",
+      "extractor_version": 5,
+      "excerpt_sha256": "299a41b2d3429bfe6e36aaa3604744008c5e5c74bf65f929c95144c48f4404d4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WT Exception—inconsistency with secrecy provisions / subsection (5)"
+    },
+    {
+      "id": "privacy_info_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commissioner must have reason to believe the person or entity has information or documents, or can answer questions, relevant to a breach or Division 3 compliance.",
+      "boolean_inputs": [
+        "reasonToBelieveCanProvide",
+        "relevantBreach",
+        "relevantCompliance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonToBelieveCanProvide"
+          },
+          {
+            "or": [
+              {
+                "var": "relevantBreach"
+              },
+              {
+                "var": "relevantCompliance"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WU",
+      "provision_key": "v3:23181d060690a5cc289e263fe647abeae15fd099812f5b16078ca7547e411110",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd63bb75232cde5f169a33a859f03959d0c70be919b527dec2f961f537137a4b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 4 — Commissioner’s powers to obtain information or documents relating to eligible data breaches / section 26WU Power to obtain information and documents relating to eligible data breaches / subsection (1)"
+    },
+    {
+      "id": "privacy_info_examples",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed matters are examples and do not limit subsection (1).",
+      "boolean_inputs": [
+        "requirements",
+        "conduct",
+        "actions",
+        "breach",
+        "informationKinds",
+        "notificationSteps"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "requirements"
+          },
+          {
+            "var": "conduct"
+          },
+          {
+            "var": "actions"
+          },
+          {
+            "var": "breach"
+          },
+          {
+            "var": "informationKinds"
+          },
+          {
+            "var": "notificationSteps"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WU",
+      "provision_key": "v3:23181d060690a5cc289e263fe647abeae15fd099812f5b16078ca7547e411110",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd63bb75232cde5f169a33a859f03959d0c70be919b527dec2f961f537137a4b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 4 — Commissioner’s powers to obtain information or documents relating to eligible data breaches / section 26WU Power to obtain information and documents relating to eligible data breaches / subsection (2)"
+    },
+    {
+      "id": "privacy_info_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A written notice may require specified relevant information, documents or answers.",
+      "boolean_inputs": [
+        "writtenNotice",
+        "specifiedRelevantInformation",
+        "specifiedRelevantDocuments",
+        "specifiedRelevantQuestions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "or": [
+              {
+                "var": "specifiedRelevantInformation"
+              },
+              {
+                "var": "specifiedRelevantDocuments"
+              },
+              {
+                "var": "specifiedRelevantQuestions"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WU",
+      "provision_key": "v3:23181d060690a5cc289e263fe647abeae15fd099812f5b16078ca7547e411110",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd63bb75232cde5f169a33a859f03959d0c70be919b527dec2f961f537137a4b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 4 — Commissioner’s powers to obtain information or documents relating to eligible data breaches / section 26WU Power to obtain information and documents relating to eligible data breaches / subsection (3)"
+    },
+    {
+      "id": "privacy_info_notice_details",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice must state place or manner and time or period for compliance.",
+      "boolean_inputs": [
+        "placeOrManner",
+        "timeOrPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "placeOrManner"
+          },
+          {
+            "var": "timeOrPeriod"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WU",
+      "provision_key": "v3:23181d060690a5cc289e263fe647abeae15fd099812f5b16078ca7547e411110",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd63bb75232cde5f169a33a859f03959d0c70be919b527dec2f961f537137a4b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 4 — Commissioner’s powers to obtain information or documents relating to eligible data breaches / section 26WU Power to obtain information and documents relating to eligible data breaches / subsection (4)"
+    },
+    {
+      "id": "privacy_info_possession",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Documents produced under subsection (3) may be possessed and copied or extracted.",
+      "boolean_inputs": [
+        "documentsProducedUnderNotice"
+      ],
+      "formula": {
+        "var": "documentsProducedUnderNotice"
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WU",
+      "provision_key": "v3:23181d060690a5cc289e263fe647abeae15fd099812f5b16078ca7547e411110",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd63bb75232cde5f169a33a859f03959d0c70be919b527dec2f961f537137a4b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 4 — Commissioner’s powers to obtain information or documents relating to eligible data breaches / section 26WU Power to obtain information and documents relating to eligible data breaches / subsection (5)"
+    },
+    {
+      "id": "privacy_info_retention",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Possession may be retained for a period necessary to assess compliance with this Part.",
+      "boolean_inputs": [
+        "documentsProducedUnderNotice",
+        "necessaryForComplianceAssessment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "documentsProducedUnderNotice"
+          },
+          {
+            "var": "necessaryForComplianceAssessment"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WU",
+      "provision_key": "v3:23181d060690a5cc289e263fe647abeae15fd099812f5b16078ca7547e411110",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd63bb75232cde5f169a33a859f03959d0c70be919b527dec2f961f537137a4b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 4 — Commissioner’s powers to obtain information or documents relating to eligible data breaches / section 26WU Power to obtain information and documents relating to eligible data breaches / subsection (5)"
+    },
+    {
+      "id": "privacy_info_inspection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "During retention, an otherwise entitled person must be permitted inspection at reasonable times.",
+      "boolean_inputs": [
+        "retainedUnderSection",
+        "entitledToInspect",
+        "reasonableTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "retainedUnderSection"
+          },
+          {
+            "var": "entitledToInspect"
+          },
+          {
+            "var": "reasonableTime"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WU",
+      "provision_key": "v3:23181d060690a5cc289e263fe647abeae15fd099812f5b16078ca7547e411110",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd63bb75232cde5f169a33a859f03959d0c70be919b527dec2f961f537137a4b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 4 — Commissioner’s powers to obtain information or documents relating to eligible data breaches / section 26WU Power to obtain information and documents relating to eligible data breaches / subsection (5)"
+    },
+    {
+      "id": "privacy_info_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 70 limits the power; the section otherwise has effect regardless of other Commonwealth law.",
+      "boolean_inputs": [
+        "section1Applies",
+        "notLimitedBySection70"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section1Applies"
+          },
+          {
+            "var": "notLimitedBySection70"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WU",
+      "provision_key": "v3:23181d060690a5cc289e263fe647abeae15fd099812f5b16078ca7547e411110",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd63bb75232cde5f169a33a859f03959d0c70be919b527dec2f961f537137a4b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 4 — Commissioner’s powers to obtain information or documents relating to eligible data breaches / section 26WU Power to obtain information and documents relating to eligible data breaches / subsection (6)"
+    },
+    {
+      "id": "privacy_info_penalty_protection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Compliance when required does not itself incur a penalty under another Commonwealth law.",
+      "boolean_inputs": [
+        "requiredUnderSection",
+        "complied",
+        "penaltyOtherCommonwealthLawBecauseOfCompliance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requiredUnderSection"
+          },
+          {
+            "var": "complied"
+          },
+          {
+            "var": "penaltyOtherCommonwealthLawBecauseOfCompliance"
+          }
+        ]
+      },
+      "source_key": "privacy-act-1988",
+      "provision": "26WU",
+      "provision_key": "v3:23181d060690a5cc289e263fe647abeae15fd099812f5b16078ca7547e411110",
+      "extractor_version": 5,
+      "excerpt_sha256": "bd63bb75232cde5f169a33a859f03959d0c70be919b527dec2f961f537137a4b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IIIC — Notification of eligible data breaches / Division 4 — Commissioner’s powers to obtain information or documents relating to eligible data breaches / section 26WU Power to obtain information and documents relating to eligible data breaches / subsection (7)"
     }
   ]
 }

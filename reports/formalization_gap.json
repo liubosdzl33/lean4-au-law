@@ -1,15 +1,15 @@
 {
-  "created_at_utc": "2026-12-17T17:40:28.117988+00:00",
+  "created_at_utc": "2026-12-17T17:46:29.723308+00:00",
   "manifest_sha256": "13ef6ef6959b8066fe021351d6e249bc95d8676806b8df004ec8528cfc9470e2",
-  "ledger_sha256": "f4a2865955d61d421d8b129e4c2c461bce3dd98a92e15ca3186a58d8ea6ab25c",
+  "ledger_sha256": "d7abc2f57eef7e05ecc5a4058693b4853a8253935d584f3b888bce414e362f78",
   "extractor_version": 5,
   "source_count": 20,
   "summary": {
     "extracted_headings": 23600,
-    "headings_with_matching_rules": 1241,
-    "headings_without_matching_rules": 22359,
-    "reviewed_rules": 4462,
-    "matched_rules": 4462,
+    "headings_with_matching_rules": 1245,
+    "headings_without_matching_rules": 22355,
+    "reviewed_rules": 4488,
+    "matched_rules": 4488,
     "unmatched_rules": 0
   },
   "sources": [
@@ -227,10 +227,10 @@
       "version_id": "C2026C00555",
       "sha256": "a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac",
       "extracted_headings": 352,
-      "headings_with_matching_rules": 24,
-      "headings_without_matching_rules": 328,
-      "reviewed_rules": 153,
-      "matched_rules": 153,
+      "headings_with_matching_rules": 28,
+      "headings_without_matching_rules": 324,
+      "reviewed_rules": 179,
+      "matched_rules": 179,
       "unmatched_rule_ids": []
     }
   ],

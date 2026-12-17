@@ -3187,6 +3187,504 @@ theorem privacy_app7_source_response_depends_on_notifiedWithinReasonablePeriod :
 theorem privacy_app7_source_response_rejecting_assignment :
     privacy_app7_source_response true false false false = false := rfl
 
+/- Reviewed on 2026-12-18. The Commissioner may give a written direction on awareness of reasonable grounds to believe an eligible breach happened.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10. -/
+def privacy_dir_ground (commissionerAware reasonableGroundsBreach : Bool) : Bool :=
+  (commissionerAware && reasonableGroundsBreach)
+theorem privacy_dir_ground_satisfying_assignment :
+    privacy_dir_ground true true = true := rfl
+theorem privacy_dir_ground_depends_on_commissionerAware :
+    (privacy_dir_ground false true = false) ∧
+      privacy_dir_ground true true = true := by constructor <;> rfl
+theorem privacy_dir_ground_depends_on_reasonableGroundsBreach :
+    (privacy_dir_ground true false = false) ∧
+      privacy_dir_ground true true = true := by constructor <;> rfl
+theorem privacy_dir_ground_rejecting_assignment :
+    privacy_dir_ground false false = false := rfl
+
+/- Reviewed on 2026-12-18. The direction may require reasonable notification steps to each relevant individual where practicable.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10. -/
+def privacy_dir_direct_all (practicableAll reasonableStepsAll : Bool) : Bool :=
+  (practicableAll && reasonableStepsAll)
+theorem privacy_dir_direct_all_satisfying_assignment :
+    privacy_dir_direct_all true true = true := rfl
+theorem privacy_dir_direct_all_depends_on_practicableAll :
+    (privacy_dir_direct_all false true = false) ∧
+      privacy_dir_direct_all true true = true := by constructor <;> rfl
+theorem privacy_dir_direct_all_depends_on_reasonableStepsAll :
+    (privacy_dir_direct_all true false = false) ∧
+      privacy_dir_direct_all true true = true := by constructor <;> rfl
+theorem privacy_dir_direct_all_rejecting_assignment :
+    privacy_dir_direct_all false false = false := rfl
+
+/- Reviewed on 2026-12-18. The alternative direct route concerns each individual at risk where practicable.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10. -/
+def privacy_dir_direct_risk (practicableRisk reasonableStepsRisk : Bool) : Bool :=
+  (practicableRisk && reasonableStepsRisk)
+theorem privacy_dir_direct_risk_satisfying_assignment :
+    privacy_dir_direct_risk true true = true := rfl
+theorem privacy_dir_direct_risk_depends_on_practicableRisk :
+    (privacy_dir_direct_risk false true = false) ∧
+      privacy_dir_direct_risk true true = true := by constructor <;> rfl
+theorem privacy_dir_direct_risk_depends_on_reasonableStepsRisk :
+    (privacy_dir_direct_risk true false = false) ∧
+      privacy_dir_direct_risk true true = true := by constructor <;> rfl
+theorem privacy_dir_direct_risk_rejecting_assignment :
+    privacy_dir_direct_risk false false = false := rfl
+
+/- Reviewed on 2026-12-18. Publication on the website if any and reasonable publicity are required if neither direct route applies.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10. -/
+def privacy_dir_publication (practicableAll practicableRisk websiteIfAny reasonablePublicity : Bool) : Bool :=
+  ((!practicableAll) && (!practicableRisk) && (websiteIfAny && reasonablePublicity))
+theorem privacy_dir_publication_satisfying_assignment :
+    privacy_dir_publication false false true true = true := rfl
+theorem privacy_dir_publication_depends_on_practicableAll :
+    (privacy_dir_publication false false true true = true) ∧
+      privacy_dir_publication true false true true = false := by constructor <;> rfl
+theorem privacy_dir_publication_depends_on_practicableRisk :
+    (privacy_dir_publication false false true true = true) ∧
+      privacy_dir_publication false true true true = false := by constructor <;> rfl
+theorem privacy_dir_publication_depends_on_websiteIfAny :
+    (privacy_dir_publication false false false true = false) ∧
+      privacy_dir_publication false false true true = true := by constructor <;> rfl
+theorem privacy_dir_publication_depends_on_reasonablePublicity :
+    (privacy_dir_publication false false true false = false) ∧
+      privacy_dir_publication false false true true = true := by constructor <;> rfl
+theorem privacy_dir_publication_rejecting_assignment :
+    privacy_dir_publication false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Before giving a direction the Commissioner must invite a submission within the specified period.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10. -/
+def privacy_dir_invitation (invitedInSpecifiedPeriod : Bool) : Bool :=
+  invitedInSpecifiedPeriod
+theorem privacy_dir_invitation_satisfying_assignment :
+    privacy_dir_invitation true = true := rfl
+theorem privacy_dir_invitation_depends_on_invitedInSpecifiedPeriod :
+    (privacy_dir_invitation false = false) ∧
+      privacy_dir_invitation true = true := by constructor <;> rfl
+theorem privacy_dir_invitation_rejecting_assignment :
+    privacy_dir_invitation false = false := rfl
+
+/- Reviewed on 2026-12-18. The statement must include the entity details, breach description, information kinds and recommendations.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10. -/
+def privacy_dir_statement (identityContact breachDescription informationKinds recommendations : Bool) : Bool :=
+  (identityContact && breachDescription && informationKinds && recommendations)
+theorem privacy_dir_statement_satisfying_assignment :
+    privacy_dir_statement true true true true = true := rfl
+theorem privacy_dir_statement_depends_on_identityContact :
+    (privacy_dir_statement false true true true = false) ∧
+      privacy_dir_statement true true true true = true := by constructor <;> rfl
+theorem privacy_dir_statement_depends_on_breachDescription :
+    (privacy_dir_statement true false true true = false) ∧
+      privacy_dir_statement true true true true = true := by constructor <;> rfl
+theorem privacy_dir_statement_depends_on_informationKinds :
+    (privacy_dir_statement true true false true = false) ∧
+      privacy_dir_statement true true true true = true := by constructor <;> rfl
+theorem privacy_dir_statement_depends_on_recommendations :
+    (privacy_dir_statement true true true false = false) ∧
+      privacy_dir_statement true true true true = true := by constructor <;> rfl
+theorem privacy_dir_statement_rejecting_assignment :
+    privacy_dir_statement false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The direction may require specified information relating to the breach.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10. -/
+def privacy_dir_extra (specifiedInformation relatesToBreach : Bool) : Bool :=
+  (specifiedInformation && relatesToBreach)
+theorem privacy_dir_extra_satisfying_assignment :
+    privacy_dir_extra true true = true := rfl
+theorem privacy_dir_extra_depends_on_specifiedInformation :
+    (privacy_dir_extra false true = false) ∧
+      privacy_dir_extra true true = true := by constructor <;> rfl
+theorem privacy_dir_extra_depends_on_relatesToBreach :
+    (privacy_dir_extra true false = false) ∧
+      privacy_dir_extra true true = true := by constructor <;> rfl
+theorem privacy_dir_extra_rejecting_assignment :
+    privacy_dir_extra false false = false := rfl
+
+/- Reviewed on 2026-12-18. In deciding, regard is required to relevant enforcement or ASD advice, timely responsive submissions and other matters the Commissioner considers relevant. Subsection (7) permits other advice.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10. -/
+def privacy_dir_regard (regardRelevantAdvice regardTimelySubmission regardOtherRelevantMatters : Bool) : Bool :=
+  (regardRelevantAdvice && regardTimelySubmission && regardOtherRelevantMatters)
+theorem privacy_dir_regard_satisfying_assignment :
+    privacy_dir_regard true true true = true := rfl
+theorem privacy_dir_regard_depends_on_regardRelevantAdvice :
+    (privacy_dir_regard false true true = false) ∧
+      privacy_dir_regard true true true = true := by constructor <;> rfl
+theorem privacy_dir_regard_depends_on_regardTimelySubmission :
+    (privacy_dir_regard true false true = false) ∧
+      privacy_dir_regard true true true = true := by constructor <;> rfl
+theorem privacy_dir_regard_depends_on_regardOtherRelevantMatters :
+    (privacy_dir_regard true true false = false) ∧
+      privacy_dir_regard true true true = true := by constructor <;> rfl
+theorem privacy_dir_regard_rejecting_assignment :
+    privacy_dir_regard false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Where aware of reasonable grounds for the same event involving other entities, the direction may require their identity and contact details.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10. -/
+def privacy_dir_other_entities (awareReasonableSameEventOtherEntities : Bool) : Bool :=
+  awareReasonableSameEventOtherEntities
+theorem privacy_dir_other_entities_satisfying_assignment :
+    privacy_dir_other_entities true = true := rfl
+theorem privacy_dir_other_entities_depends_on_awareReasonableSameEventOtherEntities :
+    (privacy_dir_other_entities false = false) ∧
+      privacy_dir_other_entities true = true := by constructor <;> rfl
+theorem privacy_dir_other_entities_rejecting_assignment :
+    privacy_dir_other_entities false = false := rfl
+
+/- Reviewed on 2026-12-18. The direct notification may use a method normally used with the individual.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (9).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10. -/
+def privacy_dir_normal_method (normallyCommunicatesByMethod : Bool) : Bool :=
+  normallyCommunicatesByMethod
+theorem privacy_dir_normal_method_satisfying_assignment :
+    privacy_dir_normal_method true = true := rfl
+theorem privacy_dir_normal_method_depends_on_normallyCommunicatesByMethod :
+    (privacy_dir_normal_method false = false) ∧
+      privacy_dir_normal_method true = true := by constructor <;> rfl
+theorem privacy_dir_normal_method_rejecting_assignment :
+    privacy_dir_normal_method false = false := rfl
+
+/- Reviewed on 2026-12-18. The entity must comply as soon as practicable after the direction is given.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WR Commissioner may direct entity to notify eligible data breach / subsection (10).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: c9fabdb30c28a45160a30a5edd98c9bd5a8bcc1b4b1df73bcfb4b062e5424d10. -/
+def privacy_dir_timely (directionComplied asSoonAsPracticable : Bool) : Bool :=
+  (directionComplied && asSoonAsPracticable)
+theorem privacy_dir_timely_satisfying_assignment :
+    privacy_dir_timely true true = true := rfl
+theorem privacy_dir_timely_depends_on_directionComplied :
+    (privacy_dir_timely false true = false) ∧
+      privacy_dir_timely true true = true := by constructor <;> rfl
+theorem privacy_dir_timely_depends_on_asSoonAsPracticable :
+    (privacy_dir_timely true false = false) ∧
+      privacy_dir_timely true true = true := by constructor <;> rfl
+theorem privacy_dir_timely_rejecting_assignment :
+    privacy_dir_timely false false = false := rfl
+
+/- Reviewed on 2026-12-18. An enforcement body need not comply where its CEO reasonably believes compliance would likely prejudice its enforcement-related activities.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WS Exception—enforcement related activities.
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 7d4f9f8bb1a265667bedd1abafc62a58c9524d49a33f4ab083da18430ee34063. -/
+def privacy_dir_enforcement_exempt (enforcementBody ceoReasonableBeliefPrejudice : Bool) : Bool :=
+  (enforcementBody && ceoReasonableBeliefPrejudice)
+theorem privacy_dir_enforcement_exempt_satisfying_assignment :
+    privacy_dir_enforcement_exempt true true = true := rfl
+theorem privacy_dir_enforcement_exempt_depends_on_enforcementBody :
+    (privacy_dir_enforcement_exempt false true = false) ∧
+      privacy_dir_enforcement_exempt true true = true := by constructor <;> rfl
+theorem privacy_dir_enforcement_exempt_depends_on_ceoReasonableBeliefPrejudice :
+    (privacy_dir_enforcement_exempt true false = false) ∧
+      privacy_dir_enforcement_exempt true true = true := by constructor <;> rfl
+theorem privacy_dir_enforcement_exempt_rejecting_assignment :
+    privacy_dir_enforcement_exempt false false = false := rfl
+
+/- Reviewed on 2026-12-18. A secrecy provision is in another Commonwealth law and prohibits or regulates use or disclosure.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WT Exception—inconsistency with secrecy provisions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 299a41b2d3429bfe6e36aaa3604744008c5e5c74bf65f929c95144c48f4404d4. -/
+def privacy_dir_secrecy_definition (commonwealthLawExcludingAct regulatesUseDisclosure : Bool) : Bool :=
+  (commonwealthLawExcludingAct && regulatesUseDisclosure)
+theorem privacy_dir_secrecy_definition_satisfying_assignment :
+    privacy_dir_secrecy_definition true true = true := rfl
+theorem privacy_dir_secrecy_definition_depends_on_commonwealthLawExcludingAct :
+    (privacy_dir_secrecy_definition false true = false) ∧
+      privacy_dir_secrecy_definition true true = true := by constructor <;> rfl
+theorem privacy_dir_secrecy_definition_depends_on_regulatesUseDisclosure :
+    (privacy_dir_secrecy_definition true false = false) ∧
+      privacy_dir_secrecy_definition true true = true := by constructor <;> rfl
+theorem privacy_dir_secrecy_definition_rejecting_assignment :
+    privacy_dir_secrecy_definition false false = false := rfl
+
+/- Reviewed on 2026-12-18. An ordinary secrecy provision limits the copy or notification requirement to the extent of inconsistency.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WT Exception—inconsistency with secrecy provisions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 299a41b2d3429bfe6e36aaa3604744008c5e5c74bf65f929c95144c48f4404d4. -/
+def privacy_dir_secrecy_extent (secrecy notPrescribed inconsistent : Bool) : Bool :=
+  (secrecy && notPrescribed && inconsistent)
+theorem privacy_dir_secrecy_extent_satisfying_assignment :
+    privacy_dir_secrecy_extent true true true = true := rfl
+theorem privacy_dir_secrecy_extent_depends_on_secrecy :
+    (privacy_dir_secrecy_extent false true true = false) ∧
+      privacy_dir_secrecy_extent true true true = true := by constructor <;> rfl
+theorem privacy_dir_secrecy_extent_depends_on_notPrescribed :
+    (privacy_dir_secrecy_extent true false true = false) ∧
+      privacy_dir_secrecy_extent true true true = true := by constructor <;> rfl
+theorem privacy_dir_secrecy_extent_depends_on_inconsistent :
+    (privacy_dir_secrecy_extent true true false = false) ∧
+      privacy_dir_secrecy_extent true true true = true := by constructor <;> rfl
+theorem privacy_dir_secrecy_extent_rejecting_assignment :
+    privacy_dir_secrecy_extent false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A prescribed secrecy provision is one specified in regulations.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WT Exception—inconsistency with secrecy provisions / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 299a41b2d3429bfe6e36aaa3604744008c5e5c74bf65f929c95144c48f4404d4. -/
+def privacy_dir_prescribed (secrecy specifiedInRegulations : Bool) : Bool :=
+  (secrecy && specifiedInRegulations)
+theorem privacy_dir_prescribed_satisfying_assignment :
+    privacy_dir_prescribed true true = true := rfl
+theorem privacy_dir_prescribed_depends_on_secrecy :
+    (privacy_dir_prescribed false true = false) ∧
+      privacy_dir_prescribed true true = true := by constructor <;> rfl
+theorem privacy_dir_prescribed_depends_on_specifiedInRegulations :
+    (privacy_dir_prescribed true false = false) ∧
+      privacy_dir_prescribed true true = true := by constructor <;> rfl
+theorem privacy_dir_prescribed_rejecting_assignment :
+    privacy_dir_prescribed false false = false := rfl
+
+/- Reviewed on 2026-12-18. The direction provisions are not authority for use or disclosure for a prescribed secrecy provision.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WT Exception—inconsistency with secrecy provisions / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 299a41b2d3429bfe6e36aaa3604744008c5e5c74bf65f929c95144c48f4404d4. -/
+def privacy_dir_no_authority (prescribed : Bool) : Bool :=
+  prescribed
+theorem privacy_dir_no_authority_satisfying_assignment :
+    privacy_dir_no_authority true = true := rfl
+theorem privacy_dir_no_authority_depends_on_prescribed :
+    (privacy_dir_no_authority false = false) ∧
+      privacy_dir_no_authority true = true := by constructor <;> rfl
+theorem privacy_dir_no_authority_rejecting_assignment :
+    privacy_dir_no_authority false = false := rfl
+
+/- Reviewed on 2026-12-18. Any inconsistency with a prescribed provision disapplies the relevant copy or notification requirement for that statement.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 3 — Notification of eligible data breaches / Subdivision C — Commissioner may direct entity to notify eligible data breach / section 26WT Exception—inconsistency with secrecy provisions / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: 299a41b2d3429bfe6e36aaa3604744008c5e5c74bf65f929c95144c48f4404d4. -/
+def privacy_dir_secrecy_whole (prescribed inconsistent : Bool) : Bool :=
+  (prescribed && inconsistent)
+theorem privacy_dir_secrecy_whole_satisfying_assignment :
+    privacy_dir_secrecy_whole true true = true := rfl
+theorem privacy_dir_secrecy_whole_depends_on_prescribed :
+    (privacy_dir_secrecy_whole false true = false) ∧
+      privacy_dir_secrecy_whole true true = true := by constructor <;> rfl
+theorem privacy_dir_secrecy_whole_depends_on_inconsistent :
+    (privacy_dir_secrecy_whole true false = false) ∧
+      privacy_dir_secrecy_whole true true = true := by constructor <;> rfl
+theorem privacy_dir_secrecy_whole_rejecting_assignment :
+    privacy_dir_secrecy_whole false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Commissioner must have reason to believe the person or entity has information or documents, or can answer questions, relevant to a breach or Division 3 compliance.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 4 — Commissioner’s powers to obtain information or documents relating to eligible data breaches / section 26WU Power to obtain information and documents relating to eligible data breaches / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: bd63bb75232cde5f169a33a859f03959d0c70be919b527dec2f961f537137a4b. -/
+def privacy_info_scope (reasonToBelieveCanProvide relevantBreach relevantCompliance : Bool) : Bool :=
+  (reasonToBelieveCanProvide && (relevantBreach || relevantCompliance))
+theorem privacy_info_scope_satisfying_assignment :
+    privacy_info_scope true false true = true := rfl
+theorem privacy_info_scope_depends_on_reasonToBelieveCanProvide :
+    (privacy_info_scope false false true = false) ∧
+      privacy_info_scope true false true = true := by constructor <;> rfl
+theorem privacy_info_scope_depends_on_relevantBreach :
+    (privacy_info_scope true false false = false) ∧
+      privacy_info_scope true true false = true := by constructor <;> rfl
+theorem privacy_info_scope_depends_on_relevantCompliance :
+    (privacy_info_scope true false false = false) ∧
+      privacy_info_scope true false true = true := by constructor <;> rfl
+theorem privacy_info_scope_rejecting_assignment :
+    privacy_info_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The listed matters are examples and do not limit subsection (1).
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 4 — Commissioner’s powers to obtain information or documents relating to eligible data breaches / section 26WU Power to obtain information and documents relating to eligible data breaches / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: bd63bb75232cde5f169a33a859f03959d0c70be919b527dec2f961f537137a4b. -/
+def privacy_info_examples (requirements conduct actions breach informationKinds notificationSteps : Bool) : Bool :=
+  (requirements || conduct || actions || breach || informationKinds || notificationSteps)
+theorem privacy_info_examples_satisfying_assignment :
+    privacy_info_examples false false false false false true = true := rfl
+theorem privacy_info_examples_depends_on_requirements :
+    (privacy_info_examples false false false false false false = false) ∧
+      privacy_info_examples true false false false false false = true := by constructor <;> rfl
+theorem privacy_info_examples_depends_on_conduct :
+    (privacy_info_examples false false false false false false = false) ∧
+      privacy_info_examples false true false false false false = true := by constructor <;> rfl
+theorem privacy_info_examples_depends_on_actions :
+    (privacy_info_examples false false false false false false = false) ∧
+      privacy_info_examples false false true false false false = true := by constructor <;> rfl
+theorem privacy_info_examples_depends_on_breach :
+    (privacy_info_examples false false false false false false = false) ∧
+      privacy_info_examples false false false true false false = true := by constructor <;> rfl
+theorem privacy_info_examples_depends_on_informationKinds :
+    (privacy_info_examples false false false false false false = false) ∧
+      privacy_info_examples false false false false true false = true := by constructor <;> rfl
+theorem privacy_info_examples_depends_on_notificationSteps :
+    (privacy_info_examples false false false false false false = false) ∧
+      privacy_info_examples false false false false false true = true := by constructor <;> rfl
+theorem privacy_info_examples_rejecting_assignment :
+    privacy_info_examples false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A written notice may require specified relevant information, documents or answers.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 4 — Commissioner’s powers to obtain information or documents relating to eligible data breaches / section 26WU Power to obtain information and documents relating to eligible data breaches / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: bd63bb75232cde5f169a33a859f03959d0c70be919b527dec2f961f537137a4b. -/
+def privacy_info_notice (writtenNotice specifiedRelevantInformation specifiedRelevantDocuments specifiedRelevantQuestions : Bool) : Bool :=
+  (writtenNotice && (specifiedRelevantInformation || specifiedRelevantDocuments || specifiedRelevantQuestions))
+theorem privacy_info_notice_satisfying_assignment :
+    privacy_info_notice true false false true = true := rfl
+theorem privacy_info_notice_depends_on_writtenNotice :
+    (privacy_info_notice false false false true = false) ∧
+      privacy_info_notice true false false true = true := by constructor <;> rfl
+theorem privacy_info_notice_depends_on_specifiedRelevantInformation :
+    (privacy_info_notice true false false false = false) ∧
+      privacy_info_notice true true false false = true := by constructor <;> rfl
+theorem privacy_info_notice_depends_on_specifiedRelevantDocuments :
+    (privacy_info_notice true false false false = false) ∧
+      privacy_info_notice true false true false = true := by constructor <;> rfl
+theorem privacy_info_notice_depends_on_specifiedRelevantQuestions :
+    (privacy_info_notice true false false false = false) ∧
+      privacy_info_notice true false false true = true := by constructor <;> rfl
+theorem privacy_info_notice_rejecting_assignment :
+    privacy_info_notice false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The notice must state place or manner and time or period for compliance.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 4 — Commissioner’s powers to obtain information or documents relating to eligible data breaches / section 26WU Power to obtain information and documents relating to eligible data breaches / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: bd63bb75232cde5f169a33a859f03959d0c70be919b527dec2f961f537137a4b. -/
+def privacy_info_notice_details (placeOrManner timeOrPeriod : Bool) : Bool :=
+  (placeOrManner && timeOrPeriod)
+theorem privacy_info_notice_details_satisfying_assignment :
+    privacy_info_notice_details true true = true := rfl
+theorem privacy_info_notice_details_depends_on_placeOrManner :
+    (privacy_info_notice_details false true = false) ∧
+      privacy_info_notice_details true true = true := by constructor <;> rfl
+theorem privacy_info_notice_details_depends_on_timeOrPeriod :
+    (privacy_info_notice_details true false = false) ∧
+      privacy_info_notice_details true true = true := by constructor <;> rfl
+theorem privacy_info_notice_details_rejecting_assignment :
+    privacy_info_notice_details false false = false := rfl
+
+/- Reviewed on 2026-12-18. Documents produced under subsection (3) may be possessed and copied or extracted.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 4 — Commissioner’s powers to obtain information or documents relating to eligible data breaches / section 26WU Power to obtain information and documents relating to eligible data breaches / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: bd63bb75232cde5f169a33a859f03959d0c70be919b527dec2f961f537137a4b. -/
+def privacy_info_possession (documentsProducedUnderNotice : Bool) : Bool :=
+  documentsProducedUnderNotice
+theorem privacy_info_possession_satisfying_assignment :
+    privacy_info_possession true = true := rfl
+theorem privacy_info_possession_depends_on_documentsProducedUnderNotice :
+    (privacy_info_possession false = false) ∧
+      privacy_info_possession true = true := by constructor <;> rfl
+theorem privacy_info_possession_rejecting_assignment :
+    privacy_info_possession false = false := rfl
+
+/- Reviewed on 2026-12-18. Possession may be retained for a period necessary to assess compliance with this Part.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 4 — Commissioner’s powers to obtain information or documents relating to eligible data breaches / section 26WU Power to obtain information and documents relating to eligible data breaches / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: bd63bb75232cde5f169a33a859f03959d0c70be919b527dec2f961f537137a4b. -/
+def privacy_info_retention (documentsProducedUnderNotice necessaryForComplianceAssessment : Bool) : Bool :=
+  (documentsProducedUnderNotice && necessaryForComplianceAssessment)
+theorem privacy_info_retention_satisfying_assignment :
+    privacy_info_retention true true = true := rfl
+theorem privacy_info_retention_depends_on_documentsProducedUnderNotice :
+    (privacy_info_retention false true = false) ∧
+      privacy_info_retention true true = true := by constructor <;> rfl
+theorem privacy_info_retention_depends_on_necessaryForComplianceAssessment :
+    (privacy_info_retention true false = false) ∧
+      privacy_info_retention true true = true := by constructor <;> rfl
+theorem privacy_info_retention_rejecting_assignment :
+    privacy_info_retention false false = false := rfl
+
+/- Reviewed on 2026-12-18. During retention, an otherwise entitled person must be permitted inspection at reasonable times.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 4 — Commissioner’s powers to obtain information or documents relating to eligible data breaches / section 26WU Power to obtain information and documents relating to eligible data breaches / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: bd63bb75232cde5f169a33a859f03959d0c70be919b527dec2f961f537137a4b. -/
+def privacy_info_inspection (retainedUnderSection entitledToInspect reasonableTime : Bool) : Bool :=
+  (retainedUnderSection && entitledToInspect && reasonableTime)
+theorem privacy_info_inspection_satisfying_assignment :
+    privacy_info_inspection true true true = true := rfl
+theorem privacy_info_inspection_depends_on_retainedUnderSection :
+    (privacy_info_inspection false true true = false) ∧
+      privacy_info_inspection true true true = true := by constructor <;> rfl
+theorem privacy_info_inspection_depends_on_entitledToInspect :
+    (privacy_info_inspection true false true = false) ∧
+      privacy_info_inspection true true true = true := by constructor <;> rfl
+theorem privacy_info_inspection_depends_on_reasonableTime :
+    (privacy_info_inspection true true false = false) ∧
+      privacy_info_inspection true true true = true := by constructor <;> rfl
+theorem privacy_info_inspection_rejecting_assignment :
+    privacy_info_inspection false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 70 limits the power; the section otherwise has effect regardless of other Commonwealth law.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 4 — Commissioner’s powers to obtain information or documents relating to eligible data breaches / section 26WU Power to obtain information and documents relating to eligible data breaches / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: bd63bb75232cde5f169a33a859f03959d0c70be919b527dec2f961f537137a4b. -/
+def privacy_info_power (section1Applies notLimitedBySection70 : Bool) : Bool :=
+  (section1Applies && notLimitedBySection70)
+theorem privacy_info_power_satisfying_assignment :
+    privacy_info_power true true = true := rfl
+theorem privacy_info_power_depends_on_section1Applies :
+    (privacy_info_power false true = false) ∧
+      privacy_info_power true true = true := by constructor <;> rfl
+theorem privacy_info_power_depends_on_notLimitedBySection70 :
+    (privacy_info_power true false = false) ∧
+      privacy_info_power true true = true := by constructor <;> rfl
+theorem privacy_info_power_rejecting_assignment :
+    privacy_info_power false false = false := rfl
+
+/- Reviewed on 2026-12-18. Compliance when required does not itself incur a penalty under another Commonwealth law.
+   Source: Privacy Act 1988, C2026C00555, Part IIIC — Notification of eligible data breaches / Division 4 — Commissioner’s powers to obtain information or documents relating to eligible data breaches / section 26WU Power to obtain information and documents relating to eligible data breaches / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub
+   Source SHA-256: a2f25447188a9b43a6463e5264e3c32f7547ce65882c3474ccdd572eece0cbac
+   Extracted provision SHA-256: bd63bb75232cde5f169a33a859f03959d0c70be919b527dec2f961f537137a4b. -/
+def privacy_info_penalty_protection (requiredUnderSection complied penaltyOtherCommonwealthLawBecauseOfCompliance : Bool) : Bool :=
+  (requiredUnderSection && complied && penaltyOtherCommonwealthLawBecauseOfCompliance)
+theorem privacy_info_penalty_protection_satisfying_assignment :
+    privacy_info_penalty_protection true true true = true := rfl
+theorem privacy_info_penalty_protection_depends_on_requiredUnderSection :
+    (privacy_info_penalty_protection false true true = false) ∧
+      privacy_info_penalty_protection true true true = true := by constructor <;> rfl
+theorem privacy_info_penalty_protection_depends_on_complied :
+    (privacy_info_penalty_protection true false true = false) ∧
+      privacy_info_penalty_protection true true true = true := by constructor <;> rfl
+theorem privacy_info_penalty_protection_depends_on_penaltyOtherCommonwealthLawBecauseOfCompliance :
+    (privacy_info_penalty_protection true true false = false) ∧
+      privacy_info_penalty_protection true true true = true := by constructor <;> rfl
+theorem privacy_info_penalty_protection_rejecting_assignment :
+    privacy_info_penalty_protection false false false = false := rfl
+
 def privacy_principle_contrary_s6a_truth_table : List Bool :=
   (booleanAssignments 2).map (fun inputs =>
     match inputs with
@@ -5010,5 +5508,317 @@ theorem privacy_app7_source_response_input_assignments_are_distinct : (booleanAs
 theorem privacy_app7_source_response_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem privacy_app7_source_response_truth_table_true_count : booleanTrueCount privacy_app7_source_response_truth_table = 15 := by decide
 theorem privacy_app7_source_response_truth_table_false_count : booleanFalseCount privacy_app7_source_response_truth_table = 1 := by decide
+
+def privacy_dir_ground_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [commissionerAware, reasonableGroundsBreach] =>
+        privacy_dir_ground commissionerAware reasonableGroundsBreach
+    | _ => false)
+theorem privacy_dir_ground_truth_table_row_count : privacy_dir_ground_truth_table.length = 4 := by simp [privacy_dir_ground_truth_table, booleanAssignments_length]
+theorem privacy_dir_ground_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_dir_ground_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_dir_ground_truth_table_true_count : booleanTrueCount privacy_dir_ground_truth_table = 1 := by decide
+theorem privacy_dir_ground_truth_table_false_count : booleanFalseCount privacy_dir_ground_truth_table = 3 := by decide
+
+def privacy_dir_direct_all_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [practicableAll, reasonableStepsAll] =>
+        privacy_dir_direct_all practicableAll reasonableStepsAll
+    | _ => false)
+theorem privacy_dir_direct_all_truth_table_row_count : privacy_dir_direct_all_truth_table.length = 4 := by simp [privacy_dir_direct_all_truth_table, booleanAssignments_length]
+theorem privacy_dir_direct_all_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_dir_direct_all_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_dir_direct_all_truth_table_true_count : booleanTrueCount privacy_dir_direct_all_truth_table = 1 := by decide
+theorem privacy_dir_direct_all_truth_table_false_count : booleanFalseCount privacy_dir_direct_all_truth_table = 3 := by decide
+
+def privacy_dir_direct_risk_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [practicableRisk, reasonableStepsRisk] =>
+        privacy_dir_direct_risk practicableRisk reasonableStepsRisk
+    | _ => false)
+theorem privacy_dir_direct_risk_truth_table_row_count : privacy_dir_direct_risk_truth_table.length = 4 := by simp [privacy_dir_direct_risk_truth_table, booleanAssignments_length]
+theorem privacy_dir_direct_risk_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_dir_direct_risk_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_dir_direct_risk_truth_table_true_count : booleanTrueCount privacy_dir_direct_risk_truth_table = 1 := by decide
+theorem privacy_dir_direct_risk_truth_table_false_count : booleanFalseCount privacy_dir_direct_risk_truth_table = 3 := by decide
+
+def privacy_dir_publication_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [practicableAll, practicableRisk, websiteIfAny, reasonablePublicity] =>
+        privacy_dir_publication practicableAll practicableRisk websiteIfAny reasonablePublicity
+    | _ => false)
+theorem privacy_dir_publication_truth_table_row_count : privacy_dir_publication_truth_table.length = 16 := by simp [privacy_dir_publication_truth_table, booleanAssignments_length]
+theorem privacy_dir_publication_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem privacy_dir_publication_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem privacy_dir_publication_truth_table_true_count : booleanTrueCount privacy_dir_publication_truth_table = 1 := by decide
+theorem privacy_dir_publication_truth_table_false_count : booleanFalseCount privacy_dir_publication_truth_table = 15 := by decide
+
+def privacy_dir_invitation_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [invitedInSpecifiedPeriod] =>
+        privacy_dir_invitation invitedInSpecifiedPeriod
+    | _ => false)
+theorem privacy_dir_invitation_truth_table_row_count : privacy_dir_invitation_truth_table.length = 2 := by simp [privacy_dir_invitation_truth_table, booleanAssignments_length]
+theorem privacy_dir_invitation_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem privacy_dir_invitation_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem privacy_dir_invitation_truth_table_true_count : booleanTrueCount privacy_dir_invitation_truth_table = 1 := by decide
+theorem privacy_dir_invitation_truth_table_false_count : booleanFalseCount privacy_dir_invitation_truth_table = 1 := by decide
+
+def privacy_dir_statement_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [identityContact, breachDescription, informationKinds, recommendations] =>
+        privacy_dir_statement identityContact breachDescription informationKinds recommendations
+    | _ => false)
+theorem privacy_dir_statement_truth_table_row_count : privacy_dir_statement_truth_table.length = 16 := by simp [privacy_dir_statement_truth_table, booleanAssignments_length]
+theorem privacy_dir_statement_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem privacy_dir_statement_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem privacy_dir_statement_truth_table_true_count : booleanTrueCount privacy_dir_statement_truth_table = 1 := by decide
+theorem privacy_dir_statement_truth_table_false_count : booleanFalseCount privacy_dir_statement_truth_table = 15 := by decide
+
+def privacy_dir_extra_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specifiedInformation, relatesToBreach] =>
+        privacy_dir_extra specifiedInformation relatesToBreach
+    | _ => false)
+theorem privacy_dir_extra_truth_table_row_count : privacy_dir_extra_truth_table.length = 4 := by simp [privacy_dir_extra_truth_table, booleanAssignments_length]
+theorem privacy_dir_extra_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_dir_extra_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_dir_extra_truth_table_true_count : booleanTrueCount privacy_dir_extra_truth_table = 1 := by decide
+theorem privacy_dir_extra_truth_table_false_count : booleanFalseCount privacy_dir_extra_truth_table = 3 := by decide
+
+def privacy_dir_regard_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [regardRelevantAdvice, regardTimelySubmission, regardOtherRelevantMatters] =>
+        privacy_dir_regard regardRelevantAdvice regardTimelySubmission regardOtherRelevantMatters
+    | _ => false)
+theorem privacy_dir_regard_truth_table_row_count : privacy_dir_regard_truth_table.length = 8 := by simp [privacy_dir_regard_truth_table, booleanAssignments_length]
+theorem privacy_dir_regard_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_dir_regard_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_dir_regard_truth_table_true_count : booleanTrueCount privacy_dir_regard_truth_table = 1 := by decide
+theorem privacy_dir_regard_truth_table_false_count : booleanFalseCount privacy_dir_regard_truth_table = 7 := by decide
+
+def privacy_dir_other_entities_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [awareReasonableSameEventOtherEntities] =>
+        privacy_dir_other_entities awareReasonableSameEventOtherEntities
+    | _ => false)
+theorem privacy_dir_other_entities_truth_table_row_count : privacy_dir_other_entities_truth_table.length = 2 := by simp [privacy_dir_other_entities_truth_table, booleanAssignments_length]
+theorem privacy_dir_other_entities_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem privacy_dir_other_entities_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem privacy_dir_other_entities_truth_table_true_count : booleanTrueCount privacy_dir_other_entities_truth_table = 1 := by decide
+theorem privacy_dir_other_entities_truth_table_false_count : booleanFalseCount privacy_dir_other_entities_truth_table = 1 := by decide
+
+def privacy_dir_normal_method_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [normallyCommunicatesByMethod] =>
+        privacy_dir_normal_method normallyCommunicatesByMethod
+    | _ => false)
+theorem privacy_dir_normal_method_truth_table_row_count : privacy_dir_normal_method_truth_table.length = 2 := by simp [privacy_dir_normal_method_truth_table, booleanAssignments_length]
+theorem privacy_dir_normal_method_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem privacy_dir_normal_method_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem privacy_dir_normal_method_truth_table_true_count : booleanTrueCount privacy_dir_normal_method_truth_table = 1 := by decide
+theorem privacy_dir_normal_method_truth_table_false_count : booleanFalseCount privacy_dir_normal_method_truth_table = 1 := by decide
+
+def privacy_dir_timely_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [directionComplied, asSoonAsPracticable] =>
+        privacy_dir_timely directionComplied asSoonAsPracticable
+    | _ => false)
+theorem privacy_dir_timely_truth_table_row_count : privacy_dir_timely_truth_table.length = 4 := by simp [privacy_dir_timely_truth_table, booleanAssignments_length]
+theorem privacy_dir_timely_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_dir_timely_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_dir_timely_truth_table_true_count : booleanTrueCount privacy_dir_timely_truth_table = 1 := by decide
+theorem privacy_dir_timely_truth_table_false_count : booleanFalseCount privacy_dir_timely_truth_table = 3 := by decide
+
+def privacy_dir_enforcement_exempt_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [enforcementBody, ceoReasonableBeliefPrejudice] =>
+        privacy_dir_enforcement_exempt enforcementBody ceoReasonableBeliefPrejudice
+    | _ => false)
+theorem privacy_dir_enforcement_exempt_truth_table_row_count : privacy_dir_enforcement_exempt_truth_table.length = 4 := by simp [privacy_dir_enforcement_exempt_truth_table, booleanAssignments_length]
+theorem privacy_dir_enforcement_exempt_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_dir_enforcement_exempt_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_dir_enforcement_exempt_truth_table_true_count : booleanTrueCount privacy_dir_enforcement_exempt_truth_table = 1 := by decide
+theorem privacy_dir_enforcement_exempt_truth_table_false_count : booleanFalseCount privacy_dir_enforcement_exempt_truth_table = 3 := by decide
+
+def privacy_dir_secrecy_definition_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [commonwealthLawExcludingAct, regulatesUseDisclosure] =>
+        privacy_dir_secrecy_definition commonwealthLawExcludingAct regulatesUseDisclosure
+    | _ => false)
+theorem privacy_dir_secrecy_definition_truth_table_row_count : privacy_dir_secrecy_definition_truth_table.length = 4 := by simp [privacy_dir_secrecy_definition_truth_table, booleanAssignments_length]
+theorem privacy_dir_secrecy_definition_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_dir_secrecy_definition_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_dir_secrecy_definition_truth_table_true_count : booleanTrueCount privacy_dir_secrecy_definition_truth_table = 1 := by decide
+theorem privacy_dir_secrecy_definition_truth_table_false_count : booleanFalseCount privacy_dir_secrecy_definition_truth_table = 3 := by decide
+
+def privacy_dir_secrecy_extent_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [secrecy, notPrescribed, inconsistent] =>
+        privacy_dir_secrecy_extent secrecy notPrescribed inconsistent
+    | _ => false)
+theorem privacy_dir_secrecy_extent_truth_table_row_count : privacy_dir_secrecy_extent_truth_table.length = 8 := by simp [privacy_dir_secrecy_extent_truth_table, booleanAssignments_length]
+theorem privacy_dir_secrecy_extent_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_dir_secrecy_extent_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_dir_secrecy_extent_truth_table_true_count : booleanTrueCount privacy_dir_secrecy_extent_truth_table = 1 := by decide
+theorem privacy_dir_secrecy_extent_truth_table_false_count : booleanFalseCount privacy_dir_secrecy_extent_truth_table = 7 := by decide
+
+def privacy_dir_prescribed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [secrecy, specifiedInRegulations] =>
+        privacy_dir_prescribed secrecy specifiedInRegulations
+    | _ => false)
+theorem privacy_dir_prescribed_truth_table_row_count : privacy_dir_prescribed_truth_table.length = 4 := by simp [privacy_dir_prescribed_truth_table, booleanAssignments_length]
+theorem privacy_dir_prescribed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_dir_prescribed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_dir_prescribed_truth_table_true_count : booleanTrueCount privacy_dir_prescribed_truth_table = 1 := by decide
+theorem privacy_dir_prescribed_truth_table_false_count : booleanFalseCount privacy_dir_prescribed_truth_table = 3 := by decide
+
+def privacy_dir_no_authority_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [prescribed] =>
+        privacy_dir_no_authority prescribed
+    | _ => false)
+theorem privacy_dir_no_authority_truth_table_row_count : privacy_dir_no_authority_truth_table.length = 2 := by simp [privacy_dir_no_authority_truth_table, booleanAssignments_length]
+theorem privacy_dir_no_authority_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem privacy_dir_no_authority_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem privacy_dir_no_authority_truth_table_true_count : booleanTrueCount privacy_dir_no_authority_truth_table = 1 := by decide
+theorem privacy_dir_no_authority_truth_table_false_count : booleanFalseCount privacy_dir_no_authority_truth_table = 1 := by decide
+
+def privacy_dir_secrecy_whole_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [prescribed, inconsistent] =>
+        privacy_dir_secrecy_whole prescribed inconsistent
+    | _ => false)
+theorem privacy_dir_secrecy_whole_truth_table_row_count : privacy_dir_secrecy_whole_truth_table.length = 4 := by simp [privacy_dir_secrecy_whole_truth_table, booleanAssignments_length]
+theorem privacy_dir_secrecy_whole_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_dir_secrecy_whole_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_dir_secrecy_whole_truth_table_true_count : booleanTrueCount privacy_dir_secrecy_whole_truth_table = 1 := by decide
+theorem privacy_dir_secrecy_whole_truth_table_false_count : booleanFalseCount privacy_dir_secrecy_whole_truth_table = 3 := by decide
+
+def privacy_info_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [reasonToBelieveCanProvide, relevantBreach, relevantCompliance] =>
+        privacy_info_scope reasonToBelieveCanProvide relevantBreach relevantCompliance
+    | _ => false)
+theorem privacy_info_scope_truth_table_row_count : privacy_info_scope_truth_table.length = 8 := by simp [privacy_info_scope_truth_table, booleanAssignments_length]
+theorem privacy_info_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_info_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_info_scope_truth_table_true_count : booleanTrueCount privacy_info_scope_truth_table = 3 := by decide
+theorem privacy_info_scope_truth_table_false_count : booleanFalseCount privacy_info_scope_truth_table = 5 := by decide
+
+def privacy_info_examples_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [requirements, conduct, actions, breach, informationKinds, notificationSteps] =>
+        privacy_info_examples requirements conduct actions breach informationKinds notificationSteps
+    | _ => false)
+theorem privacy_info_examples_truth_table_row_count : privacy_info_examples_truth_table.length = 64 := by simp [privacy_info_examples_truth_table, booleanAssignments_length]
+theorem privacy_info_examples_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem privacy_info_examples_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem privacy_info_examples_truth_table_true_count : booleanTrueCount privacy_info_examples_truth_table = 63 := by decide
+theorem privacy_info_examples_truth_table_false_count : booleanFalseCount privacy_info_examples_truth_table = 1 := by decide
+
+def privacy_info_notice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [writtenNotice, specifiedRelevantInformation, specifiedRelevantDocuments, specifiedRelevantQuestions] =>
+        privacy_info_notice writtenNotice specifiedRelevantInformation specifiedRelevantDocuments specifiedRelevantQuestions
+    | _ => false)
+theorem privacy_info_notice_truth_table_row_count : privacy_info_notice_truth_table.length = 16 := by simp [privacy_info_notice_truth_table, booleanAssignments_length]
+theorem privacy_info_notice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem privacy_info_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem privacy_info_notice_truth_table_true_count : booleanTrueCount privacy_info_notice_truth_table = 7 := by decide
+theorem privacy_info_notice_truth_table_false_count : booleanFalseCount privacy_info_notice_truth_table = 9 := by decide
+
+def privacy_info_notice_details_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [placeOrManner, timeOrPeriod] =>
+        privacy_info_notice_details placeOrManner timeOrPeriod
+    | _ => false)
+theorem privacy_info_notice_details_truth_table_row_count : privacy_info_notice_details_truth_table.length = 4 := by simp [privacy_info_notice_details_truth_table, booleanAssignments_length]
+theorem privacy_info_notice_details_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_info_notice_details_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_info_notice_details_truth_table_true_count : booleanTrueCount privacy_info_notice_details_truth_table = 1 := by decide
+theorem privacy_info_notice_details_truth_table_false_count : booleanFalseCount privacy_info_notice_details_truth_table = 3 := by decide
+
+def privacy_info_possession_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [documentsProducedUnderNotice] =>
+        privacy_info_possession documentsProducedUnderNotice
+    | _ => false)
+theorem privacy_info_possession_truth_table_row_count : privacy_info_possession_truth_table.length = 2 := by simp [privacy_info_possession_truth_table, booleanAssignments_length]
+theorem privacy_info_possession_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem privacy_info_possession_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem privacy_info_possession_truth_table_true_count : booleanTrueCount privacy_info_possession_truth_table = 1 := by decide
+theorem privacy_info_possession_truth_table_false_count : booleanFalseCount privacy_info_possession_truth_table = 1 := by decide
+
+def privacy_info_retention_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [documentsProducedUnderNotice, necessaryForComplianceAssessment] =>
+        privacy_info_retention documentsProducedUnderNotice necessaryForComplianceAssessment
+    | _ => false)
+theorem privacy_info_retention_truth_table_row_count : privacy_info_retention_truth_table.length = 4 := by simp [privacy_info_retention_truth_table, booleanAssignments_length]
+theorem privacy_info_retention_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_info_retention_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_info_retention_truth_table_true_count : booleanTrueCount privacy_info_retention_truth_table = 1 := by decide
+theorem privacy_info_retention_truth_table_false_count : booleanFalseCount privacy_info_retention_truth_table = 3 := by decide
+
+def privacy_info_inspection_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [retainedUnderSection, entitledToInspect, reasonableTime] =>
+        privacy_info_inspection retainedUnderSection entitledToInspect reasonableTime
+    | _ => false)
+theorem privacy_info_inspection_truth_table_row_count : privacy_info_inspection_truth_table.length = 8 := by simp [privacy_info_inspection_truth_table, booleanAssignments_length]
+theorem privacy_info_inspection_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_info_inspection_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_info_inspection_truth_table_true_count : booleanTrueCount privacy_info_inspection_truth_table = 1 := by decide
+theorem privacy_info_inspection_truth_table_false_count : booleanFalseCount privacy_info_inspection_truth_table = 7 := by decide
+
+def privacy_info_power_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [section1Applies, notLimitedBySection70] =>
+        privacy_info_power section1Applies notLimitedBySection70
+    | _ => false)
+theorem privacy_info_power_truth_table_row_count : privacy_info_power_truth_table.length = 4 := by simp [privacy_info_power_truth_table, booleanAssignments_length]
+theorem privacy_info_power_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem privacy_info_power_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem privacy_info_power_truth_table_true_count : booleanTrueCount privacy_info_power_truth_table = 1 := by decide
+theorem privacy_info_power_truth_table_false_count : booleanFalseCount privacy_info_power_truth_table = 3 := by decide
+
+def privacy_info_penalty_protection_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [requiredUnderSection, complied, penaltyOtherCommonwealthLawBecauseOfCompliance] =>
+        privacy_info_penalty_protection requiredUnderSection complied penaltyOtherCommonwealthLawBecauseOfCompliance
+    | _ => false)
+theorem privacy_info_penalty_protection_truth_table_row_count : privacy_info_penalty_protection_truth_table.length = 8 := by simp [privacy_info_penalty_protection_truth_table, booleanAssignments_length]
+theorem privacy_info_penalty_protection_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem privacy_info_penalty_protection_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem privacy_info_penalty_protection_truth_table_true_count : booleanTrueCount privacy_info_penalty_protection_truth_table = 1 := by decide
+theorem privacy_info_penalty_protection_truth_table_false_count : booleanFalseCount privacy_info_penalty_protection_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -6,6 +6,21 @@ Australian, Western Australian, Victorian, Queensland, Tasmanian and
 Northern Territory pilots represented in Lean; this is not a review of all
 Australian legislation.
 
+## Meeting conduct and quorum
+
+The [conduct model](../docs/MEETING_CONDUCT.md) checks 3,539 synthetic cases.
+Quorum counts deduplicate individuals and limit selected representatives
+to one per appointing member. Invalid selections return no determination.
+The model flags both election duties under sections 249U(2) and (3) when
+no previously director-elected chair is available and willing. Their
+sequencing needs interpretation. This is a possible interaction to review,
+not an established statutory contradiction.
+
+The [local draft comparisons](meeting_conduct_bindings.json) agree in 24
+configured assignments under explicit mappings and applicability assumptions.
+An initial auditor draft used the conclusion as an input and was retried.
+These results do not establish legal fidelity.
+
 ## Meeting notice content and delivery
 
 The [notice model](../docs/MEETING_NOTICES.md) checks 400 synthetic cases.

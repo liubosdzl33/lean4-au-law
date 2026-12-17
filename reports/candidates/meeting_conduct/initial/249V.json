@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T14:32:47.039292+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "249V",
+  "provision_key": "v3:18dbe9c48e2b1eab934143c50f0edd14085159f6e5236de3a64d11257c9a0d2d",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249V Auditor’s right to be heard at general meetings",
+  "extractor_version": 5,
+  "provision_sha256": "9958b45919705e836a891d54cc5bfc718ff6c85b1682e93e5c58bd6093a62dce",
+  "focus": "2",
+  "focus_span": {
+    "start": 259,
+    "end": 413,
+    "sha256": "0d5eea2b018782add5ea25df9707130fab49f3d34495128241935ae201a0cb1d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name the rule auditor_heard. Return true when the auditor is entitled to be heard on business concerning them in their capacity as auditor.",
+  "usage": {
+    "elapsed_ms": 1791.2,
+    "prompt_sha256": "113bb358e33202251a06f27dde9d36db7f5f7acc21a374b8cd6cbb6221124a8a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 510,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 134,
+    "load_duration_ns": 130440076
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1910.7,
+        "prompt_sha256": "9ba4ed6ba9a0d8a36ada81f3de1e0fac20b85197179fd87abd965eab70215681",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 352,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 158,
+        "load_duration_ns": 138672867
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1791.2,
+        "prompt_sha256": "113bb358e33202251a06f27dde9d36db7f5f7acc21a374b8cd6cbb6221124a8a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 510,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 134,
+        "load_duration_ns": 130440076
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "auditor_heard",
+    "meaning": "true means the auditor is entitled to be heard at the meeting on any part of the business that concerns the auditor in their capacity as auditor",
+    "inputs": [
+      "auditor_entitled_to_be_heard"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "auditor_entitled_to_be_heard",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific business matter must concern the auditor in their capacity as auditor",
+      "the entitlement is limited to the meeting context",
+      "the right to be heard does not imply the right to vote or participate in decision-making"
+    ]
+  },
+  "formula": {
+    "var": "auditor_entitled_to_be_heard"
+  },
+  "evidence_span": {
+    "start": 259,
+    "end": 412,
+    "sha256": "eb1cfe4a4293e4aae1998c6ccb97c914bee09d96a60e0861d8ce3940366a8282"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

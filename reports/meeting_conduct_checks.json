@@ -1,0 +1,14 @@
+{
+  "module": "LeanAuLaw.Commonwealth.MeetingConduct",
+  "finite_comparisons": {
+    "purpose": 8,
+    "mode": 16,
+    "participation": 1536,
+    "quorum": 1258,
+    "resumption": 132,
+    "chair": 555,
+    "auditor": 34
+  },
+  "generated_lean_sha256": "7ef46a113ed38d794dd82697a6a455ff15fa07592557cf0288a2436073cb45a5",
+  "limits": "Synthetic identities, selections, supplied legal findings and calendar indices. No actual meeting or legal reasonableness is determined."
+}

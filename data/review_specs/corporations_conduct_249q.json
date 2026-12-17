@@ -1,0 +1,34 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "249Q",
+  "provision_key": "v3:916b9b6e673aa28b7556c6bea6b0196e8584a19fcc1643259c80e2d49e83265d",
+  "provision_sha256": "bdd83b41d7834d47c957c2e3df291611269d6a10be7bcfb43368b232e684f53a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "249Q": {
+      "start": 0,
+      "end": 80,
+      "sha256": "bdd83b41d7834d47c957c2e3df291611269d6a10be7bcfb43368b232e684f53a"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_conduct_proper_purpose",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "properPurpose"
+      ],
+      "formula": {
+        "var": "properPurpose"
+      },
+      "review_note": "A members’ meeting must be held for a proper purpose. The legal classification is supplied.",
+      "passage_ids": [
+        "249Q"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "249T",
+  "provision_key": "v3:ba600f10b5637e559dfab5de5864ef19b6a854abe44dc6c3c8cac8612754d290",
+  "provision_sha256": "70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "249T(1)": {
+      "start": 47,
+      "end": 228,
+      "sha256": "f0731fa85179de4846ffd95e3afd5a0523d60753ffc37cb75d0549a1e61b6a2e"
+    },
+    "249T(2)": {
+      "start": 229,
+      "end": 681,
+      "sha256": "c53909e81db6e9702bb4d9e2156344205dc7588b8f5996eaa102c9a3f15afe55"
+    },
+    "249T(3)": {
+      "start": 682,
+      "end": 904,
+      "sha256": "2728cbebd3d1d9866e5bf234fbab173ee7cde62cd36b615e2989a7894804ff8f"
+    },
+    "249T(3A)": {
+      "start": 905,
+      "end": 1318,
+      "sha256": "58d11bb9eeeaefefa64379ac94f6446e1099f6e41c113d90fe6298aa8a7c535f"
+    },
+    "249T(3B)": {
+      "start": 1319,
+      "end": 2153,
+      "sha256": "c36d69ecf7b39357148e73f928218e933e61644c5a2e076513ce6444d9d9e97b"
+    },
+    "249T(4)": {
+      "start": 2154,
+      "end": 2280,
+      "sha256": "de95ff2b8d9d7f418cc958886ffc9114c395ece1ae83cc13acf0d5a85d8c9131"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_conduct_quorum",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "replaceableRuleApplies",
+        "atLeastTwoCountedAtAllTimes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "replaceableRuleApplies"
+          },
+          {
+            "var": "atLeastTwoCountedAtAllTimes"
+          }
+        ]
+      },
+      "review_note": "The replaceable quorum is two members present throughout. Single-member companies and other rules require separate consideration.",
+      "passage_ids": [
+        "249T(1)"
+      ]
+    },
+    {
+      "id": "corp_conduct_one_per_appointor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "multipleAppointeesForMember",
+        "atMostOneCountedForMember"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "multipleAppointeesForMember"
+            }
+          },
+          {
+            "var": "atMostOneCountedForMember"
+          }
+        ]
+      },
+      "review_note": "Count only one proxy or body corporate representative where a member appointed more than one.",
+      "passage_ids": [
+        "249T(2)"
+      ]
+    },
+    {
+      "id": "corp_conduct_one_per_person",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "dualCapacity",
+        "individualCountedOnce"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "dualCapacity"
+            }
+          },
+          {
+            "var": "individualCountedOnce"
+          }
+        ]
+      },
+      "review_note": "An individual attending as both member and proxy or representative is counted once.",
+      "passage_ids": [
+        "249T(2)"
+      ]
+    },
+    {
+      "id": "corp_conduct_adjourn",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "replaceableRuleApplies",
+        "quorumWithin30Minutes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "replaceableRuleApplies"
+          },
+          {
+            "not": {
+              "var": "quorumWithin30Minutes"
+            }
+          }
+        ]
+      },
+      "review_note": "If the original meeting lacks quorum within 30 minutes of the notified time, it is adjourned to a later meeting.",
+      "passage_ids": [
+        "249T(3)"
+      ]
+    },
+    {
+      "id": "corp_conduct_directors_specify",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3A",
+      "boolean_inputs": [
+        "replaceableRuleApplies",
+        "adjournedUnder3"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "replaceableRuleApplies"
+          },
+          {
+            "var": "adjournedUnder3"
+          }
+        ]
+      },
+      "review_note": "Directors may specify resumed date and time and applicable location or virtual participation information.",
+      "passage_ids": [
+        "249T(3A)"
+      ]
+    },
+    {
+      "id": "corp_conduct_default_date",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3B",
+      "boolean_inputs": [
+        "dateSpecified"
+      ],
+      "formula": {
+        "not": {
+          "var": "dateSpecified"
+        }
+      },
+      "review_note": "If no date is specified, the default is the same day in the next week.",
+      "passage_ids": [
+        "249T(3B)"
+      ]
+    },
+    {
+      "id": "corp_conduct_default_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3B",
+      "boolean_inputs": [
+        "timeSpecified"
+      ],
+      "formula": {
+        "not": {
+          "var": "timeSpecified"
+        }
+      },
+      "review_note": "If no time is specified, the default is the same time.",
+      "passage_ids": [
+        "249T(3B)"
+      ]
+    },
+    {
+      "id": "corp_conduct_default_location",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3B",
+      "boolean_inputs": [
+        "physicalAttendanceEntitled",
+        "locationSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "physicalAttendanceEntitled"
+          },
+          {
+            "not": {
+              "var": "locationSpecified"
+            }
+          }
+        ]
+      },
+      "review_note": "If physical attendance was available and no location is specified, use the original locations.",
+      "passage_ids": [
+        "249T(3B)"
+      ]
+    },
+    {
+      "id": "corp_conduct_default_virtual",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3B",
+      "boolean_inputs": [
+        "virtualUsed",
+        "sufficientInfoSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "virtualUsed"
+          },
+          {
+            "not": {
+              "var": "sufficientInfoSpecified"
+            }
+          }
+        ]
+      },
+      "review_note": "If virtual technology was used and sufficient information is not specified, provide participation as in the original notice.",
+      "passage_ids": [
+        "249T(3B)"
+      ]
+    },
+    {
+      "id": "corp_conduct_dissolve",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "replaceableRuleApplies",
+        "resumedQuorumWithin30Minutes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "replaceableRuleApplies"
+          },
+          {
+            "not": {
+              "var": "resumedQuorumWithin30Minutes"
+            }
+          }
+        ]
+      },
+      "review_note": "A resumed meeting without quorum within 30 minutes of its time is dissolved.",
+      "passage_ids": [
+        "249T(4)"
+      ]
+    }
+  ]
+}

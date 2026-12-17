@@ -7617,6 +7617,516 @@ theorem corp_notice_clear_notice_depends_on_effective :
 theorem corp_notice_clear_notice_rejecting_assignment :
     corp_notice_clear_notice false false false = false := rfl
 
+/- Reviewed on 2026-12-18. When the replaceable rule applies, a resumed meeting adjourned for at least one month requires new notice.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249M Notice of adjourned meetings (replaceable rule—see section 135).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ff806a8cda36d944215740cd6d39b047501c2f260f0dfecf50609f2d13250298. -/
+def corp_conduct_adjourned_notice (replaceableRuleApplies adjournedAtLeastOneMonth : Bool) : Bool :=
+  (replaceableRuleApplies && adjournedAtLeastOneMonth)
+theorem corp_conduct_adjourned_notice_satisfying_assignment :
+    corp_conduct_adjourned_notice true true = true := rfl
+theorem corp_conduct_adjourned_notice_depends_on_replaceableRuleApplies :
+    (corp_conduct_adjourned_notice false true = false) ∧
+      corp_conduct_adjourned_notice true true = true := by constructor <;> rfl
+theorem corp_conduct_adjourned_notice_depends_on_adjournedAtLeastOneMonth :
+    (corp_conduct_adjourned_notice true false = false) ∧
+      corp_conduct_adjourned_notice true true = true := by constructor <;> rfl
+theorem corp_conduct_adjourned_notice_rejecting_assignment :
+    corp_conduct_adjourned_notice false false = false := rfl
+
+/- Reviewed on 2026-12-18. A members’ meeting must be held for a proper purpose. The legal classification is supplied.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249Q Purpose.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: bdd83b41d7834d47c957c2e3df291611269d6a10be7bcfb43368b232e684f53a. -/
+def corp_conduct_proper_purpose (properPurpose : Bool) : Bool :=
+  properPurpose
+theorem corp_conduct_proper_purpose_satisfying_assignment :
+    corp_conduct_proper_purpose true = true := rfl
+theorem corp_conduct_proper_purpose_depends_on_properPurpose :
+    (corp_conduct_proper_purpose false = false) ∧
+      corp_conduct_proper_purpose true = true := by constructor <;> rfl
+theorem corp_conduct_proper_purpose_rejecting_assignment :
+    corp_conduct_proper_purpose false = false := rfl
+
+/- Reviewed on 2026-12-18. A meeting may be held at one or more physical venues without virtual technology.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249R How meetings of members may be held.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6d6c93ff2b48e5c2a0137e9a58562d882824d41b7cc272d62d3d560a6f404f10. -/
+def corp_conduct_physical (physicalVenueExists virtualUsed : Bool) : Bool :=
+  (physicalVenueExists && (!virtualUsed))
+theorem corp_conduct_physical_satisfying_assignment :
+    corp_conduct_physical true false = true := rfl
+theorem corp_conduct_physical_depends_on_physicalVenueExists :
+    (corp_conduct_physical false false = false) ∧
+      corp_conduct_physical true false = true := by constructor <;> rfl
+theorem corp_conduct_physical_depends_on_virtualUsed :
+    (corp_conduct_physical true false = true) ∧
+      corp_conduct_physical true true = false := by constructor <;> rfl
+theorem corp_conduct_physical_rejecting_assignment :
+    corp_conduct_physical false false = false := rfl
+
+/- Reviewed on 2026-12-18. A meeting may use virtual technology together with one or more physical venues.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249R How meetings of members may be held.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6d6c93ff2b48e5c2a0137e9a58562d882824d41b7cc272d62d3d560a6f404f10. -/
+def corp_conduct_hybrid (physicalVenueExists virtualUsed : Bool) : Bool :=
+  (physicalVenueExists && virtualUsed)
+theorem corp_conduct_hybrid_satisfying_assignment :
+    corp_conduct_hybrid true true = true := rfl
+theorem corp_conduct_hybrid_depends_on_physicalVenueExists :
+    (corp_conduct_hybrid false true = false) ∧
+      corp_conduct_hybrid true true = true := by constructor <;> rfl
+theorem corp_conduct_hybrid_depends_on_virtualUsed :
+    (corp_conduct_hybrid true false = false) ∧
+      corp_conduct_hybrid true true = true := by constructor <;> rfl
+theorem corp_conduct_hybrid_rejecting_assignment :
+    corp_conduct_hybrid false false = false := rfl
+
+/- Reviewed on 2026-12-18. A virtual-only meeting requires express constitutional permission or requirement.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249R How meetings of members may be held.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6d6c93ff2b48e5c2a0137e9a58562d882824d41b7cc272d62d3d560a6f404f10. -/
+def corp_conduct_virtual_only (noPhysicalVenue virtualUsed constitutionExpresslyRequiresOrPermits : Bool) : Bool :=
+  (noPhysicalVenue && virtualUsed && constitutionExpresslyRequiresOrPermits)
+theorem corp_conduct_virtual_only_satisfying_assignment :
+    corp_conduct_virtual_only true true true = true := rfl
+theorem corp_conduct_virtual_only_depends_on_noPhysicalVenue :
+    (corp_conduct_virtual_only false true true = false) ∧
+      corp_conduct_virtual_only true true true = true := by constructor <;> rfl
+theorem corp_conduct_virtual_only_depends_on_virtualUsed :
+    (corp_conduct_virtual_only true false true = false) ∧
+      corp_conduct_virtual_only true true true = true := by constructor <;> rfl
+theorem corp_conduct_virtual_only_depends_on_constitutionExpresslyRequiresOrPermits :
+    (corp_conduct_virtual_only true true false = false) ∧
+      corp_conduct_virtual_only true true true = true := by constructor <;> rfl
+theorem corp_conduct_virtual_only_rejecting_assignment :
+    corp_conduct_virtual_only false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Members entitled to attend, considered as a whole, must have a reasonable opportunity to participate.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249S Reasonable opportunity to participate / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6291b55596b1e455c9c2eb8d9f4fa1f47e35d8a8b265b49e743a392631dc4a51. -/
+def corp_conduct_opportunity (reasonableOpportunityAsWhole : Bool) : Bool :=
+  reasonableOpportunityAsWhole
+theorem corp_conduct_opportunity_satisfying_assignment :
+    corp_conduct_opportunity true = true := rfl
+theorem corp_conduct_opportunity_depends_on_reasonableOpportunityAsWhole :
+    (corp_conduct_opportunity false = false) ∧
+      corp_conduct_opportunity true = true := by constructor <;> rfl
+theorem corp_conduct_opportunity_rejecting_assignment :
+    corp_conduct_opportunity false = false := rfl
+
+/- Reviewed on 2026-12-18. Assess time at the sole or main venue, or a reasonable hypothetical physical venue for a virtual-only meeting.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249S Reasonable opportunity to participate / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6291b55596b1e455c9c2eb8d9f4fa1f47e35d8a8b265b49e743a392631dc4a51. -/
+def corp_conduct_time (reasonableTimeAtRelevantVenue : Bool) : Bool :=
+  reasonableTimeAtRelevantVenue
+theorem corp_conduct_time_satisfying_assignment :
+    corp_conduct_time true = true := rfl
+theorem corp_conduct_time_depends_on_reasonableTimeAtRelevantVenue :
+    (corp_conduct_time false = false) ∧
+      corp_conduct_time true = true := by constructor <;> rfl
+theorem corp_conduct_time_rejecting_assignment :
+    corp_conduct_time false = false := rfl
+
+/- Reviewed on 2026-12-18. A sole physical venue must be reasonable, including in a hybrid meeting.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249S Reasonable opportunity to participate / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6291b55596b1e455c9c2eb8d9f4fa1f47e35d8a8b265b49e743a392631dc4a51. -/
+def corp_conduct_single_venue (onePhysicalVenue reasonableAtSingleVenue : Bool) : Bool :=
+  ((!onePhysicalVenue) || reasonableAtSingleVenue)
+theorem corp_conduct_single_venue_satisfying_assignment :
+    corp_conduct_single_venue false false = true := rfl
+theorem corp_conduct_single_venue_depends_on_onePhysicalVenue :
+    (corp_conduct_single_venue false false = true) ∧
+      corp_conduct_single_venue true false = false := by constructor <;> rfl
+theorem corp_conduct_single_venue_depends_on_reasonableAtSingleVenue :
+    (corp_conduct_single_venue true false = false) ∧
+      corp_conduct_single_venue true true = true := by constructor <;> rfl
+theorem corp_conduct_single_venue_rejecting_assignment :
+    corp_conduct_single_venue true false = false := rfl
+
+/- Reviewed on 2026-12-18. For multiple physical venues, the main venue in the notice must be reasonable.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249S Reasonable opportunity to participate / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6291b55596b1e455c9c2eb8d9f4fa1f47e35d8a8b265b49e743a392631dc4a51. -/
+def corp_conduct_main_venue (multiplePhysicalVenues reasonableAtMainVenue : Bool) : Bool :=
+  ((!multiplePhysicalVenues) || reasonableAtMainVenue)
+theorem corp_conduct_main_venue_satisfying_assignment :
+    corp_conduct_main_venue false false = true := rfl
+theorem corp_conduct_main_venue_depends_on_multiplePhysicalVenues :
+    (corp_conduct_main_venue false false = true) ∧
+      corp_conduct_main_venue true false = false := by constructor <;> rfl
+theorem corp_conduct_main_venue_depends_on_reasonableAtMainVenue :
+    (corp_conduct_main_venue true false = false) ∧
+      corp_conduct_main_venue true true = true := by constructor <;> rfl
+theorem corp_conduct_main_venue_rejecting_assignment :
+    corp_conduct_main_venue true false = false := rfl
+
+/- Reviewed on 2026-12-18. Technology connecting multiple physical venues must be reasonable.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249S Reasonable opportunity to participate / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6291b55596b1e455c9c2eb8d9f4fa1f47e35d8a8b265b49e743a392631dc4a51. -/
+def corp_conduct_multi_technology (multiplePhysicalVenues reasonableMultiVenueTechnology : Bool) : Bool :=
+  ((!multiplePhysicalVenues) || reasonableMultiVenueTechnology)
+theorem corp_conduct_multi_technology_satisfying_assignment :
+    corp_conduct_multi_technology false false = true := rfl
+theorem corp_conduct_multi_technology_depends_on_multiplePhysicalVenues :
+    (corp_conduct_multi_technology false false = true) ∧
+      corp_conduct_multi_technology true false = false := by constructor <;> rfl
+theorem corp_conduct_multi_technology_depends_on_reasonableMultiVenueTechnology :
+    (corp_conduct_multi_technology true false = false) ∧
+      corp_conduct_multi_technology true true = true := by constructor <;> rfl
+theorem corp_conduct_multi_technology_rejecting_assignment :
+    corp_conduct_multi_technology true false = false := rfl
+
+/- Reviewed on 2026-12-18. Virtual technology must be reasonable and allow attending entitled members as a whole to exercise question and comment rights orally and in writing.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249S Reasonable opportunity to participate / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6291b55596b1e455c9c2eb8d9f4fa1f47e35d8a8b265b49e743a392631dc4a51. -/
+def corp_conduct_virtual_participation (virtualUsed reasonableVirtualTechnology oralRightsAsWhole writtenRightsAsWhole : Bool) : Bool :=
+  ((!virtualUsed) || (reasonableVirtualTechnology && oralRightsAsWhole && writtenRightsAsWhole))
+theorem corp_conduct_virtual_participation_satisfying_assignment :
+    corp_conduct_virtual_participation false false false false = true := rfl
+theorem corp_conduct_virtual_participation_depends_on_virtualUsed :
+    (corp_conduct_virtual_participation false false false false = true) ∧
+      corp_conduct_virtual_participation true false false false = false := by constructor <;> rfl
+theorem corp_conduct_virtual_participation_depends_on_reasonableVirtualTechnology :
+    (corp_conduct_virtual_participation true false true true = false) ∧
+      corp_conduct_virtual_participation true true true true = true := by constructor <;> rfl
+theorem corp_conduct_virtual_participation_depends_on_oralRightsAsWhole :
+    (corp_conduct_virtual_participation true true false true = false) ∧
+      corp_conduct_virtual_participation true true true true = true := by constructor <;> rfl
+theorem corp_conduct_virtual_participation_depends_on_writtenRightsAsWhole :
+    (corp_conduct_virtual_participation true true true false = false) ∧
+      corp_conduct_virtual_participation true true true true = true := by constructor <;> rfl
+theorem corp_conduct_virtual_participation_rejecting_assignment :
+    corp_conduct_virtual_participation true false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The replaceable quorum is two members present throughout. Single-member companies and other rules require separate consideration.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249T Quorum (replaceable rule—see section 135) / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed. -/
+def corp_conduct_quorum (replaceableRuleApplies atLeastTwoCountedAtAllTimes : Bool) : Bool :=
+  (replaceableRuleApplies && atLeastTwoCountedAtAllTimes)
+theorem corp_conduct_quorum_satisfying_assignment :
+    corp_conduct_quorum true true = true := rfl
+theorem corp_conduct_quorum_depends_on_replaceableRuleApplies :
+    (corp_conduct_quorum false true = false) ∧
+      corp_conduct_quorum true true = true := by constructor <;> rfl
+theorem corp_conduct_quorum_depends_on_atLeastTwoCountedAtAllTimes :
+    (corp_conduct_quorum true false = false) ∧
+      corp_conduct_quorum true true = true := by constructor <;> rfl
+theorem corp_conduct_quorum_rejecting_assignment :
+    corp_conduct_quorum false false = false := rfl
+
+/- Reviewed on 2026-12-18. Count only one proxy or body corporate representative where a member appointed more than one.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249T Quorum (replaceable rule—see section 135) / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed. -/
+def corp_conduct_one_per_appointor (multipleAppointeesForMember atMostOneCountedForMember : Bool) : Bool :=
+  ((!multipleAppointeesForMember) || atMostOneCountedForMember)
+theorem corp_conduct_one_per_appointor_satisfying_assignment :
+    corp_conduct_one_per_appointor false false = true := rfl
+theorem corp_conduct_one_per_appointor_depends_on_multipleAppointeesForMember :
+    (corp_conduct_one_per_appointor false false = true) ∧
+      corp_conduct_one_per_appointor true false = false := by constructor <;> rfl
+theorem corp_conduct_one_per_appointor_depends_on_atMostOneCountedForMember :
+    (corp_conduct_one_per_appointor true false = false) ∧
+      corp_conduct_one_per_appointor true true = true := by constructor <;> rfl
+theorem corp_conduct_one_per_appointor_rejecting_assignment :
+    corp_conduct_one_per_appointor true false = false := rfl
+
+/- Reviewed on 2026-12-18. An individual attending as both member and proxy or representative is counted once.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249T Quorum (replaceable rule—see section 135) / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed. -/
+def corp_conduct_one_per_person (dualCapacity individualCountedOnce : Bool) : Bool :=
+  ((!dualCapacity) || individualCountedOnce)
+theorem corp_conduct_one_per_person_satisfying_assignment :
+    corp_conduct_one_per_person false false = true := rfl
+theorem corp_conduct_one_per_person_depends_on_dualCapacity :
+    (corp_conduct_one_per_person false false = true) ∧
+      corp_conduct_one_per_person true false = false := by constructor <;> rfl
+theorem corp_conduct_one_per_person_depends_on_individualCountedOnce :
+    (corp_conduct_one_per_person true false = false) ∧
+      corp_conduct_one_per_person true true = true := by constructor <;> rfl
+theorem corp_conduct_one_per_person_rejecting_assignment :
+    corp_conduct_one_per_person true false = false := rfl
+
+/- Reviewed on 2026-12-18. If the original meeting lacks quorum within 30 minutes of the notified time, it is adjourned to a later meeting.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249T Quorum (replaceable rule—see section 135) / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed. -/
+def corp_conduct_adjourn (replaceableRuleApplies quorumWithin30Minutes : Bool) : Bool :=
+  (replaceableRuleApplies && (!quorumWithin30Minutes))
+theorem corp_conduct_adjourn_satisfying_assignment :
+    corp_conduct_adjourn true false = true := rfl
+theorem corp_conduct_adjourn_depends_on_replaceableRuleApplies :
+    (corp_conduct_adjourn false false = false) ∧
+      corp_conduct_adjourn true false = true := by constructor <;> rfl
+theorem corp_conduct_adjourn_depends_on_quorumWithin30Minutes :
+    (corp_conduct_adjourn true false = true) ∧
+      corp_conduct_adjourn true true = false := by constructor <;> rfl
+theorem corp_conduct_adjourn_rejecting_assignment :
+    corp_conduct_adjourn false false = false := rfl
+
+/- Reviewed on 2026-12-18. Directors may specify resumed date and time and applicable location or virtual participation information.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249T Quorum (replaceable rule—see section 135) / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed. -/
+def corp_conduct_directors_specify (replaceableRuleApplies adjournedUnder3 : Bool) : Bool :=
+  (replaceableRuleApplies && adjournedUnder3)
+theorem corp_conduct_directors_specify_satisfying_assignment :
+    corp_conduct_directors_specify true true = true := rfl
+theorem corp_conduct_directors_specify_depends_on_replaceableRuleApplies :
+    (corp_conduct_directors_specify false true = false) ∧
+      corp_conduct_directors_specify true true = true := by constructor <;> rfl
+theorem corp_conduct_directors_specify_depends_on_adjournedUnder3 :
+    (corp_conduct_directors_specify true false = false) ∧
+      corp_conduct_directors_specify true true = true := by constructor <;> rfl
+theorem corp_conduct_directors_specify_rejecting_assignment :
+    corp_conduct_directors_specify false false = false := rfl
+
+/- Reviewed on 2026-12-18. If no date is specified, the default is the same day in the next week.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249T Quorum (replaceable rule—see section 135) / subsection (3B).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed. -/
+def corp_conduct_default_date (dateSpecified : Bool) : Bool :=
+  (!dateSpecified)
+theorem corp_conduct_default_date_satisfying_assignment :
+    corp_conduct_default_date false = true := rfl
+theorem corp_conduct_default_date_depends_on_dateSpecified :
+    (corp_conduct_default_date false = true) ∧
+      corp_conduct_default_date true = false := by constructor <;> rfl
+theorem corp_conduct_default_date_rejecting_assignment :
+    corp_conduct_default_date true = false := rfl
+
+/- Reviewed on 2026-12-18. If no time is specified, the default is the same time.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249T Quorum (replaceable rule—see section 135) / subsection (3B).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed. -/
+def corp_conduct_default_time (timeSpecified : Bool) : Bool :=
+  (!timeSpecified)
+theorem corp_conduct_default_time_satisfying_assignment :
+    corp_conduct_default_time false = true := rfl
+theorem corp_conduct_default_time_depends_on_timeSpecified :
+    (corp_conduct_default_time false = true) ∧
+      corp_conduct_default_time true = false := by constructor <;> rfl
+theorem corp_conduct_default_time_rejecting_assignment :
+    corp_conduct_default_time true = false := rfl
+
+/- Reviewed on 2026-12-18. If physical attendance was available and no location is specified, use the original locations.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249T Quorum (replaceable rule—see section 135) / subsection (3B).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed. -/
+def corp_conduct_default_location (physicalAttendanceEntitled locationSpecified : Bool) : Bool :=
+  (physicalAttendanceEntitled && (!locationSpecified))
+theorem corp_conduct_default_location_satisfying_assignment :
+    corp_conduct_default_location true false = true := rfl
+theorem corp_conduct_default_location_depends_on_physicalAttendanceEntitled :
+    (corp_conduct_default_location false false = false) ∧
+      corp_conduct_default_location true false = true := by constructor <;> rfl
+theorem corp_conduct_default_location_depends_on_locationSpecified :
+    (corp_conduct_default_location true false = true) ∧
+      corp_conduct_default_location true true = false := by constructor <;> rfl
+theorem corp_conduct_default_location_rejecting_assignment :
+    corp_conduct_default_location false false = false := rfl
+
+/- Reviewed on 2026-12-18. If virtual technology was used and sufficient information is not specified, provide participation as in the original notice.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249T Quorum (replaceable rule—see section 135) / subsection (3B).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed. -/
+def corp_conduct_default_virtual (virtualUsed sufficientInfoSpecified : Bool) : Bool :=
+  (virtualUsed && (!sufficientInfoSpecified))
+theorem corp_conduct_default_virtual_satisfying_assignment :
+    corp_conduct_default_virtual true false = true := rfl
+theorem corp_conduct_default_virtual_depends_on_virtualUsed :
+    (corp_conduct_default_virtual false false = false) ∧
+      corp_conduct_default_virtual true false = true := by constructor <;> rfl
+theorem corp_conduct_default_virtual_depends_on_sufficientInfoSpecified :
+    (corp_conduct_default_virtual true false = true) ∧
+      corp_conduct_default_virtual true true = false := by constructor <;> rfl
+theorem corp_conduct_default_virtual_rejecting_assignment :
+    corp_conduct_default_virtual false false = false := rfl
+
+/- Reviewed on 2026-12-18. A resumed meeting without quorum within 30 minutes of its time is dissolved.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249T Quorum (replaceable rule—see section 135) / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed. -/
+def corp_conduct_dissolve (replaceableRuleApplies resumedQuorumWithin30Minutes : Bool) : Bool :=
+  (replaceableRuleApplies && (!resumedQuorumWithin30Minutes))
+theorem corp_conduct_dissolve_satisfying_assignment :
+    corp_conduct_dissolve true false = true := rfl
+theorem corp_conduct_dissolve_depends_on_replaceableRuleApplies :
+    (corp_conduct_dissolve false false = false) ∧
+      corp_conduct_dissolve true false = true := by constructor <;> rfl
+theorem corp_conduct_dissolve_depends_on_resumedQuorumWithin30Minutes :
+    (corp_conduct_dissolve true false = true) ∧
+      corp_conduct_dissolve true true = false := by constructor <;> rfl
+theorem corp_conduct_dissolve_rejecting_assignment :
+    corp_conduct_dissolve false false = false := rfl
+
+/- Reviewed on 2026-12-18. Under the replaceable rule, directors may elect an individual to chair members’ meetings.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249U Chairing meetings of members (replaceable rule—see section 135) / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: fa8ede3e5fd1bb122f5d2cb092b8d37244864f0baa20eb0a16d4c72fc2094375. -/
+def corp_conduct_directors_may_elect (replaceableRuleApplies : Bool) : Bool :=
+  replaceableRuleApplies
+theorem corp_conduct_directors_may_elect_satisfying_assignment :
+    corp_conduct_directors_may_elect true = true := rfl
+theorem corp_conduct_directors_may_elect_depends_on_replaceableRuleApplies :
+    (corp_conduct_directors_may_elect false = false) ∧
+      corp_conduct_directors_may_elect true = true := by constructor <;> rfl
+theorem corp_conduct_directors_may_elect_rejecting_assignment :
+    corp_conduct_directors_may_elect false = false := rfl
+
+/- Reviewed on 2026-12-18. Directors at the meeting must elect an individual present if no previous director-elected chair is available and willing.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249U Chairing meetings of members (replaceable rule—see section 135) / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: fa8ede3e5fd1bb122f5d2cb092b8d37244864f0baa20eb0a16d4c72fc2094375. -/
+def corp_conduct_directors_elect (replaceableRuleApplies previousChairAvailableAndWilling : Bool) : Bool :=
+  (replaceableRuleApplies && (!previousChairAvailableAndWilling))
+theorem corp_conduct_directors_elect_satisfying_assignment :
+    corp_conduct_directors_elect true false = true := rfl
+theorem corp_conduct_directors_elect_depends_on_replaceableRuleApplies :
+    (corp_conduct_directors_elect false false = false) ∧
+      corp_conduct_directors_elect true false = true := by constructor <;> rfl
+theorem corp_conduct_directors_elect_depends_on_previousChairAvailableAndWilling :
+    (corp_conduct_directors_elect true false = true) ∧
+      corp_conduct_directors_elect true true = false := by constructor <;> rfl
+theorem corp_conduct_directors_elect_rejecting_assignment :
+    corp_conduct_directors_elect false false = false := rfl
+
+/- Reviewed on 2026-12-18. Members must elect a member present if no director-elected chair is available and willing. The interaction with subsection (2) needs interpretation.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249U Chairing meetings of members (replaceable rule—see section 135) / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: fa8ede3e5fd1bb122f5d2cb092b8d37244864f0baa20eb0a16d4c72fc2094375. -/
+def corp_conduct_members_elect (replaceableRuleApplies previousChairAvailableAndWilling : Bool) : Bool :=
+  (replaceableRuleApplies && (!previousChairAvailableAndWilling))
+theorem corp_conduct_members_elect_satisfying_assignment :
+    corp_conduct_members_elect true false = true := rfl
+theorem corp_conduct_members_elect_depends_on_replaceableRuleApplies :
+    (corp_conduct_members_elect false false = false) ∧
+      corp_conduct_members_elect true false = true := by constructor <;> rfl
+theorem corp_conduct_members_elect_depends_on_previousChairAvailableAndWilling :
+    (corp_conduct_members_elect true false = true) ∧
+      corp_conduct_members_elect true true = false := by constructor <;> rfl
+theorem corp_conduct_members_elect_rejecting_assignment :
+    corp_conduct_members_elect false false = false := rfl
+
+/- Reviewed on 2026-12-18. The chair must adjourn if members present with a majority of votes at the meeting agree or direct adjournment.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249U Chairing meetings of members (replaceable rule—see section 135) / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: fa8ede3e5fd1bb122f5d2cb092b8d37244864f0baa20eb0a16d4c72fc2094375. -/
+def corp_conduct_chair_adjourn (replaceableRuleApplies majorityPresentAgreesOrDirects : Bool) : Bool :=
+  (replaceableRuleApplies && majorityPresentAgreesOrDirects)
+theorem corp_conduct_chair_adjourn_satisfying_assignment :
+    corp_conduct_chair_adjourn true true = true := rfl
+theorem corp_conduct_chair_adjourn_depends_on_replaceableRuleApplies :
+    (corp_conduct_chair_adjourn false true = false) ∧
+      corp_conduct_chair_adjourn true true = true := by constructor <;> rfl
+theorem corp_conduct_chair_adjourn_depends_on_majorityPresentAgreesOrDirects :
+    (corp_conduct_chair_adjourn true false = false) ∧
+      corp_conduct_chair_adjourn true true = true := by constructor <;> rfl
+theorem corp_conduct_chair_adjourn_rejecting_assignment :
+    corp_conduct_chair_adjourn false false = false := rfl
+
+/- Reviewed on 2026-12-18. The company’s auditor is entitled to attend any general meeting.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249V Auditor’s right to be heard at general meetings / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9958b45919705e836a891d54cc5bfc718ff6c85b1682e93e5c58bd6093a62dce. -/
+def corp_conduct_auditor_attend (companyAuditor : Bool) : Bool :=
+  companyAuditor
+theorem corp_conduct_auditor_attend_satisfying_assignment :
+    corp_conduct_auditor_attend true = true := rfl
+theorem corp_conduct_auditor_attend_depends_on_companyAuditor :
+    (corp_conduct_auditor_attend false = false) ∧
+      corp_conduct_auditor_attend true = true := by constructor <;> rfl
+theorem corp_conduct_auditor_attend_rejecting_assignment :
+    corp_conduct_auditor_attend false = false := rfl
+
+/- Reviewed on 2026-12-18. The auditor may be heard on business concerning them in their capacity as auditor.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249V Auditor’s right to be heard at general meetings / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9958b45919705e836a891d54cc5bfc718ff6c85b1682e93e5c58bd6093a62dce. -/
+def corp_conduct_auditor_heard (companyAuditor businessConcernsAuditorCapacity : Bool) : Bool :=
+  (companyAuditor && businessConcernsAuditorCapacity)
+theorem corp_conduct_auditor_heard_satisfying_assignment :
+    corp_conduct_auditor_heard true true = true := rfl
+theorem corp_conduct_auditor_heard_depends_on_companyAuditor :
+    (corp_conduct_auditor_heard false true = false) ∧
+      corp_conduct_auditor_heard true true = true := by constructor <;> rfl
+theorem corp_conduct_auditor_heard_depends_on_businessConcernsAuditorCapacity :
+    (corp_conduct_auditor_heard true false = false) ∧
+      corp_conduct_auditor_heard true true = true := by constructor <;> rfl
+theorem corp_conduct_auditor_heard_rejecting_assignment :
+    corp_conduct_auditor_heard false false = false := rfl
+
+/- Reviewed on 2026-12-18. An auditor for the meeting retains the right to be heard on relevant business even if retiring or removed at the meeting.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249V Auditor’s right to be heard at general meetings / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9958b45919705e836a891d54cc5bfc718ff6c85b1682e93e5c58bd6093a62dce. -/
+def corp_conduct_auditor_retirement (auditorForMeeting businessConcernsAuditorCapacity : Bool) : Bool :=
+  (auditorForMeeting && businessConcernsAuditorCapacity)
+theorem corp_conduct_auditor_retirement_satisfying_assignment :
+    corp_conduct_auditor_retirement true true = true := rfl
+theorem corp_conduct_auditor_retirement_depends_on_auditorForMeeting :
+    (corp_conduct_auditor_retirement false true = false) ∧
+      corp_conduct_auditor_retirement true true = true := by constructor <;> rfl
+theorem corp_conduct_auditor_retirement_depends_on_businessConcernsAuditorCapacity :
+    (corp_conduct_auditor_retirement true false = false) ∧
+      corp_conduct_auditor_retirement true true = true := by constructor <;> rfl
+theorem corp_conduct_auditor_retirement_rejecting_assignment :
+    corp_conduct_auditor_retirement false false = false := rfl
+
+/- Reviewed on 2026-12-18. The auditor may authorise a person in writing to attend and speak at a general meeting.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249V Auditor’s right to be heard at general meetings / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9958b45919705e836a891d54cc5bfc718ff6c85b1682e93e5c58bd6093a62dce. -/
+def corp_conduct_auditor_representative (companyAuditor authorisedInWriting : Bool) : Bool :=
+  (companyAuditor && authorisedInWriting)
+theorem corp_conduct_auditor_representative_satisfying_assignment :
+    corp_conduct_auditor_representative true true = true := rfl
+theorem corp_conduct_auditor_representative_depends_on_companyAuditor :
+    (corp_conduct_auditor_representative false true = false) ∧
+      corp_conduct_auditor_representative true true = true := by constructor <;> rfl
+theorem corp_conduct_auditor_representative_depends_on_authorisedInWriting :
+    (corp_conduct_auditor_representative true false = false) ∧
+      corp_conduct_auditor_representative true true = true := by constructor <;> rfl
+theorem corp_conduct_auditor_representative_rejecting_assignment :
+    corp_conduct_auditor_representative false false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -12404,5 +12914,353 @@ theorem corp_notice_clear_notice_input_assignments_are_distinct : (booleanAssign
 theorem corp_notice_clear_notice_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem corp_notice_clear_notice_truth_table_true_count : booleanTrueCount corp_notice_clear_notice_truth_table = 1 := by decide
 theorem corp_notice_clear_notice_truth_table_false_count : booleanFalseCount corp_notice_clear_notice_truth_table = 7 := by decide
+
+def corp_conduct_adjourned_notice_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [replaceableRuleApplies, adjournedAtLeastOneMonth] =>
+        corp_conduct_adjourned_notice replaceableRuleApplies adjournedAtLeastOneMonth
+    | _ => false)
+theorem corp_conduct_adjourned_notice_truth_table_row_count : corp_conduct_adjourned_notice_truth_table.length = 4 := by simp [corp_conduct_adjourned_notice_truth_table, booleanAssignments_length]
+theorem corp_conduct_adjourned_notice_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_conduct_adjourned_notice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_conduct_adjourned_notice_truth_table_true_count : booleanTrueCount corp_conduct_adjourned_notice_truth_table = 1 := by decide
+theorem corp_conduct_adjourned_notice_truth_table_false_count : booleanFalseCount corp_conduct_adjourned_notice_truth_table = 3 := by decide
+
+def corp_conduct_proper_purpose_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [properPurpose] =>
+        corp_conduct_proper_purpose properPurpose
+    | _ => false)
+theorem corp_conduct_proper_purpose_truth_table_row_count : corp_conduct_proper_purpose_truth_table.length = 2 := by simp [corp_conduct_proper_purpose_truth_table, booleanAssignments_length]
+theorem corp_conduct_proper_purpose_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_conduct_proper_purpose_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_conduct_proper_purpose_truth_table_true_count : booleanTrueCount corp_conduct_proper_purpose_truth_table = 1 := by decide
+theorem corp_conduct_proper_purpose_truth_table_false_count : booleanFalseCount corp_conduct_proper_purpose_truth_table = 1 := by decide
+
+def corp_conduct_physical_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [physicalVenueExists, virtualUsed] =>
+        corp_conduct_physical physicalVenueExists virtualUsed
+    | _ => false)
+theorem corp_conduct_physical_truth_table_row_count : corp_conduct_physical_truth_table.length = 4 := by simp [corp_conduct_physical_truth_table, booleanAssignments_length]
+theorem corp_conduct_physical_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_conduct_physical_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_conduct_physical_truth_table_true_count : booleanTrueCount corp_conduct_physical_truth_table = 1 := by decide
+theorem corp_conduct_physical_truth_table_false_count : booleanFalseCount corp_conduct_physical_truth_table = 3 := by decide
+
+def corp_conduct_hybrid_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [physicalVenueExists, virtualUsed] =>
+        corp_conduct_hybrid physicalVenueExists virtualUsed
+    | _ => false)
+theorem corp_conduct_hybrid_truth_table_row_count : corp_conduct_hybrid_truth_table.length = 4 := by simp [corp_conduct_hybrid_truth_table, booleanAssignments_length]
+theorem corp_conduct_hybrid_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_conduct_hybrid_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_conduct_hybrid_truth_table_true_count : booleanTrueCount corp_conduct_hybrid_truth_table = 1 := by decide
+theorem corp_conduct_hybrid_truth_table_false_count : booleanFalseCount corp_conduct_hybrid_truth_table = 3 := by decide
+
+def corp_conduct_virtual_only_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [noPhysicalVenue, virtualUsed, constitutionExpresslyRequiresOrPermits] =>
+        corp_conduct_virtual_only noPhysicalVenue virtualUsed constitutionExpresslyRequiresOrPermits
+    | _ => false)
+theorem corp_conduct_virtual_only_truth_table_row_count : corp_conduct_virtual_only_truth_table.length = 8 := by simp [corp_conduct_virtual_only_truth_table, booleanAssignments_length]
+theorem corp_conduct_virtual_only_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_conduct_virtual_only_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_conduct_virtual_only_truth_table_true_count : booleanTrueCount corp_conduct_virtual_only_truth_table = 1 := by decide
+theorem corp_conduct_virtual_only_truth_table_false_count : booleanFalseCount corp_conduct_virtual_only_truth_table = 7 := by decide
+
+def corp_conduct_opportunity_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [reasonableOpportunityAsWhole] =>
+        corp_conduct_opportunity reasonableOpportunityAsWhole
+    | _ => false)
+theorem corp_conduct_opportunity_truth_table_row_count : corp_conduct_opportunity_truth_table.length = 2 := by simp [corp_conduct_opportunity_truth_table, booleanAssignments_length]
+theorem corp_conduct_opportunity_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_conduct_opportunity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_conduct_opportunity_truth_table_true_count : booleanTrueCount corp_conduct_opportunity_truth_table = 1 := by decide
+theorem corp_conduct_opportunity_truth_table_false_count : booleanFalseCount corp_conduct_opportunity_truth_table = 1 := by decide
+
+def corp_conduct_time_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [reasonableTimeAtRelevantVenue] =>
+        corp_conduct_time reasonableTimeAtRelevantVenue
+    | _ => false)
+theorem corp_conduct_time_truth_table_row_count : corp_conduct_time_truth_table.length = 2 := by simp [corp_conduct_time_truth_table, booleanAssignments_length]
+theorem corp_conduct_time_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_conduct_time_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_conduct_time_truth_table_true_count : booleanTrueCount corp_conduct_time_truth_table = 1 := by decide
+theorem corp_conduct_time_truth_table_false_count : booleanFalseCount corp_conduct_time_truth_table = 1 := by decide
+
+def corp_conduct_single_venue_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [onePhysicalVenue, reasonableAtSingleVenue] =>
+        corp_conduct_single_venue onePhysicalVenue reasonableAtSingleVenue
+    | _ => false)
+theorem corp_conduct_single_venue_truth_table_row_count : corp_conduct_single_venue_truth_table.length = 4 := by simp [corp_conduct_single_venue_truth_table, booleanAssignments_length]
+theorem corp_conduct_single_venue_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_conduct_single_venue_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_conduct_single_venue_truth_table_true_count : booleanTrueCount corp_conduct_single_venue_truth_table = 3 := by decide
+theorem corp_conduct_single_venue_truth_table_false_count : booleanFalseCount corp_conduct_single_venue_truth_table = 1 := by decide
+
+def corp_conduct_main_venue_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [multiplePhysicalVenues, reasonableAtMainVenue] =>
+        corp_conduct_main_venue multiplePhysicalVenues reasonableAtMainVenue
+    | _ => false)
+theorem corp_conduct_main_venue_truth_table_row_count : corp_conduct_main_venue_truth_table.length = 4 := by simp [corp_conduct_main_venue_truth_table, booleanAssignments_length]
+theorem corp_conduct_main_venue_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_conduct_main_venue_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_conduct_main_venue_truth_table_true_count : booleanTrueCount corp_conduct_main_venue_truth_table = 3 := by decide
+theorem corp_conduct_main_venue_truth_table_false_count : booleanFalseCount corp_conduct_main_venue_truth_table = 1 := by decide
+
+def corp_conduct_multi_technology_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [multiplePhysicalVenues, reasonableMultiVenueTechnology] =>
+        corp_conduct_multi_technology multiplePhysicalVenues reasonableMultiVenueTechnology
+    | _ => false)
+theorem corp_conduct_multi_technology_truth_table_row_count : corp_conduct_multi_technology_truth_table.length = 4 := by simp [corp_conduct_multi_technology_truth_table, booleanAssignments_length]
+theorem corp_conduct_multi_technology_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_conduct_multi_technology_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_conduct_multi_technology_truth_table_true_count : booleanTrueCount corp_conduct_multi_technology_truth_table = 3 := by decide
+theorem corp_conduct_multi_technology_truth_table_false_count : booleanFalseCount corp_conduct_multi_technology_truth_table = 1 := by decide
+
+def corp_conduct_virtual_participation_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [virtualUsed, reasonableVirtualTechnology, oralRightsAsWhole, writtenRightsAsWhole] =>
+        corp_conduct_virtual_participation virtualUsed reasonableVirtualTechnology oralRightsAsWhole writtenRightsAsWhole
+    | _ => false)
+theorem corp_conduct_virtual_participation_truth_table_row_count : corp_conduct_virtual_participation_truth_table.length = 16 := by simp [corp_conduct_virtual_participation_truth_table, booleanAssignments_length]
+theorem corp_conduct_virtual_participation_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_conduct_virtual_participation_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_conduct_virtual_participation_truth_table_true_count : booleanTrueCount corp_conduct_virtual_participation_truth_table = 9 := by decide
+theorem corp_conduct_virtual_participation_truth_table_false_count : booleanFalseCount corp_conduct_virtual_participation_truth_table = 7 := by decide
+
+def corp_conduct_quorum_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [replaceableRuleApplies, atLeastTwoCountedAtAllTimes] =>
+        corp_conduct_quorum replaceableRuleApplies atLeastTwoCountedAtAllTimes
+    | _ => false)
+theorem corp_conduct_quorum_truth_table_row_count : corp_conduct_quorum_truth_table.length = 4 := by simp [corp_conduct_quorum_truth_table, booleanAssignments_length]
+theorem corp_conduct_quorum_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_conduct_quorum_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_conduct_quorum_truth_table_true_count : booleanTrueCount corp_conduct_quorum_truth_table = 1 := by decide
+theorem corp_conduct_quorum_truth_table_false_count : booleanFalseCount corp_conduct_quorum_truth_table = 3 := by decide
+
+def corp_conduct_one_per_appointor_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [multipleAppointeesForMember, atMostOneCountedForMember] =>
+        corp_conduct_one_per_appointor multipleAppointeesForMember atMostOneCountedForMember
+    | _ => false)
+theorem corp_conduct_one_per_appointor_truth_table_row_count : corp_conduct_one_per_appointor_truth_table.length = 4 := by simp [corp_conduct_one_per_appointor_truth_table, booleanAssignments_length]
+theorem corp_conduct_one_per_appointor_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_conduct_one_per_appointor_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_conduct_one_per_appointor_truth_table_true_count : booleanTrueCount corp_conduct_one_per_appointor_truth_table = 3 := by decide
+theorem corp_conduct_one_per_appointor_truth_table_false_count : booleanFalseCount corp_conduct_one_per_appointor_truth_table = 1 := by decide
+
+def corp_conduct_one_per_person_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [dualCapacity, individualCountedOnce] =>
+        corp_conduct_one_per_person dualCapacity individualCountedOnce
+    | _ => false)
+theorem corp_conduct_one_per_person_truth_table_row_count : corp_conduct_one_per_person_truth_table.length = 4 := by simp [corp_conduct_one_per_person_truth_table, booleanAssignments_length]
+theorem corp_conduct_one_per_person_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_conduct_one_per_person_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_conduct_one_per_person_truth_table_true_count : booleanTrueCount corp_conduct_one_per_person_truth_table = 3 := by decide
+theorem corp_conduct_one_per_person_truth_table_false_count : booleanFalseCount corp_conduct_one_per_person_truth_table = 1 := by decide
+
+def corp_conduct_adjourn_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [replaceableRuleApplies, quorumWithin30Minutes] =>
+        corp_conduct_adjourn replaceableRuleApplies quorumWithin30Minutes
+    | _ => false)
+theorem corp_conduct_adjourn_truth_table_row_count : corp_conduct_adjourn_truth_table.length = 4 := by simp [corp_conduct_adjourn_truth_table, booleanAssignments_length]
+theorem corp_conduct_adjourn_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_conduct_adjourn_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_conduct_adjourn_truth_table_true_count : booleanTrueCount corp_conduct_adjourn_truth_table = 1 := by decide
+theorem corp_conduct_adjourn_truth_table_false_count : booleanFalseCount corp_conduct_adjourn_truth_table = 3 := by decide
+
+def corp_conduct_directors_specify_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [replaceableRuleApplies, adjournedUnder3] =>
+        corp_conduct_directors_specify replaceableRuleApplies adjournedUnder3
+    | _ => false)
+theorem corp_conduct_directors_specify_truth_table_row_count : corp_conduct_directors_specify_truth_table.length = 4 := by simp [corp_conduct_directors_specify_truth_table, booleanAssignments_length]
+theorem corp_conduct_directors_specify_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_conduct_directors_specify_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_conduct_directors_specify_truth_table_true_count : booleanTrueCount corp_conduct_directors_specify_truth_table = 1 := by decide
+theorem corp_conduct_directors_specify_truth_table_false_count : booleanFalseCount corp_conduct_directors_specify_truth_table = 3 := by decide
+
+def corp_conduct_default_date_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [dateSpecified] =>
+        corp_conduct_default_date dateSpecified
+    | _ => false)
+theorem corp_conduct_default_date_truth_table_row_count : corp_conduct_default_date_truth_table.length = 2 := by simp [corp_conduct_default_date_truth_table, booleanAssignments_length]
+theorem corp_conduct_default_date_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_conduct_default_date_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_conduct_default_date_truth_table_true_count : booleanTrueCount corp_conduct_default_date_truth_table = 1 := by decide
+theorem corp_conduct_default_date_truth_table_false_count : booleanFalseCount corp_conduct_default_date_truth_table = 1 := by decide
+
+def corp_conduct_default_time_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [timeSpecified] =>
+        corp_conduct_default_time timeSpecified
+    | _ => false)
+theorem corp_conduct_default_time_truth_table_row_count : corp_conduct_default_time_truth_table.length = 2 := by simp [corp_conduct_default_time_truth_table, booleanAssignments_length]
+theorem corp_conduct_default_time_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_conduct_default_time_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_conduct_default_time_truth_table_true_count : booleanTrueCount corp_conduct_default_time_truth_table = 1 := by decide
+theorem corp_conduct_default_time_truth_table_false_count : booleanFalseCount corp_conduct_default_time_truth_table = 1 := by decide
+
+def corp_conduct_default_location_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [physicalAttendanceEntitled, locationSpecified] =>
+        corp_conduct_default_location physicalAttendanceEntitled locationSpecified
+    | _ => false)
+theorem corp_conduct_default_location_truth_table_row_count : corp_conduct_default_location_truth_table.length = 4 := by simp [corp_conduct_default_location_truth_table, booleanAssignments_length]
+theorem corp_conduct_default_location_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_conduct_default_location_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_conduct_default_location_truth_table_true_count : booleanTrueCount corp_conduct_default_location_truth_table = 1 := by decide
+theorem corp_conduct_default_location_truth_table_false_count : booleanFalseCount corp_conduct_default_location_truth_table = 3 := by decide
+
+def corp_conduct_default_virtual_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [virtualUsed, sufficientInfoSpecified] =>
+        corp_conduct_default_virtual virtualUsed sufficientInfoSpecified
+    | _ => false)
+theorem corp_conduct_default_virtual_truth_table_row_count : corp_conduct_default_virtual_truth_table.length = 4 := by simp [corp_conduct_default_virtual_truth_table, booleanAssignments_length]
+theorem corp_conduct_default_virtual_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_conduct_default_virtual_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_conduct_default_virtual_truth_table_true_count : booleanTrueCount corp_conduct_default_virtual_truth_table = 1 := by decide
+theorem corp_conduct_default_virtual_truth_table_false_count : booleanFalseCount corp_conduct_default_virtual_truth_table = 3 := by decide
+
+def corp_conduct_dissolve_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [replaceableRuleApplies, resumedQuorumWithin30Minutes] =>
+        corp_conduct_dissolve replaceableRuleApplies resumedQuorumWithin30Minutes
+    | _ => false)
+theorem corp_conduct_dissolve_truth_table_row_count : corp_conduct_dissolve_truth_table.length = 4 := by simp [corp_conduct_dissolve_truth_table, booleanAssignments_length]
+theorem corp_conduct_dissolve_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_conduct_dissolve_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_conduct_dissolve_truth_table_true_count : booleanTrueCount corp_conduct_dissolve_truth_table = 1 := by decide
+theorem corp_conduct_dissolve_truth_table_false_count : booleanFalseCount corp_conduct_dissolve_truth_table = 3 := by decide
+
+def corp_conduct_directors_may_elect_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [replaceableRuleApplies] =>
+        corp_conduct_directors_may_elect replaceableRuleApplies
+    | _ => false)
+theorem corp_conduct_directors_may_elect_truth_table_row_count : corp_conduct_directors_may_elect_truth_table.length = 2 := by simp [corp_conduct_directors_may_elect_truth_table, booleanAssignments_length]
+theorem corp_conduct_directors_may_elect_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_conduct_directors_may_elect_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_conduct_directors_may_elect_truth_table_true_count : booleanTrueCount corp_conduct_directors_may_elect_truth_table = 1 := by decide
+theorem corp_conduct_directors_may_elect_truth_table_false_count : booleanFalseCount corp_conduct_directors_may_elect_truth_table = 1 := by decide
+
+def corp_conduct_directors_elect_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [replaceableRuleApplies, previousChairAvailableAndWilling] =>
+        corp_conduct_directors_elect replaceableRuleApplies previousChairAvailableAndWilling
+    | _ => false)
+theorem corp_conduct_directors_elect_truth_table_row_count : corp_conduct_directors_elect_truth_table.length = 4 := by simp [corp_conduct_directors_elect_truth_table, booleanAssignments_length]
+theorem corp_conduct_directors_elect_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_conduct_directors_elect_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_conduct_directors_elect_truth_table_true_count : booleanTrueCount corp_conduct_directors_elect_truth_table = 1 := by decide
+theorem corp_conduct_directors_elect_truth_table_false_count : booleanFalseCount corp_conduct_directors_elect_truth_table = 3 := by decide
+
+def corp_conduct_members_elect_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [replaceableRuleApplies, previousChairAvailableAndWilling] =>
+        corp_conduct_members_elect replaceableRuleApplies previousChairAvailableAndWilling
+    | _ => false)
+theorem corp_conduct_members_elect_truth_table_row_count : corp_conduct_members_elect_truth_table.length = 4 := by simp [corp_conduct_members_elect_truth_table, booleanAssignments_length]
+theorem corp_conduct_members_elect_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_conduct_members_elect_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_conduct_members_elect_truth_table_true_count : booleanTrueCount corp_conduct_members_elect_truth_table = 1 := by decide
+theorem corp_conduct_members_elect_truth_table_false_count : booleanFalseCount corp_conduct_members_elect_truth_table = 3 := by decide
+
+def corp_conduct_chair_adjourn_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [replaceableRuleApplies, majorityPresentAgreesOrDirects] =>
+        corp_conduct_chair_adjourn replaceableRuleApplies majorityPresentAgreesOrDirects
+    | _ => false)
+theorem corp_conduct_chair_adjourn_truth_table_row_count : corp_conduct_chair_adjourn_truth_table.length = 4 := by simp [corp_conduct_chair_adjourn_truth_table, booleanAssignments_length]
+theorem corp_conduct_chair_adjourn_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_conduct_chair_adjourn_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_conduct_chair_adjourn_truth_table_true_count : booleanTrueCount corp_conduct_chair_adjourn_truth_table = 1 := by decide
+theorem corp_conduct_chair_adjourn_truth_table_false_count : booleanFalseCount corp_conduct_chair_adjourn_truth_table = 3 := by decide
+
+def corp_conduct_auditor_attend_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [companyAuditor] =>
+        corp_conduct_auditor_attend companyAuditor
+    | _ => false)
+theorem corp_conduct_auditor_attend_truth_table_row_count : corp_conduct_auditor_attend_truth_table.length = 2 := by simp [corp_conduct_auditor_attend_truth_table, booleanAssignments_length]
+theorem corp_conduct_auditor_attend_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_conduct_auditor_attend_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_conduct_auditor_attend_truth_table_true_count : booleanTrueCount corp_conduct_auditor_attend_truth_table = 1 := by decide
+theorem corp_conduct_auditor_attend_truth_table_false_count : booleanFalseCount corp_conduct_auditor_attend_truth_table = 1 := by decide
+
+def corp_conduct_auditor_heard_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [companyAuditor, businessConcernsAuditorCapacity] =>
+        corp_conduct_auditor_heard companyAuditor businessConcernsAuditorCapacity
+    | _ => false)
+theorem corp_conduct_auditor_heard_truth_table_row_count : corp_conduct_auditor_heard_truth_table.length = 4 := by simp [corp_conduct_auditor_heard_truth_table, booleanAssignments_length]
+theorem corp_conduct_auditor_heard_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_conduct_auditor_heard_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_conduct_auditor_heard_truth_table_true_count : booleanTrueCount corp_conduct_auditor_heard_truth_table = 1 := by decide
+theorem corp_conduct_auditor_heard_truth_table_false_count : booleanFalseCount corp_conduct_auditor_heard_truth_table = 3 := by decide
+
+def corp_conduct_auditor_retirement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [auditorForMeeting, businessConcernsAuditorCapacity] =>
+        corp_conduct_auditor_retirement auditorForMeeting businessConcernsAuditorCapacity
+    | _ => false)
+theorem corp_conduct_auditor_retirement_truth_table_row_count : corp_conduct_auditor_retirement_truth_table.length = 4 := by simp [corp_conduct_auditor_retirement_truth_table, booleanAssignments_length]
+theorem corp_conduct_auditor_retirement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_conduct_auditor_retirement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_conduct_auditor_retirement_truth_table_true_count : booleanTrueCount corp_conduct_auditor_retirement_truth_table = 1 := by decide
+theorem corp_conduct_auditor_retirement_truth_table_false_count : booleanFalseCount corp_conduct_auditor_retirement_truth_table = 3 := by decide
+
+def corp_conduct_auditor_representative_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [companyAuditor, authorisedInWriting] =>
+        corp_conduct_auditor_representative companyAuditor authorisedInWriting
+    | _ => false)
+theorem corp_conduct_auditor_representative_truth_table_row_count : corp_conduct_auditor_representative_truth_table.length = 4 := by simp [corp_conduct_auditor_representative_truth_table, booleanAssignments_length]
+theorem corp_conduct_auditor_representative_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_conduct_auditor_representative_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_conduct_auditor_representative_truth_table_true_count : booleanTrueCount corp_conduct_auditor_representative_truth_table = 1 := by decide
+theorem corp_conduct_auditor_representative_truth_table_false_count : booleanFalseCount corp_conduct_auditor_representative_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

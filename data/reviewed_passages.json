@@ -4442,6 +4442,168 @@
               "sha256": "a69a451395de0798f571385d812674f3d3a690d4bf241c5a1b65eeec6ba05eeb"
             }
           }
+        },
+        "249M": {
+          "provision_key": "v3:72cc9d79d50f18126986b8ebf9988febf1dba56f6f7566dfc55cb1e17152cfaa",
+          "text_sha256": "ff806a8cda36d944215740cd6d39b047501c2f260f0dfecf50609f2d13250298",
+          "passages": {
+            "249M": {
+              "start": 0,
+              "end": 194,
+              "sha256": "ff806a8cda36d944215740cd6d39b047501c2f260f0dfecf50609f2d13250298"
+            }
+          }
+        },
+        "249Q": {
+          "provision_key": "v3:916b9b6e673aa28b7556c6bea6b0196e8584a19fcc1643259c80e2d49e83265d",
+          "text_sha256": "bdd83b41d7834d47c957c2e3df291611269d6a10be7bcfb43368b232e684f53a",
+          "passages": {
+            "249Q": {
+              "start": 0,
+              "end": 80,
+              "sha256": "bdd83b41d7834d47c957c2e3df291611269d6a10be7bcfb43368b232e684f53a"
+            }
+          }
+        },
+        "249R": {
+          "provision_key": "v3:83ad9ce8cfef27e7d3d55fb9e745d996fcb3014bc7952309122669a84c4c7be1",
+          "text_sha256": "6d6c93ff2b48e5c2a0137e9a58562d882824d41b7cc272d62d3d560a6f404f10",
+          "passages": {
+            "249R": {
+              "start": 0,
+              "end": 317,
+              "sha256": "6d6c93ff2b48e5c2a0137e9a58562d882824d41b7cc272d62d3d560a6f404f10"
+            }
+          }
+        },
+        "249S": {
+          "provision_key": "v3:f017646fcbc8508301bd9ec701281d64901adf5b252a776e431375b5260773f8",
+          "text_sha256": "6291b55596b1e455c9c2eb8d9f4fa1f47e35d8a8b265b49e743a392631dc4a51",
+          "passages": {
+            "249S(1)": {
+              "start": 43,
+              "end": 291,
+              "sha256": "a8b28d694855e14a2f7dd8615fc6bde4cf59f256dec49a5f3de17300ee72bbd1"
+            },
+            "249S(2)": {
+              "start": 292,
+              "end": 437,
+              "sha256": "7fe48eeb5fa8f2a9e2a179807ac72e5786df7d47418e99202c19b4a2d16a1075"
+            },
+            "249S(3)": {
+              "start": 438,
+              "end": 986,
+              "sha256": "24f1eb2ce954f982775985549067ad36d238a4dc251bb07761cc6dd6df93a8ae"
+            },
+            "249S(4)": {
+              "start": 987,
+              "end": 1173,
+              "sha256": "de3bbd76adc2c75f364640947f0699f6aecf3aea05deb36be9d266adc69ad9f7"
+            },
+            "249S(5)": {
+              "start": 1174,
+              "end": 1409,
+              "sha256": "7e80d0eb1f1b269f5a45c78abe77e57d5c4963a1dc6a89b119b969d15acf3642"
+            },
+            "249S(6)": {
+              "start": 1410,
+              "end": 1627,
+              "sha256": "a0babe9a963df3776aa10af15e07b64df3acdbdd5777bfe50857037ae29de7c2"
+            },
+            "249S(7)": {
+              "start": 1628,
+              "end": 2045,
+              "sha256": "e758372b2b3bbbef35c8a452a3934eab3cf73bd1d2187b93444de753c1b7a00d"
+            }
+          }
+        },
+        "249T": {
+          "provision_key": "v3:ba600f10b5637e559dfab5de5864ef19b6a854abe44dc6c3c8cac8612754d290",
+          "text_sha256": "70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed",
+          "passages": {
+            "249T(1)": {
+              "start": 47,
+              "end": 228,
+              "sha256": "f0731fa85179de4846ffd95e3afd5a0523d60753ffc37cb75d0549a1e61b6a2e"
+            },
+            "249T(2)": {
+              "start": 229,
+              "end": 681,
+              "sha256": "c53909e81db6e9702bb4d9e2156344205dc7588b8f5996eaa102c9a3f15afe55"
+            },
+            "249T(3)": {
+              "start": 682,
+              "end": 904,
+              "sha256": "2728cbebd3d1d9866e5bf234fbab173ee7cde62cd36b615e2989a7894804ff8f"
+            },
+            "249T(3A)": {
+              "start": 905,
+              "end": 1318,
+              "sha256": "58d11bb9eeeaefefa64379ac94f6446e1099f6e41c113d90fe6298aa8a7c535f"
+            },
+            "249T(3B)": {
+              "start": 1319,
+              "end": 2153,
+              "sha256": "c36d69ecf7b39357148e73f928218e933e61644c5a2e076513ce6444d9d9e97b"
+            },
+            "249T(4)": {
+              "start": 2154,
+              "end": 2280,
+              "sha256": "de95ff2b8d9d7f418cc958886ffc9114c395ece1ae83cc13acf0d5a85d8c9131"
+            }
+          }
+        },
+        "249U": {
+          "provision_key": "v3:11dc75b7dcdb40d2e9b386fd336a4c22054c21bec61208ce9ba9680bc739b0d7",
+          "text_sha256": "fa8ede3e5fd1bb122f5d2cb092b8d37244864f0baa20eb0a16d4c72fc2094375",
+          "passages": {
+            "249U(1)": {
+              "start": 69,
+              "end": 154,
+              "sha256": "882fa2eafe3561198cccafa0dad45c2055198721eecd21df55c588578ddaeda8"
+            },
+            "249U(2)": {
+              "start": 155,
+              "end": 472,
+              "sha256": "b8c6bcdc72012fe7b71b919c17a641f3b11b4af6a92328f7a50b847bc39347a7"
+            },
+            "249U(3)": {
+              "start": 473,
+              "end": 792,
+              "sha256": "85a214ea2c5abca45d72de262ec84c29127f7db66a5a08330e52b26657cb7dcc"
+            },
+            "249U(4)": {
+              "start": 793,
+              "end": 960,
+              "sha256": "81b7135ffe0795f186d077ff695539695ba9f3b74990b753752f2aaca5f644e1"
+            }
+          }
+        },
+        "249V": {
+          "provision_key": "v3:18dbe9c48e2b1eab934143c50f0edd14085159f6e5236de3a64d11257c9a0d2d",
+          "text_sha256": "9958b45919705e836a891d54cc5bfc718ff6c85b1682e93e5c58bd6093a62dce",
+          "passages": {
+            "249V(1)": {
+              "start": 53,
+              "end": 258,
+              "sha256": "bf12b87b436829f527723eefddb0c9e0f561a65c1fe0fde35c42a7b91f9aa178"
+            },
+            "249V(2)": {
+              "start": 259,
+              "end": 412,
+              "sha256": "eb1cfe4a4293e4aae1998c6ccb97c914bee09d96a60e0861d8ce3940366a8282"
+            },
+            "249V(3)": {
+              "start": 413,
+              "end": 575,
+              "sha256": "ad1c1e3c467b0a5e8a5c363e171a83ef8d155a1bccf8d7896e3e903413b6c73e"
+            },
+            "249V(4)": {
+              "start": 576,
+              "end": 856,
+              "sha256": "e38b114fb94c23d147eb432e448b5f47169fc23011334d3bd3756a64f150db64"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -5615,6 +5777,93 @@
         ],
         "corp_notice_clear_notice": [
           "249L(3)"
+        ],
+        "corp_conduct_adjourned_notice": [
+          "249M"
+        ],
+        "corp_conduct_proper_purpose": [
+          "249Q"
+        ],
+        "corp_conduct_physical": [
+          "249R"
+        ],
+        "corp_conduct_hybrid": [
+          "249R"
+        ],
+        "corp_conduct_virtual_only": [
+          "249R"
+        ],
+        "corp_conduct_opportunity": [
+          "249S(1)"
+        ],
+        "corp_conduct_time": [
+          "249S(3)"
+        ],
+        "corp_conduct_single_venue": [
+          "249S(4)"
+        ],
+        "corp_conduct_main_venue": [
+          "249S(5)"
+        ],
+        "corp_conduct_multi_technology": [
+          "249S(6)"
+        ],
+        "corp_conduct_virtual_participation": [
+          "249S(7)"
+        ],
+        "corp_conduct_quorum": [
+          "249T(1)"
+        ],
+        "corp_conduct_one_per_appointor": [
+          "249T(2)"
+        ],
+        "corp_conduct_one_per_person": [
+          "249T(2)"
+        ],
+        "corp_conduct_adjourn": [
+          "249T(3)"
+        ],
+        "corp_conduct_directors_specify": [
+          "249T(3A)"
+        ],
+        "corp_conduct_default_date": [
+          "249T(3B)"
+        ],
+        "corp_conduct_default_time": [
+          "249T(3B)"
+        ],
+        "corp_conduct_default_location": [
+          "249T(3B)"
+        ],
+        "corp_conduct_default_virtual": [
+          "249T(3B)"
+        ],
+        "corp_conduct_dissolve": [
+          "249T(4)"
+        ],
+        "corp_conduct_directors_may_elect": [
+          "249U(1)"
+        ],
+        "corp_conduct_directors_elect": [
+          "249U(2)"
+        ],
+        "corp_conduct_members_elect": [
+          "249U(3)"
+        ],
+        "corp_conduct_chair_adjourn": [
+          "249U(4)"
+        ],
+        "corp_conduct_auditor_attend": [
+          "249V(1)"
+        ],
+        "corp_conduct_auditor_heard": [
+          "249V(2)"
+        ],
+        "corp_conduct_auditor_retirement": [
+          "249V(3)"
+        ],
+        "corp_conduct_auditor_representative": [
+          "249V(4)"
         ]
       }
     },

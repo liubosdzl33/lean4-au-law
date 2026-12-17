@@ -1,0 +1,191 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "249S",
+  "provision_key": "v3:f017646fcbc8508301bd9ec701281d64901adf5b252a776e431375b5260773f8",
+  "provision_sha256": "6291b55596b1e455c9c2eb8d9f4fa1f47e35d8a8b265b49e743a392631dc4a51",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "249S(1)": {
+      "start": 43,
+      "end": 291,
+      "sha256": "a8b28d694855e14a2f7dd8615fc6bde4cf59f256dec49a5f3de17300ee72bbd1"
+    },
+    "249S(2)": {
+      "start": 292,
+      "end": 437,
+      "sha256": "7fe48eeb5fa8f2a9e2a179807ac72e5786df7d47418e99202c19b4a2d16a1075"
+    },
+    "249S(3)": {
+      "start": 438,
+      "end": 986,
+      "sha256": "24f1eb2ce954f982775985549067ad36d238a4dc251bb07761cc6dd6df93a8ae"
+    },
+    "249S(4)": {
+      "start": 987,
+      "end": 1173,
+      "sha256": "de3bbd76adc2c75f364640947f0699f6aecf3aea05deb36be9d266adc69ad9f7"
+    },
+    "249S(5)": {
+      "start": 1174,
+      "end": 1409,
+      "sha256": "7e80d0eb1f1b269f5a45c78abe77e57d5c4963a1dc6a89b119b969d15acf3642"
+    },
+    "249S(6)": {
+      "start": 1410,
+      "end": 1627,
+      "sha256": "a0babe9a963df3776aa10af15e07b64df3acdbdd5777bfe50857037ae29de7c2"
+    },
+    "249S(7)": {
+      "start": 1628,
+      "end": 2045,
+      "sha256": "e758372b2b3bbbef35c8a452a3934eab3cf73bd1d2187b93444de753c1b7a00d"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_conduct_opportunity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "reasonableOpportunityAsWhole"
+      ],
+      "formula": {
+        "var": "reasonableOpportunityAsWhole"
+      },
+      "review_note": "Members entitled to attend, considered as a whole, must have a reasonable opportunity to participate.",
+      "passage_ids": [
+        "249S(1)"
+      ]
+    },
+    {
+      "id": "corp_conduct_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "reasonableTimeAtRelevantVenue"
+      ],
+      "formula": {
+        "var": "reasonableTimeAtRelevantVenue"
+      },
+      "review_note": "Assess time at the sole or main venue, or a reasonable hypothetical physical venue for a virtual-only meeting.",
+      "passage_ids": [
+        "249S(3)"
+      ]
+    },
+    {
+      "id": "corp_conduct_single_venue",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "onePhysicalVenue",
+        "reasonableAtSingleVenue"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "onePhysicalVenue"
+            }
+          },
+          {
+            "var": "reasonableAtSingleVenue"
+          }
+        ]
+      },
+      "review_note": "A sole physical venue must be reasonable, including in a hybrid meeting.",
+      "passage_ids": [
+        "249S(4)"
+      ]
+    },
+    {
+      "id": "corp_conduct_main_venue",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "multiplePhysicalVenues",
+        "reasonableAtMainVenue"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "multiplePhysicalVenues"
+            }
+          },
+          {
+            "var": "reasonableAtMainVenue"
+          }
+        ]
+      },
+      "review_note": "For multiple physical venues, the main venue in the notice must be reasonable.",
+      "passage_ids": [
+        "249S(5)"
+      ]
+    },
+    {
+      "id": "corp_conduct_multi_technology",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "multiplePhysicalVenues",
+        "reasonableMultiVenueTechnology"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "multiplePhysicalVenues"
+            }
+          },
+          {
+            "var": "reasonableMultiVenueTechnology"
+          }
+        ]
+      },
+      "review_note": "Technology connecting multiple physical venues must be reasonable.",
+      "passage_ids": [
+        "249S(6)"
+      ]
+    },
+    {
+      "id": "corp_conduct_virtual_participation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "virtualUsed",
+        "reasonableVirtualTechnology",
+        "oralRightsAsWhole",
+        "writtenRightsAsWhole"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "virtualUsed"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "reasonableVirtualTechnology"
+              },
+              {
+                "var": "oralRightsAsWhole"
+              },
+              {
+                "var": "writtenRightsAsWhole"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Virtual technology must be reasonable and allow attending entitled members as a whole to exercise question and comment rights orally and in writing.",
+      "passage_ids": [
+        "249S(7)"
+      ]
+    }
+  ]
+}

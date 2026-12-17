@@ -1,0 +1,97 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T14:32:13.760055+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "249T",
+  "provision_key": "v3:ba600f10b5637e559dfab5de5864ef19b6a854abe44dc6c3c8cac8612754d290",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249T Quorum (replaceable rule—see section 135)",
+  "extractor_version": 5,
+  "provision_sha256": "70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed",
+  "focus": "3",
+  "focus_span": {
+    "start": 682,
+    "end": 905,
+    "sha256": "d8443d9dafcff6f387b26740a522622e2f1f7dc6148d53f34149051519cb585f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name the rule adjourn_no_quorum. Return true when the meeting must adjourn under subsection 3 because quorum was not present within 30 minutes.",
+  "usage": {
+    "elapsed_ms": 2044.32,
+    "prompt_sha256": "41bb2195f2fea70122ce80afc93ee12eddfca9df621ba1e9f04666cd1e4ab41e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 383,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 164,
+    "load_duration_ns": 132079475
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2044.32,
+        "prompt_sha256": "41bb2195f2fea70122ce80afc93ee12eddfca9df621ba1e9f04666cd1e4ab41e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 383,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 164,
+        "load_duration_ns": 132079475
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "adjourn_no_quorum",
+    "meaning": "true means the meeting must adjourn under subsection 3 because quorum was not present within 30 minutes",
+    "inputs": [
+      "quorum_present",
+      "time_elapsed_30_minutes"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "quorum_present",
+          "value": false
+        },
+        {
+          "input": "time_elapsed_30_minutes",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific procedure for adjourning the meeting",
+      "does not model the requirement for a notice of meeting",
+      "does not model the definition of quorum"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "quorum_present"
+        }
+      },
+      {
+        "var": "time_elapsed_30_minutes"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 682,
+    "end": 904,
+    "sha256": "2728cbebd3d1d9866e5bf234fbab173ee7cde62cd36b615e2989a7894804ff8f"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,94 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "249R",
+  "provision_key": "v3:83ad9ce8cfef27e7d3d55fb9e745d996fcb3014bc7952309122669a84c4c7be1",
+  "provision_sha256": "6d6c93ff2b48e5c2a0137e9a58562d882824d41b7cc272d62d3d560a6f404f10",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "249R": {
+      "start": 0,
+      "end": 317,
+      "sha256": "6d6c93ff2b48e5c2a0137e9a58562d882824d41b7cc272d62d3d560a6f404f10"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_conduct_physical",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "physicalVenueExists",
+        "virtualUsed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "physicalVenueExists"
+          },
+          {
+            "not": {
+              "var": "virtualUsed"
+            }
+          }
+        ]
+      },
+      "review_note": "A meeting may be held at one or more physical venues without virtual technology.",
+      "passage_ids": [
+        "249R"
+      ]
+    },
+    {
+      "id": "corp_conduct_hybrid",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "physicalVenueExists",
+        "virtualUsed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "physicalVenueExists"
+          },
+          {
+            "var": "virtualUsed"
+          }
+        ]
+      },
+      "review_note": "A meeting may use virtual technology together with one or more physical venues.",
+      "passage_ids": [
+        "249R"
+      ]
+    },
+    {
+      "id": "corp_conduct_virtual_only",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "noPhysicalVenue",
+        "virtualUsed",
+        "constitutionExpresslyRequiresOrPermits"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noPhysicalVenue"
+          },
+          {
+            "var": "virtualUsed"
+          },
+          {
+            "var": "constitutionExpresslyRequiresOrPermits"
+          }
+        ]
+      },
+      "review_note": "A virtual-only meeting requires express constitutional permission or requirement.",
+      "passage_ids": [
+        "249R"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/meeting_conduct/249S.json",
+      "reviewed_rule": "corp_conduct_virtual_participation",
+      "variables": [
+        "virtualUsed",
+        "reasonableVirtualTechnology",
+        "oralRightsAsWhole",
+        "writtenRightsAsWhole"
+      ],
+      "candidate_bindings": {
+        "virtual_technology_used": {
+          "var": "virtualUsed"
+        },
+        "technology_reasonable": {
+          "var": "reasonableVirtualTechnology"
+        },
+        "members_exercise_rights": {
+          "and": [
+            {
+              "var": "oralRightsAsWhole"
+            },
+            {
+              "var": "writtenRightsAsWhole"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "virtualUsed": {
+          "var": "virtualUsed"
+        },
+        "reasonableVirtualTechnology": {
+          "var": "reasonableVirtualTechnology"
+        },
+        "oralRightsAsWhole": {
+          "var": "oralRightsAsWhole"
+        },
+        "writtenRightsAsWhole": {
+          "var": "writtenRightsAsWhole"
+        }
+      },
+      "assumptions": "The draft rights input means the technology permits both oral and written exercise by attending members as a whole."
+    },
+    {
+      "candidate": "reports/candidates/meeting_conduct/249T.json",
+      "reviewed_rule": "corp_conduct_adjourn",
+      "variables": [
+        "replaceableRuleApplies",
+        "quorumWithin30Minutes",
+        "elapsed"
+      ],
+      "candidate_bindings": {
+        "quorum_present": {
+          "var": "quorumWithin30Minutes"
+        },
+        "time_elapsed_30_minutes": {
+          "var": "elapsed"
+        }
+      },
+      "reviewed_bindings": {
+        "replaceableRuleApplies": {
+          "var": "replaceableRuleApplies"
+        },
+        "quorumWithin30Minutes": {
+          "var": "quorumWithin30Minutes"
+        }
+      },
+      "assumptions": "Compare at the end of the original meeting\u2019s 30-minute window with the replaceable rule applicable. Quorum present means quorum was present within that window.",
+      "domain": {
+        "and": [
+          {
+            "var": "replaceableRuleApplies"
+          },
+          {
+            "var": "elapsed"
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/meeting_conduct/249U.json",
+      "reviewed_rule": "corp_conduct_chair_adjourn",
+      "variables": [
+        "replaceableRuleApplies",
+        "majorityPresentAgreesOrDirects"
+      ],
+      "candidate_bindings": {
+        "members_present_majority_votes": {
+          "var": "majorityPresentAgreesOrDirects"
+        }
+      },
+      "reviewed_bindings": {
+        "replaceableRuleApplies": {
+          "var": "replaceableRuleApplies"
+        },
+        "majorityPresentAgreesOrDirects": {
+          "var": "majorityPresentAgreesOrDirects"
+        }
+      },
+      "assumptions": "The draft input is interpreted as agreement or direction by members present with a majority of votes. Compare only where the replaceable rule applies.",
+      "domain": {
+        "var": "replaceableRuleApplies"
+      }
+    },
+    {
+      "candidate": "reports/candidates/meeting_conduct/249V.json",
+      "reviewed_rule": "corp_conduct_auditor_heard",
+      "variables": [
+        "companyAuditor",
+        "businessConcernsAuditorCapacity"
+      ],
+      "candidate_bindings": {
+        "is_auditor_for_meeting": {
+          "var": "companyAuditor"
+        },
+        "business_concerns_auditor": {
+          "var": "businessConcernsAuditorCapacity"
+        }
+      },
+      "reviewed_bindings": {
+        "companyAuditor": {
+          "var": "companyAuditor"
+        },
+        "businessConcernsAuditorCapacity": {
+          "var": "businessConcernsAuditorCapacity"
+        }
+      },
+      "assumptions": "Company auditor is classified for the meeting. The business concerns the auditor in that capacity."
+    }
+  ]
+}

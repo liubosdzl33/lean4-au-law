@@ -46,6 +46,41 @@
       "old_provision_key": "v3:4238cdf9901a4b61bdf999f45b5b15805985399cfbcb6323e6e21489e6794be0",
       "new_provision_key": "v3:77f0e8fd1c72e89bb6c26c3c85596e91282d16ee7f56619a9901dc6a64d08e6a"
     },
+    "249M": {
+      "text_sha256": "ff806a8cda36d944215740cd6d39b047501c2f260f0dfecf50609f2d13250298",
+      "old_provision_key": "v3:72cc9d79d50f18126986b8ebf9988febf1dba56f6f7566dfc55cb1e17152cfaa",
+      "new_provision_key": "v3:23193c32f94bd23c360867bbca3bbaa3edb645f600463cf4177cf71789cbc5f6"
+    },
+    "249Q": {
+      "text_sha256": "bdd83b41d7834d47c957c2e3df291611269d6a10be7bcfb43368b232e684f53a",
+      "old_provision_key": "v3:916b9b6e673aa28b7556c6bea6b0196e8584a19fcc1643259c80e2d49e83265d",
+      "new_provision_key": "v3:c394a94645affe59d93918f0edda834c6860371f38cc44c97619a8aff4e4b869"
+    },
+    "249R": {
+      "text_sha256": "6d6c93ff2b48e5c2a0137e9a58562d882824d41b7cc272d62d3d560a6f404f10",
+      "old_provision_key": "v3:83ad9ce8cfef27e7d3d55fb9e745d996fcb3014bc7952309122669a84c4c7be1",
+      "new_provision_key": "v3:ce0e880f59bf1022acd98859935a33ef95365089f457f2146c2549d4552af587"
+    },
+    "249S": {
+      "text_sha256": "6291b55596b1e455c9c2eb8d9f4fa1f47e35d8a8b265b49e743a392631dc4a51",
+      "old_provision_key": "v3:f017646fcbc8508301bd9ec701281d64901adf5b252a776e431375b5260773f8",
+      "new_provision_key": "v3:8d30a7476539fe16120b73290d51d27cc555cfe5c75676ceccd22474b49fc7de"
+    },
+    "249T": {
+      "text_sha256": "70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed",
+      "old_provision_key": "v3:ba600f10b5637e559dfab5de5864ef19b6a854abe44dc6c3c8cac8612754d290",
+      "new_provision_key": "v3:34f3d732de33fce6c00885c7610a50486f8e349253564df40370c41f440ce21b"
+    },
+    "249U": {
+      "text_sha256": "fa8ede3e5fd1bb122f5d2cb092b8d37244864f0baa20eb0a16d4c72fc2094375",
+      "old_provision_key": "v3:11dc75b7dcdb40d2e9b386fd336a4c22054c21bec61208ce9ba9680bc739b0d7",
+      "new_provision_key": "v3:c4d8ba3484055623634be0cae317c786b4b4ad29a7701d815e915ba965c0f809"
+    },
+    "249V": {
+      "text_sha256": "9958b45919705e836a891d54cc5bfc718ff6c85b1682e93e5c58bd6093a62dce",
+      "old_provision_key": "v3:18dbe9c48e2b1eab934143c50f0edd14085159f6e5236de3a64d11257c9a0d2d",
+      "new_provision_key": "v3:5570a483f241c29cbd23425f4f854ba9ee3f2f77b9c037b06e2a695f2360427d"
+    },
     "249J": {
       "text_sha256": "05918126a9e99ce706eead482c7cbd1df2a01f2d20d4296202f0d3a193830126",
       "old_provision_key": "v3:7728c0c23d0d006c8ee3576cff788508685152e32fdb9c0d731f21e98524a904",

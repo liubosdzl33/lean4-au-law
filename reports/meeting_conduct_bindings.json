@@ -1,0 +1,67 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/meeting_conduct/249S.json",
+      "candidate_sha256": "0e0e493c9937011fb9fcabec4342fc546c2c5fd03f5f75cb9958d218fb18edae",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:f017646fcbc8508301bd9ec701281d64901adf5b252a776e431375b5260773f8",
+      "reviewed_rule": "corp_conduct_virtual_participation",
+      "reviewed_formula_sha256": "bcc8b1a90d63bca02037041f3ad164324c4545bfa8e46308b677de4f375bdeca",
+      "assumptions": "The draft rights input means the technology permits both oral and written exercise by attending members as a whole.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/meeting_conduct/249T.json",
+      "candidate_sha256": "bf5e8eb3f8865efb0ff2dc0c6f255948304693a7965697e3df4cb76acca87832",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:ba600f10b5637e559dfab5de5864ef19b6a854abe44dc6c3c8cac8612754d290",
+      "reviewed_rule": "corp_conduct_adjourn",
+      "reviewed_formula_sha256": "cfe6b20a5e1cb776ad61acb694a65b8a62a14417865792731b6d41d4a716a41a",
+      "assumptions": "Compare at the end of the original meeting’s 30-minute window with the replaceable rule applicable. Quorum present means quorum was present within that window.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/meeting_conduct/249U.json",
+      "candidate_sha256": "c416d12087258bfb18b39ab9566283d176663643be5f59da24657d6cd4a7ee05",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:11dc75b7dcdb40d2e9b386fd336a4c22054c21bec61208ce9ba9680bc739b0d7",
+      "reviewed_rule": "corp_conduct_chair_adjourn",
+      "reviewed_formula_sha256": "7fe0bd379e3faf0de94bda0f377115c3f99515dcca1a97a290015d0002328648",
+      "assumptions": "The draft input is interpreted as agreement or direction by members present with a majority of votes. Compare only where the replaceable rule applies.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/meeting_conduct/249V.json",
+      "candidate_sha256": "6eec32cd8b2fb16a9411b2fe0bc3c1f600aed981607b42687d07bc465deaf51b",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:18dbe9c48e2b1eab934143c50f0edd14085159f6e5236de3a64d11257c9a0d2d",
+      "reviewed_rule": "corp_conduct_auditor_heard",
+      "reviewed_formula_sha256": "978e3bd8fa5d8c1c2bb52c31b5f5f81514698963f3aa240d43d7b2e6914a7a65",
+      "assumptions": "Company auditor is classified for the meeting. The business concerns the auditor in that capacity.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "1e33a3245e2317bdbfc474f7b7253e11c372dad0a8f8fcfec035c5fec7c557a7"
+}

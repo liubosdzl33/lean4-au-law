@@ -1,0 +1,118 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "249V",
+  "provision_key": "v3:18dbe9c48e2b1eab934143c50f0edd14085159f6e5236de3a64d11257c9a0d2d",
+  "provision_sha256": "9958b45919705e836a891d54cc5bfc718ff6c85b1682e93e5c58bd6093a62dce",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "249V(1)": {
+      "start": 53,
+      "end": 258,
+      "sha256": "bf12b87b436829f527723eefddb0c9e0f561a65c1fe0fde35c42a7b91f9aa178"
+    },
+    "249V(2)": {
+      "start": 259,
+      "end": 412,
+      "sha256": "eb1cfe4a4293e4aae1998c6ccb97c914bee09d96a60e0861d8ce3940366a8282"
+    },
+    "249V(3)": {
+      "start": 413,
+      "end": 575,
+      "sha256": "ad1c1e3c467b0a5e8a5c363e171a83ef8d155a1bccf8d7896e3e903413b6c73e"
+    },
+    "249V(4)": {
+      "start": 576,
+      "end": 856,
+      "sha256": "e38b114fb94c23d147eb432e448b5f47169fc23011334d3bd3756a64f150db64"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_conduct_auditor_attend",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "companyAuditor"
+      ],
+      "formula": {
+        "var": "companyAuditor"
+      },
+      "review_note": "The company’s auditor is entitled to attend any general meeting.",
+      "passage_ids": [
+        "249V(1)"
+      ]
+    },
+    {
+      "id": "corp_conduct_auditor_heard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "companyAuditor",
+        "businessConcernsAuditorCapacity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "companyAuditor"
+          },
+          {
+            "var": "businessConcernsAuditorCapacity"
+          }
+        ]
+      },
+      "review_note": "The auditor may be heard on business concerning them in their capacity as auditor.",
+      "passage_ids": [
+        "249V(2)"
+      ]
+    },
+    {
+      "id": "corp_conduct_auditor_retirement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "auditorForMeeting",
+        "businessConcernsAuditorCapacity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "auditorForMeeting"
+          },
+          {
+            "var": "businessConcernsAuditorCapacity"
+          }
+        ]
+      },
+      "review_note": "An auditor for the meeting retains the right to be heard on relevant business even if retiring or removed at the meeting.",
+      "passage_ids": [
+        "249V(3)"
+      ]
+    },
+    {
+      "id": "corp_conduct_auditor_representative",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "companyAuditor",
+        "authorisedInWriting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "companyAuditor"
+          },
+          {
+            "var": "authorisedInWriting"
+          }
+        ]
+      },
+      "review_note": "The auditor may authorise a person in writing to attend and speak at a general meeting.",
+      "passage_ids": [
+        "249V(4)"
+      ]
+    }
+  ]
+}

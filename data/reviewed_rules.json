@@ -136149,6 +136149,750 @@
       "excerpt_sha256": "9f6032e4100c061ef57bfe6ec4a08f1d729db8ecf9f3b79af669fe44749047d7",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249L Contents of notice of meetings of members / subsection (3)"
+    },
+    {
+      "id": "corp_conduct_adjourned_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "When the replaceable rule applies, a resumed meeting adjourned for at least one month requires new notice.",
+      "boolean_inputs": [
+        "replaceableRuleApplies",
+        "adjournedAtLeastOneMonth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "replaceableRuleApplies"
+          },
+          {
+            "var": "adjournedAtLeastOneMonth"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249M",
+      "provision_key": "v3:72cc9d79d50f18126986b8ebf9988febf1dba56f6f7566dfc55cb1e17152cfaa",
+      "extractor_version": 5,
+      "excerpt_sha256": "ff806a8cda36d944215740cd6d39b047501c2f260f0dfecf50609f2d13250298",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 3 — How to call meetings of members / section 249M Notice of adjourned meetings (replaceable rule—see section 135)"
+    },
+    {
+      "id": "corp_conduct_proper_purpose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A members’ meeting must be held for a proper purpose. The legal classification is supplied.",
+      "boolean_inputs": [
+        "properPurpose"
+      ],
+      "formula": {
+        "var": "properPurpose"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249Q",
+      "provision_key": "v3:916b9b6e673aa28b7556c6bea6b0196e8584a19fcc1643259c80e2d49e83265d",
+      "extractor_version": 5,
+      "excerpt_sha256": "bdd83b41d7834d47c957c2e3df291611269d6a10be7bcfb43368b232e684f53a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249Q Purpose"
+    },
+    {
+      "id": "corp_conduct_physical",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A meeting may be held at one or more physical venues without virtual technology.",
+      "boolean_inputs": [
+        "physicalVenueExists",
+        "virtualUsed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "physicalVenueExists"
+          },
+          {
+            "not": {
+              "var": "virtualUsed"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249R",
+      "provision_key": "v3:83ad9ce8cfef27e7d3d55fb9e745d996fcb3014bc7952309122669a84c4c7be1",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d6c93ff2b48e5c2a0137e9a58562d882824d41b7cc272d62d3d560a6f404f10",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249R How meetings of members may be held"
+    },
+    {
+      "id": "corp_conduct_hybrid",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A meeting may use virtual technology together with one or more physical venues.",
+      "boolean_inputs": [
+        "physicalVenueExists",
+        "virtualUsed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "physicalVenueExists"
+          },
+          {
+            "var": "virtualUsed"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249R",
+      "provision_key": "v3:83ad9ce8cfef27e7d3d55fb9e745d996fcb3014bc7952309122669a84c4c7be1",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d6c93ff2b48e5c2a0137e9a58562d882824d41b7cc272d62d3d560a6f404f10",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249R How meetings of members may be held"
+    },
+    {
+      "id": "corp_conduct_virtual_only",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A virtual-only meeting requires express constitutional permission or requirement.",
+      "boolean_inputs": [
+        "noPhysicalVenue",
+        "virtualUsed",
+        "constitutionExpresslyRequiresOrPermits"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noPhysicalVenue"
+          },
+          {
+            "var": "virtualUsed"
+          },
+          {
+            "var": "constitutionExpresslyRequiresOrPermits"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249R",
+      "provision_key": "v3:83ad9ce8cfef27e7d3d55fb9e745d996fcb3014bc7952309122669a84c4c7be1",
+      "extractor_version": 5,
+      "excerpt_sha256": "6d6c93ff2b48e5c2a0137e9a58562d882824d41b7cc272d62d3d560a6f404f10",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249R How meetings of members may be held"
+    },
+    {
+      "id": "corp_conduct_opportunity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Members entitled to attend, considered as a whole, must have a reasonable opportunity to participate.",
+      "boolean_inputs": [
+        "reasonableOpportunityAsWhole"
+      ],
+      "formula": {
+        "var": "reasonableOpportunityAsWhole"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249S",
+      "provision_key": "v3:f017646fcbc8508301bd9ec701281d64901adf5b252a776e431375b5260773f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "6291b55596b1e455c9c2eb8d9f4fa1f47e35d8a8b265b49e743a392631dc4a51",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249S Reasonable opportunity to participate / subsection (1)"
+    },
+    {
+      "id": "corp_conduct_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Assess time at the sole or main venue, or a reasonable hypothetical physical venue for a virtual-only meeting.",
+      "boolean_inputs": [
+        "reasonableTimeAtRelevantVenue"
+      ],
+      "formula": {
+        "var": "reasonableTimeAtRelevantVenue"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249S",
+      "provision_key": "v3:f017646fcbc8508301bd9ec701281d64901adf5b252a776e431375b5260773f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "6291b55596b1e455c9c2eb8d9f4fa1f47e35d8a8b265b49e743a392631dc4a51",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249S Reasonable opportunity to participate / subsection (3)"
+    },
+    {
+      "id": "corp_conduct_single_venue",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A sole physical venue must be reasonable, including in a hybrid meeting.",
+      "boolean_inputs": [
+        "onePhysicalVenue",
+        "reasonableAtSingleVenue"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "onePhysicalVenue"
+            }
+          },
+          {
+            "var": "reasonableAtSingleVenue"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249S",
+      "provision_key": "v3:f017646fcbc8508301bd9ec701281d64901adf5b252a776e431375b5260773f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "6291b55596b1e455c9c2eb8d9f4fa1f47e35d8a8b265b49e743a392631dc4a51",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249S Reasonable opportunity to participate / subsection (4)"
+    },
+    {
+      "id": "corp_conduct_main_venue",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For multiple physical venues, the main venue in the notice must be reasonable.",
+      "boolean_inputs": [
+        "multiplePhysicalVenues",
+        "reasonableAtMainVenue"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "multiplePhysicalVenues"
+            }
+          },
+          {
+            "var": "reasonableAtMainVenue"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249S",
+      "provision_key": "v3:f017646fcbc8508301bd9ec701281d64901adf5b252a776e431375b5260773f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "6291b55596b1e455c9c2eb8d9f4fa1f47e35d8a8b265b49e743a392631dc4a51",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249S Reasonable opportunity to participate / subsection (5)"
+    },
+    {
+      "id": "corp_conduct_multi_technology",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Technology connecting multiple physical venues must be reasonable.",
+      "boolean_inputs": [
+        "multiplePhysicalVenues",
+        "reasonableMultiVenueTechnology"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "multiplePhysicalVenues"
+            }
+          },
+          {
+            "var": "reasonableMultiVenueTechnology"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249S",
+      "provision_key": "v3:f017646fcbc8508301bd9ec701281d64901adf5b252a776e431375b5260773f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "6291b55596b1e455c9c2eb8d9f4fa1f47e35d8a8b265b49e743a392631dc4a51",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249S Reasonable opportunity to participate / subsection (6)"
+    },
+    {
+      "id": "corp_conduct_virtual_participation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Virtual technology must be reasonable and allow attending entitled members as a whole to exercise question and comment rights orally and in writing.",
+      "boolean_inputs": [
+        "virtualUsed",
+        "reasonableVirtualTechnology",
+        "oralRightsAsWhole",
+        "writtenRightsAsWhole"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "virtualUsed"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "reasonableVirtualTechnology"
+              },
+              {
+                "var": "oralRightsAsWhole"
+              },
+              {
+                "var": "writtenRightsAsWhole"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249S",
+      "provision_key": "v3:f017646fcbc8508301bd9ec701281d64901adf5b252a776e431375b5260773f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "6291b55596b1e455c9c2eb8d9f4fa1f47e35d8a8b265b49e743a392631dc4a51",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249S Reasonable opportunity to participate / subsection (7)"
+    },
+    {
+      "id": "corp_conduct_quorum",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The replaceable quorum is two members present throughout. Single-member companies and other rules require separate consideration.",
+      "boolean_inputs": [
+        "replaceableRuleApplies",
+        "atLeastTwoCountedAtAllTimes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "replaceableRuleApplies"
+          },
+          {
+            "var": "atLeastTwoCountedAtAllTimes"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249T",
+      "provision_key": "v3:ba600f10b5637e559dfab5de5864ef19b6a854abe44dc6c3c8cac8612754d290",
+      "extractor_version": 5,
+      "excerpt_sha256": "70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249T Quorum (replaceable rule—see section 135) / subsection (1)"
+    },
+    {
+      "id": "corp_conduct_one_per_appointor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Count only one proxy or body corporate representative where a member appointed more than one.",
+      "boolean_inputs": [
+        "multipleAppointeesForMember",
+        "atMostOneCountedForMember"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "multipleAppointeesForMember"
+            }
+          },
+          {
+            "var": "atMostOneCountedForMember"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249T",
+      "provision_key": "v3:ba600f10b5637e559dfab5de5864ef19b6a854abe44dc6c3c8cac8612754d290",
+      "extractor_version": 5,
+      "excerpt_sha256": "70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249T Quorum (replaceable rule—see section 135) / subsection (2)"
+    },
+    {
+      "id": "corp_conduct_one_per_person",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An individual attending as both member and proxy or representative is counted once.",
+      "boolean_inputs": [
+        "dualCapacity",
+        "individualCountedOnce"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "dualCapacity"
+            }
+          },
+          {
+            "var": "individualCountedOnce"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249T",
+      "provision_key": "v3:ba600f10b5637e559dfab5de5864ef19b6a854abe44dc6c3c8cac8612754d290",
+      "extractor_version": 5,
+      "excerpt_sha256": "70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249T Quorum (replaceable rule—see section 135) / subsection (2)"
+    },
+    {
+      "id": "corp_conduct_adjourn",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If the original meeting lacks quorum within 30 minutes of the notified time, it is adjourned to a later meeting.",
+      "boolean_inputs": [
+        "replaceableRuleApplies",
+        "quorumWithin30Minutes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "replaceableRuleApplies"
+          },
+          {
+            "not": {
+              "var": "quorumWithin30Minutes"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249T",
+      "provision_key": "v3:ba600f10b5637e559dfab5de5864ef19b6a854abe44dc6c3c8cac8612754d290",
+      "extractor_version": 5,
+      "excerpt_sha256": "70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249T Quorum (replaceable rule—see section 135) / subsection (3)"
+    },
+    {
+      "id": "corp_conduct_directors_specify",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Directors may specify resumed date and time and applicable location or virtual participation information.",
+      "boolean_inputs": [
+        "replaceableRuleApplies",
+        "adjournedUnder3"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "replaceableRuleApplies"
+          },
+          {
+            "var": "adjournedUnder3"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249T",
+      "provision_key": "v3:ba600f10b5637e559dfab5de5864ef19b6a854abe44dc6c3c8cac8612754d290",
+      "extractor_version": 5,
+      "excerpt_sha256": "70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249T Quorum (replaceable rule—see section 135) / subsection (3A)"
+    },
+    {
+      "id": "corp_conduct_default_date",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If no date is specified, the default is the same day in the next week.",
+      "boolean_inputs": [
+        "dateSpecified"
+      ],
+      "formula": {
+        "not": {
+          "var": "dateSpecified"
+        }
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249T",
+      "provision_key": "v3:ba600f10b5637e559dfab5de5864ef19b6a854abe44dc6c3c8cac8612754d290",
+      "extractor_version": 5,
+      "excerpt_sha256": "70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249T Quorum (replaceable rule—see section 135) / subsection (3B)"
+    },
+    {
+      "id": "corp_conduct_default_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If no time is specified, the default is the same time.",
+      "boolean_inputs": [
+        "timeSpecified"
+      ],
+      "formula": {
+        "not": {
+          "var": "timeSpecified"
+        }
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249T",
+      "provision_key": "v3:ba600f10b5637e559dfab5de5864ef19b6a854abe44dc6c3c8cac8612754d290",
+      "extractor_version": 5,
+      "excerpt_sha256": "70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249T Quorum (replaceable rule—see section 135) / subsection (3B)"
+    },
+    {
+      "id": "corp_conduct_default_location",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If physical attendance was available and no location is specified, use the original locations.",
+      "boolean_inputs": [
+        "physicalAttendanceEntitled",
+        "locationSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "physicalAttendanceEntitled"
+          },
+          {
+            "not": {
+              "var": "locationSpecified"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249T",
+      "provision_key": "v3:ba600f10b5637e559dfab5de5864ef19b6a854abe44dc6c3c8cac8612754d290",
+      "extractor_version": 5,
+      "excerpt_sha256": "70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249T Quorum (replaceable rule—see section 135) / subsection (3B)"
+    },
+    {
+      "id": "corp_conduct_default_virtual",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If virtual technology was used and sufficient information is not specified, provide participation as in the original notice.",
+      "boolean_inputs": [
+        "virtualUsed",
+        "sufficientInfoSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "virtualUsed"
+          },
+          {
+            "not": {
+              "var": "sufficientInfoSpecified"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249T",
+      "provision_key": "v3:ba600f10b5637e559dfab5de5864ef19b6a854abe44dc6c3c8cac8612754d290",
+      "extractor_version": 5,
+      "excerpt_sha256": "70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249T Quorum (replaceable rule—see section 135) / subsection (3B)"
+    },
+    {
+      "id": "corp_conduct_dissolve",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A resumed meeting without quorum within 30 minutes of its time is dissolved.",
+      "boolean_inputs": [
+        "replaceableRuleApplies",
+        "resumedQuorumWithin30Minutes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "replaceableRuleApplies"
+          },
+          {
+            "not": {
+              "var": "resumedQuorumWithin30Minutes"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249T",
+      "provision_key": "v3:ba600f10b5637e559dfab5de5864ef19b6a854abe44dc6c3c8cac8612754d290",
+      "extractor_version": 5,
+      "excerpt_sha256": "70c5b762dd467d54049a569a3496ac160a65302d99c59fa5d8850f80a7a083ed",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249T Quorum (replaceable rule—see section 135) / subsection (4)"
+    },
+    {
+      "id": "corp_conduct_directors_may_elect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Under the replaceable rule, directors may elect an individual to chair members’ meetings.",
+      "boolean_inputs": [
+        "replaceableRuleApplies"
+      ],
+      "formula": {
+        "var": "replaceableRuleApplies"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249U",
+      "provision_key": "v3:11dc75b7dcdb40d2e9b386fd336a4c22054c21bec61208ce9ba9680bc739b0d7",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa8ede3e5fd1bb122f5d2cb092b8d37244864f0baa20eb0a16d4c72fc2094375",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249U Chairing meetings of members (replaceable rule—see section 135) / subsection (1)"
+    },
+    {
+      "id": "corp_conduct_directors_elect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Directors at the meeting must elect an individual present if no previous director-elected chair is available and willing.",
+      "boolean_inputs": [
+        "replaceableRuleApplies",
+        "previousChairAvailableAndWilling"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "replaceableRuleApplies"
+          },
+          {
+            "not": {
+              "var": "previousChairAvailableAndWilling"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249U",
+      "provision_key": "v3:11dc75b7dcdb40d2e9b386fd336a4c22054c21bec61208ce9ba9680bc739b0d7",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa8ede3e5fd1bb122f5d2cb092b8d37244864f0baa20eb0a16d4c72fc2094375",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249U Chairing meetings of members (replaceable rule—see section 135) / subsection (2)"
+    },
+    {
+      "id": "corp_conduct_members_elect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Members must elect a member present if no director-elected chair is available and willing. The interaction with subsection (2) needs interpretation.",
+      "boolean_inputs": [
+        "replaceableRuleApplies",
+        "previousChairAvailableAndWilling"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "replaceableRuleApplies"
+          },
+          {
+            "not": {
+              "var": "previousChairAvailableAndWilling"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249U",
+      "provision_key": "v3:11dc75b7dcdb40d2e9b386fd336a4c22054c21bec61208ce9ba9680bc739b0d7",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa8ede3e5fd1bb122f5d2cb092b8d37244864f0baa20eb0a16d4c72fc2094375",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249U Chairing meetings of members (replaceable rule—see section 135) / subsection (3)"
+    },
+    {
+      "id": "corp_conduct_chair_adjourn",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The chair must adjourn if members present with a majority of votes at the meeting agree or direct adjournment.",
+      "boolean_inputs": [
+        "replaceableRuleApplies",
+        "majorityPresentAgreesOrDirects"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "replaceableRuleApplies"
+          },
+          {
+            "var": "majorityPresentAgreesOrDirects"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249U",
+      "provision_key": "v3:11dc75b7dcdb40d2e9b386fd336a4c22054c21bec61208ce9ba9680bc739b0d7",
+      "extractor_version": 5,
+      "excerpt_sha256": "fa8ede3e5fd1bb122f5d2cb092b8d37244864f0baa20eb0a16d4c72fc2094375",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249U Chairing meetings of members (replaceable rule—see section 135) / subsection (4)"
+    },
+    {
+      "id": "corp_conduct_auditor_attend",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company’s auditor is entitled to attend any general meeting.",
+      "boolean_inputs": [
+        "companyAuditor"
+      ],
+      "formula": {
+        "var": "companyAuditor"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249V",
+      "provision_key": "v3:18dbe9c48e2b1eab934143c50f0edd14085159f6e5236de3a64d11257c9a0d2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "9958b45919705e836a891d54cc5bfc718ff6c85b1682e93e5c58bd6093a62dce",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249V Auditor’s right to be heard at general meetings / subsection (1)"
+    },
+    {
+      "id": "corp_conduct_auditor_heard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The auditor may be heard on business concerning them in their capacity as auditor.",
+      "boolean_inputs": [
+        "companyAuditor",
+        "businessConcernsAuditorCapacity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "companyAuditor"
+          },
+          {
+            "var": "businessConcernsAuditorCapacity"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249V",
+      "provision_key": "v3:18dbe9c48e2b1eab934143c50f0edd14085159f6e5236de3a64d11257c9a0d2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "9958b45919705e836a891d54cc5bfc718ff6c85b1682e93e5c58bd6093a62dce",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249V Auditor’s right to be heard at general meetings / subsection (2)"
+    },
+    {
+      "id": "corp_conduct_auditor_retirement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An auditor for the meeting retains the right to be heard on relevant business even if retiring or removed at the meeting.",
+      "boolean_inputs": [
+        "auditorForMeeting",
+        "businessConcernsAuditorCapacity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "auditorForMeeting"
+          },
+          {
+            "var": "businessConcernsAuditorCapacity"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249V",
+      "provision_key": "v3:18dbe9c48e2b1eab934143c50f0edd14085159f6e5236de3a64d11257c9a0d2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "9958b45919705e836a891d54cc5bfc718ff6c85b1682e93e5c58bd6093a62dce",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249V Auditor’s right to be heard at general meetings / subsection (3)"
+    },
+    {
+      "id": "corp_conduct_auditor_representative",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The auditor may authorise a person in writing to attend and speak at a general meeting.",
+      "boolean_inputs": [
+        "companyAuditor",
+        "authorisedInWriting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "companyAuditor"
+          },
+          {
+            "var": "authorisedInWriting"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249V",
+      "provision_key": "v3:18dbe9c48e2b1eab934143c50f0edd14085159f6e5236de3a64d11257c9a0d2d",
+      "extractor_version": 5,
+      "excerpt_sha256": "9958b45919705e836a891d54cc5bfc718ff6c85b1682e93e5c58bd6093a62dce",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249V Auditor’s right to be heard at general meetings / subsection (4)"
     }
   ]
 }

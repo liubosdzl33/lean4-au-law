@@ -1,0 +1,110 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T14:32:05.004287+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "249S",
+  "provision_key": "v3:f017646fcbc8508301bd9ec701281d64901adf5b252a776e431375b5260773f8",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249S Reasonable opportunity to participate",
+  "extractor_version": 5,
+  "provision_sha256": "6291b55596b1e455c9c2eb8d9f4fa1f47e35d8a8b265b49e743a392631dc4a51",
+  "focus": "7",
+  "focus_span": {
+    "start": 1628,
+    "end": 2045,
+    "sha256": "e758372b2b3bbbef35c8a452a3934eab3cf73bd1d2187b93444de753c1b7a00d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name the rule virtual_participation. Return true when virtual technology is not used, or it is reasonable and permits the attending members as a whole to exercise oral and written question and comment rights.",
+  "usage": {
+    "elapsed_ms": 2119.82,
+    "prompt_sha256": "c3bdc2572ee99b97c58ccd928edf011eddd60643e6ce7040c31046e85670344b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 420,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 195,
+    "load_duration_ns": 130348381
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2119.82,
+        "prompt_sha256": "c3bdc2572ee99b97c58ccd928edf011eddd60643e6ce7040c31046e85670344b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 420,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 195,
+        "load_duration_ns": 130348381
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "virtual_participation",
+    "meaning": "true means the meeting is not held using virtual technology, or it is reasonable and permits members to exercise oral and written question and comment rights.",
+    "inputs": [
+      "virtual_technology_used",
+      "technology_reasonable",
+      "members_exercise_rights"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "virtual_technology_used",
+          "value": false
+        }
+      ],
+      [
+        {
+          "input": "technology_reasonable",
+          "value": true
+        },
+        {
+          "input": "members_exercise_rights",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "Does not model the definition of 'reasonable' or 'members who are entitled to attend'",
+      "Does not model the specifics of 'oral and written question and comment rights'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "not": {
+          "var": "virtual_technology_used"
+        }
+      },
+      {
+        "and": [
+          {
+            "var": "technology_reasonable"
+          },
+          {
+            "var": "members_exercise_rights"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1628,
+    "end": 2045,
+    "sha256": "e758372b2b3bbbef35c8a452a3934eab3cf73bd1d2187b93444de753c1b7a00d"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

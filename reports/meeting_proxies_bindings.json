@@ -1,0 +1,52 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/meeting_proxies/249X.json",
+      "candidate_sha256": "a3c1ac6eda6e3a8c506ea764ecfbfd42a705160ff06e93b4b8a50fef31e0dc52",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:917c57042b3e770c9137a119502e4ad83bb1420e5f69ba5e41b8544c2fb5155a",
+      "reviewed_rule": "corp_proxy_two_proxies",
+      "reviewed_formula_sha256": "d181c864426ffe4bd3e11831ed558b54fbec3066ccf7c86450d6f3ef22223308",
+      "assumptions": "The member’s general eligibility to appoint a proxy is supplied. This checks permission to appoint two only.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/meeting_proxies/249Y.json",
+      "candidate_sha256": "504974b5fcec4405cffa883c611d2ce32d9d457e5769845cd9d2eb79882ec3ef",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:cd54f72051804d12a190bc2518ea799b5bc8e5a548b7110bc3e04d6ececd80f5",
+      "reviewed_rule": "corp_proxy_default_suspension",
+      "reviewed_formula_sha256": "2f19114962585fb451956e7754b2a64226e486fc3e353186cc3209686320f3b3",
+      "assumptions": "Constitution deals with proxy effect means it deals with the effect of the member’s presence.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/meeting_proxies/249Z.json",
+      "candidate_sha256": "ac0bed95c573c781537de2320ee53f24b5c10dd76f0bf680a8dc462a69a3f1a9",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:98247fef1793866f7ca98c20504a264a6d9f73ada6010c9d53e173f3ea7291c4",
+      "reviewed_rule": "corp_proxy_send_requested",
+      "reviewed_formula_sha256": "adb38671dcc957c5e9374c8e057ce46b68d6f770d066bdae200d03e0921bc620",
+      "assumptions": "The company has already sent the form or list to a member. This checks the requested-distribution route for one recipient.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "e967aada8ecaf06af130f6b4f1500d1f3813e81f813fa08b336b50b7f7315507"
+}

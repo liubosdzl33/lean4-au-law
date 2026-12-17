@@ -1,0 +1,86 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/meeting_proxies/249X.json",
+      "reviewed_rule": "corp_proxy_two_proxies",
+      "variables": [
+        "memberMayAppoint",
+        "atLeastTwoVotes"
+      ],
+      "candidate_bindings": {
+        "member_may_appoint_proxy": {
+          "var": "memberMayAppoint"
+        },
+        "entitled_to_at_least_two_votes": {
+          "var": "atLeastTwoVotes"
+        }
+      },
+      "reviewed_bindings": {
+        "memberMayAppoint": {
+          "var": "memberMayAppoint"
+        },
+        "atLeastTwoVotes": {
+          "var": "atLeastTwoVotes"
+        }
+      },
+      "assumptions": "The member\u2019s general eligibility to appoint a proxy is supplied. This checks permission to appoint two only."
+    },
+    {
+      "candidate": "reports/candidates/meeting_proxies/249Y.json",
+      "reviewed_rule": "corp_proxy_default_suspension",
+      "variables": [
+        "memberPresent",
+        "constitutionDealsWithPresence"
+      ],
+      "candidate_bindings": {
+        "member_present": {
+          "var": "memberPresent"
+        },
+        "constitution_deals_with_proxy_effect": {
+          "var": "constitutionDealsWithPresence"
+        }
+      },
+      "reviewed_bindings": {
+        "memberPresent": {
+          "var": "memberPresent"
+        },
+        "constitutionDealsWithPresence": {
+          "var": "constitutionDealsWithPresence"
+        }
+      },
+      "assumptions": "Constitution deals with proxy effect means it deals with the effect of the member\u2019s presence."
+    },
+    {
+      "candidate": "reports/candidates/meeting_proxies/249Z.json",
+      "reviewed_rule": "corp_proxy_send_requested",
+      "variables": [
+        "initialSendRequested",
+        "recipientAsked",
+        "recipientEntitled"
+      ],
+      "candidate_bindings": {
+        "initial_send_requested": {
+          "var": "initialSendRequested"
+        },
+        "recipient_asked": {
+          "var": "recipientAsked"
+        },
+        "recipient_entitled": {
+          "var": "recipientEntitled"
+        }
+      },
+      "reviewed_bindings": {
+        "initialSendRequested": {
+          "var": "initialSendRequested"
+        },
+        "recipientAsked": {
+          "var": "recipientAsked"
+        },
+        "recipientEntitled": {
+          "var": "recipientEntitled"
+        }
+      },
+      "assumptions": "The company has already sent the form or list to a member. This checks the requested-distribution route for one recipient."
+    }
+  ]
+}

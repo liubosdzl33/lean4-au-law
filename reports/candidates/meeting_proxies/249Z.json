@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T14:45:48.454153+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "249Z",
+  "provision_key": "v3:98247fef1793866f7ca98c20504a264a6d9f73ada6010c9d53e173f3ea7291c4",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249Z Company sending appointment forms or lists of proxies must send to all members",
+  "extractor_version": 5,
+  "provision_sha256": "9e9d7d33c4495e722272ec89f6683726c34026cc0007307bde6ce8960f2e2685",
+  "focus": "1",
+  "focus_span": {
+    "start": 84,
+    "end": 543,
+    "sha256": "e99036fe7a769b7e210bc8676447921a1413f9125aa23f0587a9c7576c7f6109"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name the rule send_requested. Use three independent inputs initial_send_requested, recipient_asked, recipient_entitled. Return true when all three hold.",
+  "usage": {
+    "elapsed_ms": 2899.25,
+    "prompt_sha256": "7dec1c14886a1e6da5ec1dd4f5b0729af6d42afe71796fc0b7aca2fd466203e3",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 437,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 195,
+    "load_duration_ns": 134567650
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2899.25,
+        "prompt_sha256": "7dec1c14886a1e6da5ec1dd4f5b0729af6d42afe71796fc0b7aca2fd466203e3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 437,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 195,
+        "load_duration_ns": 134567650
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "send_requested",
+    "meaning": "true means the company must send the form or list to all members who ask for it and are entitled to appoint a proxy",
+    "inputs": [
+      "initial_send_requested",
+      "recipient_asked",
+      "recipient_entitled"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "initial_send_requested",
+          "value": true
+        },
+        {
+          "input": "recipient_asked",
+          "value": true
+        },
+        {
+          "input": "recipient_entitled",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "does not model the distinction between 'requested' and 'asked' in legal terms",
+      "does not model the obligation in case (b) where no request was made",
+      "does not model the condition of being 'entitled' in detail"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "initial_send_requested"
+      },
+      {
+        "var": "recipient_asked"
+      },
+      {
+        "var": "recipient_entitled"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 84,
+    "end": 407,
+    "sha256": "473b1cba94b51ff26a687fee5eeb9bfe37e81ebbf30b702e9ecddb39db69e8f1"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

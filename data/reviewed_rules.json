@@ -136893,6 +136893,398 @@
       "excerpt_sha256": "9958b45919705e836a891d54cc5bfc718ff6c85b1682e93e5c58bd6093a62dce",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249V Auditor’s right to be heard at general meetings / subsection (4)"
+    },
+    {
+      "id": "corp_proxy_passed_day",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A resolution passed at a resumed meeting is passed on the day it was actually passed.",
+      "boolean_inputs": [
+        "passedAtResumedMeeting"
+      ],
+      "formula": {
+        "var": "passedAtResumedMeeting"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249W",
+      "provision_key": "v3:7116d4386b69b39a360737ff7b4fd23d60cdbb4b50c51c37f053895cb0ecc6f9",
+      "extractor_version": 5,
+      "excerpt_sha256": "4d1898f6585482a3a6f60be52a4342c1b9a98fcb5d2606c22b6679fdec3d7f5e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249W Adjourned meetings / subsection (1)"
+    },
+    {
+      "id": "corp_proxy_unfinished_business",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Only unfinished business may be transacted at the resumed meeting when the replaceable rule applies.",
+      "boolean_inputs": [
+        "replaceableRuleApplies",
+        "businessUnfinished"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "replaceableRuleApplies"
+            }
+          },
+          {
+            "var": "businessUnfinished"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249W",
+      "provision_key": "v3:7116d4386b69b39a360737ff7b4fd23d60cdbb4b50c51c37f053895cb0ecc6f9",
+      "extractor_version": 5,
+      "excerpt_sha256": "4d1898f6585482a3a6f60be52a4342c1b9a98fcb5d2606c22b6679fdec3d7f5e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249W Adjourned meetings / subsection (2)"
+    },
+    {
+      "id": "corp_proxy_appoint",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A member entitled to attend and cast a vote may appoint a proxy to attend and vote.",
+      "boolean_inputs": [
+        "entitledToAttend",
+        "entitledToVote"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entitledToAttend"
+          },
+          {
+            "var": "entitledToVote"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249X",
+      "provision_key": "v3:917c57042b3e770c9137a119502e4ad83bb1420e5f69ba5e41b8544c2fb5155a",
+      "extractor_version": 5,
+      "excerpt_sha256": "b9bd29dbd2d649c8b44e073222a1dedd7e43f7bc5870e3d8c2ebb7e01a9e15fd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249X Who can appoint a proxy (replaceable rule for proprietary companies and mandatory rule for public companies—see section 135) / subsection (1)"
+    },
+    {
+      "id": "corp_proxy_person",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The appointee may be an individual or a body corporate.",
+      "boolean_inputs": [
+        "individual",
+        "bodyCorporate"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "individual"
+          },
+          {
+            "var": "bodyCorporate"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249X",
+      "provision_key": "v3:917c57042b3e770c9137a119502e4ad83bb1420e5f69ba5e41b8544c2fb5155a",
+      "extractor_version": 5,
+      "excerpt_sha256": "b9bd29dbd2d649c8b44e073222a1dedd7e43f7bc5870e3d8c2ebb7e01a9e15fd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249X Who can appoint a proxy (replaceable rule for proprietary companies and mandatory rule for public companies—see section 135) / subsection (1A)"
+    },
+    {
+      "id": "corp_proxy_specify_votes",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The appointment may specify the proportion or number of votes the proxy may exercise.",
+      "boolean_inputs": [
+        "proportionOrNumberSpecified"
+      ],
+      "formula": {
+        "var": "proportionOrNumberSpecified"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249X",
+      "provision_key": "v3:917c57042b3e770c9137a119502e4ad83bb1420e5f69ba5e41b8544c2fb5155a",
+      "extractor_version": 5,
+      "excerpt_sha256": "b9bd29dbd2d649c8b44e073222a1dedd7e43f7bc5870e3d8c2ebb7e01a9e15fd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249X Who can appoint a proxy (replaceable rule for proprietary companies and mandatory rule for public companies—see section 135) / subsection (2)"
+    },
+    {
+      "id": "corp_proxy_two_proxies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A member entitled to two or more votes may appoint two proxies.",
+      "boolean_inputs": [
+        "memberMayAppoint",
+        "atLeastTwoVotes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "memberMayAppoint"
+          },
+          {
+            "var": "atLeastTwoVotes"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249X",
+      "provision_key": "v3:917c57042b3e770c9137a119502e4ad83bb1420e5f69ba5e41b8544c2fb5155a",
+      "extractor_version": 5,
+      "excerpt_sha256": "b9bd29dbd2d649c8b44e073222a1dedd7e43f7bc5870e3d8c2ebb7e01a9e15fd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249X Who can appoint a proxy (replaceable rule for proprietary companies and mandatory rule for public companies—see section 135) / subsection (3)"
+    },
+    {
+      "id": "corp_proxy_half_each",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where two proxies are appointed without allocation, each may exercise half the votes, disregarding fractions under (4).",
+      "boolean_inputs": [
+        "twoProxiesAppointed",
+        "allocationSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "twoProxiesAppointed"
+          },
+          {
+            "not": {
+              "var": "allocationSpecified"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249X",
+      "provision_key": "v3:917c57042b3e770c9137a119502e4ad83bb1420e5f69ba5e41b8544c2fb5155a",
+      "extractor_version": 5,
+      "excerpt_sha256": "b9bd29dbd2d649c8b44e073222a1dedd7e43f7bc5870e3d8c2ebb7e01a9e15fd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249X Who can appoint a proxy (replaceable rule for proprietary companies and mandatory rule for public companies—see section 135) / subsection (3)"
+    },
+    {
+      "id": "corp_proxy_discard_fraction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disregard fractions resulting from an allocation under (2) or (3).",
+      "boolean_inputs": [
+        "fractionalVotesResult"
+      ],
+      "formula": {
+        "var": "fractionalVotesResult"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249X",
+      "provision_key": "v3:917c57042b3e770c9137a119502e4ad83bb1420e5f69ba5e41b8544c2fb5155a",
+      "extractor_version": 5,
+      "excerpt_sha256": "b9bd29dbd2d649c8b44e073222a1dedd7e43f7bc5870e3d8c2ebb7e01a9e15fd",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249X Who can appoint a proxy (replaceable rule for proprietary companies and mandatory rule for public companies—see section 135) / subsection (4)"
+    },
+    {
+      "id": "corp_proxy_speak",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An appointed proxy has the member’s right to speak, subject to the presence rule in (3).",
+      "boolean_inputs": [
+        "appointedToAttendAndVote"
+      ],
+      "formula": {
+        "var": "appointedToAttendAndVote"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249Y",
+      "provision_key": "v3:cd54f72051804d12a190bc2518ea799b5bc8e5a548b7110bc3e04d6ececd80f5",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d880d2da407231fa1a72c24ac674fccdb925579d1a16095432d02c6f71c9ec8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249Y Rights of proxies / subsection (1)"
+    },
+    {
+      "id": "corp_proxy_vote",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A proxy may vote only to the extent allowed by the appointment, subject to (2) and (3).",
+      "boolean_inputs": [
+        "appointedToAttendAndVote",
+        "withinAppointment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appointedToAttendAndVote"
+          },
+          {
+            "var": "withinAppointment"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249Y",
+      "provision_key": "v3:cd54f72051804d12a190bc2518ea799b5bc8e5a548b7110bc3e04d6ececd80f5",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d880d2da407231fa1a72c24ac674fccdb925579d1a16095432d02c6f71c9ec8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249Y Rights of proxies / subsection (1)"
+    },
+    {
+      "id": "corp_proxy_poll",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A proxy may join in a demand for a poll, even if the constitution bars a show-of-hands vote.",
+      "boolean_inputs": [
+        "appointedToAttendAndVote"
+      ],
+      "formula": {
+        "var": "appointedToAttendAndVote"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249Y",
+      "provision_key": "v3:cd54f72051804d12a190bc2518ea799b5bc8e5a548b7110bc3e04d6ececd80f5",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d880d2da407231fa1a72c24ac674fccdb925579d1a16095432d02c6f71c9ec8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249Y Rights of proxies / subsection (1)"
+    },
+    {
+      "id": "corp_proxy_show_hands",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The constitution may exclude a proxy’s show-of-hands vote. Poll rights are separately considered.",
+      "boolean_inputs": [
+        "otherwiseMayVote",
+        "constitutionBarsShowOfHands",
+        "showOfHands"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherwiseMayVote"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "constitutionBarsShowOfHands"
+                }
+              },
+              {
+                "not": {
+                  "var": "showOfHands"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249Y",
+      "provision_key": "v3:cd54f72051804d12a190bc2518ea799b5bc8e5a548b7110bc3e04d6ececd80f5",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d880d2da407231fa1a72c24ac674fccdb925579d1a16095432d02c6f71c9ec8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249Y Rights of proxies / subsection (2)"
+    },
+    {
+      "id": "corp_proxy_default_suspension",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Absent constitutional provision, speaking and voting authority is suspended while the member is present.",
+      "boolean_inputs": [
+        "constitutionDealsWithPresence",
+        "memberPresent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "constitutionDealsWithPresence"
+            }
+          },
+          {
+            "var": "memberPresent"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249Y",
+      "provision_key": "v3:cd54f72051804d12a190bc2518ea799b5bc8e5a548b7110bc3e04d6ececd80f5",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d880d2da407231fa1a72c24ac674fccdb925579d1a16095432d02c6f71c9ec8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249Y Rights of proxies / subsection (3)"
+    },
+    {
+      "id": "corp_proxy_send_requested",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "When the initial form or list was requested, send it to all entitled members who ask for it.",
+      "boolean_inputs": [
+        "initialSendRequested",
+        "recipientAsked",
+        "recipientEntitled"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "initialSendRequested"
+          },
+          {
+            "var": "recipientAsked"
+          },
+          {
+            "var": "recipientEntitled"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249Z",
+      "provision_key": "v3:98247fef1793866f7ca98c20504a264a6d9f73ada6010c9d53e173f3ea7291c4",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e9d7d33c4495e722272ec89f6683726c34026cc0007307bde6ce8960f2e2685",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249Z Company sending appointment forms or lists of proxies must send to all members / subsection (1)"
+    },
+    {
+      "id": "corp_proxy_send_unrequested",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "When the initial form or list was unrequested, send it to all entitled members.",
+      "boolean_inputs": [
+        "initialSendRequested",
+        "recipientEntitled"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "initialSendRequested"
+            }
+          },
+          {
+            "var": "recipientEntitled"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249Z",
+      "provision_key": "v3:98247fef1793866f7ca98c20504a264a6d9f73ada6010c9d53e173f3ea7291c4",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e9d7d33c4495e722272ec89f6683726c34026cc0007307bde6ce8960f2e2685",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249Z Company sending appointment forms or lists of proxies must send to all members / subsection (1)"
+    },
+    {
+      "id": "corp_proxy_strict_liability",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offence based on subsection (1) is strict liability; the existence of an offence is a supplied finding.",
+      "boolean_inputs": [
+        "offenceBasedOnSubsection1"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsection1"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "249Z",
+      "provision_key": "v3:98247fef1793866f7ca98c20504a264a6d9f73ada6010c9d53e173f3ea7291c4",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e9d7d33c4495e722272ec89f6683726c34026cc0007307bde6ce8960f2e2685",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249Z Company sending appointment forms or lists of proxies must send to all members / subsection (2)"
     }
   ]
 }

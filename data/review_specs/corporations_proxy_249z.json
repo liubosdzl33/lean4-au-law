@@ -1,0 +1,91 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "249Z",
+  "provision_key": "v3:98247fef1793866f7ca98c20504a264a6d9f73ada6010c9d53e173f3ea7291c4",
+  "provision_sha256": "9e9d7d33c4495e722272ec89f6683726c34026cc0007307bde6ce8960f2e2685",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "249Z(1)": {
+      "start": 84,
+      "end": 542,
+      "sha256": "0d736f0c09b5685a9e35a6c8847b272990ab9391aac02182bb7c261750d12ea0"
+    },
+    "249Z(2)": {
+      "start": 543,
+      "end": 684,
+      "sha256": "c345867a3c17f8110300469dd62ce17bd56fa47c5974fac7cc545d7f876efc38"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_proxy_send_requested",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "initialSendRequested",
+        "recipientAsked",
+        "recipientEntitled"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "initialSendRequested"
+          },
+          {
+            "var": "recipientAsked"
+          },
+          {
+            "var": "recipientEntitled"
+          }
+        ]
+      },
+      "review_note": "When the initial form or list was requested, send it to all entitled members who ask for it.",
+      "passage_ids": [
+        "249Z(1)"
+      ]
+    },
+    {
+      "id": "corp_proxy_send_unrequested",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "initialSendRequested",
+        "recipientEntitled"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "initialSendRequested"
+            }
+          },
+          {
+            "var": "recipientEntitled"
+          }
+        ]
+      },
+      "review_note": "When the initial form or list was unrequested, send it to all entitled members.",
+      "passage_ids": [
+        "249Z(1)"
+      ]
+    },
+    {
+      "id": "corp_proxy_strict_liability",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "offenceBasedOnSubsection1"
+      ],
+      "formula": {
+        "var": "offenceBasedOnSubsection1"
+      },
+      "review_note": "An offence based on subsection (1) is strict liability; the existence of an offence is a supplied finding.",
+      "passage_ids": [
+        "249Z(2)"
+      ]
+    }
+  ]
+}

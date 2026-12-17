@@ -8127,6 +8127,282 @@ theorem corp_conduct_auditor_representative_depends_on_authorisedInWriting :
 theorem corp_conduct_auditor_representative_rejecting_assignment :
     corp_conduct_auditor_representative false false = false := rfl
 
+/- Reviewed on 2026-12-18. A resolution passed at a resumed meeting is passed on the day it was actually passed.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249W Adjourned meetings / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 4d1898f6585482a3a6f60be52a4342c1b9a98fcb5d2606c22b6679fdec3d7f5e. -/
+def corp_proxy_passed_day (passedAtResumedMeeting : Bool) : Bool :=
+  passedAtResumedMeeting
+theorem corp_proxy_passed_day_satisfying_assignment :
+    corp_proxy_passed_day true = true := rfl
+theorem corp_proxy_passed_day_depends_on_passedAtResumedMeeting :
+    (corp_proxy_passed_day false = false) ∧
+      corp_proxy_passed_day true = true := by constructor <;> rfl
+theorem corp_proxy_passed_day_rejecting_assignment :
+    corp_proxy_passed_day false = false := rfl
+
+/- Reviewed on 2026-12-18. Only unfinished business may be transacted at the resumed meeting when the replaceable rule applies.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249W Adjourned meetings / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 4d1898f6585482a3a6f60be52a4342c1b9a98fcb5d2606c22b6679fdec3d7f5e. -/
+def corp_proxy_unfinished_business (replaceableRuleApplies businessUnfinished : Bool) : Bool :=
+  ((!replaceableRuleApplies) || businessUnfinished)
+theorem corp_proxy_unfinished_business_satisfying_assignment :
+    corp_proxy_unfinished_business false false = true := rfl
+theorem corp_proxy_unfinished_business_depends_on_replaceableRuleApplies :
+    (corp_proxy_unfinished_business false false = true) ∧
+      corp_proxy_unfinished_business true false = false := by constructor <;> rfl
+theorem corp_proxy_unfinished_business_depends_on_businessUnfinished :
+    (corp_proxy_unfinished_business true false = false) ∧
+      corp_proxy_unfinished_business true true = true := by constructor <;> rfl
+theorem corp_proxy_unfinished_business_rejecting_assignment :
+    corp_proxy_unfinished_business true false = false := rfl
+
+/- Reviewed on 2026-12-18. A member entitled to attend and cast a vote may appoint a proxy to attend and vote.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249X Who can appoint a proxy (replaceable rule for proprietary companies and mandatory rule for public companies—see section 135) / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: b9bd29dbd2d649c8b44e073222a1dedd7e43f7bc5870e3d8c2ebb7e01a9e15fd. -/
+def corp_proxy_appoint (entitledToAttend entitledToVote : Bool) : Bool :=
+  (entitledToAttend && entitledToVote)
+theorem corp_proxy_appoint_satisfying_assignment :
+    corp_proxy_appoint true true = true := rfl
+theorem corp_proxy_appoint_depends_on_entitledToAttend :
+    (corp_proxy_appoint false true = false) ∧
+      corp_proxy_appoint true true = true := by constructor <;> rfl
+theorem corp_proxy_appoint_depends_on_entitledToVote :
+    (corp_proxy_appoint true false = false) ∧
+      corp_proxy_appoint true true = true := by constructor <;> rfl
+theorem corp_proxy_appoint_rejecting_assignment :
+    corp_proxy_appoint false false = false := rfl
+
+/- Reviewed on 2026-12-18. The appointee may be an individual or a body corporate.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249X Who can appoint a proxy (replaceable rule for proprietary companies and mandatory rule for public companies—see section 135) / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: b9bd29dbd2d649c8b44e073222a1dedd7e43f7bc5870e3d8c2ebb7e01a9e15fd. -/
+def corp_proxy_person (individual bodyCorporate : Bool) : Bool :=
+  (individual || bodyCorporate)
+theorem corp_proxy_person_satisfying_assignment :
+    corp_proxy_person false true = true := rfl
+theorem corp_proxy_person_depends_on_individual :
+    (corp_proxy_person false false = false) ∧
+      corp_proxy_person true false = true := by constructor <;> rfl
+theorem corp_proxy_person_depends_on_bodyCorporate :
+    (corp_proxy_person false false = false) ∧
+      corp_proxy_person false true = true := by constructor <;> rfl
+theorem corp_proxy_person_rejecting_assignment :
+    corp_proxy_person false false = false := rfl
+
+/- Reviewed on 2026-12-18. The appointment may specify the proportion or number of votes the proxy may exercise.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249X Who can appoint a proxy (replaceable rule for proprietary companies and mandatory rule for public companies—see section 135) / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: b9bd29dbd2d649c8b44e073222a1dedd7e43f7bc5870e3d8c2ebb7e01a9e15fd. -/
+def corp_proxy_specify_votes (proportionOrNumberSpecified : Bool) : Bool :=
+  proportionOrNumberSpecified
+theorem corp_proxy_specify_votes_satisfying_assignment :
+    corp_proxy_specify_votes true = true := rfl
+theorem corp_proxy_specify_votes_depends_on_proportionOrNumberSpecified :
+    (corp_proxy_specify_votes false = false) ∧
+      corp_proxy_specify_votes true = true := by constructor <;> rfl
+theorem corp_proxy_specify_votes_rejecting_assignment :
+    corp_proxy_specify_votes false = false := rfl
+
+/- Reviewed on 2026-12-18. A member entitled to two or more votes may appoint two proxies.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249X Who can appoint a proxy (replaceable rule for proprietary companies and mandatory rule for public companies—see section 135) / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: b9bd29dbd2d649c8b44e073222a1dedd7e43f7bc5870e3d8c2ebb7e01a9e15fd. -/
+def corp_proxy_two_proxies (memberMayAppoint atLeastTwoVotes : Bool) : Bool :=
+  (memberMayAppoint && atLeastTwoVotes)
+theorem corp_proxy_two_proxies_satisfying_assignment :
+    corp_proxy_two_proxies true true = true := rfl
+theorem corp_proxy_two_proxies_depends_on_memberMayAppoint :
+    (corp_proxy_two_proxies false true = false) ∧
+      corp_proxy_two_proxies true true = true := by constructor <;> rfl
+theorem corp_proxy_two_proxies_depends_on_atLeastTwoVotes :
+    (corp_proxy_two_proxies true false = false) ∧
+      corp_proxy_two_proxies true true = true := by constructor <;> rfl
+theorem corp_proxy_two_proxies_rejecting_assignment :
+    corp_proxy_two_proxies false false = false := rfl
+
+/- Reviewed on 2026-12-18. Where two proxies are appointed without allocation, each may exercise half the votes, disregarding fractions under (4).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249X Who can appoint a proxy (replaceable rule for proprietary companies and mandatory rule for public companies—see section 135) / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: b9bd29dbd2d649c8b44e073222a1dedd7e43f7bc5870e3d8c2ebb7e01a9e15fd. -/
+def corp_proxy_half_each (twoProxiesAppointed allocationSpecified : Bool) : Bool :=
+  (twoProxiesAppointed && (!allocationSpecified))
+theorem corp_proxy_half_each_satisfying_assignment :
+    corp_proxy_half_each true false = true := rfl
+theorem corp_proxy_half_each_depends_on_twoProxiesAppointed :
+    (corp_proxy_half_each false false = false) ∧
+      corp_proxy_half_each true false = true := by constructor <;> rfl
+theorem corp_proxy_half_each_depends_on_allocationSpecified :
+    (corp_proxy_half_each true false = true) ∧
+      corp_proxy_half_each true true = false := by constructor <;> rfl
+theorem corp_proxy_half_each_rejecting_assignment :
+    corp_proxy_half_each false false = false := rfl
+
+/- Reviewed on 2026-12-18. Disregard fractions resulting from an allocation under (2) or (3).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249X Who can appoint a proxy (replaceable rule for proprietary companies and mandatory rule for public companies—see section 135) / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: b9bd29dbd2d649c8b44e073222a1dedd7e43f7bc5870e3d8c2ebb7e01a9e15fd. -/
+def corp_proxy_discard_fraction (fractionalVotesResult : Bool) : Bool :=
+  fractionalVotesResult
+theorem corp_proxy_discard_fraction_satisfying_assignment :
+    corp_proxy_discard_fraction true = true := rfl
+theorem corp_proxy_discard_fraction_depends_on_fractionalVotesResult :
+    (corp_proxy_discard_fraction false = false) ∧
+      corp_proxy_discard_fraction true = true := by constructor <;> rfl
+theorem corp_proxy_discard_fraction_rejecting_assignment :
+    corp_proxy_discard_fraction false = false := rfl
+
+/- Reviewed on 2026-12-18. An appointed proxy has the member’s right to speak, subject to the presence rule in (3).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249Y Rights of proxies / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 3d880d2da407231fa1a72c24ac674fccdb925579d1a16095432d02c6f71c9ec8. -/
+def corp_proxy_speak (appointedToAttendAndVote : Bool) : Bool :=
+  appointedToAttendAndVote
+theorem corp_proxy_speak_satisfying_assignment :
+    corp_proxy_speak true = true := rfl
+theorem corp_proxy_speak_depends_on_appointedToAttendAndVote :
+    (corp_proxy_speak false = false) ∧
+      corp_proxy_speak true = true := by constructor <;> rfl
+theorem corp_proxy_speak_rejecting_assignment :
+    corp_proxy_speak false = false := rfl
+
+/- Reviewed on 2026-12-18. A proxy may vote only to the extent allowed by the appointment, subject to (2) and (3).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249Y Rights of proxies / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 3d880d2da407231fa1a72c24ac674fccdb925579d1a16095432d02c6f71c9ec8. -/
+def corp_proxy_vote (appointedToAttendAndVote withinAppointment : Bool) : Bool :=
+  (appointedToAttendAndVote && withinAppointment)
+theorem corp_proxy_vote_satisfying_assignment :
+    corp_proxy_vote true true = true := rfl
+theorem corp_proxy_vote_depends_on_appointedToAttendAndVote :
+    (corp_proxy_vote false true = false) ∧
+      corp_proxy_vote true true = true := by constructor <;> rfl
+theorem corp_proxy_vote_depends_on_withinAppointment :
+    (corp_proxy_vote true false = false) ∧
+      corp_proxy_vote true true = true := by constructor <;> rfl
+theorem corp_proxy_vote_rejecting_assignment :
+    corp_proxy_vote false false = false := rfl
+
+/- Reviewed on 2026-12-18. A proxy may join in a demand for a poll, even if the constitution bars a show-of-hands vote.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249Y Rights of proxies / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 3d880d2da407231fa1a72c24ac674fccdb925579d1a16095432d02c6f71c9ec8. -/
+def corp_proxy_poll (appointedToAttendAndVote : Bool) : Bool :=
+  appointedToAttendAndVote
+theorem corp_proxy_poll_satisfying_assignment :
+    corp_proxy_poll true = true := rfl
+theorem corp_proxy_poll_depends_on_appointedToAttendAndVote :
+    (corp_proxy_poll false = false) ∧
+      corp_proxy_poll true = true := by constructor <;> rfl
+theorem corp_proxy_poll_rejecting_assignment :
+    corp_proxy_poll false = false := rfl
+
+/- Reviewed on 2026-12-18. The constitution may exclude a proxy’s show-of-hands vote. Poll rights are separately considered.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249Y Rights of proxies / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 3d880d2da407231fa1a72c24ac674fccdb925579d1a16095432d02c6f71c9ec8. -/
+def corp_proxy_show_hands (otherwiseMayVote constitutionBarsShowOfHands showOfHands : Bool) : Bool :=
+  (otherwiseMayVote && ((!constitutionBarsShowOfHands) || (!showOfHands)))
+theorem corp_proxy_show_hands_satisfying_assignment :
+    corp_proxy_show_hands true false false = true := rfl
+theorem corp_proxy_show_hands_depends_on_otherwiseMayVote :
+    (corp_proxy_show_hands false false false = false) ∧
+      corp_proxy_show_hands true false false = true := by constructor <;> rfl
+theorem corp_proxy_show_hands_depends_on_constitutionBarsShowOfHands :
+    (corp_proxy_show_hands true false true = true) ∧
+      corp_proxy_show_hands true true true = false := by constructor <;> rfl
+theorem corp_proxy_show_hands_depends_on_showOfHands :
+    (corp_proxy_show_hands true true false = true) ∧
+      corp_proxy_show_hands true true true = false := by constructor <;> rfl
+theorem corp_proxy_show_hands_rejecting_assignment :
+    corp_proxy_show_hands false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Absent constitutional provision, speaking and voting authority is suspended while the member is present.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249Y Rights of proxies / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 3d880d2da407231fa1a72c24ac674fccdb925579d1a16095432d02c6f71c9ec8. -/
+def corp_proxy_default_suspension (constitutionDealsWithPresence memberPresent : Bool) : Bool :=
+  ((!constitutionDealsWithPresence) && memberPresent)
+theorem corp_proxy_default_suspension_satisfying_assignment :
+    corp_proxy_default_suspension false true = true := rfl
+theorem corp_proxy_default_suspension_depends_on_constitutionDealsWithPresence :
+    (corp_proxy_default_suspension false true = true) ∧
+      corp_proxy_default_suspension true true = false := by constructor <;> rfl
+theorem corp_proxy_default_suspension_depends_on_memberPresent :
+    (corp_proxy_default_suspension false false = false) ∧
+      corp_proxy_default_suspension false true = true := by constructor <;> rfl
+theorem corp_proxy_default_suspension_rejecting_assignment :
+    corp_proxy_default_suspension false false = false := rfl
+
+/- Reviewed on 2026-12-18. When the initial form or list was requested, send it to all entitled members who ask for it.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249Z Company sending appointment forms or lists of proxies must send to all members / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9e9d7d33c4495e722272ec89f6683726c34026cc0007307bde6ce8960f2e2685. -/
+def corp_proxy_send_requested (initialSendRequested recipientAsked recipientEntitled : Bool) : Bool :=
+  (initialSendRequested && recipientAsked && recipientEntitled)
+theorem corp_proxy_send_requested_satisfying_assignment :
+    corp_proxy_send_requested true true true = true := rfl
+theorem corp_proxy_send_requested_depends_on_initialSendRequested :
+    (corp_proxy_send_requested false true true = false) ∧
+      corp_proxy_send_requested true true true = true := by constructor <;> rfl
+theorem corp_proxy_send_requested_depends_on_recipientAsked :
+    (corp_proxy_send_requested true false true = false) ∧
+      corp_proxy_send_requested true true true = true := by constructor <;> rfl
+theorem corp_proxy_send_requested_depends_on_recipientEntitled :
+    (corp_proxy_send_requested true true false = false) ∧
+      corp_proxy_send_requested true true true = true := by constructor <;> rfl
+theorem corp_proxy_send_requested_rejecting_assignment :
+    corp_proxy_send_requested false false false = false := rfl
+
+/- Reviewed on 2026-12-18. When the initial form or list was unrequested, send it to all entitled members.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249Z Company sending appointment forms or lists of proxies must send to all members / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9e9d7d33c4495e722272ec89f6683726c34026cc0007307bde6ce8960f2e2685. -/
+def corp_proxy_send_unrequested (initialSendRequested recipientEntitled : Bool) : Bool :=
+  ((!initialSendRequested) && recipientEntitled)
+theorem corp_proxy_send_unrequested_satisfying_assignment :
+    corp_proxy_send_unrequested false true = true := rfl
+theorem corp_proxy_send_unrequested_depends_on_initialSendRequested :
+    (corp_proxy_send_unrequested false true = true) ∧
+      corp_proxy_send_unrequested true true = false := by constructor <;> rfl
+theorem corp_proxy_send_unrequested_depends_on_recipientEntitled :
+    (corp_proxy_send_unrequested false false = false) ∧
+      corp_proxy_send_unrequested false true = true := by constructor <;> rfl
+theorem corp_proxy_send_unrequested_rejecting_assignment :
+    corp_proxy_send_unrequested false false = false := rfl
+
+/- Reviewed on 2026-12-18. An offence based on subsection (1) is strict liability; the existence of an offence is a supplied finding.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249Z Company sending appointment forms or lists of proxies must send to all members / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 9e9d7d33c4495e722272ec89f6683726c34026cc0007307bde6ce8960f2e2685. -/
+def corp_proxy_strict_liability (offenceBasedOnSubsection1 : Bool) : Bool :=
+  offenceBasedOnSubsection1
+theorem corp_proxy_strict_liability_satisfying_assignment :
+    corp_proxy_strict_liability true = true := rfl
+theorem corp_proxy_strict_liability_depends_on_offenceBasedOnSubsection1 :
+    (corp_proxy_strict_liability false = false) ∧
+      corp_proxy_strict_liability true = true := by constructor <;> rfl
+theorem corp_proxy_strict_liability_rejecting_assignment :
+    corp_proxy_strict_liability false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -13262,5 +13538,197 @@ theorem corp_conduct_auditor_representative_input_assignments_are_distinct : (bo
 theorem corp_conduct_auditor_representative_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem corp_conduct_auditor_representative_truth_table_true_count : booleanTrueCount corp_conduct_auditor_representative_truth_table = 1 := by decide
 theorem corp_conduct_auditor_representative_truth_table_false_count : booleanFalseCount corp_conduct_auditor_representative_truth_table = 3 := by decide
+
+def corp_proxy_passed_day_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [passedAtResumedMeeting] =>
+        corp_proxy_passed_day passedAtResumedMeeting
+    | _ => false)
+theorem corp_proxy_passed_day_truth_table_row_count : corp_proxy_passed_day_truth_table.length = 2 := by simp [corp_proxy_passed_day_truth_table, booleanAssignments_length]
+theorem corp_proxy_passed_day_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_proxy_passed_day_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_proxy_passed_day_truth_table_true_count : booleanTrueCount corp_proxy_passed_day_truth_table = 1 := by decide
+theorem corp_proxy_passed_day_truth_table_false_count : booleanFalseCount corp_proxy_passed_day_truth_table = 1 := by decide
+
+def corp_proxy_unfinished_business_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [replaceableRuleApplies, businessUnfinished] =>
+        corp_proxy_unfinished_business replaceableRuleApplies businessUnfinished
+    | _ => false)
+theorem corp_proxy_unfinished_business_truth_table_row_count : corp_proxy_unfinished_business_truth_table.length = 4 := by simp [corp_proxy_unfinished_business_truth_table, booleanAssignments_length]
+theorem corp_proxy_unfinished_business_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_proxy_unfinished_business_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_proxy_unfinished_business_truth_table_true_count : booleanTrueCount corp_proxy_unfinished_business_truth_table = 3 := by decide
+theorem corp_proxy_unfinished_business_truth_table_false_count : booleanFalseCount corp_proxy_unfinished_business_truth_table = 1 := by decide
+
+def corp_proxy_appoint_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [entitledToAttend, entitledToVote] =>
+        corp_proxy_appoint entitledToAttend entitledToVote
+    | _ => false)
+theorem corp_proxy_appoint_truth_table_row_count : corp_proxy_appoint_truth_table.length = 4 := by simp [corp_proxy_appoint_truth_table, booleanAssignments_length]
+theorem corp_proxy_appoint_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_proxy_appoint_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_proxy_appoint_truth_table_true_count : booleanTrueCount corp_proxy_appoint_truth_table = 1 := by decide
+theorem corp_proxy_appoint_truth_table_false_count : booleanFalseCount corp_proxy_appoint_truth_table = 3 := by decide
+
+def corp_proxy_person_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [individual, bodyCorporate] =>
+        corp_proxy_person individual bodyCorporate
+    | _ => false)
+theorem corp_proxy_person_truth_table_row_count : corp_proxy_person_truth_table.length = 4 := by simp [corp_proxy_person_truth_table, booleanAssignments_length]
+theorem corp_proxy_person_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_proxy_person_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_proxy_person_truth_table_true_count : booleanTrueCount corp_proxy_person_truth_table = 3 := by decide
+theorem corp_proxy_person_truth_table_false_count : booleanFalseCount corp_proxy_person_truth_table = 1 := by decide
+
+def corp_proxy_specify_votes_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [proportionOrNumberSpecified] =>
+        corp_proxy_specify_votes proportionOrNumberSpecified
+    | _ => false)
+theorem corp_proxy_specify_votes_truth_table_row_count : corp_proxy_specify_votes_truth_table.length = 2 := by simp [corp_proxy_specify_votes_truth_table, booleanAssignments_length]
+theorem corp_proxy_specify_votes_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_proxy_specify_votes_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_proxy_specify_votes_truth_table_true_count : booleanTrueCount corp_proxy_specify_votes_truth_table = 1 := by decide
+theorem corp_proxy_specify_votes_truth_table_false_count : booleanFalseCount corp_proxy_specify_votes_truth_table = 1 := by decide
+
+def corp_proxy_two_proxies_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [memberMayAppoint, atLeastTwoVotes] =>
+        corp_proxy_two_proxies memberMayAppoint atLeastTwoVotes
+    | _ => false)
+theorem corp_proxy_two_proxies_truth_table_row_count : corp_proxy_two_proxies_truth_table.length = 4 := by simp [corp_proxy_two_proxies_truth_table, booleanAssignments_length]
+theorem corp_proxy_two_proxies_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_proxy_two_proxies_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_proxy_two_proxies_truth_table_true_count : booleanTrueCount corp_proxy_two_proxies_truth_table = 1 := by decide
+theorem corp_proxy_two_proxies_truth_table_false_count : booleanFalseCount corp_proxy_two_proxies_truth_table = 3 := by decide
+
+def corp_proxy_half_each_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [twoProxiesAppointed, allocationSpecified] =>
+        corp_proxy_half_each twoProxiesAppointed allocationSpecified
+    | _ => false)
+theorem corp_proxy_half_each_truth_table_row_count : corp_proxy_half_each_truth_table.length = 4 := by simp [corp_proxy_half_each_truth_table, booleanAssignments_length]
+theorem corp_proxy_half_each_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_proxy_half_each_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_proxy_half_each_truth_table_true_count : booleanTrueCount corp_proxy_half_each_truth_table = 1 := by decide
+theorem corp_proxy_half_each_truth_table_false_count : booleanFalseCount corp_proxy_half_each_truth_table = 3 := by decide
+
+def corp_proxy_discard_fraction_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [fractionalVotesResult] =>
+        corp_proxy_discard_fraction fractionalVotesResult
+    | _ => false)
+theorem corp_proxy_discard_fraction_truth_table_row_count : corp_proxy_discard_fraction_truth_table.length = 2 := by simp [corp_proxy_discard_fraction_truth_table, booleanAssignments_length]
+theorem corp_proxy_discard_fraction_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_proxy_discard_fraction_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_proxy_discard_fraction_truth_table_true_count : booleanTrueCount corp_proxy_discard_fraction_truth_table = 1 := by decide
+theorem corp_proxy_discard_fraction_truth_table_false_count : booleanFalseCount corp_proxy_discard_fraction_truth_table = 1 := by decide
+
+def corp_proxy_speak_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [appointedToAttendAndVote] =>
+        corp_proxy_speak appointedToAttendAndVote
+    | _ => false)
+theorem corp_proxy_speak_truth_table_row_count : corp_proxy_speak_truth_table.length = 2 := by simp [corp_proxy_speak_truth_table, booleanAssignments_length]
+theorem corp_proxy_speak_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_proxy_speak_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_proxy_speak_truth_table_true_count : booleanTrueCount corp_proxy_speak_truth_table = 1 := by decide
+theorem corp_proxy_speak_truth_table_false_count : booleanFalseCount corp_proxy_speak_truth_table = 1 := by decide
+
+def corp_proxy_vote_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appointedToAttendAndVote, withinAppointment] =>
+        corp_proxy_vote appointedToAttendAndVote withinAppointment
+    | _ => false)
+theorem corp_proxy_vote_truth_table_row_count : corp_proxy_vote_truth_table.length = 4 := by simp [corp_proxy_vote_truth_table, booleanAssignments_length]
+theorem corp_proxy_vote_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_proxy_vote_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_proxy_vote_truth_table_true_count : booleanTrueCount corp_proxy_vote_truth_table = 1 := by decide
+theorem corp_proxy_vote_truth_table_false_count : booleanFalseCount corp_proxy_vote_truth_table = 3 := by decide
+
+def corp_proxy_poll_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [appointedToAttendAndVote] =>
+        corp_proxy_poll appointedToAttendAndVote
+    | _ => false)
+theorem corp_proxy_poll_truth_table_row_count : corp_proxy_poll_truth_table.length = 2 := by simp [corp_proxy_poll_truth_table, booleanAssignments_length]
+theorem corp_proxy_poll_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_proxy_poll_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_proxy_poll_truth_table_true_count : booleanTrueCount corp_proxy_poll_truth_table = 1 := by decide
+theorem corp_proxy_poll_truth_table_false_count : booleanFalseCount corp_proxy_poll_truth_table = 1 := by decide
+
+def corp_proxy_show_hands_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [otherwiseMayVote, constitutionBarsShowOfHands, showOfHands] =>
+        corp_proxy_show_hands otherwiseMayVote constitutionBarsShowOfHands showOfHands
+    | _ => false)
+theorem corp_proxy_show_hands_truth_table_row_count : corp_proxy_show_hands_truth_table.length = 8 := by simp [corp_proxy_show_hands_truth_table, booleanAssignments_length]
+theorem corp_proxy_show_hands_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_proxy_show_hands_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_proxy_show_hands_truth_table_true_count : booleanTrueCount corp_proxy_show_hands_truth_table = 3 := by decide
+theorem corp_proxy_show_hands_truth_table_false_count : booleanFalseCount corp_proxy_show_hands_truth_table = 5 := by decide
+
+def corp_proxy_default_suspension_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [constitutionDealsWithPresence, memberPresent] =>
+        corp_proxy_default_suspension constitutionDealsWithPresence memberPresent
+    | _ => false)
+theorem corp_proxy_default_suspension_truth_table_row_count : corp_proxy_default_suspension_truth_table.length = 4 := by simp [corp_proxy_default_suspension_truth_table, booleanAssignments_length]
+theorem corp_proxy_default_suspension_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_proxy_default_suspension_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_proxy_default_suspension_truth_table_true_count : booleanTrueCount corp_proxy_default_suspension_truth_table = 1 := by decide
+theorem corp_proxy_default_suspension_truth_table_false_count : booleanFalseCount corp_proxy_default_suspension_truth_table = 3 := by decide
+
+def corp_proxy_send_requested_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [initialSendRequested, recipientAsked, recipientEntitled] =>
+        corp_proxy_send_requested initialSendRequested recipientAsked recipientEntitled
+    | _ => false)
+theorem corp_proxy_send_requested_truth_table_row_count : corp_proxy_send_requested_truth_table.length = 8 := by simp [corp_proxy_send_requested_truth_table, booleanAssignments_length]
+theorem corp_proxy_send_requested_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_proxy_send_requested_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_proxy_send_requested_truth_table_true_count : booleanTrueCount corp_proxy_send_requested_truth_table = 1 := by decide
+theorem corp_proxy_send_requested_truth_table_false_count : booleanFalseCount corp_proxy_send_requested_truth_table = 7 := by decide
+
+def corp_proxy_send_unrequested_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [initialSendRequested, recipientEntitled] =>
+        corp_proxy_send_unrequested initialSendRequested recipientEntitled
+    | _ => false)
+theorem corp_proxy_send_unrequested_truth_table_row_count : corp_proxy_send_unrequested_truth_table.length = 4 := by simp [corp_proxy_send_unrequested_truth_table, booleanAssignments_length]
+theorem corp_proxy_send_unrequested_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_proxy_send_unrequested_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_proxy_send_unrequested_truth_table_true_count : booleanTrueCount corp_proxy_send_unrequested_truth_table = 1 := by decide
+theorem corp_proxy_send_unrequested_truth_table_false_count : booleanFalseCount corp_proxy_send_unrequested_truth_table = 3 := by decide
+
+def corp_proxy_strict_liability_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceBasedOnSubsection1] =>
+        corp_proxy_strict_liability offenceBasedOnSubsection1
+    | _ => false)
+theorem corp_proxy_strict_liability_truth_table_row_count : corp_proxy_strict_liability_truth_table.length = 2 := by simp [corp_proxy_strict_liability_truth_table, booleanAssignments_length]
+theorem corp_proxy_strict_liability_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_proxy_strict_liability_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_proxy_strict_liability_truth_table_true_count : booleanTrueCount corp_proxy_strict_liability_truth_table = 1 := by decide
+theorem corp_proxy_strict_liability_truth_table_false_count : booleanFalseCount corp_proxy_strict_liability_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

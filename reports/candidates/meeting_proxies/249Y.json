@@ -1,0 +1,97 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T14:44:58.364615+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "249Y",
+  "provision_key": "v3:cd54f72051804d12a190bc2518ea799b5bc8e5a548b7110bc3e04d6ececd80f5",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249Y Rights of proxies",
+  "extractor_version": 5,
+  "provision_sha256": "3d880d2da407231fa1a72c24ac674fccdb925579d1a16095432d02c6f71c9ec8",
+  "focus": "3",
+  "focus_span": {
+    "start": 575,
+    "end": 929,
+    "sha256": "ecdc3ac6017030cc76043362c417d5435fa64e388bfaf7fe4ee227210694653a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name the rule default_suspension. Return true when the member is present and the constitution does not deal with the effect on proxy speaking and voting authority.",
+  "usage": {
+    "elapsed_ms": 1995.33,
+    "prompt_sha256": "8f94fcfe6f3266d03f456860919e037e2eb3627a48cdcacb02710deca57f9d8b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 396,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 156,
+    "load_duration_ns": 133416783
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1995.33,
+        "prompt_sha256": "8f94fcfe6f3266d03f456860919e037e2eb3627a48cdcacb02710deca57f9d8b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 396,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 156,
+        "load_duration_ns": 133416783
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "default_suspension",
+    "meaning": "true means the proxy's authority to speak and vote is suspended",
+    "inputs": [
+      "member_present",
+      "constitution_deals_with_proxy_effect"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "member_present",
+          "value": true
+        },
+        {
+          "input": "constitution_deals_with_proxy_effect",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the content of the constitution",
+      "does not model the specific conditions under which the constitution may provide for the effect",
+      "does not model the definition of 'presence' at a meeting"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "member_present"
+      },
+      {
+        "not": {
+          "var": "constitution_deals_with_proxy_effect"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 575,
+    "end": 929,
+    "sha256": "ecdc3ac6017030cc76043362c417d5435fa64e388bfaf7fe4ee227210694653a"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

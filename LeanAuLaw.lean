@@ -367,3 +367,5 @@ import LeanAuLaw.Commonwealth.MemberResolutions
 import LeanAuLaw.Commonwealth.MeetingNotices
 
 import LeanAuLaw.Commonwealth.MeetingConduct
+
+import LeanAuLaw.Commonwealth.MeetingProxies

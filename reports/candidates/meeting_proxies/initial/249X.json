@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T14:44:49.874635+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "249X",
+  "provision_key": "v3:917c57042b3e770c9137a119502e4ad83bb1420e5f69ba5e41b8544c2fb5155a",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249X Who can appoint a proxy (replaceable rule for proprietary companies and mandatory rule for public companies—see section 135)",
+  "extractor_version": 5,
+  "provision_sha256": "b9bd29dbd2d649c8b44e073222a1dedd7e43f7bc5870e3d8c2ebb7e01a9e15fd",
+  "focus": "3",
+  "focus_span": {
+    "start": 667,
+    "end": 983,
+    "sha256": "6fc0e2a1b984608780a53b87d8fa0704189be6583b7ecfce21d0109195cae3a4"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name the rule two_proxies. Return true when a member who may appoint a proxy is entitled to cast at least two votes and may appoint two proxies.",
+  "usage": {
+    "elapsed_ms": 2783.54,
+    "prompt_sha256": "e34ecf837518d7565061c8fd4c013d7c0d7d8eedc0510e8bb0d90faea8b77a55",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 412,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 192,
+    "load_duration_ns": 129165610
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2783.54,
+        "prompt_sha256": "e34ecf837518d7565061c8fd4c013d7c0d7d8eedc0510e8bb0d90faea8b77a55",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 412,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 192,
+        "load_duration_ns": 129165610
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "two_proxies",
+    "meaning": "true means the member is entitled to cast at least two votes and may appoint two proxies",
+    "inputs": [
+      "entitled_to_cast_two_or_more_votes",
+      "may_appoint_two_proxies"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "entitled_to_cast_two_or_more_votes",
+          "value": true
+        },
+        {
+          "input": "may_appoint_two_proxies",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the effect of specifying the proportion or number of votes each proxy may exercise",
+      "does not model the distinction between proprietary and public companies as per section 135",
+      "does not model the requirement that the appointment must not specify the proportion or number of votes each proxy may exercise"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "entitled_to_cast_two_or_more_votes"
+      },
+      {
+        "var": "may_appoint_two_proxies"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 667,
+    "end": 982,
+    "sha256": "0dd5383d81558dd8f20c1d11e684cbba7b716513aa391f3d16e3ad1f90f49f5e"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

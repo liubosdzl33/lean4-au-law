@@ -1,0 +1,64 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "249W",
+  "provision_key": "v3:7116d4386b69b39a360737ff7b4fd23d60cdbb4b50c51c37f053895cb0ecc6f9",
+  "provision_sha256": "4d1898f6585482a3a6f60be52a4342c1b9a98fcb5d2606c22b6679fdec3d7f5e",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "249W(1)": {
+      "start": 47,
+      "end": 214,
+      "sha256": "c580a5774a9c2e32267d8e5c06526e20afce8fe31b580ae86d4be9203533ae24"
+    },
+    "249W(2)": {
+      "start": 215,
+      "end": 305,
+      "sha256": "15f53b743060b12ef429b7d63cf5d360cc9fb6fe3cb9a7ccd8f5472a4f71358e"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_proxy_passed_day",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "passedAtResumedMeeting"
+      ],
+      "formula": {
+        "var": "passedAtResumedMeeting"
+      },
+      "review_note": "A resolution passed at a resumed meeting is passed on the day it was actually passed.",
+      "passage_ids": [
+        "249W(1)"
+      ]
+    },
+    {
+      "id": "corp_proxy_unfinished_business",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "replaceableRuleApplies",
+        "businessUnfinished"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "replaceableRuleApplies"
+            }
+          },
+          {
+            "var": "businessUnfinished"
+          }
+        ]
+      },
+      "review_note": "Only unfinished business may be transacted at the resumed meeting when the replaceable rule applies.",
+      "passage_ids": [
+        "249W(2)"
+      ]
+    }
+  ]
+}

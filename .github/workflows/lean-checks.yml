@@ -38,6 +38,12 @@ jobs:
         run: |
           python3 -m tools.verify_corporate_meeting_versions --check
           python3 -m tools.check_corporate_meetings --check --verify-lean
+      - name: Check meeting proxies and adjourned business
+        run: |
+          python3 -m tools.check_meeting_proxies --check --verify-lean
+          python3 -m tools.check_boolean_draft_artifacts --directory reports/candidates/meeting_proxies --sections 249X 249Y 249Z --verify-lean
+          python3 -m tools.check_boolean_draft_artifacts --directory reports/candidates/meeting_proxies/initial --sections 249X 249Z --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/meeting_proxies.json --output reports/meeting_proxies_bindings.json --check
       - name: Check meeting conduct and quorum
         run: |
           python3 -m tools.check_meeting_conduct --check --verify-lean

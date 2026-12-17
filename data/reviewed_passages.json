@@ -4604,6 +4604,90 @@
               "sha256": "e38b114fb94c23d147eb432e448b5f47169fc23011334d3bd3756a64f150db64"
             }
           }
+        },
+        "249W": {
+          "provision_key": "v3:7116d4386b69b39a360737ff7b4fd23d60cdbb4b50c51c37f053895cb0ecc6f9",
+          "text_sha256": "4d1898f6585482a3a6f60be52a4342c1b9a98fcb5d2606c22b6679fdec3d7f5e",
+          "passages": {
+            "249W(1)": {
+              "start": 47,
+              "end": 214,
+              "sha256": "c580a5774a9c2e32267d8e5c06526e20afce8fe31b580ae86d4be9203533ae24"
+            },
+            "249W(2)": {
+              "start": 215,
+              "end": 305,
+              "sha256": "15f53b743060b12ef429b7d63cf5d360cc9fb6fe3cb9a7ccd8f5472a4f71358e"
+            }
+          }
+        },
+        "249X": {
+          "provision_key": "v3:917c57042b3e770c9137a119502e4ad83bb1420e5f69ba5e41b8544c2fb5155a",
+          "text_sha256": "b9bd29dbd2d649c8b44e073222a1dedd7e43f7bc5870e3d8c2ebb7e01a9e15fd",
+          "passages": {
+            "249X(1)": {
+              "start": 130,
+              "end": 328,
+              "sha256": "4627410b91417aaa452b871ea98cdbdb32895db4c10deca7a297fffb5785e6f8"
+            },
+            "249X(1A)": {
+              "start": 329,
+              "end": 571,
+              "sha256": "9a6bb224b3dd3c83c2efda35cd5b7d87de35b833413194770a0f0e5624907d29"
+            },
+            "249X(2)": {
+              "start": 572,
+              "end": 666,
+              "sha256": "953f8c771b878bde18d02857dd05040ca8840c2edcd37bc3b9c4ab6a8c7ca81b"
+            },
+            "249X(3)": {
+              "start": 667,
+              "end": 982,
+              "sha256": "0dd5383d81558dd8f20c1d11e684cbba7b716513aa391f3d16e3ad1f90f49f5e"
+            },
+            "249X(4)": {
+              "start": 983,
+              "end": 1076,
+              "sha256": "6b22e3503350eee971e9590f736bb211b7768dda29976c8f87d2e1de0eac9fdb"
+            }
+          }
+        },
+        "249Y": {
+          "provision_key": "v3:cd54f72051804d12a190bc2518ea799b5bc8e5a548b7110bc3e04d6ececd80f5",
+          "text_sha256": "3d880d2da407231fa1a72c24ac674fccdb925579d1a16095432d02c6f71c9ec8",
+          "passages": {
+            "249Y(1)": {
+              "start": 41,
+              "end": 286,
+              "sha256": "14f18a40deca79b9dff0d097cce67700daa48be9a0638fb1470aeeed649b86bf"
+            },
+            "249Y(2)": {
+              "start": 287,
+              "end": 574,
+              "sha256": "b0c8ea401facc0143a7ec36a4235c58bce3dd53feed56bd5c3448258b9b9a9e0"
+            },
+            "249Y(3)": {
+              "start": 575,
+              "end": 929,
+              "sha256": "ecdc3ac6017030cc76043362c417d5435fa64e388bfaf7fe4ee227210694653a"
+            }
+          }
+        },
+        "249Z": {
+          "provision_key": "v3:98247fef1793866f7ca98c20504a264a6d9f73ada6010c9d53e173f3ea7291c4",
+          "text_sha256": "9e9d7d33c4495e722272ec89f6683726c34026cc0007307bde6ce8960f2e2685",
+          "passages": {
+            "249Z(1)": {
+              "start": 84,
+              "end": 542,
+              "sha256": "0d736f0c09b5685a9e35a6c8847b272990ab9391aac02182bb7c261750d12ea0"
+            },
+            "249Z(2)": {
+              "start": 543,
+              "end": 684,
+              "sha256": "c345867a3c17f8110300469dd62ce17bd56fa47c5974fac7cc545d7f876efc38"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -5864,6 +5948,54 @@
         ],
         "corp_conduct_auditor_representative": [
           "249V(4)"
+        ],
+        "corp_proxy_passed_day": [
+          "249W(1)"
+        ],
+        "corp_proxy_unfinished_business": [
+          "249W(2)"
+        ],
+        "corp_proxy_appoint": [
+          "249X(1)"
+        ],
+        "corp_proxy_person": [
+          "249X(1A)"
+        ],
+        "corp_proxy_specify_votes": [
+          "249X(2)"
+        ],
+        "corp_proxy_two_proxies": [
+          "249X(3)"
+        ],
+        "corp_proxy_half_each": [
+          "249X(3)"
+        ],
+        "corp_proxy_discard_fraction": [
+          "249X(4)"
+        ],
+        "corp_proxy_speak": [
+          "249Y(1)"
+        ],
+        "corp_proxy_vote": [
+          "249Y(1)"
+        ],
+        "corp_proxy_poll": [
+          "249Y(1)"
+        ],
+        "corp_proxy_show_hands": [
+          "249Y(2)"
+        ],
+        "corp_proxy_default_suspension": [
+          "249Y(3)"
+        ],
+        "corp_proxy_send_requested": [
+          "249Z(1)"
+        ],
+        "corp_proxy_send_unrequested": [
+          "249Z(1)"
+        ],
+        "corp_proxy_strict_liability": [
+          "249Z(2)"
         ]
       }
     },

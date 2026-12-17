@@ -1,0 +1,12 @@
+{
+  "module": "LeanAuLaw.Commonwealth.MeetingProxies",
+  "finite_comparisons": {
+    "appointments": 28,
+    "allocations": 5292,
+    "rights": 160,
+    "materials": 16,
+    "adjournment": 14
+  },
+  "generated_lean_sha256": "4cb71b8de2c98c4ef3bc4c8d833182699ab643e0a986f8db839776de5106d79e",
+  "limits": "Synthetic supplied appointment and constitutional findings. Whole-vote arithmetic does not establish the validity of an appointment or the allocation of all votes."
+}

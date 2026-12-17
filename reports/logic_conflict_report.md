@@ -6,6 +6,18 @@ Australian, Western Australian, Victorian, Queensland, Tasmanian and
 Northern Territory pilots represented in Lean; this is not a review of all
 Australian legislation.
 
+## Proxies and adjourned business
+
+The [proxy model](../docs/MEETING_PROXIES.md) checks 5,510 synthetic cases.
+Two equal whole-vote shares can leave one vote unused when the total is odd.
+The model follows the fraction-disregard rule in section 249X(4). It also
+distinguishes a show-of-hands restriction from the right to join a poll demand.
+The [revised local drafts](meeting_proxies_bindings.json) agree in 16 assignments
+under the supplied mappings. Initial drafts omitted or assumed conditions.
+
+These findings concern the encoded rules and supplied facts. They do not
+establish the validity of an actual appointment or a statutory contradiction.
+
 ## Meeting conduct and quorum
 
 The [conduct model](../docs/MEETING_CONDUCT.md) checks 3,539 synthetic cases.

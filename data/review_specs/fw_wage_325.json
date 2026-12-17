@@ -1,0 +1,106 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "325",
+  "provision_key": "v3:00ef5a9acdb43aaca9ab7b902bc577edda421b51b79e3273742b611174836d3b",
+  "provision_sha256": "b585896b3cc8d2e8ee98e1a329589702347fca23ff7b7ca827397369c04d8dfa",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "325": {
+      "start": 0,
+      "end": 1346,
+      "sha256": "b585896b3cc8d2e8ee98e1a329589702347fca23ff7b7ca827397369c04d8dfa"
+    },
+    "325(1)": {
+      "start": 53,
+      "end": 566,
+      "sha256": "8ac9cc29244468ee46c78229a6fe99d9b13920bbb2f5886083820260b2edbefc"
+    },
+    "325(1A)": {
+      "start": 567,
+      "end": 1212,
+      "sha256": "415866424eedb108e8ff609905c4ef73d9cc548cfe0c42084c95bfa7d8d4c1ff"
+    },
+    "325(2)": {
+      "start": 1213,
+      "end": 1346,
+      "sha256": "daeb00b5eb4614018ecba28bee263de733559fe7383a777da6c676528888feb3"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_unreasonable_requirement",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "employerRequires",
+        "unreasonable",
+        "spendOrPay",
+        "payment",
+        "benefitsEmployer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employerRequires"
+          },
+          {
+            "var": "unreasonable"
+          },
+          {
+            "var": "spendOrPay"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "payment"
+                }
+              },
+              {
+                "var": "benefitsEmployer"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An unreasonable requirement to spend is prohibited; a payment also needs direct or indirect employer or related-party benefit.",
+      "passage_ids": [
+        "325(1)"
+      ]
+    },
+    {
+      "id": "fw_prospective_requirement",
+      "subsection": "1A",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "requirementMade",
+        "prospectiveEmploymentConnection",
+        "unreasonable",
+        "benefitsProspectiveEmployer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requirementMade"
+          },
+          {
+            "var": "prospectiveEmploymentConnection"
+          },
+          {
+            "var": "unreasonable"
+          },
+          {
+            "var": "benefitsProspectiveEmployer"
+          }
+        ]
+      },
+      "review_note": "A prospective employer must not impose the specified unreasonable benefit requirement in connection with employment or potential employment.",
+      "passage_ids": [
+        "325(1A)"
+      ]
+    }
+  ]
+}

@@ -1,15 +1,15 @@
 {
-  "created_at_utc": "2026-12-17T17:46:29.723308+00:00",
-  "manifest_sha256": "13ef6ef6959b8066fe021351d6e249bc95d8676806b8df004ec8528cfc9470e2",
-  "ledger_sha256": "d7abc2f57eef7e05ecc5a4058693b4853a8253935d584f3b888bce414e362f78",
+  "created_at_utc": "2026-12-17T17:55:26.474708+00:00",
+  "manifest_sha256": "0855d4dd468b4eefd3cf049b64407351b9c9c7ef1d5c778934b96342d9904edb",
+  "ledger_sha256": "6899cd742546857fb799792e4c3e1fd2d4156e01dabd7b7808c89bd7f1826080",
   "extractor_version": 5,
-  "source_count": 20,
+  "source_count": 21,
   "summary": {
-    "extracted_headings": 23600,
-    "headings_with_matching_rules": 1245,
-    "headings_without_matching_rules": 22355,
-    "reviewed_rules": 4488,
-    "matched_rules": 4488,
+    "extracted_headings": 23783,
+    "headings_with_matching_rules": 1252,
+    "headings_without_matching_rules": 22531,
+    "reviewed_rules": 4510,
+    "matched_rules": 4510,
     "unmatched_rules": 0
   },
   "sources": [
@@ -84,10 +84,10 @@
       "version_id": "C2026C00355",
       "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
       "extracted_headings": 1696,
-      "headings_with_matching_rules": 209,
-      "headings_without_matching_rules": 1487,
-      "reviewed_rules": 755,
-      "matched_rules": 755,
+      "headings_with_matching_rules": 214,
+      "headings_without_matching_rules": 1482,
+      "reviewed_rules": 771,
+      "matched_rules": 771,
       "unmatched_rule_ids": []
     },
     {
@@ -231,6 +231,17 @@
       "headings_without_matching_rules": 324,
       "reviewed_rules": 179,
       "matched_rules": 179,
+      "unmatched_rule_ids": []
+    },
+    {
+      "source_key": "fair-work-regulations-2009",
+      "version_id": "F2026C01347",
+      "sha256": "1c5cecfd13661f82f87ae5464f9d5552b60b5122e0ef7f2afb30904f88fbc8ee",
+      "extracted_headings": 183,
+      "headings_with_matching_rules": 2,
+      "headings_without_matching_rules": 181,
+      "reviewed_rules": 6,
+      "matched_rules": 6,
       "unmatched_rule_ids": []
     }
   ],

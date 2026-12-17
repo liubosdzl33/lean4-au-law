@@ -1,0 +1,107 @@
+{
+  "source_key": "fair-work-regulations-2009",
+  "version_id": "F2026C01347",
+  "source_sha256": "1c5cecfd13661f82f87ae5464f9d5552b60b5122e0ef7f2afb30904f88fbc8ee",
+  "provision": "2.12A",
+  "provision_key": "v3:be30d385f9aef49f29907b72f0439d223b877a9ee54a31a98afde939e15d1ff1",
+  "provision_sha256": "ada287483ab3ab52df6b31c948e9304128a2b8468db6fc3ad57376364117176f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "2.12A": {
+      "start": 0,
+      "end": 1417,
+      "sha256": "ada287483ab3ab52df6b31c948e9304128a2b8468db6fc3ad57376364117176f"
+    },
+    "2.12A(1)": {
+      "start": 95,
+      "end": 498,
+      "sha256": "6a9e9315c7e73381cd7cc0efcedc4ba01d776c094840be61269e2c047a2e64ce"
+    },
+    "2.12A(2)": {
+      "start": 499,
+      "end": 1094,
+      "sha256": "b6d06cfb35fd0e246888c85392d56aca9e7375fb8eb2ed4d6a6cbbbd856a07a6"
+    },
+    "2.12A(3)": {
+      "start": 1095,
+      "end": 1417,
+      "sha256": "b257dcc3bd5d8e1c65a1cfed705e0d1ecbf5a987194d6167d76a4aed3fe3819d"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_reg_single_fields",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "purpose",
+        "date",
+        "payee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purpose"
+          },
+          {
+            "var": "date"
+          },
+          {
+            "var": "payee"
+          }
+        ]
+      },
+      "review_note": "Single specified deduction authorisation must include purpose, date and payee.",
+      "passage_ids": [
+        "2.12A(1)"
+      ]
+    },
+    {
+      "id": "fw_reg_multiple_fields",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "purpose",
+        "amountsIfSpecified",
+        "datesOrStartAndFrequency",
+        "payee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purpose"
+          },
+          {
+            "var": "amountsIfSpecified"
+          },
+          {
+            "var": "datesOrStartAndFrequency"
+          },
+          {
+            "var": "payee"
+          }
+        ]
+      },
+      "review_note": "Multiple or ongoing authorisation must include purpose, specified amounts if applicable, dates or start and frequency, and payee.",
+      "passage_ids": [
+        "2.12A(2)"
+      ]
+    },
+    {
+      "id": "fw_reg_saved_exclusion",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "savedUnderClause90"
+      ],
+      "formula": {
+        "var": "savedUnderClause90"
+      },
+      "review_note": "Regulation 2.12A does not apply to authorisations saved by clause 90 of Schedule 1.",
+      "passage_ids": [
+        "2.12A(3)"
+      ]
+    }
+  ]
+}

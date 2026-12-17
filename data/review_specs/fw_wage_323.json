@@ -1,0 +1,115 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "323",
+  "provision_key": "v3:730cab61d50a1957050f490e0397dd53baf0244f62ed5a58786315acd880ecf2",
+  "provision_sha256": "6b7e764e0df83601a7bf96796cb4365ecc69197c8a368986c6eef241b5dfb2b3",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "323": {
+      "start": 0,
+      "end": 1179,
+      "sha256": "6b7e764e0df83601a7bf96796cb4365ecc69197c8a368986c6eef241b5dfb2b3"
+    },
+    "323(1)": {
+      "start": 36,
+      "end": 630,
+      "sha256": "5e46b328adebc6c69bbe28907c6f3e94acf8bf9c83f0c8b1786a873535b6d577"
+    },
+    "323(2)": {
+      "start": 631,
+      "end": 920,
+      "sha256": "f2ee3432e8ef268295e7d2a0792844cb1b2c2081bec2793d106afea7d016434b"
+    },
+    "323(3)": {
+      "start": 921,
+      "end": 1179,
+      "sha256": "08d1e963e882be754caa0ada9f6ba092712b01e3388798d7c49440e303e9958a"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_pay_full",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "fullOrPermittedDeduction",
+        "moneyByMethod",
+        "atLeastMonthly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fullOrPermittedDeduction"
+          },
+          {
+            "var": "moneyByMethod"
+          },
+          {
+            "var": "atLeastMonthly"
+          }
+        ]
+      },
+      "review_note": "Pay in full except as section 324 permits, in money by a subsection (2) method, at least monthly.",
+      "passage_ids": [
+        "323(1)"
+      ]
+    },
+    {
+      "id": "fw_pay_method",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "cash",
+        "payableOrder",
+        "eftEmployeeAccount",
+        "awardOrAgreementMethod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "cash"
+          },
+          {
+            "var": "payableOrder"
+          },
+          {
+            "var": "eftEmployeeAccount"
+          },
+          {
+            "var": "awardOrAgreementMethod"
+          }
+        ]
+      },
+      "review_note": "Cash, specified orders payable to the employee, EFT to their account or an authorised method are permitted.",
+      "passage_ids": [
+        "323(2)"
+      ]
+    },
+    {
+      "id": "fw_pay_specified_method",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "instrumentSpecifies",
+        "methodMatches"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "instrumentSpecifies"
+          },
+          {
+            "var": "methodMatches"
+          }
+        ]
+      },
+      "review_note": "A particular method specified by an award or enterprise agreement must be used despite subsection (1)(b).",
+      "passage_ids": [
+        "323(3)"
+      ]
+    }
+  ]
+}

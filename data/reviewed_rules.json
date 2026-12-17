@@ -149117,6 +149117,652 @@
       "excerpt_sha256": "bd63bb75232cde5f169a33a859f03959d0c70be919b527dec2f961f537137a4b",
       "reviewed_on": "2026-12-18",
       "locator": "Part IIIC — Notification of eligible data breaches / Division 4 — Commissioner’s powers to obtain information or documents relating to eligible data breaches / section 26WU Power to obtain information and documents relating to eligible data breaches / subsection (7)"
+    },
+    {
+      "id": "fw_pay_full",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Pay in full except as section 324 permits, in money by a subsection (2) method, at least monthly.",
+      "boolean_inputs": [
+        "fullOrPermittedDeduction",
+        "moneyByMethod",
+        "atLeastMonthly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fullOrPermittedDeduction"
+          },
+          {
+            "var": "moneyByMethod"
+          },
+          {
+            "var": "atLeastMonthly"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "323",
+      "provision_key": "v3:730cab61d50a1957050f490e0397dd53baf0244f62ed5a58786315acd880ecf2",
+      "extractor_version": 5,
+      "excerpt_sha256": "6b7e764e0df83601a7bf96796cb4365ecc69197c8a368986c6eef241b5dfb2b3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 323 Method and frequency of payment / subsection (1)"
+    },
+    {
+      "id": "fw_pay_method",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Cash, specified orders payable to the employee, EFT to their account or an authorised method are permitted.",
+      "boolean_inputs": [
+        "cash",
+        "payableOrder",
+        "eftEmployeeAccount",
+        "awardOrAgreementMethod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "cash"
+          },
+          {
+            "var": "payableOrder"
+          },
+          {
+            "var": "eftEmployeeAccount"
+          },
+          {
+            "var": "awardOrAgreementMethod"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "323",
+      "provision_key": "v3:730cab61d50a1957050f490e0397dd53baf0244f62ed5a58786315acd880ecf2",
+      "extractor_version": 5,
+      "excerpt_sha256": "6b7e764e0df83601a7bf96796cb4365ecc69197c8a368986c6eef241b5dfb2b3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 323 Method and frequency of payment / subsection (2)"
+    },
+    {
+      "id": "fw_pay_specified_method",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A particular method specified by an award or enterprise agreement must be used despite subsection (1)(b).",
+      "boolean_inputs": [
+        "instrumentSpecifies",
+        "methodMatches"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "instrumentSpecifies"
+          },
+          {
+            "var": "methodMatches"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "323",
+      "provision_key": "v3:730cab61d50a1957050f490e0397dd53baf0244f62ed5a58786315acd880ecf2",
+      "extractor_version": 5,
+      "excerpt_sha256": "6b7e764e0df83601a7bf96796cb4365ecc69197c8a368986c6eef241b5dfb2b3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 323 Method and frequency of payment / subsection (3)"
+    },
+    {
+      "id": "fw_deduction_written",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(a) requires written employee authorisation and principal employee benefit.",
+      "boolean_inputs": [
+        "writtenAuthorisation",
+        "principallyEmployeeBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenAuthorisation"
+          },
+          {
+            "var": "principallyEmployeeBenefit"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "324",
+      "provision_key": "v3:7e492d74d148d4568388643491b19185add8d3531145c7cb02ad4b0cb4ea7ca4",
+      "extractor_version": 5,
+      "excerpt_sha256": "cababcb0fdf9c025de08675a49bd6f5bd7bdce10cc8b564cbfac53b69b22c46b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 324 Permitted deductions / subsection (1)"
+    },
+    {
+      "id": "fw_deduction_other_route",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other routes are employee authorisation under an enterprise agreement, a modern award or FWC order, or law or court order.",
+      "boolean_inputs": [
+        "employeeUnderAgreement",
+        "awardOrOrder",
+        "lawOrCourt"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "employeeUnderAgreement"
+          },
+          {
+            "var": "awardOrOrder"
+          },
+          {
+            "var": "lawOrCourt"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "324",
+      "provision_key": "v3:7e492d74d148d4568388643491b19185add8d3531145c7cb02ad4b0cb4ea7ca4",
+      "extractor_version": 5,
+      "excerpt_sha256": "cababcb0fdf9c025de08675a49bd6f5bd7bdce10cc8b564cbfac53b69b22c46b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 324 Permitted deductions / subsection (1)"
+    },
+    {
+      "id": "fw_deduction_variable_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A variable deduction benefiting the employer or related party is barred under (1)(a) unless prescribed reasonable.",
+      "boolean_inputs": [
+        "employerBenefit",
+        "variableAmount",
+        "prescribedReasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "employerBenefit"
+              },
+              {
+                "var": "variableAmount"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "prescribedReasonable"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "324",
+      "provision_key": "v3:7e492d74d148d4568388643491b19185add8d3531145c7cb02ad4b0cb4ea7ca4",
+      "extractor_version": 5,
+      "excerpt_sha256": "cababcb0fdf9c025de08675a49bd6f5bd7bdce10cc8b564cbfac53b69b22c46b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 324 Permitted deductions / subsection (1A)"
+    },
+    {
+      "id": "fw_deduction_single_auth",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A single-deduction authorisation must specify the amount.",
+      "boolean_inputs": [
+        "singleAmountSpecified"
+      ],
+      "formula": {
+        "var": "singleAmountSpecified"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "324",
+      "provision_key": "v3:7e492d74d148d4568388643491b19185add8d3531145c7cb02ad4b0cb4ea7ca4",
+      "extractor_version": 5,
+      "excerpt_sha256": "cababcb0fdf9c025de08675a49bd6f5bd7bdce10cc8b564cbfac53b69b22c46b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 324 Permitted deductions / subsection (2)"
+    },
+    {
+      "id": "fw_deduction_multiple_auth",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An ongoing authorisation must specify whether amounts are specified or vary.",
+      "boolean_inputs": [
+        "multipleSpecifiedOrVariable"
+      ],
+      "formula": {
+        "var": "multipleSpecifiedOrVariable"
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "324",
+      "provision_key": "v3:7e492d74d148d4568388643491b19185add8d3531145c7cb02ad4b0cb4ea7ca4",
+      "extractor_version": 5,
+      "excerpt_sha256": "cababcb0fdf9c025de08675a49bd6f5bd7bdce10cc8b564cbfac53b69b22c46b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 324 Permitted deductions / subsection (2)"
+    },
+    {
+      "id": "fw_deduction_variation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A variation in a specified amount without written employee authorisation fails subsection (3).",
+      "boolean_inputs": [
+        "specifiedAmountVaried",
+        "writtenVariation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedAmountVaried"
+          },
+          {
+            "not": {
+              "var": "writtenVariation"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "324",
+      "provision_key": "v3:7e492d74d148d4568388643491b19185add8d3531145c7cb02ad4b0cb4ea7ca4",
+      "extractor_version": 5,
+      "excerpt_sha256": "cababcb0fdf9c025de08675a49bd6f5bd7bdce10cc8b564cbfac53b69b22c46b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 324 Permitted deductions / subsection (3)"
+    },
+    {
+      "id": "fw_unreasonable_requirement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An unreasonable requirement to spend is prohibited; a payment also needs direct or indirect employer or related-party benefit.",
+      "boolean_inputs": [
+        "employerRequires",
+        "unreasonable",
+        "spendOrPay",
+        "payment",
+        "benefitsEmployer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employerRequires"
+          },
+          {
+            "var": "unreasonable"
+          },
+          {
+            "var": "spendOrPay"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "payment"
+                }
+              },
+              {
+                "var": "benefitsEmployer"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "325",
+      "provision_key": "v3:00ef5a9acdb43aaca9ab7b902bc577edda421b51b79e3273742b611174836d3b",
+      "extractor_version": 5,
+      "excerpt_sha256": "b585896b3cc8d2e8ee98e1a329589702347fca23ff7b7ca827397369c04d8dfa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 325 Unreasonable requirements to spend or pay amount / subsection (1)"
+    },
+    {
+      "id": "fw_prospective_requirement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A prospective employer must not impose the specified unreasonable benefit requirement in connection with employment or potential employment.",
+      "boolean_inputs": [
+        "requirementMade",
+        "prospectiveEmploymentConnection",
+        "unreasonable",
+        "benefitsProspectiveEmployer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requirementMade"
+          },
+          {
+            "var": "prospectiveEmploymentConnection"
+          },
+          {
+            "var": "unreasonable"
+          },
+          {
+            "var": "benefitsProspectiveEmployer"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "325",
+      "provision_key": "v3:00ef5a9acdb43aaca9ab7b902bc577edda421b51b79e3273742b611174836d3b",
+      "extractor_version": 5,
+      "excerpt_sha256": "b585896b3cc8d2e8ee98e1a329589702347fca23ff7b7ca827397369c04d8dfa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 325 Unreasonable requirements to spend or pay amount / subsection (1A)"
+    },
+    {
+      "id": "fw_term_deduction_void",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A term has no effect to the extent it permits an unreasonable deduction benefiting the employer or related party.",
+      "boolean_inputs": [
+        "termPermitsDeduction",
+        "employerBenefit",
+        "unreasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "termPermitsDeduction"
+          },
+          {
+            "var": "employerBenefit"
+          },
+          {
+            "var": "unreasonable"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "326",
+      "provision_key": "v3:8cff02544489f61c7d5cde116ee09eb37eb870802cee7c8cb6b42443e9a6c8e6",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7009a86ed8c539c7c0f6b0e89fb3c1df8f9c2441ef6a0eaebc4987957118e9d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 326 Certain terms have no effect / subsection (1)"
+    },
+    {
+      "id": "fw_term_requirement_void",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Terms permitting a section 325(1) contravention or requiring an amount in circumstances that would contravene it have no effect to that extent.",
+      "boolean_inputs": [
+        "permitsContraveningRequirement",
+        "requiresContraveningSpendOrPay"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "permitsContraveningRequirement"
+          },
+          {
+            "var": "requiresContraveningSpendOrPay"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "326",
+      "provision_key": "v3:8cff02544489f61c7d5cde116ee09eb37eb870802cee7c8cb6b42443e9a6c8e6",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7009a86ed8c539c7c0f6b0e89fb3c1df8f9c2441ef6a0eaebc4987957118e9d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 326 Certain terms have no effect / subsection (3)"
+    },
+    {
+      "id": "fw_term_minor_void",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A term permitting deduction or requiring payment has no effect to that extent for an employee under 18 without written parent or guardian agreement.",
+      "boolean_inputs": [
+        "under18",
+        "deductionOrPayment",
+        "parentOrGuardianWrittenAgreement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "under18"
+              },
+              {
+                "var": "deductionOrPayment"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "parentOrGuardianWrittenAgreement"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "326",
+      "provision_key": "v3:8cff02544489f61c7d5cde116ee09eb37eb870802cee7c8cb6b42443e9a6c8e6",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7009a86ed8c539c7c0f6b0e89fb3c1df8f9c2441ef6a0eaebc4987957118e9d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 326 Certain terms have no effect / subsection (4)"
+    },
+    {
+      "id": "fw_recovery_nonmoney",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In recovery proceedings, things provided contrary to the specified money or method requirements are treated as never provided.",
+      "boolean_inputs": [
+        "recoveryProceeding",
+        "contraryMoneyMethod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recoveryProceeding"
+          },
+          {
+            "var": "contraryMoneyMethod"
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "327",
+      "provision_key": "v3:4fd08af51bf45e948f2994f2e87d24b2d19e906314ee1d86aff068c572b12c52",
+      "extractor_version": 5,
+      "excerpt_sha256": "69d37b17c4ca948f397b479f67f10340766333da4b7527445add134e33f9e694",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 327 Things given or provided, and amounts required to be spent or paid, in contravention of this Subdivision"
+    },
+    {
+      "id": "fw_recovery_deduction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Amounts required contrary to 325(1) or under a 326(3) term are treated as deductions not made in accordance with 324.",
+      "boolean_inputs": [
+        "recoveryProceeding",
+        "contrarySpendPay",
+        "termUnder3263"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recoveryProceeding"
+          },
+          {
+            "or": [
+              {
+                "var": "contrarySpendPay"
+              },
+              {
+                "var": "termUnder3263"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "fair-work-act-2009",
+      "provision": "327",
+      "provision_key": "v3:4fd08af51bf45e948f2994f2e87d24b2d19e906314ee1d86aff068c572b12c52",
+      "extractor_version": 5,
+      "excerpt_sha256": "69d37b17c4ca948f397b479f67f10340766333da4b7527445add134e33f9e694",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 327 Things given or provided, and amounts required to be spent or paid, in contravention of this Subdivision"
+    },
+    {
+      "id": "fw_reg_reasonable_goods",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A deduction for employer or related-party goods or services in ordinary business on terms no less favourable than public terms is reasonable.",
+      "boolean_inputs": [
+        "employerOrRelatedSupplyToEmployee",
+        "ordinaryBusiness",
+        "publicSameOrLessFavourable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employerOrRelatedSupplyToEmployee"
+          },
+          {
+            "var": "ordinaryBusiness"
+          },
+          {
+            "var": "publicSameOrLessFavourable"
+          }
+        ]
+      },
+      "source_key": "fair-work-regulations-2009",
+      "provision": "2.12",
+      "provision_key": "v3:f8a06075356e5790395e22710cadfb1962854cb11adf447483495c21eddd2c1b",
+      "extractor_version": 5,
+      "excerpt_sha256": "28112dc961a77f3ba0f67c3acbc359933c77a021778b2d8bf14d61dfb599a0a0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages / section 2.12 Certain terms have no effect—reasonable and not reasonable deductions / subsection (1)"
+    },
+    {
+      "id": "fw_reg_reasonable_private",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Recovery of costs directly incurred from voluntary private use of employer property is reasonable, whether authorised or not.",
+      "boolean_inputs": [
+        "recoversDirectCosts",
+        "voluntaryPrivateUse",
+        "employerProperty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recoversDirectCosts"
+          },
+          {
+            "var": "voluntaryPrivateUse"
+          },
+          {
+            "var": "employerProperty"
+          }
+        ]
+      },
+      "source_key": "fair-work-regulations-2009",
+      "provision": "2.12",
+      "provision_key": "v3:f8a06075356e5790395e22710cadfb1962854cb11adf447483495c21eddd2c1b",
+      "extractor_version": 5,
+      "excerpt_sha256": "28112dc961a77f3ba0f67c3acbc359933c77a021778b2d8bf14d61dfb599a0a0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages / section 2.12 Certain terms have no effect—reasonable and not reasonable deductions / subsection (2)"
+    },
+    {
+      "id": "fw_reg_unreasonable_variable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A variable deduction is not reasonable subject to the reasonable circumstances in subregulations (1) and (2).",
+      "boolean_inputs": [
+        "variableAmount",
+        "reasonableUnderOneOrTwo"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "variableAmount"
+          },
+          {
+            "not": {
+              "var": "reasonableUnderOneOrTwo"
+            }
+          }
+        ]
+      },
+      "source_key": "fair-work-regulations-2009",
+      "provision": "2.12",
+      "provision_key": "v3:f8a06075356e5790395e22710cadfb1962854cb11adf447483495c21eddd2c1b",
+      "extractor_version": 5,
+      "excerpt_sha256": "28112dc961a77f3ba0f67c3acbc359933c77a021778b2d8bf14d61dfb599a0a0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages / section 2.12 Certain terms have no effect—reasonable and not reasonable deductions / subsection (3)"
+    },
+    {
+      "id": "fw_reg_single_fields",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Single specified deduction authorisation must include purpose, date and payee.",
+      "boolean_inputs": [
+        "purpose",
+        "date",
+        "payee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purpose"
+          },
+          {
+            "var": "date"
+          },
+          {
+            "var": "payee"
+          }
+        ]
+      },
+      "source_key": "fair-work-regulations-2009",
+      "provision": "2.12A",
+      "provision_key": "v3:be30d385f9aef49f29907b72f0439d223b877a9ee54a31a98afde939e15d1ff1",
+      "extractor_version": 5,
+      "excerpt_sha256": "ada287483ab3ab52df6b31c948e9304128a2b8468db6fc3ad57376364117176f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages / section 2.12A Employee authorised deductions—authorisation requirements / subsection (1)"
+    },
+    {
+      "id": "fw_reg_multiple_fields",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Multiple or ongoing authorisation must include purpose, specified amounts if applicable, dates or start and frequency, and payee.",
+      "boolean_inputs": [
+        "purpose",
+        "amountsIfSpecified",
+        "datesOrStartAndFrequency",
+        "payee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "purpose"
+          },
+          {
+            "var": "amountsIfSpecified"
+          },
+          {
+            "var": "datesOrStartAndFrequency"
+          },
+          {
+            "var": "payee"
+          }
+        ]
+      },
+      "source_key": "fair-work-regulations-2009",
+      "provision": "2.12A",
+      "provision_key": "v3:be30d385f9aef49f29907b72f0439d223b877a9ee54a31a98afde939e15d1ff1",
+      "extractor_version": 5,
+      "excerpt_sha256": "ada287483ab3ab52df6b31c948e9304128a2b8468db6fc3ad57376364117176f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages / section 2.12A Employee authorised deductions—authorisation requirements / subsection (2)"
+    },
+    {
+      "id": "fw_reg_saved_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Regulation 2.12A does not apply to authorisations saved by clause 90 of Schedule 1.",
+      "boolean_inputs": [
+        "savedUnderClause90"
+      ],
+      "formula": {
+        "var": "savedUnderClause90"
+      },
+      "source_key": "fair-work-regulations-2009",
+      "provision": "2.12A",
+      "provision_key": "v3:be30d385f9aef49f29907b72f0439d223b877a9ee54a31a98afde939e15d1ff1",
+      "extractor_version": 5,
+      "excerpt_sha256": "ada287483ab3ab52df6b31c948e9304128a2b8468db6fc3ad57376364117176f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages / section 2.12A Employee authorised deductions—authorisation requirements / subsection (3)"
     }
   ]
 }

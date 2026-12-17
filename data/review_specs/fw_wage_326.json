@@ -1,0 +1,122 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "326",
+  "provision_key": "v3:8cff02544489f61c7d5cde116ee09eb37eb870802cee7c8cb6b42443e9a6c8e6",
+  "provision_sha256": "c7009a86ed8c539c7c0f6b0e89fb3c1df8f9c2441ef6a0eaebc4987957118e9d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "326": {
+      "start": 0,
+      "end": 1698,
+      "sha256": "c7009a86ed8c539c7c0f6b0e89fb3c1df8f9c2441ef6a0eaebc4987957118e9d"
+    },
+    "326(1)": {
+      "start": 81,
+      "end": 523,
+      "sha256": "1ab93a368e25224f88c73ed768a8e19eba4260af646293f525cf9bd335ad87ae"
+    },
+    "326(2)": {
+      "start": 524,
+      "end": 699,
+      "sha256": "4dba3f3e9524f57a3796b09582d72b518cac6f8345792eb27defb8512c0a48fe"
+    },
+    "326(3)": {
+      "start": 700,
+      "end": 1170,
+      "sha256": "ae613051c69749711222e18dabf4aec31d3ef10f25313d44da5a79122f30fd26"
+    },
+    "326(4)": {
+      "start": 1171,
+      "end": 1698,
+      "sha256": "62c3041a4f5ac0e7d29723d362be8e3b2bf6d27aa379e47c5fa5fa7b9b0734e0"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_term_deduction_void",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "termPermitsDeduction",
+        "employerBenefit",
+        "unreasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "termPermitsDeduction"
+          },
+          {
+            "var": "employerBenefit"
+          },
+          {
+            "var": "unreasonable"
+          }
+        ]
+      },
+      "review_note": "A term has no effect to the extent it permits an unreasonable deduction benefiting the employer or related party.",
+      "passage_ids": [
+        "326(1)"
+      ]
+    },
+    {
+      "id": "fw_term_requirement_void",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "permitsContraveningRequirement",
+        "requiresContraveningSpendOrPay"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "permitsContraveningRequirement"
+          },
+          {
+            "var": "requiresContraveningSpendOrPay"
+          }
+        ]
+      },
+      "review_note": "Terms permitting a section 325(1) contravention or requiring an amount in circumstances that would contravene it have no effect to that extent.",
+      "passage_ids": [
+        "326(3)"
+      ]
+    },
+    {
+      "id": "fw_term_minor_void",
+      "subsection": "4",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "under18",
+        "deductionOrPayment",
+        "parentOrGuardianWrittenAgreement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "under18"
+              },
+              {
+                "var": "deductionOrPayment"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "parentOrGuardianWrittenAgreement"
+            }
+          }
+        ]
+      },
+      "review_note": "A term permitting deduction or requiring payment has no effect to that extent for an employee under 18 without written parent or guardian agreement.",
+      "passage_ids": [
+        "326(4)"
+      ]
+    }
+  ]
+}

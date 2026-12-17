@@ -4402,3 +4402,16 @@ The local draft omitted the reasonable-grounds qualification in section
 checks preserve those distinctions. No conflict was found in these encoded
 conditions. Legal findings and the extent of ordinary inconsistency remain
 external.
+
+## Fair Work wage deductions
+
+The [wage model](../docs/FAIR_WORK_WAGE_DEDUCTIONS.md) checks the interaction
+between written employee authorisation, the variable employer-benefit bar
+and the prescribed reasonable circumstances. It also distinguishes
+unreasonable spending from benefit-linked payments and the separate recovery
+treatment under section 327.
+
+The local section 325 draft incorrectly applied the benefit requirement
+to spending as well as payment. The source distinguishes them. The encoded
+checks preserve that distinction. Legal reasonableness and instrument
+effectiveness remain supplied findings.

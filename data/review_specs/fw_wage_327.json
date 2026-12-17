@@ -1,0 +1,73 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "327",
+  "provision_key": "v3:4fd08af51bf45e948f2994f2e87d24b2d19e906314ee1d86aff068c572b12c52",
+  "provision_sha256": "69d37b17c4ca948f397b479f67f10340766333da4b7527445add134e33f9e694",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "327": {
+      "start": 0,
+      "end": 679,
+      "sha256": "69d37b17c4ca948f397b479f67f10340766333da4b7527445add134e33f9e694"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_recovery_nonmoney",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "recoveryProceeding",
+        "contraryMoneyMethod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recoveryProceeding"
+          },
+          {
+            "var": "contraryMoneyMethod"
+          }
+        ]
+      },
+      "review_note": "In recovery proceedings, things provided contrary to the specified money or method requirements are treated as never provided.",
+      "passage_ids": [
+        "327"
+      ]
+    },
+    {
+      "id": "fw_recovery_deduction",
+      "subsection": null,
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "recoveryProceeding",
+        "contrarySpendPay",
+        "termUnder3263"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recoveryProceeding"
+          },
+          {
+            "or": [
+              {
+                "var": "contrarySpendPay"
+              },
+              {
+                "var": "termUnder3263"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Amounts required contrary to 325(1) or under a 326(3) term are treated as deductions not made in accordance with 324.",
+      "passage_ids": [
+        "327"
+      ]
+    }
+  ]
+}

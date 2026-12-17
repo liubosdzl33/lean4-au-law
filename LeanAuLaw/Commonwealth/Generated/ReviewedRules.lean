@@ -20,3 +20,4 @@ import LeanAuLaw.Commonwealth.Generated.Reviewed.SourceTaxationAdministrationAct
 import LeanAuLaw.Commonwealth.Generated.Reviewed.SourceBankingAct1959
 import LeanAuLaw.Commonwealth.Generated.Reviewed.SourceCommonwealthOfAustraliaConstitutionAct
 import LeanAuLaw.Commonwealth.Generated.Reviewed.SourcePrivacyAct1988
+import LeanAuLaw.Commonwealth.Generated.Reviewed.SourceFairWorkRegulations2009

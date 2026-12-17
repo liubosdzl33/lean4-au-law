@@ -1,8 +1,8 @@
 {
-  "created_at_utc": "2026-12-17T17:46:08.884455+00:00",
-  "ledger_sha256": "d7abc2f57eef7e05ecc5a4058693b4853a8253935d584f3b888bce414e362f78",
-  "manifest_sha256": "13ef6ef6959b8066fe021351d6e249bc95d8676806b8df004ec8528cfc9470e2",
-  "checked_in_lean_sha256": "686a8b89a993d2586eedbaccc6a5a8d6858527562c3ccc3fc689aa86a6867b59",
+  "created_at_utc": "2026-12-17T17:55:05.901126+00:00",
+  "ledger_sha256": "6899cd742546857fb799792e4c3e1fd2d4156e01dabd7b7808c89bd7f1826080",
+  "manifest_sha256": "0855d4dd468b4eefd3cf049b64407351b9c9c7ef1d5c778934b96342d9904edb",
+  "checked_in_lean_sha256": "86d797aa354eb920d2c302d80ba39a89ecba391a831c11029c91f299f16e05ec",
   "checked_in_module_sha256": {
     "Reviewed/Base.lean": "1e21f6de88115173e0141620d7430920bb8872f1bbf6b1c56a86558ccf02aa3e",
     "Reviewed/SourceActsInterpretationAct1901.lean": "06332ec5dd281e8a2af82081262ec1f2e08ca4279652d10320b798a487a1a4ff",
@@ -14,7 +14,8 @@
     "Reviewed/SourceCorporationsRegulations2001.lean": "6a00b0f87196e8a0660cbff3f52ca83aa21b547a6bf240be0568ac7db9abe74d",
     "Reviewed/SourceCriminalCodeAct1995.lean": "b75227257ecc5a2f857ed205595d67b2e741aac90ab6b5dc384759e8dae63c1f",
     "Reviewed/SourceEvidenceAct1995.lean": "c11b11a6b1b04995fbf7fe40a4e6b5df74ceadbc9a9c4c4979e41f30fff7f9a3",
-    "Reviewed/SourceFairWorkAct2009.lean": "9d066ce831cdd0d0c0516912c46315c17228bda8edac0569bb2a6aa08c34f324",
+    "Reviewed/SourceFairWorkAct2009.lean": "cbe9c1cee0053fd50bd962939571f7c6ad1079b5892e208be7c45f1104e9521d",
+    "Reviewed/SourceFairWorkRegulations2009.lean": "881ff1e4a95ea9fb1b5b76fff8693b050e94275f4baaaef02fcbd83d8abb37e4",
     "Reviewed/SourceFamilyLawAct1975.lean": "90506e9237101344f808d85f99bb8be9cf46a472fd1d51e08531fcd3784f5414",
     "Reviewed/SourceGovernorGeneralAct1974.lean": "70af57550a9c6014b0c69d0be8ecc500c716948eb67ef674f586946b76fd2dad",
     "Reviewed/SourceIncomeTaxAssessmentAct1997.lean": "0438d191f24734a082555076a403650f1f5aa0e1eb0ccf6c6c052af56003f917",
@@ -25,10 +26,10 @@
     "Reviewed/SourcePrivacyAct1988.lean": "5a231b65bd3af9b3daf32130ebd492f06483044890b4bec8a6d0f99d57d8fccb",
     "Reviewed/SourceSocialSecurityAct1991.lean": "c15afb707eb85eb711c7fb587d50645f7eb68811f42029a6af54afd541f704c4",
     "Reviewed/SourceTaxationAdministrationAct1953.lean": "6488d5d65bf6e61c604071f58b5f66e8d26cb0c5d14923f25c6e356e99a25de3",
-    "ReviewedRules.lean": "686a8b89a993d2586eedbaccc6a5a8d6858527562c3ccc3fc689aa86a6867b59"
+    "ReviewedRules.lean": "86d797aa354eb920d2c302d80ba39a89ecba391a831c11029c91f299f16e05ec"
   },
-  "rule_count": 4488,
-  "title_section_pairs": 1244,
+  "rule_count": 4510,
+  "title_section_pairs": 1251,
   "sources": [
     {
       "key": "acts-interpretation-act-1901",
@@ -79,6 +80,11 @@
       "key": "fair-work-act-2009",
       "version_id": "C2026C00355",
       "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+    },
+    {
+      "key": "fair-work-regulations-2009",
+      "version_id": "F2026C01347",
+      "sha256": "1c5cecfd13661f82f87ae5464f9d5552b60b5122e0ef7f2afb30904f88fbc8ee"
     },
     {
       "key": "family-law-act-1975",
@@ -138,6 +144,6 @@
     "lean_sha256": "f2a6b0b1862b4d04a482adc687ec93e460775b113d139ddb8c021e43bb086eef",
     "source_check_exit_code": 0
   },
-  "elapsed_seconds": 43.106,
+  "elapsed_seconds": 43.188,
   "limits": "Source and provision hashes and generated code are checked. Legal interpretation is not proved."
 }

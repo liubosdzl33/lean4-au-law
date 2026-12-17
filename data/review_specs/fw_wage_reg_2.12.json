@@ -1,0 +1,113 @@
+{
+  "source_key": "fair-work-regulations-2009",
+  "version_id": "F2026C01347",
+  "source_sha256": "1c5cecfd13661f82f87ae5464f9d5552b60b5122e0ef7f2afb30904f88fbc8ee",
+  "provision": "2.12",
+  "provision_key": "v3:f8a06075356e5790395e22710cadfb1962854cb11adf447483495c21eddd2c1b",
+  "provision_sha256": "28112dc961a77f3ba0f67c3acbc359933c77a021778b2d8bf14d61dfb599a0a0",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "2.12": {
+      "start": 0,
+      "end": 1863,
+      "sha256": "28112dc961a77f3ba0f67c3acbc359933c77a021778b2d8bf14d61dfb599a0a0"
+    },
+    "2.12(1)": {
+      "start": 97,
+      "end": 980,
+      "sha256": "8c0223da2e748c1d6aa5f10c86b67891204bfadbd89f7b3d29618a9b0c2dbd63"
+    },
+    "2.12(2)": {
+      "start": 981,
+      "end": 1609,
+      "sha256": "6ff1ecc98ac170f6d878f7fe5615ce10f6c010c2d06a4396d743aadb339ddc08"
+    },
+    "2.12(3)": {
+      "start": 1610,
+      "end": 1863,
+      "sha256": "72d05bc74c8b346f43ff2f75a8f37f801fa1b0081208dfdb902a7e408698c15c"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_reg_reasonable_goods",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "employerOrRelatedSupplyToEmployee",
+        "ordinaryBusiness",
+        "publicSameOrLessFavourable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "employerOrRelatedSupplyToEmployee"
+          },
+          {
+            "var": "ordinaryBusiness"
+          },
+          {
+            "var": "publicSameOrLessFavourable"
+          }
+        ]
+      },
+      "review_note": "A deduction for employer or related-party goods or services in ordinary business on terms no less favourable than public terms is reasonable.",
+      "passage_ids": [
+        "2.12(1)"
+      ]
+    },
+    {
+      "id": "fw_reg_reasonable_private",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "recoversDirectCosts",
+        "voluntaryPrivateUse",
+        "employerProperty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recoversDirectCosts"
+          },
+          {
+            "var": "voluntaryPrivateUse"
+          },
+          {
+            "var": "employerProperty"
+          }
+        ]
+      },
+      "review_note": "Recovery of costs directly incurred from voluntary private use of employer property is reasonable, whether authorised or not.",
+      "passage_ids": [
+        "2.12(2)"
+      ]
+    },
+    {
+      "id": "fw_reg_unreasonable_variable",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "variableAmount",
+        "reasonableUnderOneOrTwo"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "variableAmount"
+          },
+          {
+            "not": {
+              "var": "reasonableUnderOneOrTwo"
+            }
+          }
+        ]
+      },
+      "review_note": "A variable deduction is not reasonable subject to the reasonable circumstances in subregulations (1) and (2).",
+      "passage_ids": [
+        "2.12(3)"
+      ]
+    }
+  ]
+}

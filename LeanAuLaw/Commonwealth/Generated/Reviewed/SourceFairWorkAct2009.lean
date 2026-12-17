@@ -14147,6 +14147,327 @@ theorem fw_result_technical_depends_on_listedSubject :
 theorem fw_result_technical_rejecting_assignment :
     fw_result_technical false false = false := rfl
 
+/- Reviewed on 2026-12-18. Pay in full except as section 324 permits, in money by a subsection (2) method, at least monthly.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 323 Method and frequency of payment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 6b7e764e0df83601a7bf96796cb4365ecc69197c8a368986c6eef241b5dfb2b3. -/
+def fw_pay_full (fullOrPermittedDeduction moneyByMethod atLeastMonthly : Bool) : Bool :=
+  (fullOrPermittedDeduction && moneyByMethod && atLeastMonthly)
+theorem fw_pay_full_satisfying_assignment :
+    fw_pay_full true true true = true := rfl
+theorem fw_pay_full_depends_on_fullOrPermittedDeduction :
+    (fw_pay_full false true true = false) ∧
+      fw_pay_full true true true = true := by constructor <;> rfl
+theorem fw_pay_full_depends_on_moneyByMethod :
+    (fw_pay_full true false true = false) ∧
+      fw_pay_full true true true = true := by constructor <;> rfl
+theorem fw_pay_full_depends_on_atLeastMonthly :
+    (fw_pay_full true true false = false) ∧
+      fw_pay_full true true true = true := by constructor <;> rfl
+theorem fw_pay_full_rejecting_assignment :
+    fw_pay_full false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Cash, specified orders payable to the employee, EFT to their account or an authorised method are permitted.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 323 Method and frequency of payment / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 6b7e764e0df83601a7bf96796cb4365ecc69197c8a368986c6eef241b5dfb2b3. -/
+def fw_pay_method (cash payableOrder eftEmployeeAccount awardOrAgreementMethod : Bool) : Bool :=
+  (cash || payableOrder || eftEmployeeAccount || awardOrAgreementMethod)
+theorem fw_pay_method_satisfying_assignment :
+    fw_pay_method false false false true = true := rfl
+theorem fw_pay_method_depends_on_cash :
+    (fw_pay_method false false false false = false) ∧
+      fw_pay_method true false false false = true := by constructor <;> rfl
+theorem fw_pay_method_depends_on_payableOrder :
+    (fw_pay_method false false false false = false) ∧
+      fw_pay_method false true false false = true := by constructor <;> rfl
+theorem fw_pay_method_depends_on_eftEmployeeAccount :
+    (fw_pay_method false false false false = false) ∧
+      fw_pay_method false false true false = true := by constructor <;> rfl
+theorem fw_pay_method_depends_on_awardOrAgreementMethod :
+    (fw_pay_method false false false false = false) ∧
+      fw_pay_method false false false true = true := by constructor <;> rfl
+theorem fw_pay_method_rejecting_assignment :
+    fw_pay_method false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A particular method specified by an award or enterprise agreement must be used despite subsection (1)(b).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 323 Method and frequency of payment / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 6b7e764e0df83601a7bf96796cb4365ecc69197c8a368986c6eef241b5dfb2b3. -/
+def fw_pay_specified_method (instrumentSpecifies methodMatches : Bool) : Bool :=
+  (instrumentSpecifies && methodMatches)
+theorem fw_pay_specified_method_satisfying_assignment :
+    fw_pay_specified_method true true = true := rfl
+theorem fw_pay_specified_method_depends_on_instrumentSpecifies :
+    (fw_pay_specified_method false true = false) ∧
+      fw_pay_specified_method true true = true := by constructor <;> rfl
+theorem fw_pay_specified_method_depends_on_methodMatches :
+    (fw_pay_specified_method true false = false) ∧
+      fw_pay_specified_method true true = true := by constructor <;> rfl
+theorem fw_pay_specified_method_rejecting_assignment :
+    fw_pay_specified_method false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (1)(a) requires written employee authorisation and principal employee benefit.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 324 Permitted deductions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cababcb0fdf9c025de08675a49bd6f5bd7bdce10cc8b564cbfac53b69b22c46b. -/
+def fw_deduction_written (writtenAuthorisation principallyEmployeeBenefit : Bool) : Bool :=
+  (writtenAuthorisation && principallyEmployeeBenefit)
+theorem fw_deduction_written_satisfying_assignment :
+    fw_deduction_written true true = true := rfl
+theorem fw_deduction_written_depends_on_writtenAuthorisation :
+    (fw_deduction_written false true = false) ∧
+      fw_deduction_written true true = true := by constructor <;> rfl
+theorem fw_deduction_written_depends_on_principallyEmployeeBenefit :
+    (fw_deduction_written true false = false) ∧
+      fw_deduction_written true true = true := by constructor <;> rfl
+theorem fw_deduction_written_rejecting_assignment :
+    fw_deduction_written false false = false := rfl
+
+/- Reviewed on 2026-12-18. Other routes are employee authorisation under an enterprise agreement, a modern award or FWC order, or law or court order.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 324 Permitted deductions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cababcb0fdf9c025de08675a49bd6f5bd7bdce10cc8b564cbfac53b69b22c46b. -/
+def fw_deduction_other_route (employeeUnderAgreement awardOrOrder lawOrCourt : Bool) : Bool :=
+  (employeeUnderAgreement || awardOrOrder || lawOrCourt)
+theorem fw_deduction_other_route_satisfying_assignment :
+    fw_deduction_other_route false false true = true := rfl
+theorem fw_deduction_other_route_depends_on_employeeUnderAgreement :
+    (fw_deduction_other_route false false false = false) ∧
+      fw_deduction_other_route true false false = true := by constructor <;> rfl
+theorem fw_deduction_other_route_depends_on_awardOrOrder :
+    (fw_deduction_other_route false false false = false) ∧
+      fw_deduction_other_route false true false = true := by constructor <;> rfl
+theorem fw_deduction_other_route_depends_on_lawOrCourt :
+    (fw_deduction_other_route false false false = false) ∧
+      fw_deduction_other_route false false true = true := by constructor <;> rfl
+theorem fw_deduction_other_route_rejecting_assignment :
+    fw_deduction_other_route false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A variable deduction benefiting the employer or related party is barred under (1)(a) unless prescribed reasonable.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 324 Permitted deductions / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cababcb0fdf9c025de08675a49bd6f5bd7bdce10cc8b564cbfac53b69b22c46b. -/
+def fw_deduction_variable_bar (employerBenefit variableAmount prescribedReasonable : Bool) : Bool :=
+  ((employerBenefit && variableAmount) && (!prescribedReasonable))
+theorem fw_deduction_variable_bar_satisfying_assignment :
+    fw_deduction_variable_bar true true false = true := rfl
+theorem fw_deduction_variable_bar_depends_on_employerBenefit :
+    (fw_deduction_variable_bar false true false = false) ∧
+      fw_deduction_variable_bar true true false = true := by constructor <;> rfl
+theorem fw_deduction_variable_bar_depends_on_variableAmount :
+    (fw_deduction_variable_bar true false false = false) ∧
+      fw_deduction_variable_bar true true false = true := by constructor <;> rfl
+theorem fw_deduction_variable_bar_depends_on_prescribedReasonable :
+    (fw_deduction_variable_bar true true false = true) ∧
+      fw_deduction_variable_bar true true true = false := by constructor <;> rfl
+theorem fw_deduction_variable_bar_rejecting_assignment :
+    fw_deduction_variable_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A single-deduction authorisation must specify the amount.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 324 Permitted deductions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cababcb0fdf9c025de08675a49bd6f5bd7bdce10cc8b564cbfac53b69b22c46b. -/
+def fw_deduction_single_auth (singleAmountSpecified : Bool) : Bool :=
+  singleAmountSpecified
+theorem fw_deduction_single_auth_satisfying_assignment :
+    fw_deduction_single_auth true = true := rfl
+theorem fw_deduction_single_auth_depends_on_singleAmountSpecified :
+    (fw_deduction_single_auth false = false) ∧
+      fw_deduction_single_auth true = true := by constructor <;> rfl
+theorem fw_deduction_single_auth_rejecting_assignment :
+    fw_deduction_single_auth false = false := rfl
+
+/- Reviewed on 2026-12-18. An ongoing authorisation must specify whether amounts are specified or vary.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 324 Permitted deductions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cababcb0fdf9c025de08675a49bd6f5bd7bdce10cc8b564cbfac53b69b22c46b. -/
+def fw_deduction_multiple_auth (multipleSpecifiedOrVariable : Bool) : Bool :=
+  multipleSpecifiedOrVariable
+theorem fw_deduction_multiple_auth_satisfying_assignment :
+    fw_deduction_multiple_auth true = true := rfl
+theorem fw_deduction_multiple_auth_depends_on_multipleSpecifiedOrVariable :
+    (fw_deduction_multiple_auth false = false) ∧
+      fw_deduction_multiple_auth true = true := by constructor <;> rfl
+theorem fw_deduction_multiple_auth_rejecting_assignment :
+    fw_deduction_multiple_auth false = false := rfl
+
+/- Reviewed on 2026-12-18. A variation in a specified amount without written employee authorisation fails subsection (3).
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 324 Permitted deductions / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: cababcb0fdf9c025de08675a49bd6f5bd7bdce10cc8b564cbfac53b69b22c46b. -/
+def fw_deduction_variation (specifiedAmountVaried writtenVariation : Bool) : Bool :=
+  (specifiedAmountVaried && (!writtenVariation))
+theorem fw_deduction_variation_satisfying_assignment :
+    fw_deduction_variation true false = true := rfl
+theorem fw_deduction_variation_depends_on_specifiedAmountVaried :
+    (fw_deduction_variation false false = false) ∧
+      fw_deduction_variation true false = true := by constructor <;> rfl
+theorem fw_deduction_variation_depends_on_writtenVariation :
+    (fw_deduction_variation true false = true) ∧
+      fw_deduction_variation true true = false := by constructor <;> rfl
+theorem fw_deduction_variation_rejecting_assignment :
+    fw_deduction_variation false false = false := rfl
+
+/- Reviewed on 2026-12-18. An unreasonable requirement to spend is prohibited; a payment also needs direct or indirect employer or related-party benefit.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 325 Unreasonable requirements to spend or pay amount / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b585896b3cc8d2e8ee98e1a329589702347fca23ff7b7ca827397369c04d8dfa. -/
+def fw_unreasonable_requirement (employerRequires unreasonable spendOrPay payment benefitsEmployer : Bool) : Bool :=
+  (employerRequires && unreasonable && spendOrPay && ((!payment) || benefitsEmployer))
+theorem fw_unreasonable_requirement_satisfying_assignment :
+    fw_unreasonable_requirement true true true false false = true := rfl
+theorem fw_unreasonable_requirement_depends_on_employerRequires :
+    (fw_unreasonable_requirement false true true false false = false) ∧
+      fw_unreasonable_requirement true true true false false = true := by constructor <;> rfl
+theorem fw_unreasonable_requirement_depends_on_unreasonable :
+    (fw_unreasonable_requirement true false true false false = false) ∧
+      fw_unreasonable_requirement true true true false false = true := by constructor <;> rfl
+theorem fw_unreasonable_requirement_depends_on_spendOrPay :
+    (fw_unreasonable_requirement true true false false false = false) ∧
+      fw_unreasonable_requirement true true true false false = true := by constructor <;> rfl
+theorem fw_unreasonable_requirement_depends_on_payment :
+    (fw_unreasonable_requirement true true true false false = true) ∧
+      fw_unreasonable_requirement true true true true false = false := by constructor <;> rfl
+theorem fw_unreasonable_requirement_depends_on_benefitsEmployer :
+    (fw_unreasonable_requirement true true true true false = false) ∧
+      fw_unreasonable_requirement true true true true true = true := by constructor <;> rfl
+theorem fw_unreasonable_requirement_rejecting_assignment :
+    fw_unreasonable_requirement false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A prospective employer must not impose the specified unreasonable benefit requirement in connection with employment or potential employment.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 325 Unreasonable requirements to spend or pay amount / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: b585896b3cc8d2e8ee98e1a329589702347fca23ff7b7ca827397369c04d8dfa. -/
+def fw_prospective_requirement (requirementMade prospectiveEmploymentConnection unreasonable benefitsProspectiveEmployer : Bool) : Bool :=
+  (requirementMade && prospectiveEmploymentConnection && unreasonable && benefitsProspectiveEmployer)
+theorem fw_prospective_requirement_satisfying_assignment :
+    fw_prospective_requirement true true true true = true := rfl
+theorem fw_prospective_requirement_depends_on_requirementMade :
+    (fw_prospective_requirement false true true true = false) ∧
+      fw_prospective_requirement true true true true = true := by constructor <;> rfl
+theorem fw_prospective_requirement_depends_on_prospectiveEmploymentConnection :
+    (fw_prospective_requirement true false true true = false) ∧
+      fw_prospective_requirement true true true true = true := by constructor <;> rfl
+theorem fw_prospective_requirement_depends_on_unreasonable :
+    (fw_prospective_requirement true true false true = false) ∧
+      fw_prospective_requirement true true true true = true := by constructor <;> rfl
+theorem fw_prospective_requirement_depends_on_benefitsProspectiveEmployer :
+    (fw_prospective_requirement true true true false = false) ∧
+      fw_prospective_requirement true true true true = true := by constructor <;> rfl
+theorem fw_prospective_requirement_rejecting_assignment :
+    fw_prospective_requirement false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A term has no effect to the extent it permits an unreasonable deduction benefiting the employer or related party.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 326 Certain terms have no effect / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c7009a86ed8c539c7c0f6b0e89fb3c1df8f9c2441ef6a0eaebc4987957118e9d. -/
+def fw_term_deduction_void (termPermitsDeduction employerBenefit unreasonable : Bool) : Bool :=
+  (termPermitsDeduction && employerBenefit && unreasonable)
+theorem fw_term_deduction_void_satisfying_assignment :
+    fw_term_deduction_void true true true = true := rfl
+theorem fw_term_deduction_void_depends_on_termPermitsDeduction :
+    (fw_term_deduction_void false true true = false) ∧
+      fw_term_deduction_void true true true = true := by constructor <;> rfl
+theorem fw_term_deduction_void_depends_on_employerBenefit :
+    (fw_term_deduction_void true false true = false) ∧
+      fw_term_deduction_void true true true = true := by constructor <;> rfl
+theorem fw_term_deduction_void_depends_on_unreasonable :
+    (fw_term_deduction_void true true false = false) ∧
+      fw_term_deduction_void true true true = true := by constructor <;> rfl
+theorem fw_term_deduction_void_rejecting_assignment :
+    fw_term_deduction_void false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Terms permitting a section 325(1) contravention or requiring an amount in circumstances that would contravene it have no effect to that extent.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 326 Certain terms have no effect / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c7009a86ed8c539c7c0f6b0e89fb3c1df8f9c2441ef6a0eaebc4987957118e9d. -/
+def fw_term_requirement_void (permitsContraveningRequirement requiresContraveningSpendOrPay : Bool) : Bool :=
+  (permitsContraveningRequirement || requiresContraveningSpendOrPay)
+theorem fw_term_requirement_void_satisfying_assignment :
+    fw_term_requirement_void false true = true := rfl
+theorem fw_term_requirement_void_depends_on_permitsContraveningRequirement :
+    (fw_term_requirement_void false false = false) ∧
+      fw_term_requirement_void true false = true := by constructor <;> rfl
+theorem fw_term_requirement_void_depends_on_requiresContraveningSpendOrPay :
+    (fw_term_requirement_void false false = false) ∧
+      fw_term_requirement_void false true = true := by constructor <;> rfl
+theorem fw_term_requirement_void_rejecting_assignment :
+    fw_term_requirement_void false false = false := rfl
+
+/- Reviewed on 2026-12-18. A term permitting deduction or requiring payment has no effect to that extent for an employee under 18 without written parent or guardian agreement.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 326 Certain terms have no effect / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: c7009a86ed8c539c7c0f6b0e89fb3c1df8f9c2441ef6a0eaebc4987957118e9d. -/
+def fw_term_minor_void (under18 deductionOrPayment parentOrGuardianWrittenAgreement : Bool) : Bool :=
+  ((under18 && deductionOrPayment) && (!parentOrGuardianWrittenAgreement))
+theorem fw_term_minor_void_satisfying_assignment :
+    fw_term_minor_void true true false = true := rfl
+theorem fw_term_minor_void_depends_on_under18 :
+    (fw_term_minor_void false true false = false) ∧
+      fw_term_minor_void true true false = true := by constructor <;> rfl
+theorem fw_term_minor_void_depends_on_deductionOrPayment :
+    (fw_term_minor_void true false false = false) ∧
+      fw_term_minor_void true true false = true := by constructor <;> rfl
+theorem fw_term_minor_void_depends_on_parentOrGuardianWrittenAgreement :
+    (fw_term_minor_void true true false = true) ∧
+      fw_term_minor_void true true true = false := by constructor <;> rfl
+theorem fw_term_minor_void_rejecting_assignment :
+    fw_term_minor_void false false false = false := rfl
+
+/- Reviewed on 2026-12-18. In recovery proceedings, things provided contrary to the specified money or method requirements are treated as never provided.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 327 Things given or provided, and amounts required to be spent or paid, in contravention of this Subdivision.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 69d37b17c4ca948f397b479f67f10340766333da4b7527445add134e33f9e694. -/
+def fw_recovery_nonmoney (recoveryProceeding contraryMoneyMethod : Bool) : Bool :=
+  (recoveryProceeding && contraryMoneyMethod)
+theorem fw_recovery_nonmoney_satisfying_assignment :
+    fw_recovery_nonmoney true true = true := rfl
+theorem fw_recovery_nonmoney_depends_on_recoveryProceeding :
+    (fw_recovery_nonmoney false true = false) ∧
+      fw_recovery_nonmoney true true = true := by constructor <;> rfl
+theorem fw_recovery_nonmoney_depends_on_contraryMoneyMethod :
+    (fw_recovery_nonmoney true false = false) ∧
+      fw_recovery_nonmoney true true = true := by constructor <;> rfl
+theorem fw_recovery_nonmoney_rejecting_assignment :
+    fw_recovery_nonmoney false false = false := rfl
+
+/- Reviewed on 2026-12-18. Amounts required contrary to 325(1) or under a 326(3) term are treated as deductions not made in accordance with 324.
+   Source: Fair Work Act 2009, C2026C00355, Chapter 2 — Terms and conditions of employment / Part 2 ‑ 9 — Other terms and conditions of employment / Division 2 — Payment of wages etc. / Subdivision A — Civil remedy provisions relating to payment of wages etc. / section 327 Things given or provided, and amounts required to be spent or paid, in contravention of this Subdivision.
+   Source URL: https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub
+   Source SHA-256: dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976
+   Extracted provision SHA-256: 69d37b17c4ca948f397b479f67f10340766333da4b7527445add134e33f9e694. -/
+def fw_recovery_deduction (recoveryProceeding contrarySpendPay termUnder3263 : Bool) : Bool :=
+  (recoveryProceeding && (contrarySpendPay || termUnder3263))
+theorem fw_recovery_deduction_satisfying_assignment :
+    fw_recovery_deduction true false true = true := rfl
+theorem fw_recovery_deduction_depends_on_recoveryProceeding :
+    (fw_recovery_deduction false false true = false) ∧
+      fw_recovery_deduction true false true = true := by constructor <;> rfl
+theorem fw_recovery_deduction_depends_on_contrarySpendPay :
+    (fw_recovery_deduction true false false = false) ∧
+      fw_recovery_deduction true true false = true := by constructor <;> rfl
+theorem fw_recovery_deduction_depends_on_termUnder3263 :
+    (fw_recovery_deduction true false false = false) ∧
+      fw_recovery_deduction true false true = true := by constructor <;> rfl
+theorem fw_recovery_deduction_rejecting_assignment :
+    fw_recovery_deduction false false false = false := rfl
+
 def fair_work_act_section_340_protection_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -22258,5 +22579,197 @@ theorem fw_result_technical_input_assignments_are_distinct : (booleanAssignments
 theorem fw_result_technical_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem fw_result_technical_truth_table_true_count : booleanTrueCount fw_result_technical_truth_table = 1 := by decide
 theorem fw_result_technical_truth_table_false_count : booleanFalseCount fw_result_technical_truth_table = 3 := by decide
+
+def fw_pay_full_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [fullOrPermittedDeduction, moneyByMethod, atLeastMonthly] =>
+        fw_pay_full fullOrPermittedDeduction moneyByMethod atLeastMonthly
+    | _ => false)
+theorem fw_pay_full_truth_table_row_count : fw_pay_full_truth_table.length = 8 := by simp [fw_pay_full_truth_table, booleanAssignments_length]
+theorem fw_pay_full_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_pay_full_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_pay_full_truth_table_true_count : booleanTrueCount fw_pay_full_truth_table = 1 := by decide
+theorem fw_pay_full_truth_table_false_count : booleanFalseCount fw_pay_full_truth_table = 7 := by decide
+
+def fw_pay_method_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [cash, payableOrder, eftEmployeeAccount, awardOrAgreementMethod] =>
+        fw_pay_method cash payableOrder eftEmployeeAccount awardOrAgreementMethod
+    | _ => false)
+theorem fw_pay_method_truth_table_row_count : fw_pay_method_truth_table.length = 16 := by simp [fw_pay_method_truth_table, booleanAssignments_length]
+theorem fw_pay_method_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_pay_method_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_pay_method_truth_table_true_count : booleanTrueCount fw_pay_method_truth_table = 15 := by decide
+theorem fw_pay_method_truth_table_false_count : booleanFalseCount fw_pay_method_truth_table = 1 := by decide
+
+def fw_pay_specified_method_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [instrumentSpecifies, methodMatches] =>
+        fw_pay_specified_method instrumentSpecifies methodMatches
+    | _ => false)
+theorem fw_pay_specified_method_truth_table_row_count : fw_pay_specified_method_truth_table.length = 4 := by simp [fw_pay_specified_method_truth_table, booleanAssignments_length]
+theorem fw_pay_specified_method_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_pay_specified_method_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_pay_specified_method_truth_table_true_count : booleanTrueCount fw_pay_specified_method_truth_table = 1 := by decide
+theorem fw_pay_specified_method_truth_table_false_count : booleanFalseCount fw_pay_specified_method_truth_table = 3 := by decide
+
+def fw_deduction_written_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [writtenAuthorisation, principallyEmployeeBenefit] =>
+        fw_deduction_written writtenAuthorisation principallyEmployeeBenefit
+    | _ => false)
+theorem fw_deduction_written_truth_table_row_count : fw_deduction_written_truth_table.length = 4 := by simp [fw_deduction_written_truth_table, booleanAssignments_length]
+theorem fw_deduction_written_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_deduction_written_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_deduction_written_truth_table_true_count : booleanTrueCount fw_deduction_written_truth_table = 1 := by decide
+theorem fw_deduction_written_truth_table_false_count : booleanFalseCount fw_deduction_written_truth_table = 3 := by decide
+
+def fw_deduction_other_route_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [employeeUnderAgreement, awardOrOrder, lawOrCourt] =>
+        fw_deduction_other_route employeeUnderAgreement awardOrOrder lawOrCourt
+    | _ => false)
+theorem fw_deduction_other_route_truth_table_row_count : fw_deduction_other_route_truth_table.length = 8 := by simp [fw_deduction_other_route_truth_table, booleanAssignments_length]
+theorem fw_deduction_other_route_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_deduction_other_route_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_deduction_other_route_truth_table_true_count : booleanTrueCount fw_deduction_other_route_truth_table = 7 := by decide
+theorem fw_deduction_other_route_truth_table_false_count : booleanFalseCount fw_deduction_other_route_truth_table = 1 := by decide
+
+def fw_deduction_variable_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [employerBenefit, variableAmount, prescribedReasonable] =>
+        fw_deduction_variable_bar employerBenefit variableAmount prescribedReasonable
+    | _ => false)
+theorem fw_deduction_variable_bar_truth_table_row_count : fw_deduction_variable_bar_truth_table.length = 8 := by simp [fw_deduction_variable_bar_truth_table, booleanAssignments_length]
+theorem fw_deduction_variable_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_deduction_variable_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_deduction_variable_bar_truth_table_true_count : booleanTrueCount fw_deduction_variable_bar_truth_table = 1 := by decide
+theorem fw_deduction_variable_bar_truth_table_false_count : booleanFalseCount fw_deduction_variable_bar_truth_table = 7 := by decide
+
+def fw_deduction_single_auth_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [singleAmountSpecified] =>
+        fw_deduction_single_auth singleAmountSpecified
+    | _ => false)
+theorem fw_deduction_single_auth_truth_table_row_count : fw_deduction_single_auth_truth_table.length = 2 := by simp [fw_deduction_single_auth_truth_table, booleanAssignments_length]
+theorem fw_deduction_single_auth_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_deduction_single_auth_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_deduction_single_auth_truth_table_true_count : booleanTrueCount fw_deduction_single_auth_truth_table = 1 := by decide
+theorem fw_deduction_single_auth_truth_table_false_count : booleanFalseCount fw_deduction_single_auth_truth_table = 1 := by decide
+
+def fw_deduction_multiple_auth_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [multipleSpecifiedOrVariable] =>
+        fw_deduction_multiple_auth multipleSpecifiedOrVariable
+    | _ => false)
+theorem fw_deduction_multiple_auth_truth_table_row_count : fw_deduction_multiple_auth_truth_table.length = 2 := by simp [fw_deduction_multiple_auth_truth_table, booleanAssignments_length]
+theorem fw_deduction_multiple_auth_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem fw_deduction_multiple_auth_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem fw_deduction_multiple_auth_truth_table_true_count : booleanTrueCount fw_deduction_multiple_auth_truth_table = 1 := by decide
+theorem fw_deduction_multiple_auth_truth_table_false_count : booleanFalseCount fw_deduction_multiple_auth_truth_table = 1 := by decide
+
+def fw_deduction_variation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specifiedAmountVaried, writtenVariation] =>
+        fw_deduction_variation specifiedAmountVaried writtenVariation
+    | _ => false)
+theorem fw_deduction_variation_truth_table_row_count : fw_deduction_variation_truth_table.length = 4 := by simp [fw_deduction_variation_truth_table, booleanAssignments_length]
+theorem fw_deduction_variation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_deduction_variation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_deduction_variation_truth_table_true_count : booleanTrueCount fw_deduction_variation_truth_table = 1 := by decide
+theorem fw_deduction_variation_truth_table_false_count : booleanFalseCount fw_deduction_variation_truth_table = 3 := by decide
+
+def fw_unreasonable_requirement_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [employerRequires, unreasonable, spendOrPay, payment, benefitsEmployer] =>
+        fw_unreasonable_requirement employerRequires unreasonable spendOrPay payment benefitsEmployer
+    | _ => false)
+theorem fw_unreasonable_requirement_truth_table_row_count : fw_unreasonable_requirement_truth_table.length = 32 := by simp [fw_unreasonable_requirement_truth_table, booleanAssignments_length]
+theorem fw_unreasonable_requirement_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem fw_unreasonable_requirement_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem fw_unreasonable_requirement_truth_table_true_count : booleanTrueCount fw_unreasonable_requirement_truth_table = 3 := by decide
+theorem fw_unreasonable_requirement_truth_table_false_count : booleanFalseCount fw_unreasonable_requirement_truth_table = 29 := by decide
+
+def fw_prospective_requirement_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [requirementMade, prospectiveEmploymentConnection, unreasonable, benefitsProspectiveEmployer] =>
+        fw_prospective_requirement requirementMade prospectiveEmploymentConnection unreasonable benefitsProspectiveEmployer
+    | _ => false)
+theorem fw_prospective_requirement_truth_table_row_count : fw_prospective_requirement_truth_table.length = 16 := by simp [fw_prospective_requirement_truth_table, booleanAssignments_length]
+theorem fw_prospective_requirement_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem fw_prospective_requirement_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem fw_prospective_requirement_truth_table_true_count : booleanTrueCount fw_prospective_requirement_truth_table = 1 := by decide
+theorem fw_prospective_requirement_truth_table_false_count : booleanFalseCount fw_prospective_requirement_truth_table = 15 := by decide
+
+def fw_term_deduction_void_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [termPermitsDeduction, employerBenefit, unreasonable] =>
+        fw_term_deduction_void termPermitsDeduction employerBenefit unreasonable
+    | _ => false)
+theorem fw_term_deduction_void_truth_table_row_count : fw_term_deduction_void_truth_table.length = 8 := by simp [fw_term_deduction_void_truth_table, booleanAssignments_length]
+theorem fw_term_deduction_void_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_term_deduction_void_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_term_deduction_void_truth_table_true_count : booleanTrueCount fw_term_deduction_void_truth_table = 1 := by decide
+theorem fw_term_deduction_void_truth_table_false_count : booleanFalseCount fw_term_deduction_void_truth_table = 7 := by decide
+
+def fw_term_requirement_void_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [permitsContraveningRequirement, requiresContraveningSpendOrPay] =>
+        fw_term_requirement_void permitsContraveningRequirement requiresContraveningSpendOrPay
+    | _ => false)
+theorem fw_term_requirement_void_truth_table_row_count : fw_term_requirement_void_truth_table.length = 4 := by simp [fw_term_requirement_void_truth_table, booleanAssignments_length]
+theorem fw_term_requirement_void_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_term_requirement_void_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_term_requirement_void_truth_table_true_count : booleanTrueCount fw_term_requirement_void_truth_table = 3 := by decide
+theorem fw_term_requirement_void_truth_table_false_count : booleanFalseCount fw_term_requirement_void_truth_table = 1 := by decide
+
+def fw_term_minor_void_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [under18, deductionOrPayment, parentOrGuardianWrittenAgreement] =>
+        fw_term_minor_void under18 deductionOrPayment parentOrGuardianWrittenAgreement
+    | _ => false)
+theorem fw_term_minor_void_truth_table_row_count : fw_term_minor_void_truth_table.length = 8 := by simp [fw_term_minor_void_truth_table, booleanAssignments_length]
+theorem fw_term_minor_void_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_term_minor_void_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_term_minor_void_truth_table_true_count : booleanTrueCount fw_term_minor_void_truth_table = 1 := by decide
+theorem fw_term_minor_void_truth_table_false_count : booleanFalseCount fw_term_minor_void_truth_table = 7 := by decide
+
+def fw_recovery_nonmoney_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [recoveryProceeding, contraryMoneyMethod] =>
+        fw_recovery_nonmoney recoveryProceeding contraryMoneyMethod
+    | _ => false)
+theorem fw_recovery_nonmoney_truth_table_row_count : fw_recovery_nonmoney_truth_table.length = 4 := by simp [fw_recovery_nonmoney_truth_table, booleanAssignments_length]
+theorem fw_recovery_nonmoney_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem fw_recovery_nonmoney_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem fw_recovery_nonmoney_truth_table_true_count : booleanTrueCount fw_recovery_nonmoney_truth_table = 1 := by decide
+theorem fw_recovery_nonmoney_truth_table_false_count : booleanFalseCount fw_recovery_nonmoney_truth_table = 3 := by decide
+
+def fw_recovery_deduction_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [recoveryProceeding, contrarySpendPay, termUnder3263] =>
+        fw_recovery_deduction recoveryProceeding contrarySpendPay termUnder3263
+    | _ => false)
+theorem fw_recovery_deduction_truth_table_row_count : fw_recovery_deduction_truth_table.length = 8 := by simp [fw_recovery_deduction_truth_table, booleanAssignments_length]
+theorem fw_recovery_deduction_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem fw_recovery_deduction_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem fw_recovery_deduction_truth_table_true_count : booleanTrueCount fw_recovery_deduction_truth_table = 3 := by decide
+theorem fw_recovery_deduction_truth_table_false_count : booleanFalseCount fw_recovery_deduction_truth_table = 5 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

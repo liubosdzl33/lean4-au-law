@@ -1,0 +1,177 @@
+{
+  "source_key": "fair-work-act-2009",
+  "version_id": "C2026C00355",
+  "source_sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976",
+  "provision": "324",
+  "provision_key": "v3:7e492d74d148d4568388643491b19185add8d3531145c7cb02ad4b0cb4ea7ca4",
+  "provision_sha256": "cababcb0fdf9c025de08675a49bd6f5bd7bdce10cc8b564cbfac53b69b22c46b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "324": {
+      "start": 0,
+      "end": 2108,
+      "sha256": "cababcb0fdf9c025de08675a49bd6f5bd7bdce10cc8b564cbfac53b69b22c46b"
+    },
+    "324(1)": {
+      "start": 25,
+      "end": 1164,
+      "sha256": "4023c12cb2371d028994162e17f6582e991053ea3ab2f715031f8c8b30fd3065"
+    },
+    "324(1A)": {
+      "start": 1165,
+      "end": 1590,
+      "sha256": "1c972a95d01257562455be673f64e07ffe0267dd7a11d652f8d2bd48f0225bdc"
+    },
+    "324(2)": {
+      "start": 1591,
+      "end": 2006,
+      "sha256": "51ed9e894f5266868afa1c9bf3c7d8e239d0c7a029d692566be3aa71d1fc246f"
+    },
+    "324(3)": {
+      "start": 2007,
+      "end": 2108,
+      "sha256": "3dbfee7974c8332ac11dd394d8ba9e10162b1218bc39ab15649310e2c43c7124"
+    }
+  },
+  "rules": [
+    {
+      "id": "fw_deduction_written",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "writtenAuthorisation",
+        "principallyEmployeeBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenAuthorisation"
+          },
+          {
+            "var": "principallyEmployeeBenefit"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(a) requires written employee authorisation and principal employee benefit.",
+      "passage_ids": [
+        "324(1)"
+      ]
+    },
+    {
+      "id": "fw_deduction_other_route",
+      "subsection": "1",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "employeeUnderAgreement",
+        "awardOrOrder",
+        "lawOrCourt"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "employeeUnderAgreement"
+          },
+          {
+            "var": "awardOrOrder"
+          },
+          {
+            "var": "lawOrCourt"
+          }
+        ]
+      },
+      "review_note": "Other routes are employee authorisation under an enterprise agreement, a modern award or FWC order, or law or court order.",
+      "passage_ids": [
+        "324(1)"
+      ]
+    },
+    {
+      "id": "fw_deduction_variable_bar",
+      "subsection": "1A",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "employerBenefit",
+        "variableAmount",
+        "prescribedReasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "employerBenefit"
+              },
+              {
+                "var": "variableAmount"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "prescribedReasonable"
+            }
+          }
+        ]
+      },
+      "review_note": "A variable deduction benefiting the employer or related party is barred under (1)(a) unless prescribed reasonable.",
+      "passage_ids": [
+        "324(1A)"
+      ]
+    },
+    {
+      "id": "fw_deduction_single_auth",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "singleAmountSpecified"
+      ],
+      "formula": {
+        "var": "singleAmountSpecified"
+      },
+      "review_note": "A single-deduction authorisation must specify the amount.",
+      "passage_ids": [
+        "324(2)"
+      ]
+    },
+    {
+      "id": "fw_deduction_multiple_auth",
+      "subsection": "2",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "multipleSpecifiedOrVariable"
+      ],
+      "formula": {
+        "var": "multipleSpecifiedOrVariable"
+      },
+      "review_note": "An ongoing authorisation must specify whether amounts are specified or vary.",
+      "passage_ids": [
+        "324(2)"
+      ]
+    },
+    {
+      "id": "fw_deduction_variation",
+      "subsection": "3",
+      "kind": "reviewed_boolean_formula",
+      "boolean_inputs": [
+        "specifiedAmountVaried",
+        "writtenVariation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedAmountVaried"
+          },
+          {
+            "not": {
+              "var": "writtenVariation"
+            }
+          }
+        ]
+      },
+      "review_note": "A variation in a specified amount without written employee authorisation fails subsection (3).",
+      "passage_ids": [
+        "324(3)"
+      ]
+    }
+  ]
+}

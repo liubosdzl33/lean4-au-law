@@ -1,0 +1,48 @@
+{
+  "model_sha256": "1992e368202d4e3ce3fffbed88ba2415c041fe264308e79f2f58a8df1f2823a0",
+  "pins_sha256": "660ad6cdcb43808b7f31e03d3b289bfc585d08ad467ace383d504791b5c8c949",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "checks": [
+    {
+      "name": "overseas-reach",
+      "assignments": 32
+    },
+    {
+      "name": "territorial-reach",
+      "assignments": 4
+    },
+    {
+      "name": "noncommercial-authority",
+      "assignments": 8
+    },
+    {
+      "name": "crown-transactions",
+      "assignments": 32
+    },
+    {
+      "name": "crown-binding",
+      "assignments": 4
+    },
+    {
+      "name": "division-applicability",
+      "assignments": 32
+    },
+    {
+      "name": "crown-penalty-protection",
+      "assignments": 4
+    },
+    {
+      "name": "continuous-disclosure",
+      "assignments": 16
+    },
+    {
+      "name": "public-misleading",
+      "assignments": 64
+    },
+    {
+      "name": "document-and-baseline",
+      "assignments": 1056
+    }
+  ],
+  "limits": "Supplied legal findings and counterfactuals only. Finite checks do not establish legal fidelity."
+}

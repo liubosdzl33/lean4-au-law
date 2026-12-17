@@ -129,6 +129,8 @@ The [privacy protection model](docs/PRIVACY_PROTECTION.md) covers selected APP 8
 
 The [privacy transparency model](docs/PRIVACY_TRANSPARENCY.md) covers selected APP 1–2 conditions and draft comparisons.
 
+The [ASIC financial conduct model](docs/ASIC_FINANCIAL_CONDUCT.md) covers selected provisions and draft comparisons.
+
 ## Current scope
 
 The pinned-source audit currently matches **1,072 of 23,248 extracted

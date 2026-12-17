@@ -1,0 +1,26 @@
+{
+  "jurisdiction": "Commonwealth of Australia",
+  "publisher": "Federal Register of Legislation; Office of Parliamentary Counsel",
+  "checked_at": "2026-12-17",
+  "reuse": {
+    "license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.legislation.gov.au/terms-of-use",
+    "attribution_template": "Sourced from the Federal Register of Legislation at 2026-12-17. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au."
+  },
+  "sources": [
+    {
+      "key": "australian-securities-and-investments-commission-act-2001",
+      "title": "Australian Securities and Investments Commission Act 2001",
+      "series_id": "C2004A00819",
+      "version_id": "C2026C00504",
+      "version_date": "2026-12-01",
+      "status": "inForce",
+      "status_as_at": "2026-12-17",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub",
+      "sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a"
+    }
+  ],
+  "purpose": "One current in-force Commonwealth law pinned for gradual local extraction and proposal; not legal interpretation or verified Lean."
+}

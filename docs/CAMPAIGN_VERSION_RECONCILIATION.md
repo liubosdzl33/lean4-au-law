@@ -6,7 +6,7 @@ snapshot](../data/inventory_snapshots/commonwealth_frl_current_in_force_versions
 It matches series IDs and registered version IDs. A matching start date without
 a register ID remains unconfirmed.
 
-Of 28 pins, 22 match registered versions, five differ, and one matches by date
+Of 29 pins, 23 match registered versions, five differ, and one matches by date
 only. The Corporations Act 2001 compilation C2026C00553 was downloaded from the
 official register, hash-pinned, and added to the campaign. Its [segment
 plan](../reports/corporations_C2026C00553_segment_plan.json) contains 4,527
@@ -30,3 +30,8 @@ python3 tools/plan_source_segments.py \
 
 The second command needs the pinned source cache or access to the official
 source. Neither command calls a model.
+
+The [ASIC Act compilation](ASIC_FINANCIAL_CONDUCT.md) is also pinned. The
+Income Tax Assessment Act’s current metadata has no registered version ID,
+and the dated official original EPUB and PDF returned 404. Its older pin
+remains unchanged pending an obtainable current source.

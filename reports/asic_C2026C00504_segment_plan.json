@@ -1,0 +1,18 @@
+{
+  "segment_version": 1,
+  "extractor_version": 5,
+  "max_chars": 6000,
+  "scope": "Normalized extracted provision text, not unparsed source content or legal fidelity.",
+  "sources": [
+    {
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "version_id": "C2026C00504",
+      "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+      "provisions": 573,
+      "characters": 717408,
+      "split_provisions": 8,
+      "segments": 584,
+      "largest_segment_chars": 5998
+    }
+  ]
+}

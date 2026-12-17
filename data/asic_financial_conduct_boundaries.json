@@ -1,0 +1,49 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "source_url": "https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub",
+  "extractor_version": 5,
+  "sections": {
+    "12AC": {
+      "provision_key": "v3:cd398e527ee099e9ecabd7f4eb8e6e8b117bca10524eac1965501fcab126735f",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision A — Application / section 12AC Division extends to some conduct outside Australia",
+      "text_sha256": "7b933f71465456ca2704126e630aa71f924c64fee3eab8e3bf40ae6b81a30bb2",
+      "subsections": {}
+    },
+    "12AD": {
+      "provision_key": "v3:8590de6cc9baa05d3cfb3d04cb6a83e0a263538d990772898b0af723e4134f9f",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision A — Application / section 12AD Application of Division to Commonwealth and Commonwealth authorities",
+      "text_sha256": "cbfa1907befeec89893468a112d2fd10721170ba35f140594c59fa71e5d441d3",
+      "subsections": {
+        "1": "5ef5e75803b1fa2cc7a515aea0641786c27ea954d1a20e1ecfcc1e3329feebf1",
+        "3": "c4ec928401033623492979c9a074af22f472fe2728bc570beb9e35abbaf19e94",
+        "4": "3e2ab2377cc7ede6568be89231a0cff8d3491e681e875c46de3b5ac722a74b75",
+        "5": "dfdeae82880b3be237ebc348555a6ffd0408f52214a17edc6da08de89e5e550b",
+        "6": "48964c78828be1fe1a00e62da696b1e13fe63d09e0bc3570676acede7a0babd9",
+        "7": "9e34edfb16a733bbb4861264ff148d7a693a9d68cd44b173812b31abeccb4665"
+      }
+    },
+    "12DA": {
+      "provision_key": "v3:440e401fdced10b3db5a1533d4c66dab921d50b488784004a41ba3466654c92c",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DA Misleading or deceptive conduct",
+      "text_sha256": "6fa05d9a24546b57e3d342eb22b66e796c1054cda0a1ab52f5f882c002d9ed66",
+      "subsections": {
+        "1": "37dbdc5269408451e0d8a6d5119b655b45904d623d56b3e185253e43b361613f",
+        "1A": "6730b599e85dcf626f010782e3e11979d1438541f8a7462473668178262f7826",
+        "2": "36217d50ca0c4f97f94ce281816040f2446345636f47891d5ceb231a7c266e32",
+        "3": "9aac71093d25c092ace96c4cb62a3b69f7b4008a6bda992e6170234cda081424",
+        "4": "16c5a0ecca622b5a8c337d28b32eb552d1237d5324687768f3424b3de210efac"
+      }
+    },
+    "12DF": {
+      "provision_key": "v3:b9fb73ac8f108ef1c1809154954b8c68effc9b963e26e14ce9cf924c6a9176e8",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision D — Consumer protection / section 12DF Certain misleading conduct in relation to financial services",
+      "text_sha256": "1d391fb3e6c31f213a2833137fccef752845e75f7848e82e05ce882553c143dd",
+      "subsections": {
+        "1": "402a0c1049520b7a7a96c9c778b149a8d57da52b7fbed00ca3d28d5e9cfb8e07",
+        "2": "42d7d861dc07bbb13803bae34e783011df20b7388623a4482a2731df02fd17e3"
+      }
+    }
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "model_sha256": "1992e368202d4e3ce3fffbed88ba2415c041fe264308e79f2f58a8df1f2823a0",
+  "pins_sha256": "660ad6cdcb43808b7f31e03d3b289bfc585d08ad467ace383d504791b5c8c949",
+  "drafts_sha256": "be084bec561cbee6c765e0e7b610e92f97cc413af2d5ed75164092ff86c19ef9",
+  "comparisons": [
+    {
+      "clause": "12AC",
+      "assignments": 8,
+      "differences": 2,
+      "assumptions": "Assume overseas conduct and no body carrying on business in Australia without incorporation.",
+      "counterexamples": [
+        {
+          "findings": {
+            "bodyIncorporated": false,
+            "citizen": true,
+            "resident": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "bodyIncorporated": true,
+            "citizen": false,
+            "resident": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "12AD(5)",
+      "assignments": 16,
+      "differences": 14,
+      "assumptions": "The Crown-only finding excludes authorities. Other findings include the respective statutory limitations.",
+      "counterexamples": [
+        {
+          "findings": {
+            "crownOnly": false,
+            "sameAuthority": false,
+            "crownAndNoncommercial": false,
+            "noncommercialOnly": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "crownOnly": false,
+            "sameAuthority": false,
+            "crownAndNoncommercial": true,
+            "noncommercialOnly": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "crownOnly": false,
+            "sameAuthority": false,
+            "crownAndNoncommercial": true,
+            "noncommercialOnly": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "crownOnly": false,
+            "sameAuthority": true,
+            "crownAndNoncommercial": false,
+            "noncommercialOnly": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "crownOnly": false,
+            "sameAuthority": true,
+            "crownAndNoncommercial": false,
+            "noncommercialOnly": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "12DA(1)",
+      "assignments": 16,
+      "differences": 8,
+      "assumptions": "Assume trade or commerce, relation to financial services and no statutory exclusions.",
+      "counterexamples": [
+        {
+          "findings": {
+            "misleading": false,
+            "deceptive": false,
+            "likelyMislead": false,
+            "likelyDeceive": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "misleading": false,
+            "deceptive": false,
+            "likelyMislead": true,
+            "likelyDeceive": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "misleading": false,
+            "deceptive": true,
+            "likelyMislead": false,
+            "likelyDeceive": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "misleading": false,
+            "deceptive": true,
+            "likelyMislead": false,
+            "likelyDeceive": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "misleading": false,
+            "deceptive": true,
+            "likelyMislead": true,
+            "likelyDeceive": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "12DA(1A)",
+      "assignments": 32,
+      "differences": 20,
+      "assumptions": "Contravention includes conduct despite an available defence.",
+      "counterexamples": [
+        {
+          "findings": {
+            "s670A": false,
+            "s728": false,
+            "s738Y": false,
+            "s953A": false,
+            "s1022A": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "s670A": false,
+            "s728": false,
+            "s738Y": false,
+            "s953A": true,
+            "s1022A": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "s670A": false,
+            "s728": false,
+            "s738Y": true,
+            "s953A": false,
+            "s1022A": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "s670A": false,
+            "s728": false,
+            "s738Y": true,
+            "s953A": false,
+            "s1022A": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "s670A": false,
+            "s728": false,
+            "s738Y": true,
+            "s953A": true,
+            "s1022A": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "clause": "12DA(3)",
+      "assignments": 16,
+      "differences": 0,
+      "assumptions": "Each hypothetical substitutes the specified paragraph text; contraventions include available defences.",
+      "counterexamples": []
+    }
+  ],
+  "uncompared": {
+    "12AD(1)": "Candidate inputs do not identify the statutory findings precisely.",
+    "12AD(3)": "Candidate inputs do not identify the statutory findings precisely.",
+    "12AD(4)": "Draft validation failed.",
+    "12DF(1)": "Candidate inputs do not identify the statutory findings precisely."
+  },
+  "usage": {
+    "attempts": 11,
+    "missing_usage": 0,
+    "prompt_tokens": 4654,
+    "generated_tokens": 1956,
+    "elapsed_ms": 24743.88
+  },
+  "limits": "Finite supplied bindings do not establish legal fidelity. Drafts remain unreviewed."
+}

@@ -27,6 +27,10 @@ jobs:
         run: python3 tools/audit_lean_axioms.py
       - name: Reconcile campaign pins against federal inventory
         run: python3 -m tools.reconcile_formalization_inventory --check
+      - name: Check ASIC financial conduct interactions
+        run: |
+          python3 -m tools.check_asic_financial_conduct --check --verify-lean
+          python3 -m tools.compare_asic_financial_conduct --check --verify-lean
       - name: Check privacy transparency and anonymity interactions
         run: |
           python3 -m tools.check_privacy_transparency --check --verify-lean
@@ -167,6 +171,9 @@ jobs:
       - name: Verify pinned privacy access sources on manual runs
         if: github.event_name == 'workflow_dispatch'
         run: |
+          python3 tools/verify_asic_financial_conduct_source.py
+          python3 tools/draft_asic_financial_conduct.py --check
+          python3 tools/plan_source_segments.py --manifest data/campaign_manifests/australian-securities-and-investments-commission-act-2001-C2026C00504.json --check-plan reports/asic_C2026C00504_segment_plan.json
           python3 tools/plan_source_segments.py --manifest data/campaign_manifests/corporations-act-2001-C2026C00553.json --check-plan reports/corporations_C2026C00553_segment_plan.json
           python3 tools/plan_source_segments.py --manifest data/campaign_manifests/corporations-act-2001-C2026C00553.json --source-key corporations-act-2001 --drafts reports/corporations_C2026C00553_first_draft.jsonl --check-drafts --check-lean
           python3 tools/verify_privacy_transparency_source.py

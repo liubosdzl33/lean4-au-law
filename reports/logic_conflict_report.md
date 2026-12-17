@@ -3983,3 +3983,12 @@ including policy-content and automated-decision triggers. The
 in 1.4, 1.9 and 2.2 under the recorded bindings. Clauses 1.5 and 1.6 lack
 sufficiently precise candidate inputs, and 1.8 failed validation. These
 differences concern draft encodings and do not establish a conflict in the Act.
+
+## ASIC financial conduct
+
+The [ASIC Act model](../docs/ASIC_FINANCIAL_CONDUCT.md) adds ten check groups
+for territorial reach, Crown treatment and misleading conduct. The
+[local draft comparisons](asic_financial_conduct_comparisons.json) find
+differences in four of five comparable drafts. Three drafts lack precise
+comparable inputs and one failed validation. These discrepancies concern
+candidate encodings and do not establish a conflict in the Act.

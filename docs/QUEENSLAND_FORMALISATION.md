@@ -617,3 +617,24 @@ and 44.33 seconds of model-call time, including retries. Sections 363 and
 365A differ on some assignments. The comparison assumes the stated
 ownership, document, notice and defence findings. Section 365B's comparison
 excludes cases with only unacceptable offers.
+
+
+## Ending rooming accommodation agreements
+
+[RoomingTermination.lean](../LeanAuLaw/Queensland/RoomingTermination.lean)
+models selected rules in sections 366–371E. It distinguishes the ending
+routes, the remedy and failure notices, serious breach, premises events,
+and sale, redevelopment, repairs, change of use and student notices.
+The model takes reasonable beliefs, statutory definitions and calendar-month
+comparisons as supplied findings. Cross-referenced procedures and other
+legislation require separate assessment.
+
+Run `python3 tools/draft_queensland.py --source tenancies --rooming-ending`
+to generate local drafts. Add `--check` to validate the stored records.
+Run `python3 -m tools.compare_queensland_rooming_ending --check --verify-lean`
+to reproduce the [restricted comparisons](../reports/qld_rooming_ending_comparisons.json).
+
+Qwen3 8B recorded 26 attempts, 23,997 prompt tokens, 7,163 generated tokens
+and 101.15 seconds of model-call time. Six draft encodings differ on at
+least one assignment under the documented assumptions. These are draft
+differences, not findings of conflicting legislation.

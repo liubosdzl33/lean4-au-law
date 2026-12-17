@@ -1,0 +1,379 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "4dee1f55d9a5a7bc263784bea957a21e5b2cdd3a4b27f6e48f70b4aab921f39d",
+  "lean_sha256": "6222118d893a2ca5360de16fc1074f7a4804992fe52e86264aa353a52f222bc4",
+  "usage": {
+    "attempts": 26,
+    "missing_usage": 0,
+    "prompt_tokens": 23997,
+    "generated_tokens": 7163,
+    "model_elapsed_ms": 101149.64
+  },
+  "comparisons": [
+    {
+      "section": "366",
+      "status": "unreviewed",
+      "assumptions": "The notice, if given, is valid under this Part. Compare only section 366(b).",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "367",
+      "status": "unreviewed",
+      "assumptions": "A person purports to terminate. Authorisation is supplied independently of notice or correction.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice_given": false,
+            "breach_corrected": true,
+            "termination_authorised": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_given": true,
+            "breach_corrected": false,
+            "termination_authorised": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice_given": true,
+            "breach_corrected": true,
+            "termination_authorised": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "368",
+      "status": "unreviewed",
+      "assumptions": "Read duration as at least 28 days when rent was due. Nonpayment and both reasonable beliefs are established.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "369",
+      "status": "unreviewed",
+      "assumptions": "The section 368 notice is valid. No repeated breach is relied on. Compare the power to give notice, with form and timing satisfied.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "370",
+      "status": "unreviewed",
+      "assumptions": "Conduct is by the resident or guest where required. Interference is significant and within the statutory scope. No damage is relied on. Notice is written, signed and states reasons.",
+      "assignments": 32,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "findings": {
+            "illegal_purpose_used": false,
+            "intentional_or_reckless_act": false,
+            "endangered_person": false,
+            "interfered_peace_comfort_privacy": false,
+            "reasonableness_of_provider_belief": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "illegal_purpose_used": false,
+            "intentional_or_reckless_act": false,
+            "endangered_person": false,
+            "interfered_peace_comfort_privacy": true,
+            "reasonableness_of_provider_belief": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "illegal_purpose_used": false,
+            "intentional_or_reckless_act": false,
+            "endangered_person": true,
+            "interfered_peace_comfort_privacy": false,
+            "reasonableness_of_provider_belief": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "illegal_purpose_used": false,
+            "intentional_or_reckless_act": false,
+            "endangered_person": true,
+            "interfered_peace_comfort_privacy": true,
+            "reasonableness_of_provider_belief": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "illegal_purpose_used": false,
+            "intentional_or_reckless_act": true,
+            "endangered_person": false,
+            "interfered_peace_comfort_privacy": false,
+            "reasonableness_of_provider_belief": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "illegal_purpose_used": true,
+            "intentional_or_reckless_act": true,
+            "endangered_person": true,
+            "interfered_peace_comfort_privacy": true,
+            "reasonableness_of_provider_belief": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "371",
+      "status": "unreviewed",
+      "assumptions": "Destruction or unfitness is not due to provider breach. Only subsection (1)(a) is considered and the leave day is timely.",
+      "assignments": 128,
+      "differences": 32,
+      "counterexamples": [
+        {
+          "findings": {
+            "premises_destroyed": false,
+            "premises_unfit": false,
+            "notice_within_1_month": true,
+            "notice_in_approved_form": true,
+            "notice_states_reason": true,
+            "notice_states_leave_day": true,
+            "notice_signed_by_provider": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "premises_destroyed": true,
+            "premises_unfit": true,
+            "notice_within_1_month": false,
+            "notice_in_approved_form": false,
+            "notice_states_reason": false,
+            "notice_states_leave_day": false,
+            "notice_signed_by_provider": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "premises_destroyed": true,
+            "premises_unfit": true,
+            "notice_within_1_month": false,
+            "notice_in_approved_form": false,
+            "notice_states_reason": false,
+            "notice_states_leave_day": false,
+            "notice_signed_by_provider": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "premises_destroyed": true,
+            "premises_unfit": true,
+            "notice_within_1_month": false,
+            "notice_in_approved_form": false,
+            "notice_states_reason": false,
+            "notice_states_leave_day": true,
+            "notice_signed_by_provider": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "premises_destroyed": true,
+            "premises_unfit": true,
+            "notice_within_1_month": false,
+            "notice_in_approved_form": false,
+            "notice_states_reason": false,
+            "notice_states_leave_day": true,
+            "notice_signed_by_provider": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "premises_destroyed": true,
+            "premises_unfit": true,
+            "notice_within_1_month": false,
+            "notice_in_approved_form": false,
+            "notice_states_reason": true,
+            "notice_states_leave_day": false,
+            "notice_signed_by_provider": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "premises_destroyed": true,
+            "premises_unfit": true,
+            "notice_within_1_month": false,
+            "notice_in_approved_form": false,
+            "notice_states_reason": true,
+            "notice_states_leave_day": false,
+            "notice_signed_by_provider": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "premises_destroyed": true,
+            "premises_unfit": true,
+            "notice_within_1_month": false,
+            "notice_in_approved_form": false,
+            "notice_states_reason": true,
+            "notice_states_leave_day": true,
+            "notice_signed_by_provider": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "371A",
+      "status": "unreviewed",
+      "assumptions": "Preparations are for sale. The form and minimum timing requirements are satisfied and there is no fixed term.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "preparations_require_vacant": false,
+            "contract_to_sell_with_vacant": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "preparations_require_vacant": true,
+            "contract_to_sell_with_vacant": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "371B",
+      "status": "unreviewed",
+      "assumptions": "Vacancy is required for the planned work. The two-month minimum is met and there is no fixed term.",
+      "assignments": 64,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "371C",
+      "status": "unreviewed",
+      "assumptions": "Work is significant. Each impossibility means it cannot be carried out effectively, efficiently or safely while occupied. Form and timing are satisfied, with no fixed term.",
+      "assignments": 16,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "findings": {
+            "repairs_required": false,
+            "renovations_intended": false,
+            "repairs_not_possible": true,
+            "renovations_not_possible": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "repairs_required": false,
+            "renovations_intended": true,
+            "repairs_not_possible": false,
+            "renovations_not_possible": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "repairs_required": true,
+            "renovations_intended": false,
+            "repairs_not_possible": true,
+            "renovations_not_possible": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "repairs_required": true,
+            "renovations_intended": true,
+            "repairs_not_possible": false,
+            "renovations_not_possible": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ]
+    },
+    {
+      "section": "371D",
+      "status": "unreviewed",
+      "assumptions": "The provider requires the indicated use or proposes the indicated change. Form and timing are satisfied, with no fixed term.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "use_for_holiday_accommodation": false,
+            "use_for_non_residential": true,
+            "proposed_change_making_non_residential": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "use_for_holiday_accommodation": true,
+            "use_for_non_residential": false,
+            "proposed_change_making_non_residential": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "371E",
+      "status": "unreviewed",
+      "assumptions": "The premises and entitlement satisfy subsection (1). Student status is measured before cessation, and entitlement ends only on cessation of that status. Form and timing are satisfied.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    }
+  ]
+}

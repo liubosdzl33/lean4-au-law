@@ -3740,3 +3740,20 @@ checks selected rules in sections 363–365D. The
 [restricted comparisons](qld_left_property_comparisons.json) identify differences
 in sections 363 and 365A. They use supplied beliefs and legal findings.
 The differences concern draft encodings and do not establish statutory conflicts.
+
+
+## Queensland rooming termination
+
+The [rooming termination model](../LeanAuLaw/Queensland/RoomingTermination.lean)
+checks selected rules in sections 366–371E. Lean proves timing boundaries,
+mandatory form and belief gates, and that a provider notice alone does not
+end an agreement under section 366(b).
+
+The [restricted draft comparisons](qld_rooming_ending_comparisons.json)
+found differences in sections 367, 370, 371, 371A, 371C and 371D on 49 of
+288 assignments. Examples include treating alternative sale grounds as
+joint requirements and allowing a notice for a premises event without
+establishing the event. The comparisons use supplied findings and the
+assumptions recorded per section. These differences concern model drafts
+and do not establish a conflict in the Act. Cross-referenced procedures
+and calendar calculations remain outside this model.

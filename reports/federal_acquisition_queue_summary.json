@@ -1,0 +1,586 @@
+{
+  "schema_version": 1,
+  "inputs": {
+    "data/inventory_snapshots/commonwealth_frl_act_in_force_2026-12-14.json": "82be3199f125af047dc5d002d152ae78ecb331ed6f64de943f4398235fabb343",
+    "data/inventory_snapshots/commonwealth_frl_administrativearrangementsorder_in_force_2026-12-14.json": "76ed33387eed4eadf11accaaedd30f43233031d19d982cd41ad7bf5aad7c71e1",
+    "data/inventory_snapshots/commonwealth_frl_constitution_in_force_2026-12-14.json": "f2516bbc4709c3e42f1c1dfbcb8568099d4bdacc5070c31d3cdc4464d9ece91b",
+    "data/inventory_snapshots/commonwealth_frl_continuedlaw_in_force_2026-12-14.json": "a77d0199f5ac1321ff77079e1f440d2307af5ea58790389b64a4cacd55a02f1c",
+    "data/inventory_snapshots/commonwealth_frl_gazette_in_force_500_overlap50_adjustedstride_verify_2026-12-14.json": "ee700450f3f8a7f8ab26199210585627aba662ef72bdb9f8bc35c9832e3fcf63",
+    "data/inventory_snapshots/commonwealth_frl_legislativeinstrument_in_force_500_verify_2026-12-14.json": "07d1fcde4a79401fa070944fd47072ad68e83b380bd52ae8e4e405efec80a0fb",
+    "data/inventory_snapshots/commonwealth_frl_notifiableinstrument_in_force_500_overlap50_adjustedstride_verify_2026-12-14.json": "0e9ad4cc3c232914964dc930f0994828fdb3ff7ee2382c8e7599060364732e7a",
+    "data/inventory_snapshots/commonwealth_frl_prerogativeinstrument_in_force_2026-12-14.json": "f395f5d75453d9825edfed7c2a07f5b4b4e7efb6735d3d7eabe9a268a23d1cb5",
+    "reports/inventory_reconciliation.json": "b430a0f16a4f6d757962d47c674a40041b84d9ad1ab3421ff5e3d4c6fe136c6b",
+    "data/inventory_snapshots/commonwealth_frl_legislativeinstrument_in_force_500_2026-12-14.json": "1dc8a8f93743fcc61cf7ea0e97b699f198e5a2664fdc0fcb93cd995ba883f10c",
+    "reports/inventory_reconciliation_gazette.json": "f643ffe01cfbe85ff042cb7aabc0af216f62fa7a4c6f1b5fd7430bc712099216",
+    "data/inventory_snapshots/commonwealth_frl_gazette_in_force_500_overlap50_adjustedstride_2026-12-14.json": "aa58dcc582fb2213654a9c152760b3d0ae1d2b2aa8c92de2ea5d430746c87189",
+    "reports/inventory_reconciliation_notifiableinstrument.json": "7f75b9c17ea0676a150db2725acddd79929c67d87b76ec83d84bc52188a533bd",
+    "data/inventory_snapshots/commonwealth_frl_notifiableinstrument_in_force_500_overlap50_adjustedstride_2026-12-14.json": "d81a04bdabb9f7c503e3197760a1c5d708db1fb99da3a674e30a6392f9db5a28",
+    "data/inventory_snapshots/commonwealth_frl_current_in_force_versions_2026-12-17.json": "ba8fd1dc598488154b2e4feb5fbf17487b592284aaa4a1295d849c3e1ec2516c",
+    "data/manifest_reviewed_rules.json": "52a520615404f19702490d05c8b249c9eacbe0aeb6137738745a2c9e785a8850",
+    "data/campaign_manifests/australian-securities-and-investments-commission-act-2001-C2026C00504.json": "7a4dd6e220350347b60231da653ed0bbdf0a8b5fe74f4784c5eccb3c963ed5ff",
+    "data/campaign_manifests/banking-act-1959-C2026C00104.json": "2b1ec1ac88baabd2329a7eefb9867538400fdf3e6d85995a70e51e1c8be3938f",
+    "data/campaign_manifests/commonwealth-and-biosecurity.json": "a472d01e493ee49e01d7b6a826aea0d737b1a6aeefea9b33578492ca0988bdbf",
+    "data/campaign_manifests/commonwealth-electoral-act-1918-C2026C00260.json": "6caf5128987ab431713ef50dd6862e99be71ffe5aaef20ed5afced864f88e98b",
+    "data/campaign_manifests/commonwealth-of-australia-constitution-act-C2013Q00005.json": "09efc460a002e38b167a6ec2167fb99e90bf558f3e335c683a7fad121f95735d",
+    "data/campaign_manifests/competition-and-consumer-regulations-2010-F2026C01330.json": "8b2960422f191f3c4ba9a83a43b157681c66b095eaecc1f05caf8d593a25ec19",
+    "data/campaign_manifests/corporations-act-2001-C2026C00553.json": "b3d27b04b435f4a2a71e069b411cc766f4fd89600dd7bb39c0347cc099cdeb67",
+    "data/campaign_manifests/crimes-act-1914-c2026c00528.json": "eed82da596a2856e96d85dc8568c4afdcbb432ee4602ce75be216a0edf67d63d",
+    "data/campaign_manifests/criminal-code-act-1995-C2026C00550.json": "385a9d727dd9c5aedf6176db8912b0d2653e8b8d33121ae35d67a21ec56bffa3",
+    "data/campaign_manifests/criminal-code-act-1995-c2026c00538.json": "e093fec41025822714081ee34b0714422589321da9557c7f4415292f6e75c6d4",
+    "data/campaign_manifests/defence-act-1903-C2026C00436.json": "4dde5d00283eec99057e50d234c524794200ef387e0e41ba7f3d512e8bbed395",
+    "data/campaign_manifests/evidence-act-1995-C2025C00340.json": "e068a9e2ec821258ab97be3f0c2fbc3466f31aa28cc56b57f229d1ba72f474b4",
+    "data/campaign_manifests/family-law-act-1975-C2025C00341.json": "63473497524e63f6f91377d670b7c109376fbeec63b462122f86c79728a7d079",
+    "data/campaign_manifests/judiciary-act-1903-C2024C00864.json": "a3e3eac86c00f082925c4a3accf8e90b4fd2469c84b1308ada9f59af0bdb22cd",
+    "data/campaign_manifests/national-health-act-1953-C2026C00540.json": "c8a70d9990f65a606d1b5006cfaef72bf8087098fe8859cf3089eca345e935df",
+    "data/campaign_manifests/privacy-act-1988-C2026C00555.json": "1657b7db6ff2efedefc03656d675e6f76f52e52cf49cf0b18f46fd02cabdb293",
+    "data/campaign_manifests/social-security-act-1991-C2026C00519.json": "f27af53503a9d9b379d94da5c5619c7e6c69f3cbbd4478d7841dfa844938eae7",
+    "data/campaign_manifests/taxation-administration-act-1953-C2026C00516.json": "74700d2f1b5e0aba9ffcde1234847965571990a3991fb864ec16efcc92abfd51",
+    "data/reviewed_rules.json": "bc9c52b808c3ac86453259a4bf3637910a2a89c36080f2aef106b92675732307"
+  },
+  "version_validation": {
+    "records": 51724,
+    "distinct_titles": 51724,
+    "pages": 115,
+    "raw_rows": 57424,
+    "overlap_repeats": 5700,
+    "without_register_id": 269,
+    "not_latest": 269
+  },
+  "title_snapshot_date": "2026-12-14",
+  "version_snapshot_date": "2026-12-17",
+  "rows": 51751,
+  "stage_counts": {
+    "current_version_missing": 27,
+    "has_reviewed_rules": 15,
+    "pinned_needs_review": 7,
+    "registered_version_missing": 269,
+    "source_pin_missing": 51379,
+    "title_metadata_missing": 54
+  },
+  "collection_stage_counts": {
+    "Act": {
+      "has_reviewed_rules": 12,
+      "pinned_needs_review": 7,
+      "registered_version_missing": 141,
+      "source_pin_missing": 4639
+    },
+    "AdministrativeArrangementsOrder": {
+      "source_pin_missing": 1
+    },
+    "Constitution": {
+      "has_reviewed_rules": 1
+    },
+    "ContinuedLaw": {
+      "source_pin_missing": 213
+    },
+    "Gazette": {
+      "registered_version_missing": 1,
+      "source_pin_missing": 18760
+    },
+    "LegislativeInstrument": {
+      "current_version_missing": 4,
+      "has_reviewed_rules": 2,
+      "registered_version_missing": 122,
+      "source_pin_missing": 24032
+    },
+    "NotifiableInstrument": {
+      "current_version_missing": 23,
+      "registered_version_missing": 5,
+      "source_pin_missing": 3577
+    },
+    "PrerogativeInstrument": {
+      "source_pin_missing": 157
+    },
+    "unknown_or_conflicting": {
+      "title_metadata_missing": 54
+    }
+  },
+  "principal_act_stage_counts": {
+    "has_reviewed_rules": 12,
+    "pinned_needs_review": 7,
+    "registered_version_missing": 17,
+    "source_pin_missing": 1228
+  },
+  "first_queue_rows": [
+    {
+      "title_id": "C1903A00020",
+      "titles": [
+        "Defence Act 1903"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "pinned_needs_review",
+      "next_action": "Verify cached text and queue provisions for review.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00436",
+          "start": "2026-09-29T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "defence-act-1903",
+          "version_id": "C2026C00436",
+          "sha256": "52c5ffab4d14a0c2263a5704a77569437188fa72066458e785dcd25cc63698b5"
+        }
+      ],
+      "reviewed_rule_count": 0
+    },
+    {
+      "title_id": "C1914A00012",
+      "titles": [
+        "Crimes Act 1914"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "pinned_needs_review",
+      "next_action": "Verify cached text and queue provisions for review.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00528",
+          "start": "2026-12-06T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "crimes-act-1914",
+          "version_id": "C2026C00528",
+          "sha256": "c3e85f7f296f87e940164608304d11b6b63ed70df7d4488c2cd91ccdffbf1633"
+        }
+      ],
+      "reviewed_rule_count": 0
+    },
+    {
+      "title_id": "C1918A00027",
+      "titles": [
+        "Commonwealth Electoral Act 1918"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "pinned_needs_review",
+      "next_action": "Verify cached text and queue provisions for review.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00260",
+          "start": "2026-07-01T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "commonwealth-electoral-act-1918",
+          "version_id": "C2026C00260",
+          "sha256": "df9b4584944f3f8a5ed6e98af77fe9252256b84209c15a5495aa3eb0568c8cfb"
+        }
+      ],
+      "reviewed_rule_count": 0
+    },
+    {
+      "title_id": "C1953A00095",
+      "titles": [
+        "National Health Act 1953"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "pinned_needs_review",
+      "next_action": "Verify cached text and queue provisions for review.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00540",
+          "start": "2026-12-03T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "national-health-act-1953",
+          "version_id": "C2026C00540",
+          "sha256": "9912cce972aaa09bc52205d2697da499eb31ced677d1203b2e40344bcd6c1bc4"
+        }
+      ],
+      "reviewed_rule_count": 0
+    },
+    {
+      "title_id": "C2004A00818",
+      "titles": [
+        "Corporations Act 2001"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "pinned_needs_review",
+      "next_action": "Verify cached text and queue provisions for review.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00553",
+          "start": "2026-12-04T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "corporations-act-2001",
+          "version_id": "C2026C00553",
+          "sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942"
+        }
+      ],
+      "reviewed_rule_count": 0
+    },
+    {
+      "title_id": "C2004A00819",
+      "titles": [
+        "Australian Securities and Investments Commission Act 2001"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "pinned_needs_review",
+      "next_action": "Verify cached text and queue provisions for review.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00504",
+          "start": "2026-12-01T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "australian-securities-and-investments-commission-act-2001",
+          "version_id": "C2026C00504",
+          "sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a"
+        }
+      ],
+      "reviewed_rule_count": 0
+    },
+    {
+      "title_id": "C2015A00061",
+      "titles": [
+        "Biosecurity Act 2015"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "pinned_needs_review",
+      "next_action": "Verify cached text and queue provisions for review.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00403",
+          "start": "2026-09-16T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "biosecurity-act-2015",
+          "version_id": "C2026C00403",
+          "sha256": "0ee036a04e471d50f327e0e61f9b645ae79089234a88edec17ca72310db35f0d"
+        }
+      ],
+      "reviewed_rule_count": 0
+    },
+    {
+      "title_id": "C1901A00002",
+      "titles": [
+        "Acts Interpretation Act 1901"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "has_reviewed_rules",
+      "next_action": "Audit remaining provisions and review gaps for this version.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00117",
+          "start": "2026-03-28T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "acts-interpretation-act-1901",
+          "version_id": "C2026C00117",
+          "sha256": "0a539017208dede8d9607aba17e53c20ea1a80f087ba83800ee3086d82499f9d"
+        }
+      ],
+      "reviewed_rule_count": 86
+    },
+    {
+      "title_id": "C1903A00006",
+      "titles": [
+        "Judiciary Act 1903"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "has_reviewed_rules",
+      "next_action": "Audit remaining provisions and review gaps for this version.",
+      "current_versions": [
+        {
+          "register_id": "C2024C00864",
+          "start": "2024-12-11T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "judiciary-act-1903",
+          "version_id": "C2024C00864",
+          "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+        }
+      ],
+      "reviewed_rule_count": 9
+    },
+    {
+      "title_id": "C1953A00001",
+      "titles": [
+        "Taxation Administration Act 1953"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "has_reviewed_rules",
+      "next_action": "Audit remaining provisions and review gaps for this version.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00516",
+          "start": "2026-11-27T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "taxation-administration-act-1953",
+          "version_id": "C2026C00516",
+          "sha256": "968f77e3d54c0cda6fe2395a0dc97237612cd203b9e6be67425c9eee13267dcb"
+        }
+      ],
+      "reviewed_rule_count": 78
+    },
+    {
+      "title_id": "C1958A00062",
+      "titles": [
+        "Migration Act 1958"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "has_reviewed_rules",
+      "next_action": "Audit remaining provisions and review gaps for this version.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00522",
+          "start": "2026-11-27T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "migration-act-1958",
+          "version_id": "C2026C00522",
+          "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+        }
+      ],
+      "reviewed_rule_count": 389
+    },
+    {
+      "title_id": "C1959A00006",
+      "titles": [
+        "Banking Act 1959"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "has_reviewed_rules",
+      "next_action": "Audit remaining provisions and review gaps for this version.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00104",
+          "start": "2026-03-31T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "banking-act-1959",
+          "version_id": "C2026C00104",
+          "sha256": "fdf145ed2eaba8b555db1088740595d63f814cd077ab28103166c0f73a24338b"
+        }
+      ],
+      "reviewed_rule_count": 98
+    },
+    {
+      "title_id": "C2004A00075",
+      "titles": [
+        "Governor-General Act 1974"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "has_reviewed_rules",
+      "next_action": "Audit remaining provisions and review gaps for this version.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00257",
+          "start": "2026-07-01T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "governor-general-act-1974",
+          "version_id": "C2026C00257",
+          "sha256": "c57a29d5eae63b671ec45363e8917fac217057e5696d015d765128719ee2351f"
+        }
+      ],
+      "reviewed_rule_count": 7
+    },
+    {
+      "title_id": "C2004A00109",
+      "titles": [
+        "Competition and Consumer Act 2010"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "has_reviewed_rules",
+      "next_action": "Audit remaining provisions and review gaps for this version.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00486",
+          "start": "2026-10-27T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "competition-consumer-act-2010",
+          "version_id": "C2026C00486",
+          "sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68"
+        }
+      ],
+      "reviewed_rule_count": 473
+    },
+    {
+      "title_id": "C2004A00275",
+      "titles": [
+        "Family Law Act 1975"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "has_reviewed_rules",
+      "next_action": "Audit remaining provisions and review gaps for this version.",
+      "current_versions": [
+        {
+          "register_id": "C2025C00341",
+          "start": "2025-06-10T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "family-law-act-1975",
+          "version_id": "C2025C00341",
+          "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+        }
+      ],
+      "reviewed_rule_count": 147
+    },
+    {
+      "title_id": "C2004A04121",
+      "titles": [
+        "Social Security Act 1991"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "has_reviewed_rules",
+      "next_action": "Audit remaining provisions and review gaps for this version.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00519",
+          "start": "2026-11-27T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "social-security-act-1991",
+          "version_id": "C2026C00519",
+          "sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415"
+        }
+      ],
+      "reviewed_rule_count": 253
+    },
+    {
+      "title_id": "C2004A04858",
+      "titles": [
+        "Evidence Act 1995"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "has_reviewed_rules",
+      "next_action": "Audit remaining provisions and review gaps for this version.",
+      "current_versions": [
+        {
+          "register_id": "C2025C00340",
+          "start": "2025-06-10T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "evidence-act-1995",
+          "version_id": "C2025C00340",
+          "sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313"
+        }
+      ],
+      "reviewed_rule_count": 248
+    },
+    {
+      "title_id": "C2009A00028",
+      "titles": [
+        "Fair Work Act 2009"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "has_reviewed_rules",
+      "next_action": "Audit remaining provisions and review gaps for this version.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00355",
+          "start": "2026-07-07T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "fair-work-act-2009",
+          "version_id": "C2026C00355",
+          "sha256": "dfbea101a1e86ef7a70fe192219f9302da1301fce21f075cf1e7e774c6d02976"
+        }
+      ],
+      "reviewed_rule_count": 810
+    },
+    {
+      "title_id": "C2013A00020",
+      "titles": [
+        "National Disability Insurance Scheme Act 2013"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "has_reviewed_rules",
+      "next_action": "Audit remaining provisions and review gaps for this version.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00517",
+          "start": "2026-12-01T00:00:00"
+        }
+      ],
+      "matching_pins": [
+        {
+          "key": "national-disability-insurance-scheme-act-2013",
+          "version_id": "C2026C00517",
+          "sha256": "e041a25c38a38a4009c3203ca5e5ced83316dfc538dc7f5ba3133bb479076def"
+        }
+      ],
+      "reviewed_rule_count": 516
+    },
+    {
+      "title_id": "C1901A00006",
+      "titles": [
+        "Customs Act 1901"
+      ],
+      "collection": "Act",
+      "principal": true,
+      "stage": "source_pin_missing",
+      "next_action": "Retrieve the official text, check reuse terms and pin its hash.",
+      "current_versions": [
+        {
+          "register_id": "C2026C00484",
+          "start": "2026-10-27T00:00:00"
+        }
+      ],
+      "matching_pins": [],
+      "reviewed_rule_count": 0
+    }
+  ],
+  "limits": [
+    "Title and version snapshots were captured on different dates. Missing joins may reflect changes between captures.",
+    "A reviewed rule is partial coverage only. A pin is not proof of downloaded text or legal fidelity.",
+    "Includes non-principal titles and Gazette entries. Local, state and territory laws require separate inventories.",
+    "Duplicate or conflicting metadata and unregistered versions require investigation before drafting."
+  ]
+}

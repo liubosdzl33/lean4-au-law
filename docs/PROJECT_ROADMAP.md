@@ -167,3 +167,8 @@ representations enter deterministic Lean generation. A checked theorem proves
 a property of the encoded model; separate fidelity review connects that model
 to the cited law. No automatic process should mark a statute verified solely
 because a local model proposed a rule or Lean compiled it.
+
+The [Commonwealth acquisition queue](FEDERAL_ACQUISITION_QUEUE.md) joins
+dated title and version snapshots to exact source pins and reviewed-rule
+records. Its optional JSON Lines export provides a next action per title.
+The [Judiciary Act 39B pilot](JUDICIARY_39B.md) advances one pinned source.

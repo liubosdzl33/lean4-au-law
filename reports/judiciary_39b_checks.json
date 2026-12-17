@@ -1,0 +1,47 @@
+{
+  "model_sha256": "1744e0c64d482a1b93d8fe6061621d17feba26f6b3e3e0cec6f1c9de76b2da44",
+  "spec_sha256": "d4a72dd8f1cac7400a1c4b329898bb53b0f13a1b860a8ee69599a61d064067e3",
+  "scope": "Selected section 39B routes only. Legal classifications and forum findings are supplied.",
+  "checks": [
+    {
+      "scenario": "officer",
+      "assignments": 8
+    },
+    {
+      "scenario": "other",
+      "assignments": 16
+    },
+    {
+      "scenario": "prosecution",
+      "assignments": 8
+    },
+    {
+      "scenario": "prior",
+      "assignments": 4
+    },
+    {
+      "scenario": "pending",
+      "assignments": 8
+    },
+    {
+      "scenario": "civil",
+      "assignments": 4
+    },
+    {
+      "scenario": "stay",
+      "assignments": 16
+    },
+    {
+      "scenario": "routes",
+      "assignments": 32
+    },
+    {
+      "scenario": "civil-forum",
+      "assignments": 6
+    },
+    {
+      "scenario": "other-law-override",
+      "assignments": 4
+    }
+  ]
+}

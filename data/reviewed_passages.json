@@ -37819,6 +37819,105 @@
           "2.12A(3)"
         ]
       }
+    },
+    {
+      "manifest": "data/manifest_reviewed_rules.json",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "extractor_version": 5,
+      "provisions": {
+        "39B": {
+          "provision_key": "v3:bde7f291fb65c6d04714a8f4c0f4ff7900198d673f57f465405199c614b0f553",
+          "text_sha256": "fc56e586bbeca8a7e0226542399b173ed013642c806410cce57ddb4484f7c556",
+          "passages": {
+            "39B": {
+              "start": 0,
+              "end": 7310,
+              "sha256": "fc56e586bbeca8a7e0226542399b173ed013642c806410cce57ddb4484f7c556"
+            },
+            "39B(1)": {
+              "start": 87,
+              "end": 366,
+              "sha256": "e4a2e6cbee9a2f1d6937345fdb2cca0f6a553425c420e0fbaed1f761acbc25f3"
+            },
+            "39B(1A)": {
+              "start": 367,
+              "end": 998,
+              "sha256": "03127df7b57deab1c3a12b58565030ecec3a1cb02c672fdd60d4f93c8a69a612"
+            },
+            "39B(1B)": {
+              "start": 999,
+              "end": 1675,
+              "sha256": "8e9318fd1288ca1c8380f0b675cdcf99f0117cdd69326aa99d2696abb25d8c2a"
+            },
+            "39B(1C)": {
+              "start": 1676,
+              "end": 2488,
+              "sha256": "feb6182417b4464b034e6bac423a86c7803207ce247d32c1a828fe18d4a4ef1a"
+            },
+            "39B(1D)": {
+              "start": 2489,
+              "end": 2839,
+              "sha256": "6a1925f830605304c9925ce820b7bf1138159bd2fb280780e044370ea195da72"
+            },
+            "39B(1E)": {
+              "start": 2840,
+              "end": 3304,
+              "sha256": "94c038e3db3d4fb7a37dba86454506c10619b09e9346fb7c5eb2c2272d03e120"
+            },
+            "39B(1EA)": {
+              "start": 3305,
+              "end": 4464,
+              "sha256": "0b912925c49117e95217f9bf9ba01cce4b3a3c9192c6036f619927e93ce12f93"
+            },
+            "39B(1F)": {
+              "start": 4465,
+              "end": 5082,
+              "sha256": "547e9175c71a5caab24886155b1714592edbc0d8b42016c0362658af872f4aa7"
+            },
+            "39B(2)": {
+              "start": 5083,
+              "end": 5313,
+              "sha256": "2dd627825a98e44fdaf0a62e1d1324ff1b423751d0550ed494ed32fb49893d9d"
+            },
+            "39B(3)": {
+              "start": 5314,
+              "end": 7310,
+              "sha256": "7d7bced99c66ac1e665052aa8a64cbf6bcb8818fd6d83e1b94eaba6876b5483f"
+            }
+          }
+        }
+      },
+      "rule_passages": {
+        "judiciary_39b_officer_writ": [
+          "39B(1)"
+        ],
+        "judiciary_39b_other_matter": [
+          "39B(1A)"
+        ],
+        "judiciary_39b_prosecution_exclusion": [
+          "39B(1B)"
+        ],
+        "judiciary_39b_pending_prosecution": [
+          "39B(1C)"
+        ],
+        "judiciary_39b_prior_application": [
+          "39B(1D)"
+        ],
+        "judiciary_39b_stay": [
+          "39B(1E)"
+        ],
+        "judiciary_39b_civil_exclusion": [
+          "39B(1EA)"
+        ],
+        "judiciary_39b_overrides": [
+          "39B(1F)"
+        ],
+        "judiciary_39b_officer_exclusion": [
+          "39B(2)"
+        ]
+      }
     }
   ]
 }

@@ -1,15 +1,15 @@
 {
-  "created_at_utc": "2026-12-17T22:21:09.580107+00:00",
-  "manifest_sha256": "0855d4dd468b4eefd3cf049b64407351b9c9c7ef1d5c778934b96342d9904edb",
-  "ledger_sha256": "cffe702ac0f3d2e5afc83d39fb43bd79207904ebee7ff250a9314aacc69c2fe8",
+  "created_at_utc": "2026-12-17T22:29:29.341425+00:00",
+  "manifest_sha256": "52a520615404f19702490d05c8b249c9eacbe0aeb6137738745a2c9e785a8850",
+  "ledger_sha256": "bc9c52b808c3ac86453259a4bf3637910a2a89c36080f2aef106b92675732307",
   "extractor_version": 5,
-  "source_count": 21,
+  "source_count": 22,
   "summary": {
-    "extracted_headings": 23783,
-    "headings_with_matching_rules": 1313,
-    "headings_without_matching_rules": 22470,
-    "reviewed_rules": 4807,
-    "matched_rules": 4807,
+    "extracted_headings": 23935,
+    "headings_with_matching_rules": 1314,
+    "headings_without_matching_rules": 22621,
+    "reviewed_rules": 4816,
+    "matched_rules": 4816,
     "unmatched_rules": 0
   },
   "sources": [
@@ -242,6 +242,17 @@
       "headings_without_matching_rules": 181,
       "reviewed_rules": 6,
       "matched_rules": 6,
+      "unmatched_rule_ids": []
+    },
+    {
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "extracted_headings": 152,
+      "headings_with_matching_rules": 1,
+      "headings_without_matching_rules": 151,
+      "reviewed_rules": 9,
+      "matched_rules": 9,
       "unmatched_rule_ids": []
     }
   ],

@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T22:26:35.745523+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "39B",
+  "provision_key": "v3:bde7f291fb65c6d04714a8f4c0f4ff7900198d673f57f465405199c614b0f553",
+  "locator": "Part VI — Exclusive and invested jurisdiction / section 39B Original jurisdiction of Federal Court of Australia",
+  "extractor_version": 5,
+  "provision_sha256": "fc56e586bbeca8a7e0226542399b173ed013642c806410cce57ddb4484f7c556",
+  "focus": "1B",
+  "focus_span": {
+    "start": 999,
+    "end": 1676,
+    "sha256": "1f7945e38e37eff9b7d5a1c9e280c9fc926cd47a1882ad24895ae8f7bf8198e6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "the Federal Court is excluded by subsection 1B",
+  "usage": {
+    "elapsed_ms": 2100.02,
+    "prompt_sha256": "8713ebe6f4ef0769126914c6ef5245e66553cfc54a658dc18243d84fd6f473ab",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 422,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 198,
+    "load_duration_ns": 125418332
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2100.02,
+        "prompt_sha256": "8713ebe6f4ef0769126914c6ef5245e66553cfc54a658dc18243d84fd6f473ab",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 422,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 198,
+        "load_duration_ns": 125418332
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "federal_court_excluded",
+    "meaning": "the Federal Court of Australia is excluded from having jurisdiction in the matter",
+    "inputs": [
+      "prosecution_proposed_in_state_court",
+      "decision_to_prosecute_by_commonwealth_officer"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "prosecution_proposed_in_state_court",
+          "value": true
+        },
+        {
+          "input": "decision_to_prosecute_by_commonwealth_officer",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "the nature of the legal remedy sought (e.g., writ of mandamus, prohibition, injunction) is not modeled",
+      "the specific jurisdictional provisions of the State or Territory Supreme Court are not modeled",
+      "the identity of the officer or officers involved is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "prosecution_proposed_in_state_court"
+      },
+      {
+        "var": "decision_to_prosecute_by_commonwealth_officer"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 999,
+    "end": 1486,
+    "sha256": "e8aa2deedc5443b2c135e2c0807f5a8a41b9902cf6b1214f2f29f8d052df450b"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

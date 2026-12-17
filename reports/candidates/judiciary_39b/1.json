@@ -1,0 +1,132 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T22:26:31.630682+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "39B",
+  "provision_key": "v3:bde7f291fb65c6d04714a8f4c0f4ff7900198d673f57f465405199c614b0f553",
+  "locator": "Part VI — Exclusive and invested jurisdiction / section 39B Original jurisdiction of Federal Court of Australia",
+  "extractor_version": 5,
+  "provision_sha256": "fc56e586bbeca8a7e0226542399b173ed013642c806410cce57ddb4484f7c556",
+  "focus": "1",
+  "focus_span": {
+    "start": 87,
+    "end": 367,
+    "sha256": "5947b0a125303aab172cf38d5a2c6fc1839eb9278b4e7dda7bb9ee08628c5b78"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "the Federal Court has the officer writ jurisdiction under subsection 1 subject to its exclusions",
+  "usage": {
+    "elapsed_ms": 2425.8,
+    "prompt_sha256": "2c5a99779662f38c5986d970b9dc77b272a3ab7cc3b1dd4bc01d6bcd2f73f39e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 344,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 213,
+    "load_duration_ns": 127967006
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2425.8,
+        "prompt_sha256": "2c5a99779662f38c5986d970b9dc77b272a3ab7cc3b1dd4bc01d6bcd2f73f39e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 344,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 213,
+        "load_duration_ns": 127967006
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "has_officer_writ_jurisdiction",
+    "meaning": "true means the Federal Court has the officer writ jurisdiction under subsection 1 subject to its exclusions",
+    "inputs": [
+      "jurisdiction_includes_writ_mandamus",
+      "jurisdiction_includes_writ_prohibition",
+      "jurisdiction_includes_injunction"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "jurisdiction_includes_writ_mandamus",
+          "value": true
+        },
+        {
+          "input": "jurisdiction_includes_writ_prohibition",
+          "value": true
+        },
+        {
+          "input": "jurisdiction_includes_injunction",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "jurisdiction_includes_writ_mandamus",
+          "value": true
+        },
+        {
+          "input": "jurisdiction_includes_writ_prohibition",
+          "value": true
+        },
+        {
+          "input": "jurisdiction_includes_injunction",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "exclusions_in_subsections_1b_1c_1ea_are_not_modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "jurisdiction_includes_writ_mandamus"
+          },
+          {
+            "var": "jurisdiction_includes_writ_prohibition"
+          },
+          {
+            "var": "jurisdiction_includes_injunction"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "jurisdiction_includes_writ_mandamus"
+          },
+          {
+            "var": "jurisdiction_includes_writ_prohibition"
+          },
+          {
+            "var": "jurisdiction_includes_injunction"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 87,
+    "end": 366,
+    "sha256": "e4a2e6cbee9a2f1d6937345fdb2cca0f6a553425c420e0fbaed1f761acbc25f3"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

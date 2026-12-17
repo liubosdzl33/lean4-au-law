@@ -1,0 +1,294 @@
+{
+  "source_key": "judiciary-act-1903",
+  "version_id": "C2024C00864",
+  "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+  "provision": "39B",
+  "provision_key": "v3:bde7f291fb65c6d04714a8f4c0f4ff7900198d673f57f465405199c614b0f553",
+  "provision_sha256": "fc56e586bbeca8a7e0226542399b173ed013642c806410cce57ddb4484f7c556",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "39B": {
+      "start": 0,
+      "end": 7310,
+      "sha256": "fc56e586bbeca8a7e0226542399b173ed013642c806410cce57ddb4484f7c556"
+    },
+    "39B(1)": {
+      "start": 87,
+      "end": 366,
+      "sha256": "e4a2e6cbee9a2f1d6937345fdb2cca0f6a553425c420e0fbaed1f761acbc25f3"
+    },
+    "39B(1A)": {
+      "start": 367,
+      "end": 998,
+      "sha256": "03127df7b57deab1c3a12b58565030ecec3a1cb02c672fdd60d4f93c8a69a612"
+    },
+    "39B(1B)": {
+      "start": 999,
+      "end": 1675,
+      "sha256": "8e9318fd1288ca1c8380f0b675cdcf99f0117cdd69326aa99d2696abb25d8c2a"
+    },
+    "39B(1C)": {
+      "start": 1676,
+      "end": 2488,
+      "sha256": "feb6182417b4464b034e6bac423a86c7803207ce247d32c1a828fe18d4a4ef1a"
+    },
+    "39B(1D)": {
+      "start": 2489,
+      "end": 2839,
+      "sha256": "6a1925f830605304c9925ce820b7bf1138159bd2fb280780e044370ea195da72"
+    },
+    "39B(1E)": {
+      "start": 2840,
+      "end": 3304,
+      "sha256": "94c038e3db3d4fb7a37dba86454506c10619b09e9346fb7c5eb2c2272d03e120"
+    },
+    "39B(1EA)": {
+      "start": 3305,
+      "end": 4464,
+      "sha256": "0b912925c49117e95217f9bf9ba01cce4b3a3c9192c6036f619927e93ce12f93"
+    },
+    "39B(1F)": {
+      "start": 4465,
+      "end": 5082,
+      "sha256": "547e9175c71a5caab24886155b1714592edbc0d8b42016c0362658af872f4aa7"
+    },
+    "39B(2)": {
+      "start": 5083,
+      "end": 5313,
+      "sha256": "2dd627825a98e44fdaf0a62e1d1324ff1b423751d0550ed494ed32fb49893d9d"
+    },
+    "39B(3)": {
+      "start": 5314,
+      "end": 7310,
+      "sha256": "7d7bced99c66ac1e665052aa8a64cbf6bcb8818fd6d83e1b94eaba6876b5483f"
+    }
+  },
+  "rules": [
+    {
+      "id": "judiciary_39b_officer_writ",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "specifiedWrit",
+        "officerWithinSubsection2"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedWrit"
+          },
+          {
+            "var": "officerWithinSubsection2"
+          }
+        ]
+      },
+      "review_note": "The officer-writ route is subject to subsections 1B, 1C and 1EA. Apply exclusions separately.",
+      "passage_ids": [
+        "39B(1)"
+      ]
+    },
+    {
+      "id": "judiciary_39b_other_matter",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "commonwealthSeeksInjunctionOrDeclaration",
+        "constitutionalMatter",
+        "federalLawMatter",
+        "criminalMatter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "commonwealthSeeksInjunctionOrDeclaration"
+          },
+          {
+            "var": "constitutionalMatter"
+          },
+          {
+            "and": [
+              {
+                "var": "federalLawMatter"
+              },
+              {
+                "not": {
+                  "var": "criminalMatter"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The criminal-matter exclusion qualifies paragraph 1A(c).",
+      "passage_ids": [
+        "39B(1A)"
+      ]
+    },
+    {
+      "id": "judiciary_39b_prosecution_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1B",
+      "boolean_inputs": [
+        "officerDecisionToProsecute",
+        "proposedStateOrTerritoryCourt",
+        "writRelatedToDecision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officerDecisionToProsecute"
+          },
+          {
+            "var": "proposedStateOrTerritoryCourt"
+          },
+          {
+            "var": "writRelatedToDecision"
+          }
+        ]
+      },
+      "review_note": "For a qualifying prosecution decision the Federal Court lacks jurisdiction and the relevant Supreme Court receives it.",
+      "passage_ids": [
+        "39B(1B)"
+      ]
+    },
+    {
+      "id": "judiciary_39b_pending_prosecution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1C",
+      "boolean_inputs": [
+        "prosecutionOrAppealPending",
+        "defendantSeeksRelatedWrit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prosecutionOrAppealPending"
+          },
+          {
+            "var": "defendantSeeksRelatedWrit"
+          }
+        ]
+      },
+      "review_note": "The exclusion and Supreme Court route are subject to subsection 1D.",
+      "passage_ids": [
+        "39B(1C)"
+      ]
+    },
+    {
+      "id": "judiciary_39b_prior_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1D",
+      "boolean_inputs": [
+        "applicationBeforeProsecution",
+        "relatedCriminalJusticeWrit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicationBeforeProsecution"
+          },
+          {
+            "var": "relatedCriminalJusticeWrit"
+          }
+        ]
+      },
+      "review_note": "Subsection 1C does not apply to the qualifying earlier application.",
+      "passage_ids": [
+        "39B(1D)"
+      ]
+    },
+    {
+      "id": "judiciary_39b_stay",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1E",
+      "boolean_inputs": [
+        "subsection1DApplies",
+        "prosecutorApplies",
+        "criminalProcessMoreAppropriate",
+        "noSubstantialPrejudice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsection1DApplies"
+          },
+          {
+            "var": "prosecutorApplies"
+          },
+          {
+            "var": "criminalProcessMoreAppropriate"
+          },
+          {
+            "var": "noSubstantialPrejudice"
+          }
+        ]
+      },
+      "review_note": "The court may grant a permanent stay when these conditions hold. It is discretionary.",
+      "passage_ids": [
+        "39B(1E)"
+      ]
+    },
+    {
+      "id": "judiciary_39b_civil_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1EA",
+      "boolean_inputs": [
+        "qualifyingCivilProceedingOrAppeal",
+        "partySeeksRelatedCivilWrit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingCivilProceedingOrAppeal"
+          },
+          {
+            "var": "partySeeksRelatedCivilWrit"
+          }
+        ]
+      },
+      "review_note": "The Federal Court exclusion and the receiving court depend on the qualifying civil proceeding and related decision.",
+      "passage_ids": [
+        "39B(1EA)"
+      ]
+    },
+    {
+      "id": "judiciary_39b_overrides",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1F",
+      "boolean_inputs": [
+        "contraryJurisdictionUnderOtherLaw",
+        "excludedUnder1Bor1Cor1EA"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contraryJurisdictionUnderOtherLaw"
+          },
+          {
+            "var": "excludedUnder1Bor1Cor1EA"
+          }
+        ]
+      },
+      "review_note": "Other laws do not confer jurisdiction contrary to the specified exclusions.",
+      "passage_ids": [
+        "39B(1F)"
+      ]
+    },
+    {
+      "id": "judiciary_39b_officer_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "division1Judge"
+      ],
+      "formula": {
+        "var": "division1Judge"
+      },
+      "review_note": "For subsections 1, 1B, 1C and 1D the officer reference excludes Division 1 judges.",
+      "passage_ids": [
+        "39B(2)"
+      ]
+    }
+  ]
+}

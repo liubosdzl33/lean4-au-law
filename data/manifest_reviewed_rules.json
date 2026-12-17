@@ -260,6 +260,18 @@
       "format": "epub",
       "url": "https://www.legislation.gov.au/F2009L02356/2026-12-11/2026-12-11/text/original/epub",
       "sha256": "1c5cecfd13661f82f87ae5464f9d5552b60b5122e0ef7f2afb30904f88fbc8ee"
+    },
+    {
+      "key": "judiciary-act-1903",
+      "title": "Judiciary Act 1903",
+      "series_id": "C1903A00006",
+      "version_id": "C2024C00864",
+      "version_date": "2024-12-11",
+      "status": "inForce",
+      "status_as_at": "2026-12-15",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+      "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
     }
   ],
   "purpose": "Pinned Commonwealth sources used by the source-reviewed Lean rule generator."

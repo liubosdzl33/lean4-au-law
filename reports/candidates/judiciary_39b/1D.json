@@ -1,0 +1,192 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T22:26:43.412904+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "39B",
+  "provision_key": "v3:bde7f291fb65c6d04714a8f4c0f4ff7900198d673f57f465405199c614b0f553",
+  "locator": "Part VI — Exclusive and invested jurisdiction / section 39B Original jurisdiction of Federal Court of Australia",
+  "extractor_version": 5,
+  "provision_sha256": "fc56e586bbeca8a7e0226542399b173ed013642c806410cce57ddb4484f7c556",
+  "focus": "1D",
+  "focus_span": {
+    "start": 2489,
+    "end": 2840,
+    "sha256": "a6472b6a8f87102ec38e5b20e39a5ae2c46d48b3a464665a12c0bcb5359d6bac"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "subsection 1C does not apply because of subsection 1D",
+  "usage": {
+    "elapsed_ms": 5109.85,
+    "prompt_sha256": "ffe358d99944896536453e4935363decdc9c2e08e7089e3861ba05569e29376e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 354,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 385,
+    "load_duration_ns": 136406884
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 5109.85,
+        "prompt_sha256": "ffe358d99944896536453e4935363decdc9c2e08e7089e3861ba05569e29376e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 354,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 385,
+        "load_duration_ns": 136406884
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "subsection_1c_does_not_apply",
+    "meaning": "true means subsection 1C does not apply",
+    "inputs": [
+      "application_for_writ_of_mandamus_or_prohibition",
+      "application_for_injunction",
+      "against_officer_of_commonwealth",
+      "related_criminal_justice_process_decision",
+      "before_commencement_of_prosecution",
+      "for_offence_against_commonwealth_law",
+      "or_state_or_territory_law"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "application_for_writ_of_mandamus_or_prohibition",
+          "value": true
+        },
+        {
+          "input": "application_for_injunction",
+          "value": true
+        },
+        {
+          "input": "against_officer_of_commonwealth",
+          "value": true
+        },
+        {
+          "input": "related_criminal_justice_process_decision",
+          "value": true
+        },
+        {
+          "input": "before_commencement_of_prosecution",
+          "value": true
+        },
+        {
+          "input": "for_offence_against_commonwealth_law",
+          "value": true
+        },
+        {
+          "input": "or_state_or_territory_law",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "application_for_writ_of_mandamus_or_prohibition",
+          "value": true
+        },
+        {
+          "input": "application_for_injunction",
+          "value": true
+        },
+        {
+          "input": "against_officer_of_commonwealth",
+          "value": true
+        },
+        {
+          "input": "related_criminal_justice_process_decision",
+          "value": true
+        },
+        {
+          "input": "before_commencement_of_prosecution",
+          "value": true
+        },
+        {
+          "input": "for_offence_against_commonwealth_law",
+          "value": true
+        },
+        {
+          "input": "or_state_or_territory_law",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the condition does not account for the nature of the decision or the specific jurisdictional context beyond the listed factors"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "application_for_writ_of_mandamus_or_prohibition"
+          },
+          {
+            "var": "application_for_injunction"
+          },
+          {
+            "var": "against_officer_of_commonwealth"
+          },
+          {
+            "var": "related_criminal_justice_process_decision"
+          },
+          {
+            "var": "before_commencement_of_prosecution"
+          },
+          {
+            "var": "for_offence_against_commonwealth_law"
+          },
+          {
+            "var": "or_state_or_territory_law"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "application_for_writ_of_mandamus_or_prohibition"
+          },
+          {
+            "var": "application_for_injunction"
+          },
+          {
+            "var": "against_officer_of_commonwealth"
+          },
+          {
+            "var": "related_criminal_justice_process_decision"
+          },
+          {
+            "var": "before_commencement_of_prosecution"
+          },
+          {
+            "var": "for_offence_against_commonwealth_law"
+          },
+          {
+            "var": "or_state_or_territory_law"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2489,
+    "end": 2839,
+    "sha256": "6a1925f830605304c9925ce820b7bf1138159bd2fb280780e044370ea195da72"
+  },
+  "truth_table_rows": 128,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

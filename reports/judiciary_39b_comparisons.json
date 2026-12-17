@@ -1,0 +1,130 @@
+{
+  "model_sha256": "1744e0c64d482a1b93d8fe6061621d17feba26f6b3e3e0cec6f1c9de76b2da44",
+  "spec_sha256": "d4a72dd8f1cac7400a1c4b329898bb53b0f13a1b860a8ee69599a61d064067e3",
+  "comparisons": [
+    {
+      "focus": "1",
+      "assignments": 8,
+      "differences": 6,
+      "examples": [
+        {
+          "findings": {
+            "jurisdiction_includes_writ_mandamus": false,
+            "jurisdiction_includes_writ_prohibition": false,
+            "jurisdiction_includes_injunction": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "jurisdiction_includes_writ_mandamus": false,
+            "jurisdiction_includes_writ_prohibition": true,
+            "jurisdiction_includes_injunction": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "jurisdiction_includes_writ_mandamus": false,
+            "jurisdiction_includes_writ_prohibition": true,
+            "jurisdiction_includes_injunction": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "jurisdiction_includes_writ_mandamus": true,
+            "jurisdiction_includes_writ_prohibition": false,
+            "jurisdiction_includes_injunction": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "draft_sha256": "06adfb6edb6af46fa9507e5e44de8824e792cdbcde782a4ee6097b8382ba75e1"
+    },
+    {
+      "focus": "1B",
+      "assignments": 4,
+      "differences": 0,
+      "examples": [],
+      "draft_sha256": "24e1512b6de930b58406067b3fe3ff8330ed41e7c7b09fa3ff0bb367e7363b47"
+    },
+    {
+      "focus": "1D",
+      "assignments": 96,
+      "differences": 6,
+      "examples": [
+        {
+          "findings": {
+            "application_for_writ_of_mandamus_or_prohibition": false,
+            "application_for_injunction": true,
+            "against_officer_of_commonwealth": true,
+            "related_criminal_justice_process_decision": true,
+            "before_commencement_of_prosecution": true,
+            "for_offence_against_commonwealth_law": false,
+            "or_state_or_territory_law": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "application_for_writ_of_mandamus_or_prohibition": false,
+            "application_for_injunction": true,
+            "against_officer_of_commonwealth": true,
+            "related_criminal_justice_process_decision": true,
+            "before_commencement_of_prosecution": true,
+            "for_offence_against_commonwealth_law": true,
+            "or_state_or_territory_law": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "application_for_writ_of_mandamus_or_prohibition": true,
+            "application_for_injunction": false,
+            "against_officer_of_commonwealth": true,
+            "related_criminal_justice_process_decision": true,
+            "before_commencement_of_prosecution": true,
+            "for_offence_against_commonwealth_law": false,
+            "or_state_or_territory_law": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "application_for_writ_of_mandamus_or_prohibition": true,
+            "application_for_injunction": false,
+            "against_officer_of_commonwealth": true,
+            "related_criminal_justice_process_decision": true,
+            "before_commencement_of_prosecution": true,
+            "for_offence_against_commonwealth_law": true,
+            "or_state_or_territory_law": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "draft_sha256": "4bc2aae508579c7dd70224f4381089320c1f161f715fee63155816d9986ff7c6"
+    }
+  ],
+  "local_usage": {
+    "model": "qwen3:8b",
+    "attempts": 3,
+    "prompt_tokens": 1120,
+    "generated_tokens": 796,
+    "elapsed_ms": 9635.67
+  },
+  "assumptions": [
+    "Subsection 1 assumes a qualifying officer and no exclusions. Each writ is an alternative.",
+    "Subsection 1B assumes a qualifying writ against the officer concerning the prosecution decision; state includes territory.",
+    "Subsection 1D treats the specified writs as alternatives and one offence as belonging to one jurisdiction.",
+    "Draft differences do not establish a statutory conflict. Drafts remain unreviewed."
+  ]
+}

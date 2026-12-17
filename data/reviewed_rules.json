@@ -158696,6 +158696,258 @@
       "excerpt_sha256": "a4f0fc28086ab13721ffa44af8d1901704e67c482bd82635eb2e3fed46bd562c",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 2 — The National Employment Standards / Division 4A — Casual employment / Subdivision D — Other provisions / section 66K Effect of change"
+    },
+    {
+      "id": "judiciary_39b_officer_writ",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The officer-writ route is subject to subsections 1B, 1C and 1EA. Apply exclusions separately.",
+      "boolean_inputs": [
+        "specifiedWrit",
+        "officerWithinSubsection2"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedWrit"
+          },
+          {
+            "var": "officerWithinSubsection2"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "39B",
+      "provision_key": "v3:bde7f291fb65c6d04714a8f4c0f4ff7900198d673f57f465405199c614b0f553",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc56e586bbeca8a7e0226542399b173ed013642c806410cce57ddb4484f7c556",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VI — Exclusive and invested jurisdiction / section 39B Original jurisdiction of Federal Court of Australia / subsection (1)"
+    },
+    {
+      "id": "judiciary_39b_other_matter",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The criminal-matter exclusion qualifies paragraph 1A(c).",
+      "boolean_inputs": [
+        "commonwealthSeeksInjunctionOrDeclaration",
+        "constitutionalMatter",
+        "federalLawMatter",
+        "criminalMatter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "commonwealthSeeksInjunctionOrDeclaration"
+          },
+          {
+            "var": "constitutionalMatter"
+          },
+          {
+            "and": [
+              {
+                "var": "federalLawMatter"
+              },
+              {
+                "not": {
+                  "var": "criminalMatter"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "39B",
+      "provision_key": "v3:bde7f291fb65c6d04714a8f4c0f4ff7900198d673f57f465405199c614b0f553",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc56e586bbeca8a7e0226542399b173ed013642c806410cce57ddb4484f7c556",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VI — Exclusive and invested jurisdiction / section 39B Original jurisdiction of Federal Court of Australia / subsection (1A)"
+    },
+    {
+      "id": "judiciary_39b_prosecution_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a qualifying prosecution decision the Federal Court lacks jurisdiction and the relevant Supreme Court receives it.",
+      "boolean_inputs": [
+        "officerDecisionToProsecute",
+        "proposedStateOrTerritoryCourt",
+        "writRelatedToDecision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officerDecisionToProsecute"
+          },
+          {
+            "var": "proposedStateOrTerritoryCourt"
+          },
+          {
+            "var": "writRelatedToDecision"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "39B",
+      "provision_key": "v3:bde7f291fb65c6d04714a8f4c0f4ff7900198d673f57f465405199c614b0f553",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc56e586bbeca8a7e0226542399b173ed013642c806410cce57ddb4484f7c556",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VI — Exclusive and invested jurisdiction / section 39B Original jurisdiction of Federal Court of Australia / subsection (1B)"
+    },
+    {
+      "id": "judiciary_39b_pending_prosecution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The exclusion and Supreme Court route are subject to subsection 1D.",
+      "boolean_inputs": [
+        "prosecutionOrAppealPending",
+        "defendantSeeksRelatedWrit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prosecutionOrAppealPending"
+          },
+          {
+            "var": "defendantSeeksRelatedWrit"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "39B",
+      "provision_key": "v3:bde7f291fb65c6d04714a8f4c0f4ff7900198d673f57f465405199c614b0f553",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc56e586bbeca8a7e0226542399b173ed013642c806410cce57ddb4484f7c556",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VI — Exclusive and invested jurisdiction / section 39B Original jurisdiction of Federal Court of Australia / subsection (1C)"
+    },
+    {
+      "id": "judiciary_39b_prior_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 1C does not apply to the qualifying earlier application.",
+      "boolean_inputs": [
+        "applicationBeforeProsecution",
+        "relatedCriminalJusticeWrit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "applicationBeforeProsecution"
+          },
+          {
+            "var": "relatedCriminalJusticeWrit"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "39B",
+      "provision_key": "v3:bde7f291fb65c6d04714a8f4c0f4ff7900198d673f57f465405199c614b0f553",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc56e586bbeca8a7e0226542399b173ed013642c806410cce57ddb4484f7c556",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VI — Exclusive and invested jurisdiction / section 39B Original jurisdiction of Federal Court of Australia / subsection (1D)"
+    },
+    {
+      "id": "judiciary_39b_stay",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may grant a permanent stay when these conditions hold. It is discretionary.",
+      "boolean_inputs": [
+        "subsection1DApplies",
+        "prosecutorApplies",
+        "criminalProcessMoreAppropriate",
+        "noSubstantialPrejudice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsection1DApplies"
+          },
+          {
+            "var": "prosecutorApplies"
+          },
+          {
+            "var": "criminalProcessMoreAppropriate"
+          },
+          {
+            "var": "noSubstantialPrejudice"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "39B",
+      "provision_key": "v3:bde7f291fb65c6d04714a8f4c0f4ff7900198d673f57f465405199c614b0f553",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc56e586bbeca8a7e0226542399b173ed013642c806410cce57ddb4484f7c556",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VI — Exclusive and invested jurisdiction / section 39B Original jurisdiction of Federal Court of Australia / subsection (1E)"
+    },
+    {
+      "id": "judiciary_39b_civil_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Federal Court exclusion and the receiving court depend on the qualifying civil proceeding and related decision.",
+      "boolean_inputs": [
+        "qualifyingCivilProceedingOrAppeal",
+        "partySeeksRelatedCivilWrit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingCivilProceedingOrAppeal"
+          },
+          {
+            "var": "partySeeksRelatedCivilWrit"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "39B",
+      "provision_key": "v3:bde7f291fb65c6d04714a8f4c0f4ff7900198d673f57f465405199c614b0f553",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc56e586bbeca8a7e0226542399b173ed013642c806410cce57ddb4484f7c556",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VI — Exclusive and invested jurisdiction / section 39B Original jurisdiction of Federal Court of Australia / subsection (1EA)"
+    },
+    {
+      "id": "judiciary_39b_overrides",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other laws do not confer jurisdiction contrary to the specified exclusions.",
+      "boolean_inputs": [
+        "contraryJurisdictionUnderOtherLaw",
+        "excludedUnder1Bor1Cor1EA"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "contraryJurisdictionUnderOtherLaw"
+          },
+          {
+            "var": "excludedUnder1Bor1Cor1EA"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "39B",
+      "provision_key": "v3:bde7f291fb65c6d04714a8f4c0f4ff7900198d673f57f465405199c614b0f553",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc56e586bbeca8a7e0226542399b173ed013642c806410cce57ddb4484f7c556",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VI — Exclusive and invested jurisdiction / section 39B Original jurisdiction of Federal Court of Australia / subsection (1F)"
+    },
+    {
+      "id": "judiciary_39b_officer_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For subsections 1, 1B, 1C and 1D the officer reference excludes Division 1 judges.",
+      "boolean_inputs": [
+        "division1Judge"
+      ],
+      "formula": {
+        "var": "division1Judge"
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "39B",
+      "provision_key": "v3:bde7f291fb65c6d04714a8f4c0f4ff7900198d673f57f465405199c614b0f553",
+      "extractor_version": 5,
+      "excerpt_sha256": "fc56e586bbeca8a7e0226542399b173ed013642c806410cce57ddb4484f7c556",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VI — Exclusive and invested jurisdiction / section 39B Original jurisdiction of Federal Court of Australia / subsection (2)"
     }
   ]
 }

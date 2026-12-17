@@ -4903,3 +4903,16 @@ differences in five of eight refusal-ground assignments and 54 of 108
 effective-day assignments under the recorded mappings. The notification draft
 failed validation, including its retry. These differences concern the draft
 encodings. No statutory contradiction is established.
+
+## Judiciary Act section 39B
+
+The [jurisdiction model](../LeanAuLaw/Commonwealth/JudiciaryOriginalJurisdiction.lean)
+checks that a qualifying exclusion bars the represented Federal Court route.
+The subsection 1D exception removes the 1C exclusion only. A stay remains
+discretionary after the stated findings. The
+[finite checks](judiciary_39b_checks.json) and Lean theorems cover selected
+conditions, with legal classifications supplied.
+
+The [draft comparisons](judiciary_39b_comparisons.json) show differences for
+39B(1) and 39B(1D) under the recorded assumptions. The 39B(1B) draft matches
+under its restricted mapping. No statutory contradiction is established.

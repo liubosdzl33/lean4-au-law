@@ -1,0 +1,21 @@
+{
+  "updated_at_utc": "2026-12-17T07:27:26.110192+00:00",
+  "jobs_sha256": "dabb6ca23d9a3aade42d69cf752cdf48c2bf1e4354f8d7b43cb6d662c913d0cf",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "tax-offset-67-25-1c-retry",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/tax_offsets_retry/tax-offset-67-25-1c-retry.tax_offsets_retry_checkpoint.dabb6ca23d9a.failure.json",
+      "failure_report_sha256": "6d24f2a78471a756e18f72073341452c3498d1f0c2f8a6a9569bf4c90a09d2d0"
+    },
+    {
+      "name": "tax-offset-67-25-1e-retry",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/tax_offsets_retry/tax-offset-67-25-1e-retry.tax_offsets_retry_checkpoint.dabb6ca23d9a.failure.json",
+      "failure_report_sha256": "62535e5ef75e4e49f49c448e31474c5fd7e6e9f24b8f67d2f19258d38fa8127f"
+    }
+  ]
+}

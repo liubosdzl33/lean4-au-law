@@ -17746,6 +17746,167 @@
               "sha256": "d1cc387edfa354e2f9fc9fca0cd8ee6b0cc1c48896d4728f4d0e8ff742b113d4"
             }
           }
+        },
+        "63-10": {
+          "provision_key": "v3:907b0c352205e925be74f7bc327c520f5196c0d57f4be7a01e1f16656cef51cd",
+          "text_sha256": "53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844",
+          "passages": {
+            "63-10": {
+              "start": 0,
+              "end": 3826,
+              "sha256": "53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844"
+            },
+            "63-10(1)": {
+              "start": 23,
+              "end": 3633,
+              "sha256": "ba5eb7ae10860c621880652b396dd1969193381d61a408fa79b81bcf4bc6f559"
+            },
+            "63-10(2)": {
+              "start": 3633,
+              "end": 3826,
+              "sha256": "2e9cb831d7b45f55497572a56c0f93e1c81ea38c30c6d0e4d05f327ccf2befc0"
+            }
+          }
+        },
+        "65-30": {
+          "provision_key": "v3:4c1ef5d983a486ddc182e80c2050ddfc28fe91b1960a1b5ec648ae1c6588c42a",
+          "text_sha256": "d8ce520409c5617351394f510aed85b0fdd658951e2d7c1063928805f8842dba",
+          "passages": {
+            "65-30": {
+              "start": 0,
+              "end": 440,
+              "sha256": "d8ce520409c5617351394f510aed85b0fdd658951e2d7c1063928805f8842dba"
+            },
+            "65-30(1)": {
+              "start": 31,
+              "end": 148,
+              "sha256": "3b6065dbb19331390bc560daadc8e0f6122748bc670e8176b6d4b22fa9a72664"
+            },
+            "65-30(2)": {
+              "start": 148,
+              "end": 440,
+              "sha256": "09880a315bf6408e11276542df4027a3bf0bc2ba6db83964faabac3ddbfb443e"
+            }
+          }
+        },
+        "65-35": {
+          "provision_key": "v3:51979204738e52315392d283f31e71aa132f85ab90cc5fae136f2e2b68189a65",
+          "text_sha256": "08c2725489c2a9ace58b240e2ce02f5252dc7f961170a092405d1b34240e2e3b",
+          "passages": {
+            "65-35": {
+              "start": 0,
+              "end": 1568,
+              "sha256": "08c2725489c2a9ace58b240e2ce02f5252dc7f961170a092405d1b34240e2e3b"
+            },
+            "65-35(1)": {
+              "start": 49,
+              "end": 215,
+              "sha256": "dd609a807a808fc54c03ecef4719780d623a5a76fef596f1ac03b56afdacb447"
+            },
+            "65-35(2)": {
+              "start": 215,
+              "end": 389,
+              "sha256": "1e9ef6060fc74e70b6047b08a7ff2be880aae9b1d65c3fd52c6a4a749d2df893"
+            },
+            "65-35(3)": {
+              "start": 389,
+              "end": 1026,
+              "sha256": "1d78c939b02d39f6f19e3c72c87a7e2fb5b8861ce5f451ca52b5fa57dcb88585"
+            },
+            "65-35(3A)": {
+              "start": 1026,
+              "end": 1356,
+              "sha256": "58426b38d9145ba34a1459eedc5a03c35e2ce7118ad182f149f4fc013a5f458c"
+            },
+            "65-35(4)": {
+              "start": 1356,
+              "end": 1568,
+              "sha256": "4ec06dddaef1f4ce0a2c97a512b3470fd965ee1d09ed7d6f94a355e51010747e"
+            }
+          }
+        },
+        "67-20": {
+          "provision_key": "v3:dabf01e57c7b71eb4a89452edd026b1a655976d4654b84a67050761f1fced62f",
+          "text_sha256": "5348264e2770d74449266b970611cff21099a2dfbd32d4d1ed7cff54fbc98803",
+          "passages": {
+            "67-20": {
+              "start": 0,
+              "end": 161,
+              "sha256": "5348264e2770d74449266b970611cff21099a2dfbd32d4d1ed7cff54fbc98803"
+            }
+          }
+        },
+        "67-25": {
+          "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+          "text_sha256": "11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd",
+          "passages": {
+            "67-25": {
+              "start": 0,
+              "end": 3774,
+              "sha256": "11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd"
+            },
+            "67-25(1)": {
+              "start": 53,
+              "end": 378,
+              "sha256": "f9eb4839be7cdb95233e8fdae663bf29083ed380af3e66e8fe402916f01b5ed1"
+            },
+            "67-25(1A)": {
+              "start": 378,
+              "end": 688,
+              "sha256": "ab4133928d96d3287b81980fd566ef97c84b258329b5f9b037916da815a05ce6"
+            },
+            "67-25(1B)": {
+              "start": 688,
+              "end": 1158,
+              "sha256": "69876385bbfa7b42532d6980c88405c2bfff5c9ef850fc458199e586ea33896a"
+            },
+            "67-25(1C)": {
+              "start": 1158,
+              "end": 1793,
+              "sha256": "b7b636cad61355e2276ffbe8f47a4337ec5f1b19b436146c3f85ff92c01b969d"
+            },
+            "67-25(1D)": {
+              "start": 1793,
+              "end": 2465,
+              "sha256": "88b7a685be059364aa17c4ece2ffce79a6ef0449fca1037113633b3bff371565"
+            },
+            "67-25(1DA)": {
+              "start": 2465,
+              "end": 3172,
+              "sha256": "dfd7476fd5d3d3e9d50982dbf17a8815a56135321e23fce4c5de875639144207"
+            },
+            "67-25(1E)": {
+              "start": 3172,
+              "end": 3774,
+              "sha256": "f3c9a933a40878e42bd59b956dca52514fe6753c12cdcda38abd535358f52c86"
+            }
+          }
+        },
+        "67-30": {
+          "provision_key": "v3:30bee55454debb8da9490aeb78b01df36e9f01c5d3cb312978153aaeb098d0cf",
+          "text_sha256": "9e32b7bf877d927232d42478e266dd933da978595d00f87ae685e7ce80755a63",
+          "passages": {
+            "67-30": {
+              "start": 0,
+              "end": 1506,
+              "sha256": "9e32b7bf877d927232d42478e266dd933da978595d00f87ae685e7ce80755a63"
+            },
+            "67-30(1)": {
+              "start": 35,
+              "end": 467,
+              "sha256": "673e52d8eaf233e3e0cc945e8bfec924a6421e013c952bdf7d9497a32ad2d7a8"
+            },
+            "67-30(2)": {
+              "start": 467,
+              "end": 952,
+              "sha256": "484d7446cc30f3ac51e8a19f1605e5dfd93ab3051af3c68ba18ba2c41d98c548"
+            },
+            "67-30(3)": {
+              "start": 952,
+              "end": 1506,
+              "sha256": "ddca7a580bed47427609e04dcd485d6cb30a6d10fd224836cd5d37d8100710d6"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -18580,6 +18741,93 @@
         ],
         "tax_stock_election_ineffective": [
           "70-100(10)"
+        ],
+        "tax_offset_item_3_s63_10": [
+          "63-10(1)"
+        ],
+        "tax_offset_item_5_s63_10": [
+          "63-10(1)"
+        ],
+        "tax_offset_item_10_s63_10": [
+          "63-10(1)"
+        ],
+        "tax_offset_item_15_s63_10": [
+          "63-10(1)"
+        ],
+        "tax_offset_item_20_s63_10": [
+          "63-10(1)"
+        ],
+        "tax_offset_item_21_s63_10": [
+          "63-10(1)"
+        ],
+        "tax_offset_item_22_s63_10": [
+          "63-10(1)"
+        ],
+        "tax_offset_item_30_s63_10": [
+          "63-10(1)"
+        ],
+        "tax_offset_item_32_s63_10": [
+          "63-10(1)"
+        ],
+        "tax_offset_item_33_s63_10": [
+          "63-10(1)"
+        ],
+        "tax_offset_item_35_s63_10": [
+          "63-10(1)"
+        ],
+        "tax_offset_item_40_s63_10": [
+          "63-10(1)"
+        ],
+        "tax_offset_item_45_s63_10": [
+          "63-10(1)"
+        ],
+        "tax_offset_earlier_same_item_s63_10": [
+          "63-10(2)"
+        ],
+        "tax_offset_base_rate_cents_s65_30": [
+          "65-30(2)"
+        ],
+        "tax_offset_other_rate_cents_s65_30": [
+          "65-30(2)"
+        ],
+        "tax_offset_reduce_carry_s65_30": [
+          "65-30(2)"
+        ],
+        "tax_offset_base_rate_cents_s65_35": [
+          "65-35(3A)"
+        ],
+        "tax_offset_other_rate_cents_s65_35": [
+          "65-35(3A)"
+        ],
+        "tax_offset_prior_exempt_s65_35": [
+          "65-35(3)"
+        ],
+        "tax_offset_refundable_scope_s67_20": [
+          "67-20"
+        ],
+        "tax_offset_franked_base_s67_25": [
+          "67-25(1)"
+        ],
+        "tax_offset_franked_trustee_bar_s67_25": [
+          "67-25(1A)"
+        ],
+        "tax_offset_franked_trust_bar_s67_25": [
+          "67-25(1B)"
+        ],
+        "tax_offset_franked_corporate_bar_s67_25": [
+          "67-25(1C)"
+        ],
+        "tax_offset_franked_indirect_bar_s67_25": [
+          "67-25(1D)"
+        ],
+        "tax_offset_franked_pe_bar_s67_25": [
+          "67-25(1DA)"
+        ],
+        "tax_offset_venture_corporate_bar_s67_25": [
+          "67-25(1E)"
+        ],
+        "tax_offset_rd_refundable_s67_30": [
+          "67-30(1)"
         ]
       }
     },

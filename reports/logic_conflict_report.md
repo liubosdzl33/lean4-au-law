@@ -5,6 +5,10 @@
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
+## Tax offset priority
+
+The [tax offset increment](../docs/TAX_OFFSET_PRIORITY.md) adds five checks for refund exclusions and carry-forward reductions. Four restricted draft comparisons differ.
+
 ## Student and regional visas
 
 The [new increment](../docs/MIGRATION_STUDENT_AND_REGIONAL.md) adds six checks for automatic cancellation, revocation and genuine effort. Three restricted draft comparisons differ.

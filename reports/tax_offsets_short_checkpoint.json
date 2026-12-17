@@ -1,0 +1,19 @@
+{
+  "updated_at_utc": "2026-12-17T07:28:24.350127+00:00",
+  "jobs_sha256": "b12c85565b8bd2e9b86426e6234f22ddd76b8a76a113dfa27e52ab7f085aa2a7",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "tax-offset-67-25-1c-short",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1f63b3d7137bbd602eb19d4e98a8116302ba4953688a1af05f89c87d8e4382f7"
+    },
+    {
+      "name": "tax-offset-67-25-1e-short",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/tax_offsets_short/tax-offset-67-25-1e-short.tax_offsets_short_checkpoint.b12c85565b8b.failure.json",
+      "failure_report_sha256": "dde7e0a280f3143326fa76920c14f1d0578747874b619af9f81d6e0b79b9b55e"
+    }
+  ]
+}

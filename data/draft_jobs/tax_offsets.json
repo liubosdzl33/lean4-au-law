@@ -1,0 +1,67 @@
+{
+  "jobs": [
+    {
+      "name": "tax-offset-63-10-2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:907b0c352205e925be74f7bc327c520f5196c0d57f4be7a01e1f16656cef51cd",
+      "focus": "2",
+      "task": "How are offsets within the same table item ordered? Name the rule draft_tax_offset_63_10_2."
+    },
+    {
+      "name": "tax-offset-65-30-2",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:4c1ef5d983a486ddc182e80c2050ddfc28fe91b1960a1b5ec648ae1c6588c42a",
+      "focus": "2",
+      "task": "When is the net exempt income reduction applied to a carried offset? Name the rule draft_tax_offset_65_30_2."
+    },
+    {
+      "name": "tax-offset-65-35-3",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:51979204738e52315392d283f31e71aa132f85ab90cc5fae136f2e2b68189a65",
+      "focus": "3",
+      "task": "Which years of net exempt income must be reduced before applying a carried offset to tax? Name the rule draft_tax_offset_65_35_3."
+    },
+    {
+      "name": "tax-offset-67-20",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:dabf01e57c7b71eb4a89452edd026b1a655976d4654b84a67050761f1fced62f",
+      "focus": "",
+      "task": "When do refundable tax offset rules apply to an offset? Name the rule draft_tax_offset_67_20."
+    },
+    {
+      "name": "tax-offset-67-25-1a",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+      "focus": "1A",
+      "task": "When is a Division 207 offset of a noncomplying fund trustee not refundable? Name the rule draft_tax_offset_67_25_1a."
+    },
+    {
+      "name": "tax-offset-67-25-1c",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+      "focus": "1C",
+      "task": "When is a corporate direct Division 207 offset excluded from refundability? Name the rule draft_tax_offset_67_25_1c."
+    },
+    {
+      "name": "tax-offset-67-25-1da",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+      "focus": "1DA",
+      "task": "When is a foreign resident permanent establishment offset not refundable? Name the rule draft_tax_offset_67_25_1da."
+    },
+    {
+      "name": "tax-offset-67-25-1e",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+      "focus": "1E",
+      "task": "When is a corporate venture capital credit offset excluded? Name the rule draft_tax_offset_67_25_1e."
+    },
+    {
+      "name": "tax-offset-67-30-1",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:30bee55454debb8da9490aeb78b01df36e9f01c5d3cb312978153aaeb098d0cf",
+      "focus": "1",
+      "task": "When is an R&D offset subject to the refundable rules under subsection 67-30(1)? Name the rule draft_tax_offset_67_30_1."
+    }
+  ]
+}

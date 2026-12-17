@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [tax offset priority increment](TAX_OFFSET_PRIORITY.md) adds 29 source-bound rules and an executable allocation model.
+
 The [student and regional visa increment](MIGRATION_STUDENT_AND_REGIONAL.md) adds 18 source-bound screens and six interaction checks.
 
 The [business visa increment](MIGRATION_BUSINESS_VISAS.md) adds 30 source-bound screens and six interaction checks.

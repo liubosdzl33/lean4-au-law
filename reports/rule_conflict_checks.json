@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "6fca23e569bb5c933feeb3cab6c13d9b1f5adf5a18b80e72bbf48347c8fb4d6e",
+  "scenarios_sha256": "1f677b44028d0512d007da3867931ebac7a8ac92b3635129c7ea457b924ec928",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -13897,6 +13897,119 @@
           "source_key": "migration-act-1958",
           "provision": "137Q",
           "sha256": "f914975e0bb66d830df93abf72771deaa5966207b875257ad6e0a34d73f2cfc0"
+        }
+      ]
+    },
+    {
+      "id": "tax-67-25-trustee",
+      "interpretation": "The non-complying fund trustee exclusion defeats the general franking refund rule.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_offset_franked_base_s67_25",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "67-25",
+          "sha256": "d594d6b1def1d842361abee1b6b07a1e0313442bb09e52a8813b94edd52a9e92"
+        },
+        {
+          "id": "tax_offset_franked_trustee_bar_s67_25",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "67-25",
+          "sha256": "89904d757368737eff0cca4a462533e4e7be4036ef100f2d15af14e65a37e276"
+        }
+      ]
+    },
+    {
+      "id": "tax-67-25-corporate",
+      "interpretation": "A direct corporate Division 207 exclusion applies unless an exception holds.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 21,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_offset_franked_base_s67_25",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "67-25",
+          "sha256": "d594d6b1def1d842361abee1b6b07a1e0313442bb09e52a8813b94edd52a9e92"
+        },
+        {
+          "id": "tax_offset_franked_corporate_bar_s67_25",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "67-25",
+          "sha256": "6b5ca9d2f68098b8a17b60e325703dd8284408f13395e82e2c73f1fd3af015e5"
+        }
+      ]
+    },
+    {
+      "id": "tax-67-25-foreign-pe",
+      "interpretation": "A qualifying foreign permanent establishment exclusion defeats refundability.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 10,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_offset_franked_base_s67_25",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "67-25",
+          "sha256": "d594d6b1def1d842361abee1b6b07a1e0313442bb09e52a8813b94edd52a9e92"
+        },
+        {
+          "id": "tax_offset_franked_pe_bar_s67_25",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "67-25",
+          "sha256": "a52977af4cfbd475dfb3b878158442c4d953b985911b80dcb2d55ab40e14841a"
+        }
+      ]
+    },
+    {
+      "id": "tax-67-25-corporate-exception",
+      "interpretation": "The eligible institution and specified life-insurance exceptions prevent the direct corporate exclusion.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 6,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_offset_franked_corporate_bar_s67_25",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "67-25",
+          "sha256": "6b5ca9d2f68098b8a17b60e325703dd8284408f13395e82e2c73f1fd3af015e5"
+        }
+      ]
+    },
+    {
+      "id": "tax-65-30-no-taxable-income",
+      "interpretation": "The section 65-30(2) reduction requires taxable income in the year.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_offset_reduce_carry_s65_30",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "65-30",
+          "sha256": "3f68f0c343b545104a71ce2582b67eb08f523f76b9f7d7b1cb7d4f6f08a83583"
         }
       ]
     }

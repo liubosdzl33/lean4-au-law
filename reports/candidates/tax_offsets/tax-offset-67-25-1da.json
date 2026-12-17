@@ -1,0 +1,143 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:25:56.095291+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "67-25",
+  "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-25 Refundable tax offsets—franked distributions",
+  "extractor_version": 5,
+  "provision_sha256": "11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd",
+  "focus": "1DA",
+  "focus_span": {
+    "start": 2465,
+    "end": 3172,
+    "sha256": "dfd7476fd5d3d3e9d50982dbf17a8815a56135321e23fce4c5de875639144207"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a foreign resident permanent establishment offset not refundable? Name the rule draft_tax_offset_67_25_1da.",
+  "usage": {
+    "elapsed_ms": 3991.32,
+    "prompt_sha256": "7d6d5566b65b2c2e6de71a686424f4759984e7fe3d12d8ec2a3c8cd7fe5614d6",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 514,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 309,
+    "load_duration_ns": 137891340
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3991.32,
+        "prompt_sha256": "7d6d5566b65b2c2e6de71a686424f4759984e7fe3d12d8ec2a3c8cd7fe5614d6",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 514,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 309,
+        "load_duration_ns": 137891340
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_tax_offset_67_25_1da",
+    "meaning": "true means the tax offset is not refundable",
+    "inputs": [
+      "notice_given",
+      "franked_distribution",
+      "foreign_resident",
+      "business_in_australia",
+      "permanent_establishment",
+      "double_tax_agreement",
+      "no_double_tax_agreement",
+      "distribution_attributable"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "franked_distribution",
+          "value": true
+        },
+        {
+          "input": "foreign_resident",
+          "value": true
+        },
+        {
+          "input": "business_in_australia",
+          "value": true
+        },
+        {
+          "input": "permanent_establishment",
+          "value": true
+        },
+        {
+          "input": "double_tax_agreement",
+          "value": true
+        },
+        {
+          "input": "no_double_tax_agreement",
+          "value": true
+        },
+        {
+          "input": "distribution_attributable",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6",
+    "limitations": [
+      "the interpretation of 'permanent establishment' is not fully modeled",
+      "the interaction between double tax agreements and subsection 6(1) is not fully modeled",
+      "the attribution of distribution to the permanent establishment is not fully modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "franked_distribution"
+      },
+      {
+        "var": "foreign_resident"
+      },
+      {
+        "var": "business_in_australia"
+      },
+      {
+        "var": "permanent_establishment"
+      },
+      {
+        "var": "double_tax_agreement"
+      },
+      {
+        "var": "no_double_tax_agreement"
+      },
+      {
+        "var": "distribution_attributable"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2465,
+    "end": 3171,
+    "sha256": "a15f6a14fa3e378fc5ae528f1e258bd5b8a581a34b9a3116f03dcf2f2325c446"
+  },
+  "truth_table_rows": 256,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

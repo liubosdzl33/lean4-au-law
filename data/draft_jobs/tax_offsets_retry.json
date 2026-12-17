@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "name": "tax-offset-67-25-1c-retry",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+      "focus": "1C",
+      "task": "Express the exclusion in subsection 67-25(1C), including the exceptions. Name the rule draft_tax_offset_67_25_1c_retry."
+    },
+    {
+      "name": "tax-offset-67-25-1e-retry",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+      "focus": "1E",
+      "task": "Express the exclusion in subsection 67-25(1E), including the exceptions. Name the rule draft_tax_offset_67_25_1e_retry."
+    }
+  ]
+}

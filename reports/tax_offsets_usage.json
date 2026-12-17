@@ -1,0 +1,433 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/tax_offsets_checkpoint.json",
+      "sha256": "3c88a09c813ebd87d92f68cf2381de45f7e171f802dfe6ec08bf531aedbcf6a2",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "tax-offset-63-10-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1925.06,
+                "prompt_sha256": "9a725b1155781eca3bcc2a1c28dfab5d12aa20c594a3b1228cd4564d8e8d8c98",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 369,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 172,
+                "load_duration_ns": 134841565
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2276.73,
+                "prompt_sha256": "e7aaf29ee4252c187a5cb9ebda6b0c8c430cd8298976e505bc14f2dcb7dff3a1",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 563,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 194,
+                "load_duration_ns": 135510143
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-offset-65-30-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1390.93,
+                "prompt_sha256": "f142ac8b9e4bf16f012b4bc862fa6e99fab92704d28e4d555b23d8d4769a1525",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 417,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 118,
+                "load_duration_ns": 140084799
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-offset-65-35-3",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2275.86,
+                "prompt_sha256": "7e48184eff805d22204bbf5d0bdb65cf6c3aba58bb97aa100b33968bc9be70a3",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 487,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 201,
+                "load_duration_ns": 126540445
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-offset-67-20",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1301.87,
+                "prompt_sha256": "5df27b37c5d62d0a6111c18b0ec8a5aec745ca787b00836e081a2c7350654d06",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 371,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 106,
+                "load_duration_ns": 136338747
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-offset-67-25-1a",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2502.27,
+                "prompt_sha256": "e21108696e0d914b5324e660276ae9466056aefaaea13772fe9de01b86d99615",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 417,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 239,
+                "load_duration_ns": 130312811
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-offset-67-25-1c",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3722.32,
+                "prompt_sha256": "ab211ab1d3e3112ab9ef7cb836850070f7a7344cb4f1df2cc11031e8b8388687",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 492,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 299,
+                "load_duration_ns": 140539129
+              },
+              "validation_error": "formula must reference every declared input; unused inputs: ['corporate_tax_entity', 'franked_distribution', 'tax_offset_division_207']"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3436.75,
+                "prompt_sha256": "dc55e29a55de67d0f75d4189535f80781225803ed0e7eb4c3dc203e040fd9e9c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 798,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 298,
+                "load_duration_ns": 132148714
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3270.65,
+                "prompt_sha256": "3f4770bd403e15901bffc00eb5b55d9d498eff95c81c2f01d32de0cfa020c955",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 779,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 262,
+                "load_duration_ns": 139486825
+              },
+              "validation_error": "formula must reference every declared input; unused inputs: ['corporate_tax_entity', 'franked_distribution', 'tax_offset_division_207']"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-offset-67-25-1da",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3991.32,
+                "prompt_sha256": "7d6d5566b65b2c2e6de71a686424f4759984e7fe3d12d8ec2a3c8cd7fe5614d6",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 514,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 309,
+                "load_duration_ns": 137891340
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-offset-67-25-1e",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2497.4,
+                "prompt_sha256": "2ca1c0115aeed1a8d94ee914a45db02e73d611d4f348ccc80508e78069e9d9ca",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 482,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 232,
+                "load_duration_ns": 141312418
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2956.42,
+                "prompt_sha256": "e3e892f93bfd5d1781bd96f7dc73cf89080d586253a598af2952122465e1e39f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 705,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 247,
+                "load_duration_ns": 135672059
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2715.05,
+                "prompt_sha256": "6bf07f5dbda73cd6ff5ff6ebb95e2b14e37a1451e7b824b776d93a23c084933f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 720,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 219,
+                "load_duration_ns": 132741100
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-offset-67-30-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3305.69,
+                "prompt_sha256": "f76eb3832e73ebc1c1653854cde3d2801b3878fca4020c319948a3507287e9dd",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 482,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 232,
+                "load_duration_ns": 133276506
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    },
+    {
+      "checkpoint": "reports/tax_offsets_retry_checkpoint.json",
+      "sha256": "494776ad6bfdde0d23535e7b304d771a60df16c6636654b3bb9d72af7c8eda46",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "tax-offset-67-25-1c-retry",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 4269.92,
+                "prompt_sha256": "6e472b22f08703b86d132ddc28f657622b2bab289cd3535323a87a1846f00231",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 496,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 347,
+                "load_duration_ns": 141718657
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 4663.61,
+                "prompt_sha256": "91aa69049860217341b8d7d94ef1ac38eadbeb0d1f91ef720a30591b8ca61e20",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 827,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 345,
+                "load_duration_ns": 136950859
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 4566.13,
+                "prompt_sha256": "91aa69049860217341b8d7d94ef1ac38eadbeb0d1f91ef720a30591b8ca61e20",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 827,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 345,
+                "load_duration_ns": 140181458
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-offset-67-25-1e-retry",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 4967.78,
+                "prompt_sha256": "7778287a08efd75ac135e97cfca30a2a64d5f53516c4ba45bfb9e642de06cb38",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 492,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 370,
+                "load_duration_ns": 137687239
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 4916.81,
+                "prompt_sha256": "69086608dddbfa98315b809e73e34fc721ed01b317c5f74ff9c195d8c915fd2f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 841,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 368,
+                "load_duration_ns": 131390052
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 4928.14,
+                "prompt_sha256": "b94777e850741c09d3579ea04f95d49a236460e179db6e2d45f87ce4062fed98",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 841,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 368,
+                "load_duration_ns": 139162454
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    },
+    {
+      "checkpoint": "reports/tax_offsets_short_checkpoint.json",
+      "sha256": "059fcb42495e81838b842dcf375c80c6c8494af22c54158c227670d836747f8e",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "tax-offset-67-25-1c-short",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2640.38,
+                "prompt_sha256": "6f413f148e494410845de9950ff2862ead7e566cdff03d35d7370b90f2946684",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 498,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 237,
+                "load_duration_ns": 136343053
+              },
+              "validation_error": "formula must reference every declared input; unused inputs: ['tax_offset_eligible']"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3260.82,
+                "prompt_sha256": "ff887f985afb5ce2d9aa8ff2494348fd6b98a6bfeca1b298669f7fa34cbc1205",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 732,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 227,
+                "load_duration_ns": 129672397
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-offset-67-25-1e-short",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3015.83,
+                "prompt_sha256": "d39be885752be3b966c70ab5f281bcf06cbfcbee6a3a41a9a95fb9ab84c9f602",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 494,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 281,
+                "load_duration_ns": 135138059
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 4195.74,
+                "prompt_sha256": "074788c6fbf71c1c61577bb801d21b502f86b08b71d671ffc1e1bc3c3e782c96",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 762,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 283,
+                "load_duration_ns": 127913947
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3662.87,
+                "prompt_sha256": "c9af5c5dd3461c656bb47593e55bf86f99935b57c355de7c30a5419e624db145",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 762,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 283,
+                "load_duration_ns": 137189289
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 25,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 15168,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 6582,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 82656.35,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

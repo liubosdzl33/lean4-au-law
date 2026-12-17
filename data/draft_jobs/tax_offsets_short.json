@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "name": "tax-offset-67-25-1c-short",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+      "focus": "1C",
+      "task": "Use short Boolean input names (under 16 characters). Express the exclusion and exceptions in subsection 67-25(1C). Name the rule draft_short_1c."
+    },
+    {
+      "name": "tax-offset-67-25-1e-short",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+      "focus": "1E",
+      "task": "Use short Boolean input names (under 16 characters). Express the exclusion and exceptions in subsection 67-25(1E). Name the rule draft_short_1e."
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "67-25",
+  "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+  "provision_sha256": "11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "67-25": {
+      "start": 0,
+      "end": 3774,
+      "sha256": "11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd"
+    },
+    "67-25(1)": {
+      "start": 53,
+      "end": 378,
+      "sha256": "f9eb4839be7cdb95233e8fdae663bf29083ed380af3e66e8fe402916f01b5ed1"
+    },
+    "67-25(1A)": {
+      "start": 378,
+      "end": 688,
+      "sha256": "ab4133928d96d3287b81980fd566ef97c84b258329b5f9b037916da815a05ce6"
+    },
+    "67-25(1B)": {
+      "start": 688,
+      "end": 1158,
+      "sha256": "69876385bbfa7b42532d6980c88405c2bfff5c9ef850fc458199e586ea33896a"
+    },
+    "67-25(1C)": {
+      "start": 1158,
+      "end": 1793,
+      "sha256": "b7b636cad61355e2276ffbe8f47a4337ec5f1b19b436146c3f85ff92c01b969d"
+    },
+    "67-25(1D)": {
+      "start": 1793,
+      "end": 2465,
+      "sha256": "88b7a685be059364aa17c4ece2ffce79a6ef0449fca1037113633b3bff371565"
+    },
+    "67-25(1DA)": {
+      "start": 2465,
+      "end": 3172,
+      "sha256": "dfd7476fd5d3d3e9d50982dbf17a8815a56135321e23fce4c5de875639144207"
+    },
+    "67-25(1E)": {
+      "start": 3172,
+      "end": 3774,
+      "sha256": "f3c9a933a40878e42bd59b956dca52514fe6753c12cdcda38abd535358f52c86"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_offset_franked_base_s67_25",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "division207",
+        "subdivision210H"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "division207"
+          },
+          {
+            "var": "subdivision210H"
+          }
+        ]
+      },
+      "review_note": "Offsets under Division 207 or Subdivision 210-H are refundable unless an exception in this section applies.",
+      "passage_ids": [
+        "67-25(1)"
+      ]
+    },
+    {
+      "id": "tax_offset_franked_trustee_bar_s67_25",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "division207",
+        "nonComplyingFundTrustee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "division207"
+          },
+          {
+            "var": "nonComplyingFundTrustee"
+          }
+        ]
+      },
+      "review_note": "The trustee of a non-complying superannuation or approved deposit fund is excluded for the specified Division 207 offset.",
+      "passage_ids": [
+        "67-25(1A)"
+      ]
+    },
+    {
+      "id": "tax_offset_franked_trust_bar_s67_25",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1B",
+      "boolean_inputs": [
+        "specifiedIndirectFlow",
+        "trusteeAssessed98Or99A"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedIndirectFlow"
+          },
+          {
+            "var": "trusteeAssessed98Or99A"
+          }
+        ]
+      },
+      "review_note": "The specified indirect-flow trustee assessed under section 98 or 99A is excluded.",
+      "passage_ids": [
+        "67-25(1B)"
+      ]
+    },
+    {
+      "id": "tax_offset_franked_corporate_bar_s67_25",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1C",
+      "boolean_inputs": [
+        "corporateDirect207",
+        "exemptEligible",
+        "lifeException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporateDirect207"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "exemptEligible"
+                },
+                {
+                  "var": "lifeException"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "A corporate direct Division 207 offset is excluded unless the eligible exempt institution or specified life-insurance exception applies.",
+      "passage_ids": [
+        "67-25(1C)"
+      ]
+    },
+    {
+      "id": "tax_offset_franked_indirect_bar_s67_25",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1D",
+      "boolean_inputs": [
+        "corporateIndirect207",
+        "exemptEligible",
+        "lifeException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporateIndirect207"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "exemptEligible"
+                },
+                {
+                  "var": "lifeException"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "A corporate indirect Division 207 offset is excluded unless the eligible exempt institution or specified life-insurance exception applies.",
+      "passage_ids": [
+        "67-25(1D)"
+      ]
+    },
+    {
+      "id": "tax_offset_franked_pe_bar_s67_25",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1DA",
+      "boolean_inputs": [
+        "division207",
+        "foreignResidentAustralianPE",
+        "attributableToPE"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "division207"
+          },
+          {
+            "var": "foreignResidentAustralianPE"
+          },
+          {
+            "var": "attributableToPE"
+          }
+        ]
+      },
+      "review_note": "The specified foreign resident Australian permanent establishment offset attributable to that establishment is excluded.",
+      "passage_ids": [
+        "67-25(1DA)"
+      ]
+    },
+    {
+      "id": "tax_offset_venture_corporate_bar_s67_25",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1E",
+      "boolean_inputs": [
+        "corporateVentureDirect",
+        "lifeVentureException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporateVentureDirect"
+          },
+          {
+            "not": {
+              "var": "lifeVentureException"
+            }
+          }
+        ]
+      },
+      "review_note": "A corporate direct venture-capital-credit offset is excluded unless the specified life-insurance exception applies.",
+      "passage_ids": [
+        "67-25(1E)"
+      ]
+    }
+  ]
+}

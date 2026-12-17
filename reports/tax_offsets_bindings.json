@@ -1,0 +1,311 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/tax_offsets/tax-offset-63-10-2.json",
+      "candidate_sha256": "c0d347017d3880a27fa56f589a623c1297480f4fb18bc58ef7d6a285de0cb3a6",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:907b0c352205e925be74f7bc327c520f5196c0d57f4be7a01e1f16656cef51cd",
+      "reviewed_rule": "tax_offset_earlier_same_item_s63_10",
+      "reviewed_formula_sha256": "5eddd0e6ddebd262d6cc1e080da0a167eb9d092abaef62e754a980f3a9061539",
+      "assumptions": "The first offset is the one being considered for priority. Different income years imply that the first arose earlier. Within-item order also applies to offsets from the same year.",
+      "assignments": 12,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "same": true,
+            "carry": false,
+            "different": false,
+            "earlier": true
+          },
+          "candidate_inputs": {
+            "offsets_same_table_item": true,
+            "carry_forward_offsets": false,
+            "different_income_years": false
+          },
+          "reviewed_inputs": {
+            "sameItem": true,
+            "earlierArose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "same": true,
+            "carry": false,
+            "different": true,
+            "earlier": true
+          },
+          "candidate_inputs": {
+            "offsets_same_table_item": true,
+            "carry_forward_offsets": false,
+            "different_income_years": true
+          },
+          "reviewed_inputs": {
+            "sameItem": true,
+            "earlierArose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "same": true,
+            "carry": true,
+            "different": false,
+            "earlier": true
+          },
+          "candidate_inputs": {
+            "offsets_same_table_item": true,
+            "carry_forward_offsets": true,
+            "different_income_years": false
+          },
+          "reviewed_inputs": {
+            "sameItem": true,
+            "earlierArose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_offsets/tax-offset-67-25-1a.json",
+      "candidate_sha256": "80a30b01ac764205db5b56f388e06a4d17f5084efe01bafecb5015f14f0822b4",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+      "reviewed_rule": "tax_offset_franked_trustee_bar_s67_25",
+      "reviewed_formula_sha256": "fbd6fb10b5756c50be8376b83c4060c40385d15ac9d18b98dbf81a7cca11428a",
+      "assumptions": "The trustee is entitled under Division 207 on a distribution made or flowing to it. The two non-complying fund categories are alternatives.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "super": false,
+            "deposit": true
+          },
+          "candidate_inputs": {
+            "trustee_entitled_to_tax_offset": true,
+            "franked_distribution_made_to_trustee": true,
+            "non_complying_superannuation_fund": false,
+            "non_complying_approved_deposit_fund": true
+          },
+          "reviewed_inputs": {
+            "division207": true,
+            "nonComplyingFundTrustee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "super": true,
+            "deposit": false
+          },
+          "candidate_inputs": {
+            "trustee_entitled_to_tax_offset": true,
+            "franked_distribution_made_to_trustee": true,
+            "non_complying_superannuation_fund": true,
+            "non_complying_approved_deposit_fund": false
+          },
+          "reviewed_inputs": {
+            "division207": true,
+            "nonComplyingFundTrustee": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_offsets_short/tax-offset-67-25-1c-short.json",
+      "candidate_sha256": "1f63b3d7137bbd602eb19d4e98a8116302ba4953688a1af05f89c87d8e4382f7",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+      "reviewed_rule": "tax_offset_franked_corporate_bar_s67_25",
+      "reviewed_formula_sha256": "b3700f9cc56cc07cf34e52c245132a98c6f841b3cac92b2f7e1d77a1012fc40a",
+      "assumptions": "A corporate direct Division 207 offset is supplied. Interest denotes the full statutory period and shareholder condition.",
+      "assignments": 8,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "exempt": false,
+            "life": false,
+            "interest": false
+          },
+          "candidate_inputs": {
+            "exempt_institution_eligible": false,
+            "life_insurance_company": false,
+            "membership_interest_not_held_by_company": false,
+            "distribution_made": true
+          },
+          "reviewed_inputs": {
+            "corporateDirect207": true,
+            "exemptEligible": false,
+            "lifeException": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "exempt": false,
+            "life": false,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "exempt_institution_eligible": false,
+            "life_insurance_company": false,
+            "membership_interest_not_held_by_company": true,
+            "distribution_made": true
+          },
+          "reviewed_inputs": {
+            "corporateDirect207": true,
+            "exemptEligible": false,
+            "lifeException": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "exempt": false,
+            "life": true,
+            "interest": false
+          },
+          "candidate_inputs": {
+            "exempt_institution_eligible": false,
+            "life_insurance_company": true,
+            "membership_interest_not_held_by_company": false,
+            "distribution_made": true
+          },
+          "reviewed_inputs": {
+            "corporateDirect207": true,
+            "exemptEligible": false,
+            "lifeException": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "exempt": true,
+            "life": true,
+            "interest": true
+          },
+          "candidate_inputs": {
+            "exempt_institution_eligible": true,
+            "life_insurance_company": true,
+            "membership_interest_not_held_by_company": true,
+            "distribution_made": true
+          },
+          "reviewed_inputs": {
+            "corporateDirect207": true,
+            "exemptEligible": true,
+            "lifeException": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_offsets/tax-offset-67-25-1da.json",
+      "candidate_sha256": "f3164b1dc9d6c059667615d87b4a8af64a2da9a9bc8e3e6c39e883ba886107d4",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+      "reviewed_rule": "tax_offset_franked_pe_bar_s67_25",
+      "reviewed_formula_sha256": "bc48512b905becc0992ae74cd934bc7a64720154963d745002cb84a7f3a37692",
+      "assumptions": "The PE input includes the treaty or domestic definition as applicable. An entitled Division 207 distribution is supplied. The candidate requires both agreement and no agreement.",
+      "assignments": 32,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "foreign": true,
+            "business": true,
+            "pe": true,
+            "agreement": false,
+            "attributable": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "franked_distribution": true,
+            "foreign_resident": true,
+            "business_in_australia": true,
+            "permanent_establishment": true,
+            "double_tax_agreement": false,
+            "no_double_tax_agreement": true,
+            "distribution_attributable": true
+          },
+          "reviewed_inputs": {
+            "division207": true,
+            "foreignResidentAustralianPE": true,
+            "attributableToPE": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "foreign": true,
+            "business": true,
+            "pe": true,
+            "agreement": true,
+            "attributable": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "franked_distribution": true,
+            "foreign_resident": true,
+            "business_in_australia": true,
+            "permanent_establishment": true,
+            "double_tax_agreement": true,
+            "no_double_tax_agreement": false,
+            "distribution_attributable": true
+          },
+          "reviewed_inputs": {
+            "division207": true,
+            "foreignResidentAustralianPE": true,
+            "attributableToPE": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_offsets/tax-offset-67-30-1.json",
+      "candidate_sha256": "1544a7bb1d07ce326908a96131cd157d0a8a484f1ce21715b23e8d4bb76d66fd",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:30bee55454debb8da9490aeb78b01df36e9f01c5d3cb312978153aaeb098d0cf",
+      "reviewed_rule": "tax_offset_rd_refundable_s67_30",
+      "reviewed_formula_sha256": "e2e82e852c928d656bf4616f85851b4008ca239a16f809030d873970ddc9a220",
+      "assumptions": "The calculation disregards section 355-100(3). Only the subsection 67-30(1) route is compared.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "2230289697883784adc4e9f522759234f8d3565a54ce43cc1dc41e60a1c3a528"
+}

@@ -23073,6 +23073,249 @@
       },
       "expect": "disjoint",
       "interpretation": "Satisfaction of genuine effort for the required period excludes the subsection (2) route."
+    },
+    {
+      "id": "tax-67-25-trustee",
+      "variables": [
+        "division207",
+        "venture",
+        "noncomplying"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "tax_offset_franked_base_s67_25",
+              "inputs": {
+                "division207": {
+                  "var": "division207"
+                },
+                "subdivision210H": {
+                  "var": "venture"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_offset_franked_trustee_bar_s67_25",
+                "inputs": {
+                  "division207": {
+                    "var": "division207"
+                  },
+                  "nonComplyingFundTrustee": {
+                    "var": "noncomplying"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_offset_franked_trustee_bar_s67_25",
+          "inputs": {
+            "division207": {
+              "var": "division207"
+            },
+            "nonComplyingFundTrustee": {
+              "var": "noncomplying"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The non-complying fund trustee exclusion defeats the general franking refund rule."
+    },
+    {
+      "id": "tax-67-25-corporate",
+      "variables": [
+        "division207",
+        "venture",
+        "corporate",
+        "exempt",
+        "life"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "tax_offset_franked_base_s67_25",
+              "inputs": {
+                "division207": {
+                  "var": "division207"
+                },
+                "subdivision210H": {
+                  "var": "venture"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_offset_franked_corporate_bar_s67_25",
+                "inputs": {
+                  "corporateDirect207": {
+                    "var": "corporate"
+                  },
+                  "exemptEligible": {
+                    "var": "exempt"
+                  },
+                  "lifeException": {
+                    "var": "life"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_offset_franked_corporate_bar_s67_25",
+          "inputs": {
+            "corporateDirect207": {
+              "var": "corporate"
+            },
+            "exemptEligible": {
+              "var": "exempt"
+            },
+            "lifeException": {
+              "var": "life"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A direct corporate Division 207 exclusion applies unless an exception holds."
+    },
+    {
+      "id": "tax-67-25-foreign-pe",
+      "variables": [
+        "division207",
+        "venture",
+        "pe",
+        "attributable"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "tax_offset_franked_base_s67_25",
+              "inputs": {
+                "division207": {
+                  "var": "division207"
+                },
+                "subdivision210H": {
+                  "var": "venture"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "tax_offset_franked_pe_bar_s67_25",
+                "inputs": {
+                  "division207": {
+                    "var": "division207"
+                  },
+                  "foreignResidentAustralianPE": {
+                    "var": "pe"
+                  },
+                  "attributableToPE": {
+                    "var": "attributable"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_offset_franked_pe_bar_s67_25",
+          "inputs": {
+            "division207": {
+              "var": "division207"
+            },
+            "foreignResidentAustralianPE": {
+              "var": "pe"
+            },
+            "attributableToPE": {
+              "var": "attributable"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A qualifying foreign permanent establishment exclusion defeats refundability."
+    },
+    {
+      "id": "tax-67-25-corporate-exception",
+      "variables": [
+        "corporate",
+        "exempt",
+        "life"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_offset_franked_corporate_bar_s67_25",
+          "inputs": {
+            "corporateDirect207": {
+              "var": "corporate"
+            },
+            "exemptEligible": {
+              "var": "exempt"
+            },
+            "lifeException": {
+              "var": "life"
+            }
+          }
+        }
+      },
+      "barred": {
+        "or": [
+          {
+            "var": "exempt"
+          },
+          {
+            "var": "life"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The eligible institution and specified life-insurance exceptions prevent the direct corporate exclusion."
+    },
+    {
+      "id": "tax-65-30-no-taxable-income",
+      "variables": [
+        "taxable",
+        "excess"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_offset_reduce_carry_s65_30",
+          "inputs": {
+            "taxableIncome": {
+              "var": "taxable"
+            },
+            "excessCarried": {
+              "var": "excess"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "taxable"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 65-30(2) reduction requires taxable income in the year."
     }
   ]
 }

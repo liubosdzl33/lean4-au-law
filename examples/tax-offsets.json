@@ -1,0 +1,1 @@
+{"basic":100,"medicare":30,"surcharge":20,"offsets":[{"id":1,"kind":"refundable","arose":1,"cents":80},{"id":2,"kind":"foreignIncome","arose":2,"cents":145},{"id":3,"kind":"other","arose":0,"cents":20}]}

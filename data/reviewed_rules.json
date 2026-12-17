@@ -132371,6 +132371,574 @@
       "excerpt_sha256": "ce6be5491eda51a37a83d14bffbcbd0c011a3da8005d3dcfaa475acec6d68b20",
       "reviewed_on": "2026-12-17",
       "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision GC — Cancellation of regional sponsored employment visas / section 137Q Cancellation of regional sponsored employment visas / subsection (3)"
+    },
+    {
+      "id": "tax_offset_item_3_s63_10",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Table item 3 covers working Australians. The item number determines priority, with treatment of excess specified in the table.",
+      "unit": "table_item",
+      "value": 3,
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "63-10",
+      "provision_key": "v3:907b0c352205e925be74f7bc327c520f5196c0d57f4be7a01e1f16656cef51cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1)"
+    },
+    {
+      "id": "tax_offset_item_5_s63_10",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Table item 5 covers low income aged persons and pensioners. The item number determines priority, with treatment of excess specified in the table.",
+      "unit": "table_item",
+      "value": 5,
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "63-10",
+      "provision_key": "v3:907b0c352205e925be74f7bc327c520f5196c0d57f4be7a01e1f16656cef51cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1)"
+    },
+    {
+      "id": "tax_offset_item_10_s63_10",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Table item 10 covers trustee assessed under section 98. The item number determines priority, with treatment of excess specified in the table.",
+      "unit": "table_item",
+      "value": 10,
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "63-10",
+      "provision_key": "v3:907b0c352205e925be74f7bc327c520f5196c0d57f4be7a01e1f16656cef51cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1)"
+    },
+    {
+      "id": "tax_offset_item_15_s63_10",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Table item 15 covers certain benefits. The item number determines priority, with treatment of excess specified in the table.",
+      "unit": "table_item",
+      "value": 15,
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "63-10",
+      "provision_key": "v3:907b0c352205e925be74f7bc327c520f5196c0d57f4be7a01e1f16656cef51cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1)"
+    },
+    {
+      "id": "tax_offset_item_20_s63_10",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Table item 20 covers residual nonrefundable. The item number determines priority, with treatment of excess specified in the table.",
+      "unit": "table_item",
+      "value": 20,
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "63-10",
+      "provision_key": "v3:907b0c352205e925be74f7bc327c520f5196c0d57f4be7a01e1f16656cef51cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1)"
+    },
+    {
+      "id": "tax_offset_item_21_s63_10",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Table item 21 covers veterans superannuation. The item number determines priority, with treatment of excess specified in the table.",
+      "unit": "table_item",
+      "value": 21,
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "63-10",
+      "provision_key": "v3:907b0c352205e925be74f7bc327c520f5196c0d57f4be7a01e1f16656cef51cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1)"
+    },
+    {
+      "id": "tax_offset_item_22_s63_10",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Table item 22 covers foreign income tax. The item number determines priority, with treatment of excess specified in the table.",
+      "unit": "table_item",
+      "value": 22,
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "63-10",
+      "provision_key": "v3:907b0c352205e925be74f7bc327c520f5196c0d57f4be7a01e1f16656cef51cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1)"
+    },
+    {
+      "id": "tax_offset_item_30_s63_10",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Table item 30 covers landcare and water facility. The item number determines priority, with treatment of excess specified in the table.",
+      "unit": "table_item",
+      "value": 30,
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "63-10",
+      "provision_key": "v3:907b0c352205e925be74f7bc327c520f5196c0d57f4be7a01e1f16656cef51cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1)"
+    },
+    {
+      "id": "tax_offset_item_32_s63_10",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Table item 32 covers ESVCLP. The item number determines priority, with treatment of excess specified in the table.",
+      "unit": "table_item",
+      "value": 32,
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "63-10",
+      "provision_key": "v3:907b0c352205e925be74f7bc327c520f5196c0d57f4be7a01e1f16656cef51cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1)"
+    },
+    {
+      "id": "tax_offset_item_33_s63_10",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Table item 33 covers early stage investors. The item number determines priority, with treatment of excess specified in the table.",
+      "unit": "table_item",
+      "value": 33,
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "63-10",
+      "provision_key": "v3:907b0c352205e925be74f7bc327c520f5196c0d57f4be7a01e1f16656cef51cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1)"
+    },
+    {
+      "id": "tax_offset_item_35_s63_10",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Table item 35 covers nonrefundable R&D. The item number determines priority, with treatment of excess specified in the table.",
+      "unit": "table_item",
+      "value": 35,
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "63-10",
+      "provision_key": "v3:907b0c352205e925be74f7bc327c520f5196c0d57f4be7a01e1f16656cef51cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1)"
+    },
+    {
+      "id": "tax_offset_item_40_s63_10",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Table item 40 covers refundable. The item number determines priority, with treatment of excess specified in the table.",
+      "unit": "table_item",
+      "value": 40,
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "63-10",
+      "provision_key": "v3:907b0c352205e925be74f7bc327c520f5196c0d57f4be7a01e1f16656cef51cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1)"
+    },
+    {
+      "id": "tax_offset_item_45_s63_10",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Table item 45 covers franking deficit tax. The item number determines priority, with treatment of excess specified in the table.",
+      "unit": "table_item",
+      "value": 45,
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "63-10",
+      "provision_key": "v3:907b0c352205e925be74f7bc327c520f5196c0d57f4be7a01e1f16656cef51cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1)"
+    },
+    {
+      "id": "tax_offset_earlier_same_item_s63_10",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Within the same table item, apply offsets in the order in which they arose.",
+      "boolean_inputs": [
+        "sameItem",
+        "earlierArose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sameItem"
+          },
+          {
+            "var": "earlierArose"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "63-10",
+      "provision_key": "v3:907b0c352205e925be74f7bc327c520f5196c0d57f4be7a01e1f16656cef51cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (2)"
+    },
+    {
+      "id": "tax_offset_base_rate_cents_s65_30",
+      "kind": "reviewed_natural_constant",
+      "review_note": "A base rate entity uses 25 cents per dollar of net exempt income.",
+      "unit": "cents_per_dollar",
+      "value": 25,
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "65-30",
+      "provision_key": "v3:4c1ef5d983a486ddc182e80c2050ddfc28fe91b1960a1b5ec648ae1c6588c42a",
+      "extractor_version": 5,
+      "excerpt_sha256": "d8ce520409c5617351394f510aed85b0fdd658951e2d7c1063928805f8842dba",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 65 — Tax offset carry forward rules / Operative provisions / section 65-30 Amount carried forward / subsection (2)"
+    },
+    {
+      "id": "tax_offset_other_rate_cents_s65_30",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Other entities use 30 cents per dollar of net exempt income.",
+      "unit": "cents_per_dollar",
+      "value": 30,
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "65-30",
+      "provision_key": "v3:4c1ef5d983a486ddc182e80c2050ddfc28fe91b1960a1b5ec648ae1c6588c42a",
+      "extractor_version": 5,
+      "excerpt_sha256": "d8ce520409c5617351394f510aed85b0fdd658951e2d7c1063928805f8842dba",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 65 — Tax offset carry forward rules / Operative provisions / section 65-30 Amount carried forward / subsection (2)"
+    },
+    {
+      "id": "tax_offset_reduce_carry_s65_30",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a carried-forward excess, the net-exempt-income reduction applies if the entity has taxable income.",
+      "boolean_inputs": [
+        "taxableIncome",
+        "excessCarried"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "taxableIncome"
+          },
+          {
+            "var": "excessCarried"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "65-30",
+      "provision_key": "v3:4c1ef5d983a486ddc182e80c2050ddfc28fe91b1960a1b5ec648ae1c6588c42a",
+      "extractor_version": 5,
+      "excerpt_sha256": "d8ce520409c5617351394f510aed85b0fdd658951e2d7c1063928805f8842dba",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 65 — Tax offset carry forward rules / Operative provisions / section 65-30 Amount carried forward / subsection (2)"
+    },
+    {
+      "id": "tax_offset_base_rate_cents_s65_35",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Each 25 cents of offset reduces a base rate entity’s net exempt income by one dollar.",
+      "unit": "cents_per_dollar",
+      "value": 25,
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "65-35",
+      "provision_key": "v3:51979204738e52315392d283f31e71aa132f85ab90cc5fae136f2e2b68189a65",
+      "extractor_version": 5,
+      "excerpt_sha256": "08c2725489c2a9ace58b240e2ce02f5252dc7f961170a092405d1b34240e2e3b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 65 — Tax offset carry forward rules / Operative provisions / section 65-35 How to apply carried forward tax offsets / subsection (3A)"
+    },
+    {
+      "id": "tax_offset_other_rate_cents_s65_35",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Otherwise each 30 cents of offset reduces net exempt income by one dollar.",
+      "unit": "cents_per_dollar",
+      "value": 30,
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "65-35",
+      "provision_key": "v3:51979204738e52315392d283f31e71aa132f85ab90cc5fae136f2e2b68189a65",
+      "extractor_version": 5,
+      "excerpt_sha256": "08c2725489c2a9ace58b240e2ce02f5252dc7f961170a092405d1b34240e2e3b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 65 — Tax offset carry forward rules / Operative provisions / section 65-35 How to apply carried forward tax offsets / subsection (3A)"
+    },
+    {
+      "id": "tax_offset_prior_exempt_s65_35",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Before reducing income tax in a later taxable year, apply the offset to net exempt income of that year and relevant intervening years.",
+      "boolean_inputs": [
+        "laterYearTaxable",
+        "currentOrInterveningUnappliedYear"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "laterYearTaxable"
+          },
+          {
+            "var": "currentOrInterveningUnappliedYear"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "65-35",
+      "provision_key": "v3:51979204738e52315392d283f31e71aa132f85ab90cc5fae136f2e2b68189a65",
+      "extractor_version": 5,
+      "excerpt_sha256": "08c2725489c2a9ace58b240e2ce02f5252dc7f961170a092405d1b34240e2e3b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 65 — Tax offset carry forward rules / Operative provisions / section 65-35 How to apply carried forward tax offsets / subsection (3)"
+    },
+    {
+      "id": "tax_offset_refundable_scope_s67_20",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Division 67 applies only to an offset stated to be subject to the refundable tax offset rules.",
+      "boolean_inputs": [
+        "statedSubjectToRefundableRules"
+      ],
+      "formula": {
+        "var": "statedSubjectToRefundableRules"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "67-20",
+      "provision_key": "v3:dabf01e57c7b71eb4a89452edd026b1a655976d4654b84a67050761f1fced62f",
+      "extractor_version": 5,
+      "excerpt_sha256": "5348264e2770d74449266b970611cff21099a2dfbd32d4d1ed7cff54fbc98803",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-20 Which tax offsets this Division applies to"
+    },
+    {
+      "id": "tax_offset_franked_base_s67_25",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Offsets under Division 207 or Subdivision 210-H are refundable unless an exception in this section applies.",
+      "boolean_inputs": [
+        "division207",
+        "subdivision210H"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "division207"
+          },
+          {
+            "var": "subdivision210H"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "67-25",
+      "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+      "extractor_version": 5,
+      "excerpt_sha256": "11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-25 Refundable tax offsets—franked distributions / subsection (1)"
+    },
+    {
+      "id": "tax_offset_franked_trustee_bar_s67_25",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The trustee of a non-complying superannuation or approved deposit fund is excluded for the specified Division 207 offset.",
+      "boolean_inputs": [
+        "division207",
+        "nonComplyingFundTrustee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "division207"
+          },
+          {
+            "var": "nonComplyingFundTrustee"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "67-25",
+      "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+      "extractor_version": 5,
+      "excerpt_sha256": "11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-25 Refundable tax offsets—franked distributions / subsection (1A)"
+    },
+    {
+      "id": "tax_offset_franked_trust_bar_s67_25",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified indirect-flow trustee assessed under section 98 or 99A is excluded.",
+      "boolean_inputs": [
+        "specifiedIndirectFlow",
+        "trusteeAssessed98Or99A"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedIndirectFlow"
+          },
+          {
+            "var": "trusteeAssessed98Or99A"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "67-25",
+      "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+      "extractor_version": 5,
+      "excerpt_sha256": "11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-25 Refundable tax offsets—franked distributions / subsection (1B)"
+    },
+    {
+      "id": "tax_offset_franked_corporate_bar_s67_25",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A corporate direct Division 207 offset is excluded unless the eligible exempt institution or specified life-insurance exception applies.",
+      "boolean_inputs": [
+        "corporateDirect207",
+        "exemptEligible",
+        "lifeException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporateDirect207"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "exemptEligible"
+                },
+                {
+                  "var": "lifeException"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "67-25",
+      "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+      "extractor_version": 5,
+      "excerpt_sha256": "11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-25 Refundable tax offsets—franked distributions / subsection (1C)"
+    },
+    {
+      "id": "tax_offset_franked_indirect_bar_s67_25",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A corporate indirect Division 207 offset is excluded unless the eligible exempt institution or specified life-insurance exception applies.",
+      "boolean_inputs": [
+        "corporateIndirect207",
+        "exemptEligible",
+        "lifeException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporateIndirect207"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "exemptEligible"
+                },
+                {
+                  "var": "lifeException"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "67-25",
+      "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+      "extractor_version": 5,
+      "excerpt_sha256": "11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-25 Refundable tax offsets—franked distributions / subsection (1D)"
+    },
+    {
+      "id": "tax_offset_franked_pe_bar_s67_25",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified foreign resident Australian permanent establishment offset attributable to that establishment is excluded.",
+      "boolean_inputs": [
+        "division207",
+        "foreignResidentAustralianPE",
+        "attributableToPE"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "division207"
+          },
+          {
+            "var": "foreignResidentAustralianPE"
+          },
+          {
+            "var": "attributableToPE"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "67-25",
+      "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+      "extractor_version": 5,
+      "excerpt_sha256": "11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-25 Refundable tax offsets—franked distributions / subsection (1DA)"
+    },
+    {
+      "id": "tax_offset_venture_corporate_bar_s67_25",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A corporate direct venture-capital-credit offset is excluded unless the specified life-insurance exception applies.",
+      "boolean_inputs": [
+        "corporateVentureDirect",
+        "lifeVentureException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporateVentureDirect"
+          },
+          {
+            "not": {
+              "var": "lifeVentureException"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "67-25",
+      "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+      "extractor_version": 5,
+      "excerpt_sha256": "11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-25 Refundable tax offsets—franked distributions / subsection (1E)"
+    },
+    {
+      "id": "tax_offset_rd_refundable_s67_30",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An R&D offset calculated under item 1 of section 355-100(1), disregarding subsection (3), is refundable. Subsections (2) and (3) extend the rule.",
+      "boolean_inputs": [
+        "rdOffset",
+        "item1IgnoringSubsection3"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rdOffset"
+          },
+          {
+            "var": "item1IgnoringSubsection3"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "67-30",
+      "provision_key": "v3:30bee55454debb8da9490aeb78b01df36e9f01c5d3cb312978153aaeb098d0cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e32b7bf877d927232d42478e266dd933da978595d00f87ae685e7ce80755a63",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-30 Refundable tax offsets—R&D / subsection (1)"
     }
   ]
 }

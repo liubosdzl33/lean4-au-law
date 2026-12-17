@@ -1,0 +1,137 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:25:00.550435+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "65-35",
+  "provision_key": "v3:51979204738e52315392d283f31e71aa132f85ab90cc5fae136f2e2b68189a65",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 65 — Tax offset carry forward rules / Operative provisions / section 65-35 How to apply carried forward tax offsets",
+  "extractor_version": 5,
+  "provision_sha256": "08c2725489c2a9ace58b240e2ce02f5252dc7f961170a092405d1b34240e2e3b",
+  "focus": "3",
+  "focus_span": {
+    "start": 389,
+    "end": 1026,
+    "sha256": "1d78c939b02d39f6f19e3c72c87a7e2fb5b8861ce5f451ca52b5fa57dcb88585"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Which years of net exempt income must be reduced before applying a carried offset to tax? Name the rule draft_tax_offset_65_35_3.",
+  "usage": {
+    "elapsed_ms": 2275.86,
+    "prompt_sha256": "7e48184eff805d22204bbf5d0bdb65cf6c3aba58bb97aa100b33968bc9be70a3",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 487,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 201,
+    "load_duration_ns": 126540445
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2275.86,
+        "prompt_sha256": "7e48184eff805d22204bbf5d0bdb65cf6c3aba58bb97aa100b33968bc9be70a3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 487,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 201,
+        "load_duration_ns": 126540445
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_tax_offset_65_35_3",
+    "meaning": "true means the tax offset must be applied to reduce net exempt income to nil before applying it to reduce income tax in a later income year",
+    "inputs": [
+      "tax_offset_applied",
+      "taxable_income_exists",
+      "net_exempt_income_exists"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "tax_offset_applied",
+          "value": false
+        },
+        {
+          "input": "taxable_income_exists",
+          "value": true
+        },
+        {
+          "input": "net_exempt_income_exists",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "tax_offset_applied",
+          "value": false
+        },
+        {
+          "input": "taxable_income_exists",
+          "value": true
+        },
+        {
+          "input": "net_exempt_income_exists",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3",
+    "limitations": [
+      "does not model the specific sequence of income years",
+      "does not model the exact conditions under which the tax offset arose"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "not": {
+              "var": "tax_offset_applied"
+            }
+          },
+          {
+            "var": "taxable_income_exists"
+          },
+          {
+            "var": "net_exempt_income_exists"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "not": {
+              "var": "tax_offset_applied"
+            }
+          },
+          {
+            "var": "taxable_income_exists"
+          },
+          {
+            "var": "net_exempt_income_exists"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 389,
+    "end": 842,
+    "sha256": "e69ed0024a8c686d788a3af3056f0eca6ad79e584968dc12c30de87d3adf11f4"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

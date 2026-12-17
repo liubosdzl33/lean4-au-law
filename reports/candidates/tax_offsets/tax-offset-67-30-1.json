@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:26:24.315759+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "67-30",
+  "provision_key": "v3:30bee55454debb8da9490aeb78b01df36e9f01c5d3cb312978153aaeb098d0cf",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-30 Refundable tax offsets—R&D",
+  "extractor_version": 5,
+  "provision_sha256": "9e32b7bf877d927232d42478e266dd933da978595d00f87ae685e7ce80755a63",
+  "focus": "1",
+  "focus_span": {
+    "start": 35,
+    "end": 467,
+    "sha256": "673e52d8eaf233e3e0cc945e8bfec924a6421e013c952bdf7d9497a32ad2d7a8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is an R&D offset subject to the refundable rules under subsection 67-30(1)? Name the rule draft_tax_offset_67_30_1.",
+  "usage": {
+    "elapsed_ms": 3305.69,
+    "prompt_sha256": "f76eb3832e73ebc1c1653854cde3d2801b3878fca4020c319948a3507287e9dd",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 482,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 232,
+    "load_duration_ns": 133276506
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3305.69,
+        "prompt_sha256": "f76eb3832e73ebc1c1653854cde3d2801b3878fca4020c319948a3507287e9dd",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 482,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 232,
+        "load_duration_ns": 133276506
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_tax_offset_67_30_1",
+    "meaning": "true means the R&D offset is subject to refundable rules",
+    "inputs": [
+      "tax_offset_entitled_rnd_entity",
+      "amount_worked_out_item_1",
+      "disregard_subsection_355_100_3"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "tax_offset_entitled_rnd_entity",
+          "value": true
+        },
+        {
+          "input": "amount_worked_out_item_1",
+          "value": true
+        },
+        {
+          "input": "disregard_subsection_355_100_3",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the interaction with subsection 355-100(3) is not modeled",
+      "the non-refundable alternative in item 35 is not modeled",
+      "the full context of section 355-100 is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "tax_offset_entitled_rnd_entity"
+      },
+      {
+        "var": "amount_worked_out_item_1"
+      },
+      {
+        "var": "disregard_subsection_355_100_3"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 35,
+    "end": 343,
+    "sha256": "edbaf013aad6126eefe596c30130b0e7f19acb44439ba61ce244022253c01479"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

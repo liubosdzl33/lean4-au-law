@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "income-tax-assessment-act-1997",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "extractor_version": 5,
+  "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+  "focus": "1E",
+  "focus_sha256": "f3c9a933a40878e42bd59b956dca52514fe6753c12cdcda38abd535358f52c86",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2497.4,
+        "prompt_sha256": "2ca1c0115aeed1a8d94ee914a45db02e73d611d4f348ccc80508e78069e9d9ca",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 482,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 232,
+        "load_duration_ns": 141312418
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2956.42,
+        "prompt_sha256": "e3e892f93bfd5d1781bd96f7dc73cf89080d586253a598af2952122465e1e39f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 705,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 247,
+        "load_duration_ns": 135672059
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2715.05,
+        "prompt_sha256": "6bf07f5dbda73cd6ff5ff6ebb95e2b14e37a1451e7b824b776d93a23c084933f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 720,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 219,
+        "load_duration_ns": 132741100
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    }
+  ]
+}

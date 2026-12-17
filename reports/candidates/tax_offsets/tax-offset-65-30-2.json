@@ -1,0 +1,93 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:24:53.493774+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "65-30",
+  "provision_key": "v3:4c1ef5d983a486ddc182e80c2050ddfc28fe91b1960a1b5ec648ae1c6588c42a",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 65 — Tax offset carry forward rules / Operative provisions / section 65-30 Amount carried forward",
+  "extractor_version": 5,
+  "provision_sha256": "d8ce520409c5617351394f510aed85b0fdd658951e2d7c1063928805f8842dba",
+  "focus": "2",
+  "focus_span": {
+    "start": 148,
+    "end": 440,
+    "sha256": "09880a315bf6408e11276542df4027a3bf0bc2ba6db83964faabac3ddbfb443e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is the net exempt income reduction applied to a carried offset? Name the rule draft_tax_offset_65_30_2.",
+  "usage": {
+    "elapsed_ms": 1390.93,
+    "prompt_sha256": "f142ac8b9e4bf16f012b4bc862fa6e99fab92704d28e4d555b23d8d4769a1525",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 417,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 118,
+    "load_duration_ns": 140084799
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1390.93,
+        "prompt_sha256": "f142ac8b9e4bf16f012b4bc862fa6e99fab92704d28e4d555b23d8d4769a1525",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 417,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 118,
+        "load_duration_ns": 140084799
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_tax_offset_65_30_2",
+    "meaning": "true means the net exempt income reduction is applied to a carried offset",
+    "inputs": [
+      "taxable_income",
+      "net_exempt_income"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "taxable_income",
+          "value": true
+        },
+        {
+          "input": "net_exempt_income",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "the specific rate (0.25 or 0.3) depends on entity status, which is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "taxable_income"
+      },
+      {
+        "var": "net_exempt_income"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 391,
+    "end": 440,
+    "sha256": "b138040422a23c1d59ec88c83147bb00c3b74dd4a835af093663c600fbf3964b"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

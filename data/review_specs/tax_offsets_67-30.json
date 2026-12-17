@@ -1,0 +1,56 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "67-30",
+  "provision_key": "v3:30bee55454debb8da9490aeb78b01df36e9f01c5d3cb312978153aaeb098d0cf",
+  "provision_sha256": "9e32b7bf877d927232d42478e266dd933da978595d00f87ae685e7ce80755a63",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "67-30": {
+      "start": 0,
+      "end": 1506,
+      "sha256": "9e32b7bf877d927232d42478e266dd933da978595d00f87ae685e7ce80755a63"
+    },
+    "67-30(1)": {
+      "start": 35,
+      "end": 467,
+      "sha256": "673e52d8eaf233e3e0cc945e8bfec924a6421e013c952bdf7d9497a32ad2d7a8"
+    },
+    "67-30(2)": {
+      "start": 467,
+      "end": 952,
+      "sha256": "484d7446cc30f3ac51e8a19f1605e5dfd93ab3051af3c68ba18ba2c41d98c548"
+    },
+    "67-30(3)": {
+      "start": 952,
+      "end": 1506,
+      "sha256": "ddca7a580bed47427609e04dcd485d6cb30a6d10fd224836cd5d37d8100710d6"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_offset_rd_refundable_s67_30",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "rdOffset",
+        "item1IgnoringSubsection3"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rdOffset"
+          },
+          {
+            "var": "item1IgnoringSubsection3"
+          }
+        ]
+      },
+      "review_note": "An R&D offset calculated under item 1 of section 355-100(1), disregarding subsection (3), is refundable. Subsections (2) and (3) extend the rule.",
+      "passage_ids": [
+        "67-30(1)"
+      ]
+    }
+  ]
+}

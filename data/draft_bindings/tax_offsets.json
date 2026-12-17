@@ -1,0 +1,197 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/tax_offsets/tax-offset-63-10-2.json",
+      "reviewed_rule": "tax_offset_earlier_same_item_s63_10",
+      "variables": [
+        "same",
+        "carry",
+        "different",
+        "earlier"
+      ],
+      "candidate_bindings": {
+        "offsets_same_table_item": {
+          "var": "same"
+        },
+        "carry_forward_offsets": {
+          "var": "carry"
+        },
+        "different_income_years": {
+          "var": "different"
+        }
+      },
+      "reviewed_bindings": {
+        "sameItem": {
+          "var": "same"
+        },
+        "earlierArose": {
+          "var": "earlier"
+        }
+      },
+      "assumptions": "The first offset is the one being considered for priority. Different income years imply that the first arose earlier. Within-item order also applies to offsets from the same year.",
+      "domain": {
+        "or": [
+          {
+            "not": {
+              "var": "different"
+            }
+          },
+          {
+            "var": "earlier"
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/tax_offsets/tax-offset-67-25-1a.json",
+      "reviewed_rule": "tax_offset_franked_trustee_bar_s67_25",
+      "variables": [
+        "super",
+        "deposit"
+      ],
+      "candidate_bindings": {
+        "trustee_entitled_to_tax_offset": true,
+        "franked_distribution_made_to_trustee": true,
+        "non_complying_superannuation_fund": {
+          "var": "super"
+        },
+        "non_complying_approved_deposit_fund": {
+          "var": "deposit"
+        }
+      },
+      "reviewed_bindings": {
+        "division207": true,
+        "nonComplyingFundTrustee": {
+          "or": [
+            {
+              "var": "super"
+            },
+            {
+              "var": "deposit"
+            }
+          ]
+        }
+      },
+      "assumptions": "The trustee is entitled under Division 207 on a distribution made or flowing to it. The two non-complying fund categories are alternatives."
+    },
+    {
+      "candidate": "reports/candidates/tax_offsets_short/tax-offset-67-25-1c-short.json",
+      "reviewed_rule": "tax_offset_franked_corporate_bar_s67_25",
+      "variables": [
+        "exempt",
+        "life",
+        "interest"
+      ],
+      "candidate_bindings": {
+        "exempt_institution_eligible": {
+          "var": "exempt"
+        },
+        "life_insurance_company": {
+          "var": "life"
+        },
+        "membership_interest_not_held_by_company": {
+          "var": "interest"
+        },
+        "distribution_made": true
+      },
+      "reviewed_bindings": {
+        "corporateDirect207": true,
+        "exemptEligible": {
+          "var": "exempt"
+        },
+        "lifeException": {
+          "and": [
+            {
+              "var": "life"
+            },
+            {
+              "var": "interest"
+            }
+          ]
+        }
+      },
+      "assumptions": "A corporate direct Division 207 offset is supplied. Interest denotes the full statutory period and shareholder condition."
+    },
+    {
+      "candidate": "reports/candidates/tax_offsets/tax-offset-67-25-1da.json",
+      "reviewed_rule": "tax_offset_franked_pe_bar_s67_25",
+      "variables": [
+        "foreign",
+        "business",
+        "pe",
+        "agreement",
+        "attributable"
+      ],
+      "candidate_bindings": {
+        "notice_given": true,
+        "franked_distribution": true,
+        "foreign_resident": {
+          "var": "foreign"
+        },
+        "business_in_australia": {
+          "var": "business"
+        },
+        "permanent_establishment": {
+          "var": "pe"
+        },
+        "double_tax_agreement": {
+          "var": "agreement"
+        },
+        "no_double_tax_agreement": {
+          "not": {
+            "var": "agreement"
+          }
+        },
+        "distribution_attributable": {
+          "var": "attributable"
+        }
+      },
+      "reviewed_bindings": {
+        "division207": true,
+        "foreignResidentAustralianPE": {
+          "and": [
+            {
+              "var": "foreign"
+            },
+            {
+              "var": "business"
+            },
+            {
+              "var": "pe"
+            }
+          ]
+        },
+        "attributableToPE": {
+          "var": "attributable"
+        }
+      },
+      "assumptions": "The PE input includes the treaty or domestic definition as applicable. An entitled Division 207 distribution is supplied. The candidate requires both agreement and no agreement."
+    },
+    {
+      "candidate": "reports/candidates/tax_offsets/tax-offset-67-30-1.json",
+      "reviewed_rule": "tax_offset_rd_refundable_s67_30",
+      "variables": [
+        "rd",
+        "item1"
+      ],
+      "candidate_bindings": {
+        "tax_offset_entitled_rnd_entity": {
+          "var": "rd"
+        },
+        "amount_worked_out_item_1": {
+          "var": "item1"
+        },
+        "disregard_subsection_355_100_3": true
+      },
+      "reviewed_bindings": {
+        "rdOffset": {
+          "var": "rd"
+        },
+        "item1IgnoringSubsection3": {
+          "var": "item1"
+        }
+      },
+      "assumptions": "The calculation disregards section 355-100(3). Only the subsection 67-30(1) route is compared."
+    }
+  ]
+}

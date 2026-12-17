@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "income-tax-assessment-act-1997",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "extractor_version": 5,
+  "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+  "focus": "1C",
+  "focus_sha256": "b7b636cad61355e2276ffbe8f47a4337ec5f1b19b436146c3f85ff92c01b969d",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3722.32,
+        "prompt_sha256": "ab211ab1d3e3112ab9ef7cb836850070f7a7344cb4f1df2cc11031e8b8388687",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 492,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 299,
+        "load_duration_ns": 140539129
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['corporate_tax_entity', 'franked_distribution', 'tax_offset_division_207']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3436.75,
+        "prompt_sha256": "dc55e29a55de67d0f75d4189535f80781225803ed0e7eb4c3dc203e040fd9e9c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 798,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 298,
+        "load_duration_ns": 132148714
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3270.65,
+        "prompt_sha256": "3f4770bd403e15901bffc00eb5b55d9d498eff95c81c2f01d32de0cfa020c955",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 779,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 262,
+        "load_duration_ns": 139486825
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['corporate_tax_entity', 'franked_distribution', 'tax_offset_division_207']"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:24:47.022961+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "63-10",
+  "provision_key": "v3:907b0c352205e925be74f7bc327c520f5196c0d57f4be7a01e1f16656cef51cd",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules",
+  "extractor_version": 5,
+  "provision_sha256": "53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844",
+  "focus": "2",
+  "focus_span": {
+    "start": 3633,
+    "end": 3826,
+    "sha256": "2e9cb831d7b45f55497572a56c0f93e1c81ea38c30c6d0e4d05f327ccf2befc0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "How are offsets within the same table item ordered? Name the rule draft_tax_offset_63_10_2.",
+  "usage": {
+    "elapsed_ms": 2276.73,
+    "prompt_sha256": "e7aaf29ee4252c187a5cb9ebda6b0c8c430cd8298976e505bc14f2dcb7dff3a1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 563,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 194,
+    "load_duration_ns": 135510143
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1925.06,
+        "prompt_sha256": "9a725b1155781eca3bcc2a1c28dfab5d12aa20c594a3b1228cd4564d8e8d8c98",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 369,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 172,
+        "load_duration_ns": 134841565
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2276.73,
+        "prompt_sha256": "e7aaf29ee4252c187a5cb9ebda6b0c8c430cd8298976e505bc14f2dcb7dff3a1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 563,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 194,
+        "load_duration_ns": 135510143
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_tax_offset_63_10_2",
+    "meaning": "true means offsets are ordered by the order in which they arose within the same table item",
+    "inputs": [
+      "offsets_same_table_item",
+      "carry_forward_offsets",
+      "different_income_years"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "offsets_same_table_item",
+          "value": true
+        },
+        {
+          "input": "carry_forward_offsets",
+          "value": true
+        },
+        {
+          "input": "different_income_years",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "offsets_same_table_item",
+          "value": true
+        },
+        {
+          "input": "carry_forward_offsets",
+          "value": true
+        },
+        {
+          "input": "different_income_years",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "order_of_arising_not_specified",
+      "no_mechanism_for_resolving_conflicts",
+      "no_mechanism_for_resolving_conflicts_between_carried_forward_offsets"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "offsets_same_table_item"
+          },
+          {
+            "var": "carry_forward_offsets"
+          },
+          {
+            "var": "different_income_years"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "offsets_same_table_item"
+          },
+          {
+            "var": "carry_forward_offsets"
+          },
+          {
+            "var": "different_income_years"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3633,
+    "end": 3710,
+    "sha256": "9ea8397724b477a5ac5a836946d4962615999b93d088dba6febd23485f669bda"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

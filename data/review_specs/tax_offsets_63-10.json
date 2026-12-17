@@ -1,0 +1,194 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "63-10",
+  "provision_key": "v3:907b0c352205e925be74f7bc327c520f5196c0d57f4be7a01e1f16656cef51cd",
+  "provision_sha256": "53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "63-10": {
+      "start": 0,
+      "end": 3826,
+      "sha256": "53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844"
+    },
+    "63-10(1)": {
+      "start": 23,
+      "end": 3633,
+      "sha256": "ba5eb7ae10860c621880652b396dd1969193381d61a408fa79b81bcf4bc6f559"
+    },
+    "63-10(2)": {
+      "start": 3633,
+      "end": 3826,
+      "sha256": "2e9cb831d7b45f55497572a56c0f93e1c81ea38c30c6d0e4d05f327ccf2befc0"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_offset_item_3_s63_10",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 3,
+      "unit": "table_item",
+      "review_note": "Table item 3 covers working Australians. The item number determines priority, with treatment of excess specified in the table.",
+      "passage_ids": [
+        "63-10(1)"
+      ]
+    },
+    {
+      "id": "tax_offset_item_5_s63_10",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 5,
+      "unit": "table_item",
+      "review_note": "Table item 5 covers low income aged persons and pensioners. The item number determines priority, with treatment of excess specified in the table.",
+      "passage_ids": [
+        "63-10(1)"
+      ]
+    },
+    {
+      "id": "tax_offset_item_10_s63_10",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 10,
+      "unit": "table_item",
+      "review_note": "Table item 10 covers trustee assessed under section 98. The item number determines priority, with treatment of excess specified in the table.",
+      "passage_ids": [
+        "63-10(1)"
+      ]
+    },
+    {
+      "id": "tax_offset_item_15_s63_10",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 15,
+      "unit": "table_item",
+      "review_note": "Table item 15 covers certain benefits. The item number determines priority, with treatment of excess specified in the table.",
+      "passage_ids": [
+        "63-10(1)"
+      ]
+    },
+    {
+      "id": "tax_offset_item_20_s63_10",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 20,
+      "unit": "table_item",
+      "review_note": "Table item 20 covers residual nonrefundable. The item number determines priority, with treatment of excess specified in the table.",
+      "passage_ids": [
+        "63-10(1)"
+      ]
+    },
+    {
+      "id": "tax_offset_item_21_s63_10",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 21,
+      "unit": "table_item",
+      "review_note": "Table item 21 covers veterans superannuation. The item number determines priority, with treatment of excess specified in the table.",
+      "passage_ids": [
+        "63-10(1)"
+      ]
+    },
+    {
+      "id": "tax_offset_item_22_s63_10",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 22,
+      "unit": "table_item",
+      "review_note": "Table item 22 covers foreign income tax. The item number determines priority, with treatment of excess specified in the table.",
+      "passage_ids": [
+        "63-10(1)"
+      ]
+    },
+    {
+      "id": "tax_offset_item_30_s63_10",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 30,
+      "unit": "table_item",
+      "review_note": "Table item 30 covers landcare and water facility. The item number determines priority, with treatment of excess specified in the table.",
+      "passage_ids": [
+        "63-10(1)"
+      ]
+    },
+    {
+      "id": "tax_offset_item_32_s63_10",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 32,
+      "unit": "table_item",
+      "review_note": "Table item 32 covers ESVCLP. The item number determines priority, with treatment of excess specified in the table.",
+      "passage_ids": [
+        "63-10(1)"
+      ]
+    },
+    {
+      "id": "tax_offset_item_33_s63_10",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 33,
+      "unit": "table_item",
+      "review_note": "Table item 33 covers early stage investors. The item number determines priority, with treatment of excess specified in the table.",
+      "passage_ids": [
+        "63-10(1)"
+      ]
+    },
+    {
+      "id": "tax_offset_item_35_s63_10",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 35,
+      "unit": "table_item",
+      "review_note": "Table item 35 covers nonrefundable R&D. The item number determines priority, with treatment of excess specified in the table.",
+      "passage_ids": [
+        "63-10(1)"
+      ]
+    },
+    {
+      "id": "tax_offset_item_40_s63_10",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 40,
+      "unit": "table_item",
+      "review_note": "Table item 40 covers refundable. The item number determines priority, with treatment of excess specified in the table.",
+      "passage_ids": [
+        "63-10(1)"
+      ]
+    },
+    {
+      "id": "tax_offset_item_45_s63_10",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 45,
+      "unit": "table_item",
+      "review_note": "Table item 45 covers franking deficit tax. The item number determines priority, with treatment of excess specified in the table.",
+      "passage_ids": [
+        "63-10(1)"
+      ]
+    },
+    {
+      "id": "tax_offset_earlier_same_item_s63_10",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sameItem",
+        "earlierArose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sameItem"
+          },
+          {
+            "var": "earlierArose"
+          }
+        ]
+      },
+      "review_note": "Within the same table item, apply offsets in the order in which they arose.",
+      "passage_ids": [
+        "63-10(2)"
+      ]
+    }
+  ]
+}

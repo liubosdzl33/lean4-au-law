@@ -1,0 +1,73 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "65-30",
+  "provision_key": "v3:4c1ef5d983a486ddc182e80c2050ddfc28fe91b1960a1b5ec648ae1c6588c42a",
+  "provision_sha256": "d8ce520409c5617351394f510aed85b0fdd658951e2d7c1063928805f8842dba",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "65-30": {
+      "start": 0,
+      "end": 440,
+      "sha256": "d8ce520409c5617351394f510aed85b0fdd658951e2d7c1063928805f8842dba"
+    },
+    "65-30(1)": {
+      "start": 31,
+      "end": 148,
+      "sha256": "3b6065dbb19331390bc560daadc8e0f6122748bc670e8176b6d4b22fa9a72664"
+    },
+    "65-30(2)": {
+      "start": 148,
+      "end": 440,
+      "sha256": "09880a315bf6408e11276542df4027a3bf0bc2ba6db83964faabac3ddbfb443e"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_offset_base_rate_cents_s65_30",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 25,
+      "unit": "cents_per_dollar",
+      "review_note": "A base rate entity uses 25 cents per dollar of net exempt income.",
+      "passage_ids": [
+        "65-30(2)"
+      ]
+    },
+    {
+      "id": "tax_offset_other_rate_cents_s65_30",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 30,
+      "unit": "cents_per_dollar",
+      "review_note": "Other entities use 30 cents per dollar of net exempt income.",
+      "passage_ids": [
+        "65-30(2)"
+      ]
+    },
+    {
+      "id": "tax_offset_reduce_carry_s65_30",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "taxableIncome",
+        "excessCarried"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "taxableIncome"
+          },
+          {
+            "var": "excessCarried"
+          }
+        ]
+      },
+      "review_note": "For a carried-forward excess, the net-exempt-income reduction applies if the entity has taxable income.",
+      "passage_ids": [
+        "65-30(2)"
+      ]
+    }
+  ]
+}

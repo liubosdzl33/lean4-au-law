@@ -1,0 +1,56 @@
+{
+  "updated_at_utc": "2026-12-17T07:26:24.333043+00:00",
+  "jobs_sha256": "6a689e18408d15fad3b9a227ba14b1e654bf473bac0c74eb7bc26e04777b0250",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "tax-offset-63-10-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c0d347017d3880a27fa56f589a623c1297480f4fb18bc58ef7d6a285de0cb3a6"
+    },
+    {
+      "name": "tax-offset-65-30-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ff6e3806874ce30d9b8eb1227a8053b8b1ea1aea5caf1df4571ea552d769c48f"
+    },
+    {
+      "name": "tax-offset-65-35-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "355ec85272ad983ce98d3418c186d9f774017db4dc164b204478449549d92b48"
+    },
+    {
+      "name": "tax-offset-67-20",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a071a6d849358c518c495388ffa40e752a8ba7dff5817dceea60814309037812"
+    },
+    {
+      "name": "tax-offset-67-25-1a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "80a30b01ac764205db5b56f388e06a4d17f5084efe01bafecb5015f14f0822b4"
+    },
+    {
+      "name": "tax-offset-67-25-1c",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: formula must reference every declared input; unused inputs: ['corporate_tax_entity', 'franked_distribution', 'tax_offset_division_207']\n",
+      "failure_report": "reports/candidates/tax_offsets/tax-offset-67-25-1c.tax_offsets_checkpoint.6a689e18408d.failure.json",
+      "failure_report_sha256": "6ebcbd80ab7d6df0e46fd95525fbcd87a69b6d94b849a91a220ad373f189aa02"
+    },
+    {
+      "name": "tax-offset-67-25-1da",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f3164b1dc9d6c059667615d87b4a8af64a2da9a9bc8e3e6c39e883ba886107d4"
+    },
+    {
+      "name": "tax-offset-67-25-1e",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/tax_offsets/tax-offset-67-25-1e.tax_offsets_checkpoint.6a689e18408d.failure.json",
+      "failure_report_sha256": "af08748687c3fa4058434f34cbcc53ed3350f1c1c4a1c4e49964666d3e59e3aa"
+    },
+    {
+      "name": "tax-offset-67-30-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1544a7bb1d07ce326908a96131cd157d0a8a484f1ce21715b23e8d4bb76d66fd"
+    }
+  ]
+}

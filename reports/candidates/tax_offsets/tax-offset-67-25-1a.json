@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:25:16.477940+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "67-25",
+  "provision_key": "v3:d513e8bae0cb459056c3cde090b83bed9e4cc37844e046adfe0c0ea6a93623bd",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-25 Refundable tax offsets—franked distributions",
+  "extractor_version": 5,
+  "provision_sha256": "11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd",
+  "focus": "1A",
+  "focus_span": {
+    "start": 378,
+    "end": 688,
+    "sha256": "ab4133928d96d3287b81980fd566ef97c84b258329b5f9b037916da815a05ce6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a Division 207 offset of a noncomplying fund trustee not refundable? Name the rule draft_tax_offset_67_25_1a.",
+  "usage": {
+    "elapsed_ms": 2502.27,
+    "prompt_sha256": "e21108696e0d914b5324e660276ae9466056aefaaea13772fe9de01b86d99615",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 417,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 239,
+    "load_duration_ns": 130312811
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2502.27,
+        "prompt_sha256": "e21108696e0d914b5324e660276ae9466056aefaaea13772fe9de01b86d99615",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 417,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 239,
+        "load_duration_ns": 130312811
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_tax_offset_67_25_1a",
+    "meaning": "true means the tax offset is not refundable",
+    "inputs": [
+      "trustee_entitled_to_tax_offset",
+      "franked_distribution_made_to_trustee",
+      "non_complying_superannuation_fund",
+      "non_complying_approved_deposit_fund"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "trustee_entitled_to_tax_offset",
+          "value": true
+        },
+        {
+          "input": "franked_distribution_made_to_trustee",
+          "value": true
+        },
+        {
+          "input": "non_complying_superannuation_fund",
+          "value": true
+        },
+        {
+          "input": "non_complying_approved_deposit_fund",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific conditions under which the tax offset is entitled",
+      "does not model the indirect flow of franked distributions",
+      "does not model the interaction with other refundable tax offset rules"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "trustee_entitled_to_tax_offset"
+      },
+      {
+        "var": "franked_distribution_made_to_trustee"
+      },
+      {
+        "var": "non_complying_superannuation_fund"
+      },
+      {
+        "var": "non_complying_approved_deposit_fund"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 378,
+    "end": 687,
+    "sha256": "956c51047e729fe9f4bbc86b3149532a76f8714e78f09e53b392daadefe5cb40"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

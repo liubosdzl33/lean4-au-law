@@ -1,0 +1,33 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "67-20",
+  "provision_key": "v3:dabf01e57c7b71eb4a89452edd026b1a655976d4654b84a67050761f1fced62f",
+  "provision_sha256": "5348264e2770d74449266b970611cff21099a2dfbd32d4d1ed7cff54fbc98803",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "67-20": {
+      "start": 0,
+      "end": 161,
+      "sha256": "5348264e2770d74449266b970611cff21099a2dfbd32d4d1ed7cff54fbc98803"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_offset_refundable_scope_s67_20",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "statedSubjectToRefundableRules"
+      ],
+      "formula": {
+        "var": "statedSubjectToRefundableRules"
+      },
+      "review_note": "Division 67 applies only to an offset stated to be subject to the refundable tax offset rules.",
+      "passage_ids": [
+        "67-20"
+      ]
+    }
+  ]
+}

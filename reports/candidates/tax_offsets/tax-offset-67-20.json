@@ -1,0 +1,81 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T07:25:08.661660+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "67-20",
+  "provision_key": "v3:dabf01e57c7b71eb4a89452edd026b1a655976d4654b84a67050761f1fced62f",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-20 Which tax offsets this Division applies to",
+  "extractor_version": 5,
+  "provision_sha256": "5348264e2770d74449266b970611cff21099a2dfbd32d4d1ed7cff54fbc98803",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 161,
+    "sha256": "5348264e2770d74449266b970611cff21099a2dfbd32d4d1ed7cff54fbc98803"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When do refundable tax offset rules apply to an offset? Name the rule draft_tax_offset_67_20.",
+  "usage": {
+    "elapsed_ms": 1301.87,
+    "prompt_sha256": "5df27b37c5d62d0a6111c18b0ec8a5aec745ca787b00836e081a2c7350654d06",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 371,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 106,
+    "load_duration_ns": 136338747
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1301.87,
+        "prompt_sha256": "5df27b37c5d62d0a6111c18b0ec8a5aec745ca787b00836e081a2c7350654d06",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 371,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 106,
+        "load_duration_ns": 136338747
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_tax_offset_67_20",
+    "meaning": "true means the tax offset is subject to refundable tax offset rules",
+    "inputs": [
+      "tax_offset_subject_to_refundable_rules"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "tax_offset_subject_to_refundable_rules",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the text does not specify which tax offsets are included or excluded beyond being subject to refundable tax offset rules"
+    ]
+  },
+  "formula": {
+    "var": "tax_offset_subject_to_refundable_rules"
+  },
+  "evidence_span": {
+    "start": 51,
+    "end": 161,
+    "sha256": "1314bf0b5b988780ef297a722bf63d5bf31de7571e72582bd5347d26896e08c6"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

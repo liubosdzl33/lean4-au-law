@@ -5755,6 +5755,381 @@ theorem tax_stock_election_ineffective_depends_on_consideration_substantially_ex
 theorem tax_stock_election_ineffective_rejecting_assignment :
     tax_stock_election_ineffective false false = false := rfl
 
+/- Reviewed on 2026-12-17. Table item 3 covers working Australians. The item number determines priority, with treatment of excess specified in the table.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844. -/
+/-- The source amount is expressed in table_item. -/
+def tax_offset_item_3_s63_10 : Nat := 3
+theorem tax_offset_item_3_s63_10_equals_3 : tax_offset_item_3_s63_10 = 3 := rfl
+
+/- Reviewed on 2026-12-17. Table item 5 covers low income aged persons and pensioners. The item number determines priority, with treatment of excess specified in the table.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844. -/
+/-- The source amount is expressed in table_item. -/
+def tax_offset_item_5_s63_10 : Nat := 5
+theorem tax_offset_item_5_s63_10_equals_5 : tax_offset_item_5_s63_10 = 5 := rfl
+
+/- Reviewed on 2026-12-17. Table item 10 covers trustee assessed under section 98. The item number determines priority, with treatment of excess specified in the table.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844. -/
+/-- The source amount is expressed in table_item. -/
+def tax_offset_item_10_s63_10 : Nat := 10
+theorem tax_offset_item_10_s63_10_equals_10 : tax_offset_item_10_s63_10 = 10 := rfl
+
+/- Reviewed on 2026-12-17. Table item 15 covers certain benefits. The item number determines priority, with treatment of excess specified in the table.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844. -/
+/-- The source amount is expressed in table_item. -/
+def tax_offset_item_15_s63_10 : Nat := 15
+theorem tax_offset_item_15_s63_10_equals_15 : tax_offset_item_15_s63_10 = 15 := rfl
+
+/- Reviewed on 2026-12-17. Table item 20 covers residual nonrefundable. The item number determines priority, with treatment of excess specified in the table.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844. -/
+/-- The source amount is expressed in table_item. -/
+def tax_offset_item_20_s63_10 : Nat := 20
+theorem tax_offset_item_20_s63_10_equals_20 : tax_offset_item_20_s63_10 = 20 := rfl
+
+/- Reviewed on 2026-12-17. Table item 21 covers veterans superannuation. The item number determines priority, with treatment of excess specified in the table.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844. -/
+/-- The source amount is expressed in table_item. -/
+def tax_offset_item_21_s63_10 : Nat := 21
+theorem tax_offset_item_21_s63_10_equals_21 : tax_offset_item_21_s63_10 = 21 := rfl
+
+/- Reviewed on 2026-12-17. Table item 22 covers foreign income tax. The item number determines priority, with treatment of excess specified in the table.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844. -/
+/-- The source amount is expressed in table_item. -/
+def tax_offset_item_22_s63_10 : Nat := 22
+theorem tax_offset_item_22_s63_10_equals_22 : tax_offset_item_22_s63_10 = 22 := rfl
+
+/- Reviewed on 2026-12-17. Table item 30 covers landcare and water facility. The item number determines priority, with treatment of excess specified in the table.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844. -/
+/-- The source amount is expressed in table_item. -/
+def tax_offset_item_30_s63_10 : Nat := 30
+theorem tax_offset_item_30_s63_10_equals_30 : tax_offset_item_30_s63_10 = 30 := rfl
+
+/- Reviewed on 2026-12-17. Table item 32 covers ESVCLP. The item number determines priority, with treatment of excess specified in the table.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844. -/
+/-- The source amount is expressed in table_item. -/
+def tax_offset_item_32_s63_10 : Nat := 32
+theorem tax_offset_item_32_s63_10_equals_32 : tax_offset_item_32_s63_10 = 32 := rfl
+
+/- Reviewed on 2026-12-17. Table item 33 covers early stage investors. The item number determines priority, with treatment of excess specified in the table.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844. -/
+/-- The source amount is expressed in table_item. -/
+def tax_offset_item_33_s63_10 : Nat := 33
+theorem tax_offset_item_33_s63_10_equals_33 : tax_offset_item_33_s63_10 = 33 := rfl
+
+/- Reviewed on 2026-12-17. Table item 35 covers nonrefundable R&D. The item number determines priority, with treatment of excess specified in the table.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844. -/
+/-- The source amount is expressed in table_item. -/
+def tax_offset_item_35_s63_10 : Nat := 35
+theorem tax_offset_item_35_s63_10_equals_35 : tax_offset_item_35_s63_10 = 35 := rfl
+
+/- Reviewed on 2026-12-17. Table item 40 covers refundable. The item number determines priority, with treatment of excess specified in the table.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844. -/
+/-- The source amount is expressed in table_item. -/
+def tax_offset_item_40_s63_10 : Nat := 40
+theorem tax_offset_item_40_s63_10_equals_40 : tax_offset_item_40_s63_10 = 40 := rfl
+
+/- Reviewed on 2026-12-17. Table item 45 covers franking deficit tax. The item number determines priority, with treatment of excess specified in the table.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844. -/
+/-- The source amount is expressed in table_item. -/
+def tax_offset_item_45_s63_10 : Nat := 45
+theorem tax_offset_item_45_s63_10_equals_45 : tax_offset_item_45_s63_10 = 45 := rfl
+
+/- Reviewed on 2026-12-17. Within the same table item, apply offsets in the order in which they arose.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 63 — Common rules for tax offsets / Guide to Division 63 / section 63-10 Priority rules / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 53a14c9b3f944646bdbb4dcccbc27aa9437e1262900e52027bd3035a74dc4844. -/
+def tax_offset_earlier_same_item_s63_10 (sameItem earlierArose : Bool) : Bool :=
+  (sameItem && earlierArose)
+theorem tax_offset_earlier_same_item_s63_10_satisfying_assignment :
+    tax_offset_earlier_same_item_s63_10 true true = true := rfl
+theorem tax_offset_earlier_same_item_s63_10_depends_on_sameItem :
+    (tax_offset_earlier_same_item_s63_10 false true = false) ∧
+      tax_offset_earlier_same_item_s63_10 true true = true := by constructor <;> rfl
+theorem tax_offset_earlier_same_item_s63_10_depends_on_earlierArose :
+    (tax_offset_earlier_same_item_s63_10 true false = false) ∧
+      tax_offset_earlier_same_item_s63_10 true true = true := by constructor <;> rfl
+theorem tax_offset_earlier_same_item_s63_10_rejecting_assignment :
+    tax_offset_earlier_same_item_s63_10 false false = false := rfl
+
+/- Reviewed on 2026-12-17. A base rate entity uses 25 cents per dollar of net exempt income.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 65 — Tax offset carry forward rules / Operative provisions / section 65-30 Amount carried forward / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: d8ce520409c5617351394f510aed85b0fdd658951e2d7c1063928805f8842dba. -/
+/-- The source amount is expressed in cents_per_dollar. -/
+def tax_offset_base_rate_cents_s65_30 : Nat := 25
+theorem tax_offset_base_rate_cents_s65_30_equals_25 : tax_offset_base_rate_cents_s65_30 = 25 := rfl
+
+/- Reviewed on 2026-12-17. Other entities use 30 cents per dollar of net exempt income.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 65 — Tax offset carry forward rules / Operative provisions / section 65-30 Amount carried forward / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: d8ce520409c5617351394f510aed85b0fdd658951e2d7c1063928805f8842dba. -/
+/-- The source amount is expressed in cents_per_dollar. -/
+def tax_offset_other_rate_cents_s65_30 : Nat := 30
+theorem tax_offset_other_rate_cents_s65_30_equals_30 : tax_offset_other_rate_cents_s65_30 = 30 := rfl
+
+/- Reviewed on 2026-12-17. For a carried-forward excess, the net-exempt-income reduction applies if the entity has taxable income.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 65 — Tax offset carry forward rules / Operative provisions / section 65-30 Amount carried forward / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: d8ce520409c5617351394f510aed85b0fdd658951e2d7c1063928805f8842dba. -/
+def tax_offset_reduce_carry_s65_30 (taxableIncome excessCarried : Bool) : Bool :=
+  (taxableIncome && excessCarried)
+theorem tax_offset_reduce_carry_s65_30_satisfying_assignment :
+    tax_offset_reduce_carry_s65_30 true true = true := rfl
+theorem tax_offset_reduce_carry_s65_30_depends_on_taxableIncome :
+    (tax_offset_reduce_carry_s65_30 false true = false) ∧
+      tax_offset_reduce_carry_s65_30 true true = true := by constructor <;> rfl
+theorem tax_offset_reduce_carry_s65_30_depends_on_excessCarried :
+    (tax_offset_reduce_carry_s65_30 true false = false) ∧
+      tax_offset_reduce_carry_s65_30 true true = true := by constructor <;> rfl
+theorem tax_offset_reduce_carry_s65_30_rejecting_assignment :
+    tax_offset_reduce_carry_s65_30 false false = false := rfl
+
+/- Reviewed on 2026-12-17. Each 25 cents of offset reduces a base rate entity’s net exempt income by one dollar.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 65 — Tax offset carry forward rules / Operative provisions / section 65-35 How to apply carried forward tax offsets / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 08c2725489c2a9ace58b240e2ce02f5252dc7f961170a092405d1b34240e2e3b. -/
+/-- The source amount is expressed in cents_per_dollar. -/
+def tax_offset_base_rate_cents_s65_35 : Nat := 25
+theorem tax_offset_base_rate_cents_s65_35_equals_25 : tax_offset_base_rate_cents_s65_35 = 25 := rfl
+
+/- Reviewed on 2026-12-17. Otherwise each 30 cents of offset reduces net exempt income by one dollar.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 65 — Tax offset carry forward rules / Operative provisions / section 65-35 How to apply carried forward tax offsets / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 08c2725489c2a9ace58b240e2ce02f5252dc7f961170a092405d1b34240e2e3b. -/
+/-- The source amount is expressed in cents_per_dollar. -/
+def tax_offset_other_rate_cents_s65_35 : Nat := 30
+theorem tax_offset_other_rate_cents_s65_35_equals_30 : tax_offset_other_rate_cents_s65_35 = 30 := rfl
+
+/- Reviewed on 2026-12-17. Before reducing income tax in a later taxable year, apply the offset to net exempt income of that year and relevant intervening years.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 65 — Tax offset carry forward rules / Operative provisions / section 65-35 How to apply carried forward tax offsets / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 08c2725489c2a9ace58b240e2ce02f5252dc7f961170a092405d1b34240e2e3b. -/
+def tax_offset_prior_exempt_s65_35 (laterYearTaxable currentOrInterveningUnappliedYear : Bool) : Bool :=
+  (laterYearTaxable && currentOrInterveningUnappliedYear)
+theorem tax_offset_prior_exempt_s65_35_satisfying_assignment :
+    tax_offset_prior_exempt_s65_35 true true = true := rfl
+theorem tax_offset_prior_exempt_s65_35_depends_on_laterYearTaxable :
+    (tax_offset_prior_exempt_s65_35 false true = false) ∧
+      tax_offset_prior_exempt_s65_35 true true = true := by constructor <;> rfl
+theorem tax_offset_prior_exempt_s65_35_depends_on_currentOrInterveningUnappliedYear :
+    (tax_offset_prior_exempt_s65_35 true false = false) ∧
+      tax_offset_prior_exempt_s65_35 true true = true := by constructor <;> rfl
+theorem tax_offset_prior_exempt_s65_35_rejecting_assignment :
+    tax_offset_prior_exempt_s65_35 false false = false := rfl
+
+/- Reviewed on 2026-12-17. Division 67 applies only to an offset stated to be subject to the refundable tax offset rules.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-20 Which tax offsets this Division applies to.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 5348264e2770d74449266b970611cff21099a2dfbd32d4d1ed7cff54fbc98803. -/
+def tax_offset_refundable_scope_s67_20 (statedSubjectToRefundableRules : Bool) : Bool :=
+  statedSubjectToRefundableRules
+theorem tax_offset_refundable_scope_s67_20_satisfying_assignment :
+    tax_offset_refundable_scope_s67_20 true = true := rfl
+theorem tax_offset_refundable_scope_s67_20_depends_on_statedSubjectToRefundableRules :
+    (tax_offset_refundable_scope_s67_20 false = false) ∧
+      tax_offset_refundable_scope_s67_20 true = true := by constructor <;> rfl
+theorem tax_offset_refundable_scope_s67_20_rejecting_assignment :
+    tax_offset_refundable_scope_s67_20 false = false := rfl
+
+/- Reviewed on 2026-12-17. Offsets under Division 207 or Subdivision 210-H are refundable unless an exception in this section applies.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-25 Refundable tax offsets—franked distributions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd. -/
+def tax_offset_franked_base_s67_25 (division207 subdivision210H : Bool) : Bool :=
+  (division207 || subdivision210H)
+theorem tax_offset_franked_base_s67_25_satisfying_assignment :
+    tax_offset_franked_base_s67_25 false true = true := rfl
+theorem tax_offset_franked_base_s67_25_depends_on_division207 :
+    (tax_offset_franked_base_s67_25 false false = false) ∧
+      tax_offset_franked_base_s67_25 true false = true := by constructor <;> rfl
+theorem tax_offset_franked_base_s67_25_depends_on_subdivision210H :
+    (tax_offset_franked_base_s67_25 false false = false) ∧
+      tax_offset_franked_base_s67_25 false true = true := by constructor <;> rfl
+theorem tax_offset_franked_base_s67_25_rejecting_assignment :
+    tax_offset_franked_base_s67_25 false false = false := rfl
+
+/- Reviewed on 2026-12-17. The trustee of a non-complying superannuation or approved deposit fund is excluded for the specified Division 207 offset.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-25 Refundable tax offsets—franked distributions / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd. -/
+def tax_offset_franked_trustee_bar_s67_25 (division207 nonComplyingFundTrustee : Bool) : Bool :=
+  (division207 && nonComplyingFundTrustee)
+theorem tax_offset_franked_trustee_bar_s67_25_satisfying_assignment :
+    tax_offset_franked_trustee_bar_s67_25 true true = true := rfl
+theorem tax_offset_franked_trustee_bar_s67_25_depends_on_division207 :
+    (tax_offset_franked_trustee_bar_s67_25 false true = false) ∧
+      tax_offset_franked_trustee_bar_s67_25 true true = true := by constructor <;> rfl
+theorem tax_offset_franked_trustee_bar_s67_25_depends_on_nonComplyingFundTrustee :
+    (tax_offset_franked_trustee_bar_s67_25 true false = false) ∧
+      tax_offset_franked_trustee_bar_s67_25 true true = true := by constructor <;> rfl
+theorem tax_offset_franked_trustee_bar_s67_25_rejecting_assignment :
+    tax_offset_franked_trustee_bar_s67_25 false false = false := rfl
+
+/- Reviewed on 2026-12-17. The specified indirect-flow trustee assessed under section 98 or 99A is excluded.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-25 Refundable tax offsets—franked distributions / subsection (1B).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd. -/
+def tax_offset_franked_trust_bar_s67_25 (specifiedIndirectFlow trusteeAssessed98Or99A : Bool) : Bool :=
+  (specifiedIndirectFlow && trusteeAssessed98Or99A)
+theorem tax_offset_franked_trust_bar_s67_25_satisfying_assignment :
+    tax_offset_franked_trust_bar_s67_25 true true = true := rfl
+theorem tax_offset_franked_trust_bar_s67_25_depends_on_specifiedIndirectFlow :
+    (tax_offset_franked_trust_bar_s67_25 false true = false) ∧
+      tax_offset_franked_trust_bar_s67_25 true true = true := by constructor <;> rfl
+theorem tax_offset_franked_trust_bar_s67_25_depends_on_trusteeAssessed98Or99A :
+    (tax_offset_franked_trust_bar_s67_25 true false = false) ∧
+      tax_offset_franked_trust_bar_s67_25 true true = true := by constructor <;> rfl
+theorem tax_offset_franked_trust_bar_s67_25_rejecting_assignment :
+    tax_offset_franked_trust_bar_s67_25 false false = false := rfl
+
+/- Reviewed on 2026-12-17. A corporate direct Division 207 offset is excluded unless the eligible exempt institution or specified life-insurance exception applies.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-25 Refundable tax offsets—franked distributions / subsection (1C).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd. -/
+def tax_offset_franked_corporate_bar_s67_25 (corporateDirect207 exemptEligible lifeException : Bool) : Bool :=
+  (corporateDirect207 && (!(exemptEligible || lifeException)))
+theorem tax_offset_franked_corporate_bar_s67_25_satisfying_assignment :
+    tax_offset_franked_corporate_bar_s67_25 true false false = true := rfl
+theorem tax_offset_franked_corporate_bar_s67_25_depends_on_corporateDirect207 :
+    (tax_offset_franked_corporate_bar_s67_25 false false false = false) ∧
+      tax_offset_franked_corporate_bar_s67_25 true false false = true := by constructor <;> rfl
+theorem tax_offset_franked_corporate_bar_s67_25_depends_on_exemptEligible :
+    (tax_offset_franked_corporate_bar_s67_25 true false false = true) ∧
+      tax_offset_franked_corporate_bar_s67_25 true true false = false := by constructor <;> rfl
+theorem tax_offset_franked_corporate_bar_s67_25_depends_on_lifeException :
+    (tax_offset_franked_corporate_bar_s67_25 true false false = true) ∧
+      tax_offset_franked_corporate_bar_s67_25 true false true = false := by constructor <;> rfl
+theorem tax_offset_franked_corporate_bar_s67_25_rejecting_assignment :
+    tax_offset_franked_corporate_bar_s67_25 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A corporate indirect Division 207 offset is excluded unless the eligible exempt institution or specified life-insurance exception applies.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-25 Refundable tax offsets—franked distributions / subsection (1D).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd. -/
+def tax_offset_franked_indirect_bar_s67_25 (corporateIndirect207 exemptEligible lifeException : Bool) : Bool :=
+  (corporateIndirect207 && (!(exemptEligible || lifeException)))
+theorem tax_offset_franked_indirect_bar_s67_25_satisfying_assignment :
+    tax_offset_franked_indirect_bar_s67_25 true false false = true := rfl
+theorem tax_offset_franked_indirect_bar_s67_25_depends_on_corporateIndirect207 :
+    (tax_offset_franked_indirect_bar_s67_25 false false false = false) ∧
+      tax_offset_franked_indirect_bar_s67_25 true false false = true := by constructor <;> rfl
+theorem tax_offset_franked_indirect_bar_s67_25_depends_on_exemptEligible :
+    (tax_offset_franked_indirect_bar_s67_25 true false false = true) ∧
+      tax_offset_franked_indirect_bar_s67_25 true true false = false := by constructor <;> rfl
+theorem tax_offset_franked_indirect_bar_s67_25_depends_on_lifeException :
+    (tax_offset_franked_indirect_bar_s67_25 true false false = true) ∧
+      tax_offset_franked_indirect_bar_s67_25 true false true = false := by constructor <;> rfl
+theorem tax_offset_franked_indirect_bar_s67_25_rejecting_assignment :
+    tax_offset_franked_indirect_bar_s67_25 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The specified foreign resident Australian permanent establishment offset attributable to that establishment is excluded.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-25 Refundable tax offsets—franked distributions / subsection (1DA).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd. -/
+def tax_offset_franked_pe_bar_s67_25 (division207 foreignResidentAustralianPE attributableToPE : Bool) : Bool :=
+  (division207 && foreignResidentAustralianPE && attributableToPE)
+theorem tax_offset_franked_pe_bar_s67_25_satisfying_assignment :
+    tax_offset_franked_pe_bar_s67_25 true true true = true := rfl
+theorem tax_offset_franked_pe_bar_s67_25_depends_on_division207 :
+    (tax_offset_franked_pe_bar_s67_25 false true true = false) ∧
+      tax_offset_franked_pe_bar_s67_25 true true true = true := by constructor <;> rfl
+theorem tax_offset_franked_pe_bar_s67_25_depends_on_foreignResidentAustralianPE :
+    (tax_offset_franked_pe_bar_s67_25 true false true = false) ∧
+      tax_offset_franked_pe_bar_s67_25 true true true = true := by constructor <;> rfl
+theorem tax_offset_franked_pe_bar_s67_25_depends_on_attributableToPE :
+    (tax_offset_franked_pe_bar_s67_25 true true false = false) ∧
+      tax_offset_franked_pe_bar_s67_25 true true true = true := by constructor <;> rfl
+theorem tax_offset_franked_pe_bar_s67_25_rejecting_assignment :
+    tax_offset_franked_pe_bar_s67_25 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A corporate direct venture-capital-credit offset is excluded unless the specified life-insurance exception applies.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-25 Refundable tax offsets—franked distributions / subsection (1E).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 11426a25f53d0fdbbe6b68978dca39454768906117decc3f3c20f2b9098e69bd. -/
+def tax_offset_venture_corporate_bar_s67_25 (corporateVentureDirect lifeVentureException : Bool) : Bool :=
+  (corporateVentureDirect && (!lifeVentureException))
+theorem tax_offset_venture_corporate_bar_s67_25_satisfying_assignment :
+    tax_offset_venture_corporate_bar_s67_25 true false = true := rfl
+theorem tax_offset_venture_corporate_bar_s67_25_depends_on_corporateVentureDirect :
+    (tax_offset_venture_corporate_bar_s67_25 false false = false) ∧
+      tax_offset_venture_corporate_bar_s67_25 true false = true := by constructor <;> rfl
+theorem tax_offset_venture_corporate_bar_s67_25_depends_on_lifeVentureException :
+    (tax_offset_venture_corporate_bar_s67_25 true false = true) ∧
+      tax_offset_venture_corporate_bar_s67_25 true true = false := by constructor <;> rfl
+theorem tax_offset_venture_corporate_bar_s67_25_rejecting_assignment :
+    tax_offset_venture_corporate_bar_s67_25 false false = false := rfl
+
+/- Reviewed on 2026-12-17. An R&D offset calculated under item 1 of section 355-100(1), disregarding subsection (3), is refundable. Subsections (2) and (3) extend the rule.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 20 — Tax offsets / Division 67 — Refundable tax offset rules / Operative provisions / section 67-30 Refundable tax offsets—R&D / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 9e32b7bf877d927232d42478e266dd933da978595d00f87ae685e7ce80755a63. -/
+def tax_offset_rd_refundable_s67_30 (rdOffset item1IgnoringSubsection3 : Bool) : Bool :=
+  (rdOffset && item1IgnoringSubsection3)
+theorem tax_offset_rd_refundable_s67_30_satisfying_assignment :
+    tax_offset_rd_refundable_s67_30 true true = true := rfl
+theorem tax_offset_rd_refundable_s67_30_depends_on_rdOffset :
+    (tax_offset_rd_refundable_s67_30 false true = false) ∧
+      tax_offset_rd_refundable_s67_30 true true = true := by constructor <;> rfl
+theorem tax_offset_rd_refundable_s67_30_depends_on_item1IgnoringSubsection3 :
+    (tax_offset_rd_refundable_s67_30 true false = false) ∧
+      tax_offset_rd_refundable_s67_30 true true = true := by constructor <;> rfl
+theorem tax_offset_rd_refundable_s67_30_rejecting_assignment :
+    tax_offset_rd_refundable_s67_30 false false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -9130,5 +9505,149 @@ theorem tax_stock_election_ineffective_input_assignments_are_distinct : (boolean
 theorem tax_stock_election_ineffective_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem tax_stock_election_ineffective_truth_table_true_count : booleanTrueCount tax_stock_election_ineffective_truth_table = 1 := by decide
 theorem tax_stock_election_ineffective_truth_table_false_count : booleanFalseCount tax_stock_election_ineffective_truth_table = 3 := by decide
+
+def tax_offset_earlier_same_item_s63_10_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sameItem, earlierArose] =>
+        tax_offset_earlier_same_item_s63_10 sameItem earlierArose
+    | _ => false)
+theorem tax_offset_earlier_same_item_s63_10_truth_table_row_count : tax_offset_earlier_same_item_s63_10_truth_table.length = 4 := by simp [tax_offset_earlier_same_item_s63_10_truth_table, booleanAssignments_length]
+theorem tax_offset_earlier_same_item_s63_10_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_offset_earlier_same_item_s63_10_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_offset_earlier_same_item_s63_10_truth_table_true_count : booleanTrueCount tax_offset_earlier_same_item_s63_10_truth_table = 1 := by decide
+theorem tax_offset_earlier_same_item_s63_10_truth_table_false_count : booleanFalseCount tax_offset_earlier_same_item_s63_10_truth_table = 3 := by decide
+
+def tax_offset_reduce_carry_s65_30_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [taxableIncome, excessCarried] =>
+        tax_offset_reduce_carry_s65_30 taxableIncome excessCarried
+    | _ => false)
+theorem tax_offset_reduce_carry_s65_30_truth_table_row_count : tax_offset_reduce_carry_s65_30_truth_table.length = 4 := by simp [tax_offset_reduce_carry_s65_30_truth_table, booleanAssignments_length]
+theorem tax_offset_reduce_carry_s65_30_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_offset_reduce_carry_s65_30_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_offset_reduce_carry_s65_30_truth_table_true_count : booleanTrueCount tax_offset_reduce_carry_s65_30_truth_table = 1 := by decide
+theorem tax_offset_reduce_carry_s65_30_truth_table_false_count : booleanFalseCount tax_offset_reduce_carry_s65_30_truth_table = 3 := by decide
+
+def tax_offset_prior_exempt_s65_35_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [laterYearTaxable, currentOrInterveningUnappliedYear] =>
+        tax_offset_prior_exempt_s65_35 laterYearTaxable currentOrInterveningUnappliedYear
+    | _ => false)
+theorem tax_offset_prior_exempt_s65_35_truth_table_row_count : tax_offset_prior_exempt_s65_35_truth_table.length = 4 := by simp [tax_offset_prior_exempt_s65_35_truth_table, booleanAssignments_length]
+theorem tax_offset_prior_exempt_s65_35_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_offset_prior_exempt_s65_35_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_offset_prior_exempt_s65_35_truth_table_true_count : booleanTrueCount tax_offset_prior_exempt_s65_35_truth_table = 1 := by decide
+theorem tax_offset_prior_exempt_s65_35_truth_table_false_count : booleanFalseCount tax_offset_prior_exempt_s65_35_truth_table = 3 := by decide
+
+def tax_offset_refundable_scope_s67_20_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [statedSubjectToRefundableRules] =>
+        tax_offset_refundable_scope_s67_20 statedSubjectToRefundableRules
+    | _ => false)
+theorem tax_offset_refundable_scope_s67_20_truth_table_row_count : tax_offset_refundable_scope_s67_20_truth_table.length = 2 := by simp [tax_offset_refundable_scope_s67_20_truth_table, booleanAssignments_length]
+theorem tax_offset_refundable_scope_s67_20_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_offset_refundable_scope_s67_20_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_offset_refundable_scope_s67_20_truth_table_true_count : booleanTrueCount tax_offset_refundable_scope_s67_20_truth_table = 1 := by decide
+theorem tax_offset_refundable_scope_s67_20_truth_table_false_count : booleanFalseCount tax_offset_refundable_scope_s67_20_truth_table = 1 := by decide
+
+def tax_offset_franked_base_s67_25_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [division207, subdivision210H] =>
+        tax_offset_franked_base_s67_25 division207 subdivision210H
+    | _ => false)
+theorem tax_offset_franked_base_s67_25_truth_table_row_count : tax_offset_franked_base_s67_25_truth_table.length = 4 := by simp [tax_offset_franked_base_s67_25_truth_table, booleanAssignments_length]
+theorem tax_offset_franked_base_s67_25_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_offset_franked_base_s67_25_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_offset_franked_base_s67_25_truth_table_true_count : booleanTrueCount tax_offset_franked_base_s67_25_truth_table = 3 := by decide
+theorem tax_offset_franked_base_s67_25_truth_table_false_count : booleanFalseCount tax_offset_franked_base_s67_25_truth_table = 1 := by decide
+
+def tax_offset_franked_trustee_bar_s67_25_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [division207, nonComplyingFundTrustee] =>
+        tax_offset_franked_trustee_bar_s67_25 division207 nonComplyingFundTrustee
+    | _ => false)
+theorem tax_offset_franked_trustee_bar_s67_25_truth_table_row_count : tax_offset_franked_trustee_bar_s67_25_truth_table.length = 4 := by simp [tax_offset_franked_trustee_bar_s67_25_truth_table, booleanAssignments_length]
+theorem tax_offset_franked_trustee_bar_s67_25_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_offset_franked_trustee_bar_s67_25_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_offset_franked_trustee_bar_s67_25_truth_table_true_count : booleanTrueCount tax_offset_franked_trustee_bar_s67_25_truth_table = 1 := by decide
+theorem tax_offset_franked_trustee_bar_s67_25_truth_table_false_count : booleanFalseCount tax_offset_franked_trustee_bar_s67_25_truth_table = 3 := by decide
+
+def tax_offset_franked_trust_bar_s67_25_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specifiedIndirectFlow, trusteeAssessed98Or99A] =>
+        tax_offset_franked_trust_bar_s67_25 specifiedIndirectFlow trusteeAssessed98Or99A
+    | _ => false)
+theorem tax_offset_franked_trust_bar_s67_25_truth_table_row_count : tax_offset_franked_trust_bar_s67_25_truth_table.length = 4 := by simp [tax_offset_franked_trust_bar_s67_25_truth_table, booleanAssignments_length]
+theorem tax_offset_franked_trust_bar_s67_25_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_offset_franked_trust_bar_s67_25_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_offset_franked_trust_bar_s67_25_truth_table_true_count : booleanTrueCount tax_offset_franked_trust_bar_s67_25_truth_table = 1 := by decide
+theorem tax_offset_franked_trust_bar_s67_25_truth_table_false_count : booleanFalseCount tax_offset_franked_trust_bar_s67_25_truth_table = 3 := by decide
+
+def tax_offset_franked_corporate_bar_s67_25_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [corporateDirect207, exemptEligible, lifeException] =>
+        tax_offset_franked_corporate_bar_s67_25 corporateDirect207 exemptEligible lifeException
+    | _ => false)
+theorem tax_offset_franked_corporate_bar_s67_25_truth_table_row_count : tax_offset_franked_corporate_bar_s67_25_truth_table.length = 8 := by simp [tax_offset_franked_corporate_bar_s67_25_truth_table, booleanAssignments_length]
+theorem tax_offset_franked_corporate_bar_s67_25_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_offset_franked_corporate_bar_s67_25_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_offset_franked_corporate_bar_s67_25_truth_table_true_count : booleanTrueCount tax_offset_franked_corporate_bar_s67_25_truth_table = 1 := by decide
+theorem tax_offset_franked_corporate_bar_s67_25_truth_table_false_count : booleanFalseCount tax_offset_franked_corporate_bar_s67_25_truth_table = 7 := by decide
+
+def tax_offset_franked_indirect_bar_s67_25_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [corporateIndirect207, exemptEligible, lifeException] =>
+        tax_offset_franked_indirect_bar_s67_25 corporateIndirect207 exemptEligible lifeException
+    | _ => false)
+theorem tax_offset_franked_indirect_bar_s67_25_truth_table_row_count : tax_offset_franked_indirect_bar_s67_25_truth_table.length = 8 := by simp [tax_offset_franked_indirect_bar_s67_25_truth_table, booleanAssignments_length]
+theorem tax_offset_franked_indirect_bar_s67_25_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_offset_franked_indirect_bar_s67_25_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_offset_franked_indirect_bar_s67_25_truth_table_true_count : booleanTrueCount tax_offset_franked_indirect_bar_s67_25_truth_table = 1 := by decide
+theorem tax_offset_franked_indirect_bar_s67_25_truth_table_false_count : booleanFalseCount tax_offset_franked_indirect_bar_s67_25_truth_table = 7 := by decide
+
+def tax_offset_franked_pe_bar_s67_25_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [division207, foreignResidentAustralianPE, attributableToPE] =>
+        tax_offset_franked_pe_bar_s67_25 division207 foreignResidentAustralianPE attributableToPE
+    | _ => false)
+theorem tax_offset_franked_pe_bar_s67_25_truth_table_row_count : tax_offset_franked_pe_bar_s67_25_truth_table.length = 8 := by simp [tax_offset_franked_pe_bar_s67_25_truth_table, booleanAssignments_length]
+theorem tax_offset_franked_pe_bar_s67_25_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_offset_franked_pe_bar_s67_25_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_offset_franked_pe_bar_s67_25_truth_table_true_count : booleanTrueCount tax_offset_franked_pe_bar_s67_25_truth_table = 1 := by decide
+theorem tax_offset_franked_pe_bar_s67_25_truth_table_false_count : booleanFalseCount tax_offset_franked_pe_bar_s67_25_truth_table = 7 := by decide
+
+def tax_offset_venture_corporate_bar_s67_25_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [corporateVentureDirect, lifeVentureException] =>
+        tax_offset_venture_corporate_bar_s67_25 corporateVentureDirect lifeVentureException
+    | _ => false)
+theorem tax_offset_venture_corporate_bar_s67_25_truth_table_row_count : tax_offset_venture_corporate_bar_s67_25_truth_table.length = 4 := by simp [tax_offset_venture_corporate_bar_s67_25_truth_table, booleanAssignments_length]
+theorem tax_offset_venture_corporate_bar_s67_25_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_offset_venture_corporate_bar_s67_25_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_offset_venture_corporate_bar_s67_25_truth_table_true_count : booleanTrueCount tax_offset_venture_corporate_bar_s67_25_truth_table = 1 := by decide
+theorem tax_offset_venture_corporate_bar_s67_25_truth_table_false_count : booleanFalseCount tax_offset_venture_corporate_bar_s67_25_truth_table = 3 := by decide
+
+def tax_offset_rd_refundable_s67_30_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [rdOffset, item1IgnoringSubsection3] =>
+        tax_offset_rd_refundable_s67_30 rdOffset item1IgnoringSubsection3
+    | _ => false)
+theorem tax_offset_rd_refundable_s67_30_truth_table_row_count : tax_offset_rd_refundable_s67_30_truth_table.length = 4 := by simp [tax_offset_rd_refundable_s67_30_truth_table, booleanAssignments_length]
+theorem tax_offset_rd_refundable_s67_30_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_offset_rd_refundable_s67_30_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_offset_rd_refundable_s67_30_truth_table_true_count : booleanTrueCount tax_offset_rd_refundable_s67_30_truth_table = 1 := by decide
+theorem tax_offset_rd_refundable_s67_30_truth_table_false_count : booleanFalseCount tax_offset_rd_refundable_s67_30_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1,0 +1,53 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "29",
+  "provision_key": "v3:f5f091d90062b17daaa0cdcf06976d03c7074db0c24682d9ca7e9278e2b90e7c",
+  "provision_sha256": "90e0004387ce406f9a0846cee828edf1beed3765075bc559a368a0fce59873d8",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "29": {
+      "start": 0,
+      "end": 345,
+      "sha256": "90e0004387ce406f9a0846cee828edf1beed3765075bc559a368a0fce59873d8"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_friendly_society_approval_s29",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "friendlySociety",
+        "personOrBody",
+        "similarCharacter",
+        "similarBenefits"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "friendlySociety"
+          },
+          {
+            "and": [
+              {
+                "var": "personOrBody"
+              },
+              {
+                "var": "similarCharacter"
+              },
+              {
+                "var": "similarBenefits"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The Secretary may determine a friendly society or a person or body meeting both opinion-based tests is approved.",
+      "passage_ids": [
+        "29"
+      ]
+    }
+  ]
+}

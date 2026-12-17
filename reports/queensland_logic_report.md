@@ -556,3 +556,12 @@ differences in 136 assignments. Sections 434, 437, 450 and 453 lack suitable
 comparable findings, and section 452 has no validated draft. These results
 concern candidate encodings under supplied assumptions. They do not establish
 conflicts in the Act.
+
+## Park exclusions and tenancy information
+
+[The model](../LeanAuLaw/Queensland/TenancyInformation.lean) checks selected
+rules in sections 454–464. The
+[restricted comparisons](qld_tenancy_information_comparisons.json) found
+26 draft differences in 126 assignments. Sections 459D and 464 lack
+suitable comparable findings. These differences concern candidate encodings
+under supplied assumptions and do not establish conflicts in the Act.

@@ -657,6 +657,32 @@ _rooming["headings"].update({
 _rooming["pairs"].extend((str(n), str(n + 1)) for n in range(434, 454))
 
 
+_rooming["headings"].update({
+    "455": "Application to tribunal for order to exclude person from",
+    "456": "Order of tribunal excluding person from park",
+    "457": "Definition for chapter",
+    "457A": "References to lessors and tenants in ch 9",
+    "457B": "Extra-territorial application of particular provisions of ch",
+    "457C": "Definition for part", "457D": "Requirements about collecting personal information",
+    "457E": "Requirements about collected information", "457F": "Definitions for part",
+    "458": "Non-application to internal databases", "458A": "Notice of usual use of database",
+    "458B": "Notice of listing if database used", "459": "Restriction on listing",
+    "459A": "Ensuring quality of listing—lessors and lessors agents",
+    "459B": "Ensuring quality of listing—database operators",
+    "459C": "Providing copy of personal information listed",
+    "459D": "Keeping personal information listed",
+    "460": "Application to tribunal about breach",
+    "461": "Application to tribunal about personal information listed",
+    "462": "Application to tribunal about proposed listing",
+    "463": "Offence of contravening tribunal order", "464": "Order for compensation",
+    "465": "Establishment of authority",
+})
+_information_sections = ["454", "455", "456", "457", "457A", "457B", "457C", "457D", "457E", "457F",
+                         "458", "458A", "458B", "459", "459A", "459B", "459C", "459D",
+                         "460", "461", "462", "463", "464", "465"]
+_rooming["pairs"].extend(zip(_information_sections, _information_sections[1:]))
+
+
 def read_source(key: str, download: bool = False) -> tuple[dict, bytes]:
     source = next(s for s in json.loads(MANIFEST.read_text())["sources"] if s["key"] == key)
     url = urlsplit(source["url"])
@@ -728,7 +754,8 @@ def section_texts(key: str, payload: bytes) -> dict[str, str]:
                         "381J": "of", "382": "repeated", "383": "term", "386": "is",
                         "396AA": "requiring", "396B": "after", "396C": "after", "406": "not",
                         "416": "to", "417": "includes", "421": "for", "428": "of",
-                        "429": "or", "430": "rental", "433": "a", "439": "identity"})
+                        "429": "or", "430": "rental", "433": "a", "439": "identity",
+                        "454": "serious", "455": "from", "457B": "ch"})
         if number in wrapped:
             matches = [m for m in matches if m.group().rstrip().endswith(wrapped[number])]
         if number in {"186", "189"}:

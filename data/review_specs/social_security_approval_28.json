@@ -1,0 +1,133 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "28",
+  "provision_key": "v3:83c5a70ca960ca60ca4c541c26c0c5e035f1e1940879515f6eb87394d8521946",
+  "provision_sha256": "aeceb38c889d3fa89a37ea94efc59d3299edcc087969b5bd8728359115ca128f",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "28": {
+      "start": 0,
+      "end": 1730,
+      "sha256": "aeceb38c889d3fa89a37ea94efc59d3299edcc087969b5bd8728359115ca128f"
+    },
+    "28(1)": {
+      "start": 56,
+      "end": 202,
+      "sha256": "93a80a04d39aaf6486f8286e5863746973a43bece8f57068b0c990b387412148"
+    },
+    "28(2)": {
+      "start": 202,
+      "end": 862,
+      "sha256": "1b3430c0d4c4c01b7f1e5e9ee2f99075af6611fd52af762c11f5a86e66798087"
+    },
+    "28(3)": {
+      "start": 862,
+      "end": 1031,
+      "sha256": "94afb883eb1ce6f5904a388d9e66c96da844a1f85ce44db6339482496b867f12"
+    },
+    "28(4)": {
+      "start": 1031,
+      "end": 1197,
+      "sha256": "c902798caceeb98527e4a269026c40d5f07ef30a73f4b12cd8dce3a3b9e9472f"
+    },
+    "28(5)": {
+      "start": 1197,
+      "end": 1506,
+      "sha256": "18f085d655a7cac2fd6eb6942ae5f0c28cf25c64ee79a97e3394527771d4a7a5"
+    },
+    "28(6)": {
+      "start": 1506,
+      "end": 1730,
+      "sha256": "b9a23758a2b2480d8ed9386062bbecdbd70573c0852eab32a550c0b0df813e5d"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_work_program_prohibited_s28",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "under21",
+        "subsection4Applies",
+        "exceeds24",
+        "exceeds30",
+        "exceeds50"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "subsection4Applies"
+                }
+              },
+              {
+                "var": "under21"
+              },
+              {
+                "var": "exceeds24"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "subsection4Applies"
+                }
+              },
+              {
+                "not": {
+                  "var": "under21"
+                }
+              },
+              {
+                "var": "exceeds30"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "subsection4Applies"
+              },
+              {
+                "var": "exceeds50"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For a participant, these required fortnightly hours prohibit declaring the program. Subsection (3) defines relevant fortnights.",
+      "passage_ids": [
+        "28(2)"
+      ]
+    },
+    {
+      "id": "social_work_program_special_person_s28",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "under60",
+        "secretaryDetermines"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "under60"
+          },
+          {
+            "var": "secretaryDetermines"
+          }
+        ]
+      },
+      "review_note": "Subsection (4) applies only to a person under 60 whom the Secretary determines is covered.",
+      "passage_ids": [
+        "28(4)"
+      ]
+    }
+  ]
+}

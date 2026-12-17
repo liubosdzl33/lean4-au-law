@@ -128837,6 +128837,273 @@
       "excerpt_sha256": "3ae12558807de5425c0eb4b177d011fd4054e4d73c22d44b3d25ba0f282e1aa4",
       "reviewed_on": "2026-12-17",
       "locator": "Schedule 2 — The Australian Consumer Law / Chapter 5 — Enforcement and remedies / Part 5 ‑ 4 — Remedies relating to guarantees / Division 3 — Miscellaneous / section 276 This Part not to be excluded etc. by contract / subsection (3)"
+    },
+    {
+      "id": "social_married_not_couple_s24",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Secretary may determine in writing under subsection (1) if all three conditions hold.",
+      "boolean_inputs": [
+        "legallyMarried",
+        "notPermanentlySeparated",
+        "specialReasonSecretarySatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "legallyMarried"
+          },
+          {
+            "var": "notPermanentlySeparated"
+          },
+          {
+            "var": "specialReasonSecretarySatisfied"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "24",
+      "provision_key": "v3:283fbbe73fcd7f0712fd58765852f75a364b12291708fa5b6504d2c3f037df76",
+      "extractor_version": 5,
+      "excerpt_sha256": "1ee5fa9bb5616e8ac318a73c81ebc34dd766f1d244b4dd679f486ed954abd35a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 24 Person may be treated as not being a member of a couple (subsection 4(2)) / subsection (1)"
+    },
+    {
+      "id": "social_registered_not_couple_s24",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The registered relationship route requires the prescribed relationship and the two further findings.",
+      "boolean_inputs": [
+        "prescribedRegisteredRelationship",
+        "notPermanentlySeparated",
+        "specialReasonSecretarySatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribedRegisteredRelationship"
+          },
+          {
+            "var": "notPermanentlySeparated"
+          },
+          {
+            "var": "specialReasonSecretarySatisfied"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "24",
+      "provision_key": "v3:283fbbe73fcd7f0712fd58765852f75a364b12291708fa5b6504d2c3f037df76",
+      "extractor_version": 5,
+      "excerpt_sha256": "1ee5fa9bb5616e8ac318a73c81ebc34dd766f1d244b4dd679f486ed954abd35a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 24 Person may be treated as not being a member of a couple (subsection 4(2)) / subsection (1A)"
+    },
+    {
+      "id": "social_defacto_not_couple_s24",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The de facto route permits a written determination when the three conditions hold.",
+      "boolean_inputs": [
+        "notLegallyMarriedToOther",
+        "deFactoRelationship",
+        "specialReasonSecretarySatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notLegallyMarriedToOther"
+          },
+          {
+            "var": "deFactoRelationship"
+          },
+          {
+            "var": "specialReasonSecretarySatisfied"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "24",
+      "provision_key": "v3:283fbbe73fcd7f0712fd58765852f75a364b12291708fa5b6504d2c3f037df76",
+      "extractor_version": 5,
+      "excerpt_sha256": "1ee5fa9bb5616e8ac318a73c81ebc34dd766f1d244b4dd679f486ed954abd35a",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 24 Person may be treated as not being a member of a couple (subsection 4(2)) / subsection (2)"
+    },
+    {
+      "id": "social_refugee_class_declaration_s25",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may declare the class by legislative instrument when the conditions hold.",
+      "boolean_inputs": [
+        "prescribedAfterCommencement",
+        "outsideTable",
+        "ministerRefugeeView"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribedAfterCommencement"
+          },
+          {
+            "var": "outsideTable"
+          },
+          {
+            "var": "ministerRefugeeView"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "25",
+      "provision_key": "v3:6e2b7fd1b505ba1bba264556dd3eb85f308b05865b22b5c5049b3cda95c3c5ee",
+      "extractor_version": 5,
+      "excerpt_sha256": "a452382d43fde8011659df83e0eaa7f348e6bac70ed93bc69ebe6ca6894c2ad7",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 25 Refugee visas"
+    },
+    {
+      "id": "social_work_program_prohibited_s28",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a participant, these required fortnightly hours prohibit declaring the program. Subsection (3) defines relevant fortnights.",
+      "boolean_inputs": [
+        "under21",
+        "subsection4Applies",
+        "exceeds24",
+        "exceeds30",
+        "exceeds50"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "subsection4Applies"
+                }
+              },
+              {
+                "var": "under21"
+              },
+              {
+                "var": "exceeds24"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "subsection4Applies"
+                }
+              },
+              {
+                "not": {
+                  "var": "under21"
+                }
+              },
+              {
+                "var": "exceeds30"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "subsection4Applies"
+              },
+              {
+                "var": "exceeds50"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "28",
+      "provision_key": "v3:83c5a70ca960ca60ca4c541c26c0c5e035f1e1940879515f6eb87394d8521946",
+      "extractor_version": 5,
+      "excerpt_sha256": "aeceb38c889d3fa89a37ea94efc59d3299edcc087969b5bd8728359115ca128f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 28 Approved programs of work for income support payment / subsection (2)"
+    },
+    {
+      "id": "social_work_program_special_person_s28",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) applies only to a person under 60 whom the Secretary determines is covered.",
+      "boolean_inputs": [
+        "under60",
+        "secretaryDetermines"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "under60"
+          },
+          {
+            "var": "secretaryDetermines"
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "28",
+      "provision_key": "v3:83c5a70ca960ca60ca4c541c26c0c5e035f1e1940879515f6eb87394d8521946",
+      "extractor_version": 5,
+      "excerpt_sha256": "aeceb38c889d3fa89a37ea94efc59d3299edcc087969b5bd8728359115ca128f",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 28 Approved programs of work for income support payment / subsection (4)"
+    },
+    {
+      "id": "social_friendly_society_approval_s29",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Secretary may determine a friendly society or a person or body meeting both opinion-based tests is approved.",
+      "boolean_inputs": [
+        "friendlySociety",
+        "personOrBody",
+        "similarCharacter",
+        "similarBenefits"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "friendlySociety"
+          },
+          {
+            "and": [
+              {
+                "var": "personOrBody"
+              },
+              {
+                "var": "similarCharacter"
+              },
+              {
+                "var": "similarBenefits"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "29",
+      "provision_key": "v3:f5f091d90062b17daaa0cdcf06976d03c7074db0c24682d9ca7e9278e2b90e7c",
+      "extractor_version": 5,
+      "excerpt_sha256": "90e0004387ce406f9a0846cee828edf1beed3765075bc559a368a0fce59873d8",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 29 Approval of friendly societies"
+    },
+    {
+      "id": "social_mental_hospital_declaration_s30",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Secretary may declare the premises a mental hospital if satisfied the specified accommodation is provided there.",
+      "boolean_inputs": [
+        "secretarySatisfiedAccommodationProvided"
+      ],
+      "formula": {
+        "var": "secretarySatisfiedAccommodationProvided"
+      },
+      "source_key": "social-security-act-1991",
+      "provision": "30",
+      "provision_key": "v3:f23e512ff3c6b10269b52f2ad3642e83d10ff3e340e02715571d0895784a4f5e",
+      "extractor_version": 5,
+      "excerpt_sha256": "580fc8736a328e8700bb00eeea75af30167805403ca528a5b127f8f58df7f9de",
+      "reviewed_on": "2026-12-17",
+      "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 30 Approval of mental hospitals"
     }
   ]
 }

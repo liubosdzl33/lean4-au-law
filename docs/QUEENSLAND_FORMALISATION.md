@@ -738,3 +738,21 @@ tokens. The comparisons found 25 differences in 136 assignments.
 Sections 434, 437, 450 and 453 lack suitable comparable findings in the
 drafts. Section 452 did not produce a validated draft. The differences
 concern candidate encodings and do not establish conflicts in the Act.
+
+## Park exclusions and tenancy information
+
+[TenancyInformation.lean](../LeanAuLaw/Queensland/TenancyInformation.lean)
+models selected rules in sections 454–464, including notice, listing,
+correction and tribunal-order conditions. The model distinguishes the
+subsection 459(2) process, its exceptions and the separate known-defect
+prohibition. Findings and calendar comparisons are supplied.
+
+Run `python3 tools/draft_queensland.py --source tenancies --tenancy-information`
+to generate local drafts, and add `--check` to check stored records.
+Run `python3 -m tools.compare_queensland_tenancy_information --check --verify-lean`
+for the [restricted comparisons](../reports/qld_tenancy_information_comparisons.json).
+
+Qwen3 8B recorded 37 attempts, 29,580 prompt tokens and 7,821 generated
+tokens. Restricted comparisons found 26 differences in 126 assignments.
+Sections 459D and 464 lack suitably comparable findings in the drafts.
+The differences concern candidate encodings, not conflicts in the Act.

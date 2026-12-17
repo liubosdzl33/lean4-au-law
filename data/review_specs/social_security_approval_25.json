@@ -1,0 +1,45 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "25",
+  "provision_key": "v3:6e2b7fd1b505ba1bba264556dd3eb85f308b05865b22b5c5049b3cda95c3c5ee",
+  "provision_sha256": "a452382d43fde8011659df83e0eaa7f348e6bac70ed93bc69ebe6ca6894c2ad7",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "25": {
+      "start": 0,
+      "end": 536,
+      "sha256": "a452382d43fde8011659df83e0eaa7f348e6bac70ed93bc69ebe6ca6894c2ad7"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_refugee_class_declaration_s25",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "prescribedAfterCommencement",
+        "outsideTable",
+        "ministerRefugeeView"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribedAfterCommencement"
+          },
+          {
+            "var": "outsideTable"
+          },
+          {
+            "var": "ministerRefugeeView"
+          }
+        ]
+      },
+      "review_note": "The Minister may declare the class by legislative instrument when the conditions hold.",
+      "passage_ids": [
+        "25"
+      ]
+    }
+  ]
+}

@@ -3824,3 +3824,16 @@ differences in 136 assignments. Sections 434, 437, 450 and 453 lack suitable
 comparable findings, and section 452 has no validated draft. The results
 concern draft encodings under supplied assumptions and do not establish
 conflicts in the Act.
+
+## Social Security approvals and Queensland tenancy information
+
+The [Commonwealth interaction checks](rule_conflict_checks.json) now
+include four scenarios for Social Security Act sections 24, 28 and 29.
+All 524 configured checks match their expectations. These checks cover
+supplied Boolean findings and do not establish general statutory consistency.
+
+The [Queensland comparisons](qld_tenancy_information_comparisons.json) found
+26 differences in 126 assignments for selected sections 454–464.
+Sections 459D and 464 lack suitably comparable draft findings.
+The differences concern candidate encodings and do not establish conflicts
+in the Act.

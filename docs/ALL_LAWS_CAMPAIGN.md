@@ -1,5 +1,14 @@
 # Australia-wide legislation campaign
 
+The [Social Security determinations and work programs increment](SOCIAL_SECURITY_APPROVALS.md)
+adds eight rules across five sections. The current source audit matches 3,791
+rules and 1,077 of 23,248 heading candidates. A matching rule may cover
+only part of a heading.
+
+The [Queensland models](QUEENSLAND_FORMALISATION.md) also cover selected
+park-exclusion and tenancy-database rules through section 464.
+
+
 The [Queensland models](QUEENSLAND_FORMALISATION.md) cover selected sections of two Acts. Their source pins and checks are separate from the Commonwealth totals.
 
 The [Victorian models](VICTORIA_FORMALISATION.md) cover selected sections of two Acts. Their source pins and checks are separate from the Commonwealth totals.

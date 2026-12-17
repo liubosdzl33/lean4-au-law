@@ -4570,6 +4570,174 @@ theorem ssa_liquid_count_week_depends_on_qualified_during_week :
 theorem ssa_liquid_count_week_rejecting_assignment :
     ssa_liquid_count_week false false false = false := rfl
 
+/- Reviewed on 2026-12-17. The Secretary may determine in writing under subsection (1) if all three conditions hold.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 24 Person may be treated as not being a member of a couple (subsection 4(2)) / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 1ee5fa9bb5616e8ac318a73c81ebc34dd766f1d244b4dd679f486ed954abd35a. -/
+def social_married_not_couple_s24 (legallyMarried notPermanentlySeparated specialReasonSecretarySatisfied : Bool) : Bool :=
+  (legallyMarried && notPermanentlySeparated && specialReasonSecretarySatisfied)
+theorem social_married_not_couple_s24_satisfying_assignment :
+    social_married_not_couple_s24 true true true = true := rfl
+theorem social_married_not_couple_s24_depends_on_legallyMarried :
+    (social_married_not_couple_s24 false true true = false) ∧
+      social_married_not_couple_s24 true true true = true := by constructor <;> rfl
+theorem social_married_not_couple_s24_depends_on_notPermanentlySeparated :
+    (social_married_not_couple_s24 true false true = false) ∧
+      social_married_not_couple_s24 true true true = true := by constructor <;> rfl
+theorem social_married_not_couple_s24_depends_on_specialReasonSecretarySatisfied :
+    (social_married_not_couple_s24 true true false = false) ∧
+      social_married_not_couple_s24 true true true = true := by constructor <;> rfl
+theorem social_married_not_couple_s24_rejecting_assignment :
+    social_married_not_couple_s24 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The registered relationship route requires the prescribed relationship and the two further findings.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 24 Person may be treated as not being a member of a couple (subsection 4(2)) / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 1ee5fa9bb5616e8ac318a73c81ebc34dd766f1d244b4dd679f486ed954abd35a. -/
+def social_registered_not_couple_s24 (prescribedRegisteredRelationship notPermanentlySeparated specialReasonSecretarySatisfied : Bool) : Bool :=
+  (prescribedRegisteredRelationship && notPermanentlySeparated && specialReasonSecretarySatisfied)
+theorem social_registered_not_couple_s24_satisfying_assignment :
+    social_registered_not_couple_s24 true true true = true := rfl
+theorem social_registered_not_couple_s24_depends_on_prescribedRegisteredRelationship :
+    (social_registered_not_couple_s24 false true true = false) ∧
+      social_registered_not_couple_s24 true true true = true := by constructor <;> rfl
+theorem social_registered_not_couple_s24_depends_on_notPermanentlySeparated :
+    (social_registered_not_couple_s24 true false true = false) ∧
+      social_registered_not_couple_s24 true true true = true := by constructor <;> rfl
+theorem social_registered_not_couple_s24_depends_on_specialReasonSecretarySatisfied :
+    (social_registered_not_couple_s24 true true false = false) ∧
+      social_registered_not_couple_s24 true true true = true := by constructor <;> rfl
+theorem social_registered_not_couple_s24_rejecting_assignment :
+    social_registered_not_couple_s24 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The de facto route permits a written determination when the three conditions hold.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 24 Person may be treated as not being a member of a couple (subsection 4(2)) / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 1ee5fa9bb5616e8ac318a73c81ebc34dd766f1d244b4dd679f486ed954abd35a. -/
+def social_defacto_not_couple_s24 (notLegallyMarriedToOther deFactoRelationship specialReasonSecretarySatisfied : Bool) : Bool :=
+  (notLegallyMarriedToOther && deFactoRelationship && specialReasonSecretarySatisfied)
+theorem social_defacto_not_couple_s24_satisfying_assignment :
+    social_defacto_not_couple_s24 true true true = true := rfl
+theorem social_defacto_not_couple_s24_depends_on_notLegallyMarriedToOther :
+    (social_defacto_not_couple_s24 false true true = false) ∧
+      social_defacto_not_couple_s24 true true true = true := by constructor <;> rfl
+theorem social_defacto_not_couple_s24_depends_on_deFactoRelationship :
+    (social_defacto_not_couple_s24 true false true = false) ∧
+      social_defacto_not_couple_s24 true true true = true := by constructor <;> rfl
+theorem social_defacto_not_couple_s24_depends_on_specialReasonSecretarySatisfied :
+    (social_defacto_not_couple_s24 true true false = false) ∧
+      social_defacto_not_couple_s24 true true true = true := by constructor <;> rfl
+theorem social_defacto_not_couple_s24_rejecting_assignment :
+    social_defacto_not_couple_s24 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Minister may declare the class by legislative instrument when the conditions hold.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 25 Refugee visas.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: a452382d43fde8011659df83e0eaa7f348e6bac70ed93bc69ebe6ca6894c2ad7. -/
+def social_refugee_class_declaration_s25 (prescribedAfterCommencement outsideTable ministerRefugeeView : Bool) : Bool :=
+  (prescribedAfterCommencement && outsideTable && ministerRefugeeView)
+theorem social_refugee_class_declaration_s25_satisfying_assignment :
+    social_refugee_class_declaration_s25 true true true = true := rfl
+theorem social_refugee_class_declaration_s25_depends_on_prescribedAfterCommencement :
+    (social_refugee_class_declaration_s25 false true true = false) ∧
+      social_refugee_class_declaration_s25 true true true = true := by constructor <;> rfl
+theorem social_refugee_class_declaration_s25_depends_on_outsideTable :
+    (social_refugee_class_declaration_s25 true false true = false) ∧
+      social_refugee_class_declaration_s25 true true true = true := by constructor <;> rfl
+theorem social_refugee_class_declaration_s25_depends_on_ministerRefugeeView :
+    (social_refugee_class_declaration_s25 true true false = false) ∧
+      social_refugee_class_declaration_s25 true true true = true := by constructor <;> rfl
+theorem social_refugee_class_declaration_s25_rejecting_assignment :
+    social_refugee_class_declaration_s25 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For a participant, these required fortnightly hours prohibit declaring the program. Subsection (3) defines relevant fortnights.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 28 Approved programs of work for income support payment / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: aeceb38c889d3fa89a37ea94efc59d3299edcc087969b5bd8728359115ca128f. -/
+def social_work_program_prohibited_s28 (under21 subsection4Applies exceeds24 exceeds30 exceeds50 : Bool) : Bool :=
+  (((!subsection4Applies) && under21 && exceeds24) || ((!subsection4Applies) && (!under21) && exceeds30) || (subsection4Applies && exceeds50))
+theorem social_work_program_prohibited_s28_satisfying_assignment :
+    social_work_program_prohibited_s28 false false false true false = true := rfl
+theorem social_work_program_prohibited_s28_depends_on_under21 :
+    (social_work_program_prohibited_s28 false false false true false = true) ∧
+      social_work_program_prohibited_s28 true false false true false = false := by constructor <;> rfl
+theorem social_work_program_prohibited_s28_depends_on_subsection4Applies :
+    (social_work_program_prohibited_s28 false false false false true = false) ∧
+      social_work_program_prohibited_s28 false true false false true = true := by constructor <;> rfl
+theorem social_work_program_prohibited_s28_depends_on_exceeds24 :
+    (social_work_program_prohibited_s28 true false false false false = false) ∧
+      social_work_program_prohibited_s28 true false true false false = true := by constructor <;> rfl
+theorem social_work_program_prohibited_s28_depends_on_exceeds30 :
+    (social_work_program_prohibited_s28 false false false false false = false) ∧
+      social_work_program_prohibited_s28 false false false true false = true := by constructor <;> rfl
+theorem social_work_program_prohibited_s28_depends_on_exceeds50 :
+    (social_work_program_prohibited_s28 false true false false false = false) ∧
+      social_work_program_prohibited_s28 false true false false true = true := by constructor <;> rfl
+theorem social_work_program_prohibited_s28_rejecting_assignment :
+    social_work_program_prohibited_s28 false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (4) applies only to a person under 60 whom the Secretary determines is covered.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 28 Approved programs of work for income support payment / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: aeceb38c889d3fa89a37ea94efc59d3299edcc087969b5bd8728359115ca128f. -/
+def social_work_program_special_person_s28 (under60 secretaryDetermines : Bool) : Bool :=
+  (under60 && secretaryDetermines)
+theorem social_work_program_special_person_s28_satisfying_assignment :
+    social_work_program_special_person_s28 true true = true := rfl
+theorem social_work_program_special_person_s28_depends_on_under60 :
+    (social_work_program_special_person_s28 false true = false) ∧
+      social_work_program_special_person_s28 true true = true := by constructor <;> rfl
+theorem social_work_program_special_person_s28_depends_on_secretaryDetermines :
+    (social_work_program_special_person_s28 true false = false) ∧
+      social_work_program_special_person_s28 true true = true := by constructor <;> rfl
+theorem social_work_program_special_person_s28_rejecting_assignment :
+    social_work_program_special_person_s28 false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Secretary may determine a friendly society or a person or body meeting both opinion-based tests is approved.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 29 Approval of friendly societies.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 90e0004387ce406f9a0846cee828edf1beed3765075bc559a368a0fce59873d8. -/
+def social_friendly_society_approval_s29 (friendlySociety personOrBody similarCharacter similarBenefits : Bool) : Bool :=
+  (friendlySociety || (personOrBody && similarCharacter && similarBenefits))
+theorem social_friendly_society_approval_s29_satisfying_assignment :
+    social_friendly_society_approval_s29 false true true true = true := rfl
+theorem social_friendly_society_approval_s29_depends_on_friendlySociety :
+    (social_friendly_society_approval_s29 false false false false = false) ∧
+      social_friendly_society_approval_s29 true false false false = true := by constructor <;> rfl
+theorem social_friendly_society_approval_s29_depends_on_personOrBody :
+    (social_friendly_society_approval_s29 false false true true = false) ∧
+      social_friendly_society_approval_s29 false true true true = true := by constructor <;> rfl
+theorem social_friendly_society_approval_s29_depends_on_similarCharacter :
+    (social_friendly_society_approval_s29 false true false true = false) ∧
+      social_friendly_society_approval_s29 false true true true = true := by constructor <;> rfl
+theorem social_friendly_society_approval_s29_depends_on_similarBenefits :
+    (social_friendly_society_approval_s29 false true true false = false) ∧
+      social_friendly_society_approval_s29 false true true true = true := by constructor <;> rfl
+theorem social_friendly_society_approval_s29_rejecting_assignment :
+    social_friendly_society_approval_s29 false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The Secretary may declare the premises a mental hospital if satisfied the specified accommodation is provided there.
+   Source: Social Security Act 1991, C2026C00519, Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 30 Approval of mental hospitals.
+   Source URL: https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415
+   Extracted provision SHA-256: 580fc8736a328e8700bb00eeea75af30167805403ca528a5b127f8f58df7f9de. -/
+def social_mental_hospital_declaration_s30 (secretarySatisfiedAccommodationProvided : Bool) : Bool :=
+  secretarySatisfiedAccommodationProvided
+theorem social_mental_hospital_declaration_s30_satisfying_assignment :
+    social_mental_hospital_declaration_s30 true = true := rfl
+theorem social_mental_hospital_declaration_s30_depends_on_secretarySatisfiedAccommodationProvided :
+    (social_mental_hospital_declaration_s30 false = false) ∧
+      social_mental_hospital_declaration_s30 true = true := by constructor <;> rfl
+theorem social_mental_hospital_declaration_s30_rejecting_assignment :
+    social_mental_hospital_declaration_s30 false = false := rfl
+
 def ssa_age_general_qualification_truth_table : List Bool :=
   (booleanAssignments 6).map (fun inputs =>
     match inputs with
@@ -7125,5 +7293,101 @@ theorem ssa_liquid_count_week_input_assignments_are_distinct : (booleanAssignmen
 theorem ssa_liquid_count_week_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem ssa_liquid_count_week_truth_table_true_count : booleanTrueCount ssa_liquid_count_week_truth_table = 3 := by decide
 theorem ssa_liquid_count_week_truth_table_false_count : booleanFalseCount ssa_liquid_count_week_truth_table = 5 := by decide
+
+def social_married_not_couple_s24_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [legallyMarried, notPermanentlySeparated, specialReasonSecretarySatisfied] =>
+        social_married_not_couple_s24 legallyMarried notPermanentlySeparated specialReasonSecretarySatisfied
+    | _ => false)
+theorem social_married_not_couple_s24_truth_table_row_count : social_married_not_couple_s24_truth_table.length = 8 := by simp [social_married_not_couple_s24_truth_table, booleanAssignments_length]
+theorem social_married_not_couple_s24_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem social_married_not_couple_s24_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem social_married_not_couple_s24_truth_table_true_count : booleanTrueCount social_married_not_couple_s24_truth_table = 1 := by decide
+theorem social_married_not_couple_s24_truth_table_false_count : booleanFalseCount social_married_not_couple_s24_truth_table = 7 := by decide
+
+def social_registered_not_couple_s24_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [prescribedRegisteredRelationship, notPermanentlySeparated, specialReasonSecretarySatisfied] =>
+        social_registered_not_couple_s24 prescribedRegisteredRelationship notPermanentlySeparated specialReasonSecretarySatisfied
+    | _ => false)
+theorem social_registered_not_couple_s24_truth_table_row_count : social_registered_not_couple_s24_truth_table.length = 8 := by simp [social_registered_not_couple_s24_truth_table, booleanAssignments_length]
+theorem social_registered_not_couple_s24_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem social_registered_not_couple_s24_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem social_registered_not_couple_s24_truth_table_true_count : booleanTrueCount social_registered_not_couple_s24_truth_table = 1 := by decide
+theorem social_registered_not_couple_s24_truth_table_false_count : booleanFalseCount social_registered_not_couple_s24_truth_table = 7 := by decide
+
+def social_defacto_not_couple_s24_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notLegallyMarriedToOther, deFactoRelationship, specialReasonSecretarySatisfied] =>
+        social_defacto_not_couple_s24 notLegallyMarriedToOther deFactoRelationship specialReasonSecretarySatisfied
+    | _ => false)
+theorem social_defacto_not_couple_s24_truth_table_row_count : social_defacto_not_couple_s24_truth_table.length = 8 := by simp [social_defacto_not_couple_s24_truth_table, booleanAssignments_length]
+theorem social_defacto_not_couple_s24_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem social_defacto_not_couple_s24_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem social_defacto_not_couple_s24_truth_table_true_count : booleanTrueCount social_defacto_not_couple_s24_truth_table = 1 := by decide
+theorem social_defacto_not_couple_s24_truth_table_false_count : booleanFalseCount social_defacto_not_couple_s24_truth_table = 7 := by decide
+
+def social_refugee_class_declaration_s25_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [prescribedAfterCommencement, outsideTable, ministerRefugeeView] =>
+        social_refugee_class_declaration_s25 prescribedAfterCommencement outsideTable ministerRefugeeView
+    | _ => false)
+theorem social_refugee_class_declaration_s25_truth_table_row_count : social_refugee_class_declaration_s25_truth_table.length = 8 := by simp [social_refugee_class_declaration_s25_truth_table, booleanAssignments_length]
+theorem social_refugee_class_declaration_s25_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem social_refugee_class_declaration_s25_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem social_refugee_class_declaration_s25_truth_table_true_count : booleanTrueCount social_refugee_class_declaration_s25_truth_table = 1 := by decide
+theorem social_refugee_class_declaration_s25_truth_table_false_count : booleanFalseCount social_refugee_class_declaration_s25_truth_table = 7 := by decide
+
+def social_work_program_prohibited_s28_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [under21, subsection4Applies, exceeds24, exceeds30, exceeds50] =>
+        social_work_program_prohibited_s28 under21 subsection4Applies exceeds24 exceeds30 exceeds50
+    | _ => false)
+theorem social_work_program_prohibited_s28_truth_table_row_count : social_work_program_prohibited_s28_truth_table.length = 32 := by simp [social_work_program_prohibited_s28_truth_table, booleanAssignments_length]
+theorem social_work_program_prohibited_s28_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem social_work_program_prohibited_s28_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem social_work_program_prohibited_s28_truth_table_true_count : booleanTrueCount social_work_program_prohibited_s28_truth_table = 16 := by decide
+theorem social_work_program_prohibited_s28_truth_table_false_count : booleanFalseCount social_work_program_prohibited_s28_truth_table = 16 := by decide
+
+def social_work_program_special_person_s28_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [under60, secretaryDetermines] =>
+        social_work_program_special_person_s28 under60 secretaryDetermines
+    | _ => false)
+theorem social_work_program_special_person_s28_truth_table_row_count : social_work_program_special_person_s28_truth_table.length = 4 := by simp [social_work_program_special_person_s28_truth_table, booleanAssignments_length]
+theorem social_work_program_special_person_s28_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem social_work_program_special_person_s28_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem social_work_program_special_person_s28_truth_table_true_count : booleanTrueCount social_work_program_special_person_s28_truth_table = 1 := by decide
+theorem social_work_program_special_person_s28_truth_table_false_count : booleanFalseCount social_work_program_special_person_s28_truth_table = 3 := by decide
+
+def social_friendly_society_approval_s29_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [friendlySociety, personOrBody, similarCharacter, similarBenefits] =>
+        social_friendly_society_approval_s29 friendlySociety personOrBody similarCharacter similarBenefits
+    | _ => false)
+theorem social_friendly_society_approval_s29_truth_table_row_count : social_friendly_society_approval_s29_truth_table.length = 16 := by simp [social_friendly_society_approval_s29_truth_table, booleanAssignments_length]
+theorem social_friendly_society_approval_s29_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem social_friendly_society_approval_s29_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem social_friendly_society_approval_s29_truth_table_true_count : booleanTrueCount social_friendly_society_approval_s29_truth_table = 9 := by decide
+theorem social_friendly_society_approval_s29_truth_table_false_count : booleanFalseCount social_friendly_society_approval_s29_truth_table = 7 := by decide
+
+def social_mental_hospital_declaration_s30_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [secretarySatisfiedAccommodationProvided] =>
+        social_mental_hospital_declaration_s30 secretarySatisfiedAccommodationProvided
+    | _ => false)
+theorem social_mental_hospital_declaration_s30_truth_table_row_count : social_mental_hospital_declaration_s30_truth_table.length = 2 := by simp [social_mental_hospital_declaration_s30_truth_table, booleanAssignments_length]
+theorem social_mental_hospital_declaration_s30_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem social_mental_hospital_declaration_s30_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem social_mental_hospital_declaration_s30_truth_table_true_count : booleanTrueCount social_mental_hospital_declaration_s30_truth_table = 1 := by decide
+theorem social_mental_hospital_declaration_s30_truth_table_false_count : booleanFalseCount social_mental_hospital_declaration_s30_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

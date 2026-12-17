@@ -1,0 +1,119 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "24",
+  "provision_key": "v3:283fbbe73fcd7f0712fd58765852f75a364b12291708fa5b6504d2c3f037df76",
+  "provision_sha256": "1ee5fa9bb5616e8ac318a73c81ebc34dd766f1d244b4dd679f486ed954abd35a",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "24": {
+      "start": 0,
+      "end": 1871,
+      "sha256": "1ee5fa9bb5616e8ac318a73c81ebc34dd766f1d244b4dd679f486ed954abd35a"
+    },
+    "24(1)": {
+      "start": 77,
+      "end": 527,
+      "sha256": "f080ff41b3b8fe9d874a6735eb79a1c23ead58fc3399c41d1e3c178ba42d1bd4"
+    },
+    "24(1A)": {
+      "start": 527,
+      "end": 1223,
+      "sha256": "c646a802192bc340934ac767948c28714c47d29946dc8c7118eafed00d125322"
+    },
+    "24(2)": {
+      "start": 1223,
+      "end": 1780,
+      "sha256": "85f0a8e2ff65b0b2e61c58d7789169bbe902fc22709a1c648d76623328b255b9"
+    },
+    "24(3)": {
+      "start": 1780,
+      "end": 1871,
+      "sha256": "9b099f10b3fe59d18bb804ba59929ceba4d9bafc3a14e507bc3ad919edcb21c4"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_married_not_couple_s24",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "legallyMarried",
+        "notPermanentlySeparated",
+        "specialReasonSecretarySatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "legallyMarried"
+          },
+          {
+            "var": "notPermanentlySeparated"
+          },
+          {
+            "var": "specialReasonSecretarySatisfied"
+          }
+        ]
+      },
+      "review_note": "The Secretary may determine in writing under subsection (1) if all three conditions hold.",
+      "passage_ids": [
+        "24(1)"
+      ]
+    },
+    {
+      "id": "social_registered_not_couple_s24",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "prescribedRegisteredRelationship",
+        "notPermanentlySeparated",
+        "specialReasonSecretarySatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribedRegisteredRelationship"
+          },
+          {
+            "var": "notPermanentlySeparated"
+          },
+          {
+            "var": "specialReasonSecretarySatisfied"
+          }
+        ]
+      },
+      "review_note": "The registered relationship route requires the prescribed relationship and the two further findings.",
+      "passage_ids": [
+        "24(1A)"
+      ]
+    },
+    {
+      "id": "social_defacto_not_couple_s24",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "notLegallyMarriedToOther",
+        "deFactoRelationship",
+        "specialReasonSecretarySatisfied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notLegallyMarriedToOther"
+          },
+          {
+            "var": "deFactoRelationship"
+          },
+          {
+            "var": "specialReasonSecretarySatisfied"
+          }
+        ]
+      },
+      "review_note": "The de facto route permits a written determination when the three conditions hold.",
+      "passage_ids": [
+        "24(2)"
+      ]
+    }
+  ]
+}

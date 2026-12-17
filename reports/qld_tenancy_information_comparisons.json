@@ -1,0 +1,445 @@
+{
+  "limits": "Restricted comparisons under supplied findings. Drafts remain unapproved.",
+  "draft_sha256": "34e1c05a84205d81039dc9345e9b4f8f35cc73f6f2c21d1e7268173be26b8565",
+  "lean_sha256": "277baa75618665605c9e296607be030eb50044c0e6b700d8c3ec19c703a5f0cd",
+  "usage": {
+    "attempts": 37,
+    "missing_usage": 0,
+    "prompt_tokens": 29580,
+    "generated_tokens": 7821,
+    "model_elapsed_ms": 97880.57
+  },
+  "comparisons": [
+    {
+      "section": "454",
+      "status": "unreviewed",
+      "assumptions": "The nuisance is to a resident or another person in the park.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "455",
+      "status": "unreviewed",
+      "assumptions": "Compare the duty to give notice, regardless of whether the notice period has been met.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "application_not_in_offence_proceeding": true,
+            "notice_period_met": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "456",
+      "status": "unreviewed",
+      "assumptions": "An application was made and the proposed period is within one calendar year.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "457",
+      "status": "unreviewed",
+      "assumptions": "The information or opinion is about the individual. Truth and recording do not determine coverage.",
+      "assignments": 8,
+      "differences": 5,
+      "counterexamples": [
+        {
+          "findings": {
+            "is_identified_individual": false,
+            "is_reasonably_identifiable": true,
+            "is_true_or_not": true,
+            "is_recorded_in_material_form": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "is_identified_individual": false,
+            "is_reasonably_identifiable": true,
+            "is_true_or_not": true,
+            "is_recorded_in_material_form": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "is_identified_individual": true,
+            "is_reasonably_identifiable": false,
+            "is_true_or_not": true,
+            "is_recorded_in_material_form": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "is_identified_individual": true,
+            "is_reasonably_identifiable": false,
+            "is_true_or_not": true,
+            "is_recorded_in_material_form": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "is_identified_individual": true,
+            "is_reasonably_identifiable": true,
+            "is_true_or_not": true,
+            "is_recorded_in_material_form": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "457A",
+      "status": "unreviewed",
+      "assumptions": "Compare the extension to ended agreements for a lessor reference only.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "457B",
+      "status": "unreviewed",
+      "assumptions": "The information concerns a person residing in Queensland and the hypothetical offence is established.",
+      "assignments": 16,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "act_outside_state": true,
+            "personal_info_resides_in_state": false,
+            "premises_in_state": true,
+            "act_constitutes_offence_in_state": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "act_outside_state": true,
+            "personal_info_resides_in_state": true,
+            "premises_in_state": false,
+            "act_constitutes_offence_in_state": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "457C",
+      "status": "unreviewed",
+      "assumptions": "Each application is to enter the corresponding tenancy or rooming agreement.",
+      "assignments": 16,
+      "differences": 8,
+      "counterexamples": [
+        {
+          "findings": {
+            "applies_to_lessor": false,
+            "applies_to_lessor_agent": false,
+            "applies_to_provider": false,
+            "applies_to_provider_agent": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "applies_to_lessor": false,
+            "applies_to_lessor_agent": false,
+            "applies_to_provider": true,
+            "applies_to_provider_agent": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "applies_to_lessor": false,
+            "applies_to_lessor_agent": true,
+            "applies_to_provider": false,
+            "applies_to_provider_agent": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "applies_to_lessor": false,
+            "applies_to_lessor_agent": true,
+            "applies_to_provider": false,
+            "applies_to_provider_agent": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "applies_to_lessor": false,
+            "applies_to_lessor_agent": true,
+            "applies_to_provider": true,
+            "applies_to_provider_agent": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "applies_to_lessor": true,
+            "applies_to_lessor_agent": false,
+            "applies_to_provider": false,
+            "applies_to_provider_agent": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "applies_to_lessor": true,
+            "applies_to_lessor_agent": false,
+            "applies_to_provider": false,
+            "applies_to_provider_agent": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "applies_to_lessor": true,
+            "applies_to_lessor_agent": false,
+            "applies_to_provider": true,
+            "applies_to_provider_agent": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "457D",
+      "status": "unreviewed",
+      "assumptions": "The information is about an applicant. Management alone is not a permitted purpose for that applicant.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "purpose_applicant_assessment": true,
+            "purpose_management_of_agreement": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "457E",
+      "status": "unreviewed",
+      "assumptions": "The applicant's relevant agreement has commenced. Compare the destruction duty, not its performance.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "applicant_does_not_become_tenant_or_resident": true,
+            "agreement_commences": true,
+            "secure_destruction": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "457F",
+      "status": "unreviewed",
+      "assumptions": "The listing indicates a debt, and payment timing is supplied.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "458",
+      "status": "unreviewed",
+      "assumptions": "The database is a tenancy database. Internal use is exclusive to the entity or its staff or agents.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "findings": {
+            "database_for_internal_use": false,
+            "social_housing_database": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "database_for_internal_use": true,
+            "social_housing_database": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "458A",
+      "status": "unreviewed",
+      "assumptions": "Any earlier notice was given within seven days. The usual database notice trigger otherwise applies.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "458B",
+      "status": "unreviewed",
+      "assumptions": "The application is for a residential tenancy agreement and the database is checked for this applicant.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "459",
+      "status": "unreviewed",
+      "assumptions": "Compare subsection (1). The subsection (2) process is satisfied and no known defect exists.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "459A",
+      "status": "unreviewed",
+      "assumptions": "The lessor or agent listed the information and has become aware it is out of date.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "459B",
+      "status": "unreviewed",
+      "assumptions": "A valid section 459A notice was given. Compare the duty to remove, regardless of elapsed time.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "notice_states_out_of_date": true,
+            "within_14_days": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "459C",
+      "status": "unreviewed",
+      "assumptions": "No fee is compliant; otherwise the fee must be non-excessive and not for lodging.",
+      "assignments": 8,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "findings": {
+            "fee_charged": false,
+            "fee_not_excessive": false,
+            "fee_not_for_request": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "fee_charged": false,
+            "fee_not_excessive": false,
+            "fee_not_for_request": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "fee_charged": false,
+            "fee_not_excessive": true,
+            "fee_not_for_request": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "fee_charged": false,
+            "fee_not_excessive": true,
+            "fee_not_for_request": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "459D",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    },
+    {
+      "section": "460",
+      "status": "unreviewed",
+      "assumptions": "The tenant claims the breach and applies within six months of awareness.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "461",
+      "status": "unreviewed",
+      "assumptions": "The tribunal is satisfied of the stated defect or of injustice after considering relevant matters.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "462",
+      "status": "unreviewed",
+      "assumptions": "The tenant knows of the proposal and the hypothetical order test uses sections 460 or 461.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": []
+    },
+    {
+      "section": "463",
+      "status": "unreviewed",
+      "assumptions": "The person is contravening the order continuously. Evidence is not an element of the offence.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "order_of_tribunal_made_under_this_part": true,
+            "evidence": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ]
+    },
+    {
+      "section": "464",
+      "status": "unreviewed",
+      "limitation": "The draft lacks the findings needed for a comparable domain."
+    }
+  ]
+}

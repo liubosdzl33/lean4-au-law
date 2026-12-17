@@ -330,6 +330,32 @@ TERMINATION_APPLICATION_JOBS = {
     "299": "When may a lessor apply for repeated breaches?",
 }
 
+TENANCY_INFORMATION_JOBS = {
+    "454": "When does a person cause a serious nuisance in a moveable dwelling park?",
+    "455": "When must an applicant give notice of a park exclusion application?",
+    "456": "When may the tribunal order a person excluded from a park?",
+    "457": "What is personal information?",
+    "457A": "Do references to a lessor include a lessor under an ended agreement?",
+    "457B": "When does this chapter apply to an act outside Queensland?",
+    "457C": "Who is an applicant in this part?",
+    "457D": "When may personal information about an applicant be collected?",
+    "457E": "When must a tenant's personal information be destroyed?",
+    "457F": "When is a listing of an amount out of date?",
+    "458": "When does the tenancy database part not apply?",
+    "458A": "When is an earlier notice sufficient for a new application?",
+    "458B": "When must a lessor give notice of a database listing?",
+    "459": "When may personal information be listed on a tenancy database?",
+    "459A": "When need a lessor not notify the operator of out of date information?",
+    "459B": "When must a database operator remove information?",
+    "459C": "What limits apply to a fee for a copy of listed information?",
+    "459D": "How long may a database operator keep personal information?",
+    "460": "When may a tenant apply about a breach of section 459(1)?",
+    "461": "When may the tribunal order a listing changed or omitted?",
+    "462": "When may the tribunal make an order about a proposed listing?",
+    "463": "When is contravention of a tribunal order a continuing offence?",
+    "464": "When may a court order compensation for a listing?",
+}
+
 ENFORCEMENT_JOBS = {
     "434": "What is the purpose of the authorised person provisions?",
     "435": "When may the authority appoint an authorised person?",
@@ -615,6 +641,7 @@ def main() -> None:
     batch.add_argument("--relocation", action="store_true", help="use the moveable dwelling relocation batch")
     batch.add_argument("--park-rules", action="store_true", help="use the park-rule proposal batch")
     batch.add_argument("--transfers", action="store_true", help="use the transfer and subletting batch")
+    batch.add_argument("--tenancy-information", action="store_true", help="use tenancy information rules")
     batch.add_argument("--enforcement", action="store_true", help="use enforcement rules")
     batch.add_argument("--tribunal-powers", action="store_true", help="use tribunal applications and powers rules")
     batch.add_argument("--dispute-resolution", action="store_true", help="use dispute resolution rules")
@@ -653,9 +680,9 @@ def main() -> None:
     if evidence(source, payload) != pins:
         raise ValueError("section fingerprints differ")
     sections = section_texts(key, payload)
-    if (args.enforcement or args.tribunal_powers or args.dispute_resolution or args.rooming_property or args.rooming_tribunal or args.rooming_resident or args.rooming_ending or args.left_property or args.compensation or args.possession or args.tribunal_considerations or args.termination_orders or args.notice_procedure or args.mortgagees or args.tenant_applications or args.tenant_remedies or args.termination_applications or args.notice_grounds or args.tenancy_ending or args.house_rules or args.room_entry or args.rooming_pets or args.rooming_obligations or args.rooming or args.bonds or args.refunds or args.accounts or args.deposits or args.premiums or args.occupation or args.standards or args.entry or args.fixtures or args.locks_repairs or args.emergency_process or args.repair_orders or args.relocation or args.park_rules or args.transfers or args.replacement) and args.source != "tenancies":
+    if (args.tenancy_information or args.enforcement or args.tribunal_powers or args.dispute_resolution or args.rooming_property or args.rooming_tribunal or args.rooming_resident or args.rooming_ending or args.left_property or args.compensation or args.possession or args.tribunal_considerations or args.termination_orders or args.notice_procedure or args.mortgagees or args.tenant_applications or args.tenant_remedies or args.termination_applications or args.notice_grounds or args.tenancy_ending or args.house_rules or args.room_entry or args.rooming_pets or args.rooming_obligations or args.rooming or args.bonds or args.refunds or args.accounts or args.deposits or args.premiums or args.occupation or args.standards or args.entry or args.fixtures or args.locks_repairs or args.emergency_process or args.repair_orders or args.relocation or args.park_rules or args.transfers or args.replacement) and args.source != "tenancies":
         parser.error("tenancy batches require --source tenancies")
-    batches = ((args.enforcement, ENFORCEMENT_JOBS, "_enforcement"), (args.tribunal_powers, TRIBUNAL_POWERS_JOBS, "_tribunal_powers"), (args.dispute_resolution, DISPUTE_RESOLUTION_JOBS, "_dispute_resolution"), (args.rooming_property, ROOMING_PROPERTY_JOBS, "_rooming_property"), (args.rooming_tribunal, ROOMING_TRIBUNAL_JOBS, "_rooming_tribunal"), (args.rooming_resident, ROOMING_RESIDENT_JOBS, "_rooming_resident"), (args.rooming_ending, ROOMING_ENDING_JOBS, "_rooming_ending"), (args.left_property, LEFT_PROPERTY_JOBS, "_left_property"), (args.compensation, COMPENSATION_JOBS, "_compensation"), (args.possession, POSSESSION_JOBS, "_possession"), (args.tribunal_considerations, TRIBUNAL_JOBS, "_tribunal_considerations"), (args.termination_orders, ORDER_JOBS, "_termination_orders"), (args.notice_procedure, PROCEDURE_JOBS, "_notice_procedure"), (args.mortgagees, MORTGAGEE_JOBS, "_mortgagees"), (args.tenant_applications, TENANT_APPLICATION_JOBS, "_tenant_applications"), (args.tenant_remedies, TENANT_REMEDY_JOBS, "_tenant_remedies"), (args.termination_applications, TERMINATION_APPLICATION_JOBS, "_termination_applications"), (args.notice_grounds, NOTICE_GROUNDS_JOBS, "_notice_grounds"), (args.tenancy_ending, TENANCY_ENDING_JOBS, "_tenancy_ending"), (args.house_rules, ROOMING_HOUSE_RULE_JOBS, "_house_rules"), (args.room_entry, ROOM_ENTRY_JOBS, "_room_entry"), (args.rooming_pets, ROOMING_PET_JOBS, "_rooming_pets"), (args.rooming_obligations, ROOMING_OBLIGATIONS_JOBS, "_rooming_obligations"), (args.replacement, REPLACEMENT_JOBS, "_replacement"), (args.transfers, TRANSFER_JOBS, "_transfers"), (args.park_rules, PARK_RULE_JOBS, "_park_rules"), (args.relocation, RELOCATION_JOBS, "_relocation"), (args.repair_orders, REPAIR_ORDER_JOBS, "_repair_orders"), (args.emergency_process, EMERGENCY_PROCESS_JOBS, "_emergency_process"), (args.locks_repairs, LOCK_REPAIR_JOBS, "_locks_repairs"), (args.fixtures, FIXTURE_JOBS, "_fixtures"), (args.entry, ENTRY_JOBS, "_entry"), (args.standards, STANDARDS_JOBS, "_standards"), (args.occupation, OCCUPATION_JOBS, "_occupation"), (args.premiums, PREMIUM_JOBS, "_premiums"), (args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
+    batches = ((args.tenancy_information, TENANCY_INFORMATION_JOBS, "_tenancy_information"), (args.enforcement, ENFORCEMENT_JOBS, "_enforcement"), (args.tribunal_powers, TRIBUNAL_POWERS_JOBS, "_tribunal_powers"), (args.dispute_resolution, DISPUTE_RESOLUTION_JOBS, "_dispute_resolution"), (args.rooming_property, ROOMING_PROPERTY_JOBS, "_rooming_property"), (args.rooming_tribunal, ROOMING_TRIBUNAL_JOBS, "_rooming_tribunal"), (args.rooming_resident, ROOMING_RESIDENT_JOBS, "_rooming_resident"), (args.rooming_ending, ROOMING_ENDING_JOBS, "_rooming_ending"), (args.left_property, LEFT_PROPERTY_JOBS, "_left_property"), (args.compensation, COMPENSATION_JOBS, "_compensation"), (args.possession, POSSESSION_JOBS, "_possession"), (args.tribunal_considerations, TRIBUNAL_JOBS, "_tribunal_considerations"), (args.termination_orders, ORDER_JOBS, "_termination_orders"), (args.notice_procedure, PROCEDURE_JOBS, "_notice_procedure"), (args.mortgagees, MORTGAGEE_JOBS, "_mortgagees"), (args.tenant_applications, TENANT_APPLICATION_JOBS, "_tenant_applications"), (args.tenant_remedies, TENANT_REMEDY_JOBS, "_tenant_remedies"), (args.termination_applications, TERMINATION_APPLICATION_JOBS, "_termination_applications"), (args.notice_grounds, NOTICE_GROUNDS_JOBS, "_notice_grounds"), (args.tenancy_ending, TENANCY_ENDING_JOBS, "_tenancy_ending"), (args.house_rules, ROOMING_HOUSE_RULE_JOBS, "_house_rules"), (args.room_entry, ROOM_ENTRY_JOBS, "_room_entry"), (args.rooming_pets, ROOMING_PET_JOBS, "_rooming_pets"), (args.rooming_obligations, ROOMING_OBLIGATIONS_JOBS, "_rooming_obligations"), (args.replacement, REPLACEMENT_JOBS, "_replacement"), (args.transfers, TRANSFER_JOBS, "_transfers"), (args.park_rules, PARK_RULE_JOBS, "_park_rules"), (args.relocation, RELOCATION_JOBS, "_relocation"), (args.repair_orders, REPAIR_ORDER_JOBS, "_repair_orders"), (args.emergency_process, EMERGENCY_PROCESS_JOBS, "_emergency_process"), (args.locks_repairs, LOCK_REPAIR_JOBS, "_locks_repairs"), (args.fixtures, FIXTURE_JOBS, "_fixtures"), (args.entry, ENTRY_JOBS, "_entry"), (args.standards, STANDARDS_JOBS, "_standards"), (args.occupation, OCCUPATION_JOBS, "_occupation"), (args.premiums, PREMIUM_JOBS, "_premiums"), (args.deposits, DEPOSIT_JOBS, "_deposits"), (args.accounts, ACCOUNT_JOBS, "_accounts"), (args.refunds, REFUND_JOBS, "_refunds"),
                (args.bonds, BOND_JOBS, "_bonds"), (args.rooming, ROOMING_JOBS, "_rooming"))
     jobs, suffix = next(((jobs, suffix) for enabled, jobs, suffix in batches if enabled),
                         ((FOLLOWUP_JOBS if args.followup else JOBS)[args.source],
@@ -737,6 +764,15 @@ def main() -> None:
                     "435": "Focus on the qualification in subsection (2): expertise or experience in the authority's opinion, or approved training. Assume the person is in an eligible category.",
                     "450": "Focus on subsection (2): the purpose, possible court evidence use, and right to refuse must all be explained.",
                     "452": "Focus on subsection (2): obstruction of a person exercising a power is prohibited unless there is a reasonable excuse. Both facts affect the outcome.",
+                }
+                if section in focus:
+                    feedback += " " + focus[section]
+            if existing and args.source == "tenancies" and args.tenancy_information:
+                focus = {
+                    "457B": "Focus on subsection (1): outside Queensland, a link to a resident's information or Queensland premises, and an equivalent offence inside Queensland.",
+                    "457E": "Focus on subsection (2): secure storage, access only for management, and secure destruction within 7 years after agreement end.",
+                    "459": "Focus only on subsection (1): named tenant, ended agreement, prescribed reason, no prohibiting tribunal order. Exclude subsection (2).",
+                    "461": "Focus on subsection (3): either inaccurate, incomplete, ambiguous or out of date, or unjust inclusion having regard to relevant matters.",
                 }
                 if section in focus:
                     feedback += " " + focus[section]

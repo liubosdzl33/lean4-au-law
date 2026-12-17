@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "8ae802066869efd049a8c8f2f24f875501162fa190ec238e5722b021d20f56d6",
+  "scenarios_sha256": "dd575443b2b3ca44b4186d113d94db4cc0214d7b77af48aff1b5af1f441903a9",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -13191,6 +13191,82 @@
           "source_key": "competition-consumer-act-2010",
           "provision": "275",
           "sha256": "47be3816e584c398f54204f5ee3084cf68c1957dc954d6f53cc438a4c365c3be"
+        }
+      ]
+    },
+    {
+      "id": "social-24-married-needs-special-reason",
+      "interpretation": "The married-person route cannot be used without the Secretary's special-reason satisfaction.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_married_not_couple_s24",
+          "source_key": "social-security-act-1991",
+          "provision": "24",
+          "sha256": "4a4a26fc92c4c61946ebbe39bb04ad5970e2f2c5fb68d5f718597ac8ebc7a768"
+        }
+      ]
+    },
+    {
+      "id": "social-28-special-age-limit",
+      "interpretation": "The special work-program category requires a person under 60.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_work_program_special_person_s28",
+          "source_key": "social-security-act-1991",
+          "provision": "28",
+          "sha256": "c78ca37e61e204ced670308d65128806629ef626bced4e46ba17f58485f33e0a"
+        }
+      ]
+    },
+    {
+      "id": "social-29-similar-body-needs-benefits",
+      "interpretation": "A body outside the friendly-society route needs similar benefits as well as similar character.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 9,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_friendly_society_approval_s29",
+          "source_key": "social-security-act-1991",
+          "provision": "29",
+          "sha256": "5507880ae2de54efa33ddac4ab46b1fb5224633d1a369d15cfa36f3d1c0744f1"
+        }
+      ]
+    },
+    {
+      "id": "social-28-special-fifty-hour-boundary",
+      "interpretation": "For a subsection (4) participant, ordinary lower hour limits do not prohibit declaration.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 7,
+      "barred": 6,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "social_work_program_prohibited_s28",
+          "source_key": "social-security-act-1991",
+          "provision": "28",
+          "sha256": "8177f9f4eb4e41c448d233db6c7fa6ce1adce95307d9ce152053ce2590e1c37b"
         }
       ]
     }

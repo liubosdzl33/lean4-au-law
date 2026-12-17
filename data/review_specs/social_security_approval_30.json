@@ -1,0 +1,33 @@
+{
+  "source_key": "social-security-act-1991",
+  "version_id": "C2026C00519",
+  "source_sha256": "062c67cba5de3a674e40ebe69b6424a7703b4a5422bb2641112b9b13442c4415",
+  "provision": "30",
+  "provision_key": "v3:f23e512ff3c6b10269b52f2ad3642e83d10ff3e340e02715571d0895784a4f5e",
+  "provision_sha256": "580fc8736a328e8700bb00eeea75af30167805403ca528a5b127f8f58df7f9de",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "30": {
+      "start": 0,
+      "end": 242,
+      "sha256": "580fc8736a328e8700bb00eeea75af30167805403ca528a5b127f8f58df7f9de"
+    }
+  },
+  "rules": [
+    {
+      "id": "social_mental_hospital_declaration_s30",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "secretarySatisfiedAccommodationProvided"
+      ],
+      "formula": {
+        "var": "secretarySatisfiedAccommodationProvided"
+      },
+      "review_note": "The Secretary may declare the premises a mental hospital if satisfied the specified accommodation is provided there.",
+      "passage_ids": [
+        "30"
+      ]
+    }
+  ]
+}

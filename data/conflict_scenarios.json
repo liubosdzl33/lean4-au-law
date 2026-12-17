@@ -21586,6 +21586,182 @@
       },
       "expect": "disjoint",
       "interpretation": "Section 275 requires State or Territory law to be the proper law of the contract."
+    },
+    {
+      "id": "social-24-married-needs-special-reason",
+      "variables": [
+        "legallyMarried",
+        "notPermanentlySeparated",
+        "specialReasonSecretarySatisfied"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_married_not_couple_s24",
+          "inputs": {
+            "legallyMarried": {
+              "var": "legallyMarried"
+            },
+            "notPermanentlySeparated": {
+              "var": "notPermanentlySeparated"
+            },
+            "specialReasonSecretarySatisfied": {
+              "var": "specialReasonSecretarySatisfied"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "specialReasonSecretarySatisfied"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The married-person route cannot be used without the Secretary's special-reason satisfaction."
+    },
+    {
+      "id": "social-28-special-age-limit",
+      "variables": [
+        "under60",
+        "secretaryDetermines"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_work_program_special_person_s28",
+          "inputs": {
+            "under60": {
+              "var": "under60"
+            },
+            "secretaryDetermines": {
+              "var": "secretaryDetermines"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "under60"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The special work-program category requires a person under 60."
+    },
+    {
+      "id": "social-29-similar-body-needs-benefits",
+      "variables": [
+        "friendlySociety",
+        "personOrBody",
+        "similarCharacter",
+        "similarBenefits"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "social_friendly_society_approval_s29",
+          "inputs": {
+            "friendlySociety": {
+              "var": "friendlySociety"
+            },
+            "personOrBody": {
+              "var": "personOrBody"
+            },
+            "similarCharacter": {
+              "var": "similarCharacter"
+            },
+            "similarBenefits": {
+              "var": "similarBenefits"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "friendlySociety"
+            }
+          },
+          {
+            "not": {
+              "var": "similarBenefits"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A body outside the friendly-society route needs similar benefits as well as similar character."
+    },
+    {
+      "id": "social-28-special-fifty-hour-boundary",
+      "variables": [
+        "under21",
+        "subsection4Applies",
+        "exceeds24",
+        "exceeds30",
+        "exceeds50"
+      ],
+      "domain": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "exceeds50"
+                }
+              },
+              {
+                "var": "exceeds30"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "exceeds30"
+                }
+              },
+              {
+                "var": "exceeds24"
+              }
+            ]
+          }
+        ]
+      },
+      "enabled": {
+        "rule": {
+          "id": "social_work_program_prohibited_s28",
+          "inputs": {
+            "under21": {
+              "var": "under21"
+            },
+            "subsection4Applies": {
+              "var": "subsection4Applies"
+            },
+            "exceeds24": {
+              "var": "exceeds24"
+            },
+            "exceeds30": {
+              "var": "exceeds30"
+            },
+            "exceeds50": {
+              "var": "exceeds50"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "subsection4Applies"
+          },
+          {
+            "not": {
+              "var": "exceeds50"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "For a subsection (4) participant, ordinary lower hour limits do not prohibit declaration."
     }
   ]
 }

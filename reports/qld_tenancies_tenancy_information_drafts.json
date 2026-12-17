@@ -1,0 +1,2456 @@
+{
+  "config": {
+    "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+    "version_id": "2026-08-17",
+    "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+    "model": "qwen3:8b",
+    "jobs": {
+      "454": "When does a person cause a serious nuisance in a moveable dwelling park?",
+      "455": "When must an applicant give notice of a park exclusion application?",
+      "456": "When may the tribunal order a person excluded from a park?",
+      "457": "What is personal information?",
+      "457A": "Do references to a lessor include a lessor under an ended agreement?",
+      "457B": "When does this chapter apply to an act outside Queensland?",
+      "457C": "Who is an applicant in this part?",
+      "457D": "When may personal information about an applicant be collected?",
+      "457E": "When must a tenant's personal information be destroyed?",
+      "457F": "When is a listing of an amount out of date?",
+      "458": "When does the tenancy database part not apply?",
+      "458A": "When is an earlier notice sufficient for a new application?",
+      "458B": "When must a lessor give notice of a database listing?",
+      "459": "When may personal information be listed on a tenancy database?",
+      "459A": "When need a lessor not notify the operator of out of date information?",
+      "459B": "When must a database operator remove information?",
+      "459C": "What limits apply to a fee for a copy of listed information?",
+      "459D": "How long may a database operator keep personal information?",
+      "460": "When may a tenant apply about a breach of section 459(1)?",
+      "461": "When may the tribunal order a listing changed or omitted?",
+      "462": "When may the tribunal make an order about a proposed listing?",
+      "463": "When is contravention of a tribunal order a continuing offence?",
+      "464": "When may a court order compensation for a listing?"
+    }
+  },
+  "drafts": {
+    "454": {
+      "binding": {
+        "section": "454",
+        "text_sha256": "6939c71c96de96b8ef1d9bd6ad77b122efefb37bb9ab3598f4b8a0175a4cca85"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2265.66,
+            "prompt_sha256": "5b46161c73d3d1ee8335d9968891ea2a6a7453292ca08a0d0351b216416b8119",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 660,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 199,
+            "load_duration_ns": 141108699
+          }
+        }
+      ],
+      "candidate": {
+        "name": "serious_nuisance_in_moveable_dwelling_park",
+        "meaning": "true means the person causes a serious nuisance to residents of, or anyone else in, the park while in the park",
+        "inputs": [
+          "in_park",
+          "causes_serious_nuisance_to_residents_or_others"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "in_park",
+              "value": true
+            },
+            {
+              "input": "causes_serious_nuisance_to_residents_or_others",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5",
+        "limitations": [
+          "the definition of 'serious nuisance' is not modeled",
+          "the context of 'moveable dwelling park' is not modeled",
+          "the legal consequences or enforcement mechanisms are not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "in_park"
+          },
+          {
+            "var": "causes_serious_nuisance_to_residents_or_others"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 156,
+        "end": 296,
+        "sha256": "c553b0a138cb147fa33c4930d350ac51bee8a8007aa6f44d78f6737529f20526",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_serious_nuisance_in_moveable_dwelling_park (arg_in_park arg_causes_serious_nuisance_to_residents_or_others : Bool) : Bool :=\n  (arg_in_park && arg_causes_serious_nuisance_to_residents_or_others)\ntheorem candidate_serious_nuisance_in_moveable_dwelling_park_has_true_case : candidate_serious_nuisance_in_moveable_dwelling_park true true = true := by decide\ntheorem candidate_serious_nuisance_in_moveable_dwelling_park_has_false_case : candidate_serious_nuisance_in_moveable_dwelling_park false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "455": {
+      "binding": {
+        "section": "455",
+        "text_sha256": "f554ad448451e5bcb995ee1d28cb8abb01016e0bb329f29c6fdc3756957c96e2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1734.01,
+            "prompt_sha256": "6c5b9f5973399e093a641f642db60070ca74ad8ea2189e45a691d85af7d018df",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 459,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 138,
+            "load_duration_ns": 137881738
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_given",
+        "meaning": "the applicant must give written notice of the application to the person at least 21 days before the application is heard",
+        "inputs": [
+          "application_not_in_offence_proceeding",
+          "notice_period_met"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "application_not_in_offence_proceeding",
+              "value": true
+            },
+            {
+              "input": "notice_period_met",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11",
+        "limitations": [
+          "the specific behaviour must be stated in the notice",
+          "the notice must be given to the person affected"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "application_not_in_offence_proceeding"
+          },
+          {
+            "var": "notice_period_met"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 510,
+        "end": 658,
+        "sha256": "2d78b9d4b77bd313531d1e0623d3dd0abddc089ea586f8264cdf4310187f68bc",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L11"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_given (arg_application_not_in_offence_proceeding arg_notice_period_met : Bool) : Bool :=\n  (arg_application_not_in_offence_proceeding && arg_notice_period_met)\ntheorem candidate_notice_given_has_true_case : candidate_notice_given true true = true := by decide\ntheorem candidate_notice_given_has_false_case : candidate_notice_given false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "456": {
+      "binding": {
+        "section": "456",
+        "text_sha256": "b9bd8ec9cbf9ddcfed200fc9027c793245d56ce0fd3c49be178cf4555a74272b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2407.49,
+            "prompt_sha256": "823a54c3d677bcb1ca9cd61a397f7071da8adee8f2310de5da3cfadbc6d470d2",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1249,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 194,
+            "load_duration_ns": 136505916
+          }
+        }
+      ],
+      "candidate": {
+        "name": "exclusion_order_allowed",
+        "meaning": "true means the tribunal may make an order excluding the person from the park",
+        "inputs": [
+          "behaviour_justifies_exclusion",
+          "exclusion_appropriate"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "behaviour_justifies_exclusion",
+              "value": true
+            },
+            {
+              "input": "exclusion_appropriate",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L12",
+        "limitations": [
+          "the nature of the behaviour",
+          "the recurrence of the behaviour",
+          "the number of persons affected",
+          "whether persons affected acted reasonably",
+          "the time of day",
+          "whether nuisance directions were given",
+          "the nature of the directions",
+          "the number and type of directions given"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "behaviour_justifies_exclusion"
+          },
+          {
+            "var": "exclusion_appropriate"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 682,
+        "end": 752,
+        "sha256": "f7fff1a0c8cb8ab6e4038aa2bed4c26e50a2b8ea65089940c752f870d3809e76",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_exclusion_order_allowed (arg_behaviour_justifies_exclusion arg_exclusion_appropriate : Bool) : Bool :=\n  (arg_behaviour_justifies_exclusion && arg_exclusion_appropriate)\ntheorem candidate_exclusion_order_allowed_has_true_case : candidate_exclusion_order_allowed true true = true := by decide\ntheorem candidate_exclusion_order_allowed_has_false_case : candidate_exclusion_order_allowed false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "457": {
+      "binding": {
+        "section": "457",
+        "text_sha256": "1fb569d2d8d9d4a65729fe92c31b9759b110f877dea04150178bef8c803859bb"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2530.43,
+            "prompt_sha256": "015ff6b4dfe9c913de3ee929514bf27c1f89107d227674870dcaa5e46c6a66e4",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 476,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 227,
+            "load_duration_ns": 135826286
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_personal_information",
+        "meaning": "true means the information or opinion is about an identified or reasonably identifiable individual, and is either true or not, and is recorded in a material form.",
+        "inputs": [
+          "is_identified_individual",
+          "is_reasonably_identifiable",
+          "is_true_or_not",
+          "is_recorded_in_material_form"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_identified_individual",
+              "value": true
+            },
+            {
+              "input": "is_reasonably_identifiable",
+              "value": true
+            },
+            {
+              "input": "is_true_or_not",
+              "value": true
+            },
+            {
+              "input": "is_recorded_in_material_form",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L7, L9",
+        "limitations": [
+          "does not model the inclusion of photographs or images of personal possessions or standard of living",
+          "does not model the legal context of 'reasonably identifiable'",
+          "does not model the distinction between opinion and fact"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "is_identified_individual"
+          },
+          {
+            "var": "is_reasonably_identifiable"
+          },
+          {
+            "var": "is_true_or_not"
+          },
+          {
+            "var": "is_recorded_in_material_form"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 99,
+        "end": 463,
+        "sha256": "952230585f255870ebf2663687805a3f4aa8780c3555b13d4b2e2a0a0ea39377",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L7",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_personal_information (arg_is_identified_individual arg_is_reasonably_identifiable arg_is_true_or_not arg_is_recorded_in_material_form : Bool) : Bool :=\n  (arg_is_identified_individual && arg_is_reasonably_identifiable && arg_is_true_or_not && arg_is_recorded_in_material_form)\ntheorem candidate_is_personal_information_has_true_case : candidate_is_personal_information true true true true = true := by decide\ntheorem candidate_is_personal_information_has_false_case : candidate_is_personal_information false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "457A": {
+      "binding": {
+        "section": "457A",
+        "text_sha256": "a54ceb47648ac39978963cbf89dfc609ede308c3946cf775285b1118c01ec5a2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1964.71,
+            "prompt_sha256": "434ec962ea99513e877636b84c089c2c268aaad7a8ddbbb765db78a39e5303d2",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 356,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 177,
+            "load_duration_ns": 129538077
+          },
+          "candidate": {
+            "name": "references_include_ended_agreement",
+            "meaning": "true means a reference to a lessor includes a lessor under an ended agreement",
+            "inputs": [
+              "reference_to_lessor"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "reference_to_lessor",
+                  "value": true
+                },
+                {
+                  "input": "agreement_ended",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L4, L5",
+            "limitations": [
+              "does not model the scope of 'chapter 9' or other sections referenced",
+              "does not model the exclusions in sections 8, 13, and 20",
+              "does not model the definition of 'residential tenancy agreement'"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1814.34,
+            "prompt_sha256": "18254986fbc49d2d892045323466f497a7c96b0d7d6a2e37f99e727ad69a66f4",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 548,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 149,
+            "load_duration_ns": 126090124
+          }
+        }
+      ],
+      "candidate": {
+        "name": "references_include_ended_agreement",
+        "meaning": "true means a reference to a lessor includes a lessor under an ended agreement",
+        "inputs": [
+          "reference_to_lessor",
+          "agreement_ended"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reference_to_lessor",
+              "value": true
+            },
+            {
+              "input": "agreement_ended",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5",
+        "limitations": [
+          "does not model the scope of 'chapter 9' or other sections referenced",
+          "does not model the exclusions in sections 8, 13, and 20",
+          "does not model the definition of 'residential tenancy agreement'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "reference_to_lessor"
+          },
+          {
+            "var": "agreement_ended"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 197,
+        "end": 332,
+        "sha256": "e95792f7fdc732d3ea7d20c26b46e7fcda0b9a67d6191fca4a213d1a3f8957e2",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_references_include_ended_agreement (arg_reference_to_lessor arg_agreement_ended : Bool) : Bool :=\n  (arg_reference_to_lessor && arg_agreement_ended)\ntheorem candidate_references_include_ended_agreement_has_true_case : candidate_references_include_ended_agreement true true = true := by decide\ntheorem candidate_references_include_ended_agreement_has_false_case : candidate_references_include_ended_agreement false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "457B": {
+      "binding": {
+        "section": "457B",
+        "text_sha256": "e4362b73ef566f5388b8845fda1448be6747d6181d46b6a3bdb082c4d3c4371b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2522.75,
+            "prompt_sha256": "de02660e7b42ae9a55fd771c2fdac1c56d150e7c3b8aabd21fe01fc5fd5e0361",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 534,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 190,
+            "load_duration_ns": 136669259
+          },
+          "candidate": {
+            "name": "gate_applies_outside_queensland",
+            "meaning": "true means the provision of this chapter applies to an act outside Queensland",
+            "inputs": [
+              "act_outside_state",
+              "personal_info_resides_in_state",
+              "act_constitutes_offence_in_state"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "act_outside_state",
+                  "value": true
+                },
+                {
+                  "input": "personal_info_resides_in_state",
+                  "value": true
+                },
+                {
+                  "input": "act_constitutes_offence_in_state",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11",
+            "limitations": [
+              "the application of this chapter to acts outside Queensland does not limit the Criminal Code, sections 12 to 14"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2048.91,
+            "prompt_sha256": "9ffa29fab8f7d9316747e9dd27dd11f7815f073a08220e3a9f22a98154c1cc61",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 758,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 179,
+            "load_duration_ns": 128048195
+          },
+          "candidate": {
+            "name": "gate_applies_outside_queensland",
+            "meaning": "true means the provision of this chapter applies to an act outside Queensland",
+            "inputs": [
+              "act_outside_state",
+              "personal_info_resides_in_state",
+              "act_constitutes_offence_in_state"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "act_outside_state",
+                  "value": true
+                },
+                {
+                  "input": "personal_info_resides_in_state",
+                  "value": true
+                },
+                {
+                  "input": "act_constitutes_offence_in_state",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11",
+            "limitations": [
+              "the application of this chapter to acts outside Queensland does not limit the Criminal Code, sections 12 to 14"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2490.19,
+            "prompt_sha256": "9ffa29fab8f7d9316747e9dd27dd11f7815f073a08220e3a9f22a98154c1cc61",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 758,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 179,
+            "load_duration_ns": 130433561
+          },
+          "candidate": {
+            "name": "gate_applies_outside_queensland",
+            "meaning": "true means the provision of this chapter applies to an act outside Queensland",
+            "inputs": [
+              "act_outside_state",
+              "personal_info_resides_in_state",
+              "act_constitutes_offence_in_state"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "act_outside_state",
+                  "value": true
+                },
+                {
+                  "input": "personal_info_resides_in_state",
+                  "value": true
+                },
+                {
+                  "input": "act_constitutes_offence_in_state",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L3, L4, L5, L6, L7, L8, L9, L10, L11",
+            "limitations": [
+              "the application of this chapter to acts outside Queensland does not limit the Criminal Code, sections 12 to 14"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2269.99,
+            "prompt_sha256": "ba4d781016d035630e052bfae25e95a015905f6e71e60b6bc6c6e41ee426c8b8",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 809,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 211,
+            "load_duration_ns": 133956905
+          }
+        }
+      ],
+      "candidate": {
+        "name": "gate_applies_outside_queensland",
+        "meaning": "true means the provision of this chapter applies to an act outside Queensland",
+        "inputs": [
+          "act_outside_state",
+          "personal_info_resides_in_state",
+          "premises_in_state",
+          "act_constitutes_offence_in_state"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "act_outside_state",
+              "value": true
+            },
+            {
+              "input": "personal_info_resides_in_state",
+              "value": true
+            },
+            {
+              "input": "premises_in_state",
+              "value": true
+            },
+            {
+              "input": "act_constitutes_offence_in_state",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the application of this chapter to acts outside Queensland does not limit the Criminal Code, sections 12 to 14",
+          "the application requires a link to personal information of a resident or premises in the State",
+          "the act or omission must constitute an offence if done within the State"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "act_outside_state"
+          },
+          {
+            "var": "personal_info_resides_in_state"
+          },
+          {
+            "var": "premises_in_state"
+          },
+          {
+            "var": "act_constitutes_offence_in_state"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 112,
+        "sha256": "0ca671916047a1fb0aeee5ad84f1ee126b9a0889ef996aec18c69f15837e16c4",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_gate_applies_outside_queensland (arg_act_outside_state arg_personal_info_resides_in_state arg_premises_in_state arg_act_constitutes_offence_in_state : Bool) : Bool :=\n  (arg_act_outside_state && arg_personal_info_resides_in_state && arg_premises_in_state && arg_act_constitutes_offence_in_state)\ntheorem candidate_gate_applies_outside_queensland_has_true_case : candidate_gate_applies_outside_queensland true true true true = true := by decide\ntheorem candidate_gate_applies_outside_queensland_has_false_case : candidate_gate_applies_outside_queensland false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "457C": {
+      "binding": {
+        "section": "457C",
+        "text_sha256": "edbbc079a3026f290d995c14b5b2f0edfa031286090c91d402b2476244987cae"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3649.06,
+            "prompt_sha256": "eb69fa480db3fce8b0ebbd118e775086c125b5b4520becbcf7e4c6e8275df95e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 435,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 260,
+            "load_duration_ns": 133804394
+          },
+          "candidate": {
+            "name": "applicant_in_this_part",
+            "meaning": "true means the person is either applying to a lessor or a lessor’s agent to enter into a residential tenancy agreement (L4), or applying to a provider or a provider’s agent to enter into a rooming accommodation agreement (L11)",
+            "inputs": [
+              "applicant_in_this_part"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "applies_to_lessor",
+                  "value": true
+                },
+                {
+                  "input": "applies_to_lessor_agent",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "applies_to_provider",
+                  "value": true
+                },
+                {
+                  "input": "applies_to_provider_agent",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L4, L11",
+            "limitations": [
+              "Does not model the distinction between residential tenancy and rooming accommodation agreements beyond the definitions provided",
+              "Does not model the role of the lessor or provider in the application process",
+              "Does not model the legal status of the applicant beyond the definition"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2360.38,
+            "prompt_sha256": "9b4d09adc83c575efbeec1aee3f17b8a69e249161dc9b94a32ec30f1be569269",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 691,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 221,
+            "load_duration_ns": 132070687
+          }
+        }
+      ],
+      "candidate": {
+        "name": "applicant_in_this_part",
+        "meaning": "true means the person is applying to a lessor or a lessor’s agent to enter into a residential tenancy agreement, or applying to a provider or a provider’s agent to enter into a rooming accommodation agreement",
+        "inputs": [
+          "applies_to_lessor",
+          "applies_to_lessor_agent",
+          "applies_to_provider",
+          "applies_to_provider_agent"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "applies_to_lessor",
+              "value": true
+            },
+            {
+              "input": "applies_to_lessor_agent",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "applies_to_provider",
+              "value": true
+            },
+            {
+              "input": "applies_to_provider_agent",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L11",
+        "limitations": [
+          "Does not model the distinction between residential tenancy and rooming accommodation agreements beyond the definitions provided",
+          "Does not model the role of the lessor or provider in the application process",
+          "Does not model the legal status of the applicant beyond the definition"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "applies_to_lessor"
+              },
+              {
+                "var": "applies_to_lessor_agent"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "applies_to_provider"
+              },
+              {
+                "var": "applies_to_provider_agent"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 88,
+        "end": 736,
+        "sha256": "a5de1d78c18563741cf4ca032ab7b0194e7e8e886403fec2244e371024a4c811",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L4",
+          "L11"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_applicant_in_this_part (arg_applies_to_lessor arg_applies_to_lessor_agent arg_applies_to_provider arg_applies_to_provider_agent : Bool) : Bool :=\n  ((arg_applies_to_lessor && arg_applies_to_lessor_agent) || (arg_applies_to_provider && arg_applies_to_provider_agent))\ntheorem candidate_applicant_in_this_part_has_true_case : candidate_applicant_in_this_part false false true true = true := by decide\ntheorem candidate_applicant_in_this_part_has_false_case : candidate_applicant_in_this_part false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "457D": {
+      "binding": {
+        "section": "457D",
+        "text_sha256": "b227a6d92013ba289fd4343bcba9bc4fb96657ee0ebe0c5da69dd8c993c460d4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2019.77,
+            "prompt_sha256": "dcf17bf1c5599aa0316000d7f1a724a172742f3d30cac0eb3420b7bed1e203e7",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 479,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 180,
+            "load_duration_ns": 138362415
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_collect_personal_information",
+        "meaning": "true means the collection of personal information is permitted under the Act",
+        "inputs": [
+          "purpose_applicant_assessment",
+          "purpose_management_of_agreement"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "purpose_applicant_assessment",
+              "value": true
+            },
+            {
+              "input": "purpose_management_of_agreement",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L10, L13",
+        "limitations": [
+          "unmodeled: the definition of 'personal information' and 'applicant'",
+          "unmodeled: the requirement that the collection must be for the stated purposes",
+          "unmodeled: the penalty for non-compliance"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "purpose_applicant_assessment"
+          },
+          {
+            "var": "purpose_management_of_agreement"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 352,
+        "end": 816,
+        "sha256": "e2a3ee98fe6c2eb73d112837cd816e1d2d12aff9032d5f6d88abdad886cf8596",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L7",
+          "L10",
+          "L13"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_collect_personal_information (arg_purpose_applicant_assessment arg_purpose_management_of_agreement : Bool) : Bool :=\n  (arg_purpose_applicant_assessment && arg_purpose_management_of_agreement)\ntheorem candidate_may_collect_personal_information_has_true_case : candidate_may_collect_personal_information true true = true := by decide\ntheorem candidate_may_collect_personal_information_has_false_case : candidate_may_collect_personal_information false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "457E": {
+      "binding": {
+        "section": "457E",
+        "text_sha256": "696b5f41666b45f91c112b8e61719d9c6ca4d5ae24763aa76cba82cd5e40ab7e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2491.24,
+            "prompt_sha256": "1fe140ff294d138768b65f5b1cd952ee41837d23cbc3785a7b4b5e8fb196b061",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 736,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 225,
+            "load_duration_ns": 135167965
+          },
+          "candidate": {
+            "name": "destroy_personal_information",
+            "meaning": "true means the personal information must be securely destroyed as required by law",
+            "inputs": [
+              "applicant_does_not_become_tenant_or_resident",
+              "agreement_commences",
+              "secure_destruction"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "applicant_does_not_become_tenant_or_resident",
+                  "value": true
+                },
+                {
+                  "input": "agreement_commences",
+                  "value": true
+                },
+                {
+                  "input": "secure_destruction",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10, L11, L12, L13, L14, L27, L28, L29, L30",
+            "limitations": [
+              "does not model the exact method of secure destruction",
+              "does not model the agreement commencement date",
+              "does not model the secure storage requirement prior to destruction"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3158.74,
+            "prompt_sha256": "a63204d1ef2b89037227829eebebdb223543601b474d71b82c733269ab905828",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 963,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 210,
+            "load_duration_ns": 139198529
+          },
+          "candidate": {
+            "name": "destroy_personal_information",
+            "meaning": "true means the personal information must be securely destroyed as required by law",
+            "inputs": [
+              "applicant_does_not_become_tenant_or_resident",
+              "agreement_commences",
+              "secure_destruction"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "applicant_does_not_become_tenant_or_resident",
+                  "value": true
+                },
+                {
+                  "input": "agreement_commences",
+                  "value": true
+                },
+                {
+                  "input": "secure_destruction",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10, L11, L12, L13, L14, L27, L28, L29, L30",
+            "limitations": [
+              "does not model the exact method of secure destruction",
+              "does not model the agreement commencement date",
+              "does not model the secure storage requirement prior to destruction"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2150.32,
+            "prompt_sha256": "a63204d1ef2b89037227829eebebdb223543601b474d71b82c733269ab905828",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 963,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 210,
+            "load_duration_ns": 130164467
+          },
+          "candidate": {
+            "name": "destroy_personal_information",
+            "meaning": "true means the personal information must be securely destroyed as required by law",
+            "inputs": [
+              "applicant_does_not_become_tenant_or_resident",
+              "agreement_commences",
+              "secure_destruction"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "applicant_does_not_become_tenant_or_resident",
+                  "value": true
+                },
+                {
+                  "input": "agreement_commences",
+                  "value": true
+                },
+                {
+                  "input": "secure_destruction",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10, L11, L12, L13, L14, L27, L28, L29, L30",
+            "limitations": [
+              "does not model the exact method of secure destruction",
+              "does not model the agreement commencement date",
+              "does not model the secure storage requirement prior to destruction"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1729.32,
+            "prompt_sha256": "088041f225a62fb5085a8ca62a7ff7638933a969e0e8c8378c7086b220fd2336",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1012,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 158,
+            "load_duration_ns": 129848810
+          }
+        }
+      ],
+      "candidate": {
+        "name": "destroy_personal_information",
+        "meaning": "true means the personal information must be securely destroyed as required by law",
+        "inputs": [
+          "applicant_does_not_become_tenant_or_resident",
+          "agreement_commences",
+          "secure_destruction"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "applicant_does_not_become_tenant_or_resident",
+              "value": true
+            },
+            {
+              "input": "agreement_commences",
+              "value": true
+            },
+            {
+              "input": "secure_destruction",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11, L12",
+        "limitations": [
+          "does not model the exact method of secure destruction",
+          "does not model the agreement commencement date",
+          "does not model the secure storage requirement prior to destruction"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "applicant_does_not_become_tenant_or_resident"
+          },
+          {
+            "var": "agreement_commences"
+          },
+          {
+            "var": "secure_destruction"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 544,
+        "end": 755,
+        "sha256": "0ed67691d292f4bb6053c338d61e4d174dfdf92dd40794523d42135592bc03eb",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_destroy_personal_information (arg_applicant_does_not_become_tenant_or_resident arg_agreement_commences arg_secure_destruction : Bool) : Bool :=\n  (arg_applicant_does_not_become_tenant_or_resident && arg_agreement_commences && arg_secure_destruction)\ntheorem candidate_destroy_personal_information_has_true_case : candidate_destroy_personal_information true true true = true := by decide\ntheorem candidate_destroy_personal_information_has_false_case : candidate_destroy_personal_information false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "457F": {
+      "binding": {
+        "section": "457F",
+        "text_sha256": "b8dcf04de82e9e11cb02a2c9005926e0725f4cc4d439cfb4b24fb4bda0ec4301"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2012.57,
+            "prompt_sha256": "1490f2791950857ce029c0652300e1131a9eccb9349241001f9f22a3f8e7dd30",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 953,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 167,
+            "load_duration_ns": 128584871
+          }
+        }
+      ],
+      "candidate": {
+        "name": "listing_out_of_date",
+        "meaning": "true means the information is out of date because the amount was paid within 3 months after it became payable",
+        "inputs": [
+          "amount_paid_within_3_months"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "amount_paid_within_3_months",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L32, L34",
+        "limitations": [
+          "the definition does not account for other potential reasons for information being out of date",
+          "it does not consider the possibility of subsequent changes to the status of the amount owed",
+          "it does not address the impact of time passing beyond the 3-month period"
+        ]
+      },
+      "formula": {
+        "var": "amount_paid_within_3_months"
+      },
+      "evidence": {
+        "start": 1890,
+        "end": 2085,
+        "sha256": "cad520042bf1cfb4244d050638af8f73e455082ea16a25f33d9dfd12281e1728",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L32",
+          "L34"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_listing_out_of_date (arg_amount_paid_within_3_months : Bool) : Bool :=\n  arg_amount_paid_within_3_months\ntheorem candidate_listing_out_of_date_has_true_case : candidate_listing_out_of_date true = true := by decide\ntheorem candidate_listing_out_of_date_has_false_case : candidate_listing_out_of_date false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "458": {
+      "binding": {
+        "section": "458",
+        "text_sha256": "fb329cb2463ba836890dc8964582e7729b70f0514730f2028864280889f11003"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1919.2,
+            "prompt_sha256": "5247db5ec62f3ce432d67dc024672ba5ac8cdd3f122b80ce029672215ede9dc3",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 429,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 169,
+            "load_duration_ns": 134478574
+          }
+        }
+      ],
+      "candidate": {
+        "name": "tenancy_database_part_not_apply",
+        "meaning": "true means the tenancy database part does not apply",
+        "inputs": [
+          "database_for_internal_use",
+          "social_housing_database"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "database_for_internal_use",
+              "value": true
+            },
+            {
+              "input": "social_housing_database",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4, L10",
+        "limitations": [
+          "does not model the definition of 'entity' or 'department'",
+          "does not model the context of 'use only by that entity or its employees or agents'",
+          "does not model the exact nature of 'social housing database'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "database_for_internal_use"
+          },
+          {
+            "var": "social_housing_database"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 47,
+        "end": 531,
+        "sha256": "dde60817a72fe98136ca8c01f29aac8becf1ffa8a37d6ae8a488a643e32c6e08",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3",
+          "L4",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_tenancy_database_part_not_apply (arg_database_for_internal_use arg_social_housing_database : Bool) : Bool :=\n  (arg_database_for_internal_use && arg_social_housing_database)\ntheorem candidate_tenancy_database_part_not_apply_has_true_case : candidate_tenancy_database_part_not_apply true true = true := by decide\ntheorem candidate_tenancy_database_part_not_apply_has_false_case : candidate_tenancy_database_part_not_apply false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "458A": {
+      "binding": {
+        "section": "458A",
+        "text_sha256": "545d257e99f515f2f66b2303ce40bdcdc5e04c8c5cc2c56543d8a9bc769c35cc"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2656.07,
+            "prompt_sha256": "e9660464f67f4aa5bd6ed9d9b9795a42f77e46de0cb52d470f861d3f1af92c0f",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 946,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 234,
+            "load_duration_ns": 132337041
+          }
+        }
+      ],
+      "candidate": {
+        "name": "earlier_notice_sufficient",
+        "meaning": "true means the earlier notice under subsection (4)(a) was given to the applicant not more than 7 days before the application was made, and the details in the notice would be the same as the details in the earlier notice",
+        "inputs": [
+          "earlier_notice_given",
+          "details_same_as_earlier"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "earlier_notice_given",
+              "value": true
+            },
+            {
+              "input": "details_same_as_earlier",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L34, L35, L36, L37, L38, L39",
+        "limitations": [
+          "the earlier notice must have been given under subsection (4)(a)",
+          "the details in the notice must be the same as the earlier notice",
+          "the earlier notice must have been given not more than 7 days before the application was made"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "earlier_notice_given"
+          },
+          {
+            "var": "details_same_as_earlier"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 2232,
+        "end": 2602,
+        "sha256": "dd684b0a9458d77c3ee17e30947c64d0ec990fa6ec3d0986edfbc1e0ce79df8d",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L34",
+          "L35",
+          "L36",
+          "L37",
+          "L38",
+          "L39"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_earlier_notice_sufficient (arg_earlier_notice_given arg_details_same_as_earlier : Bool) : Bool :=\n  (arg_earlier_notice_given && arg_details_same_as_earlier)\ntheorem candidate_earlier_notice_sufficient_has_true_case : candidate_earlier_notice_sufficient true true = true := by decide\ntheorem candidate_earlier_notice_sufficient_has_false_case : candidate_earlier_notice_sufficient false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "458B": {
+      "binding": {
+        "section": "458B",
+        "text_sha256": "b41b5d68714c54bc12138b8ab0eed7c39d2d8e5a850175a4631625f86020837e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2888.03,
+            "prompt_sha256": "51ef50110fece1486ee363feb6295fecab761cd520a16d6460e58b7432f24da4",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 831,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 203,
+            "load_duration_ns": 135186076
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_given",
+        "meaning": "true means the lessor or agent gives written notice to the applicant as required by subsection (2) of section 458B",
+        "inputs": [
+          "database_used",
+          "applicant_applies",
+          "personal_info_in_database"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "database_used",
+              "value": true
+            },
+            {
+              "input": "applicant_applies",
+              "value": true
+            },
+            {
+              "input": "personal_info_in_database",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L3, L6, L9",
+        "limitations": [
+          "the notice must be given within 7 days",
+          "the notice must include specific details as outlined in subsection (2)",
+          "the requirement to state details of the listing entity applies only if the listing entity’s details are in the database (L32)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "database_used"
+          },
+          {
+            "var": "applicant_applies"
+          },
+          {
+            "var": "personal_info_in_database"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 557,
+        "sha256": "d9a4c1eaffa5144d482337fbc773657d503b9c4fbbeb25b059a3121f26747bb8",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L3",
+          "L6",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_given (arg_database_used arg_applicant_applies arg_personal_info_in_database : Bool) : Bool :=\n  (arg_database_used && arg_applicant_applies && arg_personal_info_in_database)\ntheorem candidate_notice_given_has_true_case : candidate_notice_given true true true = true := by decide\ntheorem candidate_notice_given_has_false_case : candidate_notice_given false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "459": {
+      "binding": {
+        "section": "459",
+        "text_sha256": "089b2220edbaa275340aeeb89ce9c7db19ca3cb10513b729fa7bfc7a9777130a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 6509.02,
+            "prompt_sha256": "3f2e0a042809bbd3ce38f4f11d122b51017cc29db3aef6ef8c1bc38e30dd12fe",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 912,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 434,
+            "load_duration_ns": 129104811
+          },
+          "candidate": {
+            "name": "may_list_personal_information",
+            "meaning": "true means the personal information may be listed on a tenancy database",
+            "inputs": [
+              "other_person_named_as_tenant",
+              "agreement_ended",
+              "reason_prescribed_in_regulation",
+              "no_prohibition_order",
+              "given_copy_or_reasonable_steps",
+              "given_14_days_to_review",
+              "considered_submissions"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "other_person_named_as_tenant",
+                  "value": true
+                },
+                {
+                  "input": "agreement_ended",
+                  "value": true
+                },
+                {
+                  "input": "reason_prescribed_in_regulation",
+                  "value": true
+                },
+                {
+                  "input": "no_prohibition_order",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "given_copy_or_reasonable_steps",
+                  "value": true
+                },
+                {
+                  "input": "given_14_days_to_review",
+                  "value": true
+                },
+                {
+                  "input": "considered_submissions",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26, L27, L28, L29, L30, L31, L32, L33, L34, L35, L36, L37, L38, L39, L40, L41, L42",
+            "limitations": [
+              "the conditions in subsection (4) are not modeled",
+              "the conditions in subsection (5) are not modeled",
+              "the penalty provisions are not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3754.62,
+            "prompt_sha256": "b14af6b11468c2eb038c0386dbe9866bcb28a91c09404597bb3a59c490ab6f12",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1351,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 310,
+            "load_duration_ns": 136360044
+          },
+          "candidate": {
+            "name": "may_list_personal_information",
+            "meaning": "true means the personal information may be listed on a tenancy database",
+            "inputs": [
+              "other_person_named_as_tenant",
+              "agreement_ended",
+              "reason_prescribed_in_regulation",
+              "no_prohibition_order",
+              "given_copy_or_reasonable_steps",
+              "given_14_days_to_review",
+              "considered_submissions"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "other_person_named_as_tenant",
+                  "value": true
+                },
+                {
+                  "input": "agreement_ended",
+                  "value": true
+                },
+                {
+                  "input": "reason_prescribed_in_regulation",
+                  "value": true
+                },
+                {
+                  "input": "no_prohibition_order",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "given_copy_or_reasonable_steps",
+                  "value": true
+                },
+                {
+                  "input": "given_14_days_to_review",
+                  "value": true
+                },
+                {
+                  "input": "considered_submissions",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21",
+            "limitations": [
+              "the conditions in subsection (4) are not modeled",
+              "the conditions in subsection (5) are not modeled",
+              "the penalty provisions are not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5327.76,
+            "prompt_sha256": "e8a477ae54e2bd22224beca5b27329e23abe0feb2c93865f2631f0f77b3171a4",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1267,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 310,
+            "load_duration_ns": 134006086
+          },
+          "candidate": {
+            "name": "may_list_personal_information",
+            "meaning": "true means the personal information may be listed on a tenancy database",
+            "inputs": [
+              "other_person_named_as_tenant",
+              "agreement_ended",
+              "reason_prescribed_in_regulation",
+              "no_prohibition_order",
+              "given_copy_or_reasonable_steps",
+              "given_14_days_to_review",
+              "considered_submissions"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "other_person_named_as_tenant",
+                  "value": true
+                },
+                {
+                  "input": "agreement_ended",
+                  "value": true
+                },
+                {
+                  "input": "reason_prescribed_in_regulation",
+                  "value": true
+                },
+                {
+                  "input": "no_prohibition_order",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "given_copy_or_reasonable_steps",
+                  "value": true
+                },
+                {
+                  "input": "given_14_days_to_review",
+                  "value": true
+                },
+                {
+                  "input": "considered_submissions",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21",
+            "limitations": [
+              "the conditions in subsection (4) are not modeled",
+              "the conditions in subsection (5) are not modeled",
+              "the penalty provisions are not modeled"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2122.79,
+            "prompt_sha256": "05609b5f631a304221957fac4ddf68ff08e329092b2c2d7440623616b055b828",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1317,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 186,
+            "load_duration_ns": 129217550
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_list_personal_information",
+        "meaning": "true means the personal information may be listed on a tenancy database",
+        "inputs": [
+          "other_person_named_as_tenant",
+          "agreement_ended",
+          "reason_prescribed_in_regulation",
+          "no_prohibition_order"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "other_person_named_as_tenant",
+              "value": true
+            },
+            {
+              "input": "agreement_ended",
+              "value": true
+            },
+            {
+              "input": "reason_prescribed_in_regulation",
+              "value": true
+            },
+            {
+              "input": "no_prohibition_order",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the conditions in subsection (2) are not modeled",
+          "the conditions in subsection (4) are not modeled",
+          "the conditions in subsection (5) are not modeled",
+          "the penalty provisions are not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "other_person_named_as_tenant"
+          },
+          {
+            "var": "agreement_ended"
+          },
+          {
+            "var": "reason_prescribed_in_regulation"
+          },
+          {
+            "var": "no_prohibition_order"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 156,
+        "sha256": "36cdcac3f424b1ebe4fbd2995e00ddd77c077312cbda5e8bf8e14d13ae2cb9ca",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_list_personal_information (arg_other_person_named_as_tenant arg_agreement_ended arg_reason_prescribed_in_regulation arg_no_prohibition_order : Bool) : Bool :=\n  (arg_other_person_named_as_tenant && arg_agreement_ended && arg_reason_prescribed_in_regulation && arg_no_prohibition_order)\ntheorem candidate_may_list_personal_information_has_true_case : candidate_may_list_personal_information true true true true = true := by decide\ntheorem candidate_may_list_personal_information_has_false_case : candidate_may_list_personal_information false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "459A": {
+      "binding": {
+        "section": "459A",
+        "text_sha256": "306c923bd5a4cca52e5d901bae848776484964fc15909cc7188ffadcf8d3daa6"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2429.64,
+            "prompt_sha256": "4afd0265a0a8328651421ab0ff795538c8e53b7c0279603b6da270bed005dd9b",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 951,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 201,
+            "load_duration_ns": 133321976
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_not_required",
+        "meaning": "true means the lessor or agent is not required to give notice to the database operator",
+        "inputs": [
+          "personal_information_out_of_date",
+          "information_removed_within_period"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "personal_information_out_of_date",
+              "value": true
+            },
+            {
+              "input": "information_removed_within_period",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L34, L35, L36, L37, L38, L39, L40",
+        "limitations": [
+          "does not model the definition of 'personal information'",
+          "does not model the definition of 'relevant notice period'",
+          "does not model the consequences of not giving notice",
+          "does not model the penalty for failing to give notice"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "personal_information_out_of_date"
+          },
+          {
+            "var": "information_removed_within_period"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1991,
+        "end": 2465,
+        "sha256": "b1ca374bbb1b1bd93b2c7751a487dae0120cf8e2bd9550cbd319b36517808d2f",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L34",
+          "L35",
+          "L36",
+          "L37",
+          "L38",
+          "L39",
+          "L40"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_not_required (arg_personal_information_out_of_date arg_information_removed_within_period : Bool) : Bool :=\n  (arg_personal_information_out_of_date && arg_information_removed_within_period)\ntheorem candidate_notice_not_required_has_true_case : candidate_notice_not_required true true = true := by decide\ntheorem candidate_notice_not_required_has_false_case : candidate_notice_not_required false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "459B": {
+      "binding": {
+        "section": "459B",
+        "text_sha256": "945e3bd79d50611422d9a3054633c6456c98e8f01fa841d1b6b2ce6d25d7557e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2064.9,
+            "prompt_sha256": "a44ef0b8958012cfdc0063de434ef4d0d9f46030263652866b075f5b15a3ee28",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 564,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 179,
+            "load_duration_ns": 127322302
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_remove_information",
+        "meaning": "true means the database operator is required to remove the information from the tenancy database",
+        "inputs": [
+          "notice_states_out_of_date",
+          "within_14_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_states_out_of_date",
+              "value": true
+            },
+            {
+              "input": "within_14_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L15, L16, L17, L18",
+        "limitations": [
+          "does not model the definition of 'out of date'",
+          "does not model the definition of 'within 14 days'",
+          "does not model the process of removal"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_states_out_of_date"
+          },
+          {
+            "var": "within_14_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1033,
+        "end": 1265,
+        "sha256": "146a0e06371ed5bc855fde9b3f86f02f4e1b324c76c5922d273971a7b0c124e1",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L15",
+          "L16",
+          "L17",
+          "L18"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_remove_information (arg_notice_states_out_of_date arg_within_14_days : Bool) : Bool :=\n  (arg_notice_states_out_of_date && arg_within_14_days)\ntheorem candidate_must_remove_information_has_true_case : candidate_must_remove_information true true = true := by decide\ntheorem candidate_must_remove_information_has_false_case : candidate_must_remove_information false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "459C": {
+      "binding": {
+        "section": "459C",
+        "text_sha256": "41abe042b49f4d6c6e6625c1cac6d9069b8c7e08f5b28a38ec4820707d1a039f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2160.1,
+            "prompt_sha256": "c9813afd782404edf52a1e8e4ebb2e904e28e585e6f0ce56847869dd62211734",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 577,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 191,
+            "load_duration_ns": 131334434
+          }
+        }
+      ],
+      "candidate": {
+        "name": "fee_limit_applies",
+        "meaning": "true means the fee is not excessive and does not apply to lodging the request",
+        "inputs": [
+          "fee_charged",
+          "fee_not_excessive",
+          "fee_not_for_request"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "fee_charged",
+              "value": true
+            },
+            {
+              "input": "fee_not_excessive",
+              "value": true
+            },
+            {
+              "input": "fee_not_for_request",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L14, L18, L19",
+        "limitations": [
+          "the definition of 'excessive' is not specified in the text",
+          "the context of 'lodging a request' is not explicitly defined",
+          "the application of the fee limit to all cases is not explicitly confirmed"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "fee_charged"
+          },
+          {
+            "var": "fee_not_excessive"
+          },
+          {
+            "var": "fee_not_for_request"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 804,
+        "end": 1167,
+        "sha256": "5fdef5593005ec22ed99430bdc1689fad78541b35360f0e6bfdc7a5cf400c84c",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L14",
+          "L18",
+          "L19"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_fee_limit_applies (arg_fee_charged arg_fee_not_excessive arg_fee_not_for_request : Bool) : Bool :=\n  (arg_fee_charged && arg_fee_not_excessive && arg_fee_not_for_request)\ntheorem candidate_fee_limit_applies_has_true_case : candidate_fee_limit_applies true true true = true := by decide\ntheorem candidate_fee_limit_applies_has_false_case : candidate_fee_limit_applies false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "459D": {
+      "binding": {
+        "section": "459D",
+        "text_sha256": "6ea0f8028415b0ded46fbe2bdc58750d6f6c300769cb948c15ce10f3fec0af3a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1642.01,
+            "prompt_sha256": "a7a01ab82e540658e6f1be2b3a397b8867c0284aa447ebfbc12f3459c513c178",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 435,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 145,
+            "load_duration_ns": 131371815
+          }
+        }
+      ],
+      "candidate": {
+        "name": "max_keep_duration",
+        "meaning": "true means the database operator may keep personal information for no longer than 3 years",
+        "inputs": [
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3",
+        "limitations": [
+          "unmodeled: the definition of 'personal information' and 'tenancy database'",
+          "unmodeled: the process for determining when information is no longer needed",
+          "unmodeled: the consequences of non-compliance beyond the penalty units"
+        ]
+      },
+      "formula": {
+        "var": "notice_given"
+      },
+      "evidence": {
+        "start": 116,
+        "end": 187,
+        "sha256": "774c929ce343a996cfbb6557ce4550bf2f8a3151ca4d2e9e9c032ef055eac4bd",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_max_keep_duration (arg_notice_given : Bool) : Bool :=\n  arg_notice_given\ntheorem candidate_max_keep_duration_has_true_case : candidate_max_keep_duration true = true := by decide\ntheorem candidate_max_keep_duration_has_false_case : candidate_max_keep_duration false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "460": {
+      "binding": {
+        "section": "460",
+        "text_sha256": "f49a4fe99ccb7992a7e54d91ca0527044aa9d8b518f5c17245e697cbd1ff63de"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1576.76,
+            "prompt_sha256": "00654d9b518c2ce84852c9d1646c9d3b0a89d507515acdf1703f7a56bbe07f55",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 441,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 128,
+            "load_duration_ns": 135491539
+          }
+        }
+      ],
+      "candidate": {
+        "name": "tenant_may_apply",
+        "meaning": "true means the tenant has a right to apply to the tribunal about the breach",
+        "inputs": [
+          "breach_of_459_1"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "breach_of_459_1",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L4, L5",
+        "limitations": [
+          "tenant_aware_of_breach",
+          "within_6_months"
+        ]
+      },
+      "formula": {
+        "var": "breach_of_459_1"
+      },
+      "evidence": {
+        "start": 48,
+        "end": 309,
+        "sha256": "fdfd1f6388eb6e19f9cf3ae43071561538da9b843af6876ca8dd20a2f30fc655",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_tenant_may_apply (arg_breach_of_459_1 : Bool) : Bool :=\n  arg_breach_of_459_1\ntheorem candidate_tenant_may_apply_has_true_case : candidate_tenant_may_apply true = true := by decide\ntheorem candidate_tenant_may_apply_has_false_case : candidate_tenant_may_apply false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "461": {
+      "binding": {
+        "section": "461",
+        "text_sha256": "2a278e5a3fd7f4a6622e1a66dc1ca7e6922a050b9608d87b82a08124893726f4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4449.94,
+            "prompt_sha256": "fa9d4784630566b5ebc58aec3d5733946cdb3c03f877d279644c7f00dd4a5c3e",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 1030,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 332,
+            "load_duration_ns": 130594402
+          },
+          "input_renames": {
+            "database_includes_inaccurate_incomplete_ambiguous_or_out_of_date_info": "database_includes_inaccurate_incomplete_1a345997",
+            "inclusion_is_unjust_considering_reason_tenant_involvement_adverse_consequences_other_matters": "inclusion_is_unjust_considering_reason__d94aeaf9"
+          },
+          "candidate": {
+            "name": "can_order_change_or_omit",
+            "meaning": "true means the tribunal may order a change or omission of personal information",
+            "inputs": [
+              "database_includes_inaccurate_incomplete_1a345997",
+              "inclusion_is_unjust_considering_reason__d94aeaf9"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "database_includes_inaccurate_incomplete_1a345997",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "inclusion_is_unjust_considering_reason__d94aeaf9",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10, L11, L24, L25, L26, L27, L28, L29, L30, L31, L32, L33, L34, L35, L36, L37, L38, L39, L40, L41, L42, L43, L44, L45, L46, L47, L48",
+            "limitations": [
+              "the specific criteria for 'unjust' are not fully modeled",
+              "the examples provided are not directly translated into Boolean literals",
+              "the legal reasoning and context are not fully captured in the Boolean structure"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3639.89,
+            "prompt_sha256": "18985351312c8eda94810de419db3bac595b7d9a92fc7a81d7a3eabadc9566c2",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1361,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 294,
+            "load_duration_ns": 134367442
+          },
+          "candidate": {
+            "name": "can_order_change_or_omit",
+            "meaning": "true means the tribunal may order a change or omission of personal information",
+            "inputs": [
+              "database_includes_inaccurate_incomplete_1a345997",
+              "inclusion_is_unjust_considering_reason__d94aeaf9"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "database_includes_inaccurate_incomplete_1a345997",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "inclusion_is_unjust_considering_reason__d94aeaf9",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10, L11, L12, L13, L24, L25, L26, L27, L28, L29, L30, L31, L32, L33, L34, L35, L36, L37, L38, L39, L40, L41, L42, L43, L44, L45, L46, L47, L48",
+            "limitations": [
+              "the specific criteria for 'unjust' are not fully modeled",
+              "the examples provided are not directly translated into Boolean literals",
+              "the legal reasoning and context are not fully captured in the Boolean structure"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4577.96,
+            "prompt_sha256": "7c0a7120b5736557efac0a82eb362ecc437dd87e8a674f67c20115d9f2da3e69",
+            "prompt_variant": "boolean-refine-v1",
+            "prompt_tokens": 1369,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 294,
+            "load_duration_ns": 134361411
+          },
+          "candidate": {
+            "name": "can_order_change_or_omit",
+            "meaning": "true means the tribunal may order a change or omission of personal information",
+            "inputs": [
+              "database_includes_inaccurate_incomplete_1a345997",
+              "inclusion_is_unjust_considering_reason__d94aeaf9"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "database_includes_inaccurate_incomplete_1a345997",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "inclusion_is_unjust_considering_reason__d94aeaf9",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L10, L11, L12, L13, L24, L25, L26, L27, L28, L29, L30, L31, L32, L33, L34, L35, L36, L37, L38, L39, L40, L41, L42, L43, L44, L45, L46, L47, L48",
+            "limitations": [
+              "the specific criteria for 'unjust' are not fully modeled",
+              "the examples provided are not directly translated into Boolean literals",
+              "the legal reasoning and context are not fully captured in the Boolean structure"
+            ]
+          },
+          "error": "evidence must be supplied line IDs"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2225.03,
+            "prompt_sha256": "fa4321ea3d5cc3f0376112b4c164f897a5dda074fec424669b7d6492eb243b1b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1419,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 203,
+            "load_duration_ns": 131127921
+          },
+          "input_renames": {
+            "database_has_inaccurate_incomplete_ambiguous_or_outdated_info": "database_has_inaccurate_incomplete_ambi_a629a5f9",
+            "inclusion_is_unjust_considering_reason_and_other_factors": "inclusion_is_unjust_considering_reason__1fc21056"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_order_change_or_omit",
+        "meaning": "true means the tribunal may order a change or omission of personal information",
+        "inputs": [
+          "database_has_inaccurate_incomplete_ambi_a629a5f9",
+          "inclusion_is_unjust_considering_reason__1fc21056"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "database_has_inaccurate_incomplete_ambi_a629a5f9",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "inclusion_is_unjust_considering_reason__1fc21056",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11, L12",
+        "limitations": [
+          "the specific criteria for 'unjust' are not fully modeled",
+          "the examples provided are not directly translated into Boolean literals",
+          "the legal reasoning and context are not fully captured in the Boolean structure"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "var": "database_has_inaccurate_incomplete_ambi_a629a5f9"
+          },
+          {
+            "var": "inclusion_is_unjust_considering_reason__1fc21056"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 591,
+        "end": 812,
+        "sha256": "8a2c5b884c574d31f7ae09ea5493fd78c8546bcbc86bb2b249d71de76fe8bed7",
+        "truth_table_rows": 4,
+        "true_rows": 3,
+        "line_ids": [
+          "L10",
+          "L11",
+          "L12"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_order_change_or_omit (arg_database_has_inaccurate_incomplete_ambi_a629a5f9 arg_inclusion_is_unjust_considering_reason__1fc21056 : Bool) : Bool :=\n  (arg_database_has_inaccurate_incomplete_ambi_a629a5f9 || arg_inclusion_is_unjust_considering_reason__1fc21056)\ntheorem candidate_can_order_change_or_omit_has_true_case : candidate_can_order_change_or_omit false true = true := by decide\ntheorem candidate_can_order_change_or_omit_has_false_case : candidate_can_order_change_or_omit false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "462": {
+      "binding": {
+        "section": "462",
+        "text_sha256": "23391f2e79a19e8b01cb344336a9e12ad1c38903bdeab2338b30b09c1a7d95e7"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1954.27,
+            "prompt_sha256": "53d63c7361a975215dd4a26ac56403ec1f9c67859dab1668eae1615e6cbb2f0c",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 543,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 157,
+            "load_duration_ns": 137373618
+          },
+          "input_renames": {
+            "proposed_listing_would_allow_order_under_460_or_461": "proposed_listing_would_allow_order_unde_f4c6d336"
+          }
+        }
+      ],
+      "candidate": {
+        "name": "can_tribunal_make_order",
+        "meaning": "true means the tribunal may make an order about a proposed listing",
+        "inputs": [
+          "tenant_aware_of_proposed_listing",
+          "proposed_listing_would_allow_order_unde_f4c6d336"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "tenant_aware_of_proposed_listing",
+              "value": true
+            },
+            {
+              "input": "proposed_listing_would_allow_order_unde_f4c6d336",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L15",
+        "limitations": [
+          "the tribunal's satisfaction is not modeled",
+          "the conditions under 460 or 461 are not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "tenant_aware_of_proposed_listing"
+          },
+          {
+            "var": "proposed_listing_would_allow_order_unde_f4c6d336"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 850,
+        "end": 928,
+        "sha256": "a6116f80bc44dbc43ffecc47e8277d600f9463893c671eb945561478ce36cc73",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_can_tribunal_make_order (arg_tenant_aware_of_proposed_listing arg_proposed_listing_would_allow_order_unde_f4c6d336 : Bool) : Bool :=\n  (arg_tenant_aware_of_proposed_listing && arg_proposed_listing_would_allow_order_unde_f4c6d336)\ntheorem candidate_can_tribunal_make_order_has_true_case : candidate_can_tribunal_make_order true true = true := by decide\ntheorem candidate_can_tribunal_make_order_has_false_case : candidate_can_tribunal_make_order false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "463": {
+      "binding": {
+        "section": "463",
+        "text_sha256": "616b48f55a5a56be92164cd12d372cb876957cb0943605030d58973fb8e5e470"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1902.74,
+            "prompt_sha256": "96989b55c85f2cb82618a201d15b570fa447ca2b9528b6fe24b973b978eca3a8",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 388,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 170,
+            "load_duration_ns": 129314563
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_continuing_offence",
+        "meaning": "true means the contravention of a tribunal order continues over time and may be charged for each day the offence persists",
+        "inputs": [
+          "order_of_tribunal_made_under_this_part",
+          "evidence"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "order_of_tribunal_made_under_this_part",
+              "value": true
+            },
+            {
+              "input": "evidence",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "order_of_tribunal_made_under_this_part",
+              "value": true
+            },
+            {
+              "input": "evidence",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6",
+        "limitations": [
+          "the specific duration of the contravention is not modeled",
+          "the mechanism for charging multiple complaints is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "order_of_tribunal_made_under_this_part"
+              },
+              {
+                "var": "evidence"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "order_of_tribunal_made_under_this_part"
+              },
+              {
+                "var": "evidence"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 198,
+        "end": 342,
+        "sha256": "4016e99bc6eb8bb628a6f02331c2d6fdc2f586336164b73c181a202d97f78106",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_continuing_offence (arg_order_of_tribunal_made_under_this_part arg_evidence : Bool) : Bool :=\n  ((arg_order_of_tribunal_made_under_this_part && arg_evidence) || (arg_order_of_tribunal_made_under_this_part && arg_evidence))\ntheorem candidate_is_continuing_offence_has_true_case : candidate_is_continuing_offence true true = true := by decide\ntheorem candidate_is_continuing_offence_has_false_case : candidate_is_continuing_offence false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "464": {
+      "binding": {
+        "section": "464",
+        "text_sha256": "c02bd2aae1aa7efb9cabb1348999cf093f1f6c22e1a756f00a2d849dde4a8928"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2459.96,
+            "prompt_sha256": "3a58da8a48f9c1848bcdaca4698d0522156de9c0213568b7926d1099b95a4a93",
+            "prompt_variant": "boolean-v1",
+            "prompt_tokens": 610,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 207,
+            "load_duration_ns": 135793904
+          }
+        }
+      ],
+      "candidate": {
+        "name": "court_order_compensation",
+        "meaning": "true means the court has made an order requiring the convicted person to pay compensation for loss or damage caused by the relevant listing",
+        "inputs": [
+          "court_convicted_of_offence_against_section_463",
+          "court_ordered_compensation_for_loss_or_damage"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "court_convicted_of_offence_against_section_463",
+              "value": true
+            },
+            {
+              "input": "court_ordered_compensation_for_loss_or_damage",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L6, L7",
+        "limitations": [
+          "the specific nature of the loss or damage caused by the relevant listing is not modeled",
+          "the process of enforcement is not fully modeled",
+          "the definition of 'relevant listing' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "court_convicted_of_offence_against_section_463"
+          },
+          {
+            "var": "court_ordered_compensation_for_loss_or_damage"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 34,
+        "end": 426,
+        "sha256": "e675e10e932ad0cb114980d96c98fb8c91469f2b38e8a64521e141ec765fbd28",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L6",
+          "L7"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_court_order_compensation (arg_court_convicted_of_offence_against_section_463 arg_court_ordered_compensation_for_loss_or_damage : Bool) : Bool :=\n  (arg_court_convicted_of_offence_against_section_463 && arg_court_ordered_compensation_for_loss_or_damage)\ntheorem candidate_court_order_compensation_has_true_case : candidate_court_order_compensation true true = true := by decide\ntheorem candidate_court_order_compensation_has_false_case : candidate_court_order_compensation false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

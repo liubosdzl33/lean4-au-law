@@ -1,0 +1,122 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:28:58.369412+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "119",
+  "provision_key": "v3:e176ae560879ec12f1a2a179f246544f7f718b780936f1717a140aef209665ab",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 119 Notice of proposed cancellation",
+  "extractor_version": 5,
+  "provision_sha256": "c7da1273da27e94fe87252d5f70f5eaa0002f7525ee9fd0e80b2771a14148ea5",
+  "focus": "1",
+  "focus_span": {
+    "start": 36,
+    "end": 624,
+    "sha256": "a197571c6d782bab402493eb47f2947e901a739cbaa003d45203b82314357e24"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is notice of proposed cancellation required under section 119? Name the rule draft_migration_cancel_119_1.",
+  "usage": {
+    "elapsed_ms": 2756.89,
+    "prompt_sha256": "619d53ca1508ff94636b8daaf46775232d2f8be8179561eec4760a9397f73cf4",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 471,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 265,
+    "load_duration_ns": 140596310
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2756.89,
+        "prompt_sha256": "619d53ca1508ff94636b8daaf46775232d2f8be8179561eec4760a9397f73cf4",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 471,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 265,
+        "load_duration_ns": 140596310
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_cancel_111_1",
+    "meaning": "notice of proposed cancellation is required",
+    "inputs": [
+      "minister_considering_cancelling",
+      "holder_in_or_outside_australia",
+      "subject_to_subdivision_f",
+      "grounds_exist",
+      "non_disclosable_information_excluded"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "minister_considering_cancelling",
+          "value": true
+        },
+        {
+          "input": "holder_in_or_outside_australia",
+          "value": true
+        },
+        {
+          "input": "subject_to_subdivision_f",
+          "value": false
+        },
+        {
+          "input": "grounds_exist",
+          "value": true
+        },
+        {
+          "input": "non_disclosable_information_excluded",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "does not model the content of the grounds for cancellation",
+      "does not model the time specified for the holder to respond",
+      "does not model the nature of the non-disclosable information",
+      "does not model the outcome of the notice process"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "minister_considering_cancelling"
+      },
+      {
+        "var": "holder_in_or_outside_australia"
+      },
+      {
+        "not": {
+          "var": "subject_to_subdivision_f"
+        }
+      },
+      {
+        "var": "grounds_exist"
+      },
+      {
+        "var": "non_disclosable_information_excluded"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 36,
+    "end": 623,
+    "sha256": "7dacd2f1cc36bc7c92ec2efb9434bcbfba560fd8e7d077eb92e11ca6f9a63920"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

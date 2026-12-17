@@ -1,0 +1,257 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "121",
+  "provision_key": "v3:183366a8882c6984287048f0c64df812f1e7621a13911fcec84eb0b51ae76568",
+  "provision_sha256": "80292b58b3a527fb6723f9de56e267216b5a96185cb28d1eaf34095a6edbc971",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "121": {
+      "start": 0,
+      "end": 1494,
+      "sha256": "80292b58b3a527fb6723f9de56e267216b5a96185cb28d1eaf34095a6edbc971"
+    },
+    "121(1)": {
+      "start": 37,
+      "end": 256,
+      "sha256": "546e2ed2a04955d99ecfa8c55aa80bb1eba85285396e98417fe311e3347a94d3"
+    },
+    "121(2)": {
+      "start": 256,
+      "end": 503,
+      "sha256": "0f19209a6793f06f108ae87e1c6ed947b1f5230ba8deb2e30079f56740090e92"
+    },
+    "121(3)": {
+      "start": 503,
+      "end": 882,
+      "sha256": "1d4d0880d0fa4dd3004dab9f061f2cc1b773dfa0c87d23dc9371d41c9be29d4d"
+    },
+    "121(4)": {
+      "start": 882,
+      "end": 1095,
+      "sha256": "d695b42143d69a6755f36ae3f5c6fc2cbbdd26a6023217fbc252a0c1b3702d77"
+    },
+    "121(5)": {
+      "start": 1095,
+      "end": 1442,
+      "sha256": "5abd0eb31b27323866ffcd38befdb28015aa22f75e341637734630accaaa4aa4"
+    },
+    "121(6)": {
+      "start": 1442,
+      "end": 1494,
+      "sha256": "98db444930706931e683cf7124993db570193b014a6a85e050d71e8fe4eb2e94"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_cancel_invitation_mode_s121",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "writtenResponseSpecified",
+        "interviewSpecified",
+        "telephoneSpecified"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "writtenResponseSpecified"
+          },
+          {
+            "var": "interviewSpecified"
+          },
+          {
+            "var": "telephoneSpecified"
+          }
+        ]
+      },
+      "review_note": "An invitation under 119(1)(b) or 120(2)(c) specifies an allowed response mode.",
+      "passage_ids": [
+        "121(1)"
+      ]
+    },
+    {
+      "id": "migration_cancel_response_period_s121",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "prescribedPeriodExists",
+        "withinPrescribedPeriod",
+        "reasonablePeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "prescribedPeriodExists"
+              },
+              {
+                "var": "withinPrescribedPeriod"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "prescribedPeriodExists"
+                }
+              },
+              {
+                "var": "reasonablePeriod"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For non-interview responses, use the prescribed period or a reasonable period if none is prescribed, subject to subsection (4) and sections 125\u2013126.",
+      "passage_ids": [
+        "121(2)"
+      ]
+    },
+    {
+      "id": "migration_cancel_interview_place_s121",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "prescribedPlaceExists",
+        "atPrescribedPlace",
+        "atReasonablePlace"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "prescribedPlaceExists"
+              },
+              {
+                "var": "atPrescribedPlace"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "prescribedPlaceExists"
+                }
+              },
+              {
+                "var": "atReasonablePlace"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An interview place is prescribed or, if none is prescribed, reasonable, subject to subsection (5) and sections 125\u2013126.",
+      "passage_ids": [
+        "121(3)"
+      ]
+    },
+    {
+      "id": "migration_cancel_interview_time_s121",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "prescribedPeriodExists",
+        "withinPrescribedPeriod",
+        "withinReasonablePeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "prescribedPeriodExists"
+              },
+              {
+                "var": "withinPrescribedPeriod"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "prescribedPeriodExists"
+                }
+              },
+              {
+                "var": "withinReasonablePeriod"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An interview time is within the prescribed period or, if none is prescribed, a reasonable period, subject to subsection (5) and sections 125\u2013126.",
+      "passage_ids": [
+        "121(3)"
+      ]
+    },
+    {
+      "id": "migration_cancel_extension_s121",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "prescribedPeriod",
+        "ministerExtendedForPrescribedFurtherPeriod",
+        "withinExtendedPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribedPeriod"
+          },
+          {
+            "var": "ministerExtendedForPrescribedFurtherPeriod"
+          },
+          {
+            "var": "withinExtendedPeriod"
+          }
+        ]
+      },
+      "review_note": "A prescribed response period may be extended by the Minister for a prescribed further period.",
+      "passage_ids": [
+        "121(4)"
+      ]
+    },
+    {
+      "id": "migration_cancel_interview_change_s121",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "originalWithinPrescribedPeriod",
+        "ministerChangedTime",
+        "laterWithinPeriod",
+        "withinPeriodExtendedForPrescribedFurtherPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalWithinPrescribedPeriod"
+          },
+          {
+            "var": "ministerChangedTime"
+          },
+          {
+            "or": [
+              {
+                "var": "laterWithinPeriod"
+              },
+              {
+                "var": "withinPeriodExtendedForPrescribedFurtherPeriod"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An interview originally within a prescribed period may be moved to a later time within it or within its prescribed extension.",
+      "passage_ids": [
+        "121(5)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "120",
+  "provision_key": "v3:f2112642e604604db13d1ff1dbcbe5b071e04aec276c0cd6a5ceeb6d7e33d2f3",
+  "provision_sha256": "460a9f5f62d986ffe820142cc25f2048e720a8ac06dfe4cf6f2253f10fc6d18b",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "120": {
+      "start": 0,
+      "end": 800,
+      "sha256": "460a9f5f62d986ffe820142cc25f2048e720a8ac06dfe4cf6f2253f10fc6d18b"
+    },
+    "120(1)": {
+      "start": 53,
+      "end": 523,
+      "sha256": "e27faaac20dab3043364480fbb966b53533e407a6ef88006d62ec02d5616a185"
+    },
+    "120(2)": {
+      "start": 523,
+      "end": 728,
+      "sha256": "6a1d3c66e1eaf41331d346db3916403708f7f0808f972d916c1ecdfe09e0d08e"
+    },
+    "120(3)": {
+      "start": 728,
+      "end": 800,
+      "sha256": "74b831bacb7cfef2e81ad6d285a4901d91418e8bfd7452b5e660cb0680538844"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_cancel_relevant_info_s120",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "disclosable",
+        "ministerConsidersReasonOrPart",
+        "specificToPerson",
+        "notGivenByHolder",
+        "notDisclosedUnder119"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disclosable"
+          },
+          {
+            "var": "ministerConsidersReasonOrPart"
+          },
+          {
+            "var": "specificToPerson"
+          },
+          {
+            "var": "notGivenByHolder"
+          },
+          {
+            "var": "notDisclosedUnder119"
+          }
+        ]
+      },
+      "review_note": "Relevant information excludes non-disclosable information and must meet all four conditions. Specificity excludes information merely about a class.",
+      "passage_ids": [
+        "120(1)"
+      ]
+    },
+    {
+      "id": "migration_cancel_info_notice_s120",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "writtenNotice",
+        "particularsGiven",
+        "relevanceExplained",
+        "invitedComment",
+        "prescribedMethod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "particularsGiven"
+          },
+          {
+            "var": "relevanceExplained"
+          },
+          {
+            "var": "invitedComment"
+          },
+          {
+            "var": "prescribedMethod"
+          }
+        ]
+      },
+      "review_note": "Subsections (2) and (3) require written particulars, explanation of relevance, invitation to comment and prescribed delivery for relevant information.",
+      "passage_ids": [
+        "120(2)"
+      ]
+    }
+  ]
+}

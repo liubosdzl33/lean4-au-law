@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:29:09.679070+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "120",
+  "provision_key": "v3:f2112642e604604db13d1ff1dbcbe5b071e04aec276c0cd6a5ceeb6d7e33d2f3",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 120 Certain information must be given to visa holder",
+  "extractor_version": 5,
+  "provision_sha256": "460a9f5f62d986ffe820142cc25f2048e720a8ac06dfe4cf6f2253f10fc6d18b",
+  "focus": "2",
+  "focus_span": {
+    "start": 523,
+    "end": 728,
+    "sha256": "6a1d3c66e1eaf41331d346db3916403708f7f0808f972d916c1ecdfe09e0d08e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What must a written notice under section 120 contain? Name the rule draft_migration_cancel_120_2.",
+  "usage": {
+    "elapsed_ms": 2410.96,
+    "prompt_sha256": "371d6234c19db470b71c9bffbc8b5cb869614bffd92cdef953368656d01e6148",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 387,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 210,
+    "load_duration_ns": 136569649
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2410.96,
+        "prompt_sha256": "371d6234c19db470b71c9bffbc8b5cb869614bffd92cdef953368656d01e6148",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 387,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 210,
+        "load_duration_ns": 136569649
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_cancel_120_2",
+    "meaning": "true means the written notice contains all required elements under subsection 2",
+    "inputs": [
+      "notice_given",
+      "particulars_given",
+      "reason_set_out",
+      "comment_invited"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "particulars_given",
+          "value": true
+        },
+        {
+          "input": "reason_set_out",
+          "value": true
+        },
+        {
+          "input": "comment_invited",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "does not model the content or form of the notice beyond the required elements",
+      "does not model the legal consequences of failing to meet the requirements",
+      "does not model the timing or method of delivery of the notice"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "particulars_given"
+      },
+      {
+        "var": "reason_set_out"
+      },
+      {
+        "var": "comment_invited"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 523,
+    "end": 727,
+    "sha256": "d8259227e27f38569452fa9de192019d7f9c5066a7992c3feaa3e8cd3941caeb"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

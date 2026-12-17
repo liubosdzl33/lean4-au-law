@@ -1,0 +1,81 @@
+{
+  "jobs": [
+    {
+      "name": "migration-cancel-116-1aa",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "focus": "1AA",
+      "task": "When may the Minister cancel a visa on identity grounds? Name the rule draft_migration_cancel_116_1aa."
+    },
+    {
+      "name": "migration-cancel-116-1ab",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "focus": "1AB",
+      "task": "What conditions permit cancellation for incorrect information under subsection 116(1AB)? Name the rule draft_migration_cancel_116_1ab."
+    },
+    {
+      "name": "migration-cancel-116-1ac",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "focus": "1AC",
+      "task": "What are the alternative sponsorship benefit grounds under subsection 116(1AC)? Name the rule draft_migration_cancel_116_1ac."
+    },
+    {
+      "name": "migration-cancel-116-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "focus": "2",
+      "task": "When is cancellation under section 116 prohibited? Name the rule draft_migration_cancel_116_2."
+    },
+    {
+      "name": "migration-cancel-116-3",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "focus": "3",
+      "task": "When is cancellation under section 116 mandatory? Name the rule draft_migration_cancel_116_3."
+    },
+    {
+      "name": "migration-cancel-117-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:c45f0ce4e84c1e7fc72ade9c67c4b03e2040ce5aaf15070305bb893c717b4d76",
+      "focus": "2",
+      "task": "When is cancellation of a permanent visa under subsection 116(1) barred? Name the rule draft_migration_cancel_117_2."
+    },
+    {
+      "name": "migration-cancel-119-1",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:e176ae560879ec12f1a2a179f246544f7f718b780936f1717a140aef209665ab",
+      "focus": "1",
+      "task": "When is notice of proposed cancellation required under section 119? Name the rule draft_migration_cancel_119_1."
+    },
+    {
+      "name": "migration-cancel-120-1",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:f2112642e604604db13d1ff1dbcbe5b071e04aec276c0cd6a5ceeb6d7e33d2f3",
+      "focus": "1",
+      "task": "What makes information relevant under section 120? Name the rule draft_migration_cancel_120_1."
+    },
+    {
+      "name": "migration-cancel-120-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:f2112642e604604db13d1ff1dbcbe5b071e04aec276c0cd6a5ceeb6d7e33d2f3",
+      "focus": "2",
+      "task": "What must a written notice under section 120 contain? Name the rule draft_migration_cancel_120_2."
+    },
+    {
+      "name": "migration-cancel-121-2",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:183366a8882c6984287048f0c64df812f1e7621a13911fcec84eb0b51ae76568",
+      "focus": "2",
+      "task": "What time period applies to a response other than at an interview? Name the rule draft_migration_cancel_121_2."
+    },
+    {
+      "name": "migration-cancel-121-3",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:183366a8882c6984287048f0c64df812f1e7621a13911fcec84eb0b51ae76568",
+      "focus": "3",
+      "task": "What place and time requirements apply to an interview? Name the rule draft_migration_cancel_121_3."
+    }
+  ]
+}

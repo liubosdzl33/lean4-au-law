@@ -1,0 +1,126 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "119",
+  "provision_key": "v3:e176ae560879ec12f1a2a179f246544f7f718b780936f1717a140aef209665ab",
+  "provision_sha256": "c7da1273da27e94fe87252d5f70f5eaa0002f7525ee9fd0e80b2771a14148ea5",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "119": {
+      "start": 0,
+      "end": 864,
+      "sha256": "c7da1273da27e94fe87252d5f70f5eaa0002f7525ee9fd0e80b2771a14148ea5"
+    },
+    "119(1)": {
+      "start": 36,
+      "end": 624,
+      "sha256": "a197571c6d782bab402493eb47f2947e901a739cbaa003d45203b82314357e24"
+    },
+    "119(2)": {
+      "start": 624,
+      "end": 703,
+      "sha256": "0a5c3459782295c022b477e8e75409b3a2cdba5937988c2e1b11c170c6a6ef28"
+    },
+    "119(4)": {
+      "start": 703,
+      "end": 864,
+      "sha256": "d8862614adb20f0e07d8031e24f827035e4ea0c4ca804c9b6fca306ee3f89d43"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_cancel_notice_required_s119",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "consideringSection116",
+        "subdivisionFApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consideringSection116"
+          },
+          {
+            "not": {
+              "var": "subdivisionFApplies"
+            }
+          }
+        ]
+      },
+      "review_note": "Subject to Subdivision F, considering section 116 cancellation triggers written notice to the holder, whether inside or outside Australia.",
+      "passage_ids": [
+        "119(1)"
+      ]
+    },
+    {
+      "id": "migration_cancel_notice_content_s119",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "writtenNotice",
+        "apparentGroundsNotified",
+        "groundsParticularised",
+        "disclosableInformationParticularised",
+        "invitedToDisputeOrShowReason",
+        "specifiedResponseTime",
+        "prescribedMethod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "apparentGroundsNotified"
+          },
+          {
+            "var": "groundsParticularised"
+          },
+          {
+            "var": "disclosableInformationParticularised"
+          },
+          {
+            "var": "invitedToDisputeOrShowReason"
+          },
+          {
+            "var": "specifiedResponseTime"
+          },
+          {
+            "var": "prescribedMethod"
+          }
+        ]
+      },
+      "review_note": "Subsections (1) and (2) require written notice, particulars excluding non-disclosable information, an invitation to show grounds absent or a reason against cancellation within a specified time, and prescribed delivery.",
+      "passage_ids": [
+        "119(1)"
+      ]
+    },
+    {
+      "id": "migration_cancel_subdivision_scope_s119",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "underSection116",
+        "subdivisionFApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "underSection116"
+          },
+          {
+            "not": {
+              "var": "subdivisionFApplies"
+            }
+          }
+        ]
+      },
+      "review_note": "The other provisions of this Subdivision do not apply to cancellation under another provision or where Subdivision F applies.",
+      "passage_ids": [
+        "119(4)"
+      ]
+    }
+  ]
+}

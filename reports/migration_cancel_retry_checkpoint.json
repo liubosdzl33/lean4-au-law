@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-12-17T06:30:02.061090+00:00",
+  "jobs_sha256": "8b102dd22d39bb9408e6431d219726e3a835969cce06dde643873fae13fedfcd",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "migration-cancel-121-2-retry",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "db69ca7e4ddfb979b26b4d664220f8aa527e8c38614a2b6ac7fe7878c7e51ce2"
+    }
+  ]
+}

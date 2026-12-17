@@ -1,0 +1,322 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "116",
+  "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+  "provision_sha256": "e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "116": {
+      "start": 0,
+      "end": 5000,
+      "sha256": "e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896"
+    },
+    "116(1)": {
+      "start": 20,
+      "end": 1627,
+      "sha256": "4d40df056942e6b31134102954d9cd68c2f203ec1a83af8df479a185b048b7ef"
+    },
+    "116(1AA)": {
+      "start": 1627,
+      "end": 1764,
+      "sha256": "880c3300a592718ad2a22aee1512c73222830c36a19763003ae271fc7b2537fe"
+    },
+    "116(1AB)": {
+      "start": 1764,
+      "end": 2786,
+      "sha256": "0b65902002ae537edbf4fa0a49f6090a3380fc4b51cbea303e6103faa1423f52"
+    },
+    "116(1AC)": {
+      "start": 2786,
+      "end": 3312,
+      "sha256": "74e1a13982f7c1d63aa42ac9664670afe2dfaab553f48cae160b0efd79746c22"
+    },
+    "116(1AD)": {
+      "start": 3312,
+      "end": 3688,
+      "sha256": "6b9d5b64fac2a05a244ec4519a7bcf58068c1d5f1121a843e80a67b17a942f90"
+    },
+    "116(1A)": {
+      "start": 3688,
+      "end": 4286,
+      "sha256": "ba3cf6453f90608351009949d7200f4d912e797d72dbea5c64bcb2c86369fc9b"
+    },
+    "116(1B)": {
+      "start": 4286,
+      "end": 4516,
+      "sha256": "fefbae5b6f6a439f9e7ecde75f65478767de67cfe5b4b9a4a95d2d766b014430"
+    },
+    "116(2)": {
+      "start": 4516,
+      "end": 4681,
+      "sha256": "5745621f0fc324277dabc1402b1f130aeda227eb9915deb6614e4a1f810ebcdc"
+    },
+    "116(3)": {
+      "start": 4681,
+      "end": 4863,
+      "sha256": "1afaef68125317db4c5f2915b6e2bd7c0c813993f85977ae5565bf59814d3167"
+    },
+    "116(4)": {
+      "start": 4863,
+      "end": 5000,
+      "sha256": "4cd4f95cced696cf120a504b7011c5d241a7595b24ca43057019407503dd0c0e"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_cancel_changed_s116",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "grantBasedOnFactNoLongerExists"
+      ],
+      "formula": {
+        "var": "grantBasedOnFactNoLongerExists"
+      },
+      "review_note": "Paragraph (1)(a) requires ministerial satisfaction of the grant basis and its subsequent cessation.",
+      "passage_ids": [
+        "116(1)"
+      ]
+    },
+    {
+      "id": "migration_cancel_absent_s116",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "grantBasedOnFactThatDidNotExist"
+      ],
+      "formula": {
+        "var": "grantBasedOnFactThatDidNotExist"
+      },
+      "review_note": "Paragraph (1)(aa) addresses a grant basis that did not exist.",
+      "passage_ids": [
+        "116(1)"
+      ]
+    },
+    {
+      "id": "migration_cancel_condition_s116",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "holderBreachedVisaCondition"
+      ],
+      "formula": {
+        "var": "holderBreachedVisaCondition"
+      },
+      "review_note": "Paragraph (1)(b) concerns the holder\u2019s noncompliance.",
+      "passage_ids": [
+        "116(1)"
+      ]
+    },
+    {
+      "id": "migration_cancel_other_condition_s116",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "otherRequiredPersonBreachedCondition"
+      ],
+      "formula": {
+        "var": "otherRequiredPersonBreachedCondition"
+      },
+      "review_note": "Paragraph (1)(c) concerns another person required to comply.",
+      "passage_ids": [
+        "116(1)"
+      ]
+    },
+    {
+      "id": "migration_cancel_clearance_s116",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "wouldBeLiableUnderSubdivisionCIfEnteredAndCleared"
+      ],
+      "formula": {
+        "var": "wouldBeLiableUnderSubdivisionCIfEnteredAndCleared"
+      },
+      "review_note": "Paragraph (1)(d) applies when the holder has not entered or has not been immigration cleared, and the counterfactual cancellation ground holds. The input includes both conditions.",
+      "passage_ids": [
+        "116(1)"
+      ]
+    },
+    {
+      "id": "migration_cancel_risk_s116",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "presenceActualOrPossibleSpecifiedRisk"
+      ],
+      "formula": {
+        "var": "presenceActualOrPossibleSpecifiedRisk"
+      },
+      "review_note": "Paragraph (1)(e) includes actual or possible community health, safety or good-order risk and individual health or safety risk.",
+      "passage_ids": [
+        "116(1)"
+      ]
+    },
+    {
+      "id": "migration_cancel_unlawful_grant_s116",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "applicationOrGrantContravenedCommonwealthLaw"
+      ],
+      "formula": {
+        "var": "applicationOrGrantContravenedCommonwealthLaw"
+      },
+      "review_note": "Paragraph (1)(f) requires that the visa should not have been granted because the application or grant contravened Commonwealth law.",
+      "passage_ids": [
+        "116(1)"
+      ]
+    },
+    {
+      "id": "migration_cancel_student_s116",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "studentVisa",
+        "notOrLikelyGenuineStudent",
+        "uncontemplatedConductActualOrLikely"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "studentVisa"
+          },
+          {
+            "or": [
+              {
+                "var": "notOrLikelyGenuineStudent"
+              },
+              {
+                "var": "uncontemplatedConductActualOrLikely"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(fa) covers lack of genuine student status or actual or likely conduct in Australia not contemplated by the visa, including omissions.",
+      "passage_ids": [
+        "116(1)"
+      ]
+    },
+    {
+      "id": "migration_cancel_prescribed_s116",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "prescribedGroundApplies"
+      ],
+      "formula": {
+        "var": "prescribedGroundApplies"
+      },
+      "review_note": "Paragraph (1)(g) requires an applicable prescribed ground.",
+      "passage_ids": [
+        "116(1)"
+      ]
+    },
+    {
+      "id": "migration_cancel_identity_s116",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1AA",
+      "boolean_inputs": [
+        "identityNotSatisfactory"
+      ],
+      "formula": {
+        "var": "identityNotSatisfactory"
+      },
+      "review_note": "Subsection (1AA) requires the Minister not to be satisfied as to the holder\u2019s identity.",
+      "passage_ids": [
+        "116(1AA)"
+      ]
+    },
+    {
+      "id": "migration_cancel_information_s116",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1AB",
+      "boolean_inputs": [
+        "incorrectInformationToSpecifiedRecipient",
+        "takenIntoAccountForQualifyingDecision",
+        "notCoveredBySubdivisionC"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "incorrectInformationToSpecifiedRecipient"
+          },
+          {
+            "var": "takenIntoAccountForQualifyingDecision"
+          },
+          {
+            "var": "notCoveredBySubdivisionC"
+          }
+        ]
+      },
+      "review_note": "Incorrect information given by or for the holder to a specified recipient must have been taken into account for a valid-application enabling or visa grant decision and be outside Subdivision C. The decision may concern a previous visa.",
+      "passage_ids": [
+        "116(1AB)"
+      ]
+    },
+    {
+      "id": "migration_cancel_sponsorship_s116",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1AC",
+      "boolean_inputs": [
+        "benefitAskedOrReceivedForEvent",
+        "benefitOfferedOrProvidedForEvent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "benefitAskedOrReceivedForEvent"
+          },
+          {
+            "var": "benefitOfferedOrProvidedForEvent"
+          }
+        ]
+      },
+      "review_note": "A benefit sought, received, offered or provided by or on behalf of the holder in return for a sponsorship-related event may ground cancellation. Subsection (1AD) removes temporal and event-occurrence restrictions.",
+      "passage_ids": [
+        "116(1AC)"
+      ]
+    },
+    {
+      "id": "migration_cancel_prohibited_s116",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "prescribedNoCancellationCircumstances"
+      ],
+      "formula": {
+        "var": "prescribedNoCancellationCircumstances"
+      },
+      "review_note": "Subsection (2) prohibits cancellation under the listed powers where prescribed non-cancellation circumstances exist.",
+      "passage_ids": [
+        "116(2)"
+      ]
+    },
+    {
+      "id": "migration_cancel_mandatory_s116",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "mayCancelUnderListedPower",
+        "prescribedMandatoryCircumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mayCancelUnderListedPower"
+          },
+          {
+            "var": "prescribedMandatoryCircumstances"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) requires cancellation where the Minister may cancel and prescribed mandatory circumstances exist. Subsection (2) remains applicable.",
+      "passage_ids": [
+        "116(3)"
+      ]
+    }
+  ]
+}

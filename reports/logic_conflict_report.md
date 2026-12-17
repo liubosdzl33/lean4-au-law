@@ -5,6 +5,13 @@
 Australian and Western Australian pilots represented in Lean; this is not a
 review of all Australian legislation.
 
+## Migration cancellation
+
+The [new increment](../docs/MIGRATION_CANCELLATION.md) adds five checks for
+statutory prohibitions, location, notice scope, information and response periods.
+Four restricted local-draft comparisons differ from the reviewed screens. These
+differences are not findings of conflict between statutes.
+
 ## Queensland
 
 The [Queensland logic report](queensland_logic_report.md) records separate

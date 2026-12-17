@@ -6600,7 +6600,7 @@
         }
       },
       "expect": "overlap",
-      "interpretation": "Failure to table on time does not itself affect the determination’s validity."
+      "interpretation": "Failure to table on time does not itself affect the determination\u2019s validity."
     },
     {
       "id": "arrival-repeal-endpoints",
@@ -8277,7 +8277,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "A substantial-compliance declaration requires an interested person’s application."
+      "interpretation": "A substantial-compliance declaration requires an interested person\u2019s application."
     },
     {
       "id": "limits-cancellation-carrier-ordered-consent",
@@ -10679,7 +10679,7 @@
         "var": "specialCircumstancesAppropriate"
       },
       "expect": "disjoint",
-      "interpretation": "Special circumstances may permit consideration of another person’s resources."
+      "interpretation": "Special circumstances may permit consideration of another person\u2019s resources."
     },
     {
       "id": "opinion-resignation-child-needs-factors",
@@ -11897,7 +11897,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "The deputy title pathways depend on the appointee’s choice."
+      "interpretation": "The deputy title pathways depend on the appointee\u2019s choice."
     },
     {
       "id": "notices-streams-secretary-effect",
@@ -12558,7 +12558,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "The substitution power requires the Minister’s public-interest view."
+      "interpretation": "The substitution power requires the Minister\u2019s public-interest view."
     },
     {
       "id": "positions-homes-protection-redaction",
@@ -14701,7 +14701,7 @@
         ]
       },
       "expect": "disjoint",
-      "interpretation": "Sections 11A–11C cannot qualify by the division route; the other listed routes are held false.",
+      "interpretation": "Sections 11A\u201311C cannot qualify by the division route; the other listed routes are held false.",
       "domain": true
     },
     {
@@ -15633,7 +15633,7 @@
         }
       },
       "expect": "overlap",
-      "interpretation": "Prospective qualification and waiting-period non-payment can coexist. The Secretary’s start-of-period payability expectation is a separate finding."
+      "interpretation": "Prospective qualification and waiting-period non-payment can coexist. The Secretary\u2019s start-of-period payability expectation is a separate finding."
     },
     {
       "id": "youth-repeated-start-branches",
@@ -17796,7 +17796,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "Section 362 requires hypothetical contravention by the second person for the first person’s reason."
+      "interpretation": "Section 362 requires hypothetical contravention by the second person for the first person\u2019s reason."
     },
     {
       "id": "procedure-steps-exclude-member",
@@ -18076,7 +18076,7 @@
         "var": "interim_injunction"
       },
       "expect": "disjoint",
-      "interpretation": "An application including an interim injunction is excepted from section 370’s restriction."
+      "interpretation": "An application including an interim injunction is excepted from section 370\u2019s restriction."
     },
     {
       "id": "costs-non-dismissal-excludes-365",
@@ -18345,7 +18345,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "The FWC must be satisfied that the representative caused the other party’s costs."
+      "interpretation": "The FWC must be satisfied that the representative caused the other party\u2019s costs."
     },
     {
       "id": "costs-order-needs-covered-order",
@@ -18930,7 +18930,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "Section 397(2) requires the FWC to consider determination in the parties’ absence adequate."
+      "interpretation": "Section 397(2) requires the FWC to consider determination in the parties\u2019 absence adequate."
     },
     {
       "id": "dismissal-procedure-contested-paper",
@@ -18998,7 +18998,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "Section 399(1) requires consideration of the parties’ views."
+      "interpretation": "Section 399(1) requires consideration of the parties\u2019 views."
     },
     {
       "id": "dismissal-procedure-hearing-efficiency",
@@ -19182,7 +19182,7 @@
         }
       },
       "expect": "disjoint",
-      "interpretation": "Section 401(1A) requires causation of the other party’s costs."
+      "interpretation": "Section 401(1A) requires causation of the other party\u2019s costs."
     },
     {
       "id": "dismissal-procedure-representative-permission",
@@ -21951,6 +21951,221 @@
       },
       "expect": "disjoint",
       "interpretation": "One determination cannot cover both an Australian and an overseas location."
+    },
+    {
+      "id": "migration-116-mandatory-prohibited",
+      "variables": [
+        "ground",
+        "locationAllows",
+        "prohibited",
+        "mandatory"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_cancel_mandatory_s116",
+          "inputs": {
+            "mayCancelUnderListedPower": {
+              "and": [
+                {
+                  "var": "ground"
+                },
+                {
+                  "var": "locationAllows"
+                },
+                {
+                  "not": {
+                    "rule": {
+                      "id": "migration_cancel_prohibited_s116",
+                      "inputs": {
+                        "prescribedNoCancellationCircumstances": {
+                          "var": "prohibited"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            "prescribedMandatoryCircumstances": {
+              "var": "mandatory"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_cancel_prohibited_s116",
+          "inputs": {
+            "prescribedNoCancellationCircumstances": {
+              "var": "prohibited"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A prescribed prohibition prevents the section 116 mandatory route from being available."
+    },
+    {
+      "id": "migration-117-ordinary-location-bar",
+      "variables": [
+        "ground",
+        "locationAllows",
+        "permanent",
+        "inZone",
+        "cleared"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "var": "ground"
+          },
+          {
+            "var": "locationAllows"
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "migration_cancel_location_bar_s117",
+                "inputs": {
+                  "permanentVisa": {
+                    "var": "permanent"
+                  },
+                  "inMigrationZone": {
+                    "var": "inZone"
+                  },
+                  "clearedOnLastEntry": {
+                    "var": "cleared"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "migration_cancel_location_bar_s117",
+          "inputs": {
+            "permanentVisa": {
+              "var": "permanent"
+            },
+            "inMigrationZone": {
+              "var": "inZone"
+            },
+            "clearedOnLastEntry": {
+              "var": "cleared"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The ordinary section 116(1) route excludes permanent visas meeting the section 117(2) bar."
+    },
+    {
+      "id": "migration-119-subdivision-f",
+      "variables": [
+        "considering",
+        "subdivisionF"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_cancel_notice_required_s119",
+          "inputs": {
+            "consideringSection116": {
+              "var": "considering"
+            },
+            "subdivisionFApplies": {
+              "var": "subdivisionF"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "subdivisionF"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 119 notice is subject to Subdivision F."
+    },
+    {
+      "id": "migration-120-class-information",
+      "variables": [
+        "disclosable",
+        "reason",
+        "specific",
+        "givenByHolder",
+        "disclosed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_cancel_relevant_info_s120",
+          "inputs": {
+            "disclosable": {
+              "var": "disclosable"
+            },
+            "ministerConsidersReasonOrPart": {
+              "var": "reason"
+            },
+            "specificToPerson": {
+              "var": "specific"
+            },
+            "notGivenByHolder": {
+              "not": {
+                "var": "givenByHolder"
+              }
+            },
+            "notDisclosedUnder119": {
+              "not": {
+                "var": "disclosed"
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "specific"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Information only about a class fails the section 120 specificity requirement."
+    },
+    {
+      "id": "migration-121-prescribed-preempts-reasonable",
+      "variables": [
+        "prescribed",
+        "withinPrescribed",
+        "reasonable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "migration_cancel_response_period_s121",
+          "inputs": {
+            "prescribedPeriodExists": {
+              "var": "prescribed"
+            },
+            "withinPrescribedPeriod": {
+              "var": "withinPrescribed"
+            },
+            "reasonablePeriod": {
+              "var": "reasonable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "prescribed"
+          },
+          {
+            "not": {
+              "var": "withinPrescribed"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A reasonable period cannot replace an applicable prescribed response period."
     }
   ]
 }

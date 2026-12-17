@@ -287,3 +287,5 @@ import LeanAuLaw.Queensland.TenancyInformation
 import LeanAuLaw.Commonwealth.SocialSecurityApprovals
 
 import LeanAuLaw.Commonwealth.SocialAssessment
+
+import LeanAuLaw.Commonwealth.MigrationCancellation

@@ -1,0 +1,116 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:28:00.363139+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "116",
+  "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel",
+  "extractor_version": 5,
+  "provision_sha256": "e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896",
+  "focus": "1AB",
+  "focus_span": {
+    "start": 1764,
+    "end": 2786,
+    "sha256": "0b65902002ae537edbf4fa0a49f6090a3380fc4b51cbea303e6103faa1423f52"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What conditions permit cancellation for incorrect information under subsection 116(1AB)? Name the rule draft_migration_cancel_116_1ab.",
+  "usage": {
+    "elapsed_ms": 2223.57,
+    "prompt_sha256": "de1ca45ec39abd106aa5a1d912ec009b6bc182d7de564789e186c72842759c3d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 826,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 214,
+    "load_duration_ns": 125331651
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3530.71,
+        "prompt_sha256": "0693c1828319bb6071ba2685a3fec8da66298c6baee83f3ad50d26e73376a08a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 603,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 234,
+        "load_duration_ns": 125811746
+      },
+      "validation_error": "evidence must be supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2223.57,
+        "prompt_sha256": "de1ca45ec39abd106aa5a1d912ec009b6bc182d7de564789e186c72842759c3d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 826,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 214,
+        "load_duration_ns": 125331651
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_cancel_116_1ab",
+    "meaning": "true means the Minister may cancel the visa due to incorrect information that was used in a visa decision",
+    "inputs": [
+      "incorrect_information_given",
+      "incorrect_information_used_in_decision",
+      "not_covered_by_subdivision_c"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "incorrect_information_given",
+          "value": true
+        },
+        {
+          "input": "incorrect_information_used_in_decision",
+          "value": true
+        },
+        {
+          "input": "not_covered_by_subdivision_c",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L8, L9, L10, L11",
+    "limitations": [
+      "the Minister's satisfaction is not modeled",
+      "the conditions in subsections (2) and (3) are not modeled",
+      "the reference to 'current visa' and 'previous visa' is not modeled",
+      "the administrative process is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "incorrect_information_given"
+      },
+      {
+        "var": "incorrect_information_used_in_decision"
+      },
+      {
+        "var": "not_covered_by_subdivision_c"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1764,
+    "end": 2591,
+    "sha256": "8f6806f56e7df3089901c079d0dbb8deadcfb180be7242080032c1b2b6280eb4"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

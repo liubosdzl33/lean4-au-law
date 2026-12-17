@@ -1,0 +1,685 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/migration_cancel/migration-cancel-116-1aa.json",
+      "candidate_sha256": "dc7b0961585dff1776c5ceb90005ece4370310e3581d0abee5f02232579998d1",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "reviewed_rule": "migration_cancel_identity_s116",
+      "reviewed_formula_sha256": "3149df2940864584ab295b79c690b2fb6a96033e682745a692693385f5804c03",
+      "assumptions": "Identity verified means the Minister is satisfied as to identity. This compares the ground only, before the statutory bars.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_cancel/migration-cancel-116-1ab.json",
+      "candidate_sha256": "50a9b93082c43b7dc32f4bcfc18d453eca61c69798b2632d713cb65d6ddf9e82",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "reviewed_rule": "migration_cancel_information_s116",
+      "reviewed_formula_sha256": "d559119b8c5c52164eee3cadeadcb39d133aa9147a5ad5945c25b8643ee819f9",
+      "assumptions": "Given includes the holder, recipient and ministerial satisfaction requirements. Used refers to a qualifying decision, including a previous visa decision.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_cancel/migration-cancel-116-1ac.json",
+      "candidate_sha256": "7d56f202cc502f50dbaf8f3dc5be584475fa3e0994663087ee91d0a9c3bc80a4",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "reviewed_rule": "migration_cancel_sponsorship_s116",
+      "reviewed_formula_sha256": "db9b878bccfeb5134f2ddcff0c410336f2402a6c8ef6362b1573c413009f8fb2",
+      "assumptions": "Each benefit action is by or for the holder in return for a sponsorship-related event. The event need not have occurred under 116(1AD).",
+      "assignments": 32,
+      "differences": 23,
+      "counterexamples": [
+        {
+          "assignment": {
+            "asked": false,
+            "received": false,
+            "offered": false,
+            "provided": true,
+            "occurred": false
+          },
+          "candidate_inputs": {
+            "benefit_asked_for": false,
+            "benefit_received": false,
+            "benefit_offered": false,
+            "benefit_provided": true,
+            "sponsorship_related_event_occurred": false
+          },
+          "reviewed_inputs": {
+            "benefitAskedOrReceivedForEvent": false,
+            "benefitOfferedOrProvidedForEvent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asked": false,
+            "received": false,
+            "offered": false,
+            "provided": true,
+            "occurred": true
+          },
+          "candidate_inputs": {
+            "benefit_asked_for": false,
+            "benefit_received": false,
+            "benefit_offered": false,
+            "benefit_provided": true,
+            "sponsorship_related_event_occurred": true
+          },
+          "reviewed_inputs": {
+            "benefitAskedOrReceivedForEvent": false,
+            "benefitOfferedOrProvidedForEvent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asked": false,
+            "received": false,
+            "offered": true,
+            "provided": false,
+            "occurred": false
+          },
+          "candidate_inputs": {
+            "benefit_asked_for": false,
+            "benefit_received": false,
+            "benefit_offered": true,
+            "benefit_provided": false,
+            "sponsorship_related_event_occurred": false
+          },
+          "reviewed_inputs": {
+            "benefitAskedOrReceivedForEvent": false,
+            "benefitOfferedOrProvidedForEvent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asked": false,
+            "received": false,
+            "offered": true,
+            "provided": false,
+            "occurred": true
+          },
+          "candidate_inputs": {
+            "benefit_asked_for": false,
+            "benefit_received": false,
+            "benefit_offered": true,
+            "benefit_provided": false,
+            "sponsorship_related_event_occurred": true
+          },
+          "reviewed_inputs": {
+            "benefitAskedOrReceivedForEvent": false,
+            "benefitOfferedOrProvidedForEvent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asked": false,
+            "received": false,
+            "offered": true,
+            "provided": true,
+            "occurred": false
+          },
+          "candidate_inputs": {
+            "benefit_asked_for": false,
+            "benefit_received": false,
+            "benefit_offered": true,
+            "benefit_provided": true,
+            "sponsorship_related_event_occurred": false
+          },
+          "reviewed_inputs": {
+            "benefitAskedOrReceivedForEvent": false,
+            "benefitOfferedOrProvidedForEvent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asked": false,
+            "received": true,
+            "offered": false,
+            "provided": false,
+            "occurred": false
+          },
+          "candidate_inputs": {
+            "benefit_asked_for": false,
+            "benefit_received": true,
+            "benefit_offered": false,
+            "benefit_provided": false,
+            "sponsorship_related_event_occurred": false
+          },
+          "reviewed_inputs": {
+            "benefitAskedOrReceivedForEvent": true,
+            "benefitOfferedOrProvidedForEvent": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asked": false,
+            "received": true,
+            "offered": false,
+            "provided": false,
+            "occurred": true
+          },
+          "candidate_inputs": {
+            "benefit_asked_for": false,
+            "benefit_received": true,
+            "benefit_offered": false,
+            "benefit_provided": false,
+            "sponsorship_related_event_occurred": true
+          },
+          "reviewed_inputs": {
+            "benefitAskedOrReceivedForEvent": true,
+            "benefitOfferedOrProvidedForEvent": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asked": false,
+            "received": true,
+            "offered": false,
+            "provided": true,
+            "occurred": false
+          },
+          "candidate_inputs": {
+            "benefit_asked_for": false,
+            "benefit_received": true,
+            "benefit_offered": false,
+            "benefit_provided": true,
+            "sponsorship_related_event_occurred": false
+          },
+          "reviewed_inputs": {
+            "benefitAskedOrReceivedForEvent": true,
+            "benefitOfferedOrProvidedForEvent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asked": false,
+            "received": true,
+            "offered": false,
+            "provided": true,
+            "occurred": true
+          },
+          "candidate_inputs": {
+            "benefit_asked_for": false,
+            "benefit_received": true,
+            "benefit_offered": false,
+            "benefit_provided": true,
+            "sponsorship_related_event_occurred": true
+          },
+          "reviewed_inputs": {
+            "benefitAskedOrReceivedForEvent": true,
+            "benefitOfferedOrProvidedForEvent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asked": false,
+            "received": true,
+            "offered": true,
+            "provided": false,
+            "occurred": false
+          },
+          "candidate_inputs": {
+            "benefit_asked_for": false,
+            "benefit_received": true,
+            "benefit_offered": true,
+            "benefit_provided": false,
+            "sponsorship_related_event_occurred": false
+          },
+          "reviewed_inputs": {
+            "benefitAskedOrReceivedForEvent": true,
+            "benefitOfferedOrProvidedForEvent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asked": false,
+            "received": true,
+            "offered": true,
+            "provided": false,
+            "occurred": true
+          },
+          "candidate_inputs": {
+            "benefit_asked_for": false,
+            "benefit_received": true,
+            "benefit_offered": true,
+            "benefit_provided": false,
+            "sponsorship_related_event_occurred": true
+          },
+          "reviewed_inputs": {
+            "benefitAskedOrReceivedForEvent": true,
+            "benefitOfferedOrProvidedForEvent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asked": false,
+            "received": true,
+            "offered": true,
+            "provided": true,
+            "occurred": false
+          },
+          "candidate_inputs": {
+            "benefit_asked_for": false,
+            "benefit_received": true,
+            "benefit_offered": true,
+            "benefit_provided": true,
+            "sponsorship_related_event_occurred": false
+          },
+          "reviewed_inputs": {
+            "benefitAskedOrReceivedForEvent": true,
+            "benefitOfferedOrProvidedForEvent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asked": true,
+            "received": false,
+            "offered": false,
+            "provided": false,
+            "occurred": false
+          },
+          "candidate_inputs": {
+            "benefit_asked_for": true,
+            "benefit_received": false,
+            "benefit_offered": false,
+            "benefit_provided": false,
+            "sponsorship_related_event_occurred": false
+          },
+          "reviewed_inputs": {
+            "benefitAskedOrReceivedForEvent": true,
+            "benefitOfferedOrProvidedForEvent": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asked": true,
+            "received": false,
+            "offered": false,
+            "provided": false,
+            "occurred": true
+          },
+          "candidate_inputs": {
+            "benefit_asked_for": true,
+            "benefit_received": false,
+            "benefit_offered": false,
+            "benefit_provided": false,
+            "sponsorship_related_event_occurred": true
+          },
+          "reviewed_inputs": {
+            "benefitAskedOrReceivedForEvent": true,
+            "benefitOfferedOrProvidedForEvent": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asked": true,
+            "received": false,
+            "offered": false,
+            "provided": true,
+            "occurred": false
+          },
+          "candidate_inputs": {
+            "benefit_asked_for": true,
+            "benefit_received": false,
+            "benefit_offered": false,
+            "benefit_provided": true,
+            "sponsorship_related_event_occurred": false
+          },
+          "reviewed_inputs": {
+            "benefitAskedOrReceivedForEvent": true,
+            "benefitOfferedOrProvidedForEvent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asked": true,
+            "received": false,
+            "offered": false,
+            "provided": true,
+            "occurred": true
+          },
+          "candidate_inputs": {
+            "benefit_asked_for": true,
+            "benefit_received": false,
+            "benefit_offered": false,
+            "benefit_provided": true,
+            "sponsorship_related_event_occurred": true
+          },
+          "reviewed_inputs": {
+            "benefitAskedOrReceivedForEvent": true,
+            "benefitOfferedOrProvidedForEvent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asked": true,
+            "received": false,
+            "offered": true,
+            "provided": false,
+            "occurred": false
+          },
+          "candidate_inputs": {
+            "benefit_asked_for": true,
+            "benefit_received": false,
+            "benefit_offered": true,
+            "benefit_provided": false,
+            "sponsorship_related_event_occurred": false
+          },
+          "reviewed_inputs": {
+            "benefitAskedOrReceivedForEvent": true,
+            "benefitOfferedOrProvidedForEvent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asked": true,
+            "received": false,
+            "offered": true,
+            "provided": false,
+            "occurred": true
+          },
+          "candidate_inputs": {
+            "benefit_asked_for": true,
+            "benefit_received": false,
+            "benefit_offered": true,
+            "benefit_provided": false,
+            "sponsorship_related_event_occurred": true
+          },
+          "reviewed_inputs": {
+            "benefitAskedOrReceivedForEvent": true,
+            "benefitOfferedOrProvidedForEvent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asked": true,
+            "received": false,
+            "offered": true,
+            "provided": true,
+            "occurred": false
+          },
+          "candidate_inputs": {
+            "benefit_asked_for": true,
+            "benefit_received": false,
+            "benefit_offered": true,
+            "benefit_provided": true,
+            "sponsorship_related_event_occurred": false
+          },
+          "reviewed_inputs": {
+            "benefitAskedOrReceivedForEvent": true,
+            "benefitOfferedOrProvidedForEvent": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "asked": true,
+            "received": true,
+            "offered": false,
+            "provided": false,
+            "occurred": false
+          },
+          "candidate_inputs": {
+            "benefit_asked_for": true,
+            "benefit_received": true,
+            "benefit_offered": false,
+            "benefit_provided": false,
+            "sponsorship_related_event_occurred": false
+          },
+          "reviewed_inputs": {
+            "benefitAskedOrReceivedForEvent": true,
+            "benefitOfferedOrProvidedForEvent": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/migration_cancel/migration-cancel-116-2.json",
+      "candidate_sha256": "eab4f7a58eed57de00b407b7a05fc99d97eb00aafc3686ebb35f4cb94b1204dd",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "reviewed_rule": "migration_cancel_prohibited_s116",
+      "reviewed_formula_sha256": "09cd6085a890f718216022320201e6fdd150f86c64d8f972d123e680a798fed9",
+      "assumptions": "The prescribed circumstances are specifically circumstances prohibiting cancellation.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_cancel/migration-cancel-116-3.json",
+      "candidate_sha256": "54e4ad17150e161be8b1cedc2283727a5a25b96eda4857036b3acb3db9ca6ad9",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "reviewed_rule": "migration_cancel_mandatory_s116",
+      "reviewed_formula_sha256": "93832bb8f9be7f6f016b8f64bb661be0f8995684d80b19082d76a517336b4d42",
+      "assumptions": "The Minister may already cancel under a listed power, and the prescribed circumstances require cancellation.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_cancel/migration-cancel-117-2.json",
+      "candidate_sha256": "d10e7b32c9c9d133414c5c7b32254382ed290fe34478dd865979c5cd408874a0",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:c45f0ce4e84c1e7fc72ade9c67c4b03e2040ce5aaf15070305bb893c717b4d76",
+      "reviewed_rule": "migration_cancel_location_bar_s117",
+      "reviewed_formula_sha256": "62329bb980227b1cba7fdbe032320615edbcf9e5c3e3889e0fb03e8c91d0ff43",
+      "assumptions": "The visa is permanent and the ordinary subsection 116(1) route is considered. Notice is independent of the section 117(2) bar.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "zone": false,
+            "cleared": false,
+            "notice": true
+          },
+          "candidate_inputs": {
+            "in_migration_zone": false,
+            "immigration_cleared_on_last_entry": false,
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "permanentVisa": true,
+            "inMigrationZone": false,
+            "clearedOnLastEntry": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "zone": false,
+            "cleared": true,
+            "notice": true
+          },
+          "candidate_inputs": {
+            "in_migration_zone": false,
+            "immigration_cleared_on_last_entry": true,
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "permanentVisa": true,
+            "inMigrationZone": false,
+            "clearedOnLastEntry": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "zone": true,
+            "cleared": false,
+            "notice": true
+          },
+          "candidate_inputs": {
+            "in_migration_zone": true,
+            "immigration_cleared_on_last_entry": false,
+            "notice_given": true
+          },
+          "reviewed_inputs": {
+            "permanentVisa": true,
+            "inMigrationZone": true,
+            "clearedOnLastEntry": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_cancel/migration-cancel-120-1.json",
+      "candidate_sha256": "9fe2f3b2b96c479fe7beae50a3fbebc20934b78747114d1b83ce81e4b208227d",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:f2112642e604604db13d1ff1dbcbe5b071e04aec276c0cd6a5ceeb6d7e33d2f3",
+      "reviewed_rule": "migration_cancel_relevant_info_s120",
+      "reviewed_formula_sha256": "770050622885fa5ad7c07d4b9cd708366f77ef13e547269712f0f537a970add9",
+      "assumptions": "Information is disclosable and the Minister considers it a reason or part of a reason. Notice given is independent of disclosure under section 119.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "specific": true,
+            "notGiven": true,
+            "notDisclosed": false,
+            "notice": false
+          },
+          "candidate_inputs": {
+            "information_specific": true,
+            "information_not_given": true,
+            "information_not_disclosed": false,
+            "notice_given": false
+          },
+          "reviewed_inputs": {
+            "disclosable": true,
+            "ministerConsidersReasonOrPart": true,
+            "specificToPerson": true,
+            "notGivenByHolder": true,
+            "notDisclosedUnder119": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_cancel/migration-cancel-120-2.json",
+      "candidate_sha256": "992a86dda437e3692226b1f3b8df1cf86ea2dcda82197370290530ec6b99532e",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:f2112642e604604db13d1ff1dbcbe5b071e04aec276c0cd6a5ceeb6d7e33d2f3",
+      "reviewed_rule": "migration_cancel_info_notice_s120",
+      "reviewed_formula_sha256": "aeba53e2f59aa5ef34c537b4452eab91437f9c8655cc898a6a7446aff46e8643",
+      "assumptions": "Notice means written notice and the prescribed delivery method is satisfied. Reason set out means the explanation of relevance.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/migration_cancel_retry/migration-cancel-121-2-retry.json",
+      "candidate_sha256": "db69ca7e4ddfb979b26b4d664220f8aa527e8c38614a2b6ac7fe7878c7e51ce2",
+      "source_key": "migration-act-1958",
+      "version_id": "C2026C00522",
+      "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+      "provision_key": "v3:183366a8882c6984287048f0c64df812f1e7621a13911fcec84eb0b51ae76568",
+      "reviewed_rule": "migration_cancel_response_period_s121",
+      "reviewed_formula_sha256": "c3eb245d009a507a356412d263a34ead231ea0fb75ace94d03dfc8dc43ce8df5",
+      "assumptions": "The invitation specifies a period and no extension or sections 125–126 exception applies. Prescribed period denotes compliance with an applicable prescribed period.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "prescribed": true,
+            "within": false,
+            "reasonable": true
+          },
+          "candidate_inputs": {
+            "period_specified": true,
+            "prescribed_period": false,
+            "reasonable_period": true
+          },
+          "reviewed_inputs": {
+            "prescribedPeriodExists": true,
+            "withinPrescribedPeriod": false,
+            "reasonablePeriod": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "d122d684e4707903a19d6eb3093901c2bfdbfbeb80b1463fcab77b164039537c"
+}

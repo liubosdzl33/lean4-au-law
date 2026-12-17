@@ -1,0 +1,120 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:30:02.045843+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "121",
+  "provision_key": "v3:183366a8882c6984287048f0c64df812f1e7621a13911fcec84eb0b51ae76568",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 121 Invitation to give comments etc.",
+  "extractor_version": 5,
+  "provision_sha256": "80292b58b3a527fb6723f9de56e267216b5a96185cb28d1eaf34095a6edbc971",
+  "focus": "2",
+  "focus_span": {
+    "start": 256,
+    "end": 503,
+    "sha256": "0f19209a6793f06f108ae87e1c6ed947b1f5230ba8deb2e30079f56740090e92"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Express the alternative period rules for a non-interview response under 121(2). A prescribed period takes precedence. Name the rule draft_migration_cancel_121_2_retry.",
+  "usage": {
+    "elapsed_ms": 2152.8,
+    "prompt_sha256": "7d9f48860ef8c07d7256e1d5d425295534c46f435c3f2ece6f42b40ff85eea3d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 388,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 205,
+    "load_duration_ns": 135679763
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2152.8,
+        "prompt_sha256": "7d9f48860ef8c07d7256e1d5d425295534c46f435c3f2ece6f42b40ff85eea3d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 388,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 205,
+        "load_duration_ns": 135679763
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_cancel_121_2_retry",
+    "meaning": "true means the response is given within a prescribed period or a reasonable period when no period is prescribed",
+    "inputs": [
+      "period_specified",
+      "prescribed_period",
+      "reasonable_period"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "period_specified",
+          "value": true
+        },
+        {
+          "input": "prescribed_period",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "period_specified",
+          "value": true
+        },
+        {
+          "input": "reasonable_period",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the application of subsection (4) which may override the period",
+      "does not model the definition of 'reasonable period'",
+      "does not model the conditions under which a response may be given after the period"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "period_specified"
+          },
+          {
+            "var": "prescribed_period"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "period_specified"
+          },
+          {
+            "var": "reasonable_period"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 256,
+    "end": 502,
+    "sha256": "93f6645ff7fc79a86de58a64498728d98cee4a0b857bd09da88110e7d7511db1"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

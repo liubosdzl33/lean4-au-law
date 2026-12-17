@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "06ac289eb7e57626328273ddc128bb6d61814cdf2d8be58cf7b6a4e9ed581a0a",
+  "scenarios_sha256": "5ea1b0c1f582b6181420360fad23684fab223bb937e08741ffa0f43569141519",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -13368,6 +13368,107 @@
           "source_key": "social-security-act-1991",
           "provision": "36",
           "sha256": "366e07ac2049cbfbb711548c6063ccfd78aed91d144b30bb9ed09fd0572e6cce"
+        }
+      ]
+    },
+    {
+      "id": "migration-116-mandatory-prohibited",
+      "interpretation": "A prescribed prohibition prevents the section 116 mandatory route from being available.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_cancel_mandatory_s116",
+          "source_key": "migration-act-1958",
+          "provision": "116",
+          "sha256": "c5814774126277c7959e8aeed547cfcff3da8ea8fb4c3d1a200ccc6b5131b6a9"
+        },
+        {
+          "id": "migration_cancel_prohibited_s116",
+          "source_key": "migration-act-1958",
+          "provision": "116",
+          "sha256": "8d714bf524ecfe8a1c9eedd3b0244e3995db79209169c6c2212ef24ac91ac2e5"
+        }
+      ]
+    },
+    {
+      "id": "migration-117-ordinary-location-bar",
+      "interpretation": "The ordinary section 116(1) route excludes permanent visas meeting the section 117(2) bar.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 7,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_cancel_location_bar_s117",
+          "source_key": "migration-act-1958",
+          "provision": "117",
+          "sha256": "bfdd82768813beb9a9b8347fb0d5150cbe374c0548a341b0c64f3d36d0c2af63"
+        }
+      ]
+    },
+    {
+      "id": "migration-119-subdivision-f",
+      "interpretation": "Section 119 notice is subject to Subdivision F.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_cancel_notice_required_s119",
+          "source_key": "migration-act-1958",
+          "provision": "119",
+          "sha256": "b842c67fb4516e7c164b6e437fb9b6ceef94b3cd041fedbf3e79b67f82f7717e"
+        }
+      ]
+    },
+    {
+      "id": "migration-120-class-information",
+      "interpretation": "Information only about a class fails the section 120 specificity requirement.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_cancel_relevant_info_s120",
+          "source_key": "migration-act-1958",
+          "provision": "120",
+          "sha256": "75d7d258a6085ddcd9130d9985afd65a9b0b22a43ab7e3880d9f28f3bd383e3b"
+        }
+      ]
+    },
+    {
+      "id": "migration-121-prescribed-preempts-reasonable",
+      "interpretation": "A reasonable period cannot replace an applicable prescribed response period.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "migration_cancel_response_period_s121",
+          "source_key": "migration-act-1958",
+          "provision": "121",
+          "sha256": "50f747ef5a32696f2e83674572084642ea13931a7f7fbe9a212cb6ef5b75dd2d"
         }
       ]
     }

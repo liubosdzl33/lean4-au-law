@@ -1,5 +1,7 @@
 # Australia-wide legislation campaign
 
+The [Migration cancellation increment](MIGRATION_CANCELLATION.md) adds 27 source-bound screens and five interaction checks.
+
 For additional machines, see [remote drafting workers](REMOTE_WORKERS.md).
 
 The [Social Security assessment increment](SOCIAL_ASSESSMENT.md) adds

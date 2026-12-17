@@ -1,0 +1,107 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:28:51.871142+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "117",
+  "provision_key": "v3:c45f0ce4e84c1e7fc72ade9c67c4b03e2040ce5aaf15070305bb893c717b4d76",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 117 When visa may be cancelled",
+  "extractor_version": 5,
+  "provision_sha256": "994c1aba08711d00335dbb9abc92cd0c3fe269aa48235fb6209ee7a6bf1c2ae6",
+  "focus": "2",
+  "focus_span": {
+    "start": 387,
+    "end": 568,
+    "sha256": "91aa063fe92b9a667fa81969d49a270afa5cb5e21f5025b1bb9cd7085e0d12f8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is cancellation of a permanent visa under subsection 116(1) barred? Name the rule draft_migration_cancel_117_2.",
+  "usage": {
+    "elapsed_ms": 1845.45,
+    "prompt_sha256": "43d3a33d93e7488f4513f87d7e0180e6d5dd2c5ed551d4e1a92eff05113b19a9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 378,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 162,
+    "load_duration_ns": 133956400
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1845.45,
+        "prompt_sha256": "43d3a33d93e7488f4513f87d7e0180e6d5dd2c5ed551d4e1a92eff05113b19a9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 378,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 162,
+        "load_duration_ns": 133956400
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_cancel_117_2",
+    "meaning": "true means cancellation of a permanent visa under subsection 116(1) is barred",
+    "inputs": [
+      "notice_given",
+      "in_migration_zone",
+      "immigration_cleared_on_last_entry"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "in_migration_zone",
+          "value": true
+        },
+        {
+          "input": "immigration_cleared_on_last_entry",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the presence of the visa holder in the migration zone and being immigration cleared on last entry are not sufficient on their own to bar cancellation, but must be combined with notice given"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "in_migration_zone"
+          },
+          {
+            "var": "immigration_cleared_on_last_entry"
+          }
+        ]
+      },
+      {
+        "var": "notice_given"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 387,
+    "end": 568,
+    "sha256": "91aa063fe92b9a667fa81969d49a270afa5cb5e21f5025b1bb9cd7085e0d12f8"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "migration-cancel-121-2-retry",
+      "source_key": "migration-act-1958",
+      "provision_key": "v3:183366a8882c6984287048f0c64df812f1e7621a13911fcec84eb0b51ae76568",
+      "focus": "2",
+      "task": "Express the alternative period rules for a non-interview response under 121(2). A prescribed period takes precedence. Name the rule draft_migration_cancel_121_2_retry."
+    }
+  ]
+}

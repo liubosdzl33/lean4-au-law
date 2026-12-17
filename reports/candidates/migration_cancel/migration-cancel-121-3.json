@@ -1,0 +1,123 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:29:25.134472+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "121",
+  "provision_key": "v3:183366a8882c6984287048f0c64df812f1e7621a13911fcec84eb0b51ae76568",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 121 Invitation to give comments etc.",
+  "extractor_version": 5,
+  "provision_sha256": "80292b58b3a527fb6723f9de56e267216b5a96185cb28d1eaf34095a6edbc971",
+  "focus": "3",
+  "focus_span": {
+    "start": 503,
+    "end": 882,
+    "sha256": "1d4d0880d0fa4dd3004dab9f061f2cc1b773dfa0c87d23dc9371d41c9be29d4d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What place and time requirements apply to an interview? Name the rule draft_migration_cancel_121_3.",
+  "usage": {
+    "elapsed_ms": 1931.17,
+    "prompt_sha256": "f8407a423bc6764804d59e338e75b2f59db5591cb975907d9ade88855ccb1252",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 413,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 177,
+    "load_duration_ns": 135166616
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1931.17,
+        "prompt_sha256": "f8407a423bc6764804d59e338e75b2f59db5591cb975907d9ade88855ccb1252",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 413,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 177,
+        "load_duration_ns": 135166616
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "rule_draft_migration_cancel_121_3",
+    "meaning": "the interview place and time requirements apply",
+    "inputs": [
+      "place_specified",
+      "time_specified"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "place_specified",
+          "value": true
+        },
+        {
+          "input": "time_specified",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "place_specified",
+          "value": false
+        },
+        {
+          "input": "time_specified",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "reasonableness of place not modeled",
+      "reasonableness of time not modeled",
+      "prescribed place and period not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "place_specified"
+          },
+          {
+            "var": "time_specified"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "not": {
+              "var": "place_specified"
+            }
+          },
+          {
+            "not": {
+              "var": "time_specified"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 503,
+    "end": 881,
+    "sha256": "72abe3347eff7d831d7e11751e4c6b81b8019750d077294433ce9ed45060606e"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 2,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

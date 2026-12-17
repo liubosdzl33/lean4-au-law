@@ -1,0 +1,64 @@
+{
+  "updated_at_utc": "2026-12-17T06:29:25.149053+00:00",
+  "jobs_sha256": "0863cf4f47e9d9d5c14f69d9564e818e9509dff73cb2817ff803ddfeadba631f",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "migration-cancel-116-1aa",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "dc7b0961585dff1776c5ceb90005ece4370310e3581d0abee5f02232579998d1"
+    },
+    {
+      "name": "migration-cancel-116-1ab",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "50a9b93082c43b7dc32f4bcfc18d453eca61c69798b2632d713cb65d6ddf9e82"
+    },
+    {
+      "name": "migration-cancel-116-1ac",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7d56f202cc502f50dbaf8f3dc5be584475fa3e0994663087ee91d0a9c3bc80a4"
+    },
+    {
+      "name": "migration-cancel-116-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "eab4f7a58eed57de00b407b7a05fc99d97eb00aafc3686ebb35f4cb94b1204dd"
+    },
+    {
+      "name": "migration-cancel-116-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "54e4ad17150e161be8b1cedc2283727a5a25b96eda4857036b3acb3db9ca6ad9"
+    },
+    {
+      "name": "migration-cancel-117-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d10e7b32c9c9d133414c5c7b32254382ed290fe34478dd865979c5cd408874a0"
+    },
+    {
+      "name": "migration-cancel-119-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "446096c6609aebc42813152587353fcbdbb69a07340bd467284d94fc99eb6483"
+    },
+    {
+      "name": "migration-cancel-120-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9fe2f3b2b96c479fe7beae50a3fbebc20934b78747114d1b83ce81e4b208227d"
+    },
+    {
+      "name": "migration-cancel-120-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "992a86dda437e3692226b1f3b8df1cf86ea2dcda82197370290530ec6b99532e"
+    },
+    {
+      "name": "migration-cancel-121-2",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 404, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 371, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: input does not affect the predicate: period_specified\n",
+      "failure_report": "reports/candidates/migration_cancel/migration-cancel-121-2.migration_cancel_checkpoint.0863cf4f47e9.failure.json",
+      "failure_report_sha256": "34721a82e35fff1d651f6e630283d960b580763ffda2d336c9f96e220d3f71e8"
+    },
+    {
+      "name": "migration-cancel-121-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "bd50caf20b7e63b9832ad98c4281ba7a0569fab5b2a0245ec1e6d9b81d90964e"
+    }
+  ]
+}

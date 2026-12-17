@@ -1,0 +1,289 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/migration_cancel/migration-cancel-116-1aa.json",
+      "reviewed_rule": "migration_cancel_identity_s116",
+      "variables": [
+        "satisfied"
+      ],
+      "candidate_bindings": {
+        "identity_verified": {
+          "var": "satisfied"
+        }
+      },
+      "reviewed_bindings": {
+        "identityNotSatisfactory": {
+          "not": {
+            "var": "satisfied"
+          }
+        }
+      },
+      "assumptions": "Identity verified means the Minister is satisfied as to identity. This compares the ground only, before the statutory bars."
+    },
+    {
+      "candidate": "reports/candidates/migration_cancel/migration-cancel-116-1ab.json",
+      "reviewed_rule": "migration_cancel_information_s116",
+      "variables": [
+        "given",
+        "used",
+        "outside"
+      ],
+      "candidate_bindings": {
+        "incorrect_information_given": {
+          "var": "given"
+        },
+        "incorrect_information_used_in_decision": {
+          "var": "used"
+        },
+        "not_covered_by_subdivision_c": {
+          "var": "outside"
+        }
+      },
+      "reviewed_bindings": {
+        "incorrectInformationToSpecifiedRecipient": {
+          "var": "given"
+        },
+        "takenIntoAccountForQualifyingDecision": {
+          "var": "used"
+        },
+        "notCoveredBySubdivisionC": {
+          "var": "outside"
+        }
+      },
+      "assumptions": "Given includes the holder, recipient and ministerial satisfaction requirements. Used refers to a qualifying decision, including a previous visa decision."
+    },
+    {
+      "candidate": "reports/candidates/migration_cancel/migration-cancel-116-1ac.json",
+      "reviewed_rule": "migration_cancel_sponsorship_s116",
+      "variables": [
+        "asked",
+        "received",
+        "offered",
+        "provided",
+        "occurred"
+      ],
+      "candidate_bindings": {
+        "benefit_asked_for": {
+          "var": "asked"
+        },
+        "benefit_received": {
+          "var": "received"
+        },
+        "benefit_offered": {
+          "var": "offered"
+        },
+        "benefit_provided": {
+          "var": "provided"
+        },
+        "sponsorship_related_event_occurred": {
+          "var": "occurred"
+        }
+      },
+      "reviewed_bindings": {
+        "benefitAskedOrReceivedForEvent": {
+          "or": [
+            {
+              "var": "asked"
+            },
+            {
+              "var": "received"
+            }
+          ]
+        },
+        "benefitOfferedOrProvidedForEvent": {
+          "or": [
+            {
+              "var": "offered"
+            },
+            {
+              "var": "provided"
+            }
+          ]
+        }
+      },
+      "assumptions": "Each benefit action is by or for the holder in return for a sponsorship-related event. The event need not have occurred under 116(1AD)."
+    },
+    {
+      "candidate": "reports/candidates/migration_cancel/migration-cancel-116-2.json",
+      "reviewed_rule": "migration_cancel_prohibited_s116",
+      "variables": [
+        "prescribed"
+      ],
+      "candidate_bindings": {
+        "prescribed_circumstances_exist": {
+          "var": "prescribed"
+        }
+      },
+      "reviewed_bindings": {
+        "prescribedNoCancellationCircumstances": {
+          "var": "prescribed"
+        }
+      },
+      "assumptions": "The prescribed circumstances are specifically circumstances prohibiting cancellation."
+    },
+    {
+      "candidate": "reports/candidates/migration_cancel/migration-cancel-116-3.json",
+      "reviewed_rule": "migration_cancel_mandatory_s116",
+      "variables": [
+        "prescribed"
+      ],
+      "candidate_bindings": {
+        "prescribed_circumstances_exist": {
+          "var": "prescribed"
+        }
+      },
+      "reviewed_bindings": {
+        "mayCancelUnderListedPower": true,
+        "prescribedMandatoryCircumstances": {
+          "var": "prescribed"
+        }
+      },
+      "assumptions": "The Minister may already cancel under a listed power, and the prescribed circumstances require cancellation."
+    },
+    {
+      "candidate": "reports/candidates/migration_cancel/migration-cancel-117-2.json",
+      "reviewed_rule": "migration_cancel_location_bar_s117",
+      "variables": [
+        "zone",
+        "cleared",
+        "notice"
+      ],
+      "candidate_bindings": {
+        "in_migration_zone": {
+          "var": "zone"
+        },
+        "immigration_cleared_on_last_entry": {
+          "var": "cleared"
+        },
+        "notice_given": {
+          "var": "notice"
+        }
+      },
+      "reviewed_bindings": {
+        "permanentVisa": true,
+        "inMigrationZone": {
+          "var": "zone"
+        },
+        "clearedOnLastEntry": {
+          "var": "cleared"
+        }
+      },
+      "assumptions": "The visa is permanent and the ordinary subsection 116(1) route is considered. Notice is independent of the section 117(2) bar."
+    },
+    {
+      "candidate": "reports/candidates/migration_cancel/migration-cancel-120-1.json",
+      "reviewed_rule": "migration_cancel_relevant_info_s120",
+      "variables": [
+        "specific",
+        "notGiven",
+        "notDisclosed",
+        "notice"
+      ],
+      "candidate_bindings": {
+        "information_specific": {
+          "var": "specific"
+        },
+        "information_not_given": {
+          "var": "notGiven"
+        },
+        "information_not_disclosed": {
+          "var": "notDisclosed"
+        },
+        "notice_given": {
+          "var": "notice"
+        }
+      },
+      "reviewed_bindings": {
+        "disclosable": true,
+        "ministerConsidersReasonOrPart": true,
+        "specificToPerson": {
+          "var": "specific"
+        },
+        "notGivenByHolder": {
+          "var": "notGiven"
+        },
+        "notDisclosedUnder119": {
+          "var": "notDisclosed"
+        }
+      },
+      "assumptions": "Information is disclosable and the Minister considers it a reason or part of a reason. Notice given is independent of disclosure under section 119."
+    },
+    {
+      "candidate": "reports/candidates/migration_cancel/migration-cancel-120-2.json",
+      "reviewed_rule": "migration_cancel_info_notice_s120",
+      "variables": [
+        "notice",
+        "particulars",
+        "relevance",
+        "invite"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "particulars_given": {
+          "var": "particulars"
+        },
+        "reason_set_out": {
+          "var": "relevance"
+        },
+        "comment_invited": {
+          "var": "invite"
+        }
+      },
+      "reviewed_bindings": {
+        "writtenNotice": {
+          "var": "notice"
+        },
+        "particularsGiven": {
+          "var": "particulars"
+        },
+        "relevanceExplained": {
+          "var": "relevance"
+        },
+        "invitedComment": {
+          "var": "invite"
+        },
+        "prescribedMethod": true
+      },
+      "assumptions": "Notice means written notice and the prescribed delivery method is satisfied. Reason set out means the explanation of relevance."
+    },
+    {
+      "candidate": "reports/candidates/migration_cancel_retry/migration-cancel-121-2-retry.json",
+      "reviewed_rule": "migration_cancel_response_period_s121",
+      "variables": [
+        "prescribed",
+        "within",
+        "reasonable"
+      ],
+      "candidate_bindings": {
+        "period_specified": true,
+        "prescribed_period": {
+          "and": [
+            {
+              "var": "prescribed"
+            },
+            {
+              "var": "within"
+            }
+          ]
+        },
+        "reasonable_period": {
+          "var": "reasonable"
+        }
+      },
+      "reviewed_bindings": {
+        "prescribedPeriodExists": {
+          "var": "prescribed"
+        },
+        "withinPrescribedPeriod": {
+          "var": "within"
+        },
+        "reasonablePeriod": {
+          "var": "reasonable"
+        }
+      },
+      "assumptions": "The invitation specifies a period and no extension or sections 125\u2013126 exception applies. Prescribed period denotes compliance with an applicable prescribed period."
+    }
+  ]
+}

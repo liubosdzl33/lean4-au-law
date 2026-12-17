@@ -1,0 +1,137 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:29:04.809020+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "120",
+  "provision_key": "v3:f2112642e604604db13d1ff1dbcbe5b071e04aec276c0cd6a5ceeb6d7e33d2f3",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 120 Certain information must be given to visa holder",
+  "extractor_version": 5,
+  "provision_sha256": "460a9f5f62d986ffe820142cc25f2048e720a8ac06dfe4cf6f2253f10fc6d18b",
+  "focus": "1",
+  "focus_span": {
+    "start": 53,
+    "end": 523,
+    "sha256": "e27faaac20dab3043364480fbb966b53533e407a6ef88006d62ec02d5616a185"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What makes information relevant under section 120? Name the rule draft_migration_cancel_120_1.",
+  "usage": {
+    "elapsed_ms": 2939.5,
+    "prompt_sha256": "749ec8bbeb175f27dd4375b056da5d606125b863ac59816649eadcf3a396fb03",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 450,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 243,
+    "load_duration_ns": 138575115
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2939.5,
+        "prompt_sha256": "749ec8bbeb175f27dd4375b056da5d606125b863ac59816649eadcf3a396fb03",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 450,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 243,
+        "load_duration_ns": 138575115
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_cancel_120_1",
+    "meaning": "information is relevant if the Minister considers it would be the reason, or a part of the reason, for cancelling a visa",
+    "inputs": [
+      "notice_given",
+      "information_specific",
+      "information_not_given",
+      "information_not_disclosed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "information_specific",
+          "value": true
+        },
+        {
+          "input": "information_not_given",
+          "value": true
+        },
+        {
+          "input": "information_not_disclosed",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": false
+        },
+        {
+          "input": "information_specific",
+          "value": true
+        },
+        {
+          "input": "information_not_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "does not model the Minister's discretion",
+      "does not model the definition of non-disclosable information",
+      "does not model the relationship between information and visa cancellation"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "information_specific"
+          },
+          {
+            "var": "information_not_given"
+          },
+          {
+            "var": "information_not_disclosed"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "not": {
+              "var": "notice_given"
+            }
+          },
+          {
+            "var": "information_specific"
+          },
+          {
+            "var": "information_not_given"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 53,
+    "end": 522,
+    "sha256": "a89ee8ef7d71e8e4d336c8afb5850c151c51bc52acbc98f1560a1484d9605cc4"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

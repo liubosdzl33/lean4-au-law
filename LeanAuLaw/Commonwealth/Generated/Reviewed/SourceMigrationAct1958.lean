@@ -4481,6 +4481,531 @@ theorem migration_disclosure_immunity_s501l_depends_on_informationGivenToMiniste
 theorem migration_disclosure_immunity_s501l_rejecting_assignment :
     migration_disclosure_immunity_s501l false = false := rfl
 
+/- Reviewed on 2026-12-17. Paragraph (1)(a) requires ministerial satisfaction of the grant basis and its subsequent cessation.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896. -/
+def migration_cancel_changed_s116 (grantBasedOnFactNoLongerExists : Bool) : Bool :=
+  grantBasedOnFactNoLongerExists
+theorem migration_cancel_changed_s116_satisfying_assignment :
+    migration_cancel_changed_s116 true = true := rfl
+theorem migration_cancel_changed_s116_depends_on_grantBasedOnFactNoLongerExists :
+    (migration_cancel_changed_s116 false = false) ∧
+      migration_cancel_changed_s116 true = true := by constructor <;> rfl
+theorem migration_cancel_changed_s116_rejecting_assignment :
+    migration_cancel_changed_s116 false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (1)(aa) addresses a grant basis that did not exist.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896. -/
+def migration_cancel_absent_s116 (grantBasedOnFactThatDidNotExist : Bool) : Bool :=
+  grantBasedOnFactThatDidNotExist
+theorem migration_cancel_absent_s116_satisfying_assignment :
+    migration_cancel_absent_s116 true = true := rfl
+theorem migration_cancel_absent_s116_depends_on_grantBasedOnFactThatDidNotExist :
+    (migration_cancel_absent_s116 false = false) ∧
+      migration_cancel_absent_s116 true = true := by constructor <;> rfl
+theorem migration_cancel_absent_s116_rejecting_assignment :
+    migration_cancel_absent_s116 false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (1)(b) concerns the holder’s noncompliance.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896. -/
+def migration_cancel_condition_s116 (holderBreachedVisaCondition : Bool) : Bool :=
+  holderBreachedVisaCondition
+theorem migration_cancel_condition_s116_satisfying_assignment :
+    migration_cancel_condition_s116 true = true := rfl
+theorem migration_cancel_condition_s116_depends_on_holderBreachedVisaCondition :
+    (migration_cancel_condition_s116 false = false) ∧
+      migration_cancel_condition_s116 true = true := by constructor <;> rfl
+theorem migration_cancel_condition_s116_rejecting_assignment :
+    migration_cancel_condition_s116 false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (1)(c) concerns another person required to comply.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896. -/
+def migration_cancel_other_condition_s116 (otherRequiredPersonBreachedCondition : Bool) : Bool :=
+  otherRequiredPersonBreachedCondition
+theorem migration_cancel_other_condition_s116_satisfying_assignment :
+    migration_cancel_other_condition_s116 true = true := rfl
+theorem migration_cancel_other_condition_s116_depends_on_otherRequiredPersonBreachedCondition :
+    (migration_cancel_other_condition_s116 false = false) ∧
+      migration_cancel_other_condition_s116 true = true := by constructor <;> rfl
+theorem migration_cancel_other_condition_s116_rejecting_assignment :
+    migration_cancel_other_condition_s116 false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (1)(d) applies when the holder has not entered or has not been immigration cleared, and the counterfactual cancellation ground holds. The input includes both conditions.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896. -/
+def migration_cancel_clearance_s116 (wouldBeLiableUnderSubdivisionCIfEnteredAndCleared : Bool) : Bool :=
+  wouldBeLiableUnderSubdivisionCIfEnteredAndCleared
+theorem migration_cancel_clearance_s116_satisfying_assignment :
+    migration_cancel_clearance_s116 true = true := rfl
+theorem migration_cancel_clearance_s116_depends_on_wouldBeLiableUnderSubdivisionCIfEnteredAndCleared :
+    (migration_cancel_clearance_s116 false = false) ∧
+      migration_cancel_clearance_s116 true = true := by constructor <;> rfl
+theorem migration_cancel_clearance_s116_rejecting_assignment :
+    migration_cancel_clearance_s116 false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (1)(e) includes actual or possible community health, safety or good-order risk and individual health or safety risk.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896. -/
+def migration_cancel_risk_s116 (presenceActualOrPossibleSpecifiedRisk : Bool) : Bool :=
+  presenceActualOrPossibleSpecifiedRisk
+theorem migration_cancel_risk_s116_satisfying_assignment :
+    migration_cancel_risk_s116 true = true := rfl
+theorem migration_cancel_risk_s116_depends_on_presenceActualOrPossibleSpecifiedRisk :
+    (migration_cancel_risk_s116 false = false) ∧
+      migration_cancel_risk_s116 true = true := by constructor <;> rfl
+theorem migration_cancel_risk_s116_rejecting_assignment :
+    migration_cancel_risk_s116 false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (1)(f) requires that the visa should not have been granted because the application or grant contravened Commonwealth law.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896. -/
+def migration_cancel_unlawful_grant_s116 (applicationOrGrantContravenedCommonwealthLaw : Bool) : Bool :=
+  applicationOrGrantContravenedCommonwealthLaw
+theorem migration_cancel_unlawful_grant_s116_satisfying_assignment :
+    migration_cancel_unlawful_grant_s116 true = true := rfl
+theorem migration_cancel_unlawful_grant_s116_depends_on_applicationOrGrantContravenedCommonwealthLaw :
+    (migration_cancel_unlawful_grant_s116 false = false) ∧
+      migration_cancel_unlawful_grant_s116 true = true := by constructor <;> rfl
+theorem migration_cancel_unlawful_grant_s116_rejecting_assignment :
+    migration_cancel_unlawful_grant_s116 false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (1)(fa) covers lack of genuine student status or actual or likely conduct in Australia not contemplated by the visa, including omissions.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896. -/
+def migration_cancel_student_s116 (studentVisa notOrLikelyGenuineStudent uncontemplatedConductActualOrLikely : Bool) : Bool :=
+  (studentVisa && (notOrLikelyGenuineStudent || uncontemplatedConductActualOrLikely))
+theorem migration_cancel_student_s116_satisfying_assignment :
+    migration_cancel_student_s116 true false true = true := rfl
+theorem migration_cancel_student_s116_depends_on_studentVisa :
+    (migration_cancel_student_s116 false false true = false) ∧
+      migration_cancel_student_s116 true false true = true := by constructor <;> rfl
+theorem migration_cancel_student_s116_depends_on_notOrLikelyGenuineStudent :
+    (migration_cancel_student_s116 true false false = false) ∧
+      migration_cancel_student_s116 true true false = true := by constructor <;> rfl
+theorem migration_cancel_student_s116_depends_on_uncontemplatedConductActualOrLikely :
+    (migration_cancel_student_s116 true false false = false) ∧
+      migration_cancel_student_s116 true false true = true := by constructor <;> rfl
+theorem migration_cancel_student_s116_rejecting_assignment :
+    migration_cancel_student_s116 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Paragraph (1)(g) requires an applicable prescribed ground.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896. -/
+def migration_cancel_prescribed_s116 (prescribedGroundApplies : Bool) : Bool :=
+  prescribedGroundApplies
+theorem migration_cancel_prescribed_s116_satisfying_assignment :
+    migration_cancel_prescribed_s116 true = true := rfl
+theorem migration_cancel_prescribed_s116_depends_on_prescribedGroundApplies :
+    (migration_cancel_prescribed_s116 false = false) ∧
+      migration_cancel_prescribed_s116 true = true := by constructor <;> rfl
+theorem migration_cancel_prescribed_s116_rejecting_assignment :
+    migration_cancel_prescribed_s116 false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1AA) requires the Minister not to be satisfied as to the holder’s identity.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1AA).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896. -/
+def migration_cancel_identity_s116 (identityNotSatisfactory : Bool) : Bool :=
+  identityNotSatisfactory
+theorem migration_cancel_identity_s116_satisfying_assignment :
+    migration_cancel_identity_s116 true = true := rfl
+theorem migration_cancel_identity_s116_depends_on_identityNotSatisfactory :
+    (migration_cancel_identity_s116 false = false) ∧
+      migration_cancel_identity_s116 true = true := by constructor <;> rfl
+theorem migration_cancel_identity_s116_rejecting_assignment :
+    migration_cancel_identity_s116 false = false := rfl
+
+/- Reviewed on 2026-12-17. Incorrect information given by or for the holder to a specified recipient must have been taken into account for a valid-application enabling or visa grant decision and be outside Subdivision C. The decision may concern a previous visa.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1AB).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896. -/
+def migration_cancel_information_s116 (incorrectInformationToSpecifiedRecipient takenIntoAccountForQualifyingDecision notCoveredBySubdivisionC : Bool) : Bool :=
+  (incorrectInformationToSpecifiedRecipient && takenIntoAccountForQualifyingDecision && notCoveredBySubdivisionC)
+theorem migration_cancel_information_s116_satisfying_assignment :
+    migration_cancel_information_s116 true true true = true := rfl
+theorem migration_cancel_information_s116_depends_on_incorrectInformationToSpecifiedRecipient :
+    (migration_cancel_information_s116 false true true = false) ∧
+      migration_cancel_information_s116 true true true = true := by constructor <;> rfl
+theorem migration_cancel_information_s116_depends_on_takenIntoAccountForQualifyingDecision :
+    (migration_cancel_information_s116 true false true = false) ∧
+      migration_cancel_information_s116 true true true = true := by constructor <;> rfl
+theorem migration_cancel_information_s116_depends_on_notCoveredBySubdivisionC :
+    (migration_cancel_information_s116 true true false = false) ∧
+      migration_cancel_information_s116 true true true = true := by constructor <;> rfl
+theorem migration_cancel_information_s116_rejecting_assignment :
+    migration_cancel_information_s116 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A benefit sought, received, offered or provided by or on behalf of the holder in return for a sponsorship-related event may ground cancellation. Subsection (1AD) removes temporal and event-occurrence restrictions.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1AC).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896. -/
+def migration_cancel_sponsorship_s116 (benefitAskedOrReceivedForEvent benefitOfferedOrProvidedForEvent : Bool) : Bool :=
+  (benefitAskedOrReceivedForEvent || benefitOfferedOrProvidedForEvent)
+theorem migration_cancel_sponsorship_s116_satisfying_assignment :
+    migration_cancel_sponsorship_s116 false true = true := rfl
+theorem migration_cancel_sponsorship_s116_depends_on_benefitAskedOrReceivedForEvent :
+    (migration_cancel_sponsorship_s116 false false = false) ∧
+      migration_cancel_sponsorship_s116 true false = true := by constructor <;> rfl
+theorem migration_cancel_sponsorship_s116_depends_on_benefitOfferedOrProvidedForEvent :
+    (migration_cancel_sponsorship_s116 false false = false) ∧
+      migration_cancel_sponsorship_s116 false true = true := by constructor <;> rfl
+theorem migration_cancel_sponsorship_s116_rejecting_assignment :
+    migration_cancel_sponsorship_s116 false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) prohibits cancellation under the listed powers where prescribed non-cancellation circumstances exist.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896. -/
+def migration_cancel_prohibited_s116 (prescribedNoCancellationCircumstances : Bool) : Bool :=
+  prescribedNoCancellationCircumstances
+theorem migration_cancel_prohibited_s116_satisfying_assignment :
+    migration_cancel_prohibited_s116 true = true := rfl
+theorem migration_cancel_prohibited_s116_depends_on_prescribedNoCancellationCircumstances :
+    (migration_cancel_prohibited_s116 false = false) ∧
+      migration_cancel_prohibited_s116 true = true := by constructor <;> rfl
+theorem migration_cancel_prohibited_s116_rejecting_assignment :
+    migration_cancel_prohibited_s116 false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (3) requires cancellation where the Minister may cancel and prescribed mandatory circumstances exist. Subsection (2) remains applicable.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896. -/
+def migration_cancel_mandatory_s116 (mayCancelUnderListedPower prescribedMandatoryCircumstances : Bool) : Bool :=
+  (mayCancelUnderListedPower && prescribedMandatoryCircumstances)
+theorem migration_cancel_mandatory_s116_satisfying_assignment :
+    migration_cancel_mandatory_s116 true true = true := rfl
+theorem migration_cancel_mandatory_s116_depends_on_mayCancelUnderListedPower :
+    (migration_cancel_mandatory_s116 false true = false) ∧
+      migration_cancel_mandatory_s116 true true = true := by constructor <;> rfl
+theorem migration_cancel_mandatory_s116_depends_on_prescribedMandatoryCircumstances :
+    (migration_cancel_mandatory_s116 true false = false) ∧
+      migration_cancel_mandatory_s116 true true = true := by constructor <;> rfl
+theorem migration_cancel_mandatory_s116_rejecting_assignment :
+    migration_cancel_mandatory_s116 false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (1) lists the locations or stages for cancellation under the four section 116 powers, subject to subsection (2).
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 117 When visa may be cancelled / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 994c1aba08711d00335dbb9abc92cd0c3fe269aa48235fb6209ee7a6bf1c2ae6. -/
+def migration_cancel_location_s117 (beforeEntry inImmigrationClearance leavingAustralia inMigrationZone : Bool) : Bool :=
+  (beforeEntry || inImmigrationClearance || leavingAustralia || inMigrationZone)
+theorem migration_cancel_location_s117_satisfying_assignment :
+    migration_cancel_location_s117 false false false true = true := rfl
+theorem migration_cancel_location_s117_depends_on_beforeEntry :
+    (migration_cancel_location_s117 false false false false = false) ∧
+      migration_cancel_location_s117 true false false false = true := by constructor <;> rfl
+theorem migration_cancel_location_s117_depends_on_inImmigrationClearance :
+    (migration_cancel_location_s117 false false false false = false) ∧
+      migration_cancel_location_s117 false true false false = true := by constructor <;> rfl
+theorem migration_cancel_location_s117_depends_on_leavingAustralia :
+    (migration_cancel_location_s117 false false false false = false) ∧
+      migration_cancel_location_s117 false false true false = true := by constructor <;> rfl
+theorem migration_cancel_location_s117_depends_on_inMigrationZone :
+    (migration_cancel_location_s117 false false false false = false) ∧
+      migration_cancel_location_s117 false false false true = true := by constructor <;> rfl
+theorem migration_cancel_location_s117_rejecting_assignment :
+    migration_cancel_location_s117 false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsection (2) bars cancellation under subsection 116(1) for a permanent visa when both location and last-entry clearance conditions hold.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 117 When visa may be cancelled / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 994c1aba08711d00335dbb9abc92cd0c3fe269aa48235fb6209ee7a6bf1c2ae6. -/
+def migration_cancel_location_bar_s117 (permanentVisa inMigrationZone clearedOnLastEntry : Bool) : Bool :=
+  (permanentVisa && inMigrationZone && clearedOnLastEntry)
+theorem migration_cancel_location_bar_s117_satisfying_assignment :
+    migration_cancel_location_bar_s117 true true true = true := rfl
+theorem migration_cancel_location_bar_s117_depends_on_permanentVisa :
+    (migration_cancel_location_bar_s117 false true true = false) ∧
+      migration_cancel_location_bar_s117 true true true = true := by constructor <;> rfl
+theorem migration_cancel_location_bar_s117_depends_on_inMigrationZone :
+    (migration_cancel_location_bar_s117 true false true = false) ∧
+      migration_cancel_location_bar_s117 true true true = true := by constructor <;> rfl
+theorem migration_cancel_location_bar_s117_depends_on_clearedOnLastEntry :
+    (migration_cancel_location_bar_s117 true true false = false) ∧
+      migration_cancel_location_bar_s117 true true true = true := by constructor <;> rfl
+theorem migration_cancel_location_bar_s117_rejecting_assignment :
+    migration_cancel_location_bar_s117 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subject to Subdivision F, considering section 116 cancellation triggers written notice to the holder, whether inside or outside Australia.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 119 Notice of proposed cancellation / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: c7da1273da27e94fe87252d5f70f5eaa0002f7525ee9fd0e80b2771a14148ea5. -/
+def migration_cancel_notice_required_s119 (consideringSection116 subdivisionFApplies : Bool) : Bool :=
+  (consideringSection116 && (!subdivisionFApplies))
+theorem migration_cancel_notice_required_s119_satisfying_assignment :
+    migration_cancel_notice_required_s119 true false = true := rfl
+theorem migration_cancel_notice_required_s119_depends_on_consideringSection116 :
+    (migration_cancel_notice_required_s119 false false = false) ∧
+      migration_cancel_notice_required_s119 true false = true := by constructor <;> rfl
+theorem migration_cancel_notice_required_s119_depends_on_subdivisionFApplies :
+    (migration_cancel_notice_required_s119 true false = true) ∧
+      migration_cancel_notice_required_s119 true true = false := by constructor <;> rfl
+theorem migration_cancel_notice_required_s119_rejecting_assignment :
+    migration_cancel_notice_required_s119 false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsections (1) and (2) require written notice, particulars excluding non-disclosable information, an invitation to show grounds absent or a reason against cancellation within a specified time, and prescribed delivery.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 119 Notice of proposed cancellation / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: c7da1273da27e94fe87252d5f70f5eaa0002f7525ee9fd0e80b2771a14148ea5. -/
+def migration_cancel_notice_content_s119 (writtenNotice apparentGroundsNotified groundsParticularised disclosableInformationParticularised invitedToDisputeOrShowReason specifiedResponseTime prescribedMethod : Bool) : Bool :=
+  (writtenNotice && apparentGroundsNotified && groundsParticularised && disclosableInformationParticularised && invitedToDisputeOrShowReason && specifiedResponseTime && prescribedMethod)
+theorem migration_cancel_notice_content_s119_satisfying_assignment :
+    migration_cancel_notice_content_s119 true true true true true true true = true := rfl
+theorem migration_cancel_notice_content_s119_depends_on_writtenNotice :
+    (migration_cancel_notice_content_s119 false true true true true true true = false) ∧
+      migration_cancel_notice_content_s119 true true true true true true true = true := by constructor <;> rfl
+theorem migration_cancel_notice_content_s119_depends_on_apparentGroundsNotified :
+    (migration_cancel_notice_content_s119 true false true true true true true = false) ∧
+      migration_cancel_notice_content_s119 true true true true true true true = true := by constructor <;> rfl
+theorem migration_cancel_notice_content_s119_depends_on_groundsParticularised :
+    (migration_cancel_notice_content_s119 true true false true true true true = false) ∧
+      migration_cancel_notice_content_s119 true true true true true true true = true := by constructor <;> rfl
+theorem migration_cancel_notice_content_s119_depends_on_disclosableInformationParticularised :
+    (migration_cancel_notice_content_s119 true true true false true true true = false) ∧
+      migration_cancel_notice_content_s119 true true true true true true true = true := by constructor <;> rfl
+theorem migration_cancel_notice_content_s119_depends_on_invitedToDisputeOrShowReason :
+    (migration_cancel_notice_content_s119 true true true true false true true = false) ∧
+      migration_cancel_notice_content_s119 true true true true true true true = true := by constructor <;> rfl
+theorem migration_cancel_notice_content_s119_depends_on_specifiedResponseTime :
+    (migration_cancel_notice_content_s119 true true true true true false true = false) ∧
+      migration_cancel_notice_content_s119 true true true true true true true = true := by constructor <;> rfl
+theorem migration_cancel_notice_content_s119_depends_on_prescribedMethod :
+    (migration_cancel_notice_content_s119 true true true true true true false = false) ∧
+      migration_cancel_notice_content_s119 true true true true true true true = true := by constructor <;> rfl
+theorem migration_cancel_notice_content_s119_rejecting_assignment :
+    migration_cancel_notice_content_s119 false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. The other provisions of this Subdivision do not apply to cancellation under another provision or where Subdivision F applies.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 119 Notice of proposed cancellation / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: c7da1273da27e94fe87252d5f70f5eaa0002f7525ee9fd0e80b2771a14148ea5. -/
+def migration_cancel_subdivision_scope_s119 (underSection116 subdivisionFApplies : Bool) : Bool :=
+  (underSection116 && (!subdivisionFApplies))
+theorem migration_cancel_subdivision_scope_s119_satisfying_assignment :
+    migration_cancel_subdivision_scope_s119 true false = true := rfl
+theorem migration_cancel_subdivision_scope_s119_depends_on_underSection116 :
+    (migration_cancel_subdivision_scope_s119 false false = false) ∧
+      migration_cancel_subdivision_scope_s119 true false = true := by constructor <;> rfl
+theorem migration_cancel_subdivision_scope_s119_depends_on_subdivisionFApplies :
+    (migration_cancel_subdivision_scope_s119 true false = true) ∧
+      migration_cancel_subdivision_scope_s119 true true = false := by constructor <;> rfl
+theorem migration_cancel_subdivision_scope_s119_rejecting_assignment :
+    migration_cancel_subdivision_scope_s119 false false = false := rfl
+
+/- Reviewed on 2026-12-17. Relevant information excludes non-disclosable information and must meet all four conditions. Specificity excludes information merely about a class.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 120 Certain information must be given to visa holder / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 460a9f5f62d986ffe820142cc25f2048e720a8ac06dfe4cf6f2253f10fc6d18b. -/
+def migration_cancel_relevant_info_s120 (disclosable ministerConsidersReasonOrPart specificToPerson notGivenByHolder notDisclosedUnder119 : Bool) : Bool :=
+  (disclosable && ministerConsidersReasonOrPart && specificToPerson && notGivenByHolder && notDisclosedUnder119)
+theorem migration_cancel_relevant_info_s120_satisfying_assignment :
+    migration_cancel_relevant_info_s120 true true true true true = true := rfl
+theorem migration_cancel_relevant_info_s120_depends_on_disclosable :
+    (migration_cancel_relevant_info_s120 false true true true true = false) ∧
+      migration_cancel_relevant_info_s120 true true true true true = true := by constructor <;> rfl
+theorem migration_cancel_relevant_info_s120_depends_on_ministerConsidersReasonOrPart :
+    (migration_cancel_relevant_info_s120 true false true true true = false) ∧
+      migration_cancel_relevant_info_s120 true true true true true = true := by constructor <;> rfl
+theorem migration_cancel_relevant_info_s120_depends_on_specificToPerson :
+    (migration_cancel_relevant_info_s120 true true false true true = false) ∧
+      migration_cancel_relevant_info_s120 true true true true true = true := by constructor <;> rfl
+theorem migration_cancel_relevant_info_s120_depends_on_notGivenByHolder :
+    (migration_cancel_relevant_info_s120 true true true false true = false) ∧
+      migration_cancel_relevant_info_s120 true true true true true = true := by constructor <;> rfl
+theorem migration_cancel_relevant_info_s120_depends_on_notDisclosedUnder119 :
+    (migration_cancel_relevant_info_s120 true true true true false = false) ∧
+      migration_cancel_relevant_info_s120 true true true true true = true := by constructor <;> rfl
+theorem migration_cancel_relevant_info_s120_rejecting_assignment :
+    migration_cancel_relevant_info_s120 false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. Subsections (2) and (3) require written particulars, explanation of relevance, invitation to comment and prescribed delivery for relevant information.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 120 Certain information must be given to visa holder / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 460a9f5f62d986ffe820142cc25f2048e720a8ac06dfe4cf6f2253f10fc6d18b. -/
+def migration_cancel_info_notice_s120 (writtenNotice particularsGiven relevanceExplained invitedComment prescribedMethod : Bool) : Bool :=
+  (writtenNotice && particularsGiven && relevanceExplained && invitedComment && prescribedMethod)
+theorem migration_cancel_info_notice_s120_satisfying_assignment :
+    migration_cancel_info_notice_s120 true true true true true = true := rfl
+theorem migration_cancel_info_notice_s120_depends_on_writtenNotice :
+    (migration_cancel_info_notice_s120 false true true true true = false) ∧
+      migration_cancel_info_notice_s120 true true true true true = true := by constructor <;> rfl
+theorem migration_cancel_info_notice_s120_depends_on_particularsGiven :
+    (migration_cancel_info_notice_s120 true false true true true = false) ∧
+      migration_cancel_info_notice_s120 true true true true true = true := by constructor <;> rfl
+theorem migration_cancel_info_notice_s120_depends_on_relevanceExplained :
+    (migration_cancel_info_notice_s120 true true false true true = false) ∧
+      migration_cancel_info_notice_s120 true true true true true = true := by constructor <;> rfl
+theorem migration_cancel_info_notice_s120_depends_on_invitedComment :
+    (migration_cancel_info_notice_s120 true true true false true = false) ∧
+      migration_cancel_info_notice_s120 true true true true true = true := by constructor <;> rfl
+theorem migration_cancel_info_notice_s120_depends_on_prescribedMethod :
+    (migration_cancel_info_notice_s120 true true true true false = false) ∧
+      migration_cancel_info_notice_s120 true true true true true = true := by constructor <;> rfl
+theorem migration_cancel_info_notice_s120_rejecting_assignment :
+    migration_cancel_info_notice_s120 false false false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An invitation under 119(1)(b) or 120(2)(c) specifies an allowed response mode.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 121 Invitation to give comments etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 80292b58b3a527fb6723f9de56e267216b5a96185cb28d1eaf34095a6edbc971. -/
+def migration_cancel_invitation_mode_s121 (writtenResponseSpecified interviewSpecified telephoneSpecified : Bool) : Bool :=
+  (writtenResponseSpecified || interviewSpecified || telephoneSpecified)
+theorem migration_cancel_invitation_mode_s121_satisfying_assignment :
+    migration_cancel_invitation_mode_s121 false false true = true := rfl
+theorem migration_cancel_invitation_mode_s121_depends_on_writtenResponseSpecified :
+    (migration_cancel_invitation_mode_s121 false false false = false) ∧
+      migration_cancel_invitation_mode_s121 true false false = true := by constructor <;> rfl
+theorem migration_cancel_invitation_mode_s121_depends_on_interviewSpecified :
+    (migration_cancel_invitation_mode_s121 false false false = false) ∧
+      migration_cancel_invitation_mode_s121 false true false = true := by constructor <;> rfl
+theorem migration_cancel_invitation_mode_s121_depends_on_telephoneSpecified :
+    (migration_cancel_invitation_mode_s121 false false false = false) ∧
+      migration_cancel_invitation_mode_s121 false false true = true := by constructor <;> rfl
+theorem migration_cancel_invitation_mode_s121_rejecting_assignment :
+    migration_cancel_invitation_mode_s121 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. For non-interview responses, use the prescribed period or a reasonable period if none is prescribed, subject to subsection (4) and sections 125–126.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 121 Invitation to give comments etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 80292b58b3a527fb6723f9de56e267216b5a96185cb28d1eaf34095a6edbc971. -/
+def migration_cancel_response_period_s121 (prescribedPeriodExists withinPrescribedPeriod reasonablePeriod : Bool) : Bool :=
+  ((prescribedPeriodExists && withinPrescribedPeriod) || ((!prescribedPeriodExists) && reasonablePeriod))
+theorem migration_cancel_response_period_s121_satisfying_assignment :
+    migration_cancel_response_period_s121 false false true = true := rfl
+theorem migration_cancel_response_period_s121_depends_on_prescribedPeriodExists :
+    (migration_cancel_response_period_s121 false false true = true) ∧
+      migration_cancel_response_period_s121 true false true = false := by constructor <;> rfl
+theorem migration_cancel_response_period_s121_depends_on_withinPrescribedPeriod :
+    (migration_cancel_response_period_s121 true false false = false) ∧
+      migration_cancel_response_period_s121 true true false = true := by constructor <;> rfl
+theorem migration_cancel_response_period_s121_depends_on_reasonablePeriod :
+    (migration_cancel_response_period_s121 false false false = false) ∧
+      migration_cancel_response_period_s121 false false true = true := by constructor <;> rfl
+theorem migration_cancel_response_period_s121_rejecting_assignment :
+    migration_cancel_response_period_s121 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An interview place is prescribed or, if none is prescribed, reasonable, subject to subsection (5) and sections 125–126.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 121 Invitation to give comments etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 80292b58b3a527fb6723f9de56e267216b5a96185cb28d1eaf34095a6edbc971. -/
+def migration_cancel_interview_place_s121 (prescribedPlaceExists atPrescribedPlace atReasonablePlace : Bool) : Bool :=
+  ((prescribedPlaceExists && atPrescribedPlace) || ((!prescribedPlaceExists) && atReasonablePlace))
+theorem migration_cancel_interview_place_s121_satisfying_assignment :
+    migration_cancel_interview_place_s121 false false true = true := rfl
+theorem migration_cancel_interview_place_s121_depends_on_prescribedPlaceExists :
+    (migration_cancel_interview_place_s121 false false true = true) ∧
+      migration_cancel_interview_place_s121 true false true = false := by constructor <;> rfl
+theorem migration_cancel_interview_place_s121_depends_on_atPrescribedPlace :
+    (migration_cancel_interview_place_s121 true false false = false) ∧
+      migration_cancel_interview_place_s121 true true false = true := by constructor <;> rfl
+theorem migration_cancel_interview_place_s121_depends_on_atReasonablePlace :
+    (migration_cancel_interview_place_s121 false false false = false) ∧
+      migration_cancel_interview_place_s121 false false true = true := by constructor <;> rfl
+theorem migration_cancel_interview_place_s121_rejecting_assignment :
+    migration_cancel_interview_place_s121 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An interview time is within the prescribed period or, if none is prescribed, a reasonable period, subject to subsection (5) and sections 125–126.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 121 Invitation to give comments etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 80292b58b3a527fb6723f9de56e267216b5a96185cb28d1eaf34095a6edbc971. -/
+def migration_cancel_interview_time_s121 (prescribedPeriodExists withinPrescribedPeriod withinReasonablePeriod : Bool) : Bool :=
+  ((prescribedPeriodExists && withinPrescribedPeriod) || ((!prescribedPeriodExists) && withinReasonablePeriod))
+theorem migration_cancel_interview_time_s121_satisfying_assignment :
+    migration_cancel_interview_time_s121 false false true = true := rfl
+theorem migration_cancel_interview_time_s121_depends_on_prescribedPeriodExists :
+    (migration_cancel_interview_time_s121 false false true = true) ∧
+      migration_cancel_interview_time_s121 true false true = false := by constructor <;> rfl
+theorem migration_cancel_interview_time_s121_depends_on_withinPrescribedPeriod :
+    (migration_cancel_interview_time_s121 true false false = false) ∧
+      migration_cancel_interview_time_s121 true true false = true := by constructor <;> rfl
+theorem migration_cancel_interview_time_s121_depends_on_withinReasonablePeriod :
+    (migration_cancel_interview_time_s121 false false false = false) ∧
+      migration_cancel_interview_time_s121 false false true = true := by constructor <;> rfl
+theorem migration_cancel_interview_time_s121_rejecting_assignment :
+    migration_cancel_interview_time_s121 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. A prescribed response period may be extended by the Minister for a prescribed further period.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 121 Invitation to give comments etc. / subsection (4).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 80292b58b3a527fb6723f9de56e267216b5a96185cb28d1eaf34095a6edbc971. -/
+def migration_cancel_extension_s121 (prescribedPeriod ministerExtendedForPrescribedFurtherPeriod withinExtendedPeriod : Bool) : Bool :=
+  (prescribedPeriod && ministerExtendedForPrescribedFurtherPeriod && withinExtendedPeriod)
+theorem migration_cancel_extension_s121_satisfying_assignment :
+    migration_cancel_extension_s121 true true true = true := rfl
+theorem migration_cancel_extension_s121_depends_on_prescribedPeriod :
+    (migration_cancel_extension_s121 false true true = false) ∧
+      migration_cancel_extension_s121 true true true = true := by constructor <;> rfl
+theorem migration_cancel_extension_s121_depends_on_ministerExtendedForPrescribedFurtherPeriod :
+    (migration_cancel_extension_s121 true false true = false) ∧
+      migration_cancel_extension_s121 true true true = true := by constructor <;> rfl
+theorem migration_cancel_extension_s121_depends_on_withinExtendedPeriod :
+    (migration_cancel_extension_s121 true true false = false) ∧
+      migration_cancel_extension_s121 true true true = true := by constructor <;> rfl
+theorem migration_cancel_extension_s121_rejecting_assignment :
+    migration_cancel_extension_s121 false false false = false := rfl
+
+/- Reviewed on 2026-12-17. An interview originally within a prescribed period may be moved to a later time within it or within its prescribed extension.
+   Source: Migration Act 1958, C2026C00522, Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 121 Invitation to give comments etc. / subsection (5).
+   Source URL: https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub
+   Source SHA-256: 4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f
+   Extracted provision SHA-256: 80292b58b3a527fb6723f9de56e267216b5a96185cb28d1eaf34095a6edbc971. -/
+def migration_cancel_interview_change_s121 (originalWithinPrescribedPeriod ministerChangedTime laterWithinPeriod withinPeriodExtendedForPrescribedFurtherPeriod : Bool) : Bool :=
+  (originalWithinPrescribedPeriod && ministerChangedTime && (laterWithinPeriod || withinPeriodExtendedForPrescribedFurtherPeriod))
+theorem migration_cancel_interview_change_s121_satisfying_assignment :
+    migration_cancel_interview_change_s121 true true false true = true := rfl
+theorem migration_cancel_interview_change_s121_depends_on_originalWithinPrescribedPeriod :
+    (migration_cancel_interview_change_s121 false true false true = false) ∧
+      migration_cancel_interview_change_s121 true true false true = true := by constructor <;> rfl
+theorem migration_cancel_interview_change_s121_depends_on_ministerChangedTime :
+    (migration_cancel_interview_change_s121 true false false true = false) ∧
+      migration_cancel_interview_change_s121 true true false true = true := by constructor <;> rfl
+theorem migration_cancel_interview_change_s121_depends_on_laterWithinPeriod :
+    (migration_cancel_interview_change_s121 true true false false = false) ∧
+      migration_cancel_interview_change_s121 true true true false = true := by constructor <;> rfl
+theorem migration_cancel_interview_change_s121_depends_on_withinPeriodExtendedForPrescribedFurtherPeriod :
+    (migration_cancel_interview_change_s121 true true false false = false) ∧
+      migration_cancel_interview_change_s121 true true false true = true := by constructor <;> rfl
+theorem migration_cancel_interview_change_s121_rejecting_assignment :
+    migration_cancel_interview_change_s121 false false false false = false := rfl
+
 /- migration_act_section_46_valid_application: the generator exhaustively enumerates all 32768 assignments in Python.
    Lean keeps the reviewed predicate and its explicit precedence examples, but does not reflect this
    wide truth table because the reflected decide proof has excessive compile cost. -/
@@ -7424,5 +7949,329 @@ theorem migration_disclosure_immunity_s501l_input_assignments_are_distinct : (bo
 theorem migration_disclosure_immunity_s501l_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem migration_disclosure_immunity_s501l_truth_table_true_count : booleanTrueCount migration_disclosure_immunity_s501l_truth_table = 1 := by decide
 theorem migration_disclosure_immunity_s501l_truth_table_false_count : booleanFalseCount migration_disclosure_immunity_s501l_truth_table = 1 := by decide
+
+def migration_cancel_changed_s116_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [grantBasedOnFactNoLongerExists] =>
+        migration_cancel_changed_s116 grantBasedOnFactNoLongerExists
+    | _ => false)
+theorem migration_cancel_changed_s116_truth_table_row_count : migration_cancel_changed_s116_truth_table.length = 2 := by simp [migration_cancel_changed_s116_truth_table, booleanAssignments_length]
+theorem migration_cancel_changed_s116_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_cancel_changed_s116_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_cancel_changed_s116_truth_table_true_count : booleanTrueCount migration_cancel_changed_s116_truth_table = 1 := by decide
+theorem migration_cancel_changed_s116_truth_table_false_count : booleanFalseCount migration_cancel_changed_s116_truth_table = 1 := by decide
+
+def migration_cancel_absent_s116_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [grantBasedOnFactThatDidNotExist] =>
+        migration_cancel_absent_s116 grantBasedOnFactThatDidNotExist
+    | _ => false)
+theorem migration_cancel_absent_s116_truth_table_row_count : migration_cancel_absent_s116_truth_table.length = 2 := by simp [migration_cancel_absent_s116_truth_table, booleanAssignments_length]
+theorem migration_cancel_absent_s116_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_cancel_absent_s116_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_cancel_absent_s116_truth_table_true_count : booleanTrueCount migration_cancel_absent_s116_truth_table = 1 := by decide
+theorem migration_cancel_absent_s116_truth_table_false_count : booleanFalseCount migration_cancel_absent_s116_truth_table = 1 := by decide
+
+def migration_cancel_condition_s116_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [holderBreachedVisaCondition] =>
+        migration_cancel_condition_s116 holderBreachedVisaCondition
+    | _ => false)
+theorem migration_cancel_condition_s116_truth_table_row_count : migration_cancel_condition_s116_truth_table.length = 2 := by simp [migration_cancel_condition_s116_truth_table, booleanAssignments_length]
+theorem migration_cancel_condition_s116_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_cancel_condition_s116_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_cancel_condition_s116_truth_table_true_count : booleanTrueCount migration_cancel_condition_s116_truth_table = 1 := by decide
+theorem migration_cancel_condition_s116_truth_table_false_count : booleanFalseCount migration_cancel_condition_s116_truth_table = 1 := by decide
+
+def migration_cancel_other_condition_s116_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [otherRequiredPersonBreachedCondition] =>
+        migration_cancel_other_condition_s116 otherRequiredPersonBreachedCondition
+    | _ => false)
+theorem migration_cancel_other_condition_s116_truth_table_row_count : migration_cancel_other_condition_s116_truth_table.length = 2 := by simp [migration_cancel_other_condition_s116_truth_table, booleanAssignments_length]
+theorem migration_cancel_other_condition_s116_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_cancel_other_condition_s116_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_cancel_other_condition_s116_truth_table_true_count : booleanTrueCount migration_cancel_other_condition_s116_truth_table = 1 := by decide
+theorem migration_cancel_other_condition_s116_truth_table_false_count : booleanFalseCount migration_cancel_other_condition_s116_truth_table = 1 := by decide
+
+def migration_cancel_clearance_s116_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [wouldBeLiableUnderSubdivisionCIfEnteredAndCleared] =>
+        migration_cancel_clearance_s116 wouldBeLiableUnderSubdivisionCIfEnteredAndCleared
+    | _ => false)
+theorem migration_cancel_clearance_s116_truth_table_row_count : migration_cancel_clearance_s116_truth_table.length = 2 := by simp [migration_cancel_clearance_s116_truth_table, booleanAssignments_length]
+theorem migration_cancel_clearance_s116_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_cancel_clearance_s116_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_cancel_clearance_s116_truth_table_true_count : booleanTrueCount migration_cancel_clearance_s116_truth_table = 1 := by decide
+theorem migration_cancel_clearance_s116_truth_table_false_count : booleanFalseCount migration_cancel_clearance_s116_truth_table = 1 := by decide
+
+def migration_cancel_risk_s116_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [presenceActualOrPossibleSpecifiedRisk] =>
+        migration_cancel_risk_s116 presenceActualOrPossibleSpecifiedRisk
+    | _ => false)
+theorem migration_cancel_risk_s116_truth_table_row_count : migration_cancel_risk_s116_truth_table.length = 2 := by simp [migration_cancel_risk_s116_truth_table, booleanAssignments_length]
+theorem migration_cancel_risk_s116_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_cancel_risk_s116_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_cancel_risk_s116_truth_table_true_count : booleanTrueCount migration_cancel_risk_s116_truth_table = 1 := by decide
+theorem migration_cancel_risk_s116_truth_table_false_count : booleanFalseCount migration_cancel_risk_s116_truth_table = 1 := by decide
+
+def migration_cancel_unlawful_grant_s116_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [applicationOrGrantContravenedCommonwealthLaw] =>
+        migration_cancel_unlawful_grant_s116 applicationOrGrantContravenedCommonwealthLaw
+    | _ => false)
+theorem migration_cancel_unlawful_grant_s116_truth_table_row_count : migration_cancel_unlawful_grant_s116_truth_table.length = 2 := by simp [migration_cancel_unlawful_grant_s116_truth_table, booleanAssignments_length]
+theorem migration_cancel_unlawful_grant_s116_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_cancel_unlawful_grant_s116_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_cancel_unlawful_grant_s116_truth_table_true_count : booleanTrueCount migration_cancel_unlawful_grant_s116_truth_table = 1 := by decide
+theorem migration_cancel_unlawful_grant_s116_truth_table_false_count : booleanFalseCount migration_cancel_unlawful_grant_s116_truth_table = 1 := by decide
+
+def migration_cancel_student_s116_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [studentVisa, notOrLikelyGenuineStudent, uncontemplatedConductActualOrLikely] =>
+        migration_cancel_student_s116 studentVisa notOrLikelyGenuineStudent uncontemplatedConductActualOrLikely
+    | _ => false)
+theorem migration_cancel_student_s116_truth_table_row_count : migration_cancel_student_s116_truth_table.length = 8 := by simp [migration_cancel_student_s116_truth_table, booleanAssignments_length]
+theorem migration_cancel_student_s116_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_cancel_student_s116_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_cancel_student_s116_truth_table_true_count : booleanTrueCount migration_cancel_student_s116_truth_table = 3 := by decide
+theorem migration_cancel_student_s116_truth_table_false_count : booleanFalseCount migration_cancel_student_s116_truth_table = 5 := by decide
+
+def migration_cancel_prescribed_s116_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [prescribedGroundApplies] =>
+        migration_cancel_prescribed_s116 prescribedGroundApplies
+    | _ => false)
+theorem migration_cancel_prescribed_s116_truth_table_row_count : migration_cancel_prescribed_s116_truth_table.length = 2 := by simp [migration_cancel_prescribed_s116_truth_table, booleanAssignments_length]
+theorem migration_cancel_prescribed_s116_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_cancel_prescribed_s116_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_cancel_prescribed_s116_truth_table_true_count : booleanTrueCount migration_cancel_prescribed_s116_truth_table = 1 := by decide
+theorem migration_cancel_prescribed_s116_truth_table_false_count : booleanFalseCount migration_cancel_prescribed_s116_truth_table = 1 := by decide
+
+def migration_cancel_identity_s116_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [identityNotSatisfactory] =>
+        migration_cancel_identity_s116 identityNotSatisfactory
+    | _ => false)
+theorem migration_cancel_identity_s116_truth_table_row_count : migration_cancel_identity_s116_truth_table.length = 2 := by simp [migration_cancel_identity_s116_truth_table, booleanAssignments_length]
+theorem migration_cancel_identity_s116_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_cancel_identity_s116_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_cancel_identity_s116_truth_table_true_count : booleanTrueCount migration_cancel_identity_s116_truth_table = 1 := by decide
+theorem migration_cancel_identity_s116_truth_table_false_count : booleanFalseCount migration_cancel_identity_s116_truth_table = 1 := by decide
+
+def migration_cancel_information_s116_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [incorrectInformationToSpecifiedRecipient, takenIntoAccountForQualifyingDecision, notCoveredBySubdivisionC] =>
+        migration_cancel_information_s116 incorrectInformationToSpecifiedRecipient takenIntoAccountForQualifyingDecision notCoveredBySubdivisionC
+    | _ => false)
+theorem migration_cancel_information_s116_truth_table_row_count : migration_cancel_information_s116_truth_table.length = 8 := by simp [migration_cancel_information_s116_truth_table, booleanAssignments_length]
+theorem migration_cancel_information_s116_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_cancel_information_s116_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_cancel_information_s116_truth_table_true_count : booleanTrueCount migration_cancel_information_s116_truth_table = 1 := by decide
+theorem migration_cancel_information_s116_truth_table_false_count : booleanFalseCount migration_cancel_information_s116_truth_table = 7 := by decide
+
+def migration_cancel_sponsorship_s116_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [benefitAskedOrReceivedForEvent, benefitOfferedOrProvidedForEvent] =>
+        migration_cancel_sponsorship_s116 benefitAskedOrReceivedForEvent benefitOfferedOrProvidedForEvent
+    | _ => false)
+theorem migration_cancel_sponsorship_s116_truth_table_row_count : migration_cancel_sponsorship_s116_truth_table.length = 4 := by simp [migration_cancel_sponsorship_s116_truth_table, booleanAssignments_length]
+theorem migration_cancel_sponsorship_s116_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_cancel_sponsorship_s116_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_cancel_sponsorship_s116_truth_table_true_count : booleanTrueCount migration_cancel_sponsorship_s116_truth_table = 3 := by decide
+theorem migration_cancel_sponsorship_s116_truth_table_false_count : booleanFalseCount migration_cancel_sponsorship_s116_truth_table = 1 := by decide
+
+def migration_cancel_prohibited_s116_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [prescribedNoCancellationCircumstances] =>
+        migration_cancel_prohibited_s116 prescribedNoCancellationCircumstances
+    | _ => false)
+theorem migration_cancel_prohibited_s116_truth_table_row_count : migration_cancel_prohibited_s116_truth_table.length = 2 := by simp [migration_cancel_prohibited_s116_truth_table, booleanAssignments_length]
+theorem migration_cancel_prohibited_s116_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem migration_cancel_prohibited_s116_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem migration_cancel_prohibited_s116_truth_table_true_count : booleanTrueCount migration_cancel_prohibited_s116_truth_table = 1 := by decide
+theorem migration_cancel_prohibited_s116_truth_table_false_count : booleanFalseCount migration_cancel_prohibited_s116_truth_table = 1 := by decide
+
+def migration_cancel_mandatory_s116_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [mayCancelUnderListedPower, prescribedMandatoryCircumstances] =>
+        migration_cancel_mandatory_s116 mayCancelUnderListedPower prescribedMandatoryCircumstances
+    | _ => false)
+theorem migration_cancel_mandatory_s116_truth_table_row_count : migration_cancel_mandatory_s116_truth_table.length = 4 := by simp [migration_cancel_mandatory_s116_truth_table, booleanAssignments_length]
+theorem migration_cancel_mandatory_s116_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_cancel_mandatory_s116_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_cancel_mandatory_s116_truth_table_true_count : booleanTrueCount migration_cancel_mandatory_s116_truth_table = 1 := by decide
+theorem migration_cancel_mandatory_s116_truth_table_false_count : booleanFalseCount migration_cancel_mandatory_s116_truth_table = 3 := by decide
+
+def migration_cancel_location_s117_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [beforeEntry, inImmigrationClearance, leavingAustralia, inMigrationZone] =>
+        migration_cancel_location_s117 beforeEntry inImmigrationClearance leavingAustralia inMigrationZone
+    | _ => false)
+theorem migration_cancel_location_s117_truth_table_row_count : migration_cancel_location_s117_truth_table.length = 16 := by simp [migration_cancel_location_s117_truth_table, booleanAssignments_length]
+theorem migration_cancel_location_s117_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_cancel_location_s117_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_cancel_location_s117_truth_table_true_count : booleanTrueCount migration_cancel_location_s117_truth_table = 15 := by decide
+theorem migration_cancel_location_s117_truth_table_false_count : booleanFalseCount migration_cancel_location_s117_truth_table = 1 := by decide
+
+def migration_cancel_location_bar_s117_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [permanentVisa, inMigrationZone, clearedOnLastEntry] =>
+        migration_cancel_location_bar_s117 permanentVisa inMigrationZone clearedOnLastEntry
+    | _ => false)
+theorem migration_cancel_location_bar_s117_truth_table_row_count : migration_cancel_location_bar_s117_truth_table.length = 8 := by simp [migration_cancel_location_bar_s117_truth_table, booleanAssignments_length]
+theorem migration_cancel_location_bar_s117_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_cancel_location_bar_s117_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_cancel_location_bar_s117_truth_table_true_count : booleanTrueCount migration_cancel_location_bar_s117_truth_table = 1 := by decide
+theorem migration_cancel_location_bar_s117_truth_table_false_count : booleanFalseCount migration_cancel_location_bar_s117_truth_table = 7 := by decide
+
+def migration_cancel_notice_required_s119_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [consideringSection116, subdivisionFApplies] =>
+        migration_cancel_notice_required_s119 consideringSection116 subdivisionFApplies
+    | _ => false)
+theorem migration_cancel_notice_required_s119_truth_table_row_count : migration_cancel_notice_required_s119_truth_table.length = 4 := by simp [migration_cancel_notice_required_s119_truth_table, booleanAssignments_length]
+theorem migration_cancel_notice_required_s119_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_cancel_notice_required_s119_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_cancel_notice_required_s119_truth_table_true_count : booleanTrueCount migration_cancel_notice_required_s119_truth_table = 1 := by decide
+theorem migration_cancel_notice_required_s119_truth_table_false_count : booleanFalseCount migration_cancel_notice_required_s119_truth_table = 3 := by decide
+
+def migration_cancel_notice_content_s119_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [writtenNotice, apparentGroundsNotified, groundsParticularised, disclosableInformationParticularised, invitedToDisputeOrShowReason, specifiedResponseTime, prescribedMethod] =>
+        migration_cancel_notice_content_s119 writtenNotice apparentGroundsNotified groundsParticularised disclosableInformationParticularised invitedToDisputeOrShowReason specifiedResponseTime prescribedMethod
+    | _ => false)
+theorem migration_cancel_notice_content_s119_truth_table_row_count : migration_cancel_notice_content_s119_truth_table.length = 128 := by simp [migration_cancel_notice_content_s119_truth_table, booleanAssignments_length]
+theorem migration_cancel_notice_content_s119_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem migration_cancel_notice_content_s119_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem migration_cancel_notice_content_s119_truth_table_true_count : booleanTrueCount migration_cancel_notice_content_s119_truth_table = 1 := by decide
+theorem migration_cancel_notice_content_s119_truth_table_false_count : booleanFalseCount migration_cancel_notice_content_s119_truth_table = 127 := by decide
+
+def migration_cancel_subdivision_scope_s119_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [underSection116, subdivisionFApplies] =>
+        migration_cancel_subdivision_scope_s119 underSection116 subdivisionFApplies
+    | _ => false)
+theorem migration_cancel_subdivision_scope_s119_truth_table_row_count : migration_cancel_subdivision_scope_s119_truth_table.length = 4 := by simp [migration_cancel_subdivision_scope_s119_truth_table, booleanAssignments_length]
+theorem migration_cancel_subdivision_scope_s119_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem migration_cancel_subdivision_scope_s119_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem migration_cancel_subdivision_scope_s119_truth_table_true_count : booleanTrueCount migration_cancel_subdivision_scope_s119_truth_table = 1 := by decide
+theorem migration_cancel_subdivision_scope_s119_truth_table_false_count : booleanFalseCount migration_cancel_subdivision_scope_s119_truth_table = 3 := by decide
+
+def migration_cancel_relevant_info_s120_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [disclosable, ministerConsidersReasonOrPart, specificToPerson, notGivenByHolder, notDisclosedUnder119] =>
+        migration_cancel_relevant_info_s120 disclosable ministerConsidersReasonOrPart specificToPerson notGivenByHolder notDisclosedUnder119
+    | _ => false)
+theorem migration_cancel_relevant_info_s120_truth_table_row_count : migration_cancel_relevant_info_s120_truth_table.length = 32 := by simp [migration_cancel_relevant_info_s120_truth_table, booleanAssignments_length]
+theorem migration_cancel_relevant_info_s120_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem migration_cancel_relevant_info_s120_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem migration_cancel_relevant_info_s120_truth_table_true_count : booleanTrueCount migration_cancel_relevant_info_s120_truth_table = 1 := by decide
+theorem migration_cancel_relevant_info_s120_truth_table_false_count : booleanFalseCount migration_cancel_relevant_info_s120_truth_table = 31 := by decide
+
+def migration_cancel_info_notice_s120_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [writtenNotice, particularsGiven, relevanceExplained, invitedComment, prescribedMethod] =>
+        migration_cancel_info_notice_s120 writtenNotice particularsGiven relevanceExplained invitedComment prescribedMethod
+    | _ => false)
+theorem migration_cancel_info_notice_s120_truth_table_row_count : migration_cancel_info_notice_s120_truth_table.length = 32 := by simp [migration_cancel_info_notice_s120_truth_table, booleanAssignments_length]
+theorem migration_cancel_info_notice_s120_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem migration_cancel_info_notice_s120_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem migration_cancel_info_notice_s120_truth_table_true_count : booleanTrueCount migration_cancel_info_notice_s120_truth_table = 1 := by decide
+theorem migration_cancel_info_notice_s120_truth_table_false_count : booleanFalseCount migration_cancel_info_notice_s120_truth_table = 31 := by decide
+
+def migration_cancel_invitation_mode_s121_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [writtenResponseSpecified, interviewSpecified, telephoneSpecified] =>
+        migration_cancel_invitation_mode_s121 writtenResponseSpecified interviewSpecified telephoneSpecified
+    | _ => false)
+theorem migration_cancel_invitation_mode_s121_truth_table_row_count : migration_cancel_invitation_mode_s121_truth_table.length = 8 := by simp [migration_cancel_invitation_mode_s121_truth_table, booleanAssignments_length]
+theorem migration_cancel_invitation_mode_s121_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_cancel_invitation_mode_s121_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_cancel_invitation_mode_s121_truth_table_true_count : booleanTrueCount migration_cancel_invitation_mode_s121_truth_table = 7 := by decide
+theorem migration_cancel_invitation_mode_s121_truth_table_false_count : booleanFalseCount migration_cancel_invitation_mode_s121_truth_table = 1 := by decide
+
+def migration_cancel_response_period_s121_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [prescribedPeriodExists, withinPrescribedPeriod, reasonablePeriod] =>
+        migration_cancel_response_period_s121 prescribedPeriodExists withinPrescribedPeriod reasonablePeriod
+    | _ => false)
+theorem migration_cancel_response_period_s121_truth_table_row_count : migration_cancel_response_period_s121_truth_table.length = 8 := by simp [migration_cancel_response_period_s121_truth_table, booleanAssignments_length]
+theorem migration_cancel_response_period_s121_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_cancel_response_period_s121_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_cancel_response_period_s121_truth_table_true_count : booleanTrueCount migration_cancel_response_period_s121_truth_table = 4 := by decide
+theorem migration_cancel_response_period_s121_truth_table_false_count : booleanFalseCount migration_cancel_response_period_s121_truth_table = 4 := by decide
+
+def migration_cancel_interview_place_s121_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [prescribedPlaceExists, atPrescribedPlace, atReasonablePlace] =>
+        migration_cancel_interview_place_s121 prescribedPlaceExists atPrescribedPlace atReasonablePlace
+    | _ => false)
+theorem migration_cancel_interview_place_s121_truth_table_row_count : migration_cancel_interview_place_s121_truth_table.length = 8 := by simp [migration_cancel_interview_place_s121_truth_table, booleanAssignments_length]
+theorem migration_cancel_interview_place_s121_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_cancel_interview_place_s121_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_cancel_interview_place_s121_truth_table_true_count : booleanTrueCount migration_cancel_interview_place_s121_truth_table = 4 := by decide
+theorem migration_cancel_interview_place_s121_truth_table_false_count : booleanFalseCount migration_cancel_interview_place_s121_truth_table = 4 := by decide
+
+def migration_cancel_interview_time_s121_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [prescribedPeriodExists, withinPrescribedPeriod, withinReasonablePeriod] =>
+        migration_cancel_interview_time_s121 prescribedPeriodExists withinPrescribedPeriod withinReasonablePeriod
+    | _ => false)
+theorem migration_cancel_interview_time_s121_truth_table_row_count : migration_cancel_interview_time_s121_truth_table.length = 8 := by simp [migration_cancel_interview_time_s121_truth_table, booleanAssignments_length]
+theorem migration_cancel_interview_time_s121_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_cancel_interview_time_s121_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_cancel_interview_time_s121_truth_table_true_count : booleanTrueCount migration_cancel_interview_time_s121_truth_table = 4 := by decide
+theorem migration_cancel_interview_time_s121_truth_table_false_count : booleanFalseCount migration_cancel_interview_time_s121_truth_table = 4 := by decide
+
+def migration_cancel_extension_s121_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [prescribedPeriod, ministerExtendedForPrescribedFurtherPeriod, withinExtendedPeriod] =>
+        migration_cancel_extension_s121 prescribedPeriod ministerExtendedForPrescribedFurtherPeriod withinExtendedPeriod
+    | _ => false)
+theorem migration_cancel_extension_s121_truth_table_row_count : migration_cancel_extension_s121_truth_table.length = 8 := by simp [migration_cancel_extension_s121_truth_table, booleanAssignments_length]
+theorem migration_cancel_extension_s121_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem migration_cancel_extension_s121_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem migration_cancel_extension_s121_truth_table_true_count : booleanTrueCount migration_cancel_extension_s121_truth_table = 1 := by decide
+theorem migration_cancel_extension_s121_truth_table_false_count : booleanFalseCount migration_cancel_extension_s121_truth_table = 7 := by decide
+
+def migration_cancel_interview_change_s121_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [originalWithinPrescribedPeriod, ministerChangedTime, laterWithinPeriod, withinPeriodExtendedForPrescribedFurtherPeriod] =>
+        migration_cancel_interview_change_s121 originalWithinPrescribedPeriod ministerChangedTime laterWithinPeriod withinPeriodExtendedForPrescribedFurtherPeriod
+    | _ => false)
+theorem migration_cancel_interview_change_s121_truth_table_row_count : migration_cancel_interview_change_s121_truth_table.length = 16 := by simp [migration_cancel_interview_change_s121_truth_table, booleanAssignments_length]
+theorem migration_cancel_interview_change_s121_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem migration_cancel_interview_change_s121_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem migration_cancel_interview_change_s121_truth_table_true_count : booleanTrueCount migration_cancel_interview_change_s121_truth_table = 3 := by decide
+theorem migration_cancel_interview_change_s121_truth_table_false_count : booleanFalseCount migration_cancel_interview_change_s121_truth_table = 13 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:28:29.547485+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "116",
+  "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel",
+  "extractor_version": 5,
+  "provision_sha256": "e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896",
+  "focus": "3",
+  "focus_span": {
+    "start": 4681,
+    "end": 4863,
+    "sha256": "1afaef68125317db4c5f2915b6e2bd7c0c813993f85977ae5565bf59814d3167"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is cancellation under section 116 mandatory? Name the rule draft_migration_cancel_116_3.",
+  "usage": {
+    "elapsed_ms": 1433.44,
+    "prompt_sha256": "9c9e39e2f02b42253fd2201d2f691439048950faae1eba0fe529ad39f2d920ee",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 362,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 128,
+    "load_duration_ns": 138574034
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1433.44,
+        "prompt_sha256": "9c9e39e2f02b42253fd2201d2f691439048950faae1eba0fe529ad39f2d920ee",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 362,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 128,
+        "load_duration_ns": 138574034
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "draft_migration_cancel_116_3",
+    "meaning": "cancellation under section 116 is mandatory",
+    "inputs": [
+      "prescribed_circumstances_exist"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "prescribed_circumstances_exist",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the definition of prescribed circumstances is not modeled",
+      "the conditions under which prescribed circumstances apply are not modeled"
+    ]
+  },
+  "formula": {
+    "var": "prescribed_circumstances_exist"
+  },
+  "evidence_span": {
+    "start": 4681,
+    "end": 4862,
+    "sha256": "1ec3ccb2d0111412df2a82d40f210d41d762ce2fb55ab00f25d3151958f8fcd1"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

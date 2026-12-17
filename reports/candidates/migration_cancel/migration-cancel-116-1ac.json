@@ -1,0 +1,136 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T06:28:12.238009+00:00",
+  "source": {
+    "key": "migration-act-1958",
+    "title": "Migration Act 1958",
+    "version_id": "C2026C00522",
+    "url": "https://www.legislation.gov.au/C1958A00062/2026-11-27/2026-11-27/text/original/epub",
+    "sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f"
+  },
+  "provision": "116",
+  "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+  "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel",
+  "extractor_version": 5,
+  "provision_sha256": "e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896",
+  "focus": "1AC",
+  "focus_span": {
+    "start": 2786,
+    "end": 3312,
+    "sha256": "74e1a13982f7c1d63aa42ac9664670afe2dfaab553f48cae160b0efd79746c22"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What are the alternative sponsorship benefit grounds under subsection 116(1AC)? Name the rule draft_migration_cancel_116_1ac.",
+  "usage": {
+    "elapsed_ms": 3448.29,
+    "prompt_sha256": "4668cace39da1d5cff15616198dac1bc47e5c940e46702d44239b62a7828326f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 455,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 301,
+    "load_duration_ns": 126869285
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3448.29,
+        "prompt_sha256": "4668cace39da1d5cff15616198dac1bc47e5c940e46702d44239b62a7828326f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 455,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 301,
+        "load_duration_ns": 126869285
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "rule_draft_migration_cancel_116_1ac",
+    "meaning": "true means the Minister may cancel the visa under the conditions described in subsection 116(1AC) of the Migration Act 1958.",
+    "inputs": [
+      "benefit_asked_for",
+      "benefit_received",
+      "benefit_offered",
+      "benefit_provided",
+      "sponsorship_related_event_occurred"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "benefit_asked_for",
+          "value": true
+        },
+        {
+          "input": "benefit_received",
+          "value": true
+        },
+        {
+          "input": "sponsorship_related_event_occurred",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "benefit_offered",
+          "value": true
+        },
+        {
+          "input": "benefit_provided",
+          "value": true
+        },
+        {
+          "input": "sponsorship_related_event_occurred",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the conditions in subsections (2) and (3) of the Migration Act 1958 are not modeled",
+      "the definition of 'benefit' and 'sponsorship-related event' are not explicitly defined in the source text",
+      "the satisfaction of the Minister is not modeled as a condition"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "benefit_asked_for"
+          },
+          {
+            "var": "benefit_received"
+          },
+          {
+            "var": "sponsorship_related_event_occurred"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "benefit_offered"
+          },
+          {
+            "var": "benefit_provided"
+          },
+          {
+            "var": "sponsorship_related_event_occurred"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2786,
+    "end": 3311,
+    "sha256": "0a7ea0322973608a0d0ad73cd3b912d905abe990d15bac5dd910108e2c8ddcd3"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

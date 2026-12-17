@@ -1,0 +1,86 @@
+{
+  "source_key": "migration-act-1958",
+  "version_id": "C2026C00522",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "provision": "117",
+  "provision_key": "v3:c45f0ce4e84c1e7fc72ade9c67c4b03e2040ce5aaf15070305bb893c717b4d76",
+  "provision_sha256": "994c1aba08711d00335dbb9abc92cd0c3fe269aa48235fb6209ee7a6bf1c2ae6",
+  "reviewed_on": "2026-12-17",
+  "passages": {
+    "117": {
+      "start": 0,
+      "end": 568,
+      "sha256": "994c1aba08711d00335dbb9abc92cd0c3fe269aa48235fb6209ee7a6bf1c2ae6"
+    },
+    "117(1)": {
+      "start": 31,
+      "end": 387,
+      "sha256": "5937791bea62ea828391f513c360ffbe7b1de39bb9bf167ca52a4f56afceaeb1"
+    },
+    "117(2)": {
+      "start": 387,
+      "end": 568,
+      "sha256": "91aa063fe92b9a667fa81969d49a270afa5cb5e21f5025b1bb9cd7085e0d12f8"
+    }
+  },
+  "rules": [
+    {
+      "id": "migration_cancel_location_s117",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "beforeEntry",
+        "inImmigrationClearance",
+        "leavingAustralia",
+        "inMigrationZone"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "beforeEntry"
+          },
+          {
+            "var": "inImmigrationClearance"
+          },
+          {
+            "var": "leavingAustralia"
+          },
+          {
+            "var": "inMigrationZone"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) lists the locations or stages for cancellation under the four section 116 powers, subject to subsection (2).",
+      "passage_ids": [
+        "117(1)"
+      ]
+    },
+    {
+      "id": "migration_cancel_location_bar_s117",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "permanentVisa",
+        "inMigrationZone",
+        "clearedOnLastEntry"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "permanentVisa"
+          },
+          {
+            "var": "inMigrationZone"
+          },
+          {
+            "var": "clearedOnLastEntry"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) bars cancellation under subsection 116(1) for a permanent visa when both location and last-entry clearance conditions hold.",
+      "passage_ids": [
+        "117(2)"
+      ]
+    }
+  ]
+}

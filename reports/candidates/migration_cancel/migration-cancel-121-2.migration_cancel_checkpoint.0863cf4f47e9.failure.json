@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "migration-act-1958",
+  "source_sha256": "4a4700aa3f10e03482c75416f9979975c184a95c6ec900696323c4dbb532ef0f",
+  "extractor_version": 5,
+  "provision_key": "v3:183366a8882c6984287048f0c64df812f1e7621a13911fcec84eb0b51ae76568",
+  "focus": "2",
+  "focus_sha256": "0f19209a6793f06f108ae87e1c6ed947b1f5230ba8deb2e30079f56740090e92",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1709.39,
+        "prompt_sha256": "cb4c9cf0c170e1222d1ee44a379e74be00cffc260ee645684e398b830c92d6b2",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 375,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 157,
+        "load_duration_ns": 144203072
+      },
+      "validation_error": "input does not affect the predicate: period_specified"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1755.26,
+        "prompt_sha256": "3d2161702e1a820de8c06c2ee9f45c50b37420ad7aedf0c380228c5eb2ca8870",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 554,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 155,
+        "load_duration_ns": 138691040
+      },
+      "validation_error": "input does not affect the predicate: period_specified"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2580.57,
+        "prompt_sha256": "3d2161702e1a820de8c06c2ee9f45c50b37420ad7aedf0c380228c5eb2ca8870",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 554,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 155,
+        "load_duration_ns": 131884541
+      },
+      "validation_error": "input does not affect the predicate: period_specified"
+    }
+  ]
+}

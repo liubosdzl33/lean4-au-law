@@ -129528,6 +129528,771 @@
       "excerpt_sha256": "1b3615cf83fcabf26a34c3626cb98c12c8cd1d1316e9d22e86f22a65edaaa985",
       "reviewed_on": "2026-12-17",
       "locator": "Chapter 1 — Introductory / Part 1.3 — Determinations having interpretative effect / section 32 Approval of sheltered employment—non ‑ profit organisation / subsection (1)"
+    },
+    {
+      "id": "migration_cancel_changed_s116",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(a) requires ministerial satisfaction of the grant basis and its subsequent cessation.",
+      "boolean_inputs": [
+        "grantBasedOnFactNoLongerExists"
+      ],
+      "formula": {
+        "var": "grantBasedOnFactNoLongerExists"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "116",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1)"
+    },
+    {
+      "id": "migration_cancel_absent_s116",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(aa) addresses a grant basis that did not exist.",
+      "boolean_inputs": [
+        "grantBasedOnFactThatDidNotExist"
+      ],
+      "formula": {
+        "var": "grantBasedOnFactThatDidNotExist"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "116",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1)"
+    },
+    {
+      "id": "migration_cancel_condition_s116",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(b) concerns the holder’s noncompliance.",
+      "boolean_inputs": [
+        "holderBreachedVisaCondition"
+      ],
+      "formula": {
+        "var": "holderBreachedVisaCondition"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "116",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1)"
+    },
+    {
+      "id": "migration_cancel_other_condition_s116",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(c) concerns another person required to comply.",
+      "boolean_inputs": [
+        "otherRequiredPersonBreachedCondition"
+      ],
+      "formula": {
+        "var": "otherRequiredPersonBreachedCondition"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "116",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1)"
+    },
+    {
+      "id": "migration_cancel_clearance_s116",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(d) applies when the holder has not entered or has not been immigration cleared, and the counterfactual cancellation ground holds. The input includes both conditions.",
+      "boolean_inputs": [
+        "wouldBeLiableUnderSubdivisionCIfEnteredAndCleared"
+      ],
+      "formula": {
+        "var": "wouldBeLiableUnderSubdivisionCIfEnteredAndCleared"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "116",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1)"
+    },
+    {
+      "id": "migration_cancel_risk_s116",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(e) includes actual or possible community health, safety or good-order risk and individual health or safety risk.",
+      "boolean_inputs": [
+        "presenceActualOrPossibleSpecifiedRisk"
+      ],
+      "formula": {
+        "var": "presenceActualOrPossibleSpecifiedRisk"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "116",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1)"
+    },
+    {
+      "id": "migration_cancel_unlawful_grant_s116",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(f) requires that the visa should not have been granted because the application or grant contravened Commonwealth law.",
+      "boolean_inputs": [
+        "applicationOrGrantContravenedCommonwealthLaw"
+      ],
+      "formula": {
+        "var": "applicationOrGrantContravenedCommonwealthLaw"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "116",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1)"
+    },
+    {
+      "id": "migration_cancel_student_s116",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(fa) covers lack of genuine student status or actual or likely conduct in Australia not contemplated by the visa, including omissions.",
+      "boolean_inputs": [
+        "studentVisa",
+        "notOrLikelyGenuineStudent",
+        "uncontemplatedConductActualOrLikely"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "studentVisa"
+          },
+          {
+            "or": [
+              {
+                "var": "notOrLikelyGenuineStudent"
+              },
+              {
+                "var": "uncontemplatedConductActualOrLikely"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "116",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1)"
+    },
+    {
+      "id": "migration_cancel_prescribed_s116",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(g) requires an applicable prescribed ground.",
+      "boolean_inputs": [
+        "prescribedGroundApplies"
+      ],
+      "formula": {
+        "var": "prescribedGroundApplies"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "116",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1)"
+    },
+    {
+      "id": "migration_cancel_identity_s116",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1AA) requires the Minister not to be satisfied as to the holder’s identity.",
+      "boolean_inputs": [
+        "identityNotSatisfactory"
+      ],
+      "formula": {
+        "var": "identityNotSatisfactory"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "116",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1AA)"
+    },
+    {
+      "id": "migration_cancel_information_s116",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Incorrect information given by or for the holder to a specified recipient must have been taken into account for a valid-application enabling or visa grant decision and be outside Subdivision C. The decision may concern a previous visa.",
+      "boolean_inputs": [
+        "incorrectInformationToSpecifiedRecipient",
+        "takenIntoAccountForQualifyingDecision",
+        "notCoveredBySubdivisionC"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "incorrectInformationToSpecifiedRecipient"
+          },
+          {
+            "var": "takenIntoAccountForQualifyingDecision"
+          },
+          {
+            "var": "notCoveredBySubdivisionC"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "116",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1AB)"
+    },
+    {
+      "id": "migration_cancel_sponsorship_s116",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A benefit sought, received, offered or provided by or on behalf of the holder in return for a sponsorship-related event may ground cancellation. Subsection (1AD) removes temporal and event-occurrence restrictions.",
+      "boolean_inputs": [
+        "benefitAskedOrReceivedForEvent",
+        "benefitOfferedOrProvidedForEvent"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "benefitAskedOrReceivedForEvent"
+          },
+          {
+            "var": "benefitOfferedOrProvidedForEvent"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "116",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (1AC)"
+    },
+    {
+      "id": "migration_cancel_prohibited_s116",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) prohibits cancellation under the listed powers where prescribed non-cancellation circumstances exist.",
+      "boolean_inputs": [
+        "prescribedNoCancellationCircumstances"
+      ],
+      "formula": {
+        "var": "prescribedNoCancellationCircumstances"
+      },
+      "source_key": "migration-act-1958",
+      "provision": "116",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (2)"
+    },
+    {
+      "id": "migration_cancel_mandatory_s116",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) requires cancellation where the Minister may cancel and prescribed mandatory circumstances exist. Subsection (2) remains applicable.",
+      "boolean_inputs": [
+        "mayCancelUnderListedPower",
+        "prescribedMandatoryCircumstances"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "mayCancelUnderListedPower"
+          },
+          {
+            "var": "prescribedMandatoryCircumstances"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "116",
+      "provision_key": "v3:6af51e03ac851a31e785a4565504f7f54d5bf52935872d944acdf6d1786a15d4",
+      "extractor_version": 5,
+      "excerpt_sha256": "e812b5996d821dfedf0558999ab1275e47f6a445e8c8888b1f659cb5dd402896",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 116 Power to cancel / subsection (3)"
+    },
+    {
+      "id": "migration_cancel_location_s117",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) lists the locations or stages for cancellation under the four section 116 powers, subject to subsection (2).",
+      "boolean_inputs": [
+        "beforeEntry",
+        "inImmigrationClearance",
+        "leavingAustralia",
+        "inMigrationZone"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "beforeEntry"
+          },
+          {
+            "var": "inImmigrationClearance"
+          },
+          {
+            "var": "leavingAustralia"
+          },
+          {
+            "var": "inMigrationZone"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "117",
+      "provision_key": "v3:c45f0ce4e84c1e7fc72ade9c67c4b03e2040ce5aaf15070305bb893c717b4d76",
+      "extractor_version": 5,
+      "excerpt_sha256": "994c1aba08711d00335dbb9abc92cd0c3fe269aa48235fb6209ee7a6bf1c2ae6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 117 When visa may be cancelled / subsection (1)"
+    },
+    {
+      "id": "migration_cancel_location_bar_s117",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) bars cancellation under subsection 116(1) for a permanent visa when both location and last-entry clearance conditions hold.",
+      "boolean_inputs": [
+        "permanentVisa",
+        "inMigrationZone",
+        "clearedOnLastEntry"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "permanentVisa"
+          },
+          {
+            "var": "inMigrationZone"
+          },
+          {
+            "var": "clearedOnLastEntry"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "117",
+      "provision_key": "v3:c45f0ce4e84c1e7fc72ade9c67c4b03e2040ce5aaf15070305bb893c717b4d76",
+      "extractor_version": 5,
+      "excerpt_sha256": "994c1aba08711d00335dbb9abc92cd0c3fe269aa48235fb6209ee7a6bf1c2ae6",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision D — Visas may be cancelled on certain grounds / section 117 When visa may be cancelled / subsection (2)"
+    },
+    {
+      "id": "migration_cancel_notice_required_s119",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to Subdivision F, considering section 116 cancellation triggers written notice to the holder, whether inside or outside Australia.",
+      "boolean_inputs": [
+        "consideringSection116",
+        "subdivisionFApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consideringSection116"
+          },
+          {
+            "not": {
+              "var": "subdivisionFApplies"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "119",
+      "provision_key": "v3:e176ae560879ec12f1a2a179f246544f7f718b780936f1717a140aef209665ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7da1273da27e94fe87252d5f70f5eaa0002f7525ee9fd0e80b2771a14148ea5",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 119 Notice of proposed cancellation / subsection (1)"
+    },
+    {
+      "id": "migration_cancel_notice_content_s119",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (1) and (2) require written notice, particulars excluding non-disclosable information, an invitation to show grounds absent or a reason against cancellation within a specified time, and prescribed delivery.",
+      "boolean_inputs": [
+        "writtenNotice",
+        "apparentGroundsNotified",
+        "groundsParticularised",
+        "disclosableInformationParticularised",
+        "invitedToDisputeOrShowReason",
+        "specifiedResponseTime",
+        "prescribedMethod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "apparentGroundsNotified"
+          },
+          {
+            "var": "groundsParticularised"
+          },
+          {
+            "var": "disclosableInformationParticularised"
+          },
+          {
+            "var": "invitedToDisputeOrShowReason"
+          },
+          {
+            "var": "specifiedResponseTime"
+          },
+          {
+            "var": "prescribedMethod"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "119",
+      "provision_key": "v3:e176ae560879ec12f1a2a179f246544f7f718b780936f1717a140aef209665ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7da1273da27e94fe87252d5f70f5eaa0002f7525ee9fd0e80b2771a14148ea5",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 119 Notice of proposed cancellation / subsection (1)"
+    },
+    {
+      "id": "migration_cancel_subdivision_scope_s119",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The other provisions of this Subdivision do not apply to cancellation under another provision or where Subdivision F applies.",
+      "boolean_inputs": [
+        "underSection116",
+        "subdivisionFApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "underSection116"
+          },
+          {
+            "not": {
+              "var": "subdivisionFApplies"
+            }
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "119",
+      "provision_key": "v3:e176ae560879ec12f1a2a179f246544f7f718b780936f1717a140aef209665ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7da1273da27e94fe87252d5f70f5eaa0002f7525ee9fd0e80b2771a14148ea5",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 119 Notice of proposed cancellation / subsection (4)"
+    },
+    {
+      "id": "migration_cancel_relevant_info_s120",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Relevant information excludes non-disclosable information and must meet all four conditions. Specificity excludes information merely about a class.",
+      "boolean_inputs": [
+        "disclosable",
+        "ministerConsidersReasonOrPart",
+        "specificToPerson",
+        "notGivenByHolder",
+        "notDisclosedUnder119"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disclosable"
+          },
+          {
+            "var": "ministerConsidersReasonOrPart"
+          },
+          {
+            "var": "specificToPerson"
+          },
+          {
+            "var": "notGivenByHolder"
+          },
+          {
+            "var": "notDisclosedUnder119"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "120",
+      "provision_key": "v3:f2112642e604604db13d1ff1dbcbe5b071e04aec276c0cd6a5ceeb6d7e33d2f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "460a9f5f62d986ffe820142cc25f2048e720a8ac06dfe4cf6f2253f10fc6d18b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 120 Certain information must be given to visa holder / subsection (1)"
+    },
+    {
+      "id": "migration_cancel_info_notice_s120",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (2) and (3) require written particulars, explanation of relevance, invitation to comment and prescribed delivery for relevant information.",
+      "boolean_inputs": [
+        "writtenNotice",
+        "particularsGiven",
+        "relevanceExplained",
+        "invitedComment",
+        "prescribedMethod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "particularsGiven"
+          },
+          {
+            "var": "relevanceExplained"
+          },
+          {
+            "var": "invitedComment"
+          },
+          {
+            "var": "prescribedMethod"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "120",
+      "provision_key": "v3:f2112642e604604db13d1ff1dbcbe5b071e04aec276c0cd6a5ceeb6d7e33d2f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "460a9f5f62d986ffe820142cc25f2048e720a8ac06dfe4cf6f2253f10fc6d18b",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 120 Certain information must be given to visa holder / subsection (2)"
+    },
+    {
+      "id": "migration_cancel_invitation_mode_s121",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An invitation under 119(1)(b) or 120(2)(c) specifies an allowed response mode.",
+      "boolean_inputs": [
+        "writtenResponseSpecified",
+        "interviewSpecified",
+        "telephoneSpecified"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "writtenResponseSpecified"
+          },
+          {
+            "var": "interviewSpecified"
+          },
+          {
+            "var": "telephoneSpecified"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "121",
+      "provision_key": "v3:183366a8882c6984287048f0c64df812f1e7621a13911fcec84eb0b51ae76568",
+      "extractor_version": 5,
+      "excerpt_sha256": "80292b58b3a527fb6723f9de56e267216b5a96185cb28d1eaf34095a6edbc971",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 121 Invitation to give comments etc. / subsection (1)"
+    },
+    {
+      "id": "migration_cancel_response_period_s121",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For non-interview responses, use the prescribed period or a reasonable period if none is prescribed, subject to subsection (4) and sections 125–126.",
+      "boolean_inputs": [
+        "prescribedPeriodExists",
+        "withinPrescribedPeriod",
+        "reasonablePeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "prescribedPeriodExists"
+              },
+              {
+                "var": "withinPrescribedPeriod"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "prescribedPeriodExists"
+                }
+              },
+              {
+                "var": "reasonablePeriod"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "121",
+      "provision_key": "v3:183366a8882c6984287048f0c64df812f1e7621a13911fcec84eb0b51ae76568",
+      "extractor_version": 5,
+      "excerpt_sha256": "80292b58b3a527fb6723f9de56e267216b5a96185cb28d1eaf34095a6edbc971",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 121 Invitation to give comments etc. / subsection (2)"
+    },
+    {
+      "id": "migration_cancel_interview_place_s121",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An interview place is prescribed or, if none is prescribed, reasonable, subject to subsection (5) and sections 125–126.",
+      "boolean_inputs": [
+        "prescribedPlaceExists",
+        "atPrescribedPlace",
+        "atReasonablePlace"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "prescribedPlaceExists"
+              },
+              {
+                "var": "atPrescribedPlace"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "prescribedPlaceExists"
+                }
+              },
+              {
+                "var": "atReasonablePlace"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "121",
+      "provision_key": "v3:183366a8882c6984287048f0c64df812f1e7621a13911fcec84eb0b51ae76568",
+      "extractor_version": 5,
+      "excerpt_sha256": "80292b58b3a527fb6723f9de56e267216b5a96185cb28d1eaf34095a6edbc971",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 121 Invitation to give comments etc. / subsection (3)"
+    },
+    {
+      "id": "migration_cancel_interview_time_s121",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An interview time is within the prescribed period or, if none is prescribed, a reasonable period, subject to subsection (5) and sections 125–126.",
+      "boolean_inputs": [
+        "prescribedPeriodExists",
+        "withinPrescribedPeriod",
+        "withinReasonablePeriod"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "prescribedPeriodExists"
+              },
+              {
+                "var": "withinPrescribedPeriod"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "prescribedPeriodExists"
+                }
+              },
+              {
+                "var": "withinReasonablePeriod"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "121",
+      "provision_key": "v3:183366a8882c6984287048f0c64df812f1e7621a13911fcec84eb0b51ae76568",
+      "extractor_version": 5,
+      "excerpt_sha256": "80292b58b3a527fb6723f9de56e267216b5a96185cb28d1eaf34095a6edbc971",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 121 Invitation to give comments etc. / subsection (3)"
+    },
+    {
+      "id": "migration_cancel_extension_s121",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A prescribed response period may be extended by the Minister for a prescribed further period.",
+      "boolean_inputs": [
+        "prescribedPeriod",
+        "ministerExtendedForPrescribedFurtherPeriod",
+        "withinExtendedPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prescribedPeriod"
+          },
+          {
+            "var": "ministerExtendedForPrescribedFurtherPeriod"
+          },
+          {
+            "var": "withinExtendedPeriod"
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "121",
+      "provision_key": "v3:183366a8882c6984287048f0c64df812f1e7621a13911fcec84eb0b51ae76568",
+      "extractor_version": 5,
+      "excerpt_sha256": "80292b58b3a527fb6723f9de56e267216b5a96185cb28d1eaf34095a6edbc971",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 121 Invitation to give comments etc. / subsection (4)"
+    },
+    {
+      "id": "migration_cancel_interview_change_s121",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An interview originally within a prescribed period may be moved to a later time within it or within its prescribed extension.",
+      "boolean_inputs": [
+        "originalWithinPrescribedPeriod",
+        "ministerChangedTime",
+        "laterWithinPeriod",
+        "withinPeriodExtendedForPrescribedFurtherPeriod"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalWithinPrescribedPeriod"
+          },
+          {
+            "var": "ministerChangedTime"
+          },
+          {
+            "or": [
+              {
+                "var": "laterWithinPeriod"
+              },
+              {
+                "var": "withinPeriodExtendedForPrescribedFurtherPeriod"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "migration-act-1958",
+      "provision": "121",
+      "provision_key": "v3:183366a8882c6984287048f0c64df812f1e7621a13911fcec84eb0b51ae76568",
+      "extractor_version": 5,
+      "excerpt_sha256": "80292b58b3a527fb6723f9de56e267216b5a96185cb28d1eaf34095a6edbc971",
+      "reviewed_on": "2026-12-17",
+      "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision E — Procedure for cancelling visas under Subdivision D in or outside Australia / section 121 Invitation to give comments etc. / subsection (5)"
     }
   ]
 }

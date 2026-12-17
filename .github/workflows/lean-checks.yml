@@ -259,3 +259,6 @@ jobs:
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/acl_manufacturer_remedies.json --output reports/acl_manufacturer_remedies_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/acl_manufacturer_remedies_checkpoint.json,reports/candidates/acl_manufacturer_remedies --batch reports/acl_manufacturer_remedies_retry_checkpoint.json,reports/candidates/acl_manufacturer_remedies_retry --output reports/acl_manufacturer_remedies_usage.json --check
           for candidate in reports/candidates/acl_manufacturer_remedies/*.lean reports/candidates/acl_manufacturer_remedies_retry/*.lean; do lake env lean "$candidate"; done
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/migration_cancel.json --output reports/migration_cancel_bindings.json --check
+          python3 tools/audit_draft_usage.py --batch reports/migration_cancel_checkpoint.json,reports/candidates/migration_cancel --batch reports/migration_cancel_retry_checkpoint.json,reports/candidates/migration_cancel_retry --output reports/migration_cancel_usage.json --check
+          for candidate in reports/candidates/migration_cancel/*.lean reports/candidates/migration_cancel_retry/*.lean; do lake env lean "$candidate"; done

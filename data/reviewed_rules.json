@@ -137285,6 +137285,430 @@
       "excerpt_sha256": "9e9d7d33c4495e722272ec89f6683726c34026cc0007307bde6ce8960f2e2685",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 249Z Company sending appointment forms or lists of proxies must send to all members / subsection (2)"
+    },
+    {
+      "id": "corp_rep_authentication",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The appointing member must sign or authenticate as prescribed.",
+      "boolean_inputs": [
+        "signed",
+        "prescribedAuthentication"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "signed"
+          },
+          {
+            "var": "prescribedAuthentication"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250A",
+      "provision_key": "v3:228aa6605cbd3dd68636d0c307c903da42761b2bdd344468ba2863c19bc96998",
+      "extractor_version": 5,
+      "excerpt_sha256": "a6942a5d204a8edd4fc7f693a16c20acfb31a17899cd2d4071b3c7c46e3b99e7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 250A Appointing a proxy / subsection (1)"
+    },
+    {
+      "id": "corp_rep_information",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The default information route requires all four items. Subsection (2) can vary the information requirement.",
+      "boolean_inputs": [
+        "memberNameAndAddress",
+        "companyName",
+        "proxyNameOrOffice",
+        "meetingsIdentified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "memberNameAndAddress"
+          },
+          {
+            "var": "companyName"
+          },
+          {
+            "var": "proxyNameOrOffice"
+          },
+          {
+            "var": "meetingsIdentified"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250A",
+      "provision_key": "v3:228aa6605cbd3dd68636d0c307c903da42761b2bdd344468ba2863c19bc96998",
+      "extractor_version": 5,
+      "excerpt_sha256": "a6942a5d204a8edd4fc7f693a16c20acfb31a17899cd2d4071b3c7c46e3b99e7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 250A Appointing a proxy / subsection (1)"
+    },
+    {
+      "id": "corp_rep_method_authentication",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Regulations may prescribe different authentication requirements for different delivery means. Compliance is supplied.",
+      "boolean_inputs": [
+        "authenticationMeetsApplicableRequirements"
+      ],
+      "formula": {
+        "var": "authenticationMeetsApplicableRequirements"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250A",
+      "provision_key": "v3:228aa6605cbd3dd68636d0c307c903da42761b2bdd344468ba2863c19bc96998",
+      "extractor_version": 5,
+      "excerpt_sha256": "a6942a5d204a8edd4fc7f693a16c20acfb31a17899cd2d4071b3c7c46e3b99e7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 250A Appointing a proxy / subsection (1A)"
+    },
+    {
+      "id": "corp_rep_constitution_information",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A constitution may permit an appointment containing only some required information. The applicable permission is supplied.",
+      "boolean_inputs": [
+        "constitutionAllowsProvidedInformation"
+      ],
+      "formula": {
+        "var": "constitutionAllowsProvidedInformation"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250A",
+      "provision_key": "v3:228aa6605cbd3dd68636d0c307c903da42761b2bdd344468ba2863c19bc96998",
+      "extractor_version": 5,
+      "excerpt_sha256": "a6942a5d204a8edd4fc7f693a16c20acfb31a17899cd2d4071b3c7c46e3b99e7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 250A Appointing a proxy / subsection (2)"
+    },
+    {
+      "id": "corp_rep_undated",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An undated appointment is treated as dated on the day it is given to the company.",
+      "boolean_inputs": [
+        "appointmentUndated"
+      ],
+      "formula": {
+        "var": "appointmentUndated"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250A",
+      "provision_key": "v3:228aa6605cbd3dd68636d0c307c903da42761b2bdd344468ba2863c19bc96998",
+      "extractor_version": 5,
+      "excerpt_sha256": "a6942a5d204a8edd4fc7f693a16c20acfb31a17899cd2d4071b3c7c46e3b99e7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 250A Appointing a proxy / subsection (3)"
+    },
+    {
+      "id": "corp_rep_later_revokes",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A later appointment revokes an earlier one if both could not be validly exercised at the meeting.",
+      "boolean_inputs": [
+        "laterAppointment",
+        "bothCouldNotBeValidlyExercised"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "laterAppointment"
+          },
+          {
+            "var": "bothCouldNotBeValidlyExercised"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250A",
+      "provision_key": "v3:228aa6605cbd3dd68636d0c307c903da42761b2bdd344468ba2863c19bc96998",
+      "extractor_version": 5,
+      "excerpt_sha256": "a6942a5d204a8edd4fc7f693a16c20acfb31a17899cd2d4071b3c7c46e3b99e7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 250A Appointing a proxy / subsection (7)"
+    },
+    {
+      "id": "corp_rep_attorney_authority",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where an attorney signs or authenticates, the authority or a certified copy must also be received in time.",
+      "boolean_inputs": [
+        "byAttorney",
+        "authorityOrCertifiedCopyReceived"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "byAttorney"
+            }
+          },
+          {
+            "var": "authorityOrCertifiedCopyReceived"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250B",
+      "provision_key": "v3:ce7fd697c714667e834933e29b81a868b6b77f322373d9fef8ffe0cf4e644445",
+      "extractor_version": 5,
+      "excerpt_sha256": "3188f75ffbaa966fced173a154d34e2a25b01f4d78a9113b3fab81b621731142",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 250B Proxy documents / subsection (1)"
+    },
+    {
+      "id": "corp_rep_appointment_received",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company must receive the appointment at least 48 hours before the meeting, subject to a valid reduction under (5).",
+      "boolean_inputs": [
+        "appointmentReceivedInTime"
+      ],
+      "formula": {
+        "var": "appointmentReceivedInTime"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250B",
+      "provision_key": "v3:ce7fd697c714667e834933e29b81a868b6b77f322373d9fef8ffe0cf4e644445",
+      "extractor_version": 5,
+      "excerpt_sha256": "3188f75ffbaa966fced173a154d34e2a25b01f4d78a9113b3fab81b621731142",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 250B Proxy documents / subsection (1)"
+    },
+    {
+      "id": "corp_rep_resumed_received",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the resumed part, the appointment and any authority must be received at least 48 hours before resumption, subject to (5).",
+      "boolean_inputs": [
+        "appointmentAndAnyAuthorityInTime"
+      ],
+      "formula": {
+        "var": "appointmentAndAnyAuthorityInTime"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250B",
+      "provision_key": "v3:ce7fd697c714667e834933e29b81a868b6b77f322373d9fef8ffe0cf4e644445",
+      "extractor_version": 5,
+      "excerpt_sha256": "3188f75ffbaa966fced173a154d34e2a25b01f4d78a9113b3fab81b621731142",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 250B Proxy documents / subsection (2)"
+    },
+    {
+      "id": "corp_rep_receipt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Receipt is at a listed office, fax or specified destination, or by other specified electronic means as prescribed.",
+      "boolean_inputs": [
+        "registeredOffice",
+        "registeredFax",
+        "specifiedPlaceFaxOrEmail",
+        "specifiedOtherElectronicReceivedAsPrescribed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "registeredOffice"
+          },
+          {
+            "var": "registeredFax"
+          },
+          {
+            "var": "specifiedPlaceFaxOrEmail"
+          },
+          {
+            "var": "specifiedOtherElectronicReceivedAsPrescribed"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250B",
+      "provision_key": "v3:ce7fd697c714667e834933e29b81a868b6b77f322373d9fef8ffe0cf4e644445",
+      "extractor_version": 5,
+      "excerpt_sha256": "3188f75ffbaa966fced173a154d34e2a25b01f4d78a9113b3fab81b621731142",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 250B Proxy documents / subsection (3)"
+    },
+    {
+      "id": "corp_rep_reduction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The constitution or meeting notice may reduce the 48-hour period. Applicable reduction is a supplied finding.",
+      "boolean_inputs": [
+        "constitutionOrNoticePermitsReduction"
+      ],
+      "formula": {
+        "var": "constitutionOrNoticePermitsReduction"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250B",
+      "provision_key": "v3:ce7fd697c714667e834933e29b81a868b6b77f322373d9fef8ffe0cf4e644445",
+      "extractor_version": 5,
+      "excerpt_sha256": "3188f75ffbaa966fced173a154d34e2a25b01f4d78a9113b3fab81b621731142",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 250B Proxy documents / subsection (5)"
+    },
+    {
+      "id": "corp_rep_vote_as_proxy",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A proxy unable to vote as a member may vote for an entitled member if directed and voting as directed.",
+      "boolean_inputs": [
+        "proxyNotEntitledAsMember",
+        "otherMemberCanVote",
+        "appointmentDirectsVote",
+        "votedAsDirected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proxyNotEntitledAsMember"
+          },
+          {
+            "var": "otherMemberCanVote"
+          },
+          {
+            "var": "appointmentDirectsVote"
+          },
+          {
+            "var": "votedAsDirected"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250C",
+      "provision_key": "v3:0d0817d46894114bfb268be0135a0ce666ec856506836ee95a8e1a40497bab88",
+      "extractor_version": 5,
+      "excerpt_sha256": "43674c75d470ce314bac8e48cc6584804672c511483543de053fbc7e66c81310",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 250C Validity of proxy vote / subsection (1)"
+    },
+    {
+      "id": "corp_rep_vote_protected",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The default protection covers the listed events absent written notice before the start or resumption. Timely notice removes this protection, without deciding validity.",
+      "boolean_inputs": [
+        "replaceableRuleApplies",
+        "voteCast",
+        "timelyWrittenNoticeOfMatter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "replaceableRuleApplies"
+          },
+          {
+            "var": "voteCast"
+          },
+          {
+            "not": {
+              "var": "timelyWrittenNoticeOfMatter"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250C",
+      "provision_key": "v3:0d0817d46894114bfb268be0135a0ce666ec856506836ee95a8e1a40497bab88",
+      "extractor_version": 5,
+      "excerpt_sha256": "43674c75d470ce314bac8e48cc6584804672c511483543de053fbc7e66c81310",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 250C Validity of proxy vote / subsection (2)"
+    },
+    {
+      "id": "corp_rep_representative",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A body corporate may appoint an individual for powers in the listed meeting, resolution or proxy contexts.",
+      "boolean_inputs": [
+        "bodyCorporateAppointsIndividual",
+        "powerWithinPermittedContext"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporateAppointsIndividual"
+          },
+          {
+            "var": "powerWithinPermittedContext"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250D",
+      "provision_key": "v3:18053419914da6542e551249f6547443c78173d3b94bf8229edf1a390e614d87",
+      "extractor_version": 5,
+      "excerpt_sha256": "904e6a40638d7198424048bc1b7d2e3a9be3e2eb868837963db4222b016efeb4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 250D Body corporate representative / subsection (1)"
+    },
+    {
+      "id": "corp_rep_position",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An appointment by position must identify the position. Restrictions may be included.",
+      "boolean_inputs": [
+        "byPosition",
+        "positionIdentified"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "byPosition"
+            }
+          },
+          {
+            "var": "positionIdentified"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250D",
+      "provision_key": "v3:18053419914da6542e551249f6547443c78173d3b94bf8229edf1a390e614d87",
+      "extractor_version": 5,
+      "excerpt_sha256": "904e6a40638d7198424048bc1b7d2e3a9be3e2eb868837963db4222b016efeb4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 250D Body corporate representative / subsection (2)"
+    },
+    {
+      "id": "corp_rep_one_at_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Multiple representatives may be appointed, but only one may exercise the body’s powers at a time.",
+      "boolean_inputs": [
+        "moreThanOneExercising"
+      ],
+      "formula": {
+        "not": {
+          "var": "moreThanOneExercising"
+        }
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250D",
+      "provision_key": "v3:18053419914da6542e551249f6547443c78173d3b94bf8229edf1a390e614d87",
+      "extractor_version": 5,
+      "excerpt_sha256": "904e6a40638d7198424048bc1b7d2e3a9be3e2eb868837963db4222b016efeb4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 250D Body corporate representative / subsection (3)"
+    },
+    {
+      "id": "corp_rep_default_powers",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Unless otherwise specified, the representative may exercise all powers the body could exercise at the meeting or in the vote.",
+      "boolean_inputs": [
+        "otherwiseSpecified",
+        "powerBodyCouldExercise"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "otherwiseSpecified"
+            }
+          },
+          {
+            "var": "powerBodyCouldExercise"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "250D",
+      "provision_key": "v3:18053419914da6542e551249f6547443c78173d3b94bf8229edf1a390e614d87",
+      "extractor_version": 5,
+      "excerpt_sha256": "904e6a40638d7198424048bc1b7d2e3a9be3e2eb868837963db4222b016efeb4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 250D Body corporate representative / subsection (4)"
     }
   ]
 }

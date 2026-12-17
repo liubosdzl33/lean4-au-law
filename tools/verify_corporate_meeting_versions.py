@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OLD = ROOT / "data/manifest_reviewed_rules.json"
 NEW = ROOT / "data/campaign_manifests/corporations-act-2001-C2026C00553.json"
 OUTPUT = ROOT / "data/corporate_meeting_version_comparison.json"
-LABELS = ("249D", "249E", "249F", "249G", "249H", "249HA", "249M", "249Q", "249R", "249S", "249T", "249U", "249V", "249J", "249K", "249L", "249N", "249O", "249P", "249W", "249X", "249Y", "249Z")
+LABELS = ("249D", "249E", "249F", "249G", "249H", "249HA", "249M", "249Q", "249R", "249S", "249T", "249U", "249V", "249J", "249K", "249L", "249N", "249O", "249P", "249W", "249X", "249Y", "249Z", "250A", "250B", "250C", "250D")
 
 
 def sources():
@@ -52,6 +52,7 @@ def check_metadata(report):
     for label, row in report["matching_provisions"].items():
         prefix = ("corporations_members" if label in ("249N", "249O", "249P") else
                   "corporations_notices" if label in ("249J", "249K", "249L") else
+                  "corporations_representation" if label in ("250A", "250B", "250C", "250D") else
                   "corporations_proxy" if label in ("249W", "249X", "249Y", "249Z") else
                   "corporations_conduct" if label in ("249M", "249Q", "249R", "249S", "249T", "249U", "249V")
                   else "corporations_meetings")

@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T14:59:02.434708+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250A",
+  "provision_key": "v3:228aa6605cbd3dd68636d0c307c903da42761b2bdd344468ba2863c19bc96998",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 250A Appointing a proxy",
+  "extractor_version": 5,
+  "provision_sha256": "a6942a5d204a8edd4fc7f693a16c20acfb31a17899cd2d4071b3c7c46e3b99e7",
+  "focus": "7",
+  "focus_span": {
+    "start": 982,
+    "end": 1096,
+    "sha256": "ad03ad549879a32c358e665b7c78c7b7584c805a5dfe8e3a45b5139e3d4f6bbf"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name the rule later_revokes. Use separate facts for a later appointment and whether both appointments could not be validly exercised. Return true when the later appointment revokes the earlier one.",
+  "usage": {
+    "elapsed_ms": 1651.58,
+    "prompt_sha256": "20df9bbd6e5b1c87c9ce6d4aed04a51e1de4bf2f1e486e9a41fc33403e589069",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 352,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 132,
+    "load_duration_ns": 135293172
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1651.58,
+        "prompt_sha256": "20df9bbd6e5b1c87c9ce6d4aed04a51e1de4bf2f1e486e9a41fc33403e589069",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 352,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 132,
+        "load_duration_ns": 135293172
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "later_revokes",
+    "meaning": "true means the later appointment revokes the earlier one",
+    "inputs": [
+      "later_appointment",
+      "both_appointments_invalid"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "later_appointment",
+          "value": true
+        },
+        {
+          "input": "both_appointments_invalid",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the legal effect of revocation is not modeled",
+      "the conditions for invalidity of appointments are not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "later_appointment"
+      },
+      {
+        "var": "both_appointments_invalid"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 982,
+    "end": 1096,
+    "sha256": "ad03ad549879a32c358e665b7c78c7b7584c805a5dfe8e3a45b5139e3d4f6bbf"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

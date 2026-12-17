@@ -1,0 +1,234 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/proxy_appointments/250A.json",
+      "reviewed_rule": "corp_rep_later_revokes",
+      "variables": [
+        "laterAppointment",
+        "cannotBothExercise"
+      ],
+      "candidate_bindings": {
+        "later_appointment": {
+          "var": "laterAppointment"
+        },
+        "appointments_incompatible": {
+          "var": "cannotBothExercise"
+        }
+      },
+      "reviewed_bindings": {
+        "laterAppointment": {
+          "var": "laterAppointment"
+        },
+        "bothCouldNotBeValidlyExercised": {
+          "var": "cannotBothExercise"
+        }
+      },
+      "assumptions": "Incompatibility means the two appointments could not both be validly exercised at this meeting."
+    },
+    {
+      "candidate": "reports/candidates/proxy_appointments/250B.json",
+      "reviewed_rule": "corp_rep_attorney_authority",
+      "variables": [
+        "byAttorney",
+        "authorityOrCopy"
+      ],
+      "candidate_bindings": {
+        "by_attorney": {
+          "var": "byAttorney"
+        },
+        "authority_or_copy_received": {
+          "var": "authorityOrCopy"
+        }
+      },
+      "reviewed_bindings": {
+        "byAttorney": {
+          "var": "byAttorney"
+        },
+        "authorityOrCertifiedCopyReceived": {
+          "var": "authorityOrCopy"
+        }
+      },
+      "assumptions": "Receipt means timely receipt of the authority or a certified copy. This checks the authority requirement alone, not overall appointment validity."
+    },
+    {
+      "candidate": "reports/candidates/proxy_appointments/250C.json",
+      "reviewed_rule": "corp_rep_vote_protected",
+      "variables": [
+        "applies",
+        "cast",
+        "notice"
+      ],
+      "candidate_bindings": {
+        "replaceable_rule_applies": {
+          "var": "applies"
+        },
+        "proxy_vote_cast": {
+          "var": "cast"
+        },
+        "notice_received_on_time": {
+          "var": "notice"
+        }
+      },
+      "reviewed_bindings": {
+        "replaceableRuleApplies": {
+          "var": "applies"
+        },
+        "voteCast": {
+          "var": "cast"
+        },
+        "timelyWrittenNoticeOfMatter": {
+          "var": "notice"
+        }
+      },
+      "assumptions": "Notice means written notice of the specified event received before the start or resumption. The event is supplied."
+    },
+    {
+      "candidate": "reports/candidates/proxy_appointments/250D.json",
+      "reviewed_rule": "corp_rep_one_at_time",
+      "variables": [
+        "multiple"
+      ],
+      "candidate_bindings": {
+        "more_than_one_exercising": {
+          "var": "multiple"
+        }
+      },
+      "reviewed_bindings": {
+        "moreThanOneExercising": {
+          "var": "multiple"
+        }
+      },
+      "assumptions": "The input means at least two distinct representatives exercising powers simultaneously. The formula says at most one, including zero."
+    },
+    {
+      "candidate": "reports/candidates/proxy_appointments/initial/250A.json",
+      "reviewed_rule": "corp_rep_later_revokes",
+      "variables": [
+        "later",
+        "bothIndividuallyInvalid",
+        "cannotBothExercise"
+      ],
+      "candidate_bindings": {
+        "later_appointment": {
+          "var": "later"
+        },
+        "both_appointments_invalid": {
+          "var": "bothIndividuallyInvalid"
+        }
+      },
+      "reviewed_bindings": {
+        "laterAppointment": {
+          "var": "later"
+        },
+        "bothCouldNotBeValidlyExercised": {
+          "var": "cannotBothExercise"
+        }
+      },
+      "assumptions": "The initial draft is read as both appointments individually invalid. Incompatibility can exist even if each is valid alone.",
+      "domain": {
+        "or": [
+          {
+            "not": {
+              "var": "bothIndividuallyInvalid"
+            }
+          },
+          {
+            "var": "cannotBothExercise"
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/proxy_appointments/initial/250B.json",
+      "reviewed_rule": "corp_rep_attorney_authority",
+      "variables": [
+        "byAttorney",
+        "authority",
+        "certifiedCopy"
+      ],
+      "candidate_bindings": {
+        "appointment_by_attorney": {
+          "var": "byAttorney"
+        },
+        "authority_received": {
+          "var": "authority"
+        },
+        "certified_copy_received": {
+          "var": "certifiedCopy"
+        }
+      },
+      "reviewed_bindings": {
+        "byAttorney": {
+          "var": "byAttorney"
+        },
+        "authorityOrCertifiedCopyReceived": {
+          "or": [
+            {
+              "var": "authority"
+            },
+            {
+              "var": "certifiedCopy"
+            }
+          ]
+        }
+      },
+      "assumptions": "Receipt means timely receipt. The initial draft combines alternatives incorrectly."
+    },
+    {
+      "candidate": "reports/candidates/proxy_appointments/initial/250D.json",
+      "reviewed_rule": "corp_rep_one_at_time",
+      "variables": [
+        "anyExercising",
+        "multiple"
+      ],
+      "candidate_bindings": {
+        "representative_exercising_powers": {
+          "var": "anyExercising"
+        }
+      },
+      "reviewed_bindings": {
+        "moreThanOneExercising": {
+          "var": "multiple"
+        }
+      },
+      "assumptions": "The initial singular input is interpreted as any representative exercising powers. This differs from at most one.",
+      "domain": {
+        "or": [
+          {
+            "not": {
+              "var": "multiple"
+            }
+          },
+          {
+            "var": "anyExercising"
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/proxy_appointments/intermediate/250B.json",
+      "reviewed_rule": "corp_rep_attorney_authority",
+      "variables": [
+        "byAttorney",
+        "authorityOrCopy"
+      ],
+      "candidate_bindings": {
+        "by_attorney": {
+          "var": "byAttorney"
+        },
+        "authority_or_copy_received": {
+          "var": "authorityOrCopy"
+        }
+      },
+      "reviewed_bindings": {
+        "byAttorney": {
+          "var": "byAttorney"
+        },
+        "authorityOrCertifiedCopyReceived": {
+          "var": "authorityOrCopy"
+        }
+      },
+      "assumptions": "The intermediate draft used conjunction in place of the two statutory alternatives."
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T14:59:27.754923+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250D",
+  "provision_key": "v3:18053419914da6542e551249f6547443c78173d3b94bf8229edf1a390e614d87",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 250D Body corporate representative",
+  "extractor_version": 5,
+  "provision_sha256": "904e6a40638d7198424048bc1b7d2e3a9be3e2eb868837963db4222b016efeb4",
+  "focus": "3",
+  "focus_span": {
+    "start": 628,
+    "end": 762,
+    "sha256": "d6f7c856b81a8f79ca3b6b27d016aed136865748e786e71c429a2ad7053fe0aa"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name the rule one_at_time. Return true if no more than one representative is exercising the body corporate's powers at the same time.",
+  "usage": {
+    "elapsed_ms": 1151.93,
+    "prompt_sha256": "a525c9dddbddceaef388ac65aaf54ce8247ba9149b61bc4e7c03518722fd8631",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 345,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 96,
+    "load_duration_ns": 133935167
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1151.93,
+        "prompt_sha256": "a525c9dddbddceaef388ac65aaf54ce8247ba9149b61bc4e7c03518722fd8631",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 345,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 96,
+        "load_duration_ns": 133935167
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "one_at_time",
+    "meaning": "true means no more than one representative is exercising the body corporate's powers at the same time",
+    "inputs": [
+      "representative_exercising_powers"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "representative_exercising_powers",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the text does not model the number of representatives appointed, only the number exercising powers"
+    ]
+  },
+  "formula": {
+    "not": {
+      "var": "representative_exercising_powers"
+    }
+  },
+  "evidence_span": {
+    "start": 628,
+    "end": 761,
+    "sha256": "7fede79522f9fa96351d2c062704554525eb36d835a2c2433810358f70958fb6"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

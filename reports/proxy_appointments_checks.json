@@ -1,0 +1,12 @@
+{
+  "module": "LeanAuLaw.Commonwealth.ProxyAppointments",
+  "finite_comparisons": {
+    "form": 137,
+    "receipt": 96,
+    "timing": 980,
+    "votes": 84,
+    "representatives": 157
+  },
+  "generated_lean_sha256": "aa0e5a5f87fda06a7765c34233a7b84779b630e3420458233f84d44c1bb96d4b",
+  "limits": "Synthetic supplied legal findings. Receipt timing and specified-event protection do not establish overall appointment or vote validity."
+}

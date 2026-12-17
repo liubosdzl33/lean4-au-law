@@ -1,0 +1,104 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T14:59:09.438177+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "250B",
+  "provision_key": "v3:ce7fd697c714667e834933e29b81a868b6b77f322373d9fef8ffe0cf4e644445",
+  "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 6 — Proxies and body corporate representatives / section 250B Proxy documents",
+  "extractor_version": 5,
+  "provision_sha256": "3188f75ffbaa966fced173a154d34e2a25b01f4d78a9113b3fab81b621731142",
+  "focus": "1",
+  "focus_span": {
+    "start": 72,
+    "end": 615,
+    "sha256": "e8d2f8ee36c1f78cc7c0104d4ee2fe27b87fc23bac39b7b028e3a19a5056c8b4"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Name the rule attorney_authority. Return true if the appointment was not made by an attorney or the authority or certified copy was received in time.",
+  "usage": {
+    "elapsed_ms": 1815.15,
+    "prompt_sha256": "5d64c0786c883222623eebe466434748ea873755149149db52960b9132114703",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 439,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 168,
+    "load_duration_ns": 139349962
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1815.15,
+        "prompt_sha256": "5d64c0786c883222623eebe466434748ea873755149149db52960b9132114703",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 439,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 168,
+        "load_duration_ns": 139349962
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "attorney_authority",
+    "meaning": "true means the appointment was not made by an attorney or the authority or certified copy was received in time",
+    "inputs": [
+      "appointment_by_attorney",
+      "authority_received",
+      "certified_copy_received"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "appointment_by_attorney",
+          "value": false
+        },
+        {
+          "input": "authority_received",
+          "value": true
+        },
+        {
+          "input": "certified_copy_received",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "adjournment_of_meeting",
+      "regulations_made_for_purposes_of_subsection_250A(1)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "not": {
+          "var": "appointment_by_attorney"
+        }
+      },
+      {
+        "var": "authority_received"
+      },
+      {
+        "var": "certified_copy_received"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 283,
+    "end": 562,
+    "sha256": "3c4b03bea50b3057bc123abf19a3194ea80126820416d7d3b98973745880962d"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -38,6 +38,13 @@ jobs:
         run: |
           python3 -m tools.verify_corporate_meeting_versions --check
           python3 -m tools.check_corporate_meetings --check --verify-lean
+      - name: Check proxy appointments and corporate representatives
+        run: |
+          python3 -m tools.check_proxy_appointments --check --verify-lean
+          python3 -m tools.check_boolean_draft_artifacts --directory reports/candidates/proxy_appointments --sections 250A 250B 250C 250D --verify-lean
+          python3 -m tools.check_boolean_draft_artifacts --directory reports/candidates/proxy_appointments/initial --sections 250A 250B 250D --verify-lean
+          python3 -m tools.check_boolean_draft_artifacts --directory reports/candidates/proxy_appointments/intermediate --sections 250B --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/proxy_appointments.json --output reports/proxy_appointments_bindings.json --check
       - name: Check meeting proxies and adjourned business
         run: |
           python3 -m tools.check_meeting_proxies --check --verify-lean

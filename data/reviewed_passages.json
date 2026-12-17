@@ -4688,6 +4688,110 @@
               "sha256": "c345867a3c17f8110300469dd62ce17bd56fa47c5974fac7cc545d7f876efc38"
             }
           }
+        },
+        "250A": {
+          "provision_key": "v3:228aa6605cbd3dd68636d0c307c903da42761b2bdd344468ba2863c19bc96998",
+          "text_sha256": "a6942a5d204a8edd4fc7f693a16c20acfb31a17899cd2d4071b3c7c46e3b99e7",
+          "passages": {
+            "250A(1)": {
+              "start": 24,
+              "end": 459,
+              "sha256": "b2249dc010495c6a94c760ab6d813c07b56be4420f2ab6fbae2b53f561adb497"
+            },
+            "250A(1A)": {
+              "start": 460,
+              "end": 665,
+              "sha256": "5bedfa49140280d53fc5788cda7e6e36c9715b46d3f0564d30378c6ad23a73dd"
+            },
+            "250A(2)": {
+              "start": 666,
+              "end": 837,
+              "sha256": "1a4b86f2f76f81c8da72b8e26f60d847dcaafbc425c6d06652a69216f5c1f5ce"
+            },
+            "250A(3)": {
+              "start": 838,
+              "end": 931,
+              "sha256": "b28796d599d0fa308e14c6791a491983f5c440b8b8878dc611b0bd001501ad18"
+            },
+            "250A(6)": {
+              "start": 932,
+              "end": 981,
+              "sha256": "1ece0b9fd241fd800d4baf50e7d954acc1c96423180a91e828038f6c4c76f441"
+            },
+            "250A(7)": {
+              "start": 982,
+              "end": 1096,
+              "sha256": "ad03ad549879a32c358e665b7c78c7b7584c805a5dfe8e3a45b5139e3d4f6bbf"
+            }
+          }
+        },
+        "250B": {
+          "provision_key": "v3:ce7fd697c714667e834933e29b81a868b6b77f322373d9fef8ffe0cf4e644445",
+          "text_sha256": "3188f75ffbaa966fced173a154d34e2a25b01f4d78a9113b3fab81b621731142",
+          "passages": {
+            "250B(1)": {
+              "start": 72,
+              "end": 614,
+              "sha256": "dc0ff28f1155536af180104f284989f86a96ff37982091cb7ae67f45407054c5"
+            },
+            "250B(2)": {
+              "start": 615,
+              "end": 858,
+              "sha256": "faad6a95cd04b8fda830d76d93b9e682183581d5675848fcf36c22833ed18cf2"
+            },
+            "250B(3)": {
+              "start": 859,
+              "end": 1544,
+              "sha256": "e9bc1b9f448edfe990b1eb91ee313d9d6ae1c75d77837916902caa015c7f6143"
+            },
+            "250B(5)": {
+              "start": 1545,
+              "end": 1681,
+              "sha256": "b209f0c49d843ffaac2328cc33098eccdd28cec48024439af62d86da04d94921"
+            }
+          }
+        },
+        "250C": {
+          "provision_key": "v3:0d0817d46894114bfb268be0135a0ce666ec856506836ee95a8e1a40497bab88",
+          "text_sha256": "43674c75d470ce314bac8e48cc6584804672c511483543de053fbc7e66c81310",
+          "passages": {
+            "250C(1)": {
+              "start": 81,
+              "end": 396,
+              "sha256": "85ebaa65c18f6ff3f2958378a69aa797f0e5b2e817a0fa68fb66f90600dea6c6"
+            },
+            "250C(2)": {
+              "start": 397,
+              "end": 1020,
+              "sha256": "d884095d997e529348fdbc85ddc8e3cd17010163822f5f82ec90b801f94d828b"
+            }
+          }
+        },
+        "250D": {
+          "provision_key": "v3:18053419914da6542e551249f6547443c78173d3b94bf8229edf1a390e614d87",
+          "text_sha256": "904e6a40638d7198424048bc1b7d2e3a9be3e2eb868837963db4222b016efeb4",
+          "passages": {
+            "250D(1)": {
+              "start": 35,
+              "end": 445,
+              "sha256": "b94b0c81a4368ccea4feaf8f41144c06a7272348bba55edeade3da8064eb3bc6"
+            },
+            "250D(2)": {
+              "start": 446,
+              "end": 627,
+              "sha256": "81e2f7b6a0655c2ca58b068f1b8088615fb932e77914659d58ffbee86f7f6f59"
+            },
+            "250D(3)": {
+              "start": 628,
+              "end": 761,
+              "sha256": "7fede79522f9fa96351d2c062704554525eb36d835a2c2433810358f70958fb6"
+            },
+            "250D(4)": {
+              "start": 762,
+              "end": 1047,
+              "sha256": "0d41a8707cad047f750f4ed34a9760be33a6941eeba0df8ea67fbb4038a45a56"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -5996,6 +6100,57 @@
         ],
         "corp_proxy_strict_liability": [
           "249Z(2)"
+        ],
+        "corp_rep_authentication": [
+          "250A(1)"
+        ],
+        "corp_rep_information": [
+          "250A(1)"
+        ],
+        "corp_rep_method_authentication": [
+          "250A(1A)"
+        ],
+        "corp_rep_constitution_information": [
+          "250A(2)"
+        ],
+        "corp_rep_undated": [
+          "250A(3)"
+        ],
+        "corp_rep_later_revokes": [
+          "250A(7)"
+        ],
+        "corp_rep_attorney_authority": [
+          "250B(1)"
+        ],
+        "corp_rep_appointment_received": [
+          "250B(1)"
+        ],
+        "corp_rep_resumed_received": [
+          "250B(2)"
+        ],
+        "corp_rep_receipt": [
+          "250B(3)"
+        ],
+        "corp_rep_reduction": [
+          "250B(5)"
+        ],
+        "corp_rep_vote_as_proxy": [
+          "250C(1)"
+        ],
+        "corp_rep_vote_protected": [
+          "250C(2)"
+        ],
+        "corp_rep_representative": [
+          "250D(1)"
+        ],
+        "corp_rep_position": [
+          "250D(2)"
+        ],
+        "corp_rep_one_at_time": [
+          "250D(3)"
+        ],
+        "corp_rep_default_powers": [
+          "250D(4)"
         ]
       }
     },

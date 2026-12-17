@@ -6,6 +6,20 @@ Australian, Western Australian, Victorian, Queensland, Tasmanian and
 Northern Territory pilots represented in Lean; this is not a review of all
 Australian legislation.
 
+## Proxy appointments and corporate representatives
+
+The [appointment model](../docs/PROXY_APPOINTMENTS.md) checks 1,454 synthetic
+cases. The 48-hour deadline includes the boundary and may be reduced under
+section 250B(5). Timely written notice removes the specific protection in
+section 250C(2) without establishing invalidity. Section 250D limits
+simultaneous exercise to one representative.
+
+The [local draft comparisons](proxy_appointments_bindings.json) show that
+four final proposals agree over 18 assignments under supplied mappings.
+Earlier drafts differ in 10 of 21 assignments, including confusing
+alternative documents with cumulative requirements. These are draft
+encoding differences, not established conflicts in the legislation.
+
 ## Proxies and adjourned business
 
 The [proxy model](../docs/MEETING_PROXIES.md) checks 5,510 synthetic cases.

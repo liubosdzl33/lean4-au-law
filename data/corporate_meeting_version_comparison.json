@@ -130,6 +130,26 @@
       "text_sha256": "9e9d7d33c4495e722272ec89f6683726c34026cc0007307bde6ce8960f2e2685",
       "old_provision_key": "v3:98247fef1793866f7ca98c20504a264a6d9f73ada6010c9d53e173f3ea7291c4",
       "new_provision_key": "v3:e91772c79cd1d90040cbdaffc60bf1ae1820bc53fd7e95e096da6db241e4d68a"
+    },
+    "250A": {
+      "text_sha256": "a6942a5d204a8edd4fc7f693a16c20acfb31a17899cd2d4071b3c7c46e3b99e7",
+      "old_provision_key": "v3:228aa6605cbd3dd68636d0c307c903da42761b2bdd344468ba2863c19bc96998",
+      "new_provision_key": "v3:726061c2fc15ea0441675fcd181ac53a23ce26ca03f55c7fe459401cc05156fb"
+    },
+    "250B": {
+      "text_sha256": "3188f75ffbaa966fced173a154d34e2a25b01f4d78a9113b3fab81b621731142",
+      "old_provision_key": "v3:ce7fd697c714667e834933e29b81a868b6b77f322373d9fef8ffe0cf4e644445",
+      "new_provision_key": "v3:b27607368ef461930195bc073abfb9aff012f8b251a6dc5c6de03cc1e033a27f"
+    },
+    "250C": {
+      "text_sha256": "43674c75d470ce314bac8e48cc6584804672c511483543de053fbc7e66c81310",
+      "old_provision_key": "v3:0d0817d46894114bfb268be0135a0ce666ec856506836ee95a8e1a40497bab88",
+      "new_provision_key": "v3:673e0e0bbcad0a4912683395ffd747c391202c725e95e4bd85566d0c7ff1b662"
+    },
+    "250D": {
+      "text_sha256": "904e6a40638d7198424048bc1b7d2e3a9be3e2eb868837963db4222b016efeb4",
+      "old_provision_key": "v3:18053419914da6542e551249f6547443c78173d3b94bf8229edf1a390e614d87",
+      "new_provision_key": "v3:180acf3ce4ed7e7b61ec2031fa240ac145c328c087f8151ad3d56d047ffa5814"
     }
   },
   "limits": "Exact normalized extracted text for these provisions only. Other provisions and legal context may change."

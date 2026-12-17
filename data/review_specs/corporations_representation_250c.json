@@ -1,0 +1,84 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250C",
+  "provision_key": "v3:0d0817d46894114bfb268be0135a0ce666ec856506836ee95a8e1a40497bab88",
+  "provision_sha256": "43674c75d470ce314bac8e48cc6584804672c511483543de053fbc7e66c81310",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250C(1)": {
+      "start": 81,
+      "end": 396,
+      "sha256": "85ebaa65c18f6ff3f2958378a69aa797f0e5b2e817a0fa68fb66f90600dea6c6"
+    },
+    "250C(2)": {
+      "start": 397,
+      "end": 1020,
+      "sha256": "d884095d997e529348fdbc85ddc8e3cd17010163822f5f82ec90b801f94d828b"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_rep_vote_as_proxy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "proxyNotEntitledAsMember",
+        "otherMemberCanVote",
+        "appointmentDirectsVote",
+        "votedAsDirected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proxyNotEntitledAsMember"
+          },
+          {
+            "var": "otherMemberCanVote"
+          },
+          {
+            "var": "appointmentDirectsVote"
+          },
+          {
+            "var": "votedAsDirected"
+          }
+        ]
+      },
+      "review_note": "A proxy unable to vote as a member may vote for an entitled member if directed and voting as directed.",
+      "passage_ids": [
+        "250C(1)"
+      ]
+    },
+    {
+      "id": "corp_rep_vote_protected",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "replaceableRuleApplies",
+        "voteCast",
+        "timelyWrittenNoticeOfMatter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "replaceableRuleApplies"
+          },
+          {
+            "var": "voteCast"
+          },
+          {
+            "not": {
+              "var": "timelyWrittenNoticeOfMatter"
+            }
+          }
+        ]
+      },
+      "review_note": "The default protection covers the listed events absent written notice before the start or resumption. Timely notice removes this protection, without deciding validity.",
+      "passage_ids": [
+        "250C(2)"
+      ]
+    }
+  ]
+}

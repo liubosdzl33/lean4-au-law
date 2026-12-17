@@ -1,0 +1,124 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "250D",
+  "provision_key": "v3:18053419914da6542e551249f6547443c78173d3b94bf8229edf1a390e614d87",
+  "provision_sha256": "904e6a40638d7198424048bc1b7d2e3a9be3e2eb868837963db4222b016efeb4",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "250D(1)": {
+      "start": 35,
+      "end": 445,
+      "sha256": "b94b0c81a4368ccea4feaf8f41144c06a7272348bba55edeade3da8064eb3bc6"
+    },
+    "250D(2)": {
+      "start": 446,
+      "end": 627,
+      "sha256": "81e2f7b6a0655c2ca58b068f1b8088615fb932e77914659d58ffbee86f7f6f59"
+    },
+    "250D(3)": {
+      "start": 628,
+      "end": 761,
+      "sha256": "7fede79522f9fa96351d2c062704554525eb36d835a2c2433810358f70958fb6"
+    },
+    "250D(4)": {
+      "start": 762,
+      "end": 1047,
+      "sha256": "0d41a8707cad047f750f4ed34a9760be33a6941eeba0df8ea67fbb4038a45a56"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_rep_representative",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "bodyCorporateAppointsIndividual",
+        "powerWithinPermittedContext"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporateAppointsIndividual"
+          },
+          {
+            "var": "powerWithinPermittedContext"
+          }
+        ]
+      },
+      "review_note": "A body corporate may appoint an individual for powers in the listed meeting, resolution or proxy contexts.",
+      "passage_ids": [
+        "250D(1)"
+      ]
+    },
+    {
+      "id": "corp_rep_position",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "byPosition",
+        "positionIdentified"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "byPosition"
+            }
+          },
+          {
+            "var": "positionIdentified"
+          }
+        ]
+      },
+      "review_note": "An appointment by position must identify the position. Restrictions may be included.",
+      "passage_ids": [
+        "250D(2)"
+      ]
+    },
+    {
+      "id": "corp_rep_one_at_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "moreThanOneExercising"
+      ],
+      "formula": {
+        "not": {
+          "var": "moreThanOneExercising"
+        }
+      },
+      "review_note": "Multiple representatives may be appointed, but only one may exercise the body’s powers at a time.",
+      "passage_ids": [
+        "250D(3)"
+      ]
+    },
+    {
+      "id": "corp_rep_default_powers",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "otherwiseSpecified",
+        "powerBodyCouldExercise"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "otherwiseSpecified"
+            }
+          },
+          {
+            "var": "powerBodyCouldExercise"
+          }
+        ]
+      },
+      "review_note": "Unless otherwise specified, the representative may exercise all powers the body could exercise at the meeting or in the vote.",
+      "passage_ids": [
+        "250D(4)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/proxy_appointments/250A.json",
+      "candidate_sha256": "733952c50e1da4d4840b1298556a288ed1814dd2599ab17fb4884ff882190803",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:228aa6605cbd3dd68636d0c307c903da42761b2bdd344468ba2863c19bc96998",
+      "reviewed_rule": "corp_rep_later_revokes",
+      "reviewed_formula_sha256": "a9f6ffaa2488ee5aadeff3100055f7ebef977336b36480c3ca51b09d9c7e5bd2",
+      "assumptions": "Incompatibility means the two appointments could not both be validly exercised at this meeting.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/proxy_appointments/250B.json",
+      "candidate_sha256": "a8c8352c3895ddcaab0264b71eb900237c9d485c66f2c7ef33c461842707d281",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:ce7fd697c714667e834933e29b81a868b6b77f322373d9fef8ffe0cf4e644445",
+      "reviewed_rule": "corp_rep_attorney_authority",
+      "reviewed_formula_sha256": "c7f9d49420ba4596b9492d3ee672d1204de9652b575e5197a4e450d7cfa90169",
+      "assumptions": "Receipt means timely receipt of the authority or a certified copy. This checks the authority requirement alone, not overall appointment validity.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/proxy_appointments/250C.json",
+      "candidate_sha256": "6e22fb3db80b99b61fa6cd6b30e604c0237bf480c313de18ff963eb4632ae161",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:0d0817d46894114bfb268be0135a0ce666ec856506836ee95a8e1a40497bab88",
+      "reviewed_rule": "corp_rep_vote_protected",
+      "reviewed_formula_sha256": "4098901fd88444330f1d83b500b8e025e72d0b4988203c03031ac4c98447f756",
+      "assumptions": "Notice means written notice of the specified event received before the start or resumption. The event is supplied.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/proxy_appointments/250D.json",
+      "candidate_sha256": "5bc1d64962c14493b83a063cee298608e030b17de7a7d533e33098b4374be55c",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:18053419914da6542e551249f6547443c78173d3b94bf8229edf1a390e614d87",
+      "reviewed_rule": "corp_rep_one_at_time",
+      "reviewed_formula_sha256": "194d828175802fa8257458d6fe55ab19f6694ee1155ca2693c25530fbc3d7ec8",
+      "assumptions": "The input means at least two distinct representatives exercising powers simultaneously. The formula says at most one, including zero.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/proxy_appointments/initial/250A.json",
+      "candidate_sha256": "349ca84fac9943217a1c12d1b1ff3b794ba5d8303ac4b6801ce4e4d2b937d3e2",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:228aa6605cbd3dd68636d0c307c903da42761b2bdd344468ba2863c19bc96998",
+      "reviewed_rule": "corp_rep_later_revokes",
+      "reviewed_formula_sha256": "a9f6ffaa2488ee5aadeff3100055f7ebef977336b36480c3ca51b09d9c7e5bd2",
+      "assumptions": "The initial draft is read as both appointments individually invalid. Incompatibility can exist even if each is valid alone.",
+      "assignments": 6,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "later": true,
+            "bothIndividuallyInvalid": false,
+            "cannotBothExercise": true
+          },
+          "candidate_inputs": {
+            "later_appointment": true,
+            "both_appointments_invalid": false
+          },
+          "reviewed_inputs": {
+            "laterAppointment": true,
+            "bothCouldNotBeValidlyExercised": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/proxy_appointments/initial/250B.json",
+      "candidate_sha256": "03d4af2b80590cb976448db9e39fe2219346c5801bdde058329e19a566eeef47",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:ce7fd697c714667e834933e29b81a868b6b77f322373d9fef8ffe0cf4e644445",
+      "reviewed_rule": "corp_rep_attorney_authority",
+      "reviewed_formula_sha256": "c7f9d49420ba4596b9492d3ee672d1204de9652b575e5197a4e450d7cfa90169",
+      "assumptions": "Receipt means timely receipt. The initial draft combines alternatives incorrectly.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "byAttorney": false,
+            "authority": false,
+            "certifiedCopy": false
+          },
+          "candidate_inputs": {
+            "appointment_by_attorney": false,
+            "authority_received": false,
+            "certified_copy_received": false
+          },
+          "reviewed_inputs": {
+            "byAttorney": false,
+            "authorityOrCertifiedCopyReceived": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "byAttorney": false,
+            "authority": false,
+            "certifiedCopy": true
+          },
+          "candidate_inputs": {
+            "appointment_by_attorney": false,
+            "authority_received": false,
+            "certified_copy_received": true
+          },
+          "reviewed_inputs": {
+            "byAttorney": false,
+            "authorityOrCertifiedCopyReceived": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "byAttorney": false,
+            "authority": true,
+            "certifiedCopy": false
+          },
+          "candidate_inputs": {
+            "appointment_by_attorney": false,
+            "authority_received": true,
+            "certified_copy_received": false
+          },
+          "reviewed_inputs": {
+            "byAttorney": false,
+            "authorityOrCertifiedCopyReceived": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "byAttorney": true,
+            "authority": false,
+            "certifiedCopy": true
+          },
+          "candidate_inputs": {
+            "appointment_by_attorney": true,
+            "authority_received": false,
+            "certified_copy_received": true
+          },
+          "reviewed_inputs": {
+            "byAttorney": true,
+            "authorityOrCertifiedCopyReceived": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "byAttorney": true,
+            "authority": true,
+            "certifiedCopy": false
+          },
+          "candidate_inputs": {
+            "appointment_by_attorney": true,
+            "authority_received": true,
+            "certified_copy_received": false
+          },
+          "reviewed_inputs": {
+            "byAttorney": true,
+            "authorityOrCertifiedCopyReceived": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "byAttorney": true,
+            "authority": true,
+            "certifiedCopy": true
+          },
+          "candidate_inputs": {
+            "appointment_by_attorney": true,
+            "authority_received": true,
+            "certified_copy_received": true
+          },
+          "reviewed_inputs": {
+            "byAttorney": true,
+            "authorityOrCertifiedCopyReceived": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/proxy_appointments/initial/250D.json",
+      "candidate_sha256": "240a032207d235d4bdde0e67297f9f7b32adf3939ce7f67180c14aa984becc37",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:18053419914da6542e551249f6547443c78173d3b94bf8229edf1a390e614d87",
+      "reviewed_rule": "corp_rep_one_at_time",
+      "reviewed_formula_sha256": "194d828175802fa8257458d6fe55ab19f6694ee1155ca2693c25530fbc3d7ec8",
+      "assumptions": "The initial singular input is interpreted as any representative exercising powers. This differs from at most one.",
+      "assignments": 3,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "anyExercising": true,
+            "multiple": false
+          },
+          "candidate_inputs": {
+            "representative_exercising_powers": true
+          },
+          "reviewed_inputs": {
+            "moreThanOneExercising": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/proxy_appointments/intermediate/250B.json",
+      "candidate_sha256": "9407ca815fc2359b262188fde2be05eaee60f16b60300092748e9a1851bc5493",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:ce7fd697c714667e834933e29b81a868b6b77f322373d9fef8ffe0cf4e644445",
+      "reviewed_rule": "corp_rep_attorney_authority",
+      "reviewed_formula_sha256": "c7f9d49420ba4596b9492d3ee672d1204de9652b575e5197a4e450d7cfa90169",
+      "assumptions": "The intermediate draft used conjunction in place of the two statutory alternatives.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "byAttorney": false,
+            "authorityOrCopy": false
+          },
+          "candidate_inputs": {
+            "by_attorney": false,
+            "authority_or_copy_received": false
+          },
+          "reviewed_inputs": {
+            "byAttorney": false,
+            "authorityOrCertifiedCopyReceived": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "byAttorney": true,
+            "authorityOrCopy": true
+          },
+          "candidate_inputs": {
+            "by_attorney": true,
+            "authority_or_copy_received": true
+          },
+          "reviewed_inputs": {
+            "byAttorney": true,
+            "authorityOrCertifiedCopyReceived": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "0b7522787f13fdd0e29daaf9424dacaa73fe9ffd686192060c4a09952df68a96"
+}

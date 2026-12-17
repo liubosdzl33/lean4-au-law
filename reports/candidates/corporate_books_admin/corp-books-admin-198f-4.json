@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:53:19.439002+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "198F",
+  "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198F Right of access to company books",
+  "extractor_version": 5,
+  "provision_sha256": "c24183b2ecc5e5e35df95307702aa18c6c0b79e0a421e08ca5e8f664cea45983",
+  "focus": "4",
+  "focus_span": {
+    "start": 1288,
+    "end": 1435,
+    "sha256": "b6aaa27074d7e8eff018a15d7a758516c92d29294ae3f002bdd874d428877232"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the company obligation to allow access and copies.",
+  "usage": {
+    "elapsed_ms": 2808.27,
+    "prompt_sha256": "74dc262e9b2fa85db34dec2e43a2dc6c1bae88da3b7809580b281af0046ae23e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 331,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 169,
+    "load_duration_ns": 128675429
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2808.27,
+        "prompt_sha256": "74dc262e9b2fa85db34dec2e43a2dc6c1bae88da3b7809580b281af0046ae23e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 331,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 169,
+        "load_duration_ns": 128675429
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "company_obligation_to_allow_access",
+    "meaning": "true means the company is required to allow a person to inspect or take copies of the books under this section",
+    "inputs": [
+      "person_has_right_to_inspect",
+      "person_has_right_to_take_copies"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "person_has_right_to_inspect",
+          "value": true
+        },
+        {
+          "input": "person_has_right_to_take_copies",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the rights of the person are not defined in this subsection",
+      "the interaction with other rules is not modeled",
+      "the definition of 'books' is not specified"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "person_has_right_to_inspect"
+      },
+      {
+        "var": "person_has_right_to_take_copies"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1288,
+    "end": 1405,
+    "sha256": "e4c3a788da3ff5b17e57fd2a89a1cf9e7e96dd49406fc7418c2622402539e618"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -6,8 +6,8 @@ hashes and matches section text hashes and labels. For version 5 rules it also
 requires the provision key.
 
 The current manifest contains 21 Commonwealth sources and 23,783 extracted
-heading candidates. **1,285** have at least one matching rule and **22,498**
-have none. All **4,628** ledger rules match a heading. These counts describe
+heading candidates. **1,287** have at least one matching rule and **22,496**
+have none. All **4,646** ledger rules match a heading. These counts describe
 the parser and the ledger. A heading with a rule can still contain many
 unmodeled conditions. The figures do not measure the proportion of Australian
 law verified in Lean.
@@ -62,3 +62,15 @@ exercise 706 assignments and six configured interactions extend the
 [local comparisons](../reports/migration_visa_travel_bindings.json)
 found nine differing encodings among ten mapped drafts. Four remain unbound.
 These differences do not establish a contradiction in the Act.
+
+
+## Corporate books and external administration
+
+The [model](CORPORATE_BOOKS_AND_ADMINISTRATION.md) adds 18 source-bound
+rules across sections 198F–198G. The [finite checks](../reports/corporate_books_admin_checks.json)
+exercise 1,856 assignments and six configured interactions extend the
+[conflict checks](../reports/rule_conflict_checks.json). The
+[local comparisons](../reports/corporate_books_admin_bindings.json)
+show four matching and eight differing encodings. Two drafts remain unbound.
+The [version comparison](../reports/corporate_books_admin_version_comparison.json)
+finds identical extracted text in the newer pinned compilation.

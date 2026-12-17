@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:55:33.262831+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "198G",
+  "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration",
+  "extractor_version": 5,
+  "provision_sha256": "2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4",
+  "focus": "7",
+  "focus_span": {
+    "start": 2288,
+    "end": 2497,
+    "sha256": "0adbacee1a82fd56bb79e3f486f9f9bbb1111fd0bf33649a075ba3ff5eab0faa"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the managing controller limitation on officer status.",
+  "usage": {
+    "elapsed_ms": 2646.63,
+    "prompt_sha256": "647ef19809c95fa68dc90d0a53235f70348431b71c3da80bee311dcf91ccb5d1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 350,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 190,
+    "load_duration_ns": 127109751
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2646.63,
+        "prompt_sha256": "647ef19809c95fa68dc90d0a53235f70348431b71c3da80bee311dcf91ccb5d1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 350,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 190,
+        "load_duration_ns": 127109751
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_officer_excluded_by_managing_controller",
+    "meaning": "true means the person is not considered an officer of the company due to being a managing controller",
+    "inputs": [
+      "is_managing_controller",
+      "appointed_under_power_instrument",
+      "property_of_company"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_managing_controller",
+          "value": true
+        },
+        {
+          "input": "appointed_under_power_instrument",
+          "value": true
+        },
+        {
+          "input": "property_of_company",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific legal definition of 'managing controller'",
+      "does not model the exact nature of the 'power contained in an instrument'",
+      "does not model the full context of 'property of the company'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "is_managing_controller"
+      },
+      {
+        "var": "appointed_under_power_instrument"
+      },
+      {
+        "var": "property_of_company"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2288,
+    "end": 2496,
+    "sha256": "28edca67231d2353c2a3b899578a4cd9085ed015b3a9881253ee9595b2a71708"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

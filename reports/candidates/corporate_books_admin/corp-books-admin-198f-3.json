@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:52:50.071558+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "198F",
+  "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198F Right of access to company books",
+  "extractor_version": 5,
+  "provision_sha256": "c24183b2ecc5e5e35df95307702aa18c6c0b79e0a421e08ca5e8f664cea45983",
+  "focus": "3",
+  "focus_span": {
+    "start": 1092,
+    "end": 1288,
+    "sha256": "65d83a482fa94c1d07d2ba36d9440cfa5a8314175f21180dac7fe65a99bf2790"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the right to copy books for the proceedings.",
+  "usage": {
+    "elapsed_ms": 1602.46,
+    "prompt_sha256": "fe221614ac2339dcdc7127c17d59e959f5b0091af419b20931634c22c223d8e9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 339,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 117,
+    "load_duration_ns": 133797712
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1602.46,
+        "prompt_sha256": "fe221614ac2339dcdc7127c17d59e959f5b0091af419b20931634c22c223d8e9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 339,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 117,
+        "load_duration_ns": 133797712
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "can_copy_books_for_proceedings",
+    "meaning": "true means the person is authorised to inspect books under this section for the purposes of a legal proceeding",
+    "inputs": [
+      "authorised_to_inspect_books",
+      "purpose_of_legal_proceeding"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "authorised_to_inspect_books",
+          "value": true
+        },
+        {
+          "input": "purpose_of_legal_proceeding",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "authorisation_not_specified",
+      "purpose_not_verified"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "authorised_to_inspect_books"
+      },
+      {
+        "var": "purpose_of_legal_proceeding"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1092,
+    "end": 1258,
+    "sha256": "0c86b87ca3fc94e8f070c748c6fb99abb226c77d607f5028a4b9ca96a07a5ed6"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,17 @@
+{
+  "updated_at_utc": "2026-12-17T20:57:13.818776+00:00",
+  "jobs_sha256": "64c6329d506e5f0d11063edf0ca5888bdafe95b12499576960b38a223192fa98",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "corp-books-admin-198f-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3f9cacd6df9a3ee096ddccd4a4bb7313129905c52895073503e5bab05b27eae0"
+    },
+    {
+      "name": "corp-books-admin-198g-1",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9c1a0714511ec928613cb50e00cc9d91e9742c9d0228fe836c1912071b167e4f"
+    }
+  ]
+}

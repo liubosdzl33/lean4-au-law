@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:54:37.050121+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "198G",
+  "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration",
+  "extractor_version": 5,
+  "provision_sha256": "2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4",
+  "focus": "4",
+  "focus_span": {
+    "start": 1223,
+    "end": 1686,
+    "sha256": "e81519973ffd68d6767e6255378dc363cc9ff3756d2b5a0fad898fa41246962b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the unterminated deed of company arrangement exception.",
+  "usage": {
+    "elapsed_ms": 2506.38,
+    "prompt_sha256": "712007f120dfefad77045a94b020f48b63b6c4def1b7bdad758e878b2e55be99",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 422,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 167,
+    "load_duration_ns": 129688294
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2506.38,
+        "prompt_sha256": "712007f120dfefad77045a94b020f48b63b6c4def1b7bdad758e878b2e55be99",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 422,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 167,
+        "load_duration_ns": 129688294
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "underterminated_deed_exception",
+    "meaning": "true means the company has executed a deed of company arrangement and the deed has not yet terminated",
+    "inputs": [
+      "deed_executed",
+      "deed_not_terminated"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "deed_executed",
+          "value": true
+        },
+        {
+          "input": "deed_not_terminated",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the legal consequences of the exception",
+      "does not model the evidentiary burden referenced in L3",
+      "does not model the interaction with section 444G referenced in L2"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "deed_executed"
+      },
+      {
+        "var": "deed_not_terminated"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1223,
+    "end": 1358,
+    "sha256": "51926f12fc4636fe59d2e11eb7b7e9ca2c1b06b8f2642fb0103bab8fdf0e83af"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

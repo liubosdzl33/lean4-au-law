@@ -4820,3 +4820,13 @@ can coexist with unlawful status. These are intended interactions.
 The [local comparisons](migration_visa_travel_bindings.json) show differences
 in the supplied draft encodings. Four drafts remain unbound. The checks do
 not establish a statutory contradiction.
+
+## Corporate books and external administration
+
+The [model](../docs/CORPORATE_BOOKS_AND_ADMINISTRATION.md) connects
+sections 198F–198G. Six configured checks distinguish current and former
+book access, officer conduct, exceptions and administrator priority.
+Conduct elements may coexist with an exception or an unterminated deed.
+These intended overlaps do not establish a statutory contradiction.
+The [local comparisons](corporate_books_admin_bindings.json) record
+differences under the supplied mappings.

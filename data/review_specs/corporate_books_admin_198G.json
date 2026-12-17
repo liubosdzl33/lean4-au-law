@@ -1,0 +1,338 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "198G",
+  "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+  "provision_sha256": "2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "198G": {
+      "start": 0,
+      "end": 2725,
+      "sha256": "2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4"
+    },
+    "198G(1)": {
+      "start": 131,
+      "end": 348,
+      "sha256": "8d0ccf093e08801cc89f3ce34209fd2714057c6eb44fc91a496be8a57a9902de"
+    },
+    "198G(2)": {
+      "start": 349,
+      "end": 606,
+      "sha256": "80de2eddffad5404087f530911860980a39bd5cfcbdaeefb98356b66b7e6667f"
+    },
+    "198G(3)": {
+      "start": 607,
+      "end": 1222,
+      "sha256": "a4cd2aaf999999ad863a2168b1d2036af995a92046249b4aeb65c1d917d8c803"
+    },
+    "198G(4)": {
+      "start": 1223,
+      "end": 1685,
+      "sha256": "03dce25c37737c303a7fadfd034254d461509ec2ce303e9ef00fdb4de5e81cb6"
+    },
+    "198G(4A)": {
+      "start": 1686,
+      "end": 1948,
+      "sha256": "743484309e2bfdef50c7ea1aebbcd6f3f815ad53bef6ec7caa01b02e96f107f7"
+    },
+    "198G(5)": {
+      "start": 1949,
+      "end": 2217,
+      "sha256": "e47c19c01fd1aefcbcaeee3c50df11a5065c7feea2fbab63bff4b08b2e54874d"
+    },
+    "198G(6)": {
+      "start": 2218,
+      "end": 2287,
+      "sha256": "d3cea2bdd46a52432d22e4cca285780236b98d2af4b7e5a8483db0174c35d616"
+    },
+    "198G(7)": {
+      "start": 2288,
+      "end": 2496,
+      "sha256": "28edca67231d2353c2a3b899578a4cd9085ed015b3a9881253ee9595b2a71708"
+    },
+    "198G(8)": {
+      "start": 2497,
+      "end": 2628,
+      "sha256": "df5b087b26d120abe5f07d85cc260e225ac7f5e1753a6c3b7218b8129d1e986c"
+    },
+    "198G(9)": {
+      "start": 2629,
+      "end": 2725,
+      "sha256": "f30e2ab8eefd82b037bf0f1b870ad5ad42a55291e75f76c2ec57bc88d0db2360"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_books_admin_function_restriction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "withinSection",
+        "officer",
+        "underExternalAdministration",
+        "performsOrExercises"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinSection"
+          },
+          {
+            "var": "officer"
+          },
+          {
+            "var": "underExternalAdministration"
+          },
+          {
+            "var": "performsOrExercises"
+          }
+        ]
+      },
+      "review_note": "An officer must not perform or exercise an office function or power during external administration, subject to exceptions. CCIVs use section 1224Q.",
+      "passage_ids": [
+        "198G(1)"
+      ]
+    },
+    {
+      "id": "corp_books_admin_offence_elements",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "withinSection",
+        "officer",
+        "underExternalAdministration",
+        "purportsToPerformOrExercise"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinSection"
+          },
+          {
+            "var": "officer"
+          },
+          {
+            "var": "underExternalAdministration"
+          },
+          {
+            "var": "purportsToPerformOrExercise"
+          }
+        ]
+      },
+      "review_note": "Subsection 2 specifies officer, administration and purported exercise elements. Criminal responsibility requires separate assessment.",
+      "passage_ids": [
+        "198G(2)"
+      ]
+    },
+    {
+      "id": "corp_books_admin_acting_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "actingAsExternalAdministrator",
+        "writtenApprovalAdministratorOrCourt",
+        "otherwisePermittedByAct"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "actingAsExternalAdministrator"
+          },
+          {
+            "var": "writtenApprovalAdministratorOrCourt"
+          },
+          {
+            "var": "otherwisePermittedByAct"
+          }
+        ]
+      },
+      "review_note": "The restriction and offence do not apply to the extent of these permitted actions.",
+      "passage_ids": [
+        "198G(3)"
+      ]
+    },
+    {
+      "id": "corp_books_admin_deed_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "deedExecuted",
+        "deedTerminated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deedExecuted"
+          },
+          {
+            "not": {
+              "var": "deedTerminated"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsections 1 and 2 do not apply while an executed deed of company arrangement remains unterminated.",
+      "passage_ids": [
+        "198G(4)"
+      ]
+    },
+    {
+      "id": "corp_books_admin_restructuring_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4A",
+      "boolean_inputs": [
+        "underRestructuring",
+        "restructuringPlanMade",
+        "planTerminated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "underRestructuring"
+          },
+          {
+            "and": [
+              {
+                "var": "restructuringPlanMade"
+              },
+              {
+                "not": {
+                  "var": "planTerminated"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsections 1 and 2 do not apply to a company under restructuring or with an unterminated restructuring plan.",
+      "passage_ids": [
+        "198G(4A)"
+      ]
+    },
+    {
+      "id": "corp_books_admin_administrator_priority",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "subsection3Applies",
+        "conflictWithAdministrator"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsection3Applies"
+          },
+          {
+            "var": "conflictWithAdministrator"
+          }
+        ]
+      },
+      "review_note": "Where subsection 3 applies, the external administrator\u2019s function or power prevails in a conflict.",
+      "passage_ids": [
+        "198G(5)"
+      ]
+    },
+    {
+      "id": "corp_books_admin_office_preserved",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "sectionApplies",
+        "officer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "officer"
+          }
+        ]
+      },
+      "review_note": "This section does not remove the officer from office.",
+      "passage_ids": [
+        "198G(6)"
+      ]
+    },
+    {
+      "id": "corp_books_admin_controller_not_officer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "merelyManagingController",
+        "appointedUnderInstrumentPower",
+        "ofCompanyProperty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "merelyManagingController"
+          },
+          {
+            "var": "appointedUnderInstrumentPower"
+          },
+          {
+            "var": "ofCompanyProperty"
+          }
+        ]
+      },
+      "review_note": "A managing controller appointed under an instrument power over company property is not an officer merely for that reason.",
+      "passage_ids": [
+        "198G(7)"
+      ]
+    },
+    {
+      "id": "corp_books_admin_secured_right",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "securedCreditor",
+        "dealingWithSecurityInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "securedCreditor"
+          },
+          {
+            "var": "dealingWithSecurityInterest"
+          }
+        ]
+      },
+      "review_note": "The section does not affect a secured creditor\u2019s right to realise or otherwise deal with the security interest.",
+      "passage_ids": [
+        "198G(8)"
+      ]
+    },
+    {
+      "id": "corp_books_admin_administration_definition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "9",
+      "boolean_inputs": [
+        "schedule2ExternalAdministration"
+      ],
+      "formula": {
+        "var": "schedule2ExternalAdministration"
+      },
+      "review_note": "External administration has the Schedule 2 meaning; the classification is supplied.",
+      "passage_ids": [
+        "198G(9)"
+      ]
+    },
+    {
+      "id": "corp_books_admin_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 30,
+      "unit": "penalty_units",
+      "review_note": "Subsection 2 specifies a penalty of 30 penalty units.",
+      "passage_ids": [
+        "198G(2)"
+      ]
+    }
+  ]
+}

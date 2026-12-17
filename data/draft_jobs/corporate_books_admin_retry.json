@@ -1,0 +1,18 @@
+{
+  "jobs": [
+    {
+      "name": "corp-books-admin-198f-1",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+      "focus": "1",
+      "task": "Identify the good-faith proposed proceeding route for current directors inspecting books."
+    },
+    {
+      "name": "corp-books-admin-198g-1",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "focus": "1",
+      "task": "Identify the external administration restriction on an officer exercising office powers."
+    }
+  ]
+}

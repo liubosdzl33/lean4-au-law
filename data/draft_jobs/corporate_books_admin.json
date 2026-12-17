@@ -1,0 +1,102 @@
+{
+  "jobs": [
+    {
+      "name": "corp-books-admin-198f-1",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+      "focus": "1",
+      "task": "Identify a current director\u2019s access to books for legal proceedings."
+    },
+    {
+      "name": "corp-books-admin-198f-2",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+      "focus": "2",
+      "task": "Identify a former director\u2019s seven-year access and financial records scope."
+    },
+    {
+      "name": "corp-books-admin-198f-3",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+      "focus": "3",
+      "task": "Identify the right to copy books for the proceedings."
+    },
+    {
+      "name": "corp-books-admin-198f-4",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+      "focus": "4",
+      "task": "Identify the company obligation to allow access and copies."
+    },
+    {
+      "name": "corp-books-admin-198f-5",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+      "focus": "5",
+      "task": "Identify the preservation of other access rights."
+    },
+    {
+      "name": "corp-books-admin-198g-1",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "focus": "1",
+      "task": "Identify the restriction on officers exercising powers during external administration."
+    },
+    {
+      "name": "corp-books-admin-198g-2",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "focus": "2",
+      "task": "Identify the elements of the offence in subsection 2."
+    },
+    {
+      "name": "corp-books-admin-198g-3",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "focus": "3",
+      "task": "Identify exceptions for the external administrator or written approval or other Act permission."
+    },
+    {
+      "name": "corp-books-admin-198g-4",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "focus": "4",
+      "task": "Identify the unterminated deed of company arrangement exception."
+    },
+    {
+      "name": "corp-books-admin-198g-4a",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "focus": "4A",
+      "task": "Identify the restructuring and unterminated restructuring plan exceptions."
+    },
+    {
+      "name": "corp-books-admin-198g-5",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "focus": "5",
+      "task": "Identify priority of the external administrator\u2019s function or power in a conflict."
+    },
+    {
+      "name": "corp-books-admin-198g-6",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "focus": "6",
+      "task": "Identify whether the section removes an officer from office."
+    },
+    {
+      "name": "corp-books-admin-198g-7",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "focus": "7",
+      "task": "Identify the managing controller limitation on officer status."
+    },
+    {
+      "name": "corp-books-admin-198g-8",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "focus": "8",
+      "task": "Identify the preservation of secured creditor rights."
+    }
+  ]
+}

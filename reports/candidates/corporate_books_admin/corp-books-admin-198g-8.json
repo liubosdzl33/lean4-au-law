@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:55:43.103734+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "198G",
+  "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration",
+  "extractor_version": 5,
+  "provision_sha256": "2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4",
+  "focus": "8",
+  "focus_span": {
+    "start": 2497,
+    "end": 2629,
+    "sha256": "8919cd8470c7e5c1638fc637d84110c62740119ac45f3991c1d0d73ef9b85bc8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the preservation of secured creditor rights.",
+  "usage": {
+    "elapsed_ms": 1518.46,
+    "prompt_sha256": "383510be53320d34555855fe7bffb1373211222eedd59615994e6b5ad481c0d6",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 333,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 113,
+    "load_duration_ns": 133060367
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1518.46,
+        "prompt_sha256": "383510be53320d34555855fe7bffb1373211222eedd59615994e6b5ad481c0d6",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 333,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 113,
+        "load_duration_ns": 133060367
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "secured_credential_rights_preserved",
+    "meaning": "true means the secured creditor's rights are not affected by this section",
+    "inputs": [
+      "secured_credential_rights_preserved"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "secured_credential_rights_preserved",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the text does not model the conditions under which the secured creditor's rights may be affected by other provisions",
+      "the text does not model the nature or extent of the security interest"
+    ]
+  },
+  "formula": {
+    "var": "secured_credential_rights_preserved"
+  },
+  "evidence_span": {
+    "start": 2497,
+    "end": 2616,
+    "sha256": "bedda7ba5fbc86081637ec6bf88586c7d6d07a5070d0cb14151006f6306fd1b0"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

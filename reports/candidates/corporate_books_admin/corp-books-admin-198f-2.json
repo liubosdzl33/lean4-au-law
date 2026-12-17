@@ -1,0 +1,130 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:52:34.082053+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "198F",
+  "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198F Right of access to company books",
+  "extractor_version": 5,
+  "provision_sha256": "c24183b2ecc5e5e35df95307702aa18c6c0b79e0a421e08ca5e8f664cea45983",
+  "focus": "2",
+  "focus_span": {
+    "start": 621,
+    "end": 1092,
+    "sha256": "fdb2ac6127b7c550b168f68700b8ea6d0e4ef1217360d51014b52eb14e139e4b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify a former director’s seven-year access and financial records scope.",
+  "usage": {
+    "elapsed_ms": 3235.71,
+    "prompt_sha256": "61f79b19942528eb3453da396e21017d8414439134a2a2f2790becac57c6539b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 424,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 246,
+    "load_duration_ns": 131625177
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3235.71,
+        "prompt_sha256": "61f79b19942528eb3453da396e21017d8414439134a2a2f2790becac57c6539b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 424,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 246,
+        "load_duration_ns": 131625177
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "access_scope",
+    "meaning": "true means the former director has the right to inspect the books and financial records under the conditions stated",
+    "inputs": [
+      "notice_given",
+      "legal_proceeding",
+      "good_faith_proposal",
+      "reason_to_believe",
+      "within_seven_years"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "legal_proceeding",
+          "value": true
+        },
+        {
+          "input": "good_faith_proposal",
+          "value": true
+        },
+        {
+          "input": "reason_to_believe",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "within_seven_years",
+          "value": true
+        },
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "does not model the definition of 'reasonable times'",
+      "does not model the definition of 'legal proceeding'",
+      "does not model the definition of 'good faith'",
+      "does not model the definition of 'reason to believe'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "legal_proceeding"
+          },
+          {
+            "var": "good_faith_proposal"
+          },
+          {
+            "var": "reason_to_believe"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "within_seven_years"
+          },
+          {
+            "var": "notice_given"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 621,
+    "end": 1070,
+    "sha256": "3d5caec71f287f63393d05f6e39f927bb5338e3d87b2b3a51ad364a7a655902f"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 11,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

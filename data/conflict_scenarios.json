@@ -26879,6 +26879,234 @@
       },
       "expect": "overlap",
       "interpretation": "The travel exception can coexist with unlawful status. It does not change status under section 42(4)."
+    },
+    {
+      "id": "corporate-books-current-financial",
+      "variables": [
+        "current",
+        "book",
+        "financial",
+        "time",
+        "purpose"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_books_admin_current_access",
+          "inputs": {
+            "currentDirector": {
+              "var": "current"
+            },
+            "companyBook": {
+              "var": "book"
+            },
+            "financialRecord": {
+              "var": "financial"
+            },
+            "reasonableTime": {
+              "var": "time"
+            },
+            "proceedingPurpose": {
+              "var": "purpose"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "financial"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 198F(1) excludes financial records. Other access rights remain possible."
+    },
+    {
+      "id": "corporate-books-former-expired",
+      "variables": [
+        "former",
+        "within",
+        "book",
+        "time",
+        "purpose"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_books_admin_former_access",
+          "inputs": {
+            "formerDirector": {
+              "var": "former"
+            },
+            "withinSevenYears": {
+              "var": "within"
+            },
+            "companyBook": {
+              "var": "book"
+            },
+            "reasonableTime": {
+              "var": "time"
+            },
+            "proceedingPurpose": {
+              "var": "purpose"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "within"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The former-director right in section 198F(2) continues for seven years."
+    },
+    {
+      "id": "corporate-admin-offence-approval",
+      "variables": [
+        "scope",
+        "officer",
+        "external",
+        "purports",
+        "admin",
+        "approval",
+        "permitted"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_books_admin_offence_elements",
+          "inputs": {
+            "withinSection": {
+              "var": "scope"
+            },
+            "officer": {
+              "var": "officer"
+            },
+            "underExternalAdministration": {
+              "var": "external"
+            },
+            "purportsToPerformOrExercise": {
+              "var": "purports"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_books_admin_acting_exception",
+          "inputs": {
+            "actingAsExternalAdministrator": {
+              "var": "admin"
+            },
+            "writtenApprovalAdministratorOrCourt": {
+              "var": "approval"
+            },
+            "otherwisePermittedByAct": {
+              "var": "permitted"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The conduct elements can coexist with an exception. The model applies the exception before reporting prohibited conduct."
+    },
+    {
+      "id": "corporate-admin-deed",
+      "variables": [
+        "scope",
+        "officer",
+        "external",
+        "purports",
+        "deed",
+        "ended"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_books_admin_offence_elements",
+          "inputs": {
+            "withinSection": {
+              "var": "scope"
+            },
+            "officer": {
+              "var": "officer"
+            },
+            "underExternalAdministration": {
+              "var": "external"
+            },
+            "purportsToPerformOrExercise": {
+              "var": "purports"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_books_admin_deed_exception",
+          "inputs": {
+            "deedExecuted": {
+              "var": "deed"
+            },
+            "deedTerminated": {
+              "var": "ended"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "An unterminated deed switches off subsections 1 and 2 even if the conduct elements are present."
+    },
+    {
+      "id": "corporate-admin-priority-without-exception",
+      "variables": [
+        "applies",
+        "conflict"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_books_admin_administrator_priority",
+          "inputs": {
+            "subsection3Applies": {
+              "var": "applies"
+            },
+            "conflictWithAdministrator": {
+              "var": "conflict"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "applies"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The priority rule requires subsection 3 to apply."
+    },
+    {
+      "id": "corporate-admin-restructure",
+      "variables": [
+        "restructuring",
+        "plan",
+        "ended"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_books_admin_restructuring_exception",
+          "inputs": {
+            "underRestructuring": {
+              "var": "restructuring"
+            },
+            "restructuringPlanMade": {
+              "var": "plan"
+            },
+            "planTerminated": {
+              "var": "ended"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "restructuring"
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "An unterminated restructuring plan can switch off the restriction even without current restructuring."
     }
   ]
 }

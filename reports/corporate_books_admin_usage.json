@@ -1,0 +1,387 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/corporate_books_admin_checkpoint.json",
+      "sha256": "6a71fd34592024af95c002525bb05598e2555d12f6dc0396f289b9875071ff56",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "corp-books-admin-198f-1",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3193.58,
+                "prompt_sha256": "e79ea5ef3c673b9c77366d064bdcc3a335468d244d50f08e0156f8109af23e2d",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 457,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 225,
+                "load_duration_ns": 134729888
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2484.52,
+                "prompt_sha256": "b81cba6af578fdd775f3459e76988f19bbe1ba76b05de84a2bb1a1e2ded0bb3e",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 673,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 215,
+                "load_duration_ns": 132579353
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 3561.41,
+                "prompt_sha256": "96aaf3df01a0895e607d204073c6f1292ffba8673e83ffb999fab128a4d146fb",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 693,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 229,
+                "load_duration_ns": 137444871
+              },
+              "validation_error": "inputs must be distinct short lowercase identifiers"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-books-admin-198f-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3235.71,
+                "prompt_sha256": "61f79b19942528eb3453da396e21017d8414439134a2a2f2790becac57c6539b",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 424,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 246,
+                "load_duration_ns": 131625177
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-books-admin-198f-3",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1602.46,
+                "prompt_sha256": "fe221614ac2339dcdc7127c17d59e959f5b0091af419b20931634c22c223d8e9",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 339,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 117,
+                "load_duration_ns": 133797712
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-books-admin-198f-4",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2808.27,
+                "prompt_sha256": "74dc262e9b2fa85db34dec2e43a2dc6c1bae88da3b7809580b281af0046ae23e",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 331,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 169,
+                "load_duration_ns": 128675429
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-books-admin-198f-5",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1500.16,
+                "prompt_sha256": "7a1ffab54e4c65ddb2edc54ae5bad2f89892bc9d381bc551a4568db985160c42",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 320,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 91,
+                "load_duration_ns": 129900157
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-books-admin-198g-1",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1984.6,
+                "prompt_sha256": "17eebc3485777563708f56011fa62bfb348e3ea29d2ca75965ba240752ef55f1",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 366,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 111,
+                "load_duration_ns": 135361856
+              },
+              "validation_error": "name must be a short lowercase identifier"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1248.1,
+                "prompt_sha256": "37c333e7dc5698a25d7284eee3f5c28a5786c026a7ba457caae20f7c7b5fd798",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 496,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 109,
+                "load_duration_ns": 131459503
+              },
+              "validation_error": "name must be a short lowercase identifier"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1533.04,
+                "prompt_sha256": "37c333e7dc5698a25d7284eee3f5c28a5786c026a7ba457caae20f7c7b5fd798",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 496,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 109,
+                "load_duration_ns": 272183485
+              },
+              "validation_error": "name must be a short lowercase identifier"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-books-admin-198g-2",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1578.14,
+                "prompt_sha256": "5b90eeaa8d58c0234c6f20764dc0e3bcf46f13bdba4ba1f3a6ff7a121c59b4f0",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 388,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 125,
+                "load_duration_ns": 127395147
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-books-admin-198g-3",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3139.8,
+                "prompt_sha256": "07ba5a50778aa0b704e59b94e0f82c5e4b69ae91c9e9fe371d2b3bb0b9263490",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 462,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 256,
+                "load_duration_ns": 134864657
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-books-admin-198g-4",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2506.38,
+                "prompt_sha256": "712007f120dfefad77045a94b020f48b63b6c4def1b7bdad758e878b2e55be99",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 422,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 167,
+                "load_duration_ns": 129688294
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-books-admin-198g-4a",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 911.05,
+                "prompt_sha256": "fb71f367f3d7d9846681b03bcf72e254317e0bd5e5108f87463e92aba744b48c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 380,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 74,
+                "load_duration_ns": 129867776
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-books-admin-198g-5",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1672.44,
+                "prompt_sha256": "8cba22fe1061dda81aaff9af6358a22f7dadb3800451b680866cf819a1e17bf6",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 368,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 128,
+                "load_duration_ns": 130085309
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-books-admin-198g-6",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1272.92,
+                "prompt_sha256": "0fdece6a40a68fc949487cdd7a6aced85ae8b84c820a2048fd75e9b9d4cd1468",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 323,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 115,
+                "load_duration_ns": 129729574
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-books-admin-198g-7",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2646.63,
+                "prompt_sha256": "647ef19809c95fa68dc90d0a53235f70348431b71c3da80bee311dcf91ccb5d1",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 350,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 190,
+                "load_duration_ns": 127109751
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-books-admin-198g-8",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1518.46,
+                "prompt_sha256": "383510be53320d34555855fe7bffb1373211222eedd59615994e6b5ad481c0d6",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 333,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 113,
+                "load_duration_ns": 133060367
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    },
+    {
+      "checkpoint": "reports/corporate_books_admin_retry_checkpoint.json",
+      "sha256": "50f0b76faed4a63a5badfe5bb54e86d81e6845c8996c892242770536b59044bd",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "corp-books-admin-198f-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2292.27,
+                "prompt_sha256": "699aaa2ba90641981445f14d6996154f2ac2709e0c7d13210f2c8fd8da1b0634",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 461,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 193,
+                "load_duration_ns": 135513044
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "corp-books-admin-198g-1",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1640.83,
+                "prompt_sha256": "437de8205754728fe2e57080ea24930856a60fca9fdb01c053117d1b78b41bd0",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 367,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 130,
+                "load_duration_ns": 144653502
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 20,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 8449,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 3112,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 42330.77,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

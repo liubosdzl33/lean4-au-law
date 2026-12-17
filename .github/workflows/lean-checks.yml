@@ -48,6 +48,13 @@ jobs:
           python3 tools/check_fair_work_protection_scope.py --check --verify-lean
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/fair_work_protection_scope.json --output reports/fair_work_protection_scope_bindings.json --check
           python3 tools/audit_draft_usage.py --batch reports/fair_work_protection_scope_checkpoint.json,reports/candidates/fair_work_protection_scope --batch reports/fair_work_protection_scope_retry_checkpoint.json,reports/candidates/fair_work_protection_scope_retry --output reports/fair_work_protection_scope_usage.json --check
+      - name: Check corporate books and administration
+        run: |
+          python3 tools/check_review_spec_links.py data/review_specs/corporate_books_admin_*.json
+          python3 tools/check_corporate_books_admin.py --check --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/corporate_books_admin.json --output reports/corporate_books_admin_bindings.json --check
+          python3 tools/audit_draft_usage.py --batch reports/corporate_books_admin_checkpoint.json,reports/candidates/corporate_books_admin --batch reports/corporate_books_admin_retry_checkpoint.json,reports/candidates/corporate_books_admin_retry --output reports/corporate_books_admin_usage.json --check
+          for candidate in reports/candidates/corporate_books_admin/*.lean reports/candidates/corporate_books_admin_retry/*.lean; do lake env lean "$candidate"; done
       - name: Check Migration visa travel
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/migration_visa_travel_*.json

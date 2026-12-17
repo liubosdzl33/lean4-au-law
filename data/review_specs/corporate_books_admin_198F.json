@@ -1,0 +1,215 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "198F",
+  "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+  "provision_sha256": "c24183b2ecc5e5e35df95307702aa18c6c0b79e0a421e08ca5e8f664cea45983",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "198F": {
+      "start": 0,
+      "end": 1546,
+      "sha256": "c24183b2ecc5e5e35df95307702aa18c6c0b79e0a421e08ca5e8f664cea45983"
+    },
+    "198F(1)": {
+      "start": 59,
+      "end": 620,
+      "sha256": "77db0571c1fbe5b7ec751c47ee76ba96f0484ab01d19342653c9082a5b5d130e"
+    },
+    "198F(2)": {
+      "start": 621,
+      "end": 1091,
+      "sha256": "9a1fab2ff2544faa9b124077d6ca47a4ff6e0a53199dc062dc2d1c56c2906950"
+    },
+    "198F(3)": {
+      "start": 1092,
+      "end": 1287,
+      "sha256": "6ed6a457e00814ff006deb8230f348729839312d3a990e72fcba5bda18381da9"
+    },
+    "198F(4)": {
+      "start": 1288,
+      "end": 1434,
+      "sha256": "63a4678788caf951557fcd949a00a9a9254b47603fada3756566b61297f6a886"
+    },
+    "198F(5)": {
+      "start": 1435,
+      "end": 1546,
+      "sha256": "b90cc64b34444b1e6c2dc8379b17469fc4257740bf56bd74897201dfce668e63"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_books_admin_proceeding",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "party",
+        "proposesToBring",
+        "goodFaith",
+        "reasonToBelieveAgainst"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "party"
+          },
+          {
+            "and": [
+              {
+                "var": "proposesToBring"
+              },
+              {
+                "var": "goodFaith"
+              }
+            ]
+          },
+          {
+            "var": "reasonToBelieveAgainst"
+          }
+        ]
+      },
+      "review_note": "The proceeding may be one the person is party to, proposes in good faith to bring, or has reason to believe will be brought against them.",
+      "passage_ids": [
+        "198F(1)"
+      ]
+    },
+    {
+      "id": "corp_books_admin_current_access",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "currentDirector",
+        "companyBook",
+        "financialRecord",
+        "reasonableTime",
+        "proceedingPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "currentDirector"
+          },
+          {
+            "var": "companyBook"
+          },
+          {
+            "not": {
+              "var": "financialRecord"
+            }
+          },
+          {
+            "var": "reasonableTime"
+          },
+          {
+            "var": "proceedingPurpose"
+          }
+        ]
+      },
+      "review_note": "A current director may inspect non-financial company books at reasonable times for the specified proceedings. Section 290 separately concerns financial records.",
+      "passage_ids": [
+        "198F(1)"
+      ]
+    },
+    {
+      "id": "corp_books_admin_former_access",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "formerDirector",
+        "withinSevenYears",
+        "companyBook",
+        "reasonableTime",
+        "proceedingPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "formerDirector"
+          },
+          {
+            "var": "withinSevenYears"
+          },
+          {
+            "var": "companyBook"
+          },
+          {
+            "var": "reasonableTime"
+          },
+          {
+            "var": "proceedingPurpose"
+          }
+        ]
+      },
+      "review_note": "A former director may inspect company books including financial records for the specified proceedings during the seven-year period.",
+      "passage_ids": [
+        "198F(2)"
+      ]
+    },
+    {
+      "id": "corp_books_admin_copy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "authorisedToInspect",
+        "copiesForThoseProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "authorisedToInspect"
+          },
+          {
+            "var": "copiesForThoseProceedings"
+          }
+        ]
+      },
+      "review_note": "A person authorised to inspect may copy the books for those proceedings.",
+      "passage_ids": [
+        "198F(3)"
+      ]
+    },
+    {
+      "id": "corp_books_admin_company_allow",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "rightToInspectOrCopy"
+      ],
+      "formula": {
+        "var": "rightToInspectOrCopy"
+      },
+      "review_note": "The company must allow the exercise of rights under this section.",
+      "passage_ids": [
+        "198F(4)"
+      ]
+    },
+    {
+      "id": "corp_books_admin_other_access",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "independentAccessRight"
+      ],
+      "formula": {
+        "var": "independentAccessRight"
+      },
+      "review_note": "Other rights of access are not limited by section 198F.",
+      "passage_ids": [
+        "198F(5)"
+      ]
+    },
+    {
+      "id": "corp_books_admin_access_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 7,
+      "unit": "years",
+      "review_note": "The former director access right continues for seven years after cessation.",
+      "passage_ids": [
+        "198F(2)"
+      ]
+    }
+  ]
+}

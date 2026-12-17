@@ -10344,6 +10344,348 @@ theorem corp_spill_continuity_depends_on_appointedBySpillResolution :
 theorem corp_spill_continuity_rejecting_assignment :
     corp_spill_continuity false false = false := rfl
 
+/- Reviewed on 2026-12-18. The proceeding may be one the person is party to, proposes in good faith to bring, or has reason to believe will be brought against them.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198F Right of access to company books / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c24183b2ecc5e5e35df95307702aa18c6c0b79e0a421e08ca5e8f664cea45983. -/
+def corp_books_admin_proceeding (party proposesToBring goodFaith reasonToBelieveAgainst : Bool) : Bool :=
+  (party || (proposesToBring && goodFaith) || reasonToBelieveAgainst)
+theorem corp_books_admin_proceeding_satisfying_assignment :
+    corp_books_admin_proceeding false false false true = true := rfl
+theorem corp_books_admin_proceeding_depends_on_party :
+    (corp_books_admin_proceeding false false false false = false) ∧
+      corp_books_admin_proceeding true false false false = true := by constructor <;> rfl
+theorem corp_books_admin_proceeding_depends_on_proposesToBring :
+    (corp_books_admin_proceeding false false true false = false) ∧
+      corp_books_admin_proceeding false true true false = true := by constructor <;> rfl
+theorem corp_books_admin_proceeding_depends_on_goodFaith :
+    (corp_books_admin_proceeding false true false false = false) ∧
+      corp_books_admin_proceeding false true true false = true := by constructor <;> rfl
+theorem corp_books_admin_proceeding_depends_on_reasonToBelieveAgainst :
+    (corp_books_admin_proceeding false false false false = false) ∧
+      corp_books_admin_proceeding false false false true = true := by constructor <;> rfl
+theorem corp_books_admin_proceeding_rejecting_assignment :
+    corp_books_admin_proceeding false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A current director may inspect non-financial company books at reasonable times for the specified proceedings. Section 290 separately concerns financial records.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198F Right of access to company books / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c24183b2ecc5e5e35df95307702aa18c6c0b79e0a421e08ca5e8f664cea45983. -/
+def corp_books_admin_current_access (currentDirector companyBook financialRecord reasonableTime proceedingPurpose : Bool) : Bool :=
+  (currentDirector && companyBook && (!financialRecord) && reasonableTime && proceedingPurpose)
+theorem corp_books_admin_current_access_satisfying_assignment :
+    corp_books_admin_current_access true true false true true = true := rfl
+theorem corp_books_admin_current_access_depends_on_currentDirector :
+    (corp_books_admin_current_access false true false true true = false) ∧
+      corp_books_admin_current_access true true false true true = true := by constructor <;> rfl
+theorem corp_books_admin_current_access_depends_on_companyBook :
+    (corp_books_admin_current_access true false false true true = false) ∧
+      corp_books_admin_current_access true true false true true = true := by constructor <;> rfl
+theorem corp_books_admin_current_access_depends_on_financialRecord :
+    (corp_books_admin_current_access true true false true true = true) ∧
+      corp_books_admin_current_access true true true true true = false := by constructor <;> rfl
+theorem corp_books_admin_current_access_depends_on_reasonableTime :
+    (corp_books_admin_current_access true true false false true = false) ∧
+      corp_books_admin_current_access true true false true true = true := by constructor <;> rfl
+theorem corp_books_admin_current_access_depends_on_proceedingPurpose :
+    (corp_books_admin_current_access true true false true false = false) ∧
+      corp_books_admin_current_access true true false true true = true := by constructor <;> rfl
+theorem corp_books_admin_current_access_rejecting_assignment :
+    corp_books_admin_current_access false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A former director may inspect company books including financial records for the specified proceedings during the seven-year period.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198F Right of access to company books / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c24183b2ecc5e5e35df95307702aa18c6c0b79e0a421e08ca5e8f664cea45983. -/
+def corp_books_admin_former_access (formerDirector withinSevenYears companyBook reasonableTime proceedingPurpose : Bool) : Bool :=
+  (formerDirector && withinSevenYears && companyBook && reasonableTime && proceedingPurpose)
+theorem corp_books_admin_former_access_satisfying_assignment :
+    corp_books_admin_former_access true true true true true = true := rfl
+theorem corp_books_admin_former_access_depends_on_formerDirector :
+    (corp_books_admin_former_access false true true true true = false) ∧
+      corp_books_admin_former_access true true true true true = true := by constructor <;> rfl
+theorem corp_books_admin_former_access_depends_on_withinSevenYears :
+    (corp_books_admin_former_access true false true true true = false) ∧
+      corp_books_admin_former_access true true true true true = true := by constructor <;> rfl
+theorem corp_books_admin_former_access_depends_on_companyBook :
+    (corp_books_admin_former_access true true false true true = false) ∧
+      corp_books_admin_former_access true true true true true = true := by constructor <;> rfl
+theorem corp_books_admin_former_access_depends_on_reasonableTime :
+    (corp_books_admin_former_access true true true false true = false) ∧
+      corp_books_admin_former_access true true true true true = true := by constructor <;> rfl
+theorem corp_books_admin_former_access_depends_on_proceedingPurpose :
+    (corp_books_admin_former_access true true true true false = false) ∧
+      corp_books_admin_former_access true true true true true = true := by constructor <;> rfl
+theorem corp_books_admin_former_access_rejecting_assignment :
+    corp_books_admin_former_access false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A person authorised to inspect may copy the books for those proceedings.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198F Right of access to company books / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c24183b2ecc5e5e35df95307702aa18c6c0b79e0a421e08ca5e8f664cea45983. -/
+def corp_books_admin_copy (authorisedToInspect copiesForThoseProceedings : Bool) : Bool :=
+  (authorisedToInspect && copiesForThoseProceedings)
+theorem corp_books_admin_copy_satisfying_assignment :
+    corp_books_admin_copy true true = true := rfl
+theorem corp_books_admin_copy_depends_on_authorisedToInspect :
+    (corp_books_admin_copy false true = false) ∧
+      corp_books_admin_copy true true = true := by constructor <;> rfl
+theorem corp_books_admin_copy_depends_on_copiesForThoseProceedings :
+    (corp_books_admin_copy true false = false) ∧
+      corp_books_admin_copy true true = true := by constructor <;> rfl
+theorem corp_books_admin_copy_rejecting_assignment :
+    corp_books_admin_copy false false = false := rfl
+
+/- Reviewed on 2026-12-18. The company must allow the exercise of rights under this section.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198F Right of access to company books / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c24183b2ecc5e5e35df95307702aa18c6c0b79e0a421e08ca5e8f664cea45983. -/
+def corp_books_admin_company_allow (rightToInspectOrCopy : Bool) : Bool :=
+  rightToInspectOrCopy
+theorem corp_books_admin_company_allow_satisfying_assignment :
+    corp_books_admin_company_allow true = true := rfl
+theorem corp_books_admin_company_allow_depends_on_rightToInspectOrCopy :
+    (corp_books_admin_company_allow false = false) ∧
+      corp_books_admin_company_allow true = true := by constructor <;> rfl
+theorem corp_books_admin_company_allow_rejecting_assignment :
+    corp_books_admin_company_allow false = false := rfl
+
+/- Reviewed on 2026-12-18. Other rights of access are not limited by section 198F.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198F Right of access to company books / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c24183b2ecc5e5e35df95307702aa18c6c0b79e0a421e08ca5e8f664cea45983. -/
+def corp_books_admin_other_access (independentAccessRight : Bool) : Bool :=
+  independentAccessRight
+theorem corp_books_admin_other_access_satisfying_assignment :
+    corp_books_admin_other_access true = true := rfl
+theorem corp_books_admin_other_access_depends_on_independentAccessRight :
+    (corp_books_admin_other_access false = false) ∧
+      corp_books_admin_other_access true = true := by constructor <;> rfl
+theorem corp_books_admin_other_access_rejecting_assignment :
+    corp_books_admin_other_access false = false := rfl
+
+/- Reviewed on 2026-12-18. The former director access right continues for seven years after cessation.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198F Right of access to company books / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c24183b2ecc5e5e35df95307702aa18c6c0b79e0a421e08ca5e8f664cea45983. -/
+/-- The source amount is expressed in years. -/
+def corp_books_admin_access_years : Nat := 7
+theorem corp_books_admin_access_years_equals_7 : corp_books_admin_access_years = 7 := rfl
+
+/- Reviewed on 2026-12-18. An officer must not perform or exercise an office function or power during external administration, subject to exceptions. CCIVs use section 1224Q.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4. -/
+def corp_books_admin_function_restriction (withinSection officer underExternalAdministration performsOrExercises : Bool) : Bool :=
+  (withinSection && officer && underExternalAdministration && performsOrExercises)
+theorem corp_books_admin_function_restriction_satisfying_assignment :
+    corp_books_admin_function_restriction true true true true = true := rfl
+theorem corp_books_admin_function_restriction_depends_on_withinSection :
+    (corp_books_admin_function_restriction false true true true = false) ∧
+      corp_books_admin_function_restriction true true true true = true := by constructor <;> rfl
+theorem corp_books_admin_function_restriction_depends_on_officer :
+    (corp_books_admin_function_restriction true false true true = false) ∧
+      corp_books_admin_function_restriction true true true true = true := by constructor <;> rfl
+theorem corp_books_admin_function_restriction_depends_on_underExternalAdministration :
+    (corp_books_admin_function_restriction true true false true = false) ∧
+      corp_books_admin_function_restriction true true true true = true := by constructor <;> rfl
+theorem corp_books_admin_function_restriction_depends_on_performsOrExercises :
+    (corp_books_admin_function_restriction true true true false = false) ∧
+      corp_books_admin_function_restriction true true true true = true := by constructor <;> rfl
+theorem corp_books_admin_function_restriction_rejecting_assignment :
+    corp_books_admin_function_restriction false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 2 specifies officer, administration and purported exercise elements. Criminal responsibility requires separate assessment.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4. -/
+def corp_books_admin_offence_elements (withinSection officer underExternalAdministration purportsToPerformOrExercise : Bool) : Bool :=
+  (withinSection && officer && underExternalAdministration && purportsToPerformOrExercise)
+theorem corp_books_admin_offence_elements_satisfying_assignment :
+    corp_books_admin_offence_elements true true true true = true := rfl
+theorem corp_books_admin_offence_elements_depends_on_withinSection :
+    (corp_books_admin_offence_elements false true true true = false) ∧
+      corp_books_admin_offence_elements true true true true = true := by constructor <;> rfl
+theorem corp_books_admin_offence_elements_depends_on_officer :
+    (corp_books_admin_offence_elements true false true true = false) ∧
+      corp_books_admin_offence_elements true true true true = true := by constructor <;> rfl
+theorem corp_books_admin_offence_elements_depends_on_underExternalAdministration :
+    (corp_books_admin_offence_elements true true false true = false) ∧
+      corp_books_admin_offence_elements true true true true = true := by constructor <;> rfl
+theorem corp_books_admin_offence_elements_depends_on_purportsToPerformOrExercise :
+    (corp_books_admin_offence_elements true true true false = false) ∧
+      corp_books_admin_offence_elements true true true true = true := by constructor <;> rfl
+theorem corp_books_admin_offence_elements_rejecting_assignment :
+    corp_books_admin_offence_elements false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The restriction and offence do not apply to the extent of these permitted actions.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4. -/
+def corp_books_admin_acting_exception (actingAsExternalAdministrator writtenApprovalAdministratorOrCourt otherwisePermittedByAct : Bool) : Bool :=
+  (actingAsExternalAdministrator || writtenApprovalAdministratorOrCourt || otherwisePermittedByAct)
+theorem corp_books_admin_acting_exception_satisfying_assignment :
+    corp_books_admin_acting_exception false false true = true := rfl
+theorem corp_books_admin_acting_exception_depends_on_actingAsExternalAdministrator :
+    (corp_books_admin_acting_exception false false false = false) ∧
+      corp_books_admin_acting_exception true false false = true := by constructor <;> rfl
+theorem corp_books_admin_acting_exception_depends_on_writtenApprovalAdministratorOrCourt :
+    (corp_books_admin_acting_exception false false false = false) ∧
+      corp_books_admin_acting_exception false true false = true := by constructor <;> rfl
+theorem corp_books_admin_acting_exception_depends_on_otherwisePermittedByAct :
+    (corp_books_admin_acting_exception false false false = false) ∧
+      corp_books_admin_acting_exception false false true = true := by constructor <;> rfl
+theorem corp_books_admin_acting_exception_rejecting_assignment :
+    corp_books_admin_acting_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 1 and 2 do not apply while an executed deed of company arrangement remains unterminated.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4. -/
+def corp_books_admin_deed_exception (deedExecuted deedTerminated : Bool) : Bool :=
+  (deedExecuted && (!deedTerminated))
+theorem corp_books_admin_deed_exception_satisfying_assignment :
+    corp_books_admin_deed_exception true false = true := rfl
+theorem corp_books_admin_deed_exception_depends_on_deedExecuted :
+    (corp_books_admin_deed_exception false false = false) ∧
+      corp_books_admin_deed_exception true false = true := by constructor <;> rfl
+theorem corp_books_admin_deed_exception_depends_on_deedTerminated :
+    (corp_books_admin_deed_exception true false = true) ∧
+      corp_books_admin_deed_exception true true = false := by constructor <;> rfl
+theorem corp_books_admin_deed_exception_rejecting_assignment :
+    corp_books_admin_deed_exception false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 1 and 2 do not apply to a company under restructuring or with an unterminated restructuring plan.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (4A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4. -/
+def corp_books_admin_restructuring_exception (underRestructuring restructuringPlanMade planTerminated : Bool) : Bool :=
+  (underRestructuring || (restructuringPlanMade && (!planTerminated)))
+theorem corp_books_admin_restructuring_exception_satisfying_assignment :
+    corp_books_admin_restructuring_exception false true false = true := rfl
+theorem corp_books_admin_restructuring_exception_depends_on_underRestructuring :
+    (corp_books_admin_restructuring_exception false false false = false) ∧
+      corp_books_admin_restructuring_exception true false false = true := by constructor <;> rfl
+theorem corp_books_admin_restructuring_exception_depends_on_restructuringPlanMade :
+    (corp_books_admin_restructuring_exception false false false = false) ∧
+      corp_books_admin_restructuring_exception false true false = true := by constructor <;> rfl
+theorem corp_books_admin_restructuring_exception_depends_on_planTerminated :
+    (corp_books_admin_restructuring_exception false true false = true) ∧
+      corp_books_admin_restructuring_exception false true true = false := by constructor <;> rfl
+theorem corp_books_admin_restructuring_exception_rejecting_assignment :
+    corp_books_admin_restructuring_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Where subsection 3 applies, the external administrator’s function or power prevails in a conflict.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4. -/
+def corp_books_admin_administrator_priority (subsection3Applies conflictWithAdministrator : Bool) : Bool :=
+  (subsection3Applies && conflictWithAdministrator)
+theorem corp_books_admin_administrator_priority_satisfying_assignment :
+    corp_books_admin_administrator_priority true true = true := rfl
+theorem corp_books_admin_administrator_priority_depends_on_subsection3Applies :
+    (corp_books_admin_administrator_priority false true = false) ∧
+      corp_books_admin_administrator_priority true true = true := by constructor <;> rfl
+theorem corp_books_admin_administrator_priority_depends_on_conflictWithAdministrator :
+    (corp_books_admin_administrator_priority true false = false) ∧
+      corp_books_admin_administrator_priority true true = true := by constructor <;> rfl
+theorem corp_books_admin_administrator_priority_rejecting_assignment :
+    corp_books_admin_administrator_priority false false = false := rfl
+
+/- Reviewed on 2026-12-18. This section does not remove the officer from office.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4. -/
+def corp_books_admin_office_preserved (sectionApplies officer : Bool) : Bool :=
+  (sectionApplies && officer)
+theorem corp_books_admin_office_preserved_satisfying_assignment :
+    corp_books_admin_office_preserved true true = true := rfl
+theorem corp_books_admin_office_preserved_depends_on_sectionApplies :
+    (corp_books_admin_office_preserved false true = false) ∧
+      corp_books_admin_office_preserved true true = true := by constructor <;> rfl
+theorem corp_books_admin_office_preserved_depends_on_officer :
+    (corp_books_admin_office_preserved true false = false) ∧
+      corp_books_admin_office_preserved true true = true := by constructor <;> rfl
+theorem corp_books_admin_office_preserved_rejecting_assignment :
+    corp_books_admin_office_preserved false false = false := rfl
+
+/- Reviewed on 2026-12-18. A managing controller appointed under an instrument power over company property is not an officer merely for that reason.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4. -/
+def corp_books_admin_controller_not_officer (merelyManagingController appointedUnderInstrumentPower ofCompanyProperty : Bool) : Bool :=
+  (merelyManagingController && appointedUnderInstrumentPower && ofCompanyProperty)
+theorem corp_books_admin_controller_not_officer_satisfying_assignment :
+    corp_books_admin_controller_not_officer true true true = true := rfl
+theorem corp_books_admin_controller_not_officer_depends_on_merelyManagingController :
+    (corp_books_admin_controller_not_officer false true true = false) ∧
+      corp_books_admin_controller_not_officer true true true = true := by constructor <;> rfl
+theorem corp_books_admin_controller_not_officer_depends_on_appointedUnderInstrumentPower :
+    (corp_books_admin_controller_not_officer true false true = false) ∧
+      corp_books_admin_controller_not_officer true true true = true := by constructor <;> rfl
+theorem corp_books_admin_controller_not_officer_depends_on_ofCompanyProperty :
+    (corp_books_admin_controller_not_officer true true false = false) ∧
+      corp_books_admin_controller_not_officer true true true = true := by constructor <;> rfl
+theorem corp_books_admin_controller_not_officer_rejecting_assignment :
+    corp_books_admin_controller_not_officer false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The section does not affect a secured creditor’s right to realise or otherwise deal with the security interest.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4. -/
+def corp_books_admin_secured_right (securedCreditor dealingWithSecurityInterest : Bool) : Bool :=
+  (securedCreditor && dealingWithSecurityInterest)
+theorem corp_books_admin_secured_right_satisfying_assignment :
+    corp_books_admin_secured_right true true = true := rfl
+theorem corp_books_admin_secured_right_depends_on_securedCreditor :
+    (corp_books_admin_secured_right false true = false) ∧
+      corp_books_admin_secured_right true true = true := by constructor <;> rfl
+theorem corp_books_admin_secured_right_depends_on_dealingWithSecurityInterest :
+    (corp_books_admin_secured_right true false = false) ∧
+      corp_books_admin_secured_right true true = true := by constructor <;> rfl
+theorem corp_books_admin_secured_right_rejecting_assignment :
+    corp_books_admin_secured_right false false = false := rfl
+
+/- Reviewed on 2026-12-18. External administration has the Schedule 2 meaning; the classification is supplied.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (9).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4. -/
+def corp_books_admin_administration_definition (schedule2ExternalAdministration : Bool) : Bool :=
+  schedule2ExternalAdministration
+theorem corp_books_admin_administration_definition_satisfying_assignment :
+    corp_books_admin_administration_definition true = true := rfl
+theorem corp_books_admin_administration_definition_depends_on_schedule2ExternalAdministration :
+    (corp_books_admin_administration_definition false = false) ∧
+      corp_books_admin_administration_definition true = true := by constructor <;> rfl
+theorem corp_books_admin_administration_definition_rejecting_assignment :
+    corp_books_admin_administration_definition false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 2 specifies a penalty of 30 penalty units.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4. -/
+/-- The source amount is expressed in penalty_units. -/
+def corp_books_admin_penalty_units : Nat := 30
+theorem corp_books_admin_penalty_units_equals_30 : corp_books_admin_penalty_units = 30 := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -16883,5 +17225,197 @@ theorem corp_spill_continuity_input_assignments_are_distinct : (booleanAssignmen
 theorem corp_spill_continuity_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem corp_spill_continuity_truth_table_true_count : booleanTrueCount corp_spill_continuity_truth_table = 1 := by decide
 theorem corp_spill_continuity_truth_table_false_count : booleanFalseCount corp_spill_continuity_truth_table = 3 := by decide
+
+def corp_books_admin_proceeding_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [party, proposesToBring, goodFaith, reasonToBelieveAgainst] =>
+        corp_books_admin_proceeding party proposesToBring goodFaith reasonToBelieveAgainst
+    | _ => false)
+theorem corp_books_admin_proceeding_truth_table_row_count : corp_books_admin_proceeding_truth_table.length = 16 := by simp [corp_books_admin_proceeding_truth_table, booleanAssignments_length]
+theorem corp_books_admin_proceeding_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_books_admin_proceeding_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_books_admin_proceeding_truth_table_true_count : booleanTrueCount corp_books_admin_proceeding_truth_table = 13 := by decide
+theorem corp_books_admin_proceeding_truth_table_false_count : booleanFalseCount corp_books_admin_proceeding_truth_table = 3 := by decide
+
+def corp_books_admin_current_access_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [currentDirector, companyBook, financialRecord, reasonableTime, proceedingPurpose] =>
+        corp_books_admin_current_access currentDirector companyBook financialRecord reasonableTime proceedingPurpose
+    | _ => false)
+theorem corp_books_admin_current_access_truth_table_row_count : corp_books_admin_current_access_truth_table.length = 32 := by simp [corp_books_admin_current_access_truth_table, booleanAssignments_length]
+theorem corp_books_admin_current_access_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corp_books_admin_current_access_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corp_books_admin_current_access_truth_table_true_count : booleanTrueCount corp_books_admin_current_access_truth_table = 1 := by decide
+theorem corp_books_admin_current_access_truth_table_false_count : booleanFalseCount corp_books_admin_current_access_truth_table = 31 := by decide
+
+def corp_books_admin_former_access_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [formerDirector, withinSevenYears, companyBook, reasonableTime, proceedingPurpose] =>
+        corp_books_admin_former_access formerDirector withinSevenYears companyBook reasonableTime proceedingPurpose
+    | _ => false)
+theorem corp_books_admin_former_access_truth_table_row_count : corp_books_admin_former_access_truth_table.length = 32 := by simp [corp_books_admin_former_access_truth_table, booleanAssignments_length]
+theorem corp_books_admin_former_access_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corp_books_admin_former_access_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corp_books_admin_former_access_truth_table_true_count : booleanTrueCount corp_books_admin_former_access_truth_table = 1 := by decide
+theorem corp_books_admin_former_access_truth_table_false_count : booleanFalseCount corp_books_admin_former_access_truth_table = 31 := by decide
+
+def corp_books_admin_copy_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [authorisedToInspect, copiesForThoseProceedings] =>
+        corp_books_admin_copy authorisedToInspect copiesForThoseProceedings
+    | _ => false)
+theorem corp_books_admin_copy_truth_table_row_count : corp_books_admin_copy_truth_table.length = 4 := by simp [corp_books_admin_copy_truth_table, booleanAssignments_length]
+theorem corp_books_admin_copy_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_books_admin_copy_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_books_admin_copy_truth_table_true_count : booleanTrueCount corp_books_admin_copy_truth_table = 1 := by decide
+theorem corp_books_admin_copy_truth_table_false_count : booleanFalseCount corp_books_admin_copy_truth_table = 3 := by decide
+
+def corp_books_admin_company_allow_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [rightToInspectOrCopy] =>
+        corp_books_admin_company_allow rightToInspectOrCopy
+    | _ => false)
+theorem corp_books_admin_company_allow_truth_table_row_count : corp_books_admin_company_allow_truth_table.length = 2 := by simp [corp_books_admin_company_allow_truth_table, booleanAssignments_length]
+theorem corp_books_admin_company_allow_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_books_admin_company_allow_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_books_admin_company_allow_truth_table_true_count : booleanTrueCount corp_books_admin_company_allow_truth_table = 1 := by decide
+theorem corp_books_admin_company_allow_truth_table_false_count : booleanFalseCount corp_books_admin_company_allow_truth_table = 1 := by decide
+
+def corp_books_admin_other_access_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [independentAccessRight] =>
+        corp_books_admin_other_access independentAccessRight
+    | _ => false)
+theorem corp_books_admin_other_access_truth_table_row_count : corp_books_admin_other_access_truth_table.length = 2 := by simp [corp_books_admin_other_access_truth_table, booleanAssignments_length]
+theorem corp_books_admin_other_access_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_books_admin_other_access_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_books_admin_other_access_truth_table_true_count : booleanTrueCount corp_books_admin_other_access_truth_table = 1 := by decide
+theorem corp_books_admin_other_access_truth_table_false_count : booleanFalseCount corp_books_admin_other_access_truth_table = 1 := by decide
+
+def corp_books_admin_function_restriction_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [withinSection, officer, underExternalAdministration, performsOrExercises] =>
+        corp_books_admin_function_restriction withinSection officer underExternalAdministration performsOrExercises
+    | _ => false)
+theorem corp_books_admin_function_restriction_truth_table_row_count : corp_books_admin_function_restriction_truth_table.length = 16 := by simp [corp_books_admin_function_restriction_truth_table, booleanAssignments_length]
+theorem corp_books_admin_function_restriction_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_books_admin_function_restriction_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_books_admin_function_restriction_truth_table_true_count : booleanTrueCount corp_books_admin_function_restriction_truth_table = 1 := by decide
+theorem corp_books_admin_function_restriction_truth_table_false_count : booleanFalseCount corp_books_admin_function_restriction_truth_table = 15 := by decide
+
+def corp_books_admin_offence_elements_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [withinSection, officer, underExternalAdministration, purportsToPerformOrExercise] =>
+        corp_books_admin_offence_elements withinSection officer underExternalAdministration purportsToPerformOrExercise
+    | _ => false)
+theorem corp_books_admin_offence_elements_truth_table_row_count : corp_books_admin_offence_elements_truth_table.length = 16 := by simp [corp_books_admin_offence_elements_truth_table, booleanAssignments_length]
+theorem corp_books_admin_offence_elements_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corp_books_admin_offence_elements_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corp_books_admin_offence_elements_truth_table_true_count : booleanTrueCount corp_books_admin_offence_elements_truth_table = 1 := by decide
+theorem corp_books_admin_offence_elements_truth_table_false_count : booleanFalseCount corp_books_admin_offence_elements_truth_table = 15 := by decide
+
+def corp_books_admin_acting_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [actingAsExternalAdministrator, writtenApprovalAdministratorOrCourt, otherwisePermittedByAct] =>
+        corp_books_admin_acting_exception actingAsExternalAdministrator writtenApprovalAdministratorOrCourt otherwisePermittedByAct
+    | _ => false)
+theorem corp_books_admin_acting_exception_truth_table_row_count : corp_books_admin_acting_exception_truth_table.length = 8 := by simp [corp_books_admin_acting_exception_truth_table, booleanAssignments_length]
+theorem corp_books_admin_acting_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_books_admin_acting_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_books_admin_acting_exception_truth_table_true_count : booleanTrueCount corp_books_admin_acting_exception_truth_table = 7 := by decide
+theorem corp_books_admin_acting_exception_truth_table_false_count : booleanFalseCount corp_books_admin_acting_exception_truth_table = 1 := by decide
+
+def corp_books_admin_deed_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [deedExecuted, deedTerminated] =>
+        corp_books_admin_deed_exception deedExecuted deedTerminated
+    | _ => false)
+theorem corp_books_admin_deed_exception_truth_table_row_count : corp_books_admin_deed_exception_truth_table.length = 4 := by simp [corp_books_admin_deed_exception_truth_table, booleanAssignments_length]
+theorem corp_books_admin_deed_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_books_admin_deed_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_books_admin_deed_exception_truth_table_true_count : booleanTrueCount corp_books_admin_deed_exception_truth_table = 1 := by decide
+theorem corp_books_admin_deed_exception_truth_table_false_count : booleanFalseCount corp_books_admin_deed_exception_truth_table = 3 := by decide
+
+def corp_books_admin_restructuring_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [underRestructuring, restructuringPlanMade, planTerminated] =>
+        corp_books_admin_restructuring_exception underRestructuring restructuringPlanMade planTerminated
+    | _ => false)
+theorem corp_books_admin_restructuring_exception_truth_table_row_count : corp_books_admin_restructuring_exception_truth_table.length = 8 := by simp [corp_books_admin_restructuring_exception_truth_table, booleanAssignments_length]
+theorem corp_books_admin_restructuring_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_books_admin_restructuring_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_books_admin_restructuring_exception_truth_table_true_count : booleanTrueCount corp_books_admin_restructuring_exception_truth_table = 5 := by decide
+theorem corp_books_admin_restructuring_exception_truth_table_false_count : booleanFalseCount corp_books_admin_restructuring_exception_truth_table = 3 := by decide
+
+def corp_books_admin_administrator_priority_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [subsection3Applies, conflictWithAdministrator] =>
+        corp_books_admin_administrator_priority subsection3Applies conflictWithAdministrator
+    | _ => false)
+theorem corp_books_admin_administrator_priority_truth_table_row_count : corp_books_admin_administrator_priority_truth_table.length = 4 := by simp [corp_books_admin_administrator_priority_truth_table, booleanAssignments_length]
+theorem corp_books_admin_administrator_priority_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_books_admin_administrator_priority_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_books_admin_administrator_priority_truth_table_true_count : booleanTrueCount corp_books_admin_administrator_priority_truth_table = 1 := by decide
+theorem corp_books_admin_administrator_priority_truth_table_false_count : booleanFalseCount corp_books_admin_administrator_priority_truth_table = 3 := by decide
+
+def corp_books_admin_office_preserved_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, officer] =>
+        corp_books_admin_office_preserved sectionApplies officer
+    | _ => false)
+theorem corp_books_admin_office_preserved_truth_table_row_count : corp_books_admin_office_preserved_truth_table.length = 4 := by simp [corp_books_admin_office_preserved_truth_table, booleanAssignments_length]
+theorem corp_books_admin_office_preserved_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_books_admin_office_preserved_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_books_admin_office_preserved_truth_table_true_count : booleanTrueCount corp_books_admin_office_preserved_truth_table = 1 := by decide
+theorem corp_books_admin_office_preserved_truth_table_false_count : booleanFalseCount corp_books_admin_office_preserved_truth_table = 3 := by decide
+
+def corp_books_admin_controller_not_officer_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [merelyManagingController, appointedUnderInstrumentPower, ofCompanyProperty] =>
+        corp_books_admin_controller_not_officer merelyManagingController appointedUnderInstrumentPower ofCompanyProperty
+    | _ => false)
+theorem corp_books_admin_controller_not_officer_truth_table_row_count : corp_books_admin_controller_not_officer_truth_table.length = 8 := by simp [corp_books_admin_controller_not_officer_truth_table, booleanAssignments_length]
+theorem corp_books_admin_controller_not_officer_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_books_admin_controller_not_officer_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_books_admin_controller_not_officer_truth_table_true_count : booleanTrueCount corp_books_admin_controller_not_officer_truth_table = 1 := by decide
+theorem corp_books_admin_controller_not_officer_truth_table_false_count : booleanFalseCount corp_books_admin_controller_not_officer_truth_table = 7 := by decide
+
+def corp_books_admin_secured_right_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [securedCreditor, dealingWithSecurityInterest] =>
+        corp_books_admin_secured_right securedCreditor dealingWithSecurityInterest
+    | _ => false)
+theorem corp_books_admin_secured_right_truth_table_row_count : corp_books_admin_secured_right_truth_table.length = 4 := by simp [corp_books_admin_secured_right_truth_table, booleanAssignments_length]
+theorem corp_books_admin_secured_right_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_books_admin_secured_right_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_books_admin_secured_right_truth_table_true_count : booleanTrueCount corp_books_admin_secured_right_truth_table = 1 := by decide
+theorem corp_books_admin_secured_right_truth_table_false_count : booleanFalseCount corp_books_admin_secured_right_truth_table = 3 := by decide
+
+def corp_books_admin_administration_definition_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [schedule2ExternalAdministration] =>
+        corp_books_admin_administration_definition schedule2ExternalAdministration
+    | _ => false)
+theorem corp_books_admin_administration_definition_truth_table_row_count : corp_books_admin_administration_definition_truth_table.length = 2 := by simp [corp_books_admin_administration_definition_truth_table, booleanAssignments_length]
+theorem corp_books_admin_administration_definition_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_books_admin_administration_definition_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_books_admin_administration_definition_truth_table_true_count : booleanTrueCount corp_books_admin_administration_definition_truth_table = 1 := by decide
+theorem corp_books_admin_administration_definition_truth_table_false_count : booleanFalseCount corp_books_admin_administration_definition_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

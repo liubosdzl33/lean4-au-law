@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "df4b860fc3321ca7112ed5102406406b55e85611be9230ab9d1690fc2e449c6e",
+  "scenarios_sha256": "958231405d1d628a837daf5e8bd2d6866b8144cdf333ac9561459363671c0942",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -15911,6 +15911,193 @@
           "source_key": "migration-act-1958",
           "provision": "42",
           "sha256": "e27ce8c96bd0266cf64d60da2c2ad79f9a3cce9ae1b4e1985e441b8870ef49f6"
+        }
+      ]
+    },
+    {
+      "id": "corporate-books-current-financial",
+      "interpretation": "Section 198F(1) excludes financial records. Other access rights remain possible.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_books_admin_current_access",
+          "source_key": "corporations-act-2001",
+          "provision": "198F",
+          "sha256": "86fd274d89d08d958251703f597ed1e84c5ebefabd6199795d60ede8bcf6bd21"
+        }
+      ]
+    },
+    {
+      "id": "corporate-books-former-expired",
+      "interpretation": "The former-director right in section 198F(2) continues for seven years.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_books_admin_former_access",
+          "source_key": "corporations-act-2001",
+          "provision": "198F",
+          "sha256": "803da3e3eb392b4530c8110440808f60b37be613b3825947e228e0bf0c507c1a"
+        }
+      ]
+    },
+    {
+      "id": "corporate-admin-offence-approval",
+      "interpretation": "The conduct elements can coexist with an exception. The model applies the exception before reporting prohibited conduct.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 8,
+      "barred": 112,
+      "overlap": 7,
+      "witnesses": [
+        {
+          "scope": true,
+          "officer": true,
+          "external": true,
+          "purports": true,
+          "admin": false,
+          "approval": false,
+          "permitted": true
+        },
+        {
+          "scope": true,
+          "officer": true,
+          "external": true,
+          "purports": true,
+          "admin": false,
+          "approval": true,
+          "permitted": false
+        },
+        {
+          "scope": true,
+          "officer": true,
+          "external": true,
+          "purports": true,
+          "admin": false,
+          "approval": true,
+          "permitted": true
+        },
+        {
+          "scope": true,
+          "officer": true,
+          "external": true,
+          "purports": true,
+          "admin": true,
+          "approval": false,
+          "permitted": false
+        },
+        {
+          "scope": true,
+          "officer": true,
+          "external": true,
+          "purports": true,
+          "admin": true,
+          "approval": false,
+          "permitted": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_books_admin_acting_exception",
+          "source_key": "corporations-act-2001",
+          "provision": "198G",
+          "sha256": "82baa2ac80d3176d63930616fa96aa230bc90f197a1903fd3ae622637ab26c54"
+        },
+        {
+          "id": "corp_books_admin_offence_elements",
+          "source_key": "corporations-act-2001",
+          "provision": "198G",
+          "sha256": "0231831269e5c02abb5f5043ebeefb3d3da1af3acc435f00919602f480229414"
+        }
+      ]
+    },
+    {
+      "id": "corporate-admin-deed",
+      "interpretation": "An unterminated deed switches off subsections 1 and 2 even if the conduct elements are present.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 4,
+      "barred": 16,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "scope": true,
+          "officer": true,
+          "external": true,
+          "purports": true,
+          "deed": true,
+          "ended": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_books_admin_deed_exception",
+          "source_key": "corporations-act-2001",
+          "provision": "198G",
+          "sha256": "ec1c3714aea554a53d0ee7d2422f0494de81a9030bc8e94202a140032a8a4213"
+        },
+        {
+          "id": "corp_books_admin_offence_elements",
+          "source_key": "corporations-act-2001",
+          "provision": "198G",
+          "sha256": "0231831269e5c02abb5f5043ebeefb3d3da1af3acc435f00919602f480229414"
+        }
+      ]
+    },
+    {
+      "id": "corporate-admin-priority-without-exception",
+      "interpretation": "The priority rule requires subsection 3 to apply.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_books_admin_administrator_priority",
+          "source_key": "corporations-act-2001",
+          "provision": "198G",
+          "sha256": "d179ab460935f5485db5047f05a78bbaf67f358dbf89de43b24d7ed79af61199"
+        }
+      ]
+    },
+    {
+      "id": "corporate-admin-restructure",
+      "interpretation": "An unterminated restructuring plan can switch off the restriction even without current restructuring.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 5,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "restructuring": false,
+          "plan": true,
+          "ended": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_books_admin_restructuring_exception",
+          "source_key": "corporations-act-2001",
+          "provision": "198G",
+          "sha256": "de9695967db5d11e15987ea65e9d916e1492d44104dfdcbd23dc054dd861203e"
         }
       ]
     }

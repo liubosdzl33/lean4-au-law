@@ -1,0 +1,46 @@
+{
+  "model_sha256": "f21ff99d5c39177ed71d61ed0a46db16d5b77571bca5f8a5e10e20fb4213d642",
+  "spec_sha256": {
+    "198F": "db1feac7beafc7362c818a74fbd98e6258fff6c5cafb3ff4fa53d4682babfdde",
+    "198G": "f1d3cda32d9d48d15ff257b0d1dd81247a286cded80a1e6dc885fe6358e91037"
+  },
+  "scope": "Sections 198F–198G. Reasonable times, periods, status and permissions are supplied.",
+  "checks": [
+    {
+      "scenario": "inspection",
+      "assignments": 192
+    },
+    {
+      "scenario": "copy",
+      "assignments": 384
+    },
+    {
+      "scenario": "general-exception",
+      "assignments": 128
+    },
+    {
+      "scenario": "restriction",
+      "assignments": 256
+    },
+    {
+      "scenario": "offence-conduct",
+      "assignments": 256
+    },
+    {
+      "scenario": "administrator-priority",
+      "assignments": 256
+    },
+    {
+      "scenario": "actual-exercise",
+      "assignments": 128
+    },
+    {
+      "scenario": "purported-exercise",
+      "assignments": 128
+    },
+    {
+      "scenario": "conflict-priority",
+      "assignments": 128
+    }
+  ]
+}

@@ -153512,6 +153512,500 @@
       "excerpt_sha256": "a95e5ce002f2db206515afca2963960882e8b10c16ec0a517f272f034e4143cf",
       "reviewed_on": "2026-12-18",
       "locator": "Part 2 — Arrival, presence and departure of persons / Division 3 — Visas for non ‑ citizens / Subdivision A — General provisions about visas / section 42 Visa essential for travel / subsection (4)"
+    },
+    {
+      "id": "corp_books_admin_proceeding",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The proceeding may be one the person is party to, proposes in good faith to bring, or has reason to believe will be brought against them.",
+      "boolean_inputs": [
+        "party",
+        "proposesToBring",
+        "goodFaith",
+        "reasonToBelieveAgainst"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "party"
+          },
+          {
+            "and": [
+              {
+                "var": "proposesToBring"
+              },
+              {
+                "var": "goodFaith"
+              }
+            ]
+          },
+          {
+            "var": "reasonToBelieveAgainst"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198F",
+      "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "c24183b2ecc5e5e35df95307702aa18c6c0b79e0a421e08ca5e8f664cea45983",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198F Right of access to company books / subsection (1)"
+    },
+    {
+      "id": "corp_books_admin_current_access",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A current director may inspect non-financial company books at reasonable times for the specified proceedings. Section 290 separately concerns financial records.",
+      "boolean_inputs": [
+        "currentDirector",
+        "companyBook",
+        "financialRecord",
+        "reasonableTime",
+        "proceedingPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "currentDirector"
+          },
+          {
+            "var": "companyBook"
+          },
+          {
+            "not": {
+              "var": "financialRecord"
+            }
+          },
+          {
+            "var": "reasonableTime"
+          },
+          {
+            "var": "proceedingPurpose"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198F",
+      "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "c24183b2ecc5e5e35df95307702aa18c6c0b79e0a421e08ca5e8f664cea45983",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198F Right of access to company books / subsection (1)"
+    },
+    {
+      "id": "corp_books_admin_former_access",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A former director may inspect company books including financial records for the specified proceedings during the seven-year period.",
+      "boolean_inputs": [
+        "formerDirector",
+        "withinSevenYears",
+        "companyBook",
+        "reasonableTime",
+        "proceedingPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "formerDirector"
+          },
+          {
+            "var": "withinSevenYears"
+          },
+          {
+            "var": "companyBook"
+          },
+          {
+            "var": "reasonableTime"
+          },
+          {
+            "var": "proceedingPurpose"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198F",
+      "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "c24183b2ecc5e5e35df95307702aa18c6c0b79e0a421e08ca5e8f664cea45983",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198F Right of access to company books / subsection (2)"
+    },
+    {
+      "id": "corp_books_admin_copy",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person authorised to inspect may copy the books for those proceedings.",
+      "boolean_inputs": [
+        "authorisedToInspect",
+        "copiesForThoseProceedings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "authorisedToInspect"
+          },
+          {
+            "var": "copiesForThoseProceedings"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198F",
+      "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "c24183b2ecc5e5e35df95307702aa18c6c0b79e0a421e08ca5e8f664cea45983",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198F Right of access to company books / subsection (3)"
+    },
+    {
+      "id": "corp_books_admin_company_allow",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The company must allow the exercise of rights under this section.",
+      "boolean_inputs": [
+        "rightToInspectOrCopy"
+      ],
+      "formula": {
+        "var": "rightToInspectOrCopy"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198F",
+      "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "c24183b2ecc5e5e35df95307702aa18c6c0b79e0a421e08ca5e8f664cea45983",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198F Right of access to company books / subsection (4)"
+    },
+    {
+      "id": "corp_books_admin_other_access",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other rights of access are not limited by section 198F.",
+      "boolean_inputs": [
+        "independentAccessRight"
+      ],
+      "formula": {
+        "var": "independentAccessRight"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198F",
+      "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "c24183b2ecc5e5e35df95307702aa18c6c0b79e0a421e08ca5e8f664cea45983",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198F Right of access to company books / subsection (5)"
+    },
+    {
+      "id": "corp_books_admin_access_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The former director access right continues for seven years after cessation.",
+      "unit": "years",
+      "value": 7,
+      "source_key": "corporations-act-2001",
+      "provision": "198F",
+      "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "c24183b2ecc5e5e35df95307702aa18c6c0b79e0a421e08ca5e8f664cea45983",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 4 — Powers / section 198F Right of access to company books / subsection (2)"
+    },
+    {
+      "id": "corp_books_admin_function_restriction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An officer must not perform or exercise an office function or power during external administration, subject to exceptions. CCIVs use section 1224Q.",
+      "boolean_inputs": [
+        "withinSection",
+        "officer",
+        "underExternalAdministration",
+        "performsOrExercises"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinSection"
+          },
+          {
+            "var": "officer"
+          },
+          {
+            "var": "underExternalAdministration"
+          },
+          {
+            "var": "performsOrExercises"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198G",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (1)"
+    },
+    {
+      "id": "corp_books_admin_offence_elements",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 2 specifies officer, administration and purported exercise elements. Criminal responsibility requires separate assessment.",
+      "boolean_inputs": [
+        "withinSection",
+        "officer",
+        "underExternalAdministration",
+        "purportsToPerformOrExercise"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinSection"
+          },
+          {
+            "var": "officer"
+          },
+          {
+            "var": "underExternalAdministration"
+          },
+          {
+            "var": "purportsToPerformOrExercise"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198G",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (2)"
+    },
+    {
+      "id": "corp_books_admin_acting_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The restriction and offence do not apply to the extent of these permitted actions.",
+      "boolean_inputs": [
+        "actingAsExternalAdministrator",
+        "writtenApprovalAdministratorOrCourt",
+        "otherwisePermittedByAct"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "actingAsExternalAdministrator"
+          },
+          {
+            "var": "writtenApprovalAdministratorOrCourt"
+          },
+          {
+            "var": "otherwisePermittedByAct"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198G",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (3)"
+    },
+    {
+      "id": "corp_books_admin_deed_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 1 and 2 do not apply while an executed deed of company arrangement remains unterminated.",
+      "boolean_inputs": [
+        "deedExecuted",
+        "deedTerminated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deedExecuted"
+          },
+          {
+            "not": {
+              "var": "deedTerminated"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198G",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (4)"
+    },
+    {
+      "id": "corp_books_admin_restructuring_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 1 and 2 do not apply to a company under restructuring or with an unterminated restructuring plan.",
+      "boolean_inputs": [
+        "underRestructuring",
+        "restructuringPlanMade",
+        "planTerminated"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "underRestructuring"
+          },
+          {
+            "and": [
+              {
+                "var": "restructuringPlanMade"
+              },
+              {
+                "not": {
+                  "var": "planTerminated"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198G",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (4A)"
+    },
+    {
+      "id": "corp_books_admin_administrator_priority",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where subsection 3 applies, the external administrator’s function or power prevails in a conflict.",
+      "boolean_inputs": [
+        "subsection3Applies",
+        "conflictWithAdministrator"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsection3Applies"
+          },
+          {
+            "var": "conflictWithAdministrator"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198G",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (5)"
+    },
+    {
+      "id": "corp_books_admin_office_preserved",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "This section does not remove the officer from office.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "officer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "officer"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198G",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (6)"
+    },
+    {
+      "id": "corp_books_admin_controller_not_officer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A managing controller appointed under an instrument power over company property is not an officer merely for that reason.",
+      "boolean_inputs": [
+        "merelyManagingController",
+        "appointedUnderInstrumentPower",
+        "ofCompanyProperty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "merelyManagingController"
+          },
+          {
+            "var": "appointedUnderInstrumentPower"
+          },
+          {
+            "var": "ofCompanyProperty"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198G",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (7)"
+    },
+    {
+      "id": "corp_books_admin_secured_right",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section does not affect a secured creditor’s right to realise or otherwise deal with the security interest.",
+      "boolean_inputs": [
+        "securedCreditor",
+        "dealingWithSecurityInterest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "securedCreditor"
+          },
+          {
+            "var": "dealingWithSecurityInterest"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198G",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (8)"
+    },
+    {
+      "id": "corp_books_admin_administration_definition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "External administration has the Schedule 2 meaning; the classification is supplied.",
+      "boolean_inputs": [
+        "schedule2ExternalAdministration"
+      ],
+      "formula": {
+        "var": "schedule2ExternalAdministration"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "198G",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (9)"
+    },
+    {
+      "id": "corp_books_admin_penalty_units",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Subsection 2 specifies a penalty of 30 penalty units.",
+      "unit": "penalty_units",
+      "value": 30,
+      "source_key": "corporations-act-2001",
+      "provision": "198G",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "extractor_version": 5,
+      "excerpt_sha256": "2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration / subsection (2)"
     }
   ]
 }

@@ -1,0 +1,409 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/corporate_books_admin_retry/corp-books-admin-198f-1.json",
+      "reviewed_rule": "corp_books_admin_proceeding",
+      "variables": [
+        "party",
+        "proposed",
+        "faith",
+        "reason"
+      ],
+      "candidate_bindings": {
+        "proceeding_party": {
+          "var": "party"
+        },
+        "proceeding_proposed_in_good_faith": {
+          "and": [
+            {
+              "var": "proposed"
+            },
+            {
+              "var": "faith"
+            }
+          ]
+        },
+        "proceeding_reason_to_believe": {
+          "var": "reason"
+        }
+      },
+      "reviewed_bindings": {
+        "party": {
+          "var": "party"
+        },
+        "proposesToBring": {
+          "var": "proposed"
+        },
+        "goodFaith": {
+          "var": "faith"
+        },
+        "reasonToBelieveAgainst": {
+          "var": "reason"
+        }
+      },
+      "assumptions": "The draft combines party status with a proposed proceeding. The statute treats them as alternative routes."
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin/corp-books-admin-198f-2.json",
+      "reviewed_rule": "corp_books_admin_former_access",
+      "variables": [
+        "legal",
+        "party",
+        "proposal",
+        "reason",
+        "within",
+        "notice",
+        "former",
+        "book",
+        "time"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "legal_proceeding": {
+          "var": "legal"
+        },
+        "good_faith_proposal": {
+          "var": "proposal"
+        },
+        "reason_to_believe": {
+          "var": "reason"
+        },
+        "within_seven_years": {
+          "var": "within"
+        }
+      },
+      "reviewed_bindings": {
+        "formerDirector": {
+          "var": "former"
+        },
+        "withinSevenYears": {
+          "var": "within"
+        },
+        "companyBook": {
+          "var": "book"
+        },
+        "reasonableTime": {
+          "var": "time"
+        },
+        "proceedingPurpose": {
+          "or": [
+            {
+              "var": "party"
+            },
+            {
+              "var": "proposal"
+            },
+            {
+              "var": "reason"
+            }
+          ]
+        }
+      },
+      "assumptions": "Proposal includes good faith; notice is not a section 198F(2) requirement. Legal proceeding existence does not itself establish a qualifying purpose."
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin/corp-books-admin-198f-3.json",
+      "reviewed_rule": "corp_books_admin_copy",
+      "variables": [
+        "authorised",
+        "purpose"
+      ],
+      "candidate_bindings": {
+        "authorised_to_inspect_books": {
+          "var": "authorised"
+        },
+        "purpose_of_legal_proceeding": {
+          "var": "purpose"
+        }
+      },
+      "reviewed_bindings": {
+        "authorisedToInspect": {
+          "var": "authorised"
+        },
+        "copiesForThoseProceedings": {
+          "var": "purpose"
+        }
+      },
+      "assumptions": "Purpose refers to making copies for the proceedings for which inspection is authorised."
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin/corp-books-admin-198f-4.json",
+      "reviewed_rule": "corp_books_admin_company_allow",
+      "variables": [
+        "inspect",
+        "copy"
+      ],
+      "candidate_bindings": {
+        "person_has_right_to_inspect": {
+          "var": "inspect"
+        },
+        "person_has_right_to_take_copies": {
+          "var": "copy"
+        }
+      },
+      "reviewed_bindings": {
+        "rightToInspectOrCopy": {
+          "or": [
+            {
+              "var": "inspect"
+            },
+            {
+              "var": "copy"
+            }
+          ]
+        }
+      },
+      "assumptions": "Either right triggers the company obligation."
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin/corp-books-admin-198f-5.json",
+      "reviewed_rule": "corp_books_admin_other_access",
+      "variables": [
+        "other"
+      ],
+      "candidate_bindings": {
+        "right_of_access_exists": {
+          "var": "other"
+        }
+      },
+      "reviewed_bindings": {
+        "independentAccessRight": {
+          "var": "other"
+        }
+      },
+      "assumptions": "Restrict the candidate to access rights existing apart from section 198F."
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin_retry/corp-books-admin-198g-1.json",
+      "reviewed_rule": "corp_books_admin_function_restriction",
+      "variables": [
+        "external",
+        "scope",
+        "officer",
+        "performs"
+      ],
+      "candidate_bindings": {
+        "external_administration_active": {
+          "var": "external"
+        }
+      },
+      "reviewed_bindings": {
+        "withinSection": {
+          "var": "scope"
+        },
+        "officer": {
+          "var": "officer"
+        },
+        "underExternalAdministration": {
+          "var": "external"
+        },
+        "performsOrExercises": {
+          "var": "performs"
+        }
+      },
+      "assumptions": "External administration alone is insufficient to identify prohibited conduct. Exceptions are assessed separately."
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin/corp-books-admin-198g-2.json",
+      "reviewed_rule": "corp_books_admin_offence_elements",
+      "variables": [
+        "notice",
+        "scope",
+        "officer",
+        "external",
+        "purports"
+      ],
+      "candidate_bindings": {
+        "notice_given": {
+          "var": "notice"
+        },
+        "company_under_external_administration": {
+          "var": "external"
+        },
+        "purports_to_perform_function": {
+          "var": "purports"
+        }
+      },
+      "reviewed_bindings": {
+        "withinSection": {
+          "var": "scope"
+        },
+        "officer": {
+          "var": "officer"
+        },
+        "underExternalAdministration": {
+          "var": "external"
+        },
+        "purportsToPerformOrExercise": {
+          "var": "purports"
+        }
+      },
+      "assumptions": "Notice is not a stated element; the draft omits officer status and section scope. Exceptions and criminal responsibility remain separate."
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin/corp-books-admin-198g-3.json",
+      "reviewed_rule": "corp_books_admin_acting_exception",
+      "variables": [
+        "admin",
+        "administratorApproval",
+        "courtApproval",
+        "permitted"
+      ],
+      "candidate_bindings": {
+        "acting_as_external_administrator": {
+          "var": "admin"
+        },
+        "written_approval_from_administrator": {
+          "var": "administratorApproval"
+        },
+        "written_approval_from_court": {
+          "var": "courtApproval"
+        },
+        "permitted_by_act": {
+          "var": "permitted"
+        }
+      },
+      "reviewed_bindings": {
+        "actingAsExternalAdministrator": {
+          "var": "admin"
+        },
+        "writtenApprovalAdministratorOrCourt": {
+          "or": [
+            {
+              "var": "administratorApproval"
+            },
+            {
+              "var": "courtApproval"
+            }
+          ]
+        },
+        "otherwisePermittedByAct": {
+          "var": "permitted"
+        }
+      },
+      "assumptions": "Acting as administrator and written approvals are alternatives."
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin/corp-books-admin-198g-4.json",
+      "reviewed_rule": "corp_books_admin_deed_exception",
+      "variables": [
+        "deed",
+        "ended"
+      ],
+      "candidate_bindings": {
+        "deed_executed": {
+          "var": "deed"
+        },
+        "deed_not_terminated": {
+          "not": {
+            "var": "ended"
+          }
+        }
+      },
+      "reviewed_bindings": {
+        "deedExecuted": {
+          "var": "deed"
+        },
+        "deedTerminated": {
+          "var": "ended"
+        }
+      },
+      "assumptions": "The deed must be executed and not terminated."
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin/corp-books-admin-198g-4a.json",
+      "reviewed_rule": "corp_books_admin_restructuring_exception",
+      "variables": [
+        "restructuring",
+        "plan",
+        "ended"
+      ],
+      "candidate_bindings": {
+        "company_under_restructuring": {
+          "var": "restructuring"
+        }
+      },
+      "reviewed_bindings": {
+        "underRestructuring": {
+          "var": "restructuring"
+        },
+        "restructuringPlanMade": {
+          "var": "plan"
+        },
+        "planTerminated": {
+          "var": "ended"
+        }
+      },
+      "assumptions": "The draft omits the separate unterminated restructuring-plan route."
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin/corp-books-admin-198g-5.json",
+      "reviewed_rule": "corp_books_admin_administrator_priority",
+      "variables": [
+        "applies",
+        "conflict"
+      ],
+      "candidate_bindings": {
+        "subsection_3_applies": {
+          "var": "applies"
+        },
+        "conflict_between_administrator_and_officer": {
+          "var": "conflict"
+        }
+      },
+      "reviewed_bindings": {
+        "subsection3Applies": {
+          "var": "applies"
+        },
+        "conflictWithAdministrator": {
+          "var": "conflict"
+        }
+      },
+      "assumptions": "The conflict concerns the respective functions or powers in relation to the company."
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin/corp-books-admin-198g-7.json",
+      "reviewed_rule": "corp_books_admin_controller_not_officer",
+      "variables": [
+        "controller",
+        "otherBasis",
+        "appointment",
+        "property"
+      ],
+      "candidate_bindings": {
+        "is_managing_controller": {
+          "var": "controller"
+        },
+        "appointed_under_power_instrument": {
+          "var": "appointment"
+        },
+        "property_of_company": {
+          "var": "property"
+        }
+      },
+      "reviewed_bindings": {
+        "merelyManagingController": {
+          "and": [
+            {
+              "var": "controller"
+            },
+            {
+              "not": {
+                "var": "otherBasis"
+              }
+            }
+          ]
+        },
+        "appointedUnderInstrumentPower": {
+          "var": "appointment"
+        },
+        "ofCompanyProperty": {
+          "var": "property"
+        }
+      },
+      "assumptions": "The statutory exclusion concerns being an officer merely by this appointment; other officer bases remain possible."
+    }
+  ]
+}

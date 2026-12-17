@@ -1,0 +1,1273 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/corporate_books_admin_retry/corp-books-admin-198f-1.json",
+      "candidate_sha256": "3f9cacd6df9a3ee096ddccd4a4bb7313129905c52895073503e5bab05b27eae0",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+      "reviewed_rule": "corp_books_admin_proceeding",
+      "reviewed_formula_sha256": "a716b9c7769f2e39cd763ce3924e641d48786aada9124c444d266bf82bbd66dd",
+      "assumptions": "The draft combines party status with a proposed proceeding. The statute treats them as alternative routes.",
+      "assignments": 16,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "party": false,
+            "proposed": true,
+            "faith": true,
+            "reason": false
+          },
+          "candidate_inputs": {
+            "proceeding_party": false,
+            "proceeding_proposed_in_good_faith": true,
+            "proceeding_reason_to_believe": false
+          },
+          "reviewed_inputs": {
+            "party": false,
+            "proposesToBring": true,
+            "goodFaith": true,
+            "reasonToBelieveAgainst": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "party": true,
+            "proposed": false,
+            "faith": false,
+            "reason": false
+          },
+          "candidate_inputs": {
+            "proceeding_party": true,
+            "proceeding_proposed_in_good_faith": false,
+            "proceeding_reason_to_believe": false
+          },
+          "reviewed_inputs": {
+            "party": true,
+            "proposesToBring": false,
+            "goodFaith": false,
+            "reasonToBelieveAgainst": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "party": true,
+            "proposed": false,
+            "faith": true,
+            "reason": false
+          },
+          "candidate_inputs": {
+            "proceeding_party": true,
+            "proceeding_proposed_in_good_faith": false,
+            "proceeding_reason_to_believe": false
+          },
+          "reviewed_inputs": {
+            "party": true,
+            "proposesToBring": false,
+            "goodFaith": true,
+            "reasonToBelieveAgainst": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "party": true,
+            "proposed": true,
+            "faith": false,
+            "reason": false
+          },
+          "candidate_inputs": {
+            "proceeding_party": true,
+            "proceeding_proposed_in_good_faith": false,
+            "proceeding_reason_to_believe": false
+          },
+          "reviewed_inputs": {
+            "party": true,
+            "proposesToBring": true,
+            "goodFaith": false,
+            "reasonToBelieveAgainst": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin/corp-books-admin-198f-2.json",
+      "candidate_sha256": "3eb722df78daa7679db70b961ea610a73cca87b31202a542c74dce9b68cbdfb6",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+      "reviewed_rule": "corp_books_admin_former_access",
+      "reviewed_formula_sha256": "6452c8985ecb2556e6a8dc02bce363a89acb974556594b7137f9f78c2731ae1c",
+      "assumptions": "Proposal includes good faith; notice is not a section 198F(2) requirement. Legal proceeding existence does not itself establish a qualifying purpose.",
+      "assignments": 512,
+      "differences": 172,
+      "counterexamples": [
+        {
+          "assignment": {
+            "legal": false,
+            "party": false,
+            "proposal": false,
+            "reason": false,
+            "within": true,
+            "notice": true,
+            "former": false,
+            "book": false,
+            "time": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "legal_proceeding": false,
+            "good_faith_proposal": false,
+            "reason_to_believe": false,
+            "within_seven_years": true
+          },
+          "reviewed_inputs": {
+            "formerDirector": false,
+            "withinSevenYears": true,
+            "companyBook": false,
+            "reasonableTime": false,
+            "proceedingPurpose": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "legal": false,
+            "party": false,
+            "proposal": false,
+            "reason": false,
+            "within": true,
+            "notice": true,
+            "former": false,
+            "book": false,
+            "time": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "legal_proceeding": false,
+            "good_faith_proposal": false,
+            "reason_to_believe": false,
+            "within_seven_years": true
+          },
+          "reviewed_inputs": {
+            "formerDirector": false,
+            "withinSevenYears": true,
+            "companyBook": false,
+            "reasonableTime": true,
+            "proceedingPurpose": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "legal": false,
+            "party": false,
+            "proposal": false,
+            "reason": false,
+            "within": true,
+            "notice": true,
+            "former": false,
+            "book": true,
+            "time": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "legal_proceeding": false,
+            "good_faith_proposal": false,
+            "reason_to_believe": false,
+            "within_seven_years": true
+          },
+          "reviewed_inputs": {
+            "formerDirector": false,
+            "withinSevenYears": true,
+            "companyBook": true,
+            "reasonableTime": false,
+            "proceedingPurpose": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "legal": false,
+            "party": false,
+            "proposal": false,
+            "reason": false,
+            "within": true,
+            "notice": true,
+            "former": false,
+            "book": true,
+            "time": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "legal_proceeding": false,
+            "good_faith_proposal": false,
+            "reason_to_believe": false,
+            "within_seven_years": true
+          },
+          "reviewed_inputs": {
+            "formerDirector": false,
+            "withinSevenYears": true,
+            "companyBook": true,
+            "reasonableTime": true,
+            "proceedingPurpose": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "legal": false,
+            "party": false,
+            "proposal": false,
+            "reason": false,
+            "within": true,
+            "notice": true,
+            "former": true,
+            "book": false,
+            "time": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "legal_proceeding": false,
+            "good_faith_proposal": false,
+            "reason_to_believe": false,
+            "within_seven_years": true
+          },
+          "reviewed_inputs": {
+            "formerDirector": true,
+            "withinSevenYears": true,
+            "companyBook": false,
+            "reasonableTime": false,
+            "proceedingPurpose": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "legal": false,
+            "party": false,
+            "proposal": false,
+            "reason": false,
+            "within": true,
+            "notice": true,
+            "former": true,
+            "book": false,
+            "time": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "legal_proceeding": false,
+            "good_faith_proposal": false,
+            "reason_to_believe": false,
+            "within_seven_years": true
+          },
+          "reviewed_inputs": {
+            "formerDirector": true,
+            "withinSevenYears": true,
+            "companyBook": false,
+            "reasonableTime": true,
+            "proceedingPurpose": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "legal": false,
+            "party": false,
+            "proposal": false,
+            "reason": false,
+            "within": true,
+            "notice": true,
+            "former": true,
+            "book": true,
+            "time": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "legal_proceeding": false,
+            "good_faith_proposal": false,
+            "reason_to_believe": false,
+            "within_seven_years": true
+          },
+          "reviewed_inputs": {
+            "formerDirector": true,
+            "withinSevenYears": true,
+            "companyBook": true,
+            "reasonableTime": false,
+            "proceedingPurpose": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "legal": false,
+            "party": false,
+            "proposal": false,
+            "reason": false,
+            "within": true,
+            "notice": true,
+            "former": true,
+            "book": true,
+            "time": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "legal_proceeding": false,
+            "good_faith_proposal": false,
+            "reason_to_believe": false,
+            "within_seven_years": true
+          },
+          "reviewed_inputs": {
+            "formerDirector": true,
+            "withinSevenYears": true,
+            "companyBook": true,
+            "reasonableTime": true,
+            "proceedingPurpose": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "legal": false,
+            "party": false,
+            "proposal": false,
+            "reason": true,
+            "within": true,
+            "notice": false,
+            "former": true,
+            "book": true,
+            "time": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "legal_proceeding": false,
+            "good_faith_proposal": false,
+            "reason_to_believe": true,
+            "within_seven_years": true
+          },
+          "reviewed_inputs": {
+            "formerDirector": true,
+            "withinSevenYears": true,
+            "companyBook": true,
+            "reasonableTime": true,
+            "proceedingPurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "legal": false,
+            "party": false,
+            "proposal": false,
+            "reason": true,
+            "within": true,
+            "notice": true,
+            "former": false,
+            "book": false,
+            "time": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "legal_proceeding": false,
+            "good_faith_proposal": false,
+            "reason_to_believe": true,
+            "within_seven_years": true
+          },
+          "reviewed_inputs": {
+            "formerDirector": false,
+            "withinSevenYears": true,
+            "companyBook": false,
+            "reasonableTime": false,
+            "proceedingPurpose": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "legal": false,
+            "party": false,
+            "proposal": false,
+            "reason": true,
+            "within": true,
+            "notice": true,
+            "former": false,
+            "book": false,
+            "time": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "legal_proceeding": false,
+            "good_faith_proposal": false,
+            "reason_to_believe": true,
+            "within_seven_years": true
+          },
+          "reviewed_inputs": {
+            "formerDirector": false,
+            "withinSevenYears": true,
+            "companyBook": false,
+            "reasonableTime": true,
+            "proceedingPurpose": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "legal": false,
+            "party": false,
+            "proposal": false,
+            "reason": true,
+            "within": true,
+            "notice": true,
+            "former": false,
+            "book": true,
+            "time": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "legal_proceeding": false,
+            "good_faith_proposal": false,
+            "reason_to_believe": true,
+            "within_seven_years": true
+          },
+          "reviewed_inputs": {
+            "formerDirector": false,
+            "withinSevenYears": true,
+            "companyBook": true,
+            "reasonableTime": false,
+            "proceedingPurpose": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "legal": false,
+            "party": false,
+            "proposal": false,
+            "reason": true,
+            "within": true,
+            "notice": true,
+            "former": false,
+            "book": true,
+            "time": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "legal_proceeding": false,
+            "good_faith_proposal": false,
+            "reason_to_believe": true,
+            "within_seven_years": true
+          },
+          "reviewed_inputs": {
+            "formerDirector": false,
+            "withinSevenYears": true,
+            "companyBook": true,
+            "reasonableTime": true,
+            "proceedingPurpose": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "legal": false,
+            "party": false,
+            "proposal": false,
+            "reason": true,
+            "within": true,
+            "notice": true,
+            "former": true,
+            "book": false,
+            "time": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "legal_proceeding": false,
+            "good_faith_proposal": false,
+            "reason_to_believe": true,
+            "within_seven_years": true
+          },
+          "reviewed_inputs": {
+            "formerDirector": true,
+            "withinSevenYears": true,
+            "companyBook": false,
+            "reasonableTime": false,
+            "proceedingPurpose": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "legal": false,
+            "party": false,
+            "proposal": false,
+            "reason": true,
+            "within": true,
+            "notice": true,
+            "former": true,
+            "book": false,
+            "time": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "legal_proceeding": false,
+            "good_faith_proposal": false,
+            "reason_to_believe": true,
+            "within_seven_years": true
+          },
+          "reviewed_inputs": {
+            "formerDirector": true,
+            "withinSevenYears": true,
+            "companyBook": false,
+            "reasonableTime": true,
+            "proceedingPurpose": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "legal": false,
+            "party": false,
+            "proposal": false,
+            "reason": true,
+            "within": true,
+            "notice": true,
+            "former": true,
+            "book": true,
+            "time": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "legal_proceeding": false,
+            "good_faith_proposal": false,
+            "reason_to_believe": true,
+            "within_seven_years": true
+          },
+          "reviewed_inputs": {
+            "formerDirector": true,
+            "withinSevenYears": true,
+            "companyBook": true,
+            "reasonableTime": false,
+            "proceedingPurpose": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "legal": false,
+            "party": false,
+            "proposal": true,
+            "reason": false,
+            "within": true,
+            "notice": false,
+            "former": true,
+            "book": true,
+            "time": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "legal_proceeding": false,
+            "good_faith_proposal": true,
+            "reason_to_believe": false,
+            "within_seven_years": true
+          },
+          "reviewed_inputs": {
+            "formerDirector": true,
+            "withinSevenYears": true,
+            "companyBook": true,
+            "reasonableTime": true,
+            "proceedingPurpose": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "legal": false,
+            "party": false,
+            "proposal": true,
+            "reason": false,
+            "within": true,
+            "notice": true,
+            "former": false,
+            "book": false,
+            "time": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "legal_proceeding": false,
+            "good_faith_proposal": true,
+            "reason_to_believe": false,
+            "within_seven_years": true
+          },
+          "reviewed_inputs": {
+            "formerDirector": false,
+            "withinSevenYears": true,
+            "companyBook": false,
+            "reasonableTime": false,
+            "proceedingPurpose": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "legal": false,
+            "party": false,
+            "proposal": true,
+            "reason": false,
+            "within": true,
+            "notice": true,
+            "former": false,
+            "book": false,
+            "time": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "legal_proceeding": false,
+            "good_faith_proposal": true,
+            "reason_to_believe": false,
+            "within_seven_years": true
+          },
+          "reviewed_inputs": {
+            "formerDirector": false,
+            "withinSevenYears": true,
+            "companyBook": false,
+            "reasonableTime": true,
+            "proceedingPurpose": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "legal": false,
+            "party": false,
+            "proposal": true,
+            "reason": false,
+            "within": true,
+            "notice": true,
+            "former": false,
+            "book": true,
+            "time": false
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "legal_proceeding": false,
+            "good_faith_proposal": true,
+            "reason_to_believe": false,
+            "within_seven_years": true
+          },
+          "reviewed_inputs": {
+            "formerDirector": false,
+            "withinSevenYears": true,
+            "companyBook": true,
+            "reasonableTime": false,
+            "proceedingPurpose": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin/corp-books-admin-198f-3.json",
+      "candidate_sha256": "d3129d529afc1a7c3343ffca49ebf38e92b86209d65779cfb23abb388f638650",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+      "reviewed_rule": "corp_books_admin_copy",
+      "reviewed_formula_sha256": "977f2cf1b3fdb677a3ee73e92b55ad20f8e5b91612d9c1873e41a7648afd49c4",
+      "assumptions": "Purpose refers to making copies for the proceedings for which inspection is authorised.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin/corp-books-admin-198f-4.json",
+      "candidate_sha256": "dd524cc82eee6596fdc009418456e031db26fb68df170619aeb418c5e8f02f7d",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+      "reviewed_rule": "corp_books_admin_company_allow",
+      "reviewed_formula_sha256": "c55c1409d882dced823341e319e69863914ca552f0ea93c49ccecb98a3242ba9",
+      "assumptions": "Either right triggers the company obligation.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "inspect": false,
+            "copy": true
+          },
+          "candidate_inputs": {
+            "person_has_right_to_inspect": false,
+            "person_has_right_to_take_copies": true
+          },
+          "reviewed_inputs": {
+            "rightToInspectOrCopy": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "inspect": true,
+            "copy": false
+          },
+          "candidate_inputs": {
+            "person_has_right_to_inspect": true,
+            "person_has_right_to_take_copies": false
+          },
+          "reviewed_inputs": {
+            "rightToInspectOrCopy": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin/corp-books-admin-198f-5.json",
+      "candidate_sha256": "36877b436426384ea8e3bb4d6525dcc602bad6a2796ac56424558c98cb7b7f66",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+      "reviewed_rule": "corp_books_admin_other_access",
+      "reviewed_formula_sha256": "28d051efb0aeb8d69bad12880e7ad5e60392f21a4975225f6cf8a40173fb408c",
+      "assumptions": "Restrict the candidate to access rights existing apart from section 198F.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin_retry/corp-books-admin-198g-1.json",
+      "candidate_sha256": "9c1a0714511ec928613cb50e00cc9d91e9742c9d0228fe836c1912071b167e4f",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "reviewed_rule": "corp_books_admin_function_restriction",
+      "reviewed_formula_sha256": "186460f3a2187359138e33897b9b39ea33df91cccadd46aa8e5697f9323ca8f8",
+      "assumptions": "External administration alone is insufficient to identify prohibited conduct. Exceptions are assessed separately.",
+      "assignments": 16,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "assignment": {
+            "external": true,
+            "scope": false,
+            "officer": false,
+            "performs": false
+          },
+          "candidate_inputs": {
+            "external_administration_active": true
+          },
+          "reviewed_inputs": {
+            "withinSection": false,
+            "officer": false,
+            "underExternalAdministration": true,
+            "performsOrExercises": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "external": true,
+            "scope": false,
+            "officer": false,
+            "performs": true
+          },
+          "candidate_inputs": {
+            "external_administration_active": true
+          },
+          "reviewed_inputs": {
+            "withinSection": false,
+            "officer": false,
+            "underExternalAdministration": true,
+            "performsOrExercises": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "external": true,
+            "scope": false,
+            "officer": true,
+            "performs": false
+          },
+          "candidate_inputs": {
+            "external_administration_active": true
+          },
+          "reviewed_inputs": {
+            "withinSection": false,
+            "officer": true,
+            "underExternalAdministration": true,
+            "performsOrExercises": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "external": true,
+            "scope": false,
+            "officer": true,
+            "performs": true
+          },
+          "candidate_inputs": {
+            "external_administration_active": true
+          },
+          "reviewed_inputs": {
+            "withinSection": false,
+            "officer": true,
+            "underExternalAdministration": true,
+            "performsOrExercises": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "external": true,
+            "scope": true,
+            "officer": false,
+            "performs": false
+          },
+          "candidate_inputs": {
+            "external_administration_active": true
+          },
+          "reviewed_inputs": {
+            "withinSection": true,
+            "officer": false,
+            "underExternalAdministration": true,
+            "performsOrExercises": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "external": true,
+            "scope": true,
+            "officer": false,
+            "performs": true
+          },
+          "candidate_inputs": {
+            "external_administration_active": true
+          },
+          "reviewed_inputs": {
+            "withinSection": true,
+            "officer": false,
+            "underExternalAdministration": true,
+            "performsOrExercises": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "external": true,
+            "scope": true,
+            "officer": true,
+            "performs": false
+          },
+          "candidate_inputs": {
+            "external_administration_active": true
+          },
+          "reviewed_inputs": {
+            "withinSection": true,
+            "officer": true,
+            "underExternalAdministration": true,
+            "performsOrExercises": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin/corp-books-admin-198g-2.json",
+      "candidate_sha256": "6aa777eabb59fda5263bfda7798ef74154ba4aaf4458889ddba1d479d8f6957b",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "reviewed_rule": "corp_books_admin_offence_elements",
+      "reviewed_formula_sha256": "6839776baabb917c9cb769d287b9d74f9b270b4be7afd5683021d3e931102bff",
+      "assumptions": "Notice is not a stated element; the draft omits officer status and section scope. Exceptions and criminal responsibility remain separate.",
+      "assignments": 32,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notice": false,
+            "scope": true,
+            "officer": true,
+            "external": true,
+            "purports": true
+          },
+          "candidate_inputs": {
+            "notice_given": false,
+            "company_under_external_administration": true,
+            "purports_to_perform_function": true
+          },
+          "reviewed_inputs": {
+            "withinSection": true,
+            "officer": true,
+            "underExternalAdministration": true,
+            "purportsToPerformOrExercise": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "scope": false,
+            "officer": false,
+            "external": true,
+            "purports": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "company_under_external_administration": true,
+            "purports_to_perform_function": true
+          },
+          "reviewed_inputs": {
+            "withinSection": false,
+            "officer": false,
+            "underExternalAdministration": true,
+            "purportsToPerformOrExercise": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "scope": false,
+            "officer": true,
+            "external": true,
+            "purports": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "company_under_external_administration": true,
+            "purports_to_perform_function": true
+          },
+          "reviewed_inputs": {
+            "withinSection": false,
+            "officer": true,
+            "underExternalAdministration": true,
+            "purportsToPerformOrExercise": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "notice": true,
+            "scope": true,
+            "officer": false,
+            "external": true,
+            "purports": true
+          },
+          "candidate_inputs": {
+            "notice_given": true,
+            "company_under_external_administration": true,
+            "purports_to_perform_function": true
+          },
+          "reviewed_inputs": {
+            "withinSection": true,
+            "officer": false,
+            "underExternalAdministration": true,
+            "purportsToPerformOrExercise": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin/corp-books-admin-198g-3.json",
+      "candidate_sha256": "d18a2468f3e03d03cf1e058046b7556f3508810835f7ed7716da352a6039e48c",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "reviewed_rule": "corp_books_admin_acting_exception",
+      "reviewed_formula_sha256": "abe00b03377e8dd16f359dd3dd8475bec23a8774b10eb7b65223d5dd3422d25a",
+      "assumptions": "Acting as administrator and written approvals are alternatives.",
+      "assignments": 16,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "admin": false,
+            "administratorApproval": false,
+            "courtApproval": true,
+            "permitted": false
+          },
+          "candidate_inputs": {
+            "acting_as_external_administrator": false,
+            "written_approval_from_administrator": false,
+            "written_approval_from_court": true,
+            "permitted_by_act": false
+          },
+          "reviewed_inputs": {
+            "actingAsExternalAdministrator": false,
+            "writtenApprovalAdministratorOrCourt": true,
+            "otherwisePermittedByAct": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "admin": false,
+            "administratorApproval": true,
+            "courtApproval": false,
+            "permitted": false
+          },
+          "candidate_inputs": {
+            "acting_as_external_administrator": false,
+            "written_approval_from_administrator": true,
+            "written_approval_from_court": false,
+            "permitted_by_act": false
+          },
+          "reviewed_inputs": {
+            "actingAsExternalAdministrator": false,
+            "writtenApprovalAdministratorOrCourt": true,
+            "otherwisePermittedByAct": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "admin": false,
+            "administratorApproval": true,
+            "courtApproval": true,
+            "permitted": false
+          },
+          "candidate_inputs": {
+            "acting_as_external_administrator": false,
+            "written_approval_from_administrator": true,
+            "written_approval_from_court": true,
+            "permitted_by_act": false
+          },
+          "reviewed_inputs": {
+            "actingAsExternalAdministrator": false,
+            "writtenApprovalAdministratorOrCourt": true,
+            "otherwisePermittedByAct": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "admin": true,
+            "administratorApproval": false,
+            "courtApproval": false,
+            "permitted": false
+          },
+          "candidate_inputs": {
+            "acting_as_external_administrator": true,
+            "written_approval_from_administrator": false,
+            "written_approval_from_court": false,
+            "permitted_by_act": false
+          },
+          "reviewed_inputs": {
+            "actingAsExternalAdministrator": true,
+            "writtenApprovalAdministratorOrCourt": false,
+            "otherwisePermittedByAct": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "admin": true,
+            "administratorApproval": false,
+            "courtApproval": true,
+            "permitted": false
+          },
+          "candidate_inputs": {
+            "acting_as_external_administrator": true,
+            "written_approval_from_administrator": false,
+            "written_approval_from_court": true,
+            "permitted_by_act": false
+          },
+          "reviewed_inputs": {
+            "actingAsExternalAdministrator": true,
+            "writtenApprovalAdministratorOrCourt": true,
+            "otherwisePermittedByAct": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "admin": true,
+            "administratorApproval": true,
+            "courtApproval": false,
+            "permitted": false
+          },
+          "candidate_inputs": {
+            "acting_as_external_administrator": true,
+            "written_approval_from_administrator": true,
+            "written_approval_from_court": false,
+            "permitted_by_act": false
+          },
+          "reviewed_inputs": {
+            "actingAsExternalAdministrator": true,
+            "writtenApprovalAdministratorOrCourt": true,
+            "otherwisePermittedByAct": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin/corp-books-admin-198g-4.json",
+      "candidate_sha256": "d63a76c872df08c91b201d5ea1e038dd415d1a576eff37ac5e5edf38f0d862b6",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "reviewed_rule": "corp_books_admin_deed_exception",
+      "reviewed_formula_sha256": "19c5d9d85d776cd12ddaab8183d12867b3c9b1177b36cd81da3566a9b36e7b79",
+      "assumptions": "The deed must be executed and not terminated.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin/corp-books-admin-198g-4a.json",
+      "candidate_sha256": "131b7dd52656e5addfccfb53f1d191b1ba7749889f14da5e70681101ab152582",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "reviewed_rule": "corp_books_admin_restructuring_exception",
+      "reviewed_formula_sha256": "aaf37e225edf028e0765390d201a2059c0168835a32910d3c2bd2df8402a5b47",
+      "assumptions": "The draft omits the separate unterminated restructuring-plan route.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "restructuring": false,
+            "plan": true,
+            "ended": false
+          },
+          "candidate_inputs": {
+            "company_under_restructuring": false
+          },
+          "reviewed_inputs": {
+            "underRestructuring": false,
+            "restructuringPlanMade": true,
+            "planTerminated": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin/corp-books-admin-198g-5.json",
+      "candidate_sha256": "dee57b3e93289b120cb18f499858b7d147bea15a6cd7ebabf6398c0339365a0f",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "reviewed_rule": "corp_books_admin_administrator_priority",
+      "reviewed_formula_sha256": "97eb328f546dc8a2b7fc3261a91095c513ab46c42fd2d53dd3758fbf4af47b41",
+      "assumptions": "The conflict concerns the respective functions or powers in relation to the company.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporate_books_admin/corp-books-admin-198g-7.json",
+      "candidate_sha256": "2ed888385dafb20ec634226612d3c092204cd97277231a70a1ae503389c20dff",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+      "reviewed_rule": "corp_books_admin_controller_not_officer",
+      "reviewed_formula_sha256": "191e15746273bce66055b9acc84914e4c44d652f87393c4b4ed48a4fa6e73d9a",
+      "assumptions": "The statutory exclusion concerns being an officer merely by this appointment; other officer bases remain possible.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "controller": true,
+            "otherBasis": true,
+            "appointment": true,
+            "property": true
+          },
+          "candidate_inputs": {
+            "is_managing_controller": true,
+            "appointed_under_power_instrument": true,
+            "property_of_company": true
+          },
+          "reviewed_inputs": {
+            "merelyManagingController": false,
+            "appointedUnderInstrumentPower": true,
+            "ofCompanyProperty": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "557ce2f1d29ac394260578e80323f6764519be359dd974552d3fb8dfffb20400"
+}

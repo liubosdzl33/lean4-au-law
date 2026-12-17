@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:57:13.803018+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "198G",
+  "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration",
+  "extractor_version": 5,
+  "provision_sha256": "2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4",
+  "focus": "1",
+  "focus_span": {
+    "start": 131,
+    "end": 349,
+    "sha256": "aa0c38f4e900297b98168acae3bdccd961c6b89a0cb90d9519bbddb512b36e32"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify the external administration restriction on an officer exercising office powers.",
+  "usage": {
+    "elapsed_ms": 1640.83,
+    "prompt_sha256": "437de8205754728fe2e57080ea24930856a60fca9fdb01c053117d1b78b41bd0",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 367,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 130,
+    "load_duration_ns": 144653502
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1640.83,
+        "prompt_sha256": "437de8205754728fe2e57080ea24930856a60fca9fdb01c053117d1b78b41bd0",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 367,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 130,
+        "load_duration_ns": 144653502
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "external_administration_restriction",
+    "meaning": "true means the officer is prohibited from performing or exercising any function or power of their office during external administration",
+    "inputs": [
+      "external_administration_active"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "external_administration_active",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the exception for CCIV under section 1224Q",
+      "does not model the offence provision in L3"
+    ]
+  },
+  "formula": {
+    "var": "external_administration_active"
+  },
+  "evidence_span": {
+    "start": 131,
+    "end": 275,
+    "sha256": "15dcb6f1d22c53d39549c7039c28f779a68694fd33f8f1f8ba87081f4426e808"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

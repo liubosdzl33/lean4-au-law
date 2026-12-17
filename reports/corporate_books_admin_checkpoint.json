@@ -1,0 +1,81 @@
+{
+  "updated_at_utc": "2026-12-17T20:55:43.118389+00:00",
+  "jobs_sha256": "7dda0a0a2965e01b35a951f37d8cd7a8eef62153a086abf9bd1d6b3c6d6601be",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "corp-books-admin-198f-1",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 391, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/corporate_books_admin/corp-books-admin-198f-1.corporate_books_admin_checkpoint.7dda0a0a2965.failure.json",
+      "failure_report_sha256": "72db68eaa461096b7aa58e467ef9c9f178491ad00653c41dfa4fed4cf8c2f988"
+    },
+    {
+      "name": "corp-books-admin-198f-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3eb722df78daa7679db70b961ea610a73cca87b31202a542c74dce9b68cbdfb6"
+    },
+    {
+      "name": "corp-books-admin-198f-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d3129d529afc1a7c3343ffca49ebf38e92b86209d65779cfb23abb388f638650"
+    },
+    {
+      "name": "corp-books-admin-198f-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "dd524cc82eee6596fdc009418456e031db26fb68df170619aeb418c5e8f02f7d"
+    },
+    {
+      "name": "corp-books-admin-198f-5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "36877b436426384ea8e3bb4d6525dcc602bad6a2796ac56424558c98cb7b7f66"
+    },
+    {
+      "name": "corp-books-admin-198g-1",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 424, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 391, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/corporate_books_admin/corp-books-admin-198g-1.corporate_books_admin_checkpoint.7dda0a0a2965.failure.json",
+      "failure_report_sha256": "724e4444d7cb740deb6d2f70e823130af416b95292da811bcbc473c896bca930"
+    },
+    {
+      "name": "corp-books-admin-198g-2",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6aa777eabb59fda5263bfda7798ef74154ba4aaf4458889ddba1d479d8f6957b"
+    },
+    {
+      "name": "corp-books-admin-198g-3",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d18a2468f3e03d03cf1e058046b7556f3508810835f7ed7716da352a6039e48c"
+    },
+    {
+      "name": "corp-books-admin-198g-4",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d63a76c872df08c91b201d5ea1e038dd415d1a576eff37ac5e5edf38f0d862b6"
+    },
+    {
+      "name": "corp-books-admin-198g-4a",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "131b7dd52656e5addfccfb53f1d191b1ba7749889f14da5e70681101ab152582"
+    },
+    {
+      "name": "corp-books-admin-198g-5",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "dee57b3e93289b120cb18f499858b7d147bea15a6cd7ebabf6398c0339365a0f"
+    },
+    {
+      "name": "corp-books-admin-198g-6",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6272e23ed5d3f9b13d5e9952cd6dbd5dab49087a4013e83ba2cf34ea8fba28ef"
+    },
+    {
+      "name": "corp-books-admin-198g-7",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2ed888385dafb20ec634226612d3c092204cd97277231a70a1ae503389c20dff"
+    },
+    {
+      "name": "corp-books-admin-198g-8",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f74f1f39a485e099c1ce202f4da257fd97f9a53c934f51ee55f47e4bdfebe0a3"
+    }
+  ]
+}

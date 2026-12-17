@@ -1,0 +1,117 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-17T20:54:18.194112+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "198G",
+  "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+  "locator": "Chapter 2D — Officers and employees / Part 2D.1 — Duties and powers / Division 5 — Exercise of powers while company under external administration / section 198G Exercise of powers while company under external administration",
+  "extractor_version": 5,
+  "provision_sha256": "2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4",
+  "focus": "3",
+  "focus_span": {
+    "start": 607,
+    "end": 1223,
+    "sha256": "aef6bdbc14f83b64228c8d89b733b02898171409ad4ad9e8b757a273ddf76951"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Identify exceptions for the external administrator or written approval or other Act permission.",
+  "usage": {
+    "elapsed_ms": 3139.8,
+    "prompt_sha256": "07ba5a50778aa0b704e59b94e0f82c5e4b69ae91c9e9fe371d2b3bb0b9263490",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 462,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 256,
+    "load_duration_ns": 134864657
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3139.8,
+        "prompt_sha256": "07ba5a50778aa0b704e59b94e0f82c5e4b69ae91c9e9fe371d2b3bb0b9263490",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 462,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 256,
+        "load_duration_ns": 134864657
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exception_for_external_administrator_or_approval",
+    "meaning": "true means the officer is acting as the external administrator, or with written approval of the external administrator or the Court, or is permitted by the Act to act despite external administration",
+    "inputs": [
+      "acting_as_external_administrator",
+      "written_approval_from_administrator",
+      "written_approval_from_court",
+      "permitted_by_act"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "acting_as_external_administrator",
+          "value": true
+        },
+        {
+          "input": "written_approval_from_administrator",
+          "value": true
+        },
+        {
+          "input": "written_approval_from_court",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "permitted_by_act",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "does not model the evidential burden in subsection 13.3(3) of the Criminal Code",
+      "does not model the specific nature of the Act's permission in subsection (4)",
+      "does not model the interaction with other sections of the Act"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "acting_as_external_administrator"
+          },
+          {
+            "var": "written_approval_from_administrator"
+          },
+          {
+            "var": "written_approval_from_court"
+          }
+        ]
+      },
+      {
+        "var": "permitted_by_act"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 607,
+    "end": 993,
+    "sha256": "726493e595b1f9345c871872dd7e3c06a00db6e716fccf3a332026827a5b28f1"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 9,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

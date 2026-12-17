@@ -5454,6 +5454,103 @@
               "sha256": "aa2ddeb43fcda9924c7519d50fcc2b19c56366b1240cb08871884447fcf134b5"
             }
           }
+        },
+        "198F": {
+          "provision_key": "v3:fab7345d448a31a31d6d876563d539d77b10e6f6ba5a6f20b4aabed547e846fc",
+          "text_sha256": "c24183b2ecc5e5e35df95307702aa18c6c0b79e0a421e08ca5e8f664cea45983",
+          "passages": {
+            "198F": {
+              "start": 0,
+              "end": 1546,
+              "sha256": "c24183b2ecc5e5e35df95307702aa18c6c0b79e0a421e08ca5e8f664cea45983"
+            },
+            "198F(1)": {
+              "start": 59,
+              "end": 620,
+              "sha256": "77db0571c1fbe5b7ec751c47ee76ba96f0484ab01d19342653c9082a5b5d130e"
+            },
+            "198F(2)": {
+              "start": 621,
+              "end": 1091,
+              "sha256": "9a1fab2ff2544faa9b124077d6ca47a4ff6e0a53199dc062dc2d1c56c2906950"
+            },
+            "198F(3)": {
+              "start": 1092,
+              "end": 1287,
+              "sha256": "6ed6a457e00814ff006deb8230f348729839312d3a990e72fcba5bda18381da9"
+            },
+            "198F(4)": {
+              "start": 1288,
+              "end": 1434,
+              "sha256": "63a4678788caf951557fcd949a00a9a9254b47603fada3756566b61297f6a886"
+            },
+            "198F(5)": {
+              "start": 1435,
+              "end": 1546,
+              "sha256": "b90cc64b34444b1e6c2dc8379b17469fc4257740bf56bd74897201dfce668e63"
+            }
+          }
+        },
+        "198G": {
+          "provision_key": "v3:720dd681b45167c55c3111ffa3f81bfd4ba39d565b762dfcd1678562a866a5a6",
+          "text_sha256": "2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4",
+          "passages": {
+            "198G": {
+              "start": 0,
+              "end": 2725,
+              "sha256": "2a57cc99b831b97eee7408c0e638e1705e79d8b7e9c1b97560ab378653a869e4"
+            },
+            "198G(1)": {
+              "start": 131,
+              "end": 348,
+              "sha256": "8d0ccf093e08801cc89f3ce34209fd2714057c6eb44fc91a496be8a57a9902de"
+            },
+            "198G(2)": {
+              "start": 349,
+              "end": 606,
+              "sha256": "80de2eddffad5404087f530911860980a39bd5cfcbdaeefb98356b66b7e6667f"
+            },
+            "198G(3)": {
+              "start": 607,
+              "end": 1222,
+              "sha256": "a4cd2aaf999999ad863a2168b1d2036af995a92046249b4aeb65c1d917d8c803"
+            },
+            "198G(4)": {
+              "start": 1223,
+              "end": 1685,
+              "sha256": "03dce25c37737c303a7fadfd034254d461509ec2ce303e9ef00fdb4de5e81cb6"
+            },
+            "198G(4A)": {
+              "start": 1686,
+              "end": 1948,
+              "sha256": "743484309e2bfdef50c7ea1aebbcd6f3f815ad53bef6ec7caa01b02e96f107f7"
+            },
+            "198G(5)": {
+              "start": 1949,
+              "end": 2217,
+              "sha256": "e47c19c01fd1aefcbcaeee3c50df11a5065c7feea2fbab63bff4b08b2e54874d"
+            },
+            "198G(6)": {
+              "start": 2218,
+              "end": 2287,
+              "sha256": "d3cea2bdd46a52432d22e4cca285780236b98d2af4b7e5a8483db0174c35d616"
+            },
+            "198G(7)": {
+              "start": 2288,
+              "end": 2496,
+              "sha256": "28edca67231d2353c2a3b899578a4cd9085ed015b3a9881253ee9595b2a71708"
+            },
+            "198G(8)": {
+              "start": 2497,
+              "end": 2628,
+              "sha256": "df5b087b26d120abe5f07d85cc260e225ac7f5e1753a6c3b7218b8129d1e986c"
+            },
+            "198G(9)": {
+              "start": 2629,
+              "end": 2725,
+              "sha256": "f30e2ab8eefd82b037bf0f1b870ad5ad42a55291e75f76c2ec57bc88d0db2360"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -7083,6 +7180,60 @@
         ],
         "corporations_act_2001_section_183_2_involvement_screen": [
           "183(2)"
+        ],
+        "corp_books_admin_proceeding": [
+          "198F(1)"
+        ],
+        "corp_books_admin_current_access": [
+          "198F(1)"
+        ],
+        "corp_books_admin_former_access": [
+          "198F(2)"
+        ],
+        "corp_books_admin_copy": [
+          "198F(3)"
+        ],
+        "corp_books_admin_company_allow": [
+          "198F(4)"
+        ],
+        "corp_books_admin_other_access": [
+          "198F(5)"
+        ],
+        "corp_books_admin_access_years": [
+          "198F(2)"
+        ],
+        "corp_books_admin_function_restriction": [
+          "198G(1)"
+        ],
+        "corp_books_admin_offence_elements": [
+          "198G(2)"
+        ],
+        "corp_books_admin_acting_exception": [
+          "198G(3)"
+        ],
+        "corp_books_admin_deed_exception": [
+          "198G(4)"
+        ],
+        "corp_books_admin_restructuring_exception": [
+          "198G(4A)"
+        ],
+        "corp_books_admin_administrator_priority": [
+          "198G(5)"
+        ],
+        "corp_books_admin_office_preserved": [
+          "198G(6)"
+        ],
+        "corp_books_admin_controller_not_officer": [
+          "198G(7)"
+        ],
+        "corp_books_admin_secured_right": [
+          "198G(8)"
+        ],
+        "corp_books_admin_administration_definition": [
+          "198G(9)"
+        ],
+        "corp_books_admin_penalty_units": [
+          "198G(2)"
         ]
       }
     },

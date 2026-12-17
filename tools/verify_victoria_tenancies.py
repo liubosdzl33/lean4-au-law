@@ -128,6 +128,15 @@ HEADINGS = {
     "91ZX": "Repairs",
     "91ZY": "Demolition",
     "91ZZ": "Premises to be used for business",
+    "91ZZA": "Premises to be occupied by residential rental",
+    "91ZZB": "Premises to be sold",
+    "91ZZC": "Premises required for public purposes",
+    "91ZZE": "Renter no longer meets eligibility criteria",
+    "91ZZEA": "Renter no longer meets NRAS eligibility criteria",
+    "91ZZEB": "Renter no longer meets Victorian Affordable",
+    "91ZZF": "Renter in transitional housing refuses alternative",
+    "91ZZI": "Notice to have no effect in certain circumstances",
+    "91ZZJ": "Notice by owner",
 }
 PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("51", "51A"), ("51A", "52"), ("52", "53"), ("53", "53A"),
@@ -156,7 +165,10 @@ PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("91ZM", "91ZN"), ("91ZN", "91ZO"), ("91ZO", "91ZP"),
     ("91ZP", "91ZQ"), ("91ZQ", "91ZR"), ("91ZR", "91ZS"),
     ("91ZS", "91ZT"), ("91ZT", "91ZU"), ("91ZU", "91ZV"),
-    ("91ZV", "91ZW"), ("91ZW", "91ZX"), ("91ZX", "91ZY"), ("91ZY", "91ZZ"),
+    ("91ZV", "91ZW"), ("91ZW", "91ZX"), ("91ZX", "91ZY"), ("91ZY", "91ZZ"), ("91ZZ", "91ZZA"),
+    ("91ZZA", "91ZZB"), ("91ZZB", "91ZZC"), ("91ZZC", "91ZZE"),
+    ("91ZZE", "91ZZEA"), ("91ZZEA", "91ZZEB"), ("91ZZEB", "91ZZF"),
+    ("91ZZI", "91ZZJ"),
 ]
 
 

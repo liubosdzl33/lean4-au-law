@@ -4650,3 +4650,20 @@ missing the timing branches for building work. Eight local drafts used
 6,186 prompt tokens and 1,910 generated tokens across eight recorded attempts.
 These are encoding differences under supplied findings, with no demonstrated
 conflict in the legislation.
+
+## Victorian property and eligibility notice limits
+
+The [notice-limit checks](vic_notice_limits_checks.json) cover 819 finite
+assignments for sections 91ZZ–91ZZC, 91ZZE, 91ZZEA–91ZZEB and 91ZZI.
+The section 91ZZI fixed-term and discrimination lists exclude 91ZZEA and
+91ZZEB. Their retaliation rule includes section 72AA reports. A timely
+eligibility document withdraws a request-based notice only when it shows
+eligibility.
+
+The [local draft comparisons](vic_draft_comparisons.json) found differences
+in sections 91ZZ, 91ZZB, 91ZZC, 91ZZE, 91ZZEA and 91ZZEB. The drafts omit
+conditions including timing, statutory authority and request compliance.
+Section 91ZZA was unbound because its draft describes who gives notice
+instead of who will occupy the premises. Eight local drafts used 9,743
+prompt tokens and 2,133 generated tokens. These differences concern draft
+encodings and supplied findings. They do not establish a legislative conflict.

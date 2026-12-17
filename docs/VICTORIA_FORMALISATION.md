@@ -436,3 +436,26 @@ screens do not determine guilt, notice service or possession rights.
 python3 tools/check_victoria_housing_notice.py --check --verify-lean
 python3 -m tools.draft_victoria --source housing-notice --check
 ```
+
+## Property and eligibility notice limits
+
+Sections 91ZZ–91ZZC, 91ZZE, 91ZZEA–91ZZEB and 91ZZI are modeled in
+[ResidentialTenancyNoticeLimits](../LeanAuLaw/Victoria/ResidentialTenancyNoticeLimits.lean).
+Sections 91ZZD and 91ZZDA are repealed in the pinned version. The model covers
+property use, occupation, sale, public purposes, published eligibility, and
+the NRAS and VAHP documentation routes.
+
+The request routes distinguish the 60-day response period, compliance with
+the relevant scheme, VAHP request frequency and the exception for an
+insufficient earlier response. A qualifying response during the notice
+period withdraws a request-based notice when it shows eligibility.
+
+Section 91ZZI applies different no-effect rules to different notice sections.
+The model uses supplied findings about discrimination, retaliation, scheme
+requirements and document contents. It leaves section 91ZZO documentary
+requirements and other notice rules separate.
+
+```sh
+python3 tools/check_victoria_notice_limits.py --check --verify-lean
+python3 -m tools.draft_victoria --source notice-limits --check
+```

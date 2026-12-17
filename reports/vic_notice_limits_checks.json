@@ -1,0 +1,71 @@
+{
+  "model_sha256": "4184a5adf7c0ea8a5cb763f63fa85e2a912fe3c0b34ec434f5e78d514d03a38a",
+  "scope_pins_sha256": "42a1b3cae191ff2719a36ac99987a49489711b386042a417284e7046f177c4e7",
+  "scope": "Sections 91ZZ\u201391ZZC, 91ZZE, 91ZZEA\u201391ZZEB and 91ZZI. Supplied legal findings and dates.",
+  "checks": [
+    {
+      "scenario": "business",
+      "assignments": 8
+    },
+    {
+      "scenario": "family",
+      "assignments": 64
+    },
+    {
+      "scenario": "sale",
+      "assignments": 4
+    },
+    {
+      "scenario": "public-purpose",
+      "assignments": 8
+    },
+    {
+      "scenario": "published-eligibility",
+      "assignments": 16
+    },
+    {
+      "scenario": "nras-direct",
+      "assignments": 4
+    },
+    {
+      "scenario": "request",
+      "assignments": 128
+    },
+    {
+      "scenario": "vahp-scope",
+      "assignments": 8
+    },
+    {
+      "scenario": "vahp-direct",
+      "assignments": 4
+    },
+    {
+      "scenario": "frequency",
+      "assignments": 16
+    },
+    {
+      "scenario": "withdrawal",
+      "assignments": 8
+    },
+    {
+      "scenario": "no-effect",
+      "assignments": 8
+    },
+    {
+      "scenario": "default-frequency",
+      "assignments": 6
+    },
+    {
+      "scenario": "section-specific-bars",
+      "assignments": 429
+    },
+    {
+      "scenario": "sale-contract-windows",
+      "assignments": 54
+    },
+    {
+      "scenario": "notice-period",
+      "assignments": 54
+    }
+  ]
+}

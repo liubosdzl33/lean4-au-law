@@ -146,6 +146,13 @@
       "generated_tokens": 1910,
       "model_elapsed_ms": 26462.08,
       "missing_usage_attempts": 0
+    },
+    "notice_limits": {
+      "recorded_attempts": 10,
+      "prompt_tokens": 9743,
+      "generated_tokens": 2133,
+      "model_elapsed_ms": 28674.16,
+      "missing_usage_attempts": 0
     }
   },
   "uncompared": [
@@ -168,6 +175,12 @@
       "source": "safety_records",
       "section": "68C",
       "status": "failed"
+    },
+    {
+      "source": "notice_limits",
+      "section": "91ZZA",
+      "status": "unbound",
+      "reason": "Draft inputs describe who gives notice rather than who will occupy the premises."
     },
     {
       "source": "creation_protection",
@@ -205,7 +218,8 @@
     "sda": "34b420fd602984dc9b28557680e92176457a037b13475b48a77163f5921e29fc",
     "vacating": "73b9b314323710d12ba5291f2653df5e47dc0052add9295502cd35e3e80f0a16",
     "provider_notice": "10e9d45f0343dfb733d3c304e99ab4c7aabd241eb70408211bbbdd8146c675a0",
-    "housing_notice": "1579e8741652421e46c840dad4f1c8440994a7407d29cf607966f540ad0165d7"
+    "housing_notice": "1579e8741652421e46c840dad4f1c8440994a7407d29cf607966f540ad0165d7",
+    "notice_limits": "8f0e1c531236d0eab70ef70d7bd6f95e60aebcf7e6662943a671b40ac2cb7de8"
   },
   "lean_sha256": {
     "InterpretationOfLegislationAct1984": "4dda4c3c86a06d5eefa6cd2aca00438e122607b6473e8d9fe12c310060488b32",
@@ -229,7 +243,8 @@
     "ResidentialTenancySda": "6c35f72e4cafe6231788d98be007d28c41c2e88569d664549be3d049507c9545",
     "ResidentialTenancyVacating": "eeeb81fab38d25827a1c4b59383e53e4a5ac06c014bbc28104b84960deb15eaf",
     "ResidentialTenancyProviderNotice": "f8b5382a75e7c6c332af832bfc6ef2075060b60e67847a385d80da3786d92b93",
-    "ResidentialTenancyHousingNotice": "869aa9bd2a8cb34fac3fb52608029d1bd89f40d29bed1a14c2b94025ac679601"
+    "ResidentialTenancyHousingNotice": "869aa9bd2a8cb34fac3fb52608029d1bd89f40d29bed1a14c2b94025ac679601",
+    "ResidentialTenancyNoticeLimits": "4184a5adf7c0ea8a5cb763f63fa85e2a912fe3c0b34ec434f5e78d514d03a38a"
   },
   "comparisons": [
     {
@@ -4492,6 +4507,449 @@
           "lean_reference": false
         }
       ]
+    },
+    {
+      "source": "notice_limits",
+      "section": "91ZZ",
+      "assumptions": "Compare an ordinary notice including timing. Other use means other than letting principally as a residence.",
+      "assignments": 32,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "findings": {
+            "business": false,
+            "other": true,
+            "immediate": true,
+            "timely": true,
+            "given": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "business": true,
+            "other": false,
+            "immediate": false,
+            "timely": true,
+            "given": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "business": true,
+            "other": true,
+            "immediate": false,
+            "timely": true,
+            "given": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "notice_limits",
+      "section": "91ZZB",
+      "assumptions": "Compare subsection (1) only. Contract windows and notice periods are separate.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "findings": {
+            "sale": true,
+            "vacant": true,
+            "immediate": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "notice_limits",
+      "section": "91ZZC",
+      "assumptions": "Public property alone does not establish the authority's compulsory acquisition power or immediate requirement.",
+      "assignments": 32,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "findings": {
+            "public": true,
+            "authority": false,
+            "power": false,
+            "required": true,
+            "immediate": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "public": true,
+            "authority": false,
+            "power": false,
+            "required": true,
+            "immediate": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "public": true,
+            "authority": false,
+            "power": true,
+            "required": true,
+            "immediate": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "public": true,
+            "authority": false,
+            "power": true,
+            "required": true,
+            "immediate": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "public": true,
+            "authority": true,
+            "power": false,
+            "required": true,
+            "immediate": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "public": true,
+            "authority": true,
+            "power": false,
+            "required": true,
+            "immediate": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "public": true,
+            "authority": true,
+            "power": true,
+            "required": true,
+            "immediate": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "notice_limits",
+      "section": "91ZZE",
+      "assumptions": "Assume supplied findings about the statutory authority and gazetted criteria.",
+      "assignments": 16,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "findings": {
+            "authority": false,
+            "gazetted": false,
+            "onlyEligible": true,
+            "ceased": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "authority": false,
+            "gazetted": true,
+            "onlyEligible": true,
+            "ceased": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "authority": true,
+            "gazetted": false,
+            "onlyEligible": true,
+            "ceased": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "notice_limits",
+      "section": "91ZZEA",
+      "assumptions": "Assume current NRAS allocation. Compare permission under (1)(b), independent of whether notice was already given.",
+      "assignments": 128,
+      "differences": 16,
+      "counterexamples": [
+        {
+          "findings": {
+            "given": false,
+            "request": true,
+            "written": true,
+            "sole": true,
+            "compliant": true,
+            "elapsed": true,
+            "noDocs": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "given": true,
+            "request": true,
+            "written": false,
+            "sole": false,
+            "compliant": false,
+            "elapsed": false,
+            "noDocs": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "given": true,
+            "request": true,
+            "written": false,
+            "sole": false,
+            "compliant": false,
+            "elapsed": true,
+            "noDocs": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "given": true,
+            "request": true,
+            "written": false,
+            "sole": false,
+            "compliant": true,
+            "elapsed": false,
+            "noDocs": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "given": true,
+            "request": true,
+            "written": false,
+            "sole": false,
+            "compliant": true,
+            "elapsed": true,
+            "noDocs": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "given": true,
+            "request": true,
+            "written": false,
+            "sole": true,
+            "compliant": false,
+            "elapsed": false,
+            "noDocs": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "given": true,
+            "request": true,
+            "written": false,
+            "sole": true,
+            "compliant": false,
+            "elapsed": true,
+            "noDocs": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "given": true,
+            "request": true,
+            "written": false,
+            "sole": true,
+            "compliant": true,
+            "elapsed": false,
+            "noDocs": true
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "notice_limits",
+      "section": "91ZZEB",
+      "assumptions": "Scope includes the required pre-agreement written notices. Compare the request route, not direct evidence of ineligibility.",
+      "assignments": 1024,
+      "differences": 258,
+      "counterexamples": [
+        {
+          "findings": {
+            "given": false,
+            "ineligible": false,
+            "scope": true,
+            "request": true,
+            "written": true,
+            "sole": true,
+            "compliant": true,
+            "frequency": true,
+            "elapsed": true,
+            "noDocs": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "given": false,
+            "ineligible": true,
+            "scope": true,
+            "request": true,
+            "written": true,
+            "sole": true,
+            "compliant": true,
+            "frequency": true,
+            "elapsed": true,
+            "noDocs": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "given": true,
+            "ineligible": false,
+            "scope": true,
+            "request": true,
+            "written": true,
+            "sole": true,
+            "compliant": true,
+            "frequency": true,
+            "elapsed": true,
+            "noDocs": true
+          },
+          "draft": false,
+          "lean_reference": true
+        },
+        {
+          "findings": {
+            "given": true,
+            "ineligible": true,
+            "scope": false,
+            "request": false,
+            "written": false,
+            "sole": false,
+            "compliant": false,
+            "frequency": false,
+            "elapsed": false,
+            "noDocs": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "given": true,
+            "ineligible": true,
+            "scope": false,
+            "request": false,
+            "written": false,
+            "sole": false,
+            "compliant": false,
+            "frequency": false,
+            "elapsed": false,
+            "noDocs": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "given": true,
+            "ineligible": true,
+            "scope": false,
+            "request": false,
+            "written": false,
+            "sole": false,
+            "compliant": false,
+            "frequency": false,
+            "elapsed": true,
+            "noDocs": false
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "given": true,
+            "ineligible": true,
+            "scope": false,
+            "request": false,
+            "written": false,
+            "sole": false,
+            "compliant": false,
+            "frequency": false,
+            "elapsed": true,
+            "noDocs": true
+          },
+          "draft": true,
+          "lean_reference": false
+        },
+        {
+          "findings": {
+            "given": true,
+            "ineligible": true,
+            "scope": false,
+            "request": false,
+            "written": false,
+            "sole": false,
+            "compliant": false,
+            "frequency": true,
+            "elapsed": false,
+            "noDocs": false
+          },
+          "draft": true,
+          "lean_reference": false
+        }
+      ]
+    },
+    {
+      "source": "notice_limits",
+      "section": "91ZZI",
+      "assumptions": "Compare subsection (4); right includes proposed exercise, and report means section 72AA.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": []
     }
   ]
 }

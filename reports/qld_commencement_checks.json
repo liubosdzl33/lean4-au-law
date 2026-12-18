@@ -1,0 +1,72 @@
+{
+  "source_sha256": "8175d6711c37517cfe212fc7357d05a1ba98d38f3ac9f8a3a3b48e5c738ca69d",
+  "pins_sha256": "3fc8549710f681218128c18e34ffcbd6aecad0dc508e40dbdf785bf5b8d0711b",
+  "model_sha256": "5a8716a564886637cc831dcd29994c5c5bf95bd20109627d232e773606df9155",
+  "checks_sha256": "705b28751e14c8ebdceed15a72b06c7298c248858dd9ec374d054cba04a223a9",
+  "groups": [
+    {
+      "name": "citation includes long title",
+      "cases": 8
+    },
+    {
+      "name": "15A and 15C precedence",
+      "cases": 24
+    },
+    {
+      "name": "15C reference targets",
+      "cases": 4
+    },
+    {
+      "name": "15D notification day",
+      "cases": 25
+    },
+    {
+      "name": "15D late proclamation validity",
+      "cases": 2
+    },
+    {
+      "name": "15E separate commencement",
+      "cases": 8
+    },
+    {
+      "name": "19A omission",
+      "cases": 4
+    },
+    {
+      "name": "20B continuity and exclusions",
+      "cases": 96
+    }
+  ],
+  "cases": 171,
+  "precedence_audit": {
+    "expected_default_disagreements": 3,
+    "witnesses": [
+      {
+        "citation": true,
+        "expressly_disapplies": false,
+        "otherwise_expressly_provided": true,
+        "express_day": null,
+        "general_day": null,
+        "selected_day": 5
+      },
+      {
+        "citation": true,
+        "expressly_disapplies": false,
+        "otherwise_expressly_provided": true,
+        "express_day": 2,
+        "general_day": 2,
+        "selected_day": 5
+      },
+      {
+        "citation": true,
+        "expressly_disapplies": false,
+        "otherwise_expressly_provided": true,
+        "express_day": 8,
+        "general_day": 8,
+        "selected_day": 5
+      }
+    ],
+    "interpretation": "Section 15C(1), subject to 15C(3), takes priority over the general default."
+  },
+  "limits": "Finite supplied findings. These checks do not establish legal fidelity or whole-Act consistency."
+}

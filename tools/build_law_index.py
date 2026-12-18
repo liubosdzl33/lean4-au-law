@@ -32,6 +32,8 @@ def build():
                   for s in read(ROOT / "data/manifest_structural_corpus.json")["sources"]}
     for row in read(ROOT / "reports/sa_structural_corpus.json")["sources"]:
         structural[(row["source_key"], row["version_id"])] = row["lean_module"]
+    for row in read(ROOT / "reports/layout_structural_corpus.json")["sources"]:
+        structural[(row["source_key"], row["version_id"])] = row["lean_module"]
     state_models = read(ROOT / "data/law_index_models.json")
     entries = {}
 

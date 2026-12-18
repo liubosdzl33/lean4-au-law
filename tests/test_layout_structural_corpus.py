@@ -1,0 +1,38 @@
+import unittest
+
+from tools.build_layout_structural_corpus import extract_sections
+
+
+class LayoutStructureTests(unittest.TestCase):
+    def setUp(self):
+        self.source = {"key": "qld-example", "sha256": "a" * 64, "title": "Example Act"}
+        self.text = ("1          Short title .......... 1\n"
+                     "2A         Another heading .......... 2\n"
+                     "1         Short title\n\n          This Act.\n"
+                     "2A        Another heading\n          continued title\n"
+                     "               Body text.\nSchedule 1        Entries\n1    Entry\n")
+
+    def test_extracts_body_and_wrapped_title(self):
+        rows = extract_sections(self.text, self.source)
+        self.assertEqual([r["label"] for r in rows], ["1", "2A"])
+        self.assertEqual(rows[1]["title"], "Another heading continued title")
+        self.assertEqual(len(rows[0]["text_sha256"]), 64)
+
+    def test_nt_wrapped_title_indentation(self):
+        text = self.text.replace("          continued title", "            continued title")
+        source = dict(self.source, key="nt-example")
+        self.assertEqual(extract_sections(text, source)[1]["title"], "Another heading continued title")
+
+    def test_rejects_unknown_or_duplicate_body_labels(self):
+        for text in (self.text.replace("2A        Another heading", "3         Another heading"),
+                     self.text.replace("2A        Another heading", "1         Another heading")):
+            with self.assertRaises(ValueError):
+                extract_sections(text, self.source)
+
+    def test_requires_schedule_boundary(self):
+        with self.assertRaises(ValueError):
+            extract_sections(self.text.replace("Schedule 1        Entries", "Entries"), self.source)
+
+
+if __name__ == "__main__":
+    unittest.main()

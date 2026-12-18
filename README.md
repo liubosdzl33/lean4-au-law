@@ -25,6 +25,7 @@ explains local development and deployment.
 | --- | --- |
 | Understand the workflow visually | [Project posters](docs/posters/README.md) |
 | Explore a worked model | [Civil hearsay guide](docs/CIVIL_HEARSAY.md) and [Lean file](LeanAuLaw/Commonwealth/CivilHearsay.lean) |
+| Explore Queensland and NT source structure | [State corpus guide](docs/STATE_STRUCTURAL_CORPUS.md) |
 | Explore South Australian source structure | [South Australian corpus guide](docs/SA_STRUCTURAL_CORPUS.md) |
 | Explore source structure and citation checks | [Structural corpus guide](docs/STRUCTURAL_CORPUS.md) |
 | See what is covered | [Coverage gap](docs/FORMALIZATION_GAP.md) and [source audit](reports/reviewed_source_audit.json) |
@@ -95,14 +96,14 @@ to search and filter these entries.
 
 | Law | Official version | Lean version |
 | --- | --- | --- |
-| Interpretation Act 1978 | [REPI005](https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11865) | [Selected Lean model](LeanAuLaw/NorthernTerritory/InterpretationAct1978.lean) |
+| Interpretation Act 1978 | [REPI005](https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11865) | [Selected Lean model](LeanAuLaw/NorthernTerritory/InterpretationAct1978.lean) · [Source structure](LeanAuLaw/StateGenerated/Structure/NtInterpretation.lean) |
 
 ### Queensland
 
 | Law | Official version | Lean version |
 | --- | --- | --- |
-| Acts Interpretation Act 1954 | [2024-02-01](https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2024-02-01/act-1954-003) | [Selected Lean model](LeanAuLaw/Queensland/ActsInterpretationAct1954.lean) |
-| Residential Tenancies and Rooming Accommodation Act 2008 | [2026-08-17](https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2026-08-17/act-2008-073) | [Selected Lean model](LeanAuLaw/Queensland/ResidentialTenanciesAndRoomingAccommodationAct2008.lean) |
+| Acts Interpretation Act 1954 | [2024-02-01](https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2024-02-01/act-1954-003) | [Selected Lean model](LeanAuLaw/Queensland/ActsInterpretationAct1954.lean) · [Source structure](LeanAuLaw/StateGenerated/Structure/QldInterpretation.lean) |
+| Residential Tenancies and Rooming Accommodation Act 2008 | [2026-08-17](https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2026-08-17/act-2008-073) | [Selected Lean model](LeanAuLaw/Queensland/ResidentialTenanciesAndRoomingAccommodationAct2008.lean) · [Source structure](LeanAuLaw/StateGenerated/Structure/QldResidentialTenancies.lean) |
 
 ### South Australia
 

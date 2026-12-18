@@ -21,11 +21,16 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check Queensland commencement and continuity
+        run: |
+          python3 tools/verify_qld_commencement.py --check --verify-lean
       - name: Check source structure and local citation candidates
         run: |
           python3 tools/build_structural_manifest.py --check
           python3 tools/build_structural_corpus.py --check-artifacts
           python3 tools/build_sa_structural_corpus.py --check-artifacts
+          python3 tools/build_layout_structural_corpus.py --check-artifacts
+          lake env lean --run examples/CheckStateStructuralCorpus.lean
           lake env lean --run examples/CheckSAStructuralCorpus.lean
           lake env lean examples/StructuralLookup.lean
           lake env lean --run examples/CheckStructuralCorpus.lean

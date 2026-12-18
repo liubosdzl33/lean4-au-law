@@ -437,7 +437,7 @@
     "official_url": "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11865",
     "register_url": "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=11865",
     "model_path": "LeanAuLaw/NorthernTerritory/InterpretationAct1978.lean",
-    "structure_path": null,
+    "structure_path": "LeanAuLaw/StateGenerated/Structure/NtInterpretation.lean",
     "status": "Selected Lean model",
     "manifest": "data/manifest_northern_territory.json"
   },
@@ -450,7 +450,7 @@
     "official_url": "https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2024-02-01/act-1954-003",
     "register_url": "https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2024-02-01/act-1954-003",
     "model_path": "LeanAuLaw/Queensland/ActsInterpretationAct1954.lean",
-    "structure_path": null,
+    "structure_path": "LeanAuLaw/StateGenerated/Structure/QldInterpretation.lean",
     "status": "Selected Lean model",
     "manifest": "data/manifest_queensland.json"
   },
@@ -463,7 +463,7 @@
     "official_url": "https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2026-08-17/act-2008-073",
     "register_url": "https://www.legislation.qld.gov.au/view/whole/pdf/inforce/2026-08-17/act-2008-073",
     "model_path": "LeanAuLaw/Queensland/ResidentialTenanciesAndRoomingAccommodationAct2008.lean",
-    "structure_path": null,
+    "structure_path": "LeanAuLaw/StateGenerated/Structure/QldResidentialTenancies.lean",
     "status": "Selected Lean model",
     "manifest": "data/manifest_queensland.json"
   },

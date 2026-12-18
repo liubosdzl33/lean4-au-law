@@ -14,6 +14,9 @@ remain in the local cache outside Git.
 
 ## Models
 
+The [commencement and continuity model](QLD_COMMENCEMENT.md) covers selected
+sections 15–15E, 19A and 20B. It includes an audit of default-rule precedence.
+
 The [interpretation model](../LeanAuLaw/Queensland/ActsInterpretationAct1954.lean)
 covers selected rules in sections 9–14D, 14J and 20–22. It distinguishes
 legislative power, public and private Acts, Crown binding, interpretive material

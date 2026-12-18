@@ -1,0 +1,35 @@
+{
+  "manifest_sha256": {
+    "data/manifest_northern_territory.json": "29519e6ee035b90b1626bc53bc0b03bd32aa05d5d0ae516ebb2f633c9881c66c",
+    "data/manifest_queensland.json": "421493735eede62a8a5e56ccc5a0909876dbc7e0ac6dd38d0968b2912c2d337c"
+  },
+  "extractor_version": 1002,
+  "sources": [
+    {
+      "source_key": "nt-interpretation-act-1978",
+      "version_id": "REPI005",
+      "source_sha256": "7f696bd365d4edf9e0a3c3dc113aaa3916bcd69884b4004d6f51a8c0c2273c78",
+      "heading_candidates": 112,
+      "lean_module": "LeanAuLaw/StateGenerated/Structure/NtInterpretation.lean",
+      "lean_sha256": "0787c1370995f26c8b7671ccc4c5fbb3d672992145718f9dad9d47a9ac5c863b"
+    },
+    {
+      "source_key": "qld-acts-interpretation-act-1954",
+      "version_id": "2024-02-01",
+      "source_sha256": "8175d6711c37517cfe212fc7357d05a1ba98d38f3ac9f8a3a3b48e5c738ca69d",
+      "heading_candidates": 124,
+      "lean_module": "LeanAuLaw/StateGenerated/Structure/QldInterpretation.lean",
+      "lean_sha256": "29b76d1c7722b2d6b2c27fdec6732d1c49051713a9795d4dbc32483d978fc2bb"
+    },
+    {
+      "source_key": "qld-residential-tenancies-rooming-accommodation-act-2008",
+      "version_id": "2026-08-17",
+      "source_sha256": "b15073986aed4da2faa5e61730a811f5627640939258392fbfdfb97a90f66a44",
+      "heading_candidates": 728,
+      "lean_module": "LeanAuLaw/StateGenerated/Structure/QldResidentialTenancies.lean",
+      "lean_sha256": "df43c8051422737ed50924057b84b08a0f826bd9fa8cf49104fad6cca4404f21"
+    }
+  ],
+  "heading_candidates": 964,
+  "limits": "Section heading candidates only. Schedules and legal rules are excluded."
+}

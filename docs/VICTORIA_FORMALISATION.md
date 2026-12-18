@@ -667,3 +667,41 @@ python3 tools/check_victoria_rooming_operator.py --check --verify-lean
 python3 -m tools.compare_vic_rooming_operator_drafts --check --verify-lean
 python3 -m tools.draft_victoria --source rooming-operator --check
 ```
+
+## Rooming-house information and rules
+
+[RoomingHouseRulesAndInformation](../LeanAuLaw/Victoria/RoomingHouseRulesAndInformation.lean)
+models selected requirements in sections 124–128 of authorised version 115 of
+the Residential Tenancies Act 1997. The [source pins](../data/vic_rooming_information_source.json)
+identify the sections in the [official source manifest](../data/manifest_victoria.json).
+The PDF is cached locally for verification and is not redistributed here.
+
+The model separates delivery and display of rights information, the information
+required with and without an agent, changes to that information, and proposed
+house-rule changes. Section 124 uses the day of agreement as its delivery
+deadline. Section 125 uses the agreed occupation day for initial information.
+The caller supplies findings about the content and form of notices. Day numbers
+share a common origin and are treated as whole days.
+
+Section 127 requires advance written notice of a proposed rule change. The
+section 125 change-information duty has a separate deadline. The Lean theorems
+show that a same-day notice cannot meet the advance period and that the two
+requirements can coexist. Section 128 distinguishes an application by a
+resident from the Tribunal's power to declare a rule invalid.
+
+The [finite checks](../reports/vic_rooming_information_checks.json) cover
+1,501 assignments, including joint notice dates. The [draft comparisons](../reports/vic_rooming_information_comparisons.json)
+cover 18 assignments across four sections. The section 126 draft differs on
+two assignments under the stated interpretation of facilities and rooms.
+Section 124 remains unbound because the draft omits required delivery details.
+The [local draft record](../reports/vic_rooming_information_drafts.json)
+contains five Qwen3 8B attempts, 3,389 prompt tokens and 742 generated tokens.
+These proposals remain unreviewed. The comparisons do not establish legal
+fidelity or determine reasonableness.
+
+```sh
+lake build LeanAuLaw.Victoria.RoomingHouseRulesAndInformation
+python3 tools/check_victoria_rooming_information.py --check --verify-lean
+python3 -m tools.compare_vic_rooming_information_drafts --check --verify-lean
+python3 -m tools.draft_victoria --source rooming-information --check
+```

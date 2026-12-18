@@ -1,0 +1,356 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "124": "When does subsection 124(1) require delivery of the rights statement and house rules?",
+      "125": "When must the operator notify the resident of a change under subsection 125(3)?",
+      "126": "What is the permitted subject of house rules under section 126?",
+      "127": "When does written notice meet the period in subsection 127(1)?",
+      "128": "When may the Tribunal declare a house rule invalid under subsection 128(3)?"
+    }
+  },
+  "drafts": {
+    "124": {
+      "binding": {
+        "section": "124",
+        "text_sha256": "5bf05765d5d1e87a9ba3a86ee7321d43b4041b1a5e37a7b23f79df75972c4064"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1709.0,
+            "prompt_sha256": "127b609a2464f70f78d42ca63b55d731f6c1907e5d45e61f17696d949878c961",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 651,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 139,
+            "load_duration_ns": 132901360
+          }
+        }
+      ],
+      "candidate": {
+        "name": "delivery_required",
+        "meaning": "true means the rights statement and house rules must be delivered to the resident as per the law",
+        "inputs": [
+          "notice_given",
+          "occupation_agreed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "occupation_agreed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L8, L9",
+        "limitations": [
+          "delivery_method_not_specified",
+          "form_approval_not_verified",
+          "penalty_enforcement_not_modelled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "occupation_agreed"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 521,
+        "end": 696,
+        "sha256": "09a49a1910631dcc215f542e8313e308528672cfb3fda36400353fa6fa344cc3",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L7",
+          "L8",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_delivery_required (arg_notice_given arg_occupation_agreed : Bool) : Bool :=\n  (arg_notice_given && arg_occupation_agreed)\ntheorem candidate_delivery_required_has_true_case : candidate_delivery_required true true = true := by decide\ntheorem candidate_delivery_required_has_false_case : candidate_delivery_required false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "125": {
+      "binding": {
+        "section": "125",
+        "text_sha256": "be2397ea8b5e1e915683389bce61712c26aabb23246b64bad515cdb136b2c42a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2096.69,
+            "prompt_sha256": "b680de11e21bc3619212950b16fbc0cb99c4ac84f27444a939d562eef694b9f0",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1277,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 154,
+            "load_duration_ns": 141702211
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_notify_resident_change",
+        "meaning": "true means the operator must notify the resident of a change",
+        "inputs": [
+          "change_in_information",
+          "before_end_of_7_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "change_in_information",
+              "value": true
+            },
+            {
+              "input": "before_end_of_7_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L44, L45, L46",
+        "limitations": [
+          "does not model what constitutes a change in information",
+          "does not model the nature of the change",
+          "does not model the method of notification"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "change_in_information"
+          },
+          {
+            "var": "before_end_of_7_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 2756,
+        "end": 2889,
+        "sha256": "20c8e0ea5f3e05cc10b4a156b6b7812a3ee3bce111fb37ef00852a3bc42d4f36",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L44",
+          "L45",
+          "L46"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_notify_resident_change (arg_change_in_information arg_before_end_of_7_days : Bool) : Bool :=\n  (arg_change_in_information && arg_before_end_of_7_days)\ntheorem candidate_must_notify_resident_change_has_true_case : candidate_must_notify_resident_change true true = true := by decide\ntheorem candidate_must_notify_resident_change_has_false_case : candidate_must_notify_resident_change false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "126": {
+      "binding": {
+        "section": "126",
+        "text_sha256": "0695243a3ef815ef4b7bcd1641db358314f25d95e00596bf2a4924c0bc5393f3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2214.63,
+            "prompt_sha256": "c9403b624ad4e4ee5e98c04dd9467a1fb965ef31fca9a507fb3bc9fc67d8effb",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 352,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 178,
+            "load_duration_ns": 132555405
+          }
+        }
+      ],
+      "candidate": {
+        "name": "permitted_subject_of_house_rules",
+        "meaning": "true means the subject of house rules is the use and enjoyment of facilities and rooms",
+        "inputs": [
+          "use_and_enjoyment_of_facilities",
+          "rooms"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "use_and_enjoyment_of_facilities",
+              "value": true
+            },
+            {
+              "input": "rooms",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5",
+        "limitations": [
+          "does not model the requirement for rules to be reasonable",
+          "does not model the requirement for rules to be in writing",
+          "does not model the requirement for rules to be communicated to tenants",
+          "does not model the requirement for rules to be consistent with the Act"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "use_and_enjoyment_of_facilities"
+          },
+          {
+            "var": "rooms"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 346,
+        "end": 409,
+        "sha256": "392294263e0e325802ef7962fa40a2dfcdbc4708676b55bade8cdcdcb551d073",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_permitted_subject_of_house_rules (arg_use_and_enjoyment_of_facilities arg_rooms : Bool) : Bool :=\n  (arg_use_and_enjoyment_of_facilities && arg_rooms)\ntheorem candidate_permitted_subject_of_house_rules_has_true_case : candidate_permitted_subject_of_house_rules true true = true := by decide\ntheorem candidate_permitted_subject_of_house_rules_has_false_case : candidate_permitted_subject_of_house_rules false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "127": {
+      "binding": {
+        "section": "127",
+        "text_sha256": "762d438fc6f1a44e942759d92d9ec79861a5b3c2aeee5fb20bdee1ec23ff49b8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1785.65,
+            "prompt_sha256": "6a22d98c9a5eb0d0c1effaa804ca2e2fedf735e1ec629c0b69e7b17f6929dd3d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 616,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 133,
+            "load_duration_ns": 136503874
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_meets_period",
+        "meaning": "true means the written notice satisfies the 7-day period requirement",
+        "inputs": [
+          "notice_given",
+          "days_elapsing"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "days_elapsing",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4",
+        "limitations": [
+          "exact_start_date",
+          "notice_form",
+          "rule_change_content"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "days_elapsing"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 208,
+        "end": 295,
+        "sha256": "dcaf31e517ba71337c7d1a972bc6a971d63b3e086dfe989ddcca531fd7953309",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_meets_period (arg_notice_given arg_days_elapsing : Bool) : Bool :=\n  (arg_notice_given && arg_days_elapsing)\ntheorem candidate_notice_meets_period_has_true_case : candidate_notice_meets_period true true = true := by decide\ntheorem candidate_notice_meets_period_has_false_case : candidate_notice_meets_period false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "128": {
+      "binding": {
+        "section": "128",
+        "text_sha256": "a554c5f29d1d69a1dc780e614485d31cb5055bd5e39730496dc794e633c643cf"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1904.88,
+            "prompt_sha256": "9fdec4b8b2801df0e1db56b321fda6607757633e7605af55882967f4960419f4",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 493,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 138,
+            "load_duration_ns": 132445065
+          }
+        }
+      ],
+      "candidate": {
+        "name": "gate_house_rule_invalid",
+        "meaning": "true means the Tribunal declares a house rule invalid under subsection 128(3) when the rule is considered unreasonable",
+        "inputs": [
+          "rule_unreasonable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rule_unreasonable",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L13",
+        "limitations": [
+          "the Tribunal's discretion is not modeled",
+          "the definition of 'unreasonable' is not modeled",
+          "the process by which the Tribunal determines reasonableness is not modeled"
+        ]
+      },
+      "formula": {
+        "var": "rule_unreasonable"
+      },
+      "evidence": {
+        "start": 818,
+        "end": 889,
+        "sha256": "dbfb74732c6182076f3f5550cb8059fd19c4030c3516d8070db3db687751164b",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_gate_house_rule_invalid (arg_rule_unreasonable : Bool) : Bool :=\n  arg_rule_unreasonable\ntheorem candidate_gate_house_rule_invalid_has_true_case : candidate_gate_house_rule_invalid true = true := by decide\ntheorem candidate_gate_house_rule_invalid_has_false_case : candidate_gate_house_rule_invalid false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

@@ -200,6 +200,12 @@ HEADINGS = {
     "120A": "Rooming house operator must comply with rooming",
     "121": "Rooming house operator must provide access",
     "122": "Quiet enjoyment—rooming house operator's duty",
+    "124": "Provision and display of statement of rights and",
+    "125": "Rooming house operator to give additional",
+    "126": "House rules",
+    "127": "Duties relating to house rules",
+    "128": "What if house rules are thought to be unreasonable?",
+    "129": "Urgent repairs",
 }
 PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("51", "51A"), ("51A", "52"), ("52", "53"), ("53", "53A"),
@@ -252,6 +258,7 @@ PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("118", "119"), ("119", "120"),
     ("120AA", "120AAB"), ("120AAB", "120"), ("120", "120A"),
     ("120A", "121"), ("121", "122"),
+    ("124", "125"), ("125", "126"), ("126", "127"), ("127", "128"), ("128", "129"),
 ]
 
 

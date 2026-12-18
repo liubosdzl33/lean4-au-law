@@ -1,0 +1,52 @@
+{
+  "model_sha256": "0433353b4cc3e41ec17f89c66268c134db611f9bcc2677f10795d3a808a12d67",
+  "scope_pins_sha256": "fd979ba166ef449d34f7cb967ebf8ae2a2047654b70e5d6507a1c455a85dfde6",
+  "scope": "Selected sections 124–128. Findings and day numbers are supplied. Joint notices assume the change dates coincide.",
+  "limits": "Finite checks compare encoded conditions and deadlines. They do not determine reasonableness or legal fidelity.",
+  "checks": [
+    {
+      "scenario": "rightsDelivery",
+      "assignments": 48
+    },
+    {
+      "scenario": "noAgentInformation",
+      "assignments": 48
+    },
+    {
+      "scenario": "roomDisplay",
+      "assignments": 32
+    },
+    {
+      "scenario": "agentInformation",
+      "assignments": 512
+    },
+    {
+      "scenario": "houseRuleDuties",
+      "assignments": 64
+    },
+    {
+      "scenario": "houseRuleSubject",
+      "assignments": 4
+    },
+    {
+      "scenario": "changeNotice",
+      "assignments": 28
+    },
+    {
+      "scenario": "proposedRuleChangeNotice",
+      "assignments": 28
+    },
+    {
+      "scenario": "application",
+      "assignments": 4
+    },
+    {
+      "scenario": "discretionaryPower",
+      "assignments": 4
+    },
+    {
+      "scenario": "joint-notices",
+      "assignments": 729
+    }
+  ]
+}

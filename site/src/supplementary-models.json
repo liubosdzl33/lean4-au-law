@@ -173,5 +173,12 @@
     "source_pins": "data/jobseeker_payability_source.json",
     "model_path": "LeanAuLaw/Commonwealth/JobseekerPayability.lean",
     "label": "Jobseeker payability"
+  },
+  {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_pins": "data/vic_rooming_information_source.json",
+    "model_path": "LeanAuLaw/Victoria/RoomingHouseRulesAndInformation.lean",
+    "label": "Rooming-house rules and information"
   }
 ]

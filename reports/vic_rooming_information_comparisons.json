@@ -1,0 +1,64 @@
+{
+  "draft_sha256": "d3202ad7582c09e5ca77877df5f0d072135423a933eb90bfd9af72bf9f14e5c0",
+  "model_sha256": "0433353b4cc3e41ec17f89c66268c134db611f9bcc2677f10795d3a808a12d67",
+  "scope_pins_sha256": "fd979ba166ef449d34f7cb967ebf8ae2a2047654b70e5d6507a1c455a85dfde6",
+  "limits": "Finite comparisons under supplied findings do not establish legal fidelity. Drafts remain unreviewed.",
+  "comparisons": [
+    {
+      "section": "124",
+      "status": "unbound",
+      "reason": "The draft does not express the delivery deadline, approved statement or house-rules copy."
+    },
+    {
+      "section": "125",
+      "status": "compared",
+      "assignments": 4,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Compare a changed-information notice with written content supplied. Timely means within seven days."
+    },
+    {
+      "section": "126",
+      "status": "compared",
+      "assignments": 8,
+      "differences": 2,
+      "examples": [
+        {
+          "findings": {
+            "use": true,
+            "facilities": false,
+            "rooms": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "use": true,
+            "facilities": true,
+            "rooms": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "assumptions": "Treat use or enjoyment of either facilities or rooms as within the subject matter. The draft combines facilities and rooms."
+    },
+    {
+      "section": "127",
+      "status": "compared",
+      "assignments": 4,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Assume notice is written and describes the proposed change. The elapsed-days input means at least seven days."
+    },
+    {
+      "section": "128",
+      "status": "compared",
+      "assignments": 2,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Assume unreasonableness is the Tribunal's assessment. The output denotes power, not an automatic declaration."
+    }
+  ]
+}

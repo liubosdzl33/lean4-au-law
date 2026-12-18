@@ -1,0 +1,99 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "42",
+  "provision_key": "v3:6fdc67e0ed8d5436bda1d26c82b39d486ae778cca4cde8f72c1b2178ecc78908",
+  "provision_sha256": "4f8fe91c4fb8397a1521aa32480e0bc5d35c34a7b0c7f5cbf1774a7dc8841c22",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "42": {
+      "start": 0,
+      "end": 1144,
+      "sha256": "4f8fe91c4fb8397a1521aa32480e0bc5d35c34a7b0c7f5cbf1774a7dc8841c22"
+    },
+    "42(1)": {
+      "start": 69,
+      "end": 680,
+      "sha256": "77e000313a93572897621fb30ad534ae874a7ab929cc074482ad3d8de1debe7c"
+    },
+    "42(2)": {
+      "start": 681,
+      "end": 961,
+      "sha256": "f2a2b13f812e6178f60b94b412fa073d64fadae68bbfe2a28ecb70153bac0ab9"
+    },
+    "42(3)": {
+      "start": 962,
+      "end": 1144,
+      "sha256": "62337b4dbf7d74e40ab9e86509764852e3249b24792a78f409c6abd2782188a0"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_42_trust",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trusteeCompany",
+        "trustPropertyTransaction",
+        "purpose40"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trusteeCompany"
+          },
+          {
+            "var": "trustPropertyTransaction"
+          },
+          {
+            "var": "purpose40"
+          }
+        ]
+      },
+      "review_note": "ASIC may require a trustee company to disclose specified trust transaction information.",
+      "passage_ids": [
+        "42(1)"
+      ]
+    },
+    {
+      "id": "asic_42_known",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "informationKnown"
+      ],
+      "formula": {
+        "var": "informationKnown"
+      },
+      "review_note": "Disclosure is limited to information known to the discloser.",
+      "passage_ids": [
+        "42(2)"
+      ]
+    },
+    {
+      "id": "asic_42_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "offence63_2",
+        "relatedTo1"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence63_2"
+          },
+          {
+            "var": "relatedTo1"
+          }
+        ]
+      },
+      "review_note": "The specified section 63(2) offence is strict liability.",
+      "passage_ids": [
+        "42(3)"
+      ]
+    }
+  ]
+}

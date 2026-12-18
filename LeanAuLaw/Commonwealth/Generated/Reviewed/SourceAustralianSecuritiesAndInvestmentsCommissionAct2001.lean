@@ -9700,6 +9700,435 @@ theorem asic_39i_references_depends_on_listedReference :
 theorem asic_39i_references_rejecting_assignment :
     asic_39i_references false = false := rfl
 
+/- Reviewed on 2026-12-18. Sections 41 and 42 require one of the listed purposes. Excluded corporations provisions do not qualify.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 40 When certain powers may be exercised.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 9ff035f25563597b8b383a73e60c7f007118becbe28fc81669412049ad46bb0b. -/
+def asic_40_purpose (functions compliance corporationsContravention otherLawCorporateOrFraud trusteeFraudTrust investigation : Bool) : Bool :=
+  (functions || compliance || corporationsContravention || otherLawCorporateOrFraud || trusteeFraudTrust || investigation)
+theorem asic_40_purpose_satisfying_assignment :
+    asic_40_purpose false false false false false true = true := rfl
+theorem asic_40_purpose_depends_on_functions :
+    (asic_40_purpose false false false false false false = false) ∧
+      asic_40_purpose true false false false false false = true := by constructor <;> rfl
+theorem asic_40_purpose_depends_on_compliance :
+    (asic_40_purpose false false false false false false = false) ∧
+      asic_40_purpose false true false false false false = true := by constructor <;> rfl
+theorem asic_40_purpose_depends_on_corporationsContravention :
+    (asic_40_purpose false false false false false false = false) ∧
+      asic_40_purpose false false true false false false = true := by constructor <;> rfl
+theorem asic_40_purpose_depends_on_otherLawCorporateOrFraud :
+    (asic_40_purpose false false false false false false = false) ∧
+      asic_40_purpose false false false true false false = true := by constructor <;> rfl
+theorem asic_40_purpose_depends_on_trusteeFraudTrust :
+    (asic_40_purpose false false false false false false = false) ∧
+      asic_40_purpose false false false false true false = true := by constructor <;> rfl
+theorem asic_40_purpose_depends_on_investigation :
+    (asic_40_purpose false false false false false false = false) ∧
+      asic_40_purpose false false false false false true = true := by constructor <;> rfl
+theorem asic_40_purpose_rejecting_assignment :
+    asic_40_purpose false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may require disclosure by a financial services business for the specified transaction and section 40 purpose.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 41 Acquisitions and disposals of financial products / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ca759866e033b9cc7b322ab21f44b0d30989ad5fca8ca57049475091a7e15fe7. -/
+def asic_41_business (financialServicesBusiness acquisitionOrDisposal purpose40 : Bool) : Bool :=
+  (financialServicesBusiness && acquisitionOrDisposal && purpose40)
+theorem asic_41_business_satisfying_assignment :
+    asic_41_business true true true = true := rfl
+theorem asic_41_business_depends_on_financialServicesBusiness :
+    (asic_41_business false true true = false) ∧
+      asic_41_business true true true = true := by constructor <;> rfl
+theorem asic_41_business_depends_on_acquisitionOrDisposal :
+    (asic_41_business true false true = false) ∧
+      asic_41_business true true true = true := by constructor <;> rfl
+theorem asic_41_business_depends_on_purpose40 :
+    (asic_41_business true true false = false) ∧
+      asic_41_business true true true = true := by constructor <;> rfl
+theorem asic_41_business_rejecting_assignment :
+    asic_41_business false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A person may be required to disclose whether they acted as trustee or for another and, if so, identity and instructions.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 41 Acquisitions and disposals of financial products / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ca759866e033b9cc7b322ab21f44b0d30989ad5fca8ca57049475091a7e15fe7. -/
+def asic_41_person (personTransaction purpose40 : Bool) : Bool :=
+  (personTransaction && purpose40)
+theorem asic_41_person_satisfying_assignment :
+    asic_41_person true true = true := rfl
+theorem asic_41_person_depends_on_personTransaction :
+    (asic_41_person false true = false) ∧
+      asic_41_person true true = true := by constructor <;> rfl
+theorem asic_41_person_depends_on_purpose40 :
+    (asic_41_person true false = false) ∧
+      asic_41_person true true = true := by constructor <;> rfl
+theorem asic_41_person_rejecting_assignment :
+    asic_41_person false false = false := rfl
+
+/- Reviewed on 2026-12-18. The market operator route concerns names of persons acting on that market.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 41 Acquisitions and disposals of financial products / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ca759866e033b9cc7b322ab21f44b0d30989ad5fca8ca57049475091a7e15fe7. -/
+def asic_41_market (marketOperator transactionOnMarket purpose40 : Bool) : Bool :=
+  (marketOperator && transactionOnMarket && purpose40)
+theorem asic_41_market_satisfying_assignment :
+    asic_41_market true true true = true := rfl
+theorem asic_41_market_depends_on_marketOperator :
+    (asic_41_market false true true = false) ∧
+      asic_41_market true true true = true := by constructor <;> rfl
+theorem asic_41_market_depends_on_transactionOnMarket :
+    (asic_41_market true false true = false) ∧
+      asic_41_market true true true = true := by constructor <;> rfl
+theorem asic_41_market_depends_on_purpose40 :
+    (asic_41_market true true false = false) ∧
+      asic_41_market true true true = true := by constructor <;> rfl
+theorem asic_41_market_rejecting_assignment :
+    asic_41_market false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The clearing route concerns participants involved in an act or omission concerning the dealing.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 41 Acquisitions and disposals of financial products / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ca759866e033b9cc7b322ab21f44b0d30989ad5fca8ca57049475091a7e15fe7. -/
+def asic_41_clearing (clearingOperator financialProductDealing purpose40 : Bool) : Bool :=
+  (clearingOperator && financialProductDealing && purpose40)
+theorem asic_41_clearing_satisfying_assignment :
+    asic_41_clearing true true true = true := rfl
+theorem asic_41_clearing_depends_on_clearingOperator :
+    (asic_41_clearing false true true = false) ∧
+      asic_41_clearing true true true = true := by constructor <;> rfl
+theorem asic_41_clearing_depends_on_financialProductDealing :
+    (asic_41_clearing true false true = false) ∧
+      asic_41_clearing true true true = true := by constructor <;> rfl
+theorem asic_41_clearing_depends_on_purpose40 :
+    (asic_41_clearing true true false = false) ∧
+      asic_41_clearing true true true = true := by constructor <;> rfl
+theorem asic_41_clearing_rejecting_assignment :
+    asic_41_clearing false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Disclosure is required only to the extent of the discloser’s knowledge.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 41 Acquisitions and disposals of financial products / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ca759866e033b9cc7b322ab21f44b0d30989ad5fca8ca57049475091a7e15fe7. -/
+def asic_41_known (informationKnown : Bool) : Bool :=
+  informationKnown
+theorem asic_41_known_satisfying_assignment :
+    asic_41_known true = true := rfl
+theorem asic_41_known_depends_on_informationKnown :
+    (asic_41_known false = false) ∧
+      asic_41_known true = true := by constructor <;> rfl
+theorem asic_41_known_rejecting_assignment :
+    asic_41_known false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified section 63(2) offences are strict liability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 41 Acquisitions and disposals of financial products / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ca759866e033b9cc7b322ab21f44b0d30989ad5fca8ca57049475091a7e15fe7. -/
+def asic_41_strict (offence63_2 relatedTo1To4 : Bool) : Bool :=
+  (offence63_2 && relatedTo1To4)
+theorem asic_41_strict_satisfying_assignment :
+    asic_41_strict true true = true := rfl
+theorem asic_41_strict_depends_on_offence63_2 :
+    (asic_41_strict false true = false) ∧
+      asic_41_strict true true = true := by constructor <;> rfl
+theorem asic_41_strict_depends_on_relatedTo1To4 :
+    (asic_41_strict true false = false) ∧
+      asic_41_strict true true = true := by constructor <;> rfl
+theorem asic_41_strict_rejecting_assignment :
+    asic_41_strict false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may require a trustee company to disclose specified trust transaction information.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 42 Acquisitions and disposals of trust property by trustee companies / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4f8fe91c4fb8397a1521aa32480e0bc5d35c34a7b0c7f5cbf1774a7dc8841c22. -/
+def asic_42_trust (trusteeCompany trustPropertyTransaction purpose40 : Bool) : Bool :=
+  (trusteeCompany && trustPropertyTransaction && purpose40)
+theorem asic_42_trust_satisfying_assignment :
+    asic_42_trust true true true = true := rfl
+theorem asic_42_trust_depends_on_trusteeCompany :
+    (asic_42_trust false true true = false) ∧
+      asic_42_trust true true true = true := by constructor <;> rfl
+theorem asic_42_trust_depends_on_trustPropertyTransaction :
+    (asic_42_trust true false true = false) ∧
+      asic_42_trust true true true = true := by constructor <;> rfl
+theorem asic_42_trust_depends_on_purpose40 :
+    (asic_42_trust true true false = false) ∧
+      asic_42_trust true true true = true := by constructor <;> rfl
+theorem asic_42_trust_rejecting_assignment :
+    asic_42_trust false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Disclosure is limited to information known to the discloser.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 42 Acquisitions and disposals of trust property by trustee companies / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4f8fe91c4fb8397a1521aa32480e0bc5d35c34a7b0c7f5cbf1774a7dc8841c22. -/
+def asic_42_known (informationKnown : Bool) : Bool :=
+  informationKnown
+theorem asic_42_known_satisfying_assignment :
+    asic_42_known true = true := rfl
+theorem asic_42_known_depends_on_informationKnown :
+    (asic_42_known false = false) ∧
+      asic_42_known true = true := by constructor <;> rfl
+theorem asic_42_known_rejecting_assignment :
+    asic_42_known false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified section 63(2) offence is strict liability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 42 Acquisitions and disposals of trust property by trustee companies / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4f8fe91c4fb8397a1521aa32480e0bc5d35c34a7b0c7f5cbf1774a7dc8841c22. -/
+def asic_42_strict (offence63_2 relatedTo1 : Bool) : Bool :=
+  (offence63_2 && relatedTo1)
+theorem asic_42_strict_satisfying_assignment :
+    asic_42_strict true true = true := rfl
+theorem asic_42_strict_depends_on_offence63_2 :
+    (asic_42_strict false true = false) ∧
+      asic_42_strict true true = true := by constructor <;> rfl
+theorem asic_42_strict_depends_on_relatedTo1 :
+    (asic_42_strict true false = false) ∧
+      asic_42_strict true true = true := by constructor <;> rfl
+theorem asic_42_strict_rejecting_assignment :
+    asic_42_strict false false = false := rfl
+
+/- Reviewed on 2026-12-18. Each alternative represents the complete qualified consideration in the corresponding paragraph of subsection (1).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 43 Exercise of certain powers of ASIC in relation to financial products / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 797b29ffa8843161730695caf30da5b8503329282342b486806778db2bf6ea79. -/
+def asic_43_scope (possible794D possible991FOrPart710 possibleChapter6C possibleFraudProductLaw unacceptableCircumstances possible657F : Bool) : Bool :=
+  (possible794D || possible991FOrPart710 || possibleChapter6C || possibleFraudProductLaw || unacceptableCircumstances || possible657F)
+theorem asic_43_scope_satisfying_assignment :
+    asic_43_scope false false false false false true = true := rfl
+theorem asic_43_scope_depends_on_possible794D :
+    (asic_43_scope false false false false false false = false) ∧
+      asic_43_scope true false false false false false = true := by constructor <;> rfl
+theorem asic_43_scope_depends_on_possible991FOrPart710 :
+    (asic_43_scope false false false false false false = false) ∧
+      asic_43_scope false true false false false false = true := by constructor <;> rfl
+theorem asic_43_scope_depends_on_possibleChapter6C :
+    (asic_43_scope false false false false false false = false) ∧
+      asic_43_scope false false true false false false = true := by constructor <;> rfl
+theorem asic_43_scope_depends_on_possibleFraudProductLaw :
+    (asic_43_scope false false false false false false = false) ∧
+      asic_43_scope false false false true false false = true := by constructor <;> rfl
+theorem asic_43_scope_depends_on_unacceptableCircumstances :
+    (asic_43_scope false false false false false false = false) ∧
+      asic_43_scope false false false false true false = true := by constructor <;> rfl
+theorem asic_43_scope_depends_on_possible657F :
+    (asic_43_scope false false false false false false = false) ∧
+      asic_43_scope false false false false false true = true := by constructor <;> rfl
+theorem asic_43_scope_rejecting_assignment :
+    asic_43_scope false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The officer route concerns known information that may have affected or may affect a dealing in products issued by the body.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 43 Exercise of certain powers of ASIC in relation to financial products / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 797b29ffa8843161730695caf30da5b8503329282342b486806778db2bf6ea79. -/
+def asic_43_director (scope directorSecretarySeniorManager aware mayAffectDealing : Bool) : Bool :=
+  (scope && directorSecretarySeniorManager && aware && mayAffectDealing)
+theorem asic_43_director_satisfying_assignment :
+    asic_43_director true true true true = true := rfl
+theorem asic_43_director_depends_on_scope :
+    (asic_43_director false true true true = false) ∧
+      asic_43_director true true true true = true := by constructor <;> rfl
+theorem asic_43_director_depends_on_directorSecretarySeniorManager :
+    (asic_43_director true false true true = false) ∧
+      asic_43_director true true true true = true := by constructor <;> rfl
+theorem asic_43_director_depends_on_aware :
+    (asic_43_director true true false true = false) ∧
+      asic_43_director true true true true = true := by constructor <;> rfl
+theorem asic_43_director_depends_on_mayAffectDealing :
+    (asic_43_director true true true false = false) ∧
+      asic_43_director true true true true = true := by constructor <;> rfl
+theorem asic_43_director_rejecting_assignment :
+    asic_43_director false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The person route requires reasonable grounds concerning a listed matter and information held about it.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 43 Exercise of certain powers of ASIC in relation to financial products / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 797b29ffa8843161730695caf30da5b8503329282342b486806778db2bf6ea79. -/
+def asic_43_person (scope reasonableBelief qualifiedMatter informationHeld : Bool) : Bool :=
+  (scope && reasonableBelief && qualifiedMatter && informationHeld)
+theorem asic_43_person_satisfying_assignment :
+    asic_43_person true true true true = true := rfl
+theorem asic_43_person_depends_on_scope :
+    (asic_43_person false true true true = false) ∧
+      asic_43_person true true true true = true := by constructor <;> rfl
+theorem asic_43_person_depends_on_reasonableBelief :
+    (asic_43_person true false true true = false) ∧
+      asic_43_person true true true true = true := by constructor <;> rfl
+theorem asic_43_person_depends_on_qualifiedMatter :
+    (asic_43_person true true false true = false) ∧
+      asic_43_person true true true true = true := by constructor <;> rfl
+theorem asic_43_person_depends_on_informationHeld :
+    (asic_43_person true true true false = false) ∧
+      asic_43_person true true true true = true := by constructor <;> rfl
+theorem asic_43_person_rejecting_assignment :
+    asic_43_person false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The subsection (4) purposes are tied to their corresponding subsection (1) grounds.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 43 Exercise of certain powers of ASIC in relation to financial products / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 797b29ffa8843161730695caf30da5b8503329282342b486806778db2bf6ea79. -/
+def asic_43_purpose (possible794D determine794D possibleContravention investigateContravention unacceptableOr657F decideApplication : Bool) : Bool :=
+  ((possible794D && determine794D) || (possibleContravention && investigateContravention) || (unacceptableOr657F && decideApplication))
+theorem asic_43_purpose_satisfying_assignment :
+    asic_43_purpose false false false false true true = true := rfl
+theorem asic_43_purpose_depends_on_possible794D :
+    (asic_43_purpose false true false false false false = false) ∧
+      asic_43_purpose true true false false false false = true := by constructor <;> rfl
+theorem asic_43_purpose_depends_on_determine794D :
+    (asic_43_purpose true false false false false false = false) ∧
+      asic_43_purpose true true false false false false = true := by constructor <;> rfl
+theorem asic_43_purpose_depends_on_possibleContravention :
+    (asic_43_purpose false false false true false false = false) ∧
+      asic_43_purpose false false true true false false = true := by constructor <;> rfl
+theorem asic_43_purpose_depends_on_investigateContravention :
+    (asic_43_purpose false false true false false false = false) ∧
+      asic_43_purpose false false true true false false = true := by constructor <;> rfl
+theorem asic_43_purpose_depends_on_unacceptableOr657F :
+    (asic_43_purpose false false false false false true = false) ∧
+      asic_43_purpose false false false false true true = true := by constructor <;> rfl
+theorem asic_43_purpose_depends_on_decideApplication :
+    (asic_43_purpose false false false false true false = false) ∧
+      asic_43_purpose false false false false true true = true := by constructor <;> rfl
+theorem asic_43_purpose_rejecting_assignment :
+    asic_43_purpose false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified section 63(2) offences are strict liability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 43 Exercise of certain powers of ASIC in relation to financial products / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 797b29ffa8843161730695caf30da5b8503329282342b486806778db2bf6ea79. -/
+def asic_43_strict (offence63_2 relatedTo2Or3 : Bool) : Bool :=
+  (offence63_2 && relatedTo2Or3)
+theorem asic_43_strict_satisfying_assignment :
+    asic_43_strict true true = true := rfl
+theorem asic_43_strict_depends_on_offence63_2 :
+    (asic_43_strict false true = false) ∧
+      asic_43_strict true true = true := by constructor <;> rfl
+theorem asic_43_strict_depends_on_relatedTo2Or3 :
+    (asic_43_strict true false = false) ∧
+      asic_43_strict true true = true := by constructor <;> rfl
+theorem asic_43_strict_rejecting_assignment :
+    asic_43_strict false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC must consider a possible trustee-company contravention involving fraud or dishonesty relating to trust property.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 44 Exercise of certain powers of ASIC in relation to trust property acquired or disposed of by trustee company / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 26211c41dc7ae635045b9f5feee918611b98eaeb1eb0acba297c7e277fb21a52. -/
+def asic_44_scope (possibleTrusteeContravention fraudOrDishonesty relatesTrustProperty : Bool) : Bool :=
+  (possibleTrusteeContravention && fraudOrDishonesty && relatesTrustProperty)
+theorem asic_44_scope_satisfying_assignment :
+    asic_44_scope true true true = true := rfl
+theorem asic_44_scope_depends_on_possibleTrusteeContravention :
+    (asic_44_scope false true true = false) ∧
+      asic_44_scope true true true = true := by constructor <;> rfl
+theorem asic_44_scope_depends_on_fraudOrDishonesty :
+    (asic_44_scope true false true = false) ∧
+      asic_44_scope true true true = true := by constructor <;> rfl
+theorem asic_44_scope_depends_on_relatesTrustProperty :
+    (asic_44_scope true true false = false) ∧
+      asic_44_scope true true true = true := by constructor <;> rfl
+theorem asic_44_scope_rejecting_assignment :
+    asic_44_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The director, secretary or senior manager route concerns known information that may have affected a trust transaction.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 44 Exercise of certain powers of ASIC in relation to trust property acquired or disposed of by trustee company / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 26211c41dc7ae635045b9f5feee918611b98eaeb1eb0acba297c7e277fb21a52. -/
+def asic_44_director (scope directorSecretarySeniorManager aware mayAffectTrustTransaction : Bool) : Bool :=
+  (scope && directorSecretarySeniorManager && aware && mayAffectTrustTransaction)
+theorem asic_44_director_satisfying_assignment :
+    asic_44_director true true true true = true := rfl
+theorem asic_44_director_depends_on_scope :
+    (asic_44_director false true true true = false) ∧
+      asic_44_director true true true true = true := by constructor <;> rfl
+theorem asic_44_director_depends_on_directorSecretarySeniorManager :
+    (asic_44_director true false true true = false) ∧
+      asic_44_director true true true true = true := by constructor <;> rfl
+theorem asic_44_director_depends_on_aware :
+    (asic_44_director true true false true = false) ∧
+      asic_44_director true true true true = true := by constructor <;> rfl
+theorem asic_44_director_depends_on_mayAffectTrustTransaction :
+    (asic_44_director true true true false = false) ∧
+      asic_44_director true true true true = true := by constructor <;> rfl
+theorem asic_44_director_rejecting_assignment :
+    asic_44_director false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The person route requires reasonable grounds about a listed matter and information held about it.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 44 Exercise of certain powers of ASIC in relation to trust property acquired or disposed of by trustee company / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 26211c41dc7ae635045b9f5feee918611b98eaeb1eb0acba297c7e277fb21a52. -/
+def asic_44_person (scope reasonableBelief qualifiedMatter informationHeld : Bool) : Bool :=
+  (scope && reasonableBelief && qualifiedMatter && informationHeld)
+theorem asic_44_person_satisfying_assignment :
+    asic_44_person true true true true = true := rfl
+theorem asic_44_person_depends_on_scope :
+    (asic_44_person false true true true = false) ∧
+      asic_44_person true true true true = true := by constructor <;> rfl
+theorem asic_44_person_depends_on_reasonableBelief :
+    (asic_44_person true false true true = false) ∧
+      asic_44_person true true true true = true := by constructor <;> rfl
+theorem asic_44_person_depends_on_qualifiedMatter :
+    (asic_44_person true true false true = false) ∧
+      asic_44_person true true true true = true := by constructor <;> rfl
+theorem asic_44_person_depends_on_informationHeld :
+    (asic_44_person true true true false = false) ∧
+      asic_44_person true true true true = true := by constructor <;> rfl
+theorem asic_44_person_rejecting_assignment :
+    asic_44_person false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified section 63(2) offences are strict liability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 44 Exercise of certain powers of ASIC in relation to trust property acquired or disposed of by trustee company / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 26211c41dc7ae635045b9f5feee918611b98eaeb1eb0acba297c7e277fb21a52. -/
+def asic_44_strict (offence63_2 relatedTo2Or3 : Bool) : Bool :=
+  (offence63_2 && relatedTo2Or3)
+theorem asic_44_strict_satisfying_assignment :
+    asic_44_strict true true = true := rfl
+theorem asic_44_strict_depends_on_offence63_2 :
+    (asic_44_strict false true = false) ∧
+      asic_44_strict true true = true := by constructor <;> rfl
+theorem asic_44_strict_depends_on_relatedTo2Or3 :
+    (asic_44_strict true false = false) ∧
+      asic_44_strict true true = true := by constructor <;> rfl
+theorem asic_44_strict_rejecting_assignment :
+    asic_44_strict false false = false := rfl
+
+/- Reviewed on 2026-12-18. The powers in subsections (2) and (3) may be exercised only to investigate the possible subsection (1) contravention.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 44 Exercise of certain powers of ASIC in relation to trust property acquired or disposed of by trustee company / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 26211c41dc7ae635045b9f5feee918611b98eaeb1eb0acba297c7e277fb21a52. -/
+def asic_44_purpose (scope investigateContravention : Bool) : Bool :=
+  (scope && investigateContravention)
+theorem asic_44_purpose_satisfying_assignment :
+    asic_44_purpose true true = true := rfl
+theorem asic_44_purpose_depends_on_scope :
+    (asic_44_purpose false true = false) ∧
+      asic_44_purpose true true = true := by constructor <;> rfl
+theorem asic_44_purpose_depends_on_investigateContravention :
+    (asic_44_purpose true false = false) ∧
+      asic_44_purpose true true = true := by constructor <;> rfl
+theorem asic_44_purpose_rejecting_assignment :
+    asic_44_purpose false false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -15195,5 +15624,245 @@ theorem asic_39i_references_input_assignments_are_distinct : (booleanAssignments
 theorem asic_39i_references_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem asic_39i_references_truth_table_true_count : booleanTrueCount asic_39i_references_truth_table = 1 := by decide
 theorem asic_39i_references_truth_table_false_count : booleanFalseCount asic_39i_references_truth_table = 1 := by decide
+
+def asic_40_purpose_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [functions, compliance, corporationsContravention, otherLawCorporateOrFraud, trusteeFraudTrust, investigation] =>
+        asic_40_purpose functions compliance corporationsContravention otherLawCorporateOrFraud trusteeFraudTrust investigation
+    | _ => false)
+theorem asic_40_purpose_truth_table_row_count : asic_40_purpose_truth_table.length = 64 := by simp [asic_40_purpose_truth_table, booleanAssignments_length]
+theorem asic_40_purpose_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_40_purpose_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_40_purpose_truth_table_true_count : booleanTrueCount asic_40_purpose_truth_table = 63 := by decide
+theorem asic_40_purpose_truth_table_false_count : booleanFalseCount asic_40_purpose_truth_table = 1 := by decide
+
+def asic_41_business_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [financialServicesBusiness, acquisitionOrDisposal, purpose40] =>
+        asic_41_business financialServicesBusiness acquisitionOrDisposal purpose40
+    | _ => false)
+theorem asic_41_business_truth_table_row_count : asic_41_business_truth_table.length = 8 := by simp [asic_41_business_truth_table, booleanAssignments_length]
+theorem asic_41_business_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_41_business_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_41_business_truth_table_true_count : booleanTrueCount asic_41_business_truth_table = 1 := by decide
+theorem asic_41_business_truth_table_false_count : booleanFalseCount asic_41_business_truth_table = 7 := by decide
+
+def asic_41_person_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [personTransaction, purpose40] =>
+        asic_41_person personTransaction purpose40
+    | _ => false)
+theorem asic_41_person_truth_table_row_count : asic_41_person_truth_table.length = 4 := by simp [asic_41_person_truth_table, booleanAssignments_length]
+theorem asic_41_person_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_41_person_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_41_person_truth_table_true_count : booleanTrueCount asic_41_person_truth_table = 1 := by decide
+theorem asic_41_person_truth_table_false_count : booleanFalseCount asic_41_person_truth_table = 3 := by decide
+
+def asic_41_market_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [marketOperator, transactionOnMarket, purpose40] =>
+        asic_41_market marketOperator transactionOnMarket purpose40
+    | _ => false)
+theorem asic_41_market_truth_table_row_count : asic_41_market_truth_table.length = 8 := by simp [asic_41_market_truth_table, booleanAssignments_length]
+theorem asic_41_market_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_41_market_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_41_market_truth_table_true_count : booleanTrueCount asic_41_market_truth_table = 1 := by decide
+theorem asic_41_market_truth_table_false_count : booleanFalseCount asic_41_market_truth_table = 7 := by decide
+
+def asic_41_clearing_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [clearingOperator, financialProductDealing, purpose40] =>
+        asic_41_clearing clearingOperator financialProductDealing purpose40
+    | _ => false)
+theorem asic_41_clearing_truth_table_row_count : asic_41_clearing_truth_table.length = 8 := by simp [asic_41_clearing_truth_table, booleanAssignments_length]
+theorem asic_41_clearing_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_41_clearing_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_41_clearing_truth_table_true_count : booleanTrueCount asic_41_clearing_truth_table = 1 := by decide
+theorem asic_41_clearing_truth_table_false_count : booleanFalseCount asic_41_clearing_truth_table = 7 := by decide
+
+def asic_41_known_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [informationKnown] =>
+        asic_41_known informationKnown
+    | _ => false)
+theorem asic_41_known_truth_table_row_count : asic_41_known_truth_table.length = 2 := by simp [asic_41_known_truth_table, booleanAssignments_length]
+theorem asic_41_known_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_41_known_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_41_known_truth_table_true_count : booleanTrueCount asic_41_known_truth_table = 1 := by decide
+theorem asic_41_known_truth_table_false_count : booleanFalseCount asic_41_known_truth_table = 1 := by decide
+
+def asic_41_strict_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [offence63_2, relatedTo1To4] =>
+        asic_41_strict offence63_2 relatedTo1To4
+    | _ => false)
+theorem asic_41_strict_truth_table_row_count : asic_41_strict_truth_table.length = 4 := by simp [asic_41_strict_truth_table, booleanAssignments_length]
+theorem asic_41_strict_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_41_strict_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_41_strict_truth_table_true_count : booleanTrueCount asic_41_strict_truth_table = 1 := by decide
+theorem asic_41_strict_truth_table_false_count : booleanFalseCount asic_41_strict_truth_table = 3 := by decide
+
+def asic_42_trust_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [trusteeCompany, trustPropertyTransaction, purpose40] =>
+        asic_42_trust trusteeCompany trustPropertyTransaction purpose40
+    | _ => false)
+theorem asic_42_trust_truth_table_row_count : asic_42_trust_truth_table.length = 8 := by simp [asic_42_trust_truth_table, booleanAssignments_length]
+theorem asic_42_trust_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_42_trust_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_42_trust_truth_table_true_count : booleanTrueCount asic_42_trust_truth_table = 1 := by decide
+theorem asic_42_trust_truth_table_false_count : booleanFalseCount asic_42_trust_truth_table = 7 := by decide
+
+def asic_42_known_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [informationKnown] =>
+        asic_42_known informationKnown
+    | _ => false)
+theorem asic_42_known_truth_table_row_count : asic_42_known_truth_table.length = 2 := by simp [asic_42_known_truth_table, booleanAssignments_length]
+theorem asic_42_known_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_42_known_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_42_known_truth_table_true_count : booleanTrueCount asic_42_known_truth_table = 1 := by decide
+theorem asic_42_known_truth_table_false_count : booleanFalseCount asic_42_known_truth_table = 1 := by decide
+
+def asic_42_strict_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [offence63_2, relatedTo1] =>
+        asic_42_strict offence63_2 relatedTo1
+    | _ => false)
+theorem asic_42_strict_truth_table_row_count : asic_42_strict_truth_table.length = 4 := by simp [asic_42_strict_truth_table, booleanAssignments_length]
+theorem asic_42_strict_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_42_strict_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_42_strict_truth_table_true_count : booleanTrueCount asic_42_strict_truth_table = 1 := by decide
+theorem asic_42_strict_truth_table_false_count : booleanFalseCount asic_42_strict_truth_table = 3 := by decide
+
+def asic_43_scope_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [possible794D, possible991FOrPart710, possibleChapter6C, possibleFraudProductLaw, unacceptableCircumstances, possible657F] =>
+        asic_43_scope possible794D possible991FOrPart710 possibleChapter6C possibleFraudProductLaw unacceptableCircumstances possible657F
+    | _ => false)
+theorem asic_43_scope_truth_table_row_count : asic_43_scope_truth_table.length = 64 := by simp [asic_43_scope_truth_table, booleanAssignments_length]
+theorem asic_43_scope_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_43_scope_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_43_scope_truth_table_true_count : booleanTrueCount asic_43_scope_truth_table = 63 := by decide
+theorem asic_43_scope_truth_table_false_count : booleanFalseCount asic_43_scope_truth_table = 1 := by decide
+
+def asic_43_director_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [scope, directorSecretarySeniorManager, aware, mayAffectDealing] =>
+        asic_43_director scope directorSecretarySeniorManager aware mayAffectDealing
+    | _ => false)
+theorem asic_43_director_truth_table_row_count : asic_43_director_truth_table.length = 16 := by simp [asic_43_director_truth_table, booleanAssignments_length]
+theorem asic_43_director_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_43_director_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_43_director_truth_table_true_count : booleanTrueCount asic_43_director_truth_table = 1 := by decide
+theorem asic_43_director_truth_table_false_count : booleanFalseCount asic_43_director_truth_table = 15 := by decide
+
+def asic_43_person_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [scope, reasonableBelief, qualifiedMatter, informationHeld] =>
+        asic_43_person scope reasonableBelief qualifiedMatter informationHeld
+    | _ => false)
+theorem asic_43_person_truth_table_row_count : asic_43_person_truth_table.length = 16 := by simp [asic_43_person_truth_table, booleanAssignments_length]
+theorem asic_43_person_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_43_person_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_43_person_truth_table_true_count : booleanTrueCount asic_43_person_truth_table = 1 := by decide
+theorem asic_43_person_truth_table_false_count : booleanFalseCount asic_43_person_truth_table = 15 := by decide
+
+def asic_43_purpose_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [possible794D, determine794D, possibleContravention, investigateContravention, unacceptableOr657F, decideApplication] =>
+        asic_43_purpose possible794D determine794D possibleContravention investigateContravention unacceptableOr657F decideApplication
+    | _ => false)
+theorem asic_43_purpose_truth_table_row_count : asic_43_purpose_truth_table.length = 64 := by simp [asic_43_purpose_truth_table, booleanAssignments_length]
+theorem asic_43_purpose_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_43_purpose_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_43_purpose_truth_table_true_count : booleanTrueCount asic_43_purpose_truth_table = 37 := by decide
+theorem asic_43_purpose_truth_table_false_count : booleanFalseCount asic_43_purpose_truth_table = 27 := by decide
+
+def asic_43_strict_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [offence63_2, relatedTo2Or3] =>
+        asic_43_strict offence63_2 relatedTo2Or3
+    | _ => false)
+theorem asic_43_strict_truth_table_row_count : asic_43_strict_truth_table.length = 4 := by simp [asic_43_strict_truth_table, booleanAssignments_length]
+theorem asic_43_strict_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_43_strict_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_43_strict_truth_table_true_count : booleanTrueCount asic_43_strict_truth_table = 1 := by decide
+theorem asic_43_strict_truth_table_false_count : booleanFalseCount asic_43_strict_truth_table = 3 := by decide
+
+def asic_44_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [possibleTrusteeContravention, fraudOrDishonesty, relatesTrustProperty] =>
+        asic_44_scope possibleTrusteeContravention fraudOrDishonesty relatesTrustProperty
+    | _ => false)
+theorem asic_44_scope_truth_table_row_count : asic_44_scope_truth_table.length = 8 := by simp [asic_44_scope_truth_table, booleanAssignments_length]
+theorem asic_44_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_44_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_44_scope_truth_table_true_count : booleanTrueCount asic_44_scope_truth_table = 1 := by decide
+theorem asic_44_scope_truth_table_false_count : booleanFalseCount asic_44_scope_truth_table = 7 := by decide
+
+def asic_44_director_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [scope, directorSecretarySeniorManager, aware, mayAffectTrustTransaction] =>
+        asic_44_director scope directorSecretarySeniorManager aware mayAffectTrustTransaction
+    | _ => false)
+theorem asic_44_director_truth_table_row_count : asic_44_director_truth_table.length = 16 := by simp [asic_44_director_truth_table, booleanAssignments_length]
+theorem asic_44_director_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_44_director_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_44_director_truth_table_true_count : booleanTrueCount asic_44_director_truth_table = 1 := by decide
+theorem asic_44_director_truth_table_false_count : booleanFalseCount asic_44_director_truth_table = 15 := by decide
+
+def asic_44_person_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [scope, reasonableBelief, qualifiedMatter, informationHeld] =>
+        asic_44_person scope reasonableBelief qualifiedMatter informationHeld
+    | _ => false)
+theorem asic_44_person_truth_table_row_count : asic_44_person_truth_table.length = 16 := by simp [asic_44_person_truth_table, booleanAssignments_length]
+theorem asic_44_person_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_44_person_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_44_person_truth_table_true_count : booleanTrueCount asic_44_person_truth_table = 1 := by decide
+theorem asic_44_person_truth_table_false_count : booleanFalseCount asic_44_person_truth_table = 15 := by decide
+
+def asic_44_strict_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [offence63_2, relatedTo2Or3] =>
+        asic_44_strict offence63_2 relatedTo2Or3
+    | _ => false)
+theorem asic_44_strict_truth_table_row_count : asic_44_strict_truth_table.length = 4 := by simp [asic_44_strict_truth_table, booleanAssignments_length]
+theorem asic_44_strict_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_44_strict_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_44_strict_truth_table_true_count : booleanTrueCount asic_44_strict_truth_table = 1 := by decide
+theorem asic_44_strict_truth_table_false_count : booleanFalseCount asic_44_strict_truth_table = 3 := by decide
+
+def asic_44_purpose_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [scope, investigateContravention] =>
+        asic_44_purpose scope investigateContravention
+    | _ => false)
+theorem asic_44_purpose_truth_table_row_count : asic_44_purpose_truth_table.length = 4 := by simp [asic_44_purpose_truth_table, booleanAssignments_length]
+theorem asic_44_purpose_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_44_purpose_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_44_purpose_truth_table_true_count : booleanTrueCount asic_44_purpose_truth_table = 1 := by decide
+theorem asic_44_purpose_truth_table_false_count : booleanFalseCount asic_44_purpose_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

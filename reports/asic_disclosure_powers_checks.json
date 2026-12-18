@@ -1,0 +1,82 @@
+{
+  "model_sha256": "663a75fc482637bd7744bd449677636149800f5cd5ade8d77b38b3e9dcee56fe",
+  "spec_sha256": {
+    "40": "bbe01ba3816b60eb84ce58fb2b25544b7bd221838d7ca5a6cc97adba864477ec",
+    "41": "18f3f764c648ab2732a82ccbda2ac6c95e6c3e462968b56402970309018e103b",
+    "42": "8540e0fec4854e5bb072e48a3f3dd5e69c8a02fc1f7e9782eb9ac5098d7d8d7c",
+    "43": "7a172d78b3fb6d421647c5852283a1a8136535684f3812a836c73e1897c468dd",
+    "44": "244429aeea1632d2aaa8887df5ca6f103d9db8b6e04b836a0e503079f1ae0cae"
+  },
+  "draft_sha256": "53c09e1a279389aba88258f0c11a10ca5b39f908455f2998998a43511e74e924",
+  "checks": [
+    {
+      "scenario": "transaction",
+      "assignments": 1536
+    },
+    {
+      "scenario": "trust-disclosure",
+      "assignments": 256
+    },
+    {
+      "scenario": "disclosure",
+      "assignments": 64
+    },
+    {
+      "scenario": "scope43",
+      "assignments": 64
+    },
+    {
+      "scenario": "purpose43",
+      "assignments": 256
+    },
+    {
+      "scenario": "director44",
+      "assignments": 32
+    },
+    {
+      "scenario": "person44",
+      "assignments": 32
+    },
+    {
+      "scenario": "strict",
+      "assignments": 32
+    },
+    {
+      "scenario": "purpose40-single",
+      "assignments": 13
+    },
+    {
+      "scenario": "purpose40-qualified",
+      "assignments": 5
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "40",
+      "note": "The draft recognises purpose limits. Invalidity is not stated and the model separates the six qualified routes."
+    },
+    {
+      "provision": "41",
+      "note": "The draft incorrectly calls the power mandatory. The model distinguishes four discretionary routes and the knowledge limit."
+    },
+    {
+      "provision": "42",
+      "note": "The draft incorrectly calls disclosure mandatory. The model screens the trustee route and knowledge limit."
+    },
+    {
+      "provision": "43",
+      "note": "The draft compresses the grounds and purpose. The model pairs each purpose with its corresponding ground."
+    },
+    {
+      "provision": "44",
+      "note": "The draft captures the investigation limit. The model separates the officer and reasonable-belief routes."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3851,
+    "generated_tokens": 826,
+    "load_duration_ns": 651049451,
+    "total_duration_ns": 10289850331
+  },
+  "limits": "Legal classifications and findings are supplied. These examples do not establish legal correctness."
+}

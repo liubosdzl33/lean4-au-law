@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "891c1eed52db1a3b593dfde2d2670547edcfaa1b6e00d228b0da7d9e1c68d0a7",
+  "scenarios_sha256": "3fad0a217931f6a446ddf6da59e7a62dbbe2aee2a5596781a3be4f2f6d04dcbe",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -20089,6 +20089,120 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "39G",
           "sha256": "bc9a92c24b8192dfd938f997de7e456ae3c04d55cc944eb94ef27c35658a3e01"
+        }
+      ]
+    },
+    {
+      "id": "asic-41-purpose",
+      "interpretation": "The financial services business route requires a section 40 purpose.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_41_business",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "41",
+          "sha256": "40eef3922069a384762eec92bd0881625d0f9e6954f138df17503145e8ba2901"
+        }
+      ]
+    },
+    {
+      "id": "asic-42-knowledge",
+      "interpretation": "The duty to disclose extends only to information known to the trustee company.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_42_known",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "42",
+          "sha256": "d314f1f65d9b684fd85619a0164bca6f3a6d0d731998456d18e1d3a72257457d"
+        }
+      ]
+    },
+    {
+      "id": "asic-43-purpose-pair",
+      "interpretation": "A permitted purpose needs its corresponding ground.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 23,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_43_purpose",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "43",
+          "sha256": "0e950a97d6b68a9b1276619e130e4e3a1425f53e280f6bd1dddab2a9d2040789"
+        }
+      ]
+    },
+    {
+      "id": "asic-43-person-belief",
+      "interpretation": "The person route requires belief on reasonable grounds.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_43_person",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "43",
+          "sha256": "99e395f2732fe95083d94441f5b46d5e72c2b94dd8f911867b4696a7205ea972"
+        }
+      ]
+    },
+    {
+      "id": "asic-44-purpose",
+      "interpretation": "The trustee-company powers require the investigation purpose.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_44_purpose",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "44",
+          "sha256": "4ded4bb78e60846ca51b13f8dd3b0ba4b43ae0fe3db0285b65dba0835e469291"
+        }
+      ]
+    },
+    {
+      "id": "asic-44-scope",
+      "interpretation": "The possible contravention must relate to trust property.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_44_scope",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "44",
+          "sha256": "ca627305b935203c7fb39faf90d03e1e84928d96505c228ff617e6cfa5251617"
         }
       ]
     }

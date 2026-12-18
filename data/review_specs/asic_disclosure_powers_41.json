@@ -1,0 +1,191 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "41",
+  "provision_key": "v3:53d31de4fb8d2aa98252093f1f3c9b5d412c9795e0a461ce99311c3fe494aa6c",
+  "provision_sha256": "ca759866e033b9cc7b322ab21f44b0d30989ad5fca8ca57049475091a7e15fe7",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "41": {
+      "start": 0,
+      "end": 2644,
+      "sha256": "ca759866e033b9cc7b322ab21f44b0d30989ad5fca8ca57049475091a7e15fe7"
+    },
+    "41(1)": {
+      "start": 52,
+      "end": 912,
+      "sha256": "3d7239bdac780a5b47ed4cdc5428d0d520568d2b815dd469bc488b13cd24b3a6"
+    },
+    "41(2)": {
+      "start": 913,
+      "end": 1438,
+      "sha256": "3627c25453b8e5bbe410e5ceafd6d2e332532f57b5e51d2bd609bd2369adc766"
+    },
+    "41(3)": {
+      "start": 1439,
+      "end": 1780,
+      "sha256": "a297c8bc8d41055c2f74ba8a5e8b8d0f8eea60571950df9e06918b404ba9e798"
+    },
+    "41(4)": {
+      "start": 1781,
+      "end": 2162,
+      "sha256": "51472d02639f959d634afae2bf035a958fe61d2bfe44fe128bc43bac3390cce7"
+    },
+    "41(5)": {
+      "start": 2163,
+      "end": 2443,
+      "sha256": "e5331f11d77be1f9ce4062c8ce71e79dce54f638dcfe7ce0d2519802183112e4"
+    },
+    "41(6)": {
+      "start": 2444,
+      "end": 2644,
+      "sha256": "38b71242135ade076e4a6ffb510472780a5189d7822c1a67d37e80d1822f73ef"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_41_business",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "financialServicesBusiness",
+        "acquisitionOrDisposal",
+        "purpose40"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "financialServicesBusiness"
+          },
+          {
+            "var": "acquisitionOrDisposal"
+          },
+          {
+            "var": "purpose40"
+          }
+        ]
+      },
+      "review_note": "ASIC may require disclosure by a financial services business for the specified transaction and section 40 purpose.",
+      "passage_ids": [
+        "41(1)"
+      ]
+    },
+    {
+      "id": "asic_41_person",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "personTransaction",
+        "purpose40"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personTransaction"
+          },
+          {
+            "var": "purpose40"
+          }
+        ]
+      },
+      "review_note": "A person may be required to disclose whether they acted as trustee or for another and, if so, identity and instructions.",
+      "passage_ids": [
+        "41(2)"
+      ]
+    },
+    {
+      "id": "asic_41_market",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "marketOperator",
+        "transactionOnMarket",
+        "purpose40"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "marketOperator"
+          },
+          {
+            "var": "transactionOnMarket"
+          },
+          {
+            "var": "purpose40"
+          }
+        ]
+      },
+      "review_note": "The market operator route concerns names of persons acting on that market.",
+      "passage_ids": [
+        "41(3)"
+      ]
+    },
+    {
+      "id": "asic_41_clearing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "clearingOperator",
+        "financialProductDealing",
+        "purpose40"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "clearingOperator"
+          },
+          {
+            "var": "financialProductDealing"
+          },
+          {
+            "var": "purpose40"
+          }
+        ]
+      },
+      "review_note": "The clearing route concerns participants involved in an act or omission concerning the dealing.",
+      "passage_ids": [
+        "41(4)"
+      ]
+    },
+    {
+      "id": "asic_41_known",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "informationKnown"
+      ],
+      "formula": {
+        "var": "informationKnown"
+      },
+      "review_note": "Disclosure is required only to the extent of the discloser’s knowledge.",
+      "passage_ids": [
+        "41(5)"
+      ]
+    },
+    {
+      "id": "asic_41_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "offence63_2",
+        "relatedTo1To4"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence63_2"
+          },
+          {
+            "var": "relatedTo1To4"
+          }
+        ]
+      },
+      "review_note": "The specified section 63(2) offences are strict liability.",
+      "passage_ids": [
+        "41(6)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "40",
+  "provision_key": "v3:064fb26a45cbdbac1ce3bce2263677bc2898b733e003dff2e3ccd4315d51e855",
+  "provision_sha256": "9ff035f25563597b8b383a73e60c7f007118becbe28fc81669412049ad46bb0b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "40": {
+      "start": 0,
+      "end": 1094,
+      "sha256": "9ff035f25563597b8b383a73e60c7f007118becbe28fc81669412049ad46bb0b"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_40_purpose",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "functions",
+        "compliance",
+        "corporationsContravention",
+        "otherLawCorporateOrFraud",
+        "trusteeFraudTrust",
+        "investigation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "functions"
+          },
+          {
+            "var": "compliance"
+          },
+          {
+            "var": "corporationsContravention"
+          },
+          {
+            "var": "otherLawCorporateOrFraud"
+          },
+          {
+            "var": "trusteeFraudTrust"
+          },
+          {
+            "var": "investigation"
+          }
+        ]
+      },
+      "review_note": "Sections 41 and 42 require one of the listed purposes. Excluded corporations provisions do not qualify.",
+      "passage_ids": [
+        "40"
+      ]
+    }
+  ]
+}

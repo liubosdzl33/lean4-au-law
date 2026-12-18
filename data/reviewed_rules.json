@@ -173160,6 +173160,622 @@
       "excerpt_sha256": "75c2ade423a463647bb416d6b0dfaf3a8b68162d61752f7525c2bd84d32bea16",
       "reviewed_on": "2026-12-18",
       "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision B — Modifications / section 39I Minor modifications / subsection (5)"
+    },
+    {
+      "id": "asic_40_purpose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Sections 41 and 42 require one of the listed purposes. Excluded corporations provisions do not qualify.",
+      "boolean_inputs": [
+        "functions",
+        "compliance",
+        "corporationsContravention",
+        "otherLawCorporateOrFraud",
+        "trusteeFraudTrust",
+        "investigation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "functions"
+          },
+          {
+            "var": "compliance"
+          },
+          {
+            "var": "corporationsContravention"
+          },
+          {
+            "var": "otherLawCorporateOrFraud"
+          },
+          {
+            "var": "trusteeFraudTrust"
+          },
+          {
+            "var": "investigation"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "40",
+      "provision_key": "v3:064fb26a45cbdbac1ce3bce2263677bc2898b733e003dff2e3ccd4315d51e855",
+      "extractor_version": 5,
+      "excerpt_sha256": "9ff035f25563597b8b383a73e60c7f007118becbe28fc81669412049ad46bb0b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 40 When certain powers may be exercised"
+    },
+    {
+      "id": "asic_41_business",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may require disclosure by a financial services business for the specified transaction and section 40 purpose.",
+      "boolean_inputs": [
+        "financialServicesBusiness",
+        "acquisitionOrDisposal",
+        "purpose40"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "financialServicesBusiness"
+          },
+          {
+            "var": "acquisitionOrDisposal"
+          },
+          {
+            "var": "purpose40"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "41",
+      "provision_key": "v3:53d31de4fb8d2aa98252093f1f3c9b5d412c9795e0a461ce99311c3fe494aa6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca759866e033b9cc7b322ab21f44b0d30989ad5fca8ca57049475091a7e15fe7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 41 Acquisitions and disposals of financial products / subsection (1)"
+    },
+    {
+      "id": "asic_41_person",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person may be required to disclose whether they acted as trustee or for another and, if so, identity and instructions.",
+      "boolean_inputs": [
+        "personTransaction",
+        "purpose40"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personTransaction"
+          },
+          {
+            "var": "purpose40"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "41",
+      "provision_key": "v3:53d31de4fb8d2aa98252093f1f3c9b5d412c9795e0a461ce99311c3fe494aa6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca759866e033b9cc7b322ab21f44b0d30989ad5fca8ca57049475091a7e15fe7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 41 Acquisitions and disposals of financial products / subsection (2)"
+    },
+    {
+      "id": "asic_41_market",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The market operator route concerns names of persons acting on that market.",
+      "boolean_inputs": [
+        "marketOperator",
+        "transactionOnMarket",
+        "purpose40"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "marketOperator"
+          },
+          {
+            "var": "transactionOnMarket"
+          },
+          {
+            "var": "purpose40"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "41",
+      "provision_key": "v3:53d31de4fb8d2aa98252093f1f3c9b5d412c9795e0a461ce99311c3fe494aa6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca759866e033b9cc7b322ab21f44b0d30989ad5fca8ca57049475091a7e15fe7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 41 Acquisitions and disposals of financial products / subsection (3)"
+    },
+    {
+      "id": "asic_41_clearing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The clearing route concerns participants involved in an act or omission concerning the dealing.",
+      "boolean_inputs": [
+        "clearingOperator",
+        "financialProductDealing",
+        "purpose40"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "clearingOperator"
+          },
+          {
+            "var": "financialProductDealing"
+          },
+          {
+            "var": "purpose40"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "41",
+      "provision_key": "v3:53d31de4fb8d2aa98252093f1f3c9b5d412c9795e0a461ce99311c3fe494aa6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca759866e033b9cc7b322ab21f44b0d30989ad5fca8ca57049475091a7e15fe7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 41 Acquisitions and disposals of financial products / subsection (4)"
+    },
+    {
+      "id": "asic_41_known",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disclosure is required only to the extent of the discloser’s knowledge.",
+      "boolean_inputs": [
+        "informationKnown"
+      ],
+      "formula": {
+        "var": "informationKnown"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "41",
+      "provision_key": "v3:53d31de4fb8d2aa98252093f1f3c9b5d412c9795e0a461ce99311c3fe494aa6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca759866e033b9cc7b322ab21f44b0d30989ad5fca8ca57049475091a7e15fe7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 41 Acquisitions and disposals of financial products / subsection (5)"
+    },
+    {
+      "id": "asic_41_strict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified section 63(2) offences are strict liability.",
+      "boolean_inputs": [
+        "offence63_2",
+        "relatedTo1To4"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence63_2"
+          },
+          {
+            "var": "relatedTo1To4"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "41",
+      "provision_key": "v3:53d31de4fb8d2aa98252093f1f3c9b5d412c9795e0a461ce99311c3fe494aa6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca759866e033b9cc7b322ab21f44b0d30989ad5fca8ca57049475091a7e15fe7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 41 Acquisitions and disposals of financial products / subsection (6)"
+    },
+    {
+      "id": "asic_42_trust",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may require a trustee company to disclose specified trust transaction information.",
+      "boolean_inputs": [
+        "trusteeCompany",
+        "trustPropertyTransaction",
+        "purpose40"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trusteeCompany"
+          },
+          {
+            "var": "trustPropertyTransaction"
+          },
+          {
+            "var": "purpose40"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "42",
+      "provision_key": "v3:6fdc67e0ed8d5436bda1d26c82b39d486ae778cca4cde8f72c1b2178ecc78908",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f8fe91c4fb8397a1521aa32480e0bc5d35c34a7b0c7f5cbf1774a7dc8841c22",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 42 Acquisitions and disposals of trust property by trustee companies / subsection (1)"
+    },
+    {
+      "id": "asic_42_known",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disclosure is limited to information known to the discloser.",
+      "boolean_inputs": [
+        "informationKnown"
+      ],
+      "formula": {
+        "var": "informationKnown"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "42",
+      "provision_key": "v3:6fdc67e0ed8d5436bda1d26c82b39d486ae778cca4cde8f72c1b2178ecc78908",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f8fe91c4fb8397a1521aa32480e0bc5d35c34a7b0c7f5cbf1774a7dc8841c22",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 42 Acquisitions and disposals of trust property by trustee companies / subsection (2)"
+    },
+    {
+      "id": "asic_42_strict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified section 63(2) offence is strict liability.",
+      "boolean_inputs": [
+        "offence63_2",
+        "relatedTo1"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence63_2"
+          },
+          {
+            "var": "relatedTo1"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "42",
+      "provision_key": "v3:6fdc67e0ed8d5436bda1d26c82b39d486ae778cca4cde8f72c1b2178ecc78908",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f8fe91c4fb8397a1521aa32480e0bc5d35c34a7b0c7f5cbf1774a7dc8841c22",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 42 Acquisitions and disposals of trust property by trustee companies / subsection (3)"
+    },
+    {
+      "id": "asic_43_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Each alternative represents the complete qualified consideration in the corresponding paragraph of subsection (1).",
+      "boolean_inputs": [
+        "possible794D",
+        "possible991FOrPart710",
+        "possibleChapter6C",
+        "possibleFraudProductLaw",
+        "unacceptableCircumstances",
+        "possible657F"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "possible794D"
+          },
+          {
+            "var": "possible991FOrPart710"
+          },
+          {
+            "var": "possibleChapter6C"
+          },
+          {
+            "var": "possibleFraudProductLaw"
+          },
+          {
+            "var": "unacceptableCircumstances"
+          },
+          {
+            "var": "possible657F"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "43",
+      "provision_key": "v3:f9cac232441f5e2687f1260c17c40ee92aba4d8a639ad10375b49b3e1f6f49cc",
+      "extractor_version": 5,
+      "excerpt_sha256": "797b29ffa8843161730695caf30da5b8503329282342b486806778db2bf6ea79",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 43 Exercise of certain powers of ASIC in relation to financial products / subsection (1)"
+    },
+    {
+      "id": "asic_43_director",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The officer route concerns known information that may have affected or may affect a dealing in products issued by the body.",
+      "boolean_inputs": [
+        "scope",
+        "directorSecretarySeniorManager",
+        "aware",
+        "mayAffectDealing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "directorSecretarySeniorManager"
+          },
+          {
+            "var": "aware"
+          },
+          {
+            "var": "mayAffectDealing"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "43",
+      "provision_key": "v3:f9cac232441f5e2687f1260c17c40ee92aba4d8a639ad10375b49b3e1f6f49cc",
+      "extractor_version": 5,
+      "excerpt_sha256": "797b29ffa8843161730695caf30da5b8503329282342b486806778db2bf6ea79",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 43 Exercise of certain powers of ASIC in relation to financial products / subsection (2)"
+    },
+    {
+      "id": "asic_43_person",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person route requires reasonable grounds concerning a listed matter and information held about it.",
+      "boolean_inputs": [
+        "scope",
+        "reasonableBelief",
+        "qualifiedMatter",
+        "informationHeld"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "reasonableBelief"
+          },
+          {
+            "var": "qualifiedMatter"
+          },
+          {
+            "var": "informationHeld"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "43",
+      "provision_key": "v3:f9cac232441f5e2687f1260c17c40ee92aba4d8a639ad10375b49b3e1f6f49cc",
+      "extractor_version": 5,
+      "excerpt_sha256": "797b29ffa8843161730695caf30da5b8503329282342b486806778db2bf6ea79",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 43 Exercise of certain powers of ASIC in relation to financial products / subsection (3)"
+    },
+    {
+      "id": "asic_43_purpose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The subsection (4) purposes are tied to their corresponding subsection (1) grounds.",
+      "boolean_inputs": [
+        "possible794D",
+        "determine794D",
+        "possibleContravention",
+        "investigateContravention",
+        "unacceptableOr657F",
+        "decideApplication"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "possible794D"
+              },
+              {
+                "var": "determine794D"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "possibleContravention"
+              },
+              {
+                "var": "investigateContravention"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "unacceptableOr657F"
+              },
+              {
+                "var": "decideApplication"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "43",
+      "provision_key": "v3:f9cac232441f5e2687f1260c17c40ee92aba4d8a639ad10375b49b3e1f6f49cc",
+      "extractor_version": 5,
+      "excerpt_sha256": "797b29ffa8843161730695caf30da5b8503329282342b486806778db2bf6ea79",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 43 Exercise of certain powers of ASIC in relation to financial products / subsection (4)"
+    },
+    {
+      "id": "asic_43_strict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified section 63(2) offences are strict liability.",
+      "boolean_inputs": [
+        "offence63_2",
+        "relatedTo2Or3"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence63_2"
+          },
+          {
+            "var": "relatedTo2Or3"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "43",
+      "provision_key": "v3:f9cac232441f5e2687f1260c17c40ee92aba4d8a639ad10375b49b3e1f6f49cc",
+      "extractor_version": 5,
+      "excerpt_sha256": "797b29ffa8843161730695caf30da5b8503329282342b486806778db2bf6ea79",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 43 Exercise of certain powers of ASIC in relation to financial products / subsection (3A)"
+    },
+    {
+      "id": "asic_44_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must consider a possible trustee-company contravention involving fraud or dishonesty relating to trust property.",
+      "boolean_inputs": [
+        "possibleTrusteeContravention",
+        "fraudOrDishonesty",
+        "relatesTrustProperty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "possibleTrusteeContravention"
+          },
+          {
+            "var": "fraudOrDishonesty"
+          },
+          {
+            "var": "relatesTrustProperty"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "44",
+      "provision_key": "v3:fa42a19784b602c97a2ff1afb653f7165613b3c25830e068a9fea6e1f867abb9",
+      "extractor_version": 5,
+      "excerpt_sha256": "26211c41dc7ae635045b9f5feee918611b98eaeb1eb0acba297c7e277fb21a52",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 44 Exercise of certain powers of ASIC in relation to trust property acquired or disposed of by trustee company / subsection (1)"
+    },
+    {
+      "id": "asic_44_director",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The director, secretary or senior manager route concerns known information that may have affected a trust transaction.",
+      "boolean_inputs": [
+        "scope",
+        "directorSecretarySeniorManager",
+        "aware",
+        "mayAffectTrustTransaction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "directorSecretarySeniorManager"
+          },
+          {
+            "var": "aware"
+          },
+          {
+            "var": "mayAffectTrustTransaction"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "44",
+      "provision_key": "v3:fa42a19784b602c97a2ff1afb653f7165613b3c25830e068a9fea6e1f867abb9",
+      "extractor_version": 5,
+      "excerpt_sha256": "26211c41dc7ae635045b9f5feee918611b98eaeb1eb0acba297c7e277fb21a52",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 44 Exercise of certain powers of ASIC in relation to trust property acquired or disposed of by trustee company / subsection (2)"
+    },
+    {
+      "id": "asic_44_person",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person route requires reasonable grounds about a listed matter and information held about it.",
+      "boolean_inputs": [
+        "scope",
+        "reasonableBelief",
+        "qualifiedMatter",
+        "informationHeld"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "reasonableBelief"
+          },
+          {
+            "var": "qualifiedMatter"
+          },
+          {
+            "var": "informationHeld"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "44",
+      "provision_key": "v3:fa42a19784b602c97a2ff1afb653f7165613b3c25830e068a9fea6e1f867abb9",
+      "extractor_version": 5,
+      "excerpt_sha256": "26211c41dc7ae635045b9f5feee918611b98eaeb1eb0acba297c7e277fb21a52",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 44 Exercise of certain powers of ASIC in relation to trust property acquired or disposed of by trustee company / subsection (3)"
+    },
+    {
+      "id": "asic_44_strict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified section 63(2) offences are strict liability.",
+      "boolean_inputs": [
+        "offence63_2",
+        "relatedTo2Or3"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence63_2"
+          },
+          {
+            "var": "relatedTo2Or3"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "44",
+      "provision_key": "v3:fa42a19784b602c97a2ff1afb653f7165613b3c25830e068a9fea6e1f867abb9",
+      "extractor_version": 5,
+      "excerpt_sha256": "26211c41dc7ae635045b9f5feee918611b98eaeb1eb0acba297c7e277fb21a52",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 44 Exercise of certain powers of ASIC in relation to trust property acquired or disposed of by trustee company / subsection (4)"
+    },
+    {
+      "id": "asic_44_purpose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The powers in subsections (2) and (3) may be exercised only to investigate the possible subsection (1) contravention.",
+      "boolean_inputs": [
+        "scope",
+        "investigateContravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "investigateContravention"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "44",
+      "provision_key": "v3:fa42a19784b602c97a2ff1afb653f7165613b3c25830e068a9fea6e1f867abb9",
+      "extractor_version": 5,
+      "excerpt_sha256": "26211c41dc7ae635045b9f5feee918611b98eaeb1eb0acba297c7e277fb21a52",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 44 Exercise of certain powers of ASIC in relation to trust property acquired or disposed of by trustee company / subsection (5)"
     }
   ]
 }

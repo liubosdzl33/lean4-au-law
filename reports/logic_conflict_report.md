@@ -5134,3 +5134,11 @@ The [modifications model](../docs/ASIC_MODIFICATIONS.md) adds sections
 39E–39I. The [interaction checks](rule_conflict_checks.json) screen necessity,
 state-law recipients and the court, tribunal and FOI qualifications to
 access disapplication. The configured checks do not establish legal conflicts.
+
+## ASIC disclosure powers
+
+The [disclosure model](../docs/ASIC_DISCLOSURE_POWERS.md) adds sections
+40–44. The [interaction checks](rule_conflict_checks.json) screen section
+40 purposes, knowledge, matching section 43 grounds and purposes, and
+the section 44 investigation requirement. These checks cover configured
+interactions only.

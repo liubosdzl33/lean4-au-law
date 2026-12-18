@@ -521,3 +521,4 @@ import LeanAuLaw.Commonwealth.ASICProduction
 import LeanAuLaw.Commonwealth.ASICSharing
 
 import LeanAuLaw.Commonwealth.ASICModifications
+import LeanAuLaw.Commonwealth.ASICDisclosurePowers

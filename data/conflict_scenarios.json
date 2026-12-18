@@ -33438,6 +33438,209 @@
       },
       "expect": "disjoint",
       "interpretation": "The inserted actor categories require at least one qualifying role."
+    },
+    {
+      "id": "asic-41-purpose",
+      "variables": [
+        "business",
+        "transaction",
+        "purpose"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_41_business",
+          "inputs": {
+            "financialServicesBusiness": {
+              "var": "business"
+            },
+            "acquisitionOrDisposal": {
+              "var": "transaction"
+            },
+            "purpose40": {
+              "var": "purpose"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "purpose"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The financial services business route requires a section 40 purpose."
+    },
+    {
+      "id": "asic-42-knowledge",
+      "variables": [
+        "known"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_42_known",
+          "inputs": {
+            "informationKnown": {
+              "var": "known"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "known"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The duty to disclose extends only to information known to the trustee company."
+    },
+    {
+      "id": "asic-43-purpose-pair",
+      "variables": [
+        "ground",
+        "purpose",
+        "other",
+        "investigate",
+        "decide"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_43_purpose",
+          "inputs": {
+            "possible794D": {
+              "var": "ground"
+            },
+            "determine794D": {
+              "var": "purpose"
+            },
+            "possibleContravention": {
+              "var": "other"
+            },
+            "investigateContravention": {
+              "var": "investigate"
+            },
+            "unacceptableOr657F": {
+              "var": "decide"
+            },
+            "decideApplication": {
+              "var": "decide"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "ground"
+            }
+          },
+          {
+            "not": {
+              "var": "other"
+            }
+          },
+          {
+            "not": {
+              "var": "decide"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A permitted purpose needs its corresponding ground."
+    },
+    {
+      "id": "asic-43-person-belief",
+      "variables": [
+        "scope",
+        "belief",
+        "matter",
+        "held"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_43_person",
+          "inputs": {
+            "scope": {
+              "var": "scope"
+            },
+            "reasonableBelief": {
+              "var": "belief"
+            },
+            "qualifiedMatter": {
+              "var": "matter"
+            },
+            "informationHeld": {
+              "var": "held"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "belief"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The person route requires belief on reasonable grounds."
+    },
+    {
+      "id": "asic-44-purpose",
+      "variables": [
+        "scope",
+        "investigate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_44_purpose",
+          "inputs": {
+            "scope": {
+              "var": "scope"
+            },
+            "investigateContravention": {
+              "var": "investigate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "investigate"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The trustee-company powers require the investigation purpose."
+    },
+    {
+      "id": "asic-44-scope",
+      "variables": [
+        "contravention",
+        "fraud",
+        "property"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_44_scope",
+          "inputs": {
+            "possibleTrusteeContravention": {
+              "var": "contravention"
+            },
+            "fraudOrDishonesty": {
+              "var": "fraud"
+            },
+            "relatesTrustProperty": {
+              "var": "property"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "property"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The possible contravention must relate to trust property."
     }
   ]
 }

@@ -1,0 +1,219 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "43",
+  "provision_key": "v3:f9cac232441f5e2687f1260c17c40ee92aba4d8a639ad10375b49b3e1f6f49cc",
+  "provision_sha256": "797b29ffa8843161730695caf30da5b8503329282342b486806778db2bf6ea79",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "43": {
+      "start": 0,
+      "end": 3905,
+      "sha256": "797b29ffa8843161730695caf30da5b8503329282342b486806778db2bf6ea79"
+    },
+    "43(1)": {
+      "start": 72,
+      "end": 1242,
+      "sha256": "d2c22a0e4a6a77ea8df62cd9b9940f2b9797e4370a54b3ea5958479055c1e072"
+    },
+    "43(2)": {
+      "start": 1243,
+      "end": 1632,
+      "sha256": "13b773b083bf46a7920c8b1961b7d73828c3976089dd5a245d5866ea1bf43028"
+    },
+    "43(3)": {
+      "start": 1633,
+      "end": 3234,
+      "sha256": "8f28c9d7fbc1e8e9a5ee03f713140cf99e8414e5e6caeeed9233bedf8944674b"
+    },
+    "43(3A)": {
+      "start": 3235,
+      "end": 3426,
+      "sha256": "04b2edac265594e98afd30602799882bb771a88f319efe33408cb7c5dca17aa1"
+    },
+    "43(4)": {
+      "start": 3427,
+      "end": 3905,
+      "sha256": "4ff8a63ba55445bc61bc99e90854f70e404d651e8474b4024ac113ad85c0e56b"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_43_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "possible794D",
+        "possible991FOrPart710",
+        "possibleChapter6C",
+        "possibleFraudProductLaw",
+        "unacceptableCircumstances",
+        "possible657F"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "possible794D"
+          },
+          {
+            "var": "possible991FOrPart710"
+          },
+          {
+            "var": "possibleChapter6C"
+          },
+          {
+            "var": "possibleFraudProductLaw"
+          },
+          {
+            "var": "unacceptableCircumstances"
+          },
+          {
+            "var": "possible657F"
+          }
+        ]
+      },
+      "review_note": "Each alternative represents the complete qualified consideration in the corresponding paragraph of subsection (1).",
+      "passage_ids": [
+        "43(1)"
+      ]
+    },
+    {
+      "id": "asic_43_director",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "scope",
+        "directorSecretarySeniorManager",
+        "aware",
+        "mayAffectDealing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "directorSecretarySeniorManager"
+          },
+          {
+            "var": "aware"
+          },
+          {
+            "var": "mayAffectDealing"
+          }
+        ]
+      },
+      "review_note": "The officer route concerns known information that may have affected or may affect a dealing in products issued by the body.",
+      "passage_ids": [
+        "43(2)"
+      ]
+    },
+    {
+      "id": "asic_43_person",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "scope",
+        "reasonableBelief",
+        "qualifiedMatter",
+        "informationHeld"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "reasonableBelief"
+          },
+          {
+            "var": "qualifiedMatter"
+          },
+          {
+            "var": "informationHeld"
+          }
+        ]
+      },
+      "review_note": "The person route requires reasonable grounds concerning a listed matter and information held about it.",
+      "passage_ids": [
+        "43(3)"
+      ]
+    },
+    {
+      "id": "asic_43_purpose",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "possible794D",
+        "determine794D",
+        "possibleContravention",
+        "investigateContravention",
+        "unacceptableOr657F",
+        "decideApplication"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "possible794D"
+              },
+              {
+                "var": "determine794D"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "possibleContravention"
+              },
+              {
+                "var": "investigateContravention"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "unacceptableOr657F"
+              },
+              {
+                "var": "decideApplication"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The subsection (4) purposes are tied to their corresponding subsection (1) grounds.",
+      "passage_ids": [
+        "43(4)"
+      ]
+    },
+    {
+      "id": "asic_43_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3A",
+      "boolean_inputs": [
+        "offence63_2",
+        "relatedTo2Or3"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence63_2"
+          },
+          {
+            "var": "relatedTo2Or3"
+          }
+        ]
+      },
+      "review_note": "The specified section 63(2) offences are strict liability.",
+      "passage_ids": [
+        "43(3A)"
+      ]
+    }
+  ]
+}

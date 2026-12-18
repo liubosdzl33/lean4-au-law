@@ -1,0 +1,179 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "44",
+  "provision_key": "v3:fa42a19784b602c97a2ff1afb653f7165613b3c25830e068a9fea6e1f867abb9",
+  "provision_sha256": "26211c41dc7ae635045b9f5feee918611b98eaeb1eb0acba297c7e277fb21a52",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "44": {
+      "start": 0,
+      "end": 1643,
+      "sha256": "26211c41dc7ae635045b9f5feee918611b98eaeb1eb0acba297c7e277fb21a52"
+    },
+    "44(1)": {
+      "start": 111,
+      "end": 370,
+      "sha256": "4b1231a2d6e41e553202e4fb320cd17e4e0ff78041383e334169d4d33aea274c"
+    },
+    "44(2)": {
+      "start": 371,
+      "end": 712,
+      "sha256": "54c5c798b0883c0d6edacfe8bfece25889461df68a45f06f981994dc96b5ba65"
+    },
+    "44(3)": {
+      "start": 713,
+      "end": 1285,
+      "sha256": "58e400cd43c157455088f595a766edd4322cdd8df0b4f8876afcde17f706816a"
+    },
+    "44(4)": {
+      "start": 1286,
+      "end": 1475,
+      "sha256": "2480aada4b077c4402f9839f477d57448ddd7677d48af930d3eff2ceaeeec020"
+    },
+    "44(5)": {
+      "start": 1476,
+      "end": 1643,
+      "sha256": "203367b04c13a5781291634a563e6100ba56deb7016d9ab2570085f96047e5c3"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_44_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "possibleTrusteeContravention",
+        "fraudOrDishonesty",
+        "relatesTrustProperty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "possibleTrusteeContravention"
+          },
+          {
+            "var": "fraudOrDishonesty"
+          },
+          {
+            "var": "relatesTrustProperty"
+          }
+        ]
+      },
+      "review_note": "ASIC must consider a possible trustee-company contravention involving fraud or dishonesty relating to trust property.",
+      "passage_ids": [
+        "44(1)"
+      ]
+    },
+    {
+      "id": "asic_44_director",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "scope",
+        "directorSecretarySeniorManager",
+        "aware",
+        "mayAffectTrustTransaction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "directorSecretarySeniorManager"
+          },
+          {
+            "var": "aware"
+          },
+          {
+            "var": "mayAffectTrustTransaction"
+          }
+        ]
+      },
+      "review_note": "The director, secretary or senior manager route concerns known information that may have affected a trust transaction.",
+      "passage_ids": [
+        "44(2)"
+      ]
+    },
+    {
+      "id": "asic_44_person",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "scope",
+        "reasonableBelief",
+        "qualifiedMatter",
+        "informationHeld"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "reasonableBelief"
+          },
+          {
+            "var": "qualifiedMatter"
+          },
+          {
+            "var": "informationHeld"
+          }
+        ]
+      },
+      "review_note": "The person route requires reasonable grounds about a listed matter and information held about it.",
+      "passage_ids": [
+        "44(3)"
+      ]
+    },
+    {
+      "id": "asic_44_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "offence63_2",
+        "relatedTo2Or3"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence63_2"
+          },
+          {
+            "var": "relatedTo2Or3"
+          }
+        ]
+      },
+      "review_note": "The specified section 63(2) offences are strict liability.",
+      "passage_ids": [
+        "44(4)"
+      ]
+    },
+    {
+      "id": "asic_44_purpose",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "scope",
+        "investigateContravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "investigateContravention"
+          }
+        ]
+      },
+      "review_note": "The powers in subsections (2) and (3) may be exercised only to investigate the possible subsection (1) contravention.",
+      "passage_ids": [
+        "44(5)"
+      ]
+    }
+  ]
+}

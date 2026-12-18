@@ -4913,7 +4913,7 @@
     },
     {
       "file": "vic_room_exemptions_comparisons.json",
-      "sha256": "bf87ed3c7b36425697416988f52a6f6cbe920138d9dfca9e909266d6e0414982",
+      "sha256": "fc46dcf505f6306e17d6630c6db2de96f50676bbb9f2fc1e468713a6e39f66a4",
       "counted_rows": 3,
       "assignments": 28,
       "disagreements": 2,

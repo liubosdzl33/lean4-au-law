@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T06:07:15.704110+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "15",
+  "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+  "locator": "Part III — Access to documents / section 15 Requests for access",
+  "extractor_version": 5,
+  "provision_sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7",
+  "focus": "6",
+  "focus_span": {
+    "start": 2943,
+    "end": 3383,
+    "sha256": "34f508faf94365845045494086a2111feac657466d8e8c1ee9305b4948946055"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does a written determination extend the decision period by 30 days for consultation under subsection 15(6)?",
+  "usage": {
+    "elapsed_ms": 1665.74,
+    "prompt_sha256": "ef668d908ae2d1a91f304039c154fc218c8789034041e6b25449b843d7526379",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 401,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 147,
+    "load_duration_ns": 132287259
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1665.74,
+        "prompt_sha256": "ef668d908ae2d1a91f304039c154fc218c8789034041e6b25449b843d7526379",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 401,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 147,
+        "load_duration_ns": 132287259
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "extends_period_by_30_days",
+    "meaning": "true means the 30-day extension is applied",
+    "inputs": [
+      "determination_written",
+      "requirements_met"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "determination_written",
+          "value": true
+        },
+        {
+          "input": "requirements_met",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "determination_written",
+          "value": true
+        },
+        {
+          "input": "requirements_met",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "the specific requirements of section 26A, 27 or 27A are not modeled",
+      "the 'as soon as practicable' notification is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "determination_written"
+          },
+          {
+            "var": "requirements_met"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "determination_written"
+          },
+          {
+            "var": "requirements_met"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2943,
+    "end": 3209,
+    "sha256": "c4b72df8d12f070c0afada20e6822ce3f9dbe32ae0057dd3b07d8fa67b8aa362"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

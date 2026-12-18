@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "foi-transfer-schedule-two-retry",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "focus": "3",
+      "task": "For subsection 16(3), propose the transfer duty when both the listed origin and closer exempt-function connection hold."
+    }
+  ]
+}

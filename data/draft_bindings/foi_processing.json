@@ -1,0 +1,228 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/foi_processing/foi-consult-extension.json",
+      "reviewed_rule": "foi_consult_extension_trigger",
+      "variables": [
+        "written",
+        "appropriate"
+      ],
+      "candidate_bindings": {
+        "determination_written": {
+          "var": "written"
+        },
+        "requirements_met": {
+          "var": "appropriate"
+        }
+      },
+      "reviewed_bindings": {
+        "writtenDetermination": {
+          "var": "written"
+        },
+        "consultationRequirementMakesAppropriate": {
+          "var": "appropriate"
+        }
+      },
+      "assumptions": "Requirements met means the listed consultation requirements make an extension appropriate."
+    },
+    {
+      "candidate": "reports/candidates/foi_processing/foi-foreign-consult.json",
+      "reviewed_rule": "foi_foreign_consult_extension_trigger",
+      "variables": [
+        "consult",
+        "exemption"
+      ],
+      "candidate_bindings": {
+        "consult_foreign_entity": {
+          "var": "consult"
+        },
+        "determine_exemption": {
+          "var": "exemption"
+        }
+      },
+      "reviewed_bindings": {
+        "writtenDetermination": true,
+        "appropriateToConsultListedEntity": {
+          "var": "consult"
+        },
+        "determineSpecifiedExemption": {
+          "var": "exemption"
+        }
+      },
+      "assumptions": "Assume a written determination and interpret consultation and exemption as the precise subsection 15(7) purposes."
+    },
+    {
+      "candidate": "reports/candidates/foi_processing/foi-foreign-extension.json",
+      "reviewed_rule": "foi_extension_notice_required",
+      "variables": [
+        "applies"
+      ],
+      "candidate_bindings": {
+        "subsection_applies": {
+          "var": "applies"
+        }
+      },
+      "reviewed_bindings": {
+        "subsectionSixApplies": false,
+        "subsectionEightApplies": {
+          "var": "applies"
+        }
+      },
+      "assumptions": "Only the subsection 15(8) route is considered. The comparison concerns the notice duty trigger."
+    },
+    {
+      "candidate": "reports/candidates/foi_processing/foi-transfer-permission.json",
+      "reviewed_rule": "foi_transfer_permission",
+      "variables": [
+        "notHeld",
+        "connected",
+        "agreement"
+      ],
+      "candidate_bindings": {
+        "document_not_in_possession": {
+          "var": "notHeld"
+        },
+        "subject_matter_more_closely_connected": {
+          "var": "connected"
+        }
+      },
+      "reviewed_bindings": {
+        "requestForDocument": true,
+        "notPossessedKnownOther": {
+          "var": "notHeld"
+        },
+        "moreCloselyConnected": {
+          "var": "connected"
+        },
+        "otherAgencyAgrees": {
+          "var": "agreement"
+        }
+      },
+      "assumptions": "Assume a request for a document and that not held includes knowledge of possession by another agency. The draft omits agreement."
+    },
+    {
+      "candidate": "reports/candidates/foi_processing/foi-transfer-schedule-one.json",
+      "reviewed_rule": "foi_transfer_schedule_one",
+      "variables": [
+        "listed",
+        "connected"
+      ],
+      "candidate_bindings": {
+        "schedule_2_status": {
+          "var": "listed"
+        },
+        "functional_connection": {
+          "var": "connected"
+        }
+      },
+      "reviewed_bindings": {
+        "requestForDocument": true,
+        "originatedOrReceivedFromListedPerson": {
+          "var": "listed"
+        },
+        "closerToListedFunctions": {
+          "var": "connected"
+        }
+      },
+      "assumptions": "Assume Schedule 2 status includes the document origin or receipt requirement and connection means closer connection to the listed functions."
+    },
+    {
+      "candidate": "reports/candidates/foi_processing_retry/foi-transfer-schedule-two-retry.json",
+      "reviewed_rule": "foi_transfer_schedule_two",
+      "variables": [
+        "listed",
+        "connected"
+      ],
+      "candidate_bindings": {
+        "listed_agency_origin": {
+          "var": "listed"
+        },
+        "closer_exempt_function": {
+          "var": "connected"
+        }
+      },
+      "reviewed_bindings": {
+        "requestForDocument": true,
+        "originatedOrReceivedFromListedAgency": {
+          "var": "listed"
+        },
+        "closerToExemptFunctions": {
+          "var": "connected"
+        }
+      },
+      "assumptions": "Assume a request for a document and that listed origin includes receipt and the specified corporate category."
+    },
+    {
+      "candidate": "reports/candidates/foi_processing/foi-separate-documents.json",
+      "reviewed_rule": "foi_separate_document_requests",
+      "variables": [
+        "multiple",
+        "route"
+      ],
+      "candidate_bindings": {
+        "request_for_multiple_documents": {
+          "var": "multiple"
+        },
+        "document_subject_to_subsection_1_2_or_3": {
+          "var": "route"
+        }
+      },
+      "reviewed_bindings": {
+        "multipleDocuments": {
+          "var": "multiple"
+        },
+        "anyTransferRouteApplies": {
+          "var": "route"
+        }
+      },
+      "assumptions": "The route input means at least one document falls within subsection 16(1), (2) or (3)."
+    },
+    {
+      "candidate": "reports/candidates/foi_processing/foi-transfer-notify.json",
+      "reviewed_rule": "foi_transfer_inform_requester",
+      "variables": [
+        "transferred",
+        "needed"
+      ],
+      "candidate_bindings": {
+        "request_transferred": {
+          "var": "transferred"
+        },
+        "document_needed": {
+          "var": "needed"
+        }
+      },
+      "reviewed_bindings": {
+        "transferredInAccordance": {
+          "var": "transferred"
+        }
+      },
+      "assumptions": "Assume transfer means a transfer in accordance with section 16. Need for a document affects sending, not notification."
+    },
+    {
+      "candidate": "reports/candidates/foi_processing/foi-transfer-document.json",
+      "reviewed_rule": "foi_transfer_send_document",
+      "variables": [
+        "transferred",
+        "needed"
+      ],
+      "candidate_bindings": {
+        "request_transferred": {
+          "var": "transferred"
+        },
+        "necessary_to_deal_with_request": {
+          "var": "needed"
+        }
+      },
+      "reviewed_bindings": {
+        "transferredInAccordance": {
+          "var": "transferred"
+        },
+        "documentNeededByRecipient": {
+          "var": "needed"
+        }
+      },
+      "assumptions": "Assume lawful transfer and that needed means necessary to enable the receiving agency to deal with the request."
+    }
+  ]
+}

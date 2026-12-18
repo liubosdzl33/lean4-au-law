@@ -1,0 +1,190 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "15",
+  "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+  "provision_sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "15": {
+      "start": 0,
+      "end": 4114,
+      "sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_receipt_notice_max_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 14,
+      "unit": "days",
+      "review_note": "Paragraph 15(5)(a) sets a maximum of 14 days after the day of receipt for reasonable steps to enable notification. As soon as practicable also applies.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "foi_decision_notice_base_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 30,
+      "unit": "days",
+      "review_note": "Paragraph 15(5)(b) sets a base period of 30 days after the day of receipt, subject to extensions. The duty is to take reasonable steps to enable notification.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "foi_consultation_extension_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 30,
+      "unit": "days",
+      "review_note": "Subsection 15(6)(a) extends the paragraph (5)(b) period by a further 30 days when the written determination is made.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "foi_foreign_extension_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 30,
+      "unit": "days",
+      "review_note": "Subsection 15(8)(a) extends the paragraph (5)(b) period by 30 days when subsection (7) applies.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "foi_notification_steps_compliant",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "requestReceived",
+        "reasonableSteps",
+        "asSoonPracticable",
+        "withinApplicableLimit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestReceived"
+          },
+          {
+            "var": "reasonableSteps"
+          },
+          {
+            "var": "asSoonPracticable"
+          },
+          {
+            "var": "withinApplicableLimit"
+          }
+        ]
+      },
+      "review_note": "Paragraph 15(5)(a) and (b) require reasonable steps as soon as practicable within the applicable limit. Receipt and decision notification use different limits.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "foi_guidelines_consideration_trigger",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "makingDecision",
+        "guidelinesIssued"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "makingDecision"
+          },
+          {
+            "var": "guidelinesIssued"
+          }
+        ]
+      },
+      "review_note": "Subsection 15(5A) requires regard to Commissioner guidelines issued for section 93A when making a decision.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "foi_consult_extension_trigger",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "writtenDetermination",
+        "consultationRequirementMakesAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenDetermination"
+          },
+          {
+            "var": "consultationRequirementMakesAppropriate"
+          }
+        ]
+      },
+      "review_note": "Subsection 15(6) requires a written determination of appropriateness for the requirements of section 26A, 27 or 27A.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "foi_foreign_consult_extension_trigger",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "writtenDetermination",
+        "appropriateToConsultListedEntity",
+        "determineSpecifiedExemption"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenDetermination"
+          },
+          {
+            "var": "appropriateToConsultListedEntity"
+          },
+          {
+            "var": "determineSpecifiedExemption"
+          }
+        ]
+      },
+      "review_note": "Subsection 15(7) requires a written determination for consultation with a foreign government, its authority or an international organisation and determination of the specified section 33 exemption.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "foi_extension_notice_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "subsectionSixApplies",
+        "subsectionEightApplies"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "subsectionSixApplies"
+          },
+          {
+            "var": "subsectionEightApplies"
+          }
+        ]
+      },
+      "review_note": "Subsections 15(6)(b) and (8)(b) require informing the applicant as soon as practicable when the respective extension applies.",
+      "passage_ids": [
+        "15"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T06:08:05.479111+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "16",
+  "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+  "locator": "Part III — Access to documents / section 16 Transfer of requests",
+  "extractor_version": 5,
+  "provision_sha256": "2d9a44044c2ae1a0ac412958ed4c4f33f3521ccce2da695b4eade19628da1960",
+  "focus": "3A",
+  "focus_span": {
+    "start": 1913,
+    "end": 2246,
+    "sha256": "a68aebb59548c763269dc26da0bfa236cba61a8b304e83461d671791a0846a50"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does section 16 apply separately to each document under subsection 16(3A)?",
+  "usage": {
+    "elapsed_ms": 2520.62,
+    "prompt_sha256": "db3d53f0e83a7b5d4111693cec5880ff70d0f47249c88b353c83a1168690345b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 373,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 185,
+    "load_duration_ns": 133998476
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2520.62,
+        "prompt_sha256": "db3d53f0e83a7b5d4111693cec5880ff70d0f47249c88b353c83a1168690345b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 373,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 185,
+        "load_duration_ns": 133998476
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "section_16_applies_separately",
+    "meaning": "true means section 16 applies to each document as if separate requests had been made",
+    "inputs": [
+      "request_for_multiple_documents",
+      "document_subject_to_subsection_1_2_or_3"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "request_for_multiple_documents",
+          "value": true
+        },
+        {
+          "input": "document_subject_to_subsection_1_2_or_3",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3",
+    "limitations": [
+      "does not model the specific subsections (1), (2), or (3) that may apply",
+      "does not model the agency's response process",
+      "does not model the legal consequences of the application"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "request_for_multiple_documents"
+      },
+      {
+        "var": "document_subject_to_subsection_1_2_or_3"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1925,
+    "end": 2095,
+    "sha256": "81eca506be20236e2c932b319129644dfc49b50ad06845908954cc24fd406b1f"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

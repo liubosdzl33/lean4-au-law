@@ -193381,6 +193381,468 @@
       "excerpt_sha256": "0d4e6e11a022480624643870d0810cd608e0c835f7524ef1696ea64fb749099a",
       "reviewed_on": "2026-12-18",
       "locator": "Part III — Access to documents / section 17 Requests involving use of computers etc."
+    },
+    {
+      "id": "foi_receipt_notice_max_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Paragraph 15(5)(a) sets a maximum of 14 days after the day of receipt for reasonable steps to enable notification. As soon as practicable also applies.",
+      "unit": "days",
+      "value": 14,
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "15",
+      "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+      "extractor_version": 5,
+      "excerpt_sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 15 Requests for access"
+    },
+    {
+      "id": "foi_decision_notice_base_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Paragraph 15(5)(b) sets a base period of 30 days after the day of receipt, subject to extensions. The duty is to take reasonable steps to enable notification.",
+      "unit": "days",
+      "value": 30,
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "15",
+      "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+      "extractor_version": 5,
+      "excerpt_sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 15 Requests for access"
+    },
+    {
+      "id": "foi_consultation_extension_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Subsection 15(6)(a) extends the paragraph (5)(b) period by a further 30 days when the written determination is made.",
+      "unit": "days",
+      "value": 30,
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "15",
+      "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+      "extractor_version": 5,
+      "excerpt_sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 15 Requests for access"
+    },
+    {
+      "id": "foi_foreign_extension_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Subsection 15(8)(a) extends the paragraph (5)(b) period by 30 days when subsection (7) applies.",
+      "unit": "days",
+      "value": 30,
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "15",
+      "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+      "extractor_version": 5,
+      "excerpt_sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 15 Requests for access"
+    },
+    {
+      "id": "foi_notification_steps_compliant",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 15(5)(a) and (b) require reasonable steps as soon as practicable within the applicable limit. Receipt and decision notification use different limits.",
+      "boolean_inputs": [
+        "requestReceived",
+        "reasonableSteps",
+        "asSoonPracticable",
+        "withinApplicableLimit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestReceived"
+          },
+          {
+            "var": "reasonableSteps"
+          },
+          {
+            "var": "asSoonPracticable"
+          },
+          {
+            "var": "withinApplicableLimit"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "15",
+      "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+      "extractor_version": 5,
+      "excerpt_sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 15 Requests for access"
+    },
+    {
+      "id": "foi_guidelines_consideration_trigger",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 15(5A) requires regard to Commissioner guidelines issued for section 93A when making a decision.",
+      "boolean_inputs": [
+        "makingDecision",
+        "guidelinesIssued"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "makingDecision"
+          },
+          {
+            "var": "guidelinesIssued"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "15",
+      "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+      "extractor_version": 5,
+      "excerpt_sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 15 Requests for access"
+    },
+    {
+      "id": "foi_consult_extension_trigger",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 15(6) requires a written determination of appropriateness for the requirements of section 26A, 27 or 27A.",
+      "boolean_inputs": [
+        "writtenDetermination",
+        "consultationRequirementMakesAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenDetermination"
+          },
+          {
+            "var": "consultationRequirementMakesAppropriate"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "15",
+      "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+      "extractor_version": 5,
+      "excerpt_sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 15 Requests for access"
+    },
+    {
+      "id": "foi_foreign_consult_extension_trigger",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 15(7) requires a written determination for consultation with a foreign government, its authority or an international organisation and determination of the specified section 33 exemption.",
+      "boolean_inputs": [
+        "writtenDetermination",
+        "appropriateToConsultListedEntity",
+        "determineSpecifiedExemption"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenDetermination"
+          },
+          {
+            "var": "appropriateToConsultListedEntity"
+          },
+          {
+            "var": "determineSpecifiedExemption"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "15",
+      "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+      "extractor_version": 5,
+      "excerpt_sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 15 Requests for access"
+    },
+    {
+      "id": "foi_extension_notice_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 15(6)(b) and (8)(b) require informing the applicant as soon as practicable when the respective extension applies.",
+      "boolean_inputs": [
+        "subsectionSixApplies",
+        "subsectionEightApplies"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "subsectionSixApplies"
+          },
+          {
+            "var": "subsectionEightApplies"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "15",
+      "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+      "extractor_version": 5,
+      "excerpt_sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 15 Requests for access"
+    },
+    {
+      "id": "foi_transfer_permission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 16(1) permits transfer with the other agency agreement where it possesses the document to the first agency’s knowledge or the subject matter is more closely connected to its functions. Other mandatory routes are separate.",
+      "boolean_inputs": [
+        "requestForDocument",
+        "notPossessedKnownOther",
+        "moreCloselyConnected",
+        "otherAgencyAgrees"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestForDocument"
+          },
+          {
+            "or": [
+              {
+                "var": "notPossessedKnownOther"
+              },
+              {
+                "var": "moreCloselyConnected"
+              }
+            ]
+          },
+          {
+            "var": "otherAgencyAgrees"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "16",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "2d9a44044c2ae1a0ac412958ed4c4f33f3521ccce2da695b4eade19628da1960",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 16 Transfer of requests"
+    },
+    {
+      "id": "foi_transfer_schedule_one",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 16(2) requires transfer for a document originating with or received from a Part I Schedule 2 body or person and more closely connected with their functions. Destination follows paragraphs (c) and (d).",
+      "boolean_inputs": [
+        "requestForDocument",
+        "originatedOrReceivedFromListedPerson",
+        "closerToListedFunctions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestForDocument"
+          },
+          {
+            "var": "originatedOrReceivedFromListedPerson"
+          },
+          {
+            "var": "closerToListedFunctions"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "16",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "2d9a44044c2ae1a0ac412958ed4c4f33f3521ccce2da695b4eade19628da1960",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 16 Transfer of requests"
+    },
+    {
+      "id": "foi_transfer_schedule_two",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 16(3) requires transfer to the other agency for the specified Schedule 2 or corporate category and closer connection with its exempt-document functions.",
+      "boolean_inputs": [
+        "requestForDocument",
+        "originatedOrReceivedFromListedAgency",
+        "closerToExemptFunctions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestForDocument"
+          },
+          {
+            "var": "originatedOrReceivedFromListedAgency"
+          },
+          {
+            "var": "closerToExemptFunctions"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "16",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "2d9a44044c2ae1a0ac412958ed4c4f33f3521ccce2da695b4eade19628da1960",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 16 Transfer of requests"
+    },
+    {
+      "id": "foi_separate_document_requests",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 16(3A) applies section 16 separately to each document when a request covers more than one and any is within subsection (1), (2) or (3).",
+      "boolean_inputs": [
+        "multipleDocuments",
+        "anyTransferRouteApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multipleDocuments"
+          },
+          {
+            "var": "anyTransferRouteApplies"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "16",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "2d9a44044c2ae1a0ac412958ed4c4f33f3521ccce2da695b4eade19628da1960",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 16 Transfer of requests"
+    },
+    {
+      "id": "foi_transfer_inform_requester",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 16(4) requires the transferring agency to inform the requester of a transfer made in accordance with the section.",
+      "boolean_inputs": [
+        "transferredInAccordance"
+      ],
+      "formula": {
+        "var": "transferredInAccordance"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "16",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "2d9a44044c2ae1a0ac412958ed4c4f33f3521ccce2da695b4eade19628da1960",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 16 Transfer of requests"
+    },
+    {
+      "id": "foi_transfer_send_document",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 16(4) requires sending the document when necessary to enable the other agency to deal with the request.",
+      "boolean_inputs": [
+        "transferredInAccordance",
+        "documentNeededByRecipient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferredInAccordance"
+          },
+          {
+            "var": "documentNeededByRecipient"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "16",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "2d9a44044c2ae1a0ac412958ed4c4f33f3521ccce2da695b4eade19628da1960",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 16 Transfer of requests"
+    },
+    {
+      "id": "foi_transfer_original_receipt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 16(5) treats the request as made to the receiving agency for the transferred document and received at the time first received by an agency.",
+      "boolean_inputs": [
+        "transferredInAccordance"
+      ],
+      "formula": {
+        "var": "transferredInAccordance"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "16",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "2d9a44044c2ae1a0ac412958ed4c4f33f3521ccce2da695b4eade19628da1960",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 16 Transfer of requests"
+    },
+    {
+      "id": "foi_transfer_actor_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 16(6) includes a Minister in agency for this section.",
+      "boolean_inputs": [
+        "agency",
+        "minister"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "agency"
+          },
+          {
+            "var": "minister"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "16",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "2d9a44044c2ae1a0ac412958ed4c4f33f3521ccce2da695b4eade19628da1960",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 16 Transfer of requests"
+    },
+    {
+      "id": "foi_transfer_department_destination",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 16(2)(c) identifies the Department corresponding to the Department of State administered by the Minister administering the enactment establishing, continuing or appointing the body or person. Destination classification is supplied.",
+      "boolean_inputs": [
+        "sectionTwoApplies",
+        "departmentMatchesAdministeringMinister"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionTwoApplies"
+          },
+          {
+            "var": "departmentMatchesAdministeringMinister"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "16",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "2d9a44044c2ae1a0ac412958ed4c4f33f3521ccce2da695b4eade19628da1960",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 16 Transfer of requests"
+    },
+    {
+      "id": "foi_transfer_defence_destination",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 16(2)(d) identifies the Department of Defence for documents originating with or received from the specified part of that Department. Classification is supplied.",
+      "boolean_inputs": [
+        "sectionTwoApplies",
+        "specifiedDefenceOrigin"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionTwoApplies"
+          },
+          {
+            "var": "specifiedDefenceOrigin"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "16",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "extractor_version": 5,
+      "excerpt_sha256": "2d9a44044c2ae1a0ac412958ed4c4f33f3521ccce2da695b4eade19628da1960",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part III — Access to documents / section 16 Transfer of requests"
     }
   ]
 }

@@ -49021,6 +49021,17 @@
               "sha256": "0d4e6e11a022480624643870d0810cd608e0c835f7524ef1696ea64fb749099a"
             }
           }
+        },
+        "16": {
+          "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+          "text_sha256": "2d9a44044c2ae1a0ac412958ed4c4f33f3521ccce2da695b4eade19628da1960",
+          "passages": {
+            "16": {
+              "start": 0,
+              "end": 2895,
+              "sha256": "2d9a44044c2ae1a0ac412958ed4c4f33f3521ccce2da695b4eade19628da1960"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -49071,6 +49082,63 @@
         ],
         "foi_written_document_treatment": [
           "17"
+        ],
+        "foi_receipt_notice_max_days": [
+          "15"
+        ],
+        "foi_decision_notice_base_days": [
+          "15"
+        ],
+        "foi_consultation_extension_days": [
+          "15"
+        ],
+        "foi_foreign_extension_days": [
+          "15"
+        ],
+        "foi_notification_steps_compliant": [
+          "15"
+        ],
+        "foi_guidelines_consideration_trigger": [
+          "15"
+        ],
+        "foi_consult_extension_trigger": [
+          "15"
+        ],
+        "foi_foreign_consult_extension_trigger": [
+          "15"
+        ],
+        "foi_extension_notice_required": [
+          "15"
+        ],
+        "foi_transfer_permission": [
+          "16"
+        ],
+        "foi_transfer_schedule_one": [
+          "16"
+        ],
+        "foi_transfer_schedule_two": [
+          "16"
+        ],
+        "foi_separate_document_requests": [
+          "16"
+        ],
+        "foi_transfer_inform_requester": [
+          "16"
+        ],
+        "foi_transfer_send_document": [
+          "16"
+        ],
+        "foi_transfer_original_receipt": [
+          "16"
+        ],
+        "foi_transfer_actor_scope": [
+          "16"
+        ],
+        "foi_transfer_department_destination": [
+          "16"
+        ],
+        "foi_transfer_defence_destination": [
+          "16"
         ]
       }
     }

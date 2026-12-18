@@ -43132,6 +43132,141 @@
       },
       "expect": "disjoint",
       "interpretation": "Section 15AA requires timely written notice to the Commissioner as well as written agreement and the duration limit."
+    },
+    {
+      "id": "foi-transfer-send-without-notice",
+      "variables": [
+        "transferred",
+        "needed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_transfer_send_document",
+          "inputs": {
+            "transferredInAccordance": {
+              "var": "transferred"
+            },
+            "documentNeededByRecipient": {
+              "var": "needed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "foi_transfer_inform_requester",
+            "inputs": {
+              "transferredInAccordance": {
+                "var": "transferred"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A document sent under subsection 16(4) presupposes a transfer that also requires notification."
+    },
+    {
+      "id": "foi-transfer-permission-without-agreement",
+      "variables": [
+        "request",
+        "held",
+        "connected",
+        "agreement"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_transfer_permission",
+          "inputs": {
+            "requestForDocument": {
+              "var": "request"
+            },
+            "notPossessedKnownOther": {
+              "var": "held"
+            },
+            "moreCloselyConnected": {
+              "var": "connected"
+            },
+            "otherAgencyAgrees": {
+              "var": "agreement"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "agreement"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The discretionary subsection 16(1) route requires agreement from the other agency."
+    },
+    {
+      "id": "foi-extension-notice-without-trigger",
+      "variables": [
+        "six",
+        "eight"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_extension_notice_required",
+          "inputs": {
+            "subsectionSixApplies": {
+              "var": "six"
+            },
+            "subsectionEightApplies": {
+              "var": "eight"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "or": [
+            {
+              "var": "six"
+            },
+            {
+              "var": "eight"
+            }
+          ]
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The notice trigger modeled here requires either subsection 15(6) or 15(8)."
+    },
+    {
+      "id": "foi-mandatory-transfer-without-discretionary-agreement",
+      "variables": [
+        "request",
+        "listed",
+        "connected",
+        "agreement"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_transfer_schedule_two",
+          "inputs": {
+            "requestForDocument": {
+              "var": "request"
+            },
+            "originatedOrReceivedFromListedAgency": {
+              "var": "listed"
+            },
+            "closerToExemptFunctions": {
+              "var": "connected"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "agreement"
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The mandatory subsection 16(3) route does not state the agreement condition of subsection 16(1). The routes have distinct legal effects."
     }
   ]
 }

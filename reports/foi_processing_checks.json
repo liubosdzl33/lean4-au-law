@@ -1,0 +1,42 @@
+{
+  "specs": {
+    "15": "46ef63a8d00ecb17878199332db9adebdc4ad1199f952264e623ebf0754871d1",
+    "16": "bb6be689650bf1b426233b1b89adf89054a372b6f39ce00b4c359e2a6f688d60"
+  },
+  "drafts": {
+    "reports/candidates/foi_processing/foi-acknowledge.json": "af473452da17ee649d344dd2b53b0da4c7d80b2f3b67342a401b01aa5cdf6730",
+    "reports/candidates/foi_processing/foi-consult-extension.json": "cb56ff76e0debfced8d3403aaecb6807e946518106352f6c3a67215966c519a9",
+    "reports/candidates/foi_processing/foi-decision.json": "2bd25e8504f9daa07066115cd79e0e2e627f42b040a32108ec6dce27650ccaf5",
+    "reports/candidates/foi_processing/foi-foreign-consult.json": "e8e2836602c10966d408fcc3f98e7b2015b9c49cf6be4e977a04390a73602f78",
+    "reports/candidates/foi_processing/foi-foreign-extension.json": "7332919e3984ef087a26964f2a2852486e8c1da79a67ab8b25f5b2ab61006031",
+    "reports/candidates/foi_processing/foi-separate-documents.json": "5244c87453ac65fe9728ef26428412ebda50392ee4f325a08c4c54e31f24ea24",
+    "reports/candidates/foi_processing/foi-transfer-document.json": "51d2ac43598cef329564ddff1738de380491ca6460dd370cdff7d072c2ca07ea",
+    "reports/candidates/foi_processing/foi-transfer-notify.json": "2ec566ebb00b306257c6ebe648e539f4a9a3b8191e450f8797c262438f1bec2b",
+    "reports/candidates/foi_processing/foi-transfer-permission.json": "25080a1ba2278d5fb212a0db26a1c88f7f30baaf9c0b764c4a07a7c8ddcf4437",
+    "reports/candidates/foi_processing/foi-transfer-received.json": "b5f2cc9e94927928c6bb02d96828864093fe5c2fef030f25716f4180e0d7447d",
+    "reports/candidates/foi_processing/foi-transfer-schedule-one.json": "3df9df44ab9ef670753c1e97234d666342a02e34d65675cec38e95f2cf7ddffc",
+    "reports/candidates/foi_processing_retry/foi-transfer-schedule-two-retry.json": "1743e3131dcb213490e903812e5aa7e8644466dcbf785186c577d43fc8ac74c2"
+  },
+  "usage_sha256": "ced439be42f38aa9cb121fe2a70e6b8f61238714c9e6a3f6d28ff5df89ff1e09",
+  "model_sha256": "67bd4c86d25435160bf127d768f6d106e8facd4d3aee314d3f0ed999901465e6",
+  "generated_sha256": "416d1a6892fd3d2f158bae16f195e2b2f73279beb5143849794c42805e7776fb",
+  "reference_cases": {
+    "foi_notification_steps_compliant": 16,
+    "foi_guidelines_consideration_trigger": 4,
+    "foi_consult_extension_trigger": 4,
+    "foi_foreign_consult_extension_trigger": 8,
+    "foi_extension_notice_required": 4,
+    "foi_transfer_permission": 16,
+    "foi_transfer_schedule_one": 8,
+    "foi_transfer_schedule_two": 8,
+    "foi_separate_document_requests": 4,
+    "foi_transfer_inform_requester": 2,
+    "foi_transfer_send_document": 4,
+    "foi_transfer_original_receipt": 2,
+    "foi_transfer_actor_scope": 4,
+    "foi_transfer_department_destination": 4,
+    "foi_transfer_defence_destination": 4
+  },
+  "constant_cases": 4,
+  "limits": "Selected gates and statutory day counts. Calendar computation and legal classifications remain external."
+}

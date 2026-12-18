@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-12-18T06:09:37.873862+00:00",
+  "jobs_sha256": "bc8024f798745b1f56cdc29d52efd02d996bb0d3e59f82ead5f4d22872defbda",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "foi-transfer-schedule-two-retry",
+      "status": "reused_checked_draft",
+      "candidate_sha256": "1743e3131dcb213490e903812e5aa7e8644466dcbf785186c577d43fc8ac74c2"
+    }
+  ]
+}

@@ -389,6 +389,8 @@ jobs:
           python3 tools/check_acts_administration.py --check --verify-lean
           python3 tools/check_foi_access.py --check --verify-lean
           python3 tools/check_foi_timing.py --check --verify-lean
+          python3 tools/check_foi_processing.py --check --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/foi_processing.json --output reports/foi_processing_comparisons.json --check
           python3 tools/link_existing_reviewed_rules.py --spec data/source_link_migrations/tax_loss_36_10.json --check-metadata
       - name: Check configured rule interactions
         run: python3 tools/check_rule_conflicts.py --check

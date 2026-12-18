@@ -1,0 +1,88 @@
+{
+  "jobs": [
+    {
+      "name": "foi-acknowledge",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+      "focus": "5",
+      "task": "When must the agency or Minister take reasonable steps to notify receipt under paragraph 15(5)(a)? Treat practicability and elapsed days as external."
+    },
+    {
+      "name": "foi-decision",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+      "focus": "5",
+      "task": "When must reasonable steps to notify a decision be taken within the paragraph 15(5)(b) period? Distinguish the duty from the deadline."
+    },
+    {
+      "name": "foi-consult-extension",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+      "focus": "6",
+      "task": "When does a written determination extend the decision period by 30 days for consultation under subsection 15(6)?"
+    },
+    {
+      "name": "foi-foreign-consult",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+      "focus": "7",
+      "task": "When does subsection 15(8) apply under subsection 15(7)? Include both foreign consultation and exemption determination purposes."
+    },
+    {
+      "name": "foi-foreign-extension",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+      "focus": "8",
+      "task": "When is the period extended and notification required under subsection 15(8)?"
+    },
+    {
+      "name": "foi-transfer-permission",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "focus": "1",
+      "task": "When may an agency transfer a request with the other agency agreement under subsection 16(1)?"
+    },
+    {
+      "name": "foi-transfer-schedule-one",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "focus": "2",
+      "task": "When must a request be transferred under subsection 16(2)? Treat Schedule 2 status and functional connection as inputs."
+    },
+    {
+      "name": "foi-transfer-schedule-two",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "focus": "3",
+      "task": "When must an agency transfer a request under subsection 16(3)? Treat the listed agency classification as external."
+    },
+    {
+      "name": "foi-separate-documents",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "focus": "3A",
+      "task": "When does section 16 apply separately to each document under subsection 16(3A)?"
+    },
+    {
+      "name": "foi-transfer-notify",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "focus": "4",
+      "task": "When must the transferring agency inform the requester under subsection 16(4)?"
+    },
+    {
+      "name": "foi-transfer-document",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "focus": "4",
+      "task": "When must the transferring agency send the document to the other agency under subsection 16(4)?"
+    },
+    {
+      "name": "foi-transfer-received",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "focus": "5",
+      "task": "When does subsection 16(5) deem the request received by the receiving agency at its original receipt time?"
+    }
+  ]
+}

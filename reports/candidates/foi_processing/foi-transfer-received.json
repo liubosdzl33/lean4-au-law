@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T06:08:25.004870+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "16",
+  "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+  "locator": "Part III — Access to documents / section 16 Transfer of requests",
+  "extractor_version": 5,
+  "provision_sha256": "2d9a44044c2ae1a0ac412958ed4c4f33f3521ccce2da695b4eade19628da1960",
+  "focus": "5",
+  "focus_span": {
+    "start": 2547,
+    "end": 2847,
+    "sha256": "e51892834c376e0fad987969051e5ccc7ff62a816565d4b7909c37f9c3a5e5a2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection 16(5) deem the request received by the receiving agency at its original receipt time?",
+  "usage": {
+    "elapsed_ms": 1401.79,
+    "prompt_sha256": "6f0a659d486d7becc44d04306f29b17189b22d43326bc8c061251f70daf9fe74",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 361,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 123,
+    "load_duration_ns": 127780942
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1401.79,
+        "prompt_sha256": "6f0a659d486d7becc44d04306f29b17189b22d43326bc8c061251f70daf9fe74",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 361,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 123,
+        "load_duration_ns": 127780942
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "request_received_at_original_receipt_time",
+    "meaning": "true means the request is received by the agency at the time it was first received by an agency",
+    "inputs": [
+      "time_of_first_receipt_by_agency",
+      "agency_receives_request"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "time_of_first_receipt_by_agency",
+          "value": true
+        },
+        {
+          "input": "agency_receives_request",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "the original receipt time is not modeled",
+      "the transfer mechanism is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "time_of_first_receipt_by_agency"
+      },
+      {
+        "var": "agency_receives_request"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2763,
+    "end": 2846,
+    "sha256": "1152c51ee2eabbce5ed5bdd8e37fc4d41d63f361976eebed8f7ee96a4579a315"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

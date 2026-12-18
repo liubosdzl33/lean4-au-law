@@ -11,7 +11,7 @@ Australian legislation.
 
 
 The [configured interaction audit](rule_conflict_checks.json) passes all
-1,062 checks. Of these, 164 have expected overlapping routes or effects.
+1,066 checks. Of these, 165 have expected overlapping routes or effects.
 Overlap may indicate a statutory override or distinct effects. It does not
 establish a contradiction. This audit does not cover every Australian law.
 
@@ -20,6 +20,11 @@ establish a contradiction. This audit does not cover every Australian law.
 The [FOI timing model](../docs/FOI_TIMING.md) adds three disjointness checks
 for retrospective cure and later refusal, the document-production resource
 exception, and agreed extensions without notice.
+
+The [processing and transfer model](../docs/FOI_PROCESSING.md) adds checks
+for transfer notification, agreement and extension notice. A mandatory
+subsection 16(3) transfer can coincide with absence of agreement for the
+separate discretionary route. This is an expected overlap.
 
 The [FOI model](../docs/FOI_ACCESS.md) separates mandatory access from the
 exemption route across the supplied classifications. A conditional route can

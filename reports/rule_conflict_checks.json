@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "6baffd452d359f07d7b59d80c3a3581cfcdabdc63a4b3359d5e6cbce238f7346",
+  "scenarios_sha256": "ff9490480ea4271bd4d614edb285aea2dacee42cd720d4decc2759e4adb66a61",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -25777,6 +25777,95 @@
           "source_key": "freedom-of-information-act-1982",
           "provision": "15AA",
           "sha256": "dfa5343b220435deb17e2bf13974eaf3a2debb33f7147a4cd9d89a1fd1e6b67f"
+        }
+      ]
+    },
+    {
+      "id": "foi-transfer-send-without-notice",
+      "interpretation": "A document sent under subsection 16(4) presupposes a transfer that also requires notification.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_transfer_inform_requester",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "16",
+          "sha256": "4df672db8c809d423bb4ae9803eb4579073d469d704337911a4062cfd29dc38e"
+        },
+        {
+          "id": "foi_transfer_send_document",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "16",
+          "sha256": "81be13855744cb28663b902e60b4ad78ae53e84152bbb8fc9b960535638a7b57"
+        }
+      ]
+    },
+    {
+      "id": "foi-transfer-permission-without-agreement",
+      "interpretation": "The discretionary subsection 16(1) route requires agreement from the other agency.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_transfer_permission",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "16",
+          "sha256": "82e0ba8d7483b2084f8aa73bb63185be08f42891ad495b2a8e1f55c20a5e61d1"
+        }
+      ]
+    },
+    {
+      "id": "foi-extension-notice-without-trigger",
+      "interpretation": "The notice trigger modeled here requires either subsection 15(6) or 15(8).",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_extension_notice_required",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "15",
+          "sha256": "e49cc13c9d852ef82f52853188525f8af595ce0b5a01cade92ceef7d5d8bf593"
+        }
+      ]
+    },
+    {
+      "id": "foi-mandatory-transfer-without-discretionary-agreement",
+      "interpretation": "The mandatory subsection 16(3) route does not state the agreement condition of subsection 16(1). The routes have distinct legal effects.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 2,
+      "barred": 8,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "request": true,
+          "listed": true,
+          "connected": true,
+          "agreement": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_transfer_schedule_two",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "16",
+          "sha256": "6a40e0664179c3c9edd8db7427d509f60c6b4f6081aa3d147b9c6188e4fe5f25"
         }
       ]
     }

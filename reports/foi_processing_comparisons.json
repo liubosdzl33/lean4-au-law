@@ -1,0 +1,216 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/foi_processing/foi-consult-extension.json",
+      "candidate_sha256": "cb56ff76e0debfced8d3403aaecb6807e946518106352f6c3a67215966c519a9",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+      "reviewed_rule": "foi_consult_extension_trigger",
+      "reviewed_formula_sha256": "3da843732a9e1d3395c83b1a5cf2dd4b95f66f971a45df0f041df16b7246ab51",
+      "assumptions": "Requirements met means the listed consultation requirements make an extension appropriate.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_processing/foi-foreign-consult.json",
+      "candidate_sha256": "e8e2836602c10966d408fcc3f98e7b2015b9c49cf6be4e977a04390a73602f78",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+      "reviewed_rule": "foi_foreign_consult_extension_trigger",
+      "reviewed_formula_sha256": "8c309b777fa3489427a88ee8da8e45216df2ffe82358b181253dfc7f97289ca2",
+      "assumptions": "Assume a written determination and interpret consultation and exemption as the precise subsection 15(7) purposes.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_processing/foi-foreign-extension.json",
+      "candidate_sha256": "7332919e3984ef087a26964f2a2852486e8c1da79a67ab8b25f5b2ab61006031",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+      "reviewed_rule": "foi_extension_notice_required",
+      "reviewed_formula_sha256": "d3e18bc59806ef0cb7aa76a42922ca40fca40fc72369302a533a62db52c82f17",
+      "assumptions": "Only the subsection 15(8) route is considered. The comparison concerns the notice duty trigger.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_processing/foi-transfer-permission.json",
+      "candidate_sha256": "25080a1ba2278d5fb212a0db26a1c88f7f30baaf9c0b764c4a07a7c8ddcf4437",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "reviewed_rule": "foi_transfer_permission",
+      "reviewed_formula_sha256": "2f8e205c75055bcde8808b4e6de4849b3d909648ed6f83be669dcc988870fa76",
+      "assumptions": "Assume a request for a document and that not held includes knowledge of possession by another agency. The draft omits agreement.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "notHeld": false,
+            "connected": true,
+            "agreement": true
+          },
+          "candidate_inputs": {
+            "document_not_in_possession": false,
+            "subject_matter_more_closely_connected": true
+          },
+          "reviewed_inputs": {
+            "requestForDocument": true,
+            "notPossessedKnownOther": false,
+            "moreCloselyConnected": true,
+            "otherAgencyAgrees": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notHeld": true,
+            "connected": false,
+            "agreement": true
+          },
+          "candidate_inputs": {
+            "document_not_in_possession": true,
+            "subject_matter_more_closely_connected": false
+          },
+          "reviewed_inputs": {
+            "requestForDocument": true,
+            "notPossessedKnownOther": true,
+            "moreCloselyConnected": false,
+            "otherAgencyAgrees": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "notHeld": true,
+            "connected": true,
+            "agreement": false
+          },
+          "candidate_inputs": {
+            "document_not_in_possession": true,
+            "subject_matter_more_closely_connected": true
+          },
+          "reviewed_inputs": {
+            "requestForDocument": true,
+            "notPossessedKnownOther": true,
+            "moreCloselyConnected": true,
+            "otherAgencyAgrees": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_processing/foi-transfer-schedule-one.json",
+      "candidate_sha256": "3df9df44ab9ef670753c1e97234d666342a02e34d65675cec38e95f2cf7ddffc",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "reviewed_rule": "foi_transfer_schedule_one",
+      "reviewed_formula_sha256": "8941bdcefa78364a1b3524c861356c0f76fff5cd971c609e5847c42b42ef6e47",
+      "assumptions": "Assume Schedule 2 status includes the document origin or receipt requirement and connection means closer connection to the listed functions.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_processing_retry/foi-transfer-schedule-two-retry.json",
+      "candidate_sha256": "1743e3131dcb213490e903812e5aa7e8644466dcbf785186c577d43fc8ac74c2",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "reviewed_rule": "foi_transfer_schedule_two",
+      "reviewed_formula_sha256": "4e06940fccb7d6b1160b853dddda395c92ea7cb90f364c01e28068b055d87739",
+      "assumptions": "Assume a request for a document and that listed origin includes receipt and the specified corporate category.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_processing/foi-separate-documents.json",
+      "candidate_sha256": "5244c87453ac65fe9728ef26428412ebda50392ee4f325a08c4c54e31f24ea24",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "reviewed_rule": "foi_separate_document_requests",
+      "reviewed_formula_sha256": "ac57c68dbda9ae2f318ee5b56eb9d0b3c450a3063e73120850bce7d1ef168287",
+      "assumptions": "The route input means at least one document falls within subsection 16(1), (2) or (3).",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_processing/foi-transfer-notify.json",
+      "candidate_sha256": "2ec566ebb00b306257c6ebe648e539f4a9a3b8191e450f8797c262438f1bec2b",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "reviewed_rule": "foi_transfer_inform_requester",
+      "reviewed_formula_sha256": "632f83a8a89a5dc4606e1a2db391a5f9b3a94d46e1f6f1115baabdb1b66a6dc0",
+      "assumptions": "Assume transfer means a transfer in accordance with section 16. Need for a document affects sending, not notification.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "transferred": true,
+            "needed": false
+          },
+          "candidate_inputs": {
+            "request_transferred": true,
+            "document_needed": false
+          },
+          "reviewed_inputs": {
+            "transferredInAccordance": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/foi_processing/foi-transfer-document.json",
+      "candidate_sha256": "51d2ac43598cef329564ddff1738de380491ca6460dd370cdff7d072c2ca07ea",
+      "source_key": "freedom-of-information-act-1982",
+      "version_id": "C2026C00433",
+      "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+      "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+      "reviewed_rule": "foi_transfer_send_document",
+      "reviewed_formula_sha256": "39a3502a0293e517f8d31e1514e6dfe9dd2e5a2719ea7e90f0e2d97b367f828c",
+      "assumptions": "Assume lawful transfer and that needed means necessary to enable the receiving agency to deal with the request.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "d42dba68587ba79bf24523a12bcc9b5f095b1f7af00a528b6dddad26f82dd8e3"
+}

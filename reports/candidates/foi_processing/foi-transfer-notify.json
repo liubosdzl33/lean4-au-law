@@ -1,0 +1,106 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T06:08:11.711619+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "16",
+  "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+  "locator": "Part III — Access to documents / section 16 Transfer of requests",
+  "extractor_version": 5,
+  "provision_sha256": "2d9a44044c2ae1a0ac412958ed4c4f33f3521ccce2da695b4eade19628da1960",
+  "focus": "4",
+  "focus_span": {
+    "start": 2246,
+    "end": 2547,
+    "sha256": "9d61f7f0c4181709d2899841ad0e38975522420931c134c64c8ad78f453cbad7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must the transferring agency inform the requester under subsection 16(4)?",
+  "usage": {
+    "elapsed_ms": 1323.51,
+    "prompt_sha256": "fedab6f0ac1abf5cc92af5f226256e1ee9a357daa1bf2f6eaebe1b2e4fe76900",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 464,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 121,
+    "load_duration_ns": 137538121
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1184.74,
+        "prompt_sha256": "d0f3945208c0685238ea4854025ccf2fb868f348acca162fa1e5a837530ca916",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 338,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 102,
+        "load_duration_ns": 127065233
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1323.51,
+        "prompt_sha256": "fedab6f0ac1abf5cc92af5f226256e1ee9a357daa1bf2f6eaebe1b2e4fe76900",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 464,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 121,
+        "load_duration_ns": 137538121
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "must_inform_requester",
+    "meaning": "true means the transferring agency must inform the requester when a request is transferred to another agency",
+    "inputs": [
+      "request_transferred",
+      "document_needed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "request_transferred",
+          "value": true
+        },
+        {
+          "input": "document_needed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the obligation to inform is conditional on the necessity to send the document to the other agency",
+      "the obligation is only triggered when the request is transferred to another agency"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "request_transferred"
+      },
+      {
+        "var": "document_needed"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2246,
+    "end": 2546,
+    "sha256": "748b52d0ca27998744145221ea5c092b2749f61cc93de54d7819365f2ee5c40a"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

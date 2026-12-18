@@ -1,0 +1,69 @@
+{
+  "updated_at_utc": "2026-12-18T06:08:25.018372+00:00",
+  "jobs_sha256": "88b3a840c3e26b8a2ec9a32893a8305f514a6572bdffe0cd107a0d3f4cf5b7b4",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "foi-acknowledge",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "af473452da17ee649d344dd2b53b0da4c7d80b2f3b67342a401b01aa5cdf6730"
+    },
+    {
+      "name": "foi-decision",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2bd25e8504f9daa07066115cd79e0e2e627f42b040a32108ec6dce27650ccaf5"
+    },
+    {
+      "name": "foi-consult-extension",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "cb56ff76e0debfced8d3403aaecb6807e946518106352f6c3a67215966c519a9"
+    },
+    {
+      "name": "foi-foreign-consult",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e8e2836602c10966d408fcc3f98e7b2015b9c49cf6be4e977a04390a73602f78"
+    },
+    {
+      "name": "foi-foreign-extension",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7332919e3984ef087a26964f2a2852486e8c1da79a67ab8b25f5b2ab61006031"
+    },
+    {
+      "name": "foi-transfer-permission",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "25080a1ba2278d5fb212a0db26a1c88f7f30baaf9c0b764c4a07a7c8ddcf4437"
+    },
+    {
+      "name": "foi-transfer-schedule-one",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3df9df44ab9ef670753c1e97234d666342a02e34d65675cec38e95f2cf7ddffc"
+    },
+    {
+      "name": "foi-transfer-schedule-two",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 434, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 401, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/foi_processing/foi-transfer-schedule-two.foi_processing_checkpoint.88b3a840c3e2.failure.json",
+      "failure_report_sha256": "4d12c99010565dd97e16d09ad46865c76476d0d4ce70a2e0cf706c66acc33a7d"
+    },
+    {
+      "name": "foi-separate-documents",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5244c87453ac65fe9728ef26428412ebda50392ee4f325a08c4c54e31f24ea24"
+    },
+    {
+      "name": "foi-transfer-notify",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2ec566ebb00b306257c6ebe648e539f4a9a3b8191e450f8797c262438f1bec2b"
+    },
+    {
+      "name": "foi-transfer-document",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "51d2ac43598cef329564ddff1738de380491ca6460dd370cdff7d072c2ca07ea"
+    },
+    {
+      "name": "foi-transfer-received",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b5f2cc9e94927928c6bb02d96828864093fe5c2fef030f25716f4180e0d7447d"
+    }
+  ]
+}

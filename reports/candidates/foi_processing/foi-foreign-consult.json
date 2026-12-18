@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T06:07:21.773639+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "15",
+  "provision_key": "v3:2845b0305c0563c6eda700436b070e425f7c5cd456a56c10bc734b7bd55d1339",
+  "locator": "Part III — Access to documents / section 15 Requests for access",
+  "extractor_version": 5,
+  "provision_sha256": "67ca58f15886d36d1c83644b70d33d15850200bf3900c9fd77d2163820b9adb7",
+  "focus": "7",
+  "focus_span": {
+    "start": 3383,
+    "end": 3883,
+    "sha256": "5163fc17893cafa5ca6c5e75f5f19964847da2957165ec41e80dde1a9ab294eb"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection 15(8) apply under subsection 15(7)? Include both foreign consultation and exemption determination purposes.",
+  "usage": {
+    "elapsed_ms": 2017.18,
+    "prompt_sha256": "1124a79e6622b9fe8fdf4ce423a7261ef15946ffa6fccc3662ed656e12ab02ed",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 422,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 184,
+    "load_duration_ns": 137604813
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2017.18,
+        "prompt_sha256": "1124a79e6622b9fe8fdf4ce423a7261ef15946ffa6fccc3662ed656e12ab02ed",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 422,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 184,
+        "load_duration_ns": 137604813
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "apply_subsection_15_8",
+    "meaning": "true means subsection 15(8) applies when the agency or Minister determines in writing to extend the period under subsection 15(5)(b) for foreign consultation and exemption determination",
+    "inputs": [
+      "consult_foreign_entity",
+      "determine_exemption"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "consult_foreign_entity",
+          "value": true
+        },
+        {
+          "input": "determine_exemption",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3, L6",
+    "limitations": [
+      "does not model the specific foreign entity type (government, authority, international organisation)",
+      "does not model the exemption determination process",
+      "does not model the written determination requirement"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "consult_foreign_entity"
+      },
+      {
+        "var": "determine_exemption"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3383,
+    "end": 3882,
+    "sha256": "c183d82a2c7360654ee9970ed56420a5a623fa8ae40054b95e439be1536a8437"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

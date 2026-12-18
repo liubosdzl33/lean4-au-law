@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T06:07:32.398443+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "16",
+  "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+  "locator": "Part III — Access to documents / section 16 Transfer of requests",
+  "extractor_version": 5,
+  "provision_sha256": "2d9a44044c2ae1a0ac412958ed4c4f33f3521ccce2da695b4eade19628da1960",
+  "focus": "1",
+  "focus_span": {
+    "start": 24,
+    "end": 524,
+    "sha256": "c6dac9f6836d32344ee6399ff0c5e1823db7452b1567e0fb1784b2ee1883305c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may an agency transfer a request with the other agency agreement under subsection 16(1)?",
+  "usage": {
+    "elapsed_ms": 1778.51,
+    "prompt_sha256": "2a4b1d6cf3a4091795f9fe984e48e551c35637275de15310bd0b990e691f4b7e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 401,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 163,
+    "load_duration_ns": 141168670
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1778.51,
+        "prompt_sha256": "2a4b1d6cf3a4091795f9fe984e48e551c35637275de15310bd0b990e691f4b7e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 401,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 163,
+        "load_duration_ns": 141168670
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "transfer_request_with_agreement",
+    "meaning": "true means the agency may transfer the request to the other agency with its agreement",
+    "inputs": [
+      "document_not_in_possession",
+      "subject_matter_more_closely_connected"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "document_not_in_possession",
+          "value": true
+        },
+        {
+          "input": "subject_matter_more_closely_connected",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "document_not_in_possession",
+          "value": true
+        },
+        {
+          "input": "subject_matter_more_closely_connected",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3",
+    "limitations": [
+      "agreement_of_other_agency_required",
+      "agency_must_be_known_to_hold_document_or_be_more_closely_connected"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "document_not_in_possession"
+          },
+          {
+            "var": "subject_matter_more_closely_connected"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "document_not_in_possession"
+          },
+          {
+            "var": "subject_matter_more_closely_connected"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 95,
+    "end": 396,
+    "sha256": "37a1a9365d3eb5025714e3e75c127c7f57479587ba77e0db557201f2b822ee15"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,104 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T06:09:29.591920+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "16",
+  "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+  "locator": "Part III — Access to documents / section 16 Transfer of requests",
+  "extractor_version": 5,
+  "provision_sha256": "2d9a44044c2ae1a0ac412958ed4c4f33f3521ccce2da695b4eade19628da1960",
+  "focus": "3",
+  "focus_span": {
+    "start": 1290,
+    "end": 1913,
+    "sha256": "4bd2cf184d57032535f10fe32e66f0149b422c36bf13f0d290a07fb448a3c251"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "For subsection 16(3), propose the transfer duty when both the listed origin and closer exempt-function connection hold.",
+  "usage": {
+    "elapsed_ms": 2186.68,
+    "prompt_sha256": "9542537737c068117b34b94b6054ef0a89cd75bd8b04eedb5d06d3fb1f0b0bd7",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 447,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 187,
+    "load_duration_ns": 133310625,
+    "input_vocabulary": [
+      "request_for_document",
+      "listed_agency_origin",
+      "closer_exempt_function"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2186.68,
+        "prompt_sha256": "9542537737c068117b34b94b6054ef0a89cd75bd8b04eedb5d06d3fb1f0b0bd7",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 447,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 187,
+        "load_duration_ns": 133310625,
+        "input_vocabulary": [
+          "request_for_document",
+          "listed_agency_origin",
+          "closer_exempt_function"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "transfer_duty",
+    "meaning": "true means the agency to which the request is made shall transfer the request to the other agency",
+    "inputs": [
+      "listed_agency_origin",
+      "closer_exempt_function"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "listed_agency_origin",
+          "value": true
+        },
+        {
+          "input": "closer_exempt_function",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3",
+    "limitations": [
+      "the other agency must be specified in Part II of Schedule 2 or a body corporate established by or under an Act specified in Part III of Schedule 2",
+      "the connection must be with the functions of the other agency in relation to documents in respect of which the other agency is exempt from the operation of this Act"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "listed_agency_origin"
+      },
+      {
+        "var": "closer_exempt_function"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1362,
+    "end": 1824,
+    "sha256": "1490e716dda0038ead2ee97741d0ffe6bc85bdc0c560e40dea0eddab0c479ee6"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

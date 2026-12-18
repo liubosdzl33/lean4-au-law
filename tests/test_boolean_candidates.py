@@ -54,19 +54,23 @@ class BooleanCandidateTests(unittest.TestCase):
             failure = Path(directory) / "failure.json"
             argv = ["propose", "--source-key", "test-source", "--provision", "1",
                     "--focus", "1", "--task", "Test gate", "--output", str(output),
-                    "--failure-report", str(failure), "--attempts", "2"]
+                    "--failure-report", str(failure), "--attempts", "2",
+                    "--input-vocabulary", "request_made", "--constrain-evidence"]
             with patch("sys.argv", argv), \
                  patch("tools.propose_boolean_rule.validate_manifest", return_value=[source]), \
                  patch("tools.propose_boolean_rule.fetch_or_load_source", return_value=(b"", "cache")), \
                  patch("tools.propose_boolean_rule.extract_provisions", return_value=[provision]), \
                  patch("tools.propose_boolean_rule.ollama_models", return_value=["qwen3:8b"]), \
                  patch("tools.propose_boolean_rule.acquire_model_workload_lock"), \
-                 patch("tools.propose_boolean_rule.request_candidate", return_value=(None, usage)):
+                 patch("tools.propose_boolean_rule.request_candidate", return_value=(candidate(), usage)) as request:
                 with self.assertRaisesRegex(ValueError, "no valid candidate"):
                     main()
+            self.assertEqual(request.call_args.kwargs["input_vocabulary"], ("request_made",))
+            self.assertTrue(request.call_args.kwargs["constrain_evidence"])
             record = json.loads(failure.read_text())
             self.assertEqual(record["status"], "failed_validation")
             self.assertEqual([a["usage"] for a in record["attempts"]], [usage, usage])
+            self.assertIn("vocabulary", record["attempts"][0]["validation_error"])
             self.assertFalse(output.exists())
 
     def test_focus_and_offsets(self):

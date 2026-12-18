@@ -1,0 +1,253 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "16",
+  "provision_key": "v3:3418b44e445fd849636113e5516d0de681f3be9587533a430f98d3bd0fc5d05a",
+  "provision_sha256": "2d9a44044c2ae1a0ac412958ed4c4f33f3521ccce2da695b4eade19628da1960",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "16": {
+      "start": 0,
+      "end": 2895,
+      "sha256": "2d9a44044c2ae1a0ac412958ed4c4f33f3521ccce2da695b4eade19628da1960"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_transfer_permission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "requestForDocument",
+        "notPossessedKnownOther",
+        "moreCloselyConnected",
+        "otherAgencyAgrees"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestForDocument"
+          },
+          {
+            "or": [
+              {
+                "var": "notPossessedKnownOther"
+              },
+              {
+                "var": "moreCloselyConnected"
+              }
+            ]
+          },
+          {
+            "var": "otherAgencyAgrees"
+          }
+        ]
+      },
+      "review_note": "Subsection 16(1) permits transfer with the other agency agreement where it possesses the document to the first agency’s knowledge or the subject matter is more closely connected to its functions. Other mandatory routes are separate.",
+      "passage_ids": [
+        "16"
+      ]
+    },
+    {
+      "id": "foi_transfer_schedule_one",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "requestForDocument",
+        "originatedOrReceivedFromListedPerson",
+        "closerToListedFunctions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestForDocument"
+          },
+          {
+            "var": "originatedOrReceivedFromListedPerson"
+          },
+          {
+            "var": "closerToListedFunctions"
+          }
+        ]
+      },
+      "review_note": "Subsection 16(2) requires transfer for a document originating with or received from a Part I Schedule 2 body or person and more closely connected with their functions. Destination follows paragraphs (c) and (d).",
+      "passage_ids": [
+        "16"
+      ]
+    },
+    {
+      "id": "foi_transfer_schedule_two",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "requestForDocument",
+        "originatedOrReceivedFromListedAgency",
+        "closerToExemptFunctions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestForDocument"
+          },
+          {
+            "var": "originatedOrReceivedFromListedAgency"
+          },
+          {
+            "var": "closerToExemptFunctions"
+          }
+        ]
+      },
+      "review_note": "Subsection 16(3) requires transfer to the other agency for the specified Schedule 2 or corporate category and closer connection with its exempt-document functions.",
+      "passage_ids": [
+        "16"
+      ]
+    },
+    {
+      "id": "foi_separate_document_requests",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "multipleDocuments",
+        "anyTransferRouteApplies"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "multipleDocuments"
+          },
+          {
+            "var": "anyTransferRouteApplies"
+          }
+        ]
+      },
+      "review_note": "Subsection 16(3A) applies section 16 separately to each document when a request covers more than one and any is within subsection (1), (2) or (3).",
+      "passage_ids": [
+        "16"
+      ]
+    },
+    {
+      "id": "foi_transfer_inform_requester",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "transferredInAccordance"
+      ],
+      "formula": {
+        "var": "transferredInAccordance"
+      },
+      "review_note": "Subsection 16(4) requires the transferring agency to inform the requester of a transfer made in accordance with the section.",
+      "passage_ids": [
+        "16"
+      ]
+    },
+    {
+      "id": "foi_transfer_send_document",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "transferredInAccordance",
+        "documentNeededByRecipient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferredInAccordance"
+          },
+          {
+            "var": "documentNeededByRecipient"
+          }
+        ]
+      },
+      "review_note": "Subsection 16(4) requires sending the document when necessary to enable the other agency to deal with the request.",
+      "passage_ids": [
+        "16"
+      ]
+    },
+    {
+      "id": "foi_transfer_original_receipt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "transferredInAccordance"
+      ],
+      "formula": {
+        "var": "transferredInAccordance"
+      },
+      "review_note": "Subsection 16(5) treats the request as made to the receiving agency for the transferred document and received at the time first received by an agency.",
+      "passage_ids": [
+        "16"
+      ]
+    },
+    {
+      "id": "foi_transfer_actor_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agency",
+        "minister"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "agency"
+          },
+          {
+            "var": "minister"
+          }
+        ]
+      },
+      "review_note": "Subsection 16(6) includes a Minister in agency for this section.",
+      "passage_ids": [
+        "16"
+      ]
+    },
+    {
+      "id": "foi_transfer_department_destination",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sectionTwoApplies",
+        "departmentMatchesAdministeringMinister"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionTwoApplies"
+          },
+          {
+            "var": "departmentMatchesAdministeringMinister"
+          }
+        ]
+      },
+      "review_note": "Paragraph 16(2)(c) identifies the Department corresponding to the Department of State administered by the Minister administering the enactment establishing, continuing or appointing the body or person. Destination classification is supplied.",
+      "passage_ids": [
+        "16"
+      ]
+    },
+    {
+      "id": "foi_transfer_defence_destination",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sectionTwoApplies",
+        "specifiedDefenceOrigin"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionTwoApplies"
+          },
+          {
+            "var": "specifiedDefenceOrigin"
+          }
+        ]
+      },
+      "review_note": "Paragraph 16(2)(d) identifies the Department of Defence for documents originating with or received from the specified part of that Department. Classification is supplied.",
+      "passage_ids": [
+        "16"
+      ]
+    }
+  ]
+}

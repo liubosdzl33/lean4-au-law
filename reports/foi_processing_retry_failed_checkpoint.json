@@ -1,0 +1,14 @@
+{
+  "updated_at_utc": "2026-12-18T06:09:03.048555+00:00",
+  "jobs_sha256": "bc8024f798745b1f56cdc29d52efd02d996bb0d3e59f82ead5f4d22872defbda",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "foi-transfer-schedule-two-retry",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 434, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 401, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/foi_processing_retry/foi-transfer-schedule-two-retry.foi_processing_retry_checkpoint.bc8024f79874.failure.json",
+      "failure_report_sha256": "8d4fb60c0e970e1b2f83c367f2dd88f9eac2ab6a0b22d0496021b4b831879e4b"
+    }
+  ]
+}

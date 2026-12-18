@@ -1,0 +1,330 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "15",
+  "provision_key": "v3:8401e5e56403ee716ac0488fed3fbc1494ba30796dd9a683b1ef2c4982b46b65",
+  "provision_sha256": "9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "15": {
+      "start": 0,
+      "end": 4801,
+      "sha256": "9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_15_vacancy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "beforeTermEnd",
+        "stateHousesSitting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeTermEnd"
+          },
+          {
+            "var": "stateHousesSitting"
+          }
+        ]
+      },
+      "review_note": "For a premature vacancy the State Houses sitting and voting together, or the sole House, choose a replacement until term expiry.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "constitution_15_governor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "beforeTermEnd",
+        "notInSessionAtNotice",
+        "executiveAdvice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeTermEnd"
+          },
+          {
+            "var": "notInSessionAtNotice"
+          },
+          {
+            "var": "executiveAdvice"
+          }
+        ]
+      },
+      "review_note": "If the State Parliament is not in session when notified, the Governor with Executive Council advice may appoint temporarily.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "constitution_15_party_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "originalChosenByPeople",
+        "originalPublicEndorsement",
+        "publicSelfRepresentation",
+        "partyMemberAvailable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalChosenByPeople"
+          },
+          {
+            "var": "originalPublicEndorsement"
+          },
+          {
+            "var": "publicSelfRepresentation"
+          },
+          {
+            "var": "partyMemberAvailable"
+          }
+        ]
+      },
+      "review_note": "The original endorsed candidate must also have publicly represented that status, and a party member must be available.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "constitution_15_party_ok",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "partyRequired",
+        "candidateSameParty"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "partyRequired"
+            }
+          },
+          {
+            "var": "candidateSameParty"
+          }
+        ]
+      },
+      "review_note": "A replacement must be of the original party when the party requirement applies.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "constitution_15_loss",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "chosenForParty",
+        "beforeSeat",
+        "ceasedParty",
+        "partyCeased"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chosenForParty"
+          },
+          {
+            "var": "beforeSeat"
+          },
+          {
+            "var": "ceasedParty"
+          },
+          {
+            "not": {
+              "var": "partyCeased"
+            }
+          }
+        ]
+      },
+      "review_note": "A replacement losing party membership before taking the seat is deemed not chosen unless the party ceased to exist.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "constitution_15_certify",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "chosenOrAppointed"
+      ],
+      "formula": {
+        "var": "chosenOrAppointed"
+      },
+      "review_note": "The Governor certifies the name to the Governor-General.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "constitution_15_legacy_unfilled",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "lastElectionBeforeCommencement",
+        "vacancyBeforeCommencement",
+        "unfilledAtCommencement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lastElectionBeforeCommencement"
+          },
+          {
+            "var": "vacancyBeforeCommencement"
+          },
+          {
+            "var": "unfilledAtCommencement"
+          }
+        ]
+      },
+      "review_note": "The specified unfilled pre-1977 vacancy is treated as arising after commencement.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "constitution_15_legacy_governor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "governorAppointeeAtCommencement",
+        "originalElectedVacancy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "governorAppointeeAtCommencement"
+          },
+          {
+            "var": "originalElectedVacancy"
+          }
+        ]
+      },
+      "review_note": "The specified existing Governor appointee holds until fourteen days after the next session begins; further action follows this section.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "constitution_15_legacy_chosen",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "stateChosenAtCommencement",
+        "originalElectedVacancy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateChosenAtCommencement"
+          },
+          {
+            "var": "originalElectedVacancy"
+          }
+        ]
+      },
+      "review_note": "Subject to the next paragraph, the specified State choice is deemed to last for the elected senator’s term.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "constitution_15_legacy_simultaneous",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "simultaneousLawInForce",
+        "stateChosenAtLawCommencement",
+        "originalElectedVacancy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "simultaneousLawInForce"
+          },
+          {
+            "var": "stateChosenAtLawCommencement"
+          },
+          {
+            "var": "originalElectedVacancy"
+          }
+        ]
+      },
+      "review_note": "The final transitional paragraph applies to specified State choices at commencement of the simultaneous-elections law.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "constitution_15_legacy_1978",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "simultaneousTransition",
+        "originalTerm1978"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "simultaneousTransition"
+          },
+          {
+            "var": "originalTerm1978"
+          }
+        ]
+      },
+      "review_note": "For the specified 1978 term, the first House expiry or dissolution ends the deemed term.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "constitution_15_legacy_1981",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "simultaneousTransition",
+        "originalTerm1981"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "simultaneousTransition"
+          },
+          {
+            "var": "originalTerm1981"
+          }
+        ]
+      },
+      "review_note": "For the specified 1981 term, the second House expiry or dissolution or earlier Senate dissolution ends the deemed term.",
+      "passage_ids": [
+        "15"
+      ]
+    },
+    {
+      "id": "constitution_15_temporary_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 14,
+      "unit": "days",
+      "review_note": "The temporary appointment expires at the earlier of fourteen days from the next State session or the term end.",
+      "passage_ids": [
+        "15"
+      ]
+    }
+  ]
+}

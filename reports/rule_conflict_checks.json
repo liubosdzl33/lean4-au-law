@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "17871bde4e8eeee307a035d89aae4f206b4a83ccd46d428915ea41528d3c4cce",
+  "scenarios_sha256": "ca0c1d1d675b13938b16ee862bfab3af6dcbf25333991fbcbe52a43cfdcc7846",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -23058,6 +23058,215 @@
           "source_key": "commonwealth-of-australia-constitution-act",
           "provision": "14",
           "sha256": "553b9668c0c6204a77e09f2b7410d74e55be8b2af0269e0a7d66eef51823f0f5"
+        }
+      ]
+    },
+    {
+      "id": "constitution-vacancy-term",
+      "interpretation": "State choice under section 15 requires a vacancy before the term ends.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_15_vacancy",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "15",
+          "sha256": "0287da983ed3c7f461dfce3141dab13fc310def79014c065a1b203fbea61eb08"
+        }
+      ]
+    },
+    {
+      "id": "constitution-governor-notice",
+      "interpretation": "Temporary appointment requires the State Parliament not to be in session at notice.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_15_governor",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "15",
+          "sha256": "436eaaf0a2d65ba7e99ac36f1908d3b3234627c0dcf5185ed5e9071523f4ce4b"
+        }
+      ]
+    },
+    {
+      "id": "constitution-governor-advice",
+      "interpretation": "The Governor requires Executive Council advice.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_15_governor",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "15",
+          "sha256": "436eaaf0a2d65ba7e99ac36f1908d3b3234627c0dcf5185ed5e9071523f4ce4b"
+        }
+      ]
+    },
+    {
+      "id": "constitution-party-replacement",
+      "interpretation": "A replacement cannot fail an applicable same-party requirement.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_15_party_ok",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "15",
+          "sha256": "e835e3b2076438b07832bd48c55986f3eb301c3a26ea60b43d24340b4ae9612e"
+        }
+      ]
+    },
+    {
+      "id": "constitution-party-loss-exception",
+      "interpretation": "Loss of membership does not deem the choice invalid if the party ceased to exist.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_15_loss",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "15",
+          "sha256": "19bad77a64a63c0cbb8592c443e960ac225c7169144edc0b3bdb52352117d2fe"
+        }
+      ]
+    },
+    {
+      "id": "constitution-legacy-terms",
+      "interpretation": "The historical 1978 rule requires the simultaneous-transition conditions.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_15_legacy_1978",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "15",
+          "sha256": "71f0bf386034f5625a2abf9cd45b32f19a1421b4edcafce6e7499759955ccfcb"
+        }
+      ]
+    },
+    {
+      "id": "constitution-president-eligibility",
+      "interpretation": "The duty to choose a President arises before other business or on a vacancy.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_17_elect",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "17",
+          "sha256": "0b83b9c348f54ecca9313178aef51af2dd96f8a8f7a36fc9bf05fe56c090846f"
+        }
+      ]
+    },
+    {
+      "id": "constitution-resign-writing",
+      "interpretation": "A senator must resign in writing.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 8,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_19_resign",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "19",
+          "sha256": "fe9c7f2cde5d4c0ca10d43b7a540a87e9139d56245fb8d1b5262cd8802ac6a81"
+        }
+      ]
+    },
+    {
+      "id": "constitution-resign-fallback",
+      "interpretation": "The Governor-General receives resignation when the President is unavailable. Addressee categories are exclusive in the typed model.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 8,
+      "barred": 6,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_19_resign",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "19",
+          "sha256": "fe9c7f2cde5d4c0ca10d43b7a540a87e9139d56245fb8d1b5262cd8802ac6a81"
+        }
+      ]
+    },
+    {
+      "id": "constitution-absence-permission",
+      "interpretation": "Absence with permission does not trigger a vacancy.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_20_vacancy",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "20",
+          "sha256": "bba4db225e4352d9f19fe390bd27b37778488b1a363a9309c491fee47a83c093"
+        }
+      ]
+    },
+    {
+      "id": "constitution-notification-vacancy",
+      "interpretation": "The notification duty concerns a vacancy in the Senate.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_21_notify",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "21",
+          "sha256": "ec39d8d82fed842c90c4260709095ff749c43cf05464fac76d5a4e9d18eeaa1b"
         }
       ]
     }

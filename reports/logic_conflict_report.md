@@ -5282,3 +5282,11 @@ The [Senate rotation model](../docs/CONSTITUTION_SENATE_ROTATION.md) adds
 sections 10–14. The [interaction checks](rule_conflict_checks.json) screen
 State-law limits, writ timing, class balance, election windows and rotation
 changes. These checks cover configured interactions only.
+
+## Constitution Senate membership
+
+The [membership model](../docs/CONSTITUTION_SENATE_MEMBERS.md) adds sections
+15–21. The [interaction checks](rule_conflict_checks.json) screen vacancy timing,
+Governor advice, party requirements and exceptions, presidential selection,
+resignation, absence and notification. These checks cover configured
+interactions only.

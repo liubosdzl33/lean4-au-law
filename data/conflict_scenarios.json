@@ -38600,6 +38600,383 @@
       },
       "expect": "disjoint",
       "interpretation": "The adjustment power requires a change in State representation."
+    },
+    {
+      "id": "constitution-vacancy-term",
+      "variables": [
+        "before",
+        "sitting"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_15_vacancy",
+          "inputs": {
+            "beforeTermEnd": {
+              "var": "before"
+            },
+            "stateHousesSitting": {
+              "var": "sitting"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "before"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "State choice under section 15 requires a vacancy before the term ends."
+    },
+    {
+      "id": "constitution-governor-notice",
+      "variables": [
+        "before",
+        "notInSession",
+        "advice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_15_governor",
+          "inputs": {
+            "beforeTermEnd": {
+              "var": "before"
+            },
+            "notInSessionAtNotice": {
+              "var": "notInSession"
+            },
+            "executiveAdvice": {
+              "var": "advice"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "notInSession"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Temporary appointment requires the State Parliament not to be in session at notice."
+    },
+    {
+      "id": "constitution-governor-advice",
+      "variables": [
+        "before",
+        "notInSession",
+        "advice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_15_governor",
+          "inputs": {
+            "beforeTermEnd": {
+              "var": "before"
+            },
+            "notInSessionAtNotice": {
+              "var": "notInSession"
+            },
+            "executiveAdvice": {
+              "var": "advice"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "advice"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The Governor requires Executive Council advice."
+    },
+    {
+      "id": "constitution-party-replacement",
+      "variables": [
+        "required",
+        "same"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_15_party_ok",
+          "inputs": {
+            "partyRequired": {
+              "var": "required"
+            },
+            "candidateSameParty": {
+              "var": "same"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "required"
+          },
+          {
+            "not": {
+              "var": "same"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A replacement cannot fail an applicable same-party requirement."
+    },
+    {
+      "id": "constitution-party-loss-exception",
+      "variables": [
+        "chosen",
+        "before",
+        "ceased",
+        "partyCeased"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_15_loss",
+          "inputs": {
+            "chosenForParty": {
+              "var": "chosen"
+            },
+            "beforeSeat": {
+              "var": "before"
+            },
+            "ceasedParty": {
+              "var": "ceased"
+            },
+            "partyCeased": {
+              "var": "partyCeased"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "partyCeased"
+      },
+      "expect": "disjoint",
+      "interpretation": "Loss of membership does not deem the choice invalid if the party ceased to exist."
+    },
+    {
+      "id": "constitution-legacy-terms",
+      "variables": [
+        "applies",
+        "term1978",
+        "term1981"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_15_legacy_1978",
+          "inputs": {
+            "simultaneousTransition": {
+              "var": "applies"
+            },
+            "originalTerm1978": {
+              "var": "term1978"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "applies"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The historical 1978 rule requires the simultaneous-transition conditions."
+    },
+    {
+      "id": "constitution-president-eligibility",
+      "variables": [
+        "initial",
+        "vacancy"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_17_elect",
+          "inputs": {
+            "beforeOtherBusiness": {
+              "var": "initial"
+            },
+            "vacancyInOffice": {
+              "var": "vacancy"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "initial"
+            }
+          },
+          {
+            "not": {
+              "var": "vacancy"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The duty to choose a President arises before other business or on a vacancy."
+    },
+    {
+      "id": "constitution-resign-writing",
+      "variables": [
+        "writing",
+        "toPresident",
+        "noPresident",
+        "outside",
+        "toGG"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_19_resign",
+          "inputs": {
+            "writing": {
+              "var": "writing"
+            },
+            "toPresident": {
+              "var": "toPresident"
+            },
+            "noPresident": {
+              "var": "noPresident"
+            },
+            "presidentAbsentCommonwealth": {
+              "var": "outside"
+            },
+            "toGovernorGeneral": {
+              "var": "toGG"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "writing"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A senator must resign in writing."
+    },
+    {
+      "id": "constitution-resign-fallback",
+      "variables": [
+        "writing",
+        "toPresident",
+        "noPresident",
+        "outside",
+        "toGG"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_19_resign",
+          "inputs": {
+            "writing": {
+              "var": "writing"
+            },
+            "toPresident": {
+              "var": "toPresident"
+            },
+            "noPresident": {
+              "var": "noPresident"
+            },
+            "presidentAbsentCommonwealth": {
+              "var": "outside"
+            },
+            "toGovernorGeneral": {
+              "var": "toGG"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "toPresident"
+          },
+          {
+            "or": [
+              {
+                "var": "noPresident"
+              },
+              {
+                "var": "outside"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "toGG"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The Governor-General receives resignation when the President is unavailable. Addressee categories are exclusive in the typed model."
+    },
+    {
+      "id": "constitution-absence-permission",
+      "variables": [
+        "failedTwoMonths",
+        "withoutPermission"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_20_vacancy",
+          "inputs": {
+            "failedToAttendTwoConsecutiveMonthsInSession": {
+              "var": "failedTwoMonths"
+            },
+            "withoutPermission": {
+              "var": "withoutPermission"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "withoutPermission"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Absence with permission does not trigger a vacancy."
+    },
+    {
+      "id": "constitution-notification-vacancy",
+      "variables": [
+        "vacancy",
+        "available",
+        "fallback",
+        "notified"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_21_notify",
+          "inputs": {
+            "vacancy": {
+              "var": "vacancy"
+            },
+            "presidentAvailable": {
+              "var": "available"
+            },
+            "governorGeneralFallback": {
+              "var": "fallback"
+            },
+            "notifiedGovernorState": {
+              "var": "notified"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "vacancy"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The notification duty concerns a vacancy in the Senate."
     }
   ]
 }

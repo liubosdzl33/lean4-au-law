@@ -1,0 +1,148 @@
+{
+  "model_sha256": "1cd08f96df45a05c752de709a4b22c49b4b03929e256815a877339390afa7e9d",
+  "spec_sha256": {
+    "15": "6293d95527f0505f04b3b3e2e87296ff1e3d7972e925fbd533e9d3db4d8e5dd6",
+    "16": "caeaf556e4f7579da452a86e14ae4feb2e139771f0989cd792710cb5a42231d1",
+    "17": "e5801a0083bdbb15f9bad15b68ec2497c9e64977fddc93bd7f9a4075d28aa995",
+    "18": "7b0f06960e0e500663a88d8700e8ac59d108336b7a00695e3f7866bcdb60af86",
+    "19": "d19cad8cedc8f5804ded18c9a6138030cf92a715e16e8730866326edcaefb1f6",
+    "20": "56251e652c08b46d1264f3ada6ef4e0d3d7160b790b00e2f729785640ab31ed7",
+    "21": "331c323c5f6d6012732894092a431a4260070743465b4ab7980261e8c0e56b95"
+  },
+  "draft_sha256": "1a2b64dc58bb422d43a8067e821ce407b95b1de9f1e3a8a60758dda10afe805d",
+  "checks": [
+    {
+      "scenario": "stateChoice15",
+      "assignments": 4
+    },
+    {
+      "scenario": "partyCondition15",
+      "assignments": 4
+    },
+    {
+      "scenario": "legacyGovernor15",
+      "assignments": 4
+    },
+    {
+      "scenario": "legacyChosen15",
+      "assignments": 4
+    },
+    {
+      "scenario": "elect17",
+      "assignments": 4
+    },
+    {
+      "scenario": "resign17",
+      "assignments": 4
+    },
+    {
+      "scenario": "acting18",
+      "assignments": 4
+    },
+    {
+      "scenario": "governor15",
+      "assignments": 8
+    },
+    {
+      "scenario": "unfilled15",
+      "assignments": 8
+    },
+    {
+      "scenario": "simultaneous15",
+      "assignments": 8
+    },
+    {
+      "scenario": "partyRequirement15",
+      "assignments": 16
+    },
+    {
+      "scenario": "partyLoss15",
+      "assignments": 16
+    },
+    {
+      "scenario": "certify15",
+      "assignments": 2
+    },
+    {
+      "scenario": "qualifications16",
+      "assignments": 2
+    },
+    {
+      "scenario": "cease17",
+      "assignments": 2
+    },
+    {
+      "scenario": "remove17",
+      "assignments": 2
+    },
+    {
+      "scenario": "expiry15",
+      "assignments": 16
+    },
+    {
+      "scenario": "legacyTerm15",
+      "assignments": 18
+    },
+    {
+      "scenario": "legacyGovernorExpiry15",
+      "assignments": 4
+    },
+    {
+      "scenario": "legacyChosenEnd15",
+      "assignments": 12
+    },
+    {
+      "scenario": "resign19",
+      "assignments": 24
+    },
+    {
+      "scenario": "vacates19",
+      "assignments": 24
+    },
+    {
+      "scenario": "vacancy20",
+      "assignments": 16
+    },
+    {
+      "scenario": "notification21",
+      "assignments": 48
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "15",
+      "note": "The model separates State choice, temporary appointment, party conditions and the 1977 transitional provisions. Historical facts and calendar dates are supplied."
+    },
+    {
+      "provision": "16",
+      "note": "The qualification test refers to qualification for election as a member of the House of Representatives."
+    },
+    {
+      "provision": "17",
+      "note": "The Senate chooses a President, who ceases on ceasing to be a senator, may be removed by vote and may resign in writing to the Governor-General."
+    },
+    {
+      "provision": "18",
+      "note": "The Senate may choose a senator to act before or during the President's absence."
+    },
+    {
+      "provision": "19",
+      "note": "Written resignation goes to the President, or to the Governor-General if there is no President or the President is absent from the Commonwealth."
+    },
+    {
+      "provision": "20",
+      "note": "The two consecutive months must be in a session and without permission of the Senate."
+    },
+    {
+      "provision": "21",
+      "note": "The President notifies the relevant State Governor of a vacancy, with the Governor-General acting if there is no available President."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3369,
+    "generated_tokens": 1098,
+    "load_duration_ns": 925447283,
+    "total_duration_ns": 12722290849
+  },
+  "limits": "Historical classifications and legally counted dates are supplied. Finite checks do not establish legal correctness."
+}

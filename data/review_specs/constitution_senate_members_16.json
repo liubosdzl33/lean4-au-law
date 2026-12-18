@@ -1,0 +1,34 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "16",
+  "provision_key": "v3:9ddc55e4dd6fb6054f0235c0179da03639dbe2f87a506e30a5a3d0bd378a8390",
+  "provision_sha256": "6aac09dd860094f99f1aab6c73a8e64e4fb56f1ee41af44121cc12dad6efd1a4",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "16": {
+      "start": 0,
+      "end": 134,
+      "sha256": "6aac09dd860094f99f1aab6c73a8e64e4fb56f1ee41af44121cc12dad6efd1a4"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_16_same_qualifications",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "houseQualified"
+      ],
+      "formula": {
+        "var": "houseQualified"
+      },
+      "review_note": "Senator qualifications are the same as those of a member of the House of Representatives.",
+      "passage_ids": [
+        "16"
+      ]
+    }
+  ]
+}

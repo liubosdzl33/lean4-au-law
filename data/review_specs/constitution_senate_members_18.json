@@ -1,0 +1,42 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "18",
+  "provision_key": "v3:d62d3757bf8334e0d22c984c10debd3272782c5a28f7af827c90b8dd7772869d",
+  "provision_sha256": "46c98bc6ee20273a3214e20df8da93b284aa0d9546040e80d64ecf427f1bee51",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "18": {
+      "start": 0,
+      "end": 142,
+      "sha256": "46c98bc6ee20273a3214e20df8da93b284aa0d9546040e80d64ecf427f1bee51"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_18_acting",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "beforeOrDuringAbsence",
+        "senatorChosen"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeOrDuringAbsence"
+          },
+          {
+            "var": "senatorChosen"
+          }
+        ]
+      },
+      "review_note": "Before or during absence the Senate may choose a senator to perform the President’s duties.",
+      "passage_ids": [
+        "18"
+      ]
+    }
+  ]
+}

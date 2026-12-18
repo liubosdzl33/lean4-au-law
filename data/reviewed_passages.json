@@ -36218,6 +36218,83 @@
               "sha256": "f0315b71eae73273812d600eb8ac7c3629f8d020dee5b7f22a468c01bcee796d"
             }
           }
+        },
+        "15": {
+          "provision_key": "v3:8401e5e56403ee716ac0488fed3fbc1494ba30796dd9a683b1ef2c4982b46b65",
+          "text_sha256": "9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532",
+          "passages": {
+            "15": {
+              "start": 0,
+              "end": 4801,
+              "sha256": "9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532"
+            }
+          }
+        },
+        "16": {
+          "provision_key": "v3:9ddc55e4dd6fb6054f0235c0179da03639dbe2f87a506e30a5a3d0bd378a8390",
+          "text_sha256": "6aac09dd860094f99f1aab6c73a8e64e4fb56f1ee41af44121cc12dad6efd1a4",
+          "passages": {
+            "16": {
+              "start": 0,
+              "end": 134,
+              "sha256": "6aac09dd860094f99f1aab6c73a8e64e4fb56f1ee41af44121cc12dad6efd1a4"
+            }
+          }
+        },
+        "17": {
+          "provision_key": "v3:9811079a5a645739a17bb6b290e25e6eb20036f013d9430f6c54eb5003c8ca62",
+          "text_sha256": "84fc961a244e9c8578b34eeb27eb3af1b62bb64811db95c7326ceefb25cef318",
+          "passages": {
+            "17": {
+              "start": 0,
+              "end": 487,
+              "sha256": "84fc961a244e9c8578b34eeb27eb3af1b62bb64811db95c7326ceefb25cef318"
+            }
+          }
+        },
+        "18": {
+          "provision_key": "v3:d62d3757bf8334e0d22c984c10debd3272782c5a28f7af827c90b8dd7772869d",
+          "text_sha256": "46c98bc6ee20273a3214e20df8da93b284aa0d9546040e80d64ecf427f1bee51",
+          "passages": {
+            "18": {
+              "start": 0,
+              "end": 142,
+              "sha256": "46c98bc6ee20273a3214e20df8da93b284aa0d9546040e80d64ecf427f1bee51"
+            }
+          }
+        },
+        "19": {
+          "provision_key": "v3:915103aae9eaf72ead1277596ac0fe14a58ad6e8db52100e254f9d6e2bea8e13",
+          "text_sha256": "c7cb7ff5b9675807f5af1328e75fafaf9c661d54432f7361493b5f3c5114cc31",
+          "passages": {
+            "19": {
+              "start": 0,
+              "end": 241,
+              "sha256": "c7cb7ff5b9675807f5af1328e75fafaf9c661d54432f7361493b5f3c5114cc31"
+            }
+          }
+        },
+        "20": {
+          "provision_key": "v3:5c5a494ad19584429f26777e46b2a1f052a3c747fccf5cb9ac7adef1ba81dfee",
+          "text_sha256": "ad6c5e2b9de4646df868ef8617101d2469c2fcf22898360292359e7dea74b6fa",
+          "passages": {
+            "20": {
+              "start": 0,
+              "end": 199,
+              "sha256": "ad6c5e2b9de4646df868ef8617101d2469c2fcf22898360292359e7dea74b6fa"
+            }
+          }
+        },
+        "21": {
+          "provision_key": "v3:258956c4d136ad9f2aae0079b975e93133522f5644cab34ffcd3dc2844ba12e4",
+          "text_sha256": "d951f5bae1e4e351ac6cf380efea50caee0aaf8656bced684c6d5be1b3eb79de",
+          "passages": {
+            "21": {
+              "start": 0,
+              "end": 294,
+              "sha256": "d951f5bae1e4e351ac6cf380efea50caee0aaf8656bced684c6d5be1b3eb79de"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -36379,6 +36456,75 @@
         ],
         "constitution_14_rotation": [
           "14"
+        ],
+        "constitution_15_vacancy": [
+          "15"
+        ],
+        "constitution_15_governor": [
+          "15"
+        ],
+        "constitution_15_party_required": [
+          "15"
+        ],
+        "constitution_15_party_ok": [
+          "15"
+        ],
+        "constitution_15_loss": [
+          "15"
+        ],
+        "constitution_15_certify": [
+          "15"
+        ],
+        "constitution_15_legacy_unfilled": [
+          "15"
+        ],
+        "constitution_15_legacy_governor": [
+          "15"
+        ],
+        "constitution_15_legacy_chosen": [
+          "15"
+        ],
+        "constitution_15_legacy_simultaneous": [
+          "15"
+        ],
+        "constitution_15_legacy_1978": [
+          "15"
+        ],
+        "constitution_15_legacy_1981": [
+          "15"
+        ],
+        "constitution_15_temporary_days": [
+          "15"
+        ],
+        "constitution_16_same_qualifications": [
+          "16"
+        ],
+        "constitution_17_elect": [
+          "17"
+        ],
+        "constitution_17_cease": [
+          "17"
+        ],
+        "constitution_17_remove": [
+          "17"
+        ],
+        "constitution_17_resign": [
+          "17"
+        ],
+        "constitution_18_acting": [
+          "18"
+        ],
+        "constitution_19_resign": [
+          "19"
+        ],
+        "constitution_20_vacancy": [
+          "20"
+        ],
+        "constitution_20_absence_months": [
+          "20"
+        ],
+        "constitution_21_notify": [
+          "21"
         ]
       }
     },

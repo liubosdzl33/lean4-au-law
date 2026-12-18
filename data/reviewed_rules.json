@@ -183499,6 +183499,648 @@
       "excerpt_sha256": "f0315b71eae73273812d600eb8ac7c3629f8d020dee5b7f22a468c01bcee796d",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 14 Further provision for rotation."
+    },
+    {
+      "id": "constitution_15_vacancy",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a premature vacancy the State Houses sitting and voting together, or the sole House, choose a replacement until term expiry.",
+      "boolean_inputs": [
+        "beforeTermEnd",
+        "stateHousesSitting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeTermEnd"
+          },
+          {
+            "var": "stateHousesSitting"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "15",
+      "provision_key": "v3:8401e5e56403ee716ac0488fed3fbc1494ba30796dd9a683b1ef2c4982b46b65",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies."
+    },
+    {
+      "id": "constitution_15_governor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If the State Parliament is not in session when notified, the Governor with Executive Council advice may appoint temporarily.",
+      "boolean_inputs": [
+        "beforeTermEnd",
+        "notInSessionAtNotice",
+        "executiveAdvice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeTermEnd"
+          },
+          {
+            "var": "notInSessionAtNotice"
+          },
+          {
+            "var": "executiveAdvice"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "15",
+      "provision_key": "v3:8401e5e56403ee716ac0488fed3fbc1494ba30796dd9a683b1ef2c4982b46b65",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies."
+    },
+    {
+      "id": "constitution_15_party_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The original endorsed candidate must also have publicly represented that status, and a party member must be available.",
+      "boolean_inputs": [
+        "originalChosenByPeople",
+        "originalPublicEndorsement",
+        "publicSelfRepresentation",
+        "partyMemberAvailable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalChosenByPeople"
+          },
+          {
+            "var": "originalPublicEndorsement"
+          },
+          {
+            "var": "publicSelfRepresentation"
+          },
+          {
+            "var": "partyMemberAvailable"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "15",
+      "provision_key": "v3:8401e5e56403ee716ac0488fed3fbc1494ba30796dd9a683b1ef2c4982b46b65",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies."
+    },
+    {
+      "id": "constitution_15_party_ok",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A replacement must be of the original party when the party requirement applies.",
+      "boolean_inputs": [
+        "partyRequired",
+        "candidateSameParty"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "partyRequired"
+            }
+          },
+          {
+            "var": "candidateSameParty"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "15",
+      "provision_key": "v3:8401e5e56403ee716ac0488fed3fbc1494ba30796dd9a683b1ef2c4982b46b65",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies."
+    },
+    {
+      "id": "constitution_15_loss",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A replacement losing party membership before taking the seat is deemed not chosen unless the party ceased to exist.",
+      "boolean_inputs": [
+        "chosenForParty",
+        "beforeSeat",
+        "ceasedParty",
+        "partyCeased"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chosenForParty"
+          },
+          {
+            "var": "beforeSeat"
+          },
+          {
+            "var": "ceasedParty"
+          },
+          {
+            "not": {
+              "var": "partyCeased"
+            }
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "15",
+      "provision_key": "v3:8401e5e56403ee716ac0488fed3fbc1494ba30796dd9a683b1ef2c4982b46b65",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies."
+    },
+    {
+      "id": "constitution_15_certify",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Governor certifies the name to the Governor-General.",
+      "boolean_inputs": [
+        "chosenOrAppointed"
+      ],
+      "formula": {
+        "var": "chosenOrAppointed"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "15",
+      "provision_key": "v3:8401e5e56403ee716ac0488fed3fbc1494ba30796dd9a683b1ef2c4982b46b65",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies."
+    },
+    {
+      "id": "constitution_15_legacy_unfilled",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified unfilled pre-1977 vacancy is treated as arising after commencement.",
+      "boolean_inputs": [
+        "lastElectionBeforeCommencement",
+        "vacancyBeforeCommencement",
+        "unfilledAtCommencement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lastElectionBeforeCommencement"
+          },
+          {
+            "var": "vacancyBeforeCommencement"
+          },
+          {
+            "var": "unfilledAtCommencement"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "15",
+      "provision_key": "v3:8401e5e56403ee716ac0488fed3fbc1494ba30796dd9a683b1ef2c4982b46b65",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies."
+    },
+    {
+      "id": "constitution_15_legacy_governor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified existing Governor appointee holds until fourteen days after the next session begins; further action follows this section.",
+      "boolean_inputs": [
+        "governorAppointeeAtCommencement",
+        "originalElectedVacancy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "governorAppointeeAtCommencement"
+          },
+          {
+            "var": "originalElectedVacancy"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "15",
+      "provision_key": "v3:8401e5e56403ee716ac0488fed3fbc1494ba30796dd9a683b1ef2c4982b46b65",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies."
+    },
+    {
+      "id": "constitution_15_legacy_chosen",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to the next paragraph, the specified State choice is deemed to last for the elected senator’s term.",
+      "boolean_inputs": [
+        "stateChosenAtCommencement",
+        "originalElectedVacancy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateChosenAtCommencement"
+          },
+          {
+            "var": "originalElectedVacancy"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "15",
+      "provision_key": "v3:8401e5e56403ee716ac0488fed3fbc1494ba30796dd9a683b1ef2c4982b46b65",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies."
+    },
+    {
+      "id": "constitution_15_legacy_simultaneous",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The final transitional paragraph applies to specified State choices at commencement of the simultaneous-elections law.",
+      "boolean_inputs": [
+        "simultaneousLawInForce",
+        "stateChosenAtLawCommencement",
+        "originalElectedVacancy"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "simultaneousLawInForce"
+          },
+          {
+            "var": "stateChosenAtLawCommencement"
+          },
+          {
+            "var": "originalElectedVacancy"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "15",
+      "provision_key": "v3:8401e5e56403ee716ac0488fed3fbc1494ba30796dd9a683b1ef2c4982b46b65",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies."
+    },
+    {
+      "id": "constitution_15_legacy_1978",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the specified 1978 term, the first House expiry or dissolution ends the deemed term.",
+      "boolean_inputs": [
+        "simultaneousTransition",
+        "originalTerm1978"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "simultaneousTransition"
+          },
+          {
+            "var": "originalTerm1978"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "15",
+      "provision_key": "v3:8401e5e56403ee716ac0488fed3fbc1494ba30796dd9a683b1ef2c4982b46b65",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies."
+    },
+    {
+      "id": "constitution_15_legacy_1981",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the specified 1981 term, the second House expiry or dissolution or earlier Senate dissolution ends the deemed term.",
+      "boolean_inputs": [
+        "simultaneousTransition",
+        "originalTerm1981"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "simultaneousTransition"
+          },
+          {
+            "var": "originalTerm1981"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "15",
+      "provision_key": "v3:8401e5e56403ee716ac0488fed3fbc1494ba30796dd9a683b1ef2c4982b46b65",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies."
+    },
+    {
+      "id": "constitution_15_temporary_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The temporary appointment expires at the earlier of fourteen days from the next State session or the term end.",
+      "unit": "days",
+      "value": 14,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "15",
+      "provision_key": "v3:8401e5e56403ee716ac0488fed3fbc1494ba30796dd9a683b1ef2c4982b46b65",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies."
+    },
+    {
+      "id": "constitution_16_same_qualifications",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Senator qualifications are the same as those of a member of the House of Representatives.",
+      "boolean_inputs": [
+        "houseQualified"
+      ],
+      "formula": {
+        "var": "houseQualified"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "16",
+      "provision_key": "v3:9ddc55e4dd6fb6054f0235c0179da03639dbe2f87a506e30a5a3d0bd378a8390",
+      "extractor_version": 5,
+      "excerpt_sha256": "6aac09dd860094f99f1aab6c73a8e64e4fb56f1ee41af44121cc12dad6efd1a4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 16 Qualifications of senator."
+    },
+    {
+      "id": "constitution_17_elect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Senate chooses a senator as President before other business and whenever the office is vacant.",
+      "boolean_inputs": [
+        "beforeOtherBusiness",
+        "vacancyInOffice"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "beforeOtherBusiness"
+          },
+          {
+            "var": "vacancyInOffice"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "17",
+      "provision_key": "v3:9811079a5a645739a17bb6b290e25e6eb20036f013d9430f6c54eb5003c8ca62",
+      "extractor_version": 5,
+      "excerpt_sha256": "84fc961a244e9c8578b34eeb27eb3af1b62bb64811db95c7326ceefb25cef318",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 17 Election of President."
+    },
+    {
+      "id": "constitution_17_cease",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The President ceases office on ceasing to be a senator.",
+      "boolean_inputs": [
+        "ceasedSenator"
+      ],
+      "formula": {
+        "var": "ceasedSenator"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "17",
+      "provision_key": "v3:9811079a5a645739a17bb6b290e25e6eb20036f013d9430f6c54eb5003c8ca62",
+      "extractor_version": 5,
+      "excerpt_sha256": "84fc961a244e9c8578b34eeb27eb3af1b62bb64811db95c7326ceefb25cef318",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 17 Election of President."
+    },
+    {
+      "id": "constitution_17_remove",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Senate may remove the President by vote.",
+      "boolean_inputs": [
+        "senateVote"
+      ],
+      "formula": {
+        "var": "senateVote"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "17",
+      "provision_key": "v3:9811079a5a645739a17bb6b290e25e6eb20036f013d9430f6c54eb5003c8ca62",
+      "extractor_version": 5,
+      "excerpt_sha256": "84fc961a244e9c8578b34eeb27eb3af1b62bb64811db95c7326ceefb25cef318",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 17 Election of President."
+    },
+    {
+      "id": "constitution_17_resign",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The President may resign office or seat by writing addressed to the Governor-General.",
+      "boolean_inputs": [
+        "writing",
+        "addressedGovernorGeneral"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writing"
+          },
+          {
+            "var": "addressedGovernorGeneral"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "17",
+      "provision_key": "v3:9811079a5a645739a17bb6b290e25e6eb20036f013d9430f6c54eb5003c8ca62",
+      "extractor_version": 5,
+      "excerpt_sha256": "84fc961a244e9c8578b34eeb27eb3af1b62bb64811db95c7326ceefb25cef318",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 17 Election of President."
+    },
+    {
+      "id": "constitution_18_acting",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Before or during absence the Senate may choose a senator to perform the President’s duties.",
+      "boolean_inputs": [
+        "beforeOrDuringAbsence",
+        "senatorChosen"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeOrDuringAbsence"
+          },
+          {
+            "var": "senatorChosen"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "18",
+      "provision_key": "v3:d62d3757bf8334e0d22c984c10debd3272782c5a28f7af827c90b8dd7772869d",
+      "extractor_version": 5,
+      "excerpt_sha256": "46c98bc6ee20273a3214e20df8da93b284aa0d9546040e80d64ecf427f1bee51",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 18 Absence of President."
+    },
+    {
+      "id": "constitution_19_resign",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A senator may resign by writing to the President, or to the Governor-General if there is no President or the President is outside the Commonwealth.",
+      "boolean_inputs": [
+        "writing",
+        "toPresident",
+        "noPresident",
+        "presidentAbsentCommonwealth",
+        "toGovernorGeneral"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writing"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": {
+                      "or": [
+                        {
+                          "var": "noPresident"
+                        },
+                        {
+                          "var": "presidentAbsentCommonwealth"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "var": "toPresident"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "or": [
+                      {
+                        "var": "noPresident"
+                      },
+                      {
+                        "var": "presidentAbsentCommonwealth"
+                      }
+                    ]
+                  },
+                  {
+                    "var": "toGovernorGeneral"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "19",
+      "provision_key": "v3:915103aae9eaf72ead1277596ac0fe14a58ad6e8db52100e254f9d6e2bea8e13",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7cb7ff5b9675807f5af1328e75fafaf9c661d54432f7361493b5f3c5114cc31",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 19 Resignation of senator."
+    },
+    {
+      "id": "constitution_20_vacancy",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A senator’s place becomes vacant on failure to attend for two consecutive months of a session without Senate permission.",
+      "boolean_inputs": [
+        "failedToAttendTwoConsecutiveMonthsInSession",
+        "withoutPermission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "failedToAttendTwoConsecutiveMonthsInSession"
+          },
+          {
+            "var": "withoutPermission"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "20",
+      "provision_key": "v3:5c5a494ad19584429f26777e46b2a1f052a3c747fccf5cb9ac7adef1ba81dfee",
+      "extractor_version": 5,
+      "excerpt_sha256": "ad6c5e2b9de4646df868ef8617101d2469c2fcf22898360292359e7dea74b6fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 20 Vacancy by absence."
+    },
+    {
+      "id": "constitution_20_absence_months",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The period is two consecutive months of a session.",
+      "unit": "months",
+      "value": 2,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "20",
+      "provision_key": "v3:5c5a494ad19584429f26777e46b2a1f052a3c747fccf5cb9ac7adef1ba81dfee",
+      "extractor_version": 5,
+      "excerpt_sha256": "ad6c5e2b9de4646df868ef8617101d2469c2fcf22898360292359e7dea74b6fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 20 Vacancy by absence."
+    },
+    {
+      "id": "constitution_21_notify",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The President, or the Governor-General if there is no President or the President is outside the Commonwealth, notifies the relevant State Governor.",
+      "boolean_inputs": [
+        "vacancy",
+        "presidentAvailable",
+        "governorGeneralFallback",
+        "notifiedGovernorState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "vacancy"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "presidentAvailable"
+                  },
+                  {
+                    "var": "notifiedGovernorState"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "presidentAvailable"
+                    }
+                  },
+                  {
+                    "var": "governorGeneralFallback"
+                  },
+                  {
+                    "var": "notifiedGovernorState"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "21",
+      "provision_key": "v3:258956c4d136ad9f2aae0079b975e93133522f5644cab34ffcd3dc2844ba12e4",
+      "extractor_version": 5,
+      "excerpt_sha256": "d951f5bae1e4e351ac6cf380efea50caee0aaf8656bced684c6d5be1b3eb79de",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part II. — The Senate. / section 21 Vacancy to be notified."
     }
   ]
 }

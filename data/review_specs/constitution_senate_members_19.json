@@ -1,0 +1,82 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "19",
+  "provision_key": "v3:915103aae9eaf72ead1277596ac0fe14a58ad6e8db52100e254f9d6e2bea8e13",
+  "provision_sha256": "c7cb7ff5b9675807f5af1328e75fafaf9c661d54432f7361493b5f3c5114cc31",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "19": {
+      "start": 0,
+      "end": 241,
+      "sha256": "c7cb7ff5b9675807f5af1328e75fafaf9c661d54432f7361493b5f3c5114cc31"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_19_resign",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "writing",
+        "toPresident",
+        "noPresident",
+        "presidentAbsentCommonwealth",
+        "toGovernorGeneral"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writing"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": {
+                      "or": [
+                        {
+                          "var": "noPresident"
+                        },
+                        {
+                          "var": "presidentAbsentCommonwealth"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "var": "toPresident"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "or": [
+                      {
+                        "var": "noPresident"
+                      },
+                      {
+                        "var": "presidentAbsentCommonwealth"
+                      }
+                    ]
+                  },
+                  {
+                    "var": "toGovernorGeneral"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A senator may resign by writing to the President, or to the Governor-General if there is no President or the President is outside the Commonwealth.",
+      "passage_ids": [
+        "19"
+      ]
+    }
+  ]
+}

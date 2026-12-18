@@ -1,0 +1,53 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "20",
+  "provision_key": "v3:5c5a494ad19584429f26777e46b2a1f052a3c747fccf5cb9ac7adef1ba81dfee",
+  "provision_sha256": "ad6c5e2b9de4646df868ef8617101d2469c2fcf22898360292359e7dea74b6fa",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "20": {
+      "start": 0,
+      "end": 199,
+      "sha256": "ad6c5e2b9de4646df868ef8617101d2469c2fcf22898360292359e7dea74b6fa"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_20_vacancy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "failedToAttendTwoConsecutiveMonthsInSession",
+        "withoutPermission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "failedToAttendTwoConsecutiveMonthsInSession"
+          },
+          {
+            "var": "withoutPermission"
+          }
+        ]
+      },
+      "review_note": "A senator’s place becomes vacant on failure to attend for two consecutive months of a session without Senate permission.",
+      "passage_ids": [
+        "20"
+      ]
+    },
+    {
+      "id": "constitution_20_absence_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 2,
+      "unit": "months",
+      "review_note": "The period is two consecutive months of a session.",
+      "passage_ids": [
+        "20"
+      ]
+    }
+  ]
+}

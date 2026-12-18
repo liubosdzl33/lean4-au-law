@@ -877,6 +877,426 @@ theorem constitution_14_rotation_depends_on_necessaryForRotation :
 theorem constitution_14_rotation_rejecting_assignment :
     constitution_14_rotation false false = false := rfl
 
+/- Reviewed on 2026-12-18. For a premature vacancy the State Houses sitting and voting together, or the sole House, choose a replacement until term expiry.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532. -/
+def constitution_15_vacancy (beforeTermEnd stateHousesSitting : Bool) : Bool :=
+  (beforeTermEnd && stateHousesSitting)
+theorem constitution_15_vacancy_satisfying_assignment :
+    constitution_15_vacancy true true = true := rfl
+theorem constitution_15_vacancy_depends_on_beforeTermEnd :
+    (constitution_15_vacancy false true = false) ∧
+      constitution_15_vacancy true true = true := by constructor <;> rfl
+theorem constitution_15_vacancy_depends_on_stateHousesSitting :
+    (constitution_15_vacancy true false = false) ∧
+      constitution_15_vacancy true true = true := by constructor <;> rfl
+theorem constitution_15_vacancy_rejecting_assignment :
+    constitution_15_vacancy false false = false := rfl
+
+/- Reviewed on 2026-12-18. If the State Parliament is not in session when notified, the Governor with Executive Council advice may appoint temporarily.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532. -/
+def constitution_15_governor (beforeTermEnd notInSessionAtNotice executiveAdvice : Bool) : Bool :=
+  (beforeTermEnd && notInSessionAtNotice && executiveAdvice)
+theorem constitution_15_governor_satisfying_assignment :
+    constitution_15_governor true true true = true := rfl
+theorem constitution_15_governor_depends_on_beforeTermEnd :
+    (constitution_15_governor false true true = false) ∧
+      constitution_15_governor true true true = true := by constructor <;> rfl
+theorem constitution_15_governor_depends_on_notInSessionAtNotice :
+    (constitution_15_governor true false true = false) ∧
+      constitution_15_governor true true true = true := by constructor <;> rfl
+theorem constitution_15_governor_depends_on_executiveAdvice :
+    (constitution_15_governor true true false = false) ∧
+      constitution_15_governor true true true = true := by constructor <;> rfl
+theorem constitution_15_governor_rejecting_assignment :
+    constitution_15_governor false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The original endorsed candidate must also have publicly represented that status, and a party member must be available.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532. -/
+def constitution_15_party_required (originalChosenByPeople originalPublicEndorsement publicSelfRepresentation partyMemberAvailable : Bool) : Bool :=
+  (originalChosenByPeople && originalPublicEndorsement && publicSelfRepresentation && partyMemberAvailable)
+theorem constitution_15_party_required_satisfying_assignment :
+    constitution_15_party_required true true true true = true := rfl
+theorem constitution_15_party_required_depends_on_originalChosenByPeople :
+    (constitution_15_party_required false true true true = false) ∧
+      constitution_15_party_required true true true true = true := by constructor <;> rfl
+theorem constitution_15_party_required_depends_on_originalPublicEndorsement :
+    (constitution_15_party_required true false true true = false) ∧
+      constitution_15_party_required true true true true = true := by constructor <;> rfl
+theorem constitution_15_party_required_depends_on_publicSelfRepresentation :
+    (constitution_15_party_required true true false true = false) ∧
+      constitution_15_party_required true true true true = true := by constructor <;> rfl
+theorem constitution_15_party_required_depends_on_partyMemberAvailable :
+    (constitution_15_party_required true true true false = false) ∧
+      constitution_15_party_required true true true true = true := by constructor <;> rfl
+theorem constitution_15_party_required_rejecting_assignment :
+    constitution_15_party_required false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A replacement must be of the original party when the party requirement applies.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532. -/
+def constitution_15_party_ok (partyRequired candidateSameParty : Bool) : Bool :=
+  ((!partyRequired) || candidateSameParty)
+theorem constitution_15_party_ok_satisfying_assignment :
+    constitution_15_party_ok false false = true := rfl
+theorem constitution_15_party_ok_depends_on_partyRequired :
+    (constitution_15_party_ok false false = true) ∧
+      constitution_15_party_ok true false = false := by constructor <;> rfl
+theorem constitution_15_party_ok_depends_on_candidateSameParty :
+    (constitution_15_party_ok true false = false) ∧
+      constitution_15_party_ok true true = true := by constructor <;> rfl
+theorem constitution_15_party_ok_rejecting_assignment :
+    constitution_15_party_ok true false = false := rfl
+
+/- Reviewed on 2026-12-18. A replacement losing party membership before taking the seat is deemed not chosen unless the party ceased to exist.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532. -/
+def constitution_15_loss (chosenForParty beforeSeat ceasedParty partyCeased : Bool) : Bool :=
+  (chosenForParty && beforeSeat && ceasedParty && (!partyCeased))
+theorem constitution_15_loss_satisfying_assignment :
+    constitution_15_loss true true true false = true := rfl
+theorem constitution_15_loss_depends_on_chosenForParty :
+    (constitution_15_loss false true true false = false) ∧
+      constitution_15_loss true true true false = true := by constructor <;> rfl
+theorem constitution_15_loss_depends_on_beforeSeat :
+    (constitution_15_loss true false true false = false) ∧
+      constitution_15_loss true true true false = true := by constructor <;> rfl
+theorem constitution_15_loss_depends_on_ceasedParty :
+    (constitution_15_loss true true false false = false) ∧
+      constitution_15_loss true true true false = true := by constructor <;> rfl
+theorem constitution_15_loss_depends_on_partyCeased :
+    (constitution_15_loss true true true false = true) ∧
+      constitution_15_loss true true true true = false := by constructor <;> rfl
+theorem constitution_15_loss_rejecting_assignment :
+    constitution_15_loss false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Governor certifies the name to the Governor-General.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532. -/
+def constitution_15_certify (chosenOrAppointed : Bool) : Bool :=
+  chosenOrAppointed
+theorem constitution_15_certify_satisfying_assignment :
+    constitution_15_certify true = true := rfl
+theorem constitution_15_certify_depends_on_chosenOrAppointed :
+    (constitution_15_certify false = false) ∧
+      constitution_15_certify true = true := by constructor <;> rfl
+theorem constitution_15_certify_rejecting_assignment :
+    constitution_15_certify false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified unfilled pre-1977 vacancy is treated as arising after commencement.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532. -/
+def constitution_15_legacy_unfilled (lastElectionBeforeCommencement vacancyBeforeCommencement unfilledAtCommencement : Bool) : Bool :=
+  (lastElectionBeforeCommencement && vacancyBeforeCommencement && unfilledAtCommencement)
+theorem constitution_15_legacy_unfilled_satisfying_assignment :
+    constitution_15_legacy_unfilled true true true = true := rfl
+theorem constitution_15_legacy_unfilled_depends_on_lastElectionBeforeCommencement :
+    (constitution_15_legacy_unfilled false true true = false) ∧
+      constitution_15_legacy_unfilled true true true = true := by constructor <;> rfl
+theorem constitution_15_legacy_unfilled_depends_on_vacancyBeforeCommencement :
+    (constitution_15_legacy_unfilled true false true = false) ∧
+      constitution_15_legacy_unfilled true true true = true := by constructor <;> rfl
+theorem constitution_15_legacy_unfilled_depends_on_unfilledAtCommencement :
+    (constitution_15_legacy_unfilled true true false = false) ∧
+      constitution_15_legacy_unfilled true true true = true := by constructor <;> rfl
+theorem constitution_15_legacy_unfilled_rejecting_assignment :
+    constitution_15_legacy_unfilled false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified existing Governor appointee holds until fourteen days after the next session begins; further action follows this section.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532. -/
+def constitution_15_legacy_governor (governorAppointeeAtCommencement originalElectedVacancy : Bool) : Bool :=
+  (governorAppointeeAtCommencement && originalElectedVacancy)
+theorem constitution_15_legacy_governor_satisfying_assignment :
+    constitution_15_legacy_governor true true = true := rfl
+theorem constitution_15_legacy_governor_depends_on_governorAppointeeAtCommencement :
+    (constitution_15_legacy_governor false true = false) ∧
+      constitution_15_legacy_governor true true = true := by constructor <;> rfl
+theorem constitution_15_legacy_governor_depends_on_originalElectedVacancy :
+    (constitution_15_legacy_governor true false = false) ∧
+      constitution_15_legacy_governor true true = true := by constructor <;> rfl
+theorem constitution_15_legacy_governor_rejecting_assignment :
+    constitution_15_legacy_governor false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subject to the next paragraph, the specified State choice is deemed to last for the elected senator’s term.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532. -/
+def constitution_15_legacy_chosen (stateChosenAtCommencement originalElectedVacancy : Bool) : Bool :=
+  (stateChosenAtCommencement && originalElectedVacancy)
+theorem constitution_15_legacy_chosen_satisfying_assignment :
+    constitution_15_legacy_chosen true true = true := rfl
+theorem constitution_15_legacy_chosen_depends_on_stateChosenAtCommencement :
+    (constitution_15_legacy_chosen false true = false) ∧
+      constitution_15_legacy_chosen true true = true := by constructor <;> rfl
+theorem constitution_15_legacy_chosen_depends_on_originalElectedVacancy :
+    (constitution_15_legacy_chosen true false = false) ∧
+      constitution_15_legacy_chosen true true = true := by constructor <;> rfl
+theorem constitution_15_legacy_chosen_rejecting_assignment :
+    constitution_15_legacy_chosen false false = false := rfl
+
+/- Reviewed on 2026-12-18. The final transitional paragraph applies to specified State choices at commencement of the simultaneous-elections law.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532. -/
+def constitution_15_legacy_simultaneous (simultaneousLawInForce stateChosenAtLawCommencement originalElectedVacancy : Bool) : Bool :=
+  (simultaneousLawInForce && stateChosenAtLawCommencement && originalElectedVacancy)
+theorem constitution_15_legacy_simultaneous_satisfying_assignment :
+    constitution_15_legacy_simultaneous true true true = true := rfl
+theorem constitution_15_legacy_simultaneous_depends_on_simultaneousLawInForce :
+    (constitution_15_legacy_simultaneous false true true = false) ∧
+      constitution_15_legacy_simultaneous true true true = true := by constructor <;> rfl
+theorem constitution_15_legacy_simultaneous_depends_on_stateChosenAtLawCommencement :
+    (constitution_15_legacy_simultaneous true false true = false) ∧
+      constitution_15_legacy_simultaneous true true true = true := by constructor <;> rfl
+theorem constitution_15_legacy_simultaneous_depends_on_originalElectedVacancy :
+    (constitution_15_legacy_simultaneous true true false = false) ∧
+      constitution_15_legacy_simultaneous true true true = true := by constructor <;> rfl
+theorem constitution_15_legacy_simultaneous_rejecting_assignment :
+    constitution_15_legacy_simultaneous false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For the specified 1978 term, the first House expiry or dissolution ends the deemed term.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532. -/
+def constitution_15_legacy_1978 (simultaneousTransition originalTerm1978 : Bool) : Bool :=
+  (simultaneousTransition && originalTerm1978)
+theorem constitution_15_legacy_1978_satisfying_assignment :
+    constitution_15_legacy_1978 true true = true := rfl
+theorem constitution_15_legacy_1978_depends_on_simultaneousTransition :
+    (constitution_15_legacy_1978 false true = false) ∧
+      constitution_15_legacy_1978 true true = true := by constructor <;> rfl
+theorem constitution_15_legacy_1978_depends_on_originalTerm1978 :
+    (constitution_15_legacy_1978 true false = false) ∧
+      constitution_15_legacy_1978 true true = true := by constructor <;> rfl
+theorem constitution_15_legacy_1978_rejecting_assignment :
+    constitution_15_legacy_1978 false false = false := rfl
+
+/- Reviewed on 2026-12-18. For the specified 1981 term, the second House expiry or dissolution or earlier Senate dissolution ends the deemed term.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532. -/
+def constitution_15_legacy_1981 (simultaneousTransition originalTerm1981 : Bool) : Bool :=
+  (simultaneousTransition && originalTerm1981)
+theorem constitution_15_legacy_1981_satisfying_assignment :
+    constitution_15_legacy_1981 true true = true := rfl
+theorem constitution_15_legacy_1981_depends_on_simultaneousTransition :
+    (constitution_15_legacy_1981 false true = false) ∧
+      constitution_15_legacy_1981 true true = true := by constructor <;> rfl
+theorem constitution_15_legacy_1981_depends_on_originalTerm1981 :
+    (constitution_15_legacy_1981 true false = false) ∧
+      constitution_15_legacy_1981 true true = true := by constructor <;> rfl
+theorem constitution_15_legacy_1981_rejecting_assignment :
+    constitution_15_legacy_1981 false false = false := rfl
+
+/- Reviewed on 2026-12-18. The temporary appointment expires at the earlier of fourteen days from the next State session or the term end.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 15 Casual vacancies..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9d7ba3b01e633d62784ed8d6d5cf03231fa79729c9887c759962b150e06b3532. -/
+/-- The source amount is expressed in days. -/
+def constitution_15_temporary_days : Nat := 14
+theorem constitution_15_temporary_days_equals_14 : constitution_15_temporary_days = 14 := rfl
+
+/- Reviewed on 2026-12-18. Senator qualifications are the same as those of a member of the House of Representatives.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 16 Qualifications of senator..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 6aac09dd860094f99f1aab6c73a8e64e4fb56f1ee41af44121cc12dad6efd1a4. -/
+def constitution_16_same_qualifications (houseQualified : Bool) : Bool :=
+  houseQualified
+theorem constitution_16_same_qualifications_satisfying_assignment :
+    constitution_16_same_qualifications true = true := rfl
+theorem constitution_16_same_qualifications_depends_on_houseQualified :
+    (constitution_16_same_qualifications false = false) ∧
+      constitution_16_same_qualifications true = true := by constructor <;> rfl
+theorem constitution_16_same_qualifications_rejecting_assignment :
+    constitution_16_same_qualifications false = false := rfl
+
+/- Reviewed on 2026-12-18. The Senate chooses a senator as President before other business and whenever the office is vacant.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 17 Election of President..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 84fc961a244e9c8578b34eeb27eb3af1b62bb64811db95c7326ceefb25cef318. -/
+def constitution_17_elect (beforeOtherBusiness vacancyInOffice : Bool) : Bool :=
+  (beforeOtherBusiness || vacancyInOffice)
+theorem constitution_17_elect_satisfying_assignment :
+    constitution_17_elect false true = true := rfl
+theorem constitution_17_elect_depends_on_beforeOtherBusiness :
+    (constitution_17_elect false false = false) ∧
+      constitution_17_elect true false = true := by constructor <;> rfl
+theorem constitution_17_elect_depends_on_vacancyInOffice :
+    (constitution_17_elect false false = false) ∧
+      constitution_17_elect false true = true := by constructor <;> rfl
+theorem constitution_17_elect_rejecting_assignment :
+    constitution_17_elect false false = false := rfl
+
+/- Reviewed on 2026-12-18. The President ceases office on ceasing to be a senator.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 17 Election of President..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 84fc961a244e9c8578b34eeb27eb3af1b62bb64811db95c7326ceefb25cef318. -/
+def constitution_17_cease (ceasedSenator : Bool) : Bool :=
+  ceasedSenator
+theorem constitution_17_cease_satisfying_assignment :
+    constitution_17_cease true = true := rfl
+theorem constitution_17_cease_depends_on_ceasedSenator :
+    (constitution_17_cease false = false) ∧
+      constitution_17_cease true = true := by constructor <;> rfl
+theorem constitution_17_cease_rejecting_assignment :
+    constitution_17_cease false = false := rfl
+
+/- Reviewed on 2026-12-18. The Senate may remove the President by vote.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 17 Election of President..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 84fc961a244e9c8578b34eeb27eb3af1b62bb64811db95c7326ceefb25cef318. -/
+def constitution_17_remove (senateVote : Bool) : Bool :=
+  senateVote
+theorem constitution_17_remove_satisfying_assignment :
+    constitution_17_remove true = true := rfl
+theorem constitution_17_remove_depends_on_senateVote :
+    (constitution_17_remove false = false) ∧
+      constitution_17_remove true = true := by constructor <;> rfl
+theorem constitution_17_remove_rejecting_assignment :
+    constitution_17_remove false = false := rfl
+
+/- Reviewed on 2026-12-18. The President may resign office or seat by writing addressed to the Governor-General.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 17 Election of President..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 84fc961a244e9c8578b34eeb27eb3af1b62bb64811db95c7326ceefb25cef318. -/
+def constitution_17_resign (writing addressedGovernorGeneral : Bool) : Bool :=
+  (writing && addressedGovernorGeneral)
+theorem constitution_17_resign_satisfying_assignment :
+    constitution_17_resign true true = true := rfl
+theorem constitution_17_resign_depends_on_writing :
+    (constitution_17_resign false true = false) ∧
+      constitution_17_resign true true = true := by constructor <;> rfl
+theorem constitution_17_resign_depends_on_addressedGovernorGeneral :
+    (constitution_17_resign true false = false) ∧
+      constitution_17_resign true true = true := by constructor <;> rfl
+theorem constitution_17_resign_rejecting_assignment :
+    constitution_17_resign false false = false := rfl
+
+/- Reviewed on 2026-12-18. Before or during absence the Senate may choose a senator to perform the President’s duties.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 18 Absence of President..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 46c98bc6ee20273a3214e20df8da93b284aa0d9546040e80d64ecf427f1bee51. -/
+def constitution_18_acting (beforeOrDuringAbsence senatorChosen : Bool) : Bool :=
+  (beforeOrDuringAbsence && senatorChosen)
+theorem constitution_18_acting_satisfying_assignment :
+    constitution_18_acting true true = true := rfl
+theorem constitution_18_acting_depends_on_beforeOrDuringAbsence :
+    (constitution_18_acting false true = false) ∧
+      constitution_18_acting true true = true := by constructor <;> rfl
+theorem constitution_18_acting_depends_on_senatorChosen :
+    (constitution_18_acting true false = false) ∧
+      constitution_18_acting true true = true := by constructor <;> rfl
+theorem constitution_18_acting_rejecting_assignment :
+    constitution_18_acting false false = false := rfl
+
+/- Reviewed on 2026-12-18. A senator may resign by writing to the President, or to the Governor-General if there is no President or the President is outside the Commonwealth.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 19 Resignation of senator..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: c7cb7ff5b9675807f5af1328e75fafaf9c661d54432f7361493b5f3c5114cc31. -/
+def constitution_19_resign (writing toPresident noPresident presidentAbsentCommonwealth toGovernorGeneral : Bool) : Bool :=
+  (writing && (((!(noPresident || presidentAbsentCommonwealth)) && toPresident) || ((noPresident || presidentAbsentCommonwealth) && toGovernorGeneral)))
+theorem constitution_19_resign_satisfying_assignment :
+    constitution_19_resign true false false true true = true := rfl
+theorem constitution_19_resign_depends_on_writing :
+    (constitution_19_resign false false false true true = false) ∧
+      constitution_19_resign true false false true true = true := by constructor <;> rfl
+theorem constitution_19_resign_depends_on_toPresident :
+    (constitution_19_resign true false false false false = false) ∧
+      constitution_19_resign true true false false false = true := by constructor <;> rfl
+theorem constitution_19_resign_depends_on_noPresident :
+    (constitution_19_resign true false false false true = false) ∧
+      constitution_19_resign true false true false true = true := by constructor <;> rfl
+theorem constitution_19_resign_depends_on_presidentAbsentCommonwealth :
+    (constitution_19_resign true false false false true = false) ∧
+      constitution_19_resign true false false true true = true := by constructor <;> rfl
+theorem constitution_19_resign_depends_on_toGovernorGeneral :
+    (constitution_19_resign true false false true false = false) ∧
+      constitution_19_resign true false false true true = true := by constructor <;> rfl
+theorem constitution_19_resign_rejecting_assignment :
+    constitution_19_resign false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A senator’s place becomes vacant on failure to attend for two consecutive months of a session without Senate permission.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 20 Vacancy by absence..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: ad6c5e2b9de4646df868ef8617101d2469c2fcf22898360292359e7dea74b6fa. -/
+def constitution_20_vacancy (failedToAttendTwoConsecutiveMonthsInSession withoutPermission : Bool) : Bool :=
+  (failedToAttendTwoConsecutiveMonthsInSession && withoutPermission)
+theorem constitution_20_vacancy_satisfying_assignment :
+    constitution_20_vacancy true true = true := rfl
+theorem constitution_20_vacancy_depends_on_failedToAttendTwoConsecutiveMonthsInSession :
+    (constitution_20_vacancy false true = false) ∧
+      constitution_20_vacancy true true = true := by constructor <;> rfl
+theorem constitution_20_vacancy_depends_on_withoutPermission :
+    (constitution_20_vacancy true false = false) ∧
+      constitution_20_vacancy true true = true := by constructor <;> rfl
+theorem constitution_20_vacancy_rejecting_assignment :
+    constitution_20_vacancy false false = false := rfl
+
+/- Reviewed on 2026-12-18. The period is two consecutive months of a session.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 20 Vacancy by absence..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: ad6c5e2b9de4646df868ef8617101d2469c2fcf22898360292359e7dea74b6fa. -/
+/-- The source amount is expressed in months. -/
+def constitution_20_absence_months : Nat := 2
+theorem constitution_20_absence_months_equals_2 : constitution_20_absence_months = 2 := rfl
+
+/- Reviewed on 2026-12-18. The President, or the Governor-General if there is no President or the President is outside the Commonwealth, notifies the relevant State Governor.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part II. — The Senate. / section 21 Vacancy to be notified..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: d951f5bae1e4e351ac6cf380efea50caee0aaf8656bced684c6d5be1b3eb79de. -/
+def constitution_21_notify (vacancy presidentAvailable governorGeneralFallback notifiedGovernorState : Bool) : Bool :=
+  (vacancy && ((presidentAvailable && notifiedGovernorState) || ((!presidentAvailable) && governorGeneralFallback && notifiedGovernorState)))
+theorem constitution_21_notify_satisfying_assignment :
+    constitution_21_notify true false true true = true := rfl
+theorem constitution_21_notify_depends_on_vacancy :
+    (constitution_21_notify false false true true = false) ∧
+      constitution_21_notify true false true true = true := by constructor <;> rfl
+theorem constitution_21_notify_depends_on_presidentAvailable :
+    (constitution_21_notify true false false true = false) ∧
+      constitution_21_notify true true false true = true := by constructor <;> rfl
+theorem constitution_21_notify_depends_on_governorGeneralFallback :
+    (constitution_21_notify true false false true = false) ∧
+      constitution_21_notify true false true true = true := by constructor <;> rfl
+theorem constitution_21_notify_depends_on_notifiedGovernorState :
+    (constitution_21_notify true false true false = false) ∧
+      constitution_21_notify true false true true = true := by constructor <;> rfl
+theorem constitution_21_notify_rejecting_assignment :
+    constitution_21_notify false false false false = false := rfl
+
 def constitution_legislative_power_truth_table : List Bool :=
   (booleanAssignments 1).map (fun inputs =>
     match inputs with
@@ -1356,5 +1776,257 @@ theorem constitution_14_rotation_input_assignments_are_distinct : (booleanAssign
 theorem constitution_14_rotation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem constitution_14_rotation_truth_table_true_count : booleanTrueCount constitution_14_rotation_truth_table = 1 := by decide
 theorem constitution_14_rotation_truth_table_false_count : booleanFalseCount constitution_14_rotation_truth_table = 3 := by decide
+
+def constitution_15_vacancy_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [beforeTermEnd, stateHousesSitting] =>
+        constitution_15_vacancy beforeTermEnd stateHousesSitting
+    | _ => false)
+theorem constitution_15_vacancy_truth_table_row_count : constitution_15_vacancy_truth_table.length = 4 := by simp [constitution_15_vacancy_truth_table, booleanAssignments_length]
+theorem constitution_15_vacancy_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_15_vacancy_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_15_vacancy_truth_table_true_count : booleanTrueCount constitution_15_vacancy_truth_table = 1 := by decide
+theorem constitution_15_vacancy_truth_table_false_count : booleanFalseCount constitution_15_vacancy_truth_table = 3 := by decide
+
+def constitution_15_governor_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [beforeTermEnd, notInSessionAtNotice, executiveAdvice] =>
+        constitution_15_governor beforeTermEnd notInSessionAtNotice executiveAdvice
+    | _ => false)
+theorem constitution_15_governor_truth_table_row_count : constitution_15_governor_truth_table.length = 8 := by simp [constitution_15_governor_truth_table, booleanAssignments_length]
+theorem constitution_15_governor_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_15_governor_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_15_governor_truth_table_true_count : booleanTrueCount constitution_15_governor_truth_table = 1 := by decide
+theorem constitution_15_governor_truth_table_false_count : booleanFalseCount constitution_15_governor_truth_table = 7 := by decide
+
+def constitution_15_party_required_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [originalChosenByPeople, originalPublicEndorsement, publicSelfRepresentation, partyMemberAvailable] =>
+        constitution_15_party_required originalChosenByPeople originalPublicEndorsement publicSelfRepresentation partyMemberAvailable
+    | _ => false)
+theorem constitution_15_party_required_truth_table_row_count : constitution_15_party_required_truth_table.length = 16 := by simp [constitution_15_party_required_truth_table, booleanAssignments_length]
+theorem constitution_15_party_required_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_15_party_required_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_15_party_required_truth_table_true_count : booleanTrueCount constitution_15_party_required_truth_table = 1 := by decide
+theorem constitution_15_party_required_truth_table_false_count : booleanFalseCount constitution_15_party_required_truth_table = 15 := by decide
+
+def constitution_15_party_ok_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [partyRequired, candidateSameParty] =>
+        constitution_15_party_ok partyRequired candidateSameParty
+    | _ => false)
+theorem constitution_15_party_ok_truth_table_row_count : constitution_15_party_ok_truth_table.length = 4 := by simp [constitution_15_party_ok_truth_table, booleanAssignments_length]
+theorem constitution_15_party_ok_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_15_party_ok_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_15_party_ok_truth_table_true_count : booleanTrueCount constitution_15_party_ok_truth_table = 3 := by decide
+theorem constitution_15_party_ok_truth_table_false_count : booleanFalseCount constitution_15_party_ok_truth_table = 1 := by decide
+
+def constitution_15_loss_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [chosenForParty, beforeSeat, ceasedParty, partyCeased] =>
+        constitution_15_loss chosenForParty beforeSeat ceasedParty partyCeased
+    | _ => false)
+theorem constitution_15_loss_truth_table_row_count : constitution_15_loss_truth_table.length = 16 := by simp [constitution_15_loss_truth_table, booleanAssignments_length]
+theorem constitution_15_loss_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_15_loss_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_15_loss_truth_table_true_count : booleanTrueCount constitution_15_loss_truth_table = 1 := by decide
+theorem constitution_15_loss_truth_table_false_count : booleanFalseCount constitution_15_loss_truth_table = 15 := by decide
+
+def constitution_15_certify_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [chosenOrAppointed] =>
+        constitution_15_certify chosenOrAppointed
+    | _ => false)
+theorem constitution_15_certify_truth_table_row_count : constitution_15_certify_truth_table.length = 2 := by simp [constitution_15_certify_truth_table, booleanAssignments_length]
+theorem constitution_15_certify_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_15_certify_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_15_certify_truth_table_true_count : booleanTrueCount constitution_15_certify_truth_table = 1 := by decide
+theorem constitution_15_certify_truth_table_false_count : booleanFalseCount constitution_15_certify_truth_table = 1 := by decide
+
+def constitution_15_legacy_unfilled_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [lastElectionBeforeCommencement, vacancyBeforeCommencement, unfilledAtCommencement] =>
+        constitution_15_legacy_unfilled lastElectionBeforeCommencement vacancyBeforeCommencement unfilledAtCommencement
+    | _ => false)
+theorem constitution_15_legacy_unfilled_truth_table_row_count : constitution_15_legacy_unfilled_truth_table.length = 8 := by simp [constitution_15_legacy_unfilled_truth_table, booleanAssignments_length]
+theorem constitution_15_legacy_unfilled_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_15_legacy_unfilled_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_15_legacy_unfilled_truth_table_true_count : booleanTrueCount constitution_15_legacy_unfilled_truth_table = 1 := by decide
+theorem constitution_15_legacy_unfilled_truth_table_false_count : booleanFalseCount constitution_15_legacy_unfilled_truth_table = 7 := by decide
+
+def constitution_15_legacy_governor_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [governorAppointeeAtCommencement, originalElectedVacancy] =>
+        constitution_15_legacy_governor governorAppointeeAtCommencement originalElectedVacancy
+    | _ => false)
+theorem constitution_15_legacy_governor_truth_table_row_count : constitution_15_legacy_governor_truth_table.length = 4 := by simp [constitution_15_legacy_governor_truth_table, booleanAssignments_length]
+theorem constitution_15_legacy_governor_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_15_legacy_governor_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_15_legacy_governor_truth_table_true_count : booleanTrueCount constitution_15_legacy_governor_truth_table = 1 := by decide
+theorem constitution_15_legacy_governor_truth_table_false_count : booleanFalseCount constitution_15_legacy_governor_truth_table = 3 := by decide
+
+def constitution_15_legacy_chosen_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [stateChosenAtCommencement, originalElectedVacancy] =>
+        constitution_15_legacy_chosen stateChosenAtCommencement originalElectedVacancy
+    | _ => false)
+theorem constitution_15_legacy_chosen_truth_table_row_count : constitution_15_legacy_chosen_truth_table.length = 4 := by simp [constitution_15_legacy_chosen_truth_table, booleanAssignments_length]
+theorem constitution_15_legacy_chosen_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_15_legacy_chosen_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_15_legacy_chosen_truth_table_true_count : booleanTrueCount constitution_15_legacy_chosen_truth_table = 1 := by decide
+theorem constitution_15_legacy_chosen_truth_table_false_count : booleanFalseCount constitution_15_legacy_chosen_truth_table = 3 := by decide
+
+def constitution_15_legacy_simultaneous_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [simultaneousLawInForce, stateChosenAtLawCommencement, originalElectedVacancy] =>
+        constitution_15_legacy_simultaneous simultaneousLawInForce stateChosenAtLawCommencement originalElectedVacancy
+    | _ => false)
+theorem constitution_15_legacy_simultaneous_truth_table_row_count : constitution_15_legacy_simultaneous_truth_table.length = 8 := by simp [constitution_15_legacy_simultaneous_truth_table, booleanAssignments_length]
+theorem constitution_15_legacy_simultaneous_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_15_legacy_simultaneous_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_15_legacy_simultaneous_truth_table_true_count : booleanTrueCount constitution_15_legacy_simultaneous_truth_table = 1 := by decide
+theorem constitution_15_legacy_simultaneous_truth_table_false_count : booleanFalseCount constitution_15_legacy_simultaneous_truth_table = 7 := by decide
+
+def constitution_15_legacy_1978_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [simultaneousTransition, originalTerm1978] =>
+        constitution_15_legacy_1978 simultaneousTransition originalTerm1978
+    | _ => false)
+theorem constitution_15_legacy_1978_truth_table_row_count : constitution_15_legacy_1978_truth_table.length = 4 := by simp [constitution_15_legacy_1978_truth_table, booleanAssignments_length]
+theorem constitution_15_legacy_1978_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_15_legacy_1978_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_15_legacy_1978_truth_table_true_count : booleanTrueCount constitution_15_legacy_1978_truth_table = 1 := by decide
+theorem constitution_15_legacy_1978_truth_table_false_count : booleanFalseCount constitution_15_legacy_1978_truth_table = 3 := by decide
+
+def constitution_15_legacy_1981_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [simultaneousTransition, originalTerm1981] =>
+        constitution_15_legacy_1981 simultaneousTransition originalTerm1981
+    | _ => false)
+theorem constitution_15_legacy_1981_truth_table_row_count : constitution_15_legacy_1981_truth_table.length = 4 := by simp [constitution_15_legacy_1981_truth_table, booleanAssignments_length]
+theorem constitution_15_legacy_1981_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_15_legacy_1981_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_15_legacy_1981_truth_table_true_count : booleanTrueCount constitution_15_legacy_1981_truth_table = 1 := by decide
+theorem constitution_15_legacy_1981_truth_table_false_count : booleanFalseCount constitution_15_legacy_1981_truth_table = 3 := by decide
+
+def constitution_16_same_qualifications_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [houseQualified] =>
+        constitution_16_same_qualifications houseQualified
+    | _ => false)
+theorem constitution_16_same_qualifications_truth_table_row_count : constitution_16_same_qualifications_truth_table.length = 2 := by simp [constitution_16_same_qualifications_truth_table, booleanAssignments_length]
+theorem constitution_16_same_qualifications_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_16_same_qualifications_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_16_same_qualifications_truth_table_true_count : booleanTrueCount constitution_16_same_qualifications_truth_table = 1 := by decide
+theorem constitution_16_same_qualifications_truth_table_false_count : booleanFalseCount constitution_16_same_qualifications_truth_table = 1 := by decide
+
+def constitution_17_elect_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [beforeOtherBusiness, vacancyInOffice] =>
+        constitution_17_elect beforeOtherBusiness vacancyInOffice
+    | _ => false)
+theorem constitution_17_elect_truth_table_row_count : constitution_17_elect_truth_table.length = 4 := by simp [constitution_17_elect_truth_table, booleanAssignments_length]
+theorem constitution_17_elect_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_17_elect_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_17_elect_truth_table_true_count : booleanTrueCount constitution_17_elect_truth_table = 3 := by decide
+theorem constitution_17_elect_truth_table_false_count : booleanFalseCount constitution_17_elect_truth_table = 1 := by decide
+
+def constitution_17_cease_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [ceasedSenator] =>
+        constitution_17_cease ceasedSenator
+    | _ => false)
+theorem constitution_17_cease_truth_table_row_count : constitution_17_cease_truth_table.length = 2 := by simp [constitution_17_cease_truth_table, booleanAssignments_length]
+theorem constitution_17_cease_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_17_cease_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_17_cease_truth_table_true_count : booleanTrueCount constitution_17_cease_truth_table = 1 := by decide
+theorem constitution_17_cease_truth_table_false_count : booleanFalseCount constitution_17_cease_truth_table = 1 := by decide
+
+def constitution_17_remove_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [senateVote] =>
+        constitution_17_remove senateVote
+    | _ => false)
+theorem constitution_17_remove_truth_table_row_count : constitution_17_remove_truth_table.length = 2 := by simp [constitution_17_remove_truth_table, booleanAssignments_length]
+theorem constitution_17_remove_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_17_remove_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_17_remove_truth_table_true_count : booleanTrueCount constitution_17_remove_truth_table = 1 := by decide
+theorem constitution_17_remove_truth_table_false_count : booleanFalseCount constitution_17_remove_truth_table = 1 := by decide
+
+def constitution_17_resign_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [writing, addressedGovernorGeneral] =>
+        constitution_17_resign writing addressedGovernorGeneral
+    | _ => false)
+theorem constitution_17_resign_truth_table_row_count : constitution_17_resign_truth_table.length = 4 := by simp [constitution_17_resign_truth_table, booleanAssignments_length]
+theorem constitution_17_resign_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_17_resign_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_17_resign_truth_table_true_count : booleanTrueCount constitution_17_resign_truth_table = 1 := by decide
+theorem constitution_17_resign_truth_table_false_count : booleanFalseCount constitution_17_resign_truth_table = 3 := by decide
+
+def constitution_18_acting_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [beforeOrDuringAbsence, senatorChosen] =>
+        constitution_18_acting beforeOrDuringAbsence senatorChosen
+    | _ => false)
+theorem constitution_18_acting_truth_table_row_count : constitution_18_acting_truth_table.length = 4 := by simp [constitution_18_acting_truth_table, booleanAssignments_length]
+theorem constitution_18_acting_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_18_acting_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_18_acting_truth_table_true_count : booleanTrueCount constitution_18_acting_truth_table = 1 := by decide
+theorem constitution_18_acting_truth_table_false_count : booleanFalseCount constitution_18_acting_truth_table = 3 := by decide
+
+def constitution_19_resign_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [writing, toPresident, noPresident, presidentAbsentCommonwealth, toGovernorGeneral] =>
+        constitution_19_resign writing toPresident noPresident presidentAbsentCommonwealth toGovernorGeneral
+    | _ => false)
+theorem constitution_19_resign_truth_table_row_count : constitution_19_resign_truth_table.length = 32 := by simp [constitution_19_resign_truth_table, booleanAssignments_length]
+theorem constitution_19_resign_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem constitution_19_resign_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem constitution_19_resign_truth_table_true_count : booleanTrueCount constitution_19_resign_truth_table = 8 := by decide
+theorem constitution_19_resign_truth_table_false_count : booleanFalseCount constitution_19_resign_truth_table = 24 := by decide
+
+def constitution_20_vacancy_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [failedToAttendTwoConsecutiveMonthsInSession, withoutPermission] =>
+        constitution_20_vacancy failedToAttendTwoConsecutiveMonthsInSession withoutPermission
+    | _ => false)
+theorem constitution_20_vacancy_truth_table_row_count : constitution_20_vacancy_truth_table.length = 4 := by simp [constitution_20_vacancy_truth_table, booleanAssignments_length]
+theorem constitution_20_vacancy_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_20_vacancy_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_20_vacancy_truth_table_true_count : booleanTrueCount constitution_20_vacancy_truth_table = 1 := by decide
+theorem constitution_20_vacancy_truth_table_false_count : booleanFalseCount constitution_20_vacancy_truth_table = 3 := by decide
+
+def constitution_21_notify_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [vacancy, presidentAvailable, governorGeneralFallback, notifiedGovernorState] =>
+        constitution_21_notify vacancy presidentAvailable governorGeneralFallback notifiedGovernorState
+    | _ => false)
+theorem constitution_21_notify_truth_table_row_count : constitution_21_notify_truth_table.length = 16 := by simp [constitution_21_notify_truth_table, booleanAssignments_length]
+theorem constitution_21_notify_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_21_notify_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_21_notify_truth_table_true_count : booleanTrueCount constitution_21_notify_truth_table = 3 := by decide
+theorem constitution_21_notify_truth_table_false_count : booleanFalseCount constitution_21_notify_truth_table = 13 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

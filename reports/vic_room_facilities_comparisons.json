@@ -1,0 +1,34 @@
+{
+  "draft_sha256": "43de85646fe419e36d2999b19ffe9bbe54e23310335f9740b6b3363a8bdcaa37",
+  "model_sha256": "af01b665f16e7674e7a6d3e868c6cc08560cb4ea78dd5dc9114fcd265f916eb0",
+  "pins_sha256": "24dc1cc47c34f89ba686db2a5a71eabc8e473f44fe3edbe4254b0ff42b72bcf1",
+  "limits": "Unreviewed drafts and finite comparisons under supplied assumptions do not establish legal fidelity.",
+  "comparisons": [
+    {
+      "section": "11",
+      "status": "compared",
+      "assignments": 32,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Assume a shared door from 26 February 2024, no cabin hook and no shower. The latch finding includes secure inside operation."
+    },
+    {
+      "section": "12",
+      "status": "unbound",
+      "reason": "The draft represents resident counts as Boolean values and omits the other kitchen facilities and capacity thresholds."
+    },
+    {
+      "section": "13",
+      "status": "compared",
+      "assignments": 16,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Assume the table is a benchtop, and a false chair finding means a shortfall rather than surplus."
+    },
+    {
+      "section": "14",
+      "status": "unbound",
+      "reason": "The draft uses notice as its only input. The regulation specifies laundry facilities and capacity."
+    }
+  ]
+}

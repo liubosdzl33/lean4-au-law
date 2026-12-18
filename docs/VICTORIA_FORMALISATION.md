@@ -818,3 +818,36 @@ python3 -m tools.draft_victoria --source rooming-standards --check
 python3 -m tools.draft_vic_room_standards --check
 python3 -m tools.compare_vic_room_standards_drafts --check --verify-lean
 ```
+
+## Rooming-house facilities
+
+[RoomingHouseFacilities](../LeanAuLaw/Victoria/RoomingHouseFacilities.lean)
+screens selected regulations 10–14 in authorised version 002 of the
+[Rooming House Standards Regulations](https://www.legislation.vic.gov.au/in-force/statutory-rules/residential-tenancies-rooming-house-standards-regulations-2023/002).
+The [source pins](../data/vic_room_facilities_boundaries.json) identify each
+extracted provision. The model separates the February 2024 transition from
+the earlier bathroom, kitchen and laundry standards.
+
+The kitchen screen uses the maximum accommodation capacity for shared
+ovens, cooktops and refrigerator space. Refrigerator capacity is measured in
+half-litres to represent the 28.5 litre increment exactly. The caller supplies
+working-order, qualification, WELS, installation and reasonableness findings.
+Cupboard findings cover each resident and treat lockability as satisfied when
+no cupboards are in a common area. Dining table findings include the
+benchtop exclusion in regulation 13(2).
+
+The [finite checks](../reports/vic_room_facilities_checks.json) cover
+bathroom alternatives, capacity boundaries, dates and other supplied facts.
+The [local drafts](../reports/vic_room_facilities_drafts.json) record five
+Qwen3 8B attempts using 4,562 prompt tokens and 1,356 generated tokens.
+The [comparisons](../reports/vic_room_facilities_comparisons.json) record
+assumptions and leave the kitchen and laundry drafts unbound where their
+inputs omit necessary conditions. These are unreviewed proposals.
+
+```sh
+lake build LeanAuLaw.Victoria.RoomingHouseFacilities
+python3 -m tools.verify_victoria_rooming_facilities --download
+python3 tools/check_victoria_rooming_facilities.py --check --verify-lean
+python3 -m tools.draft_vic_room_facilities --check
+python3 -m tools.compare_vic_room_facilities_drafts --check --verify-lean
+```

@@ -1,0 +1,36 @@
+{
+  "model_sha256": "af01b665f16e7674e7a6d3e868c6cc08560cb4ea78dd5dc9114fcd265f916eb0",
+  "pins_sha256": "24dc1cc47c34f89ba686db2a5a71eabc8e473f44fe3edbe4254b0ff42b72bcf1",
+  "scope": "Selected regulations 11\u201314, with supplied technical and reasonableness findings.",
+  "limits": "Finite checks do not establish legal fidelity or cover every facility or actual premises.",
+  "checks": [
+    {
+      "scenario": "doorBoltUnreasonable",
+      "assignments": 8
+    },
+    {
+      "scenario": "bathroomCompliant",
+      "assignments": 40960
+    },
+    {
+      "scenario": "groupsOfTwelve",
+      "assignments": 50
+    },
+    {
+      "scenario": "sharedFridgeHalfLitres",
+      "assignments": 50
+    },
+    {
+      "scenario": "kitchenCompliant",
+      "assignments": 3600
+    },
+    {
+      "scenario": "diningCompliant",
+      "assignments": 450
+    },
+    {
+      "scenario": "laundryCompliant",
+      "assignments": 8192
+    }
+  ]
+}

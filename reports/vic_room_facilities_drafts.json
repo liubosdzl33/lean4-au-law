@@ -1,0 +1,391 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-rooming-house-standards-regulations-2023",
+    "version_id": "002",
+    "source_sha256": "fc6fe0ea2c8bb1dcfcafcc84e93d0cd1ac968eca4fe4350042fe2b8809926f8f",
+    "model": "qwen3:8b",
+    "jobs": {
+      "11": "From 26 February 2024, what toilet or bathroom door and shower standards apply?",
+      "12": "From 26 February 2024, what kitchen facilities must be provided?",
+      "13": "What dining chairs and tables meet regulation 13?",
+      "14": "From 26 February 2024, what laundry facilities must be provided?"
+    }
+  },
+  "drafts": {
+    "11": {
+      "binding": {
+        "section": "11",
+        "text_sha256": "ceba48c27dd46acd1e0fc091c982c81ce18a08a4911275c08ad9aa49d4bad0da"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5109.25,
+            "prompt_sha256": "5130be4ee8ba32872bc42372108cd2173e883ce52331611d3bc8cd58a7da4351",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1188,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 350,
+            "load_duration_ns": 128012845
+          }
+        }
+      ],
+      "candidate": {
+        "name": "toilet_or_bathroom_door_standard",
+        "meaning": "true means the door to a shared toilet or bathroom facility meets the standard as of 26 February 2024",
+        "inputs": [
+          "date_after_26_feb_2024",
+          "door_fitted_with_bolt_or_catch",
+          "bolt_or_catch_can_be_secured_without_key",
+          "bolt_or_catch_installed_by_qualified_person",
+          "unreasonable_to_install_bolt_or_catch",
+          "privacy_latch_can_be_secured_without_key"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "date_after_26_feb_2024",
+              "value": true
+            },
+            {
+              "input": "door_fitted_with_bolt_or_catch",
+              "value": true
+            },
+            {
+              "input": "bolt_or_catch_can_be_secured_without_key",
+              "value": true
+            },
+            {
+              "input": "bolt_or_catch_installed_by_qualified_person",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "date_after_26_feb_2024",
+              "value": true
+            },
+            {
+              "input": "unreasonable_to_install_bolt_or_catch",
+              "value": true
+            },
+            {
+              "input": "privacy_latch_can_be_secured_without_key",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7, L8, L9",
+        "limitations": [
+          "cabin_hook_or_similar_catch_is_not_securely_latched",
+          "shower_standard_not_applicable_to_toilet_or_bathroom_door"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "date_after_26_feb_2024"
+              },
+              {
+                "var": "door_fitted_with_bolt_or_catch"
+              },
+              {
+                "var": "bolt_or_catch_can_be_secured_without_key"
+              },
+              {
+                "var": "bolt_or_catch_installed_by_qualified_person"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "date_after_26_feb_2024"
+              },
+              {
+                "var": "unreasonable_to_install_bolt_or_catch"
+              },
+              {
+                "var": "privacy_latch_can_be_secured_without_key"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 332,
+        "end": 467,
+        "sha256": "d1d5646caa17cc95e60dbc5a04e54b12a20e51479d86d9ae90cf5bff63673c43",
+        "truth_table_rows": 64,
+        "true_rows": 11,
+        "line_ids": [
+          "L7",
+          "L8",
+          "L9"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_toilet_or_bathroom_door_standard (arg_date_after_26_feb_2024 arg_door_fitted_with_bolt_or_catch arg_bolt_or_catch_can_be_secured_without_key arg_bolt_or_catch_installed_by_qualified_person arg_unreasonable_to_install_bolt_or_catch arg_privacy_latch_can_be_secured_without_key : Bool) : Bool :=\n  ((arg_date_after_26_feb_2024 && arg_door_fitted_with_bolt_or_catch && arg_bolt_or_catch_can_be_secured_without_key && arg_bolt_or_catch_installed_by_qualified_person) || (arg_date_after_26_feb_2024 && arg_unreasonable_to_install_bolt_or_catch && arg_privacy_latch_can_be_secured_without_key))\ntheorem candidate_toilet_or_bathroom_door_standard_has_true_case : candidate_toilet_or_bathroom_door_standard true false false false true true = true := by decide\ntheorem candidate_toilet_or_bathroom_door_standard_has_false_case : candidate_toilet_or_bathroom_door_standard false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "12": {
+      "binding": {
+        "section": "12",
+        "text_sha256": "edf40ebb33799af576d006054713cdf7a83bee328d4bc329045fe0e6fa309e74"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3366.64,
+            "prompt_sha256": "8de559c582f78fadc33d41aba50d0e31cce0cf2f6031d23cd6b966bf2e70e756",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1450,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 249,
+            "load_duration_ns": 128856866
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_provide_refrigerator_in_common_area",
+        "meaning": "true means a refrigerator must be provided in a common area",
+        "inputs": [
+          "refrigerator_provided_in_room",
+          "number_of_residents",
+          "max_residents_accommodated",
+          "date_after_26_feb_2024"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "refrigerator_provided_in_room",
+              "value": false
+            },
+            {
+              "input": "number_of_residents",
+              "value": true
+            },
+            {
+              "input": "max_residents_accommodated",
+              "value": true
+            },
+            {
+              "input": "date_after_26_feb_2024",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L46, L47, L48",
+        "limitations": [
+          "does not model the exact capacity calculation for refrigerators in common areas",
+          "does not model the requirement for a food preparation area",
+          "does not model the requirement for ovens or cook tops",
+          "does not model the requirement for cupboards"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "refrigerator_provided_in_room"
+            }
+          },
+          {
+            "var": "number_of_residents"
+          },
+          {
+            "var": "max_residents_accommodated"
+          },
+          {
+            "var": "date_after_26_feb_2024"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 2394,
+        "end": 2542,
+        "sha256": "0d4a039a2879413770793648af3aa95a9b791e47c907c4696bb76b844e86ae36",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L46",
+          "L47",
+          "L48"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_provide_refrigerator_in_common_area (arg_refrigerator_provided_in_room arg_number_of_residents arg_max_residents_accommodated arg_date_after_26_feb_2024 : Bool) : Bool :=\n  ((!arg_refrigerator_provided_in_room) && arg_number_of_residents && arg_max_residents_accommodated && arg_date_after_26_feb_2024)\ntheorem candidate_must_provide_refrigerator_in_common_area_has_true_case : candidate_must_provide_refrigerator_in_common_area false true true true = true := by decide\ntheorem candidate_must_provide_refrigerator_in_common_area_has_false_case : candidate_must_provide_refrigerator_in_common_area false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "13": {
+      "binding": {
+        "section": "13",
+        "text_sha256": "a80998a5cc9bb559bdb380dd1e2a8d346e4f4505ca20157b9d35293a5bd8270d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3146.08,
+            "prompt_sha256": "2c9355a5089e5f6ee87dd6e92db83d3e562c9347bfe6a6f93e8644adc236165d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 658,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 223,
+            "load_duration_ns": 130549950
+          }
+        }
+      ],
+      "candidate": {
+        "name": "dining_chairs_tables_meet_regulation_13",
+        "meaning": "true means dining chairs and tables meet regulation 13",
+        "inputs": [
+          "chairs_equal_to_residents",
+          "tables_accommodate_chairs",
+          "benchtop_large_enough",
+          "benchtop_not_in_food_area"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "chairs_equal_to_residents",
+              "value": true
+            },
+            {
+              "input": "tables_accommodate_chairs",
+              "value": true
+            },
+            {
+              "input": "benchtop_large_enough",
+              "value": true
+            },
+            {
+              "input": "benchtop_not_in_food_area",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the exact number of residents",
+          "does not model the exact size of the benchtop",
+          "does not model the exact layout of the rooming house"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "chairs_equal_to_residents"
+          },
+          {
+            "var": "tables_accommodate_chairs"
+          },
+          {
+            "var": "benchtop_large_enough"
+          },
+          {
+            "var": "benchtop_not_in_food_area"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 144,
+        "sha256": "c3c8d8a89f33d740efd435a032a7f093e5c2d636527832cf99c3a83883547c59",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_dining_chairs_tables_meet_regulation_13 (arg_chairs_equal_to_residents arg_tables_accommodate_chairs arg_benchtop_large_enough arg_benchtop_not_in_food_area : Bool) : Bool :=\n  (arg_chairs_equal_to_residents && arg_tables_accommodate_chairs && arg_benchtop_large_enough && arg_benchtop_not_in_food_area)\ntheorem candidate_dining_chairs_tables_meet_regulation_13_has_true_case : candidate_dining_chairs_tables_meet_regulation_13 true true true true = true := by decide\ntheorem candidate_dining_chairs_tables_meet_regulation_13_has_false_case : candidate_dining_chairs_tables_meet_regulation_13 false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "14": {
+      "binding": {
+        "section": "14",
+        "text_sha256": "77d16f4c1affa0b70eb7e40fb61aaaa9d99b61c8f49ea815e0130143af348423"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4968.37,
+            "prompt_sha256": "7d598390169f777399f86d5ac369d8317041e2fec370d080812c6ed4b407e055",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 623,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 377,
+            "load_duration_ns": 130170593
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2199.43,
+            "prompt_sha256": "793adcf456982f7adddfd8ca577df310c7e8171f1cef5b99b702c24066ea185d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 643,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 157,
+            "load_duration_ns": 129131097
+          }
+        }
+      ],
+      "candidate": {
+        "name": "laundry_facilities_required",
+        "meaning": "true means the laundry facilities must be provided as specified",
+        "inputs": [
+          "notice_given"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L14, L15, L16",
+        "limitations": [
+          "does not model the exact date transition from 26 February 2023 to 26 February 2024",
+          "does not model the distinction between 12 or fewer residents and more than 12 residents",
+          "does not model the specific facilities required under each condition"
+        ]
+      },
+      "formula": {
+        "var": "notice_given"
+      },
+      "evidence": {
+        "start": 677,
+        "end": 850,
+        "sha256": "4d679d1f58141b74546f13738829e57d0a0f708087442a3ed2a21c7c674d5788",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L14",
+          "L15",
+          "L16"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_laundry_facilities_required (arg_notice_given : Bool) : Bool :=\n  arg_notice_given\ntheorem candidate_laundry_facilities_required_has_true_case : candidate_laundry_facilities_required true = true := by decide\ntheorem candidate_laundry_facilities_required_has_false_case : candidate_laundry_facilities_required false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

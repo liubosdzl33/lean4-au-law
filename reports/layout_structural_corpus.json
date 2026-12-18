@@ -4,7 +4,7 @@
     "data/manifest_queensland.json": "421493735eede62a8a5e56ccc5a0909876dbc7e0ac6dd38d0968b2912c2d337c",
     "data/manifest_tasmania.json": "80107ce46ebcce517311e23aa18310febe9354c0c6d4d000c8870e1183f36ece",
     "data/manifest_western_australia.json": "531ef3c420b4bf8c67c7afeb15445e668c3c9c968a95bd60d041229ade96001a",
-    "data/manifest_victoria.json": "96619bb562a1c300984bd2953549de4a82f32fd9072417c5f519237d439b4fa4"
+    "data/manifest_victoria.json": "64e0434e06b6e02074d919fed7ae06b83ac3b499b26d1d08d4d56e6551e70ace"
   },
   "extractor_version": 1002,
   "sources": [

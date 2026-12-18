@@ -700,3 +700,5 @@ import LeanAuLaw.Victoria.RoomingHouseEntry
 import LeanAuLaw.Victoria.RoomingHouseStandards
 
 import LeanAuLaw.Victoria.RoomingHouseRoomStandards
+
+import LeanAuLaw.Victoria.RoomingHouseFacilities

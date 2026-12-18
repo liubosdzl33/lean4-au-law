@@ -388,8 +388,14 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem windowTransition');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem windowTransition/).waitFor();
+  await page.getByRole('link', { name: /Rooming-house facilities/ }).click();
+  await page.locator('.source-line').getByText(/def sharedFridgeHalfLitres/).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem fridgeSeven');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem fridgeSeven/).waitFor();
   await page.goto(base + '#/laws/vic-residential-tenancies-act-1997%3A115');
   await page.getByRole('link', { name: /Rooming-house standards duties/ }).click();
+  await page.locator('.source-line').getByText(/def directorProductionRequired/).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def directorProductionRequired');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/def directorProductionRequired/).waitFor();

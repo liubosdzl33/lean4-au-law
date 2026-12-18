@@ -13536,6 +13536,570 @@ theorem corporate_benefit_court_order_depends_on_benefitUnderCourtOrder :
 theorem corporate_benefit_court_order_rejecting_assignment :
     corporate_benefit_court_order false = false := rfl
 
+/- Reviewed on 2026-12-19. A resolution under the Division may specify matters particularly or by class or kind.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 217 Resolution may specify matters by class or kind.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ba27ec7f417d3eb79682021fc111036688b565b14eef142f40ec3a692b786508. -/
+def corporate_approval_class (specifiedParticularly specifiedByClassOrKind : Bool) : Bool :=
+  (specifiedParticularly || specifiedByClassOrKind)
+theorem corporate_approval_class_satisfying_assignment :
+    corporate_approval_class false true = true := rfl
+theorem corporate_approval_class_depends_on_specifiedParticularly :
+    (corporate_approval_class false false = false) ∧
+      corporate_approval_class true false = true := by constructor <;> rfl
+theorem corporate_approval_class_depends_on_specifiedByClassOrKind :
+    (corporate_approval_class false false = false) ∧
+      corporate_approval_class false true = true := by constructor <;> rfl
+theorem corporate_approval_class_rejecting_assignment :
+    corporate_approval_class false false = false := rfl
+
+/- Reviewed on 2026-12-19. Lodge the proposed notice and statement and applicable accompanying and other material documents. The inputs mean all documents in each category have been lodged.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 218 Company must lodge material that will be put to members with ASIC / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: b4139c49d469ca1eb1d95db7192796b4eaf74517d9be4f835e691d35b9a9de32. -/
+def corporate_approval_lodgement (noticeWithResolution explanatoryStatement219 accompanyingResolutionDocuments otherMaterialDocuments : Bool) : Bool :=
+  (noticeWithResolution && explanatoryStatement219 && accompanyingResolutionDocuments && otherMaterialDocuments)
+theorem corporate_approval_lodgement_satisfying_assignment :
+    corporate_approval_lodgement true true true true = true := rfl
+theorem corporate_approval_lodgement_depends_on_noticeWithResolution :
+    (corporate_approval_lodgement false true true true = false) ∧
+      corporate_approval_lodgement true true true true = true := by constructor <;> rfl
+theorem corporate_approval_lodgement_depends_on_explanatoryStatement219 :
+    (corporate_approval_lodgement true false true true = false) ∧
+      corporate_approval_lodgement true true true true = true := by constructor <;> rfl
+theorem corporate_approval_lodgement_depends_on_accompanyingResolutionDocuments :
+    (corporate_approval_lodgement true true false true = false) ∧
+      corporate_approval_lodgement true true true true = true := by constructor <;> rfl
+theorem corporate_approval_lodgement_depends_on_otherMaterialDocuments :
+    (corporate_approval_lodgement true true true false = false) ∧
+      corporate_approval_lodgement true true true true = true := by constructor <;> rfl
+theorem corporate_approval_lodgement_rejecting_assignment :
+    corporate_approval_lodgement false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A shorter period replaces 14 days if ASIC approved it in writing and has not revoked approval by written notice when the meeting notice is given.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 218 Company must lodge material that will be put to members with ASIC / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: b4139c49d469ca1eb1d95db7192796b4eaf74517d9be4f835e691d35b9a9de32. -/
+def corporate_approval_short_period (approvedInWriting notRevokedInWriting : Bool) : Bool :=
+  (approvedInWriting && notRevokedInWriting)
+theorem corporate_approval_short_period_satisfying_assignment :
+    corporate_approval_short_period true true = true := rfl
+theorem corporate_approval_short_period_depends_on_approvedInWriting :
+    (corporate_approval_short_period false true = false) ∧
+      corporate_approval_short_period true true = true := by constructor <;> rfl
+theorem corporate_approval_short_period_depends_on_notRevokedInWriting :
+    (corporate_approval_short_period true false = false) ∧
+      corporate_approval_short_period true true = true := by constructor <;> rfl
+theorem corporate_approval_short_period_rejecting_assignment :
+    corporate_approval_short_period false false = false := rfl
+
+/- Reviewed on 2026-12-19. The written statement identifies the parties and benefits, explains each director’s position and interests, and includes other reasonably required information known to the company or directors.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 219 Requirements for explanatory statement to members / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a1dbfe62d8939d4c9a1e478b7fe4e062072688645dd5123a7e21e02a23f6f2a0. -/
+def corporate_approval_statement (written relatedParties natureOfBenefits eachDirectorRecommendationExplained eachDirectorInterestDisclosed otherRequiredKnownInformation : Bool) : Bool :=
+  (written && relatedParties && natureOfBenefits && eachDirectorRecommendationExplained && eachDirectorInterestDisclosed && otherRequiredKnownInformation)
+theorem corporate_approval_statement_satisfying_assignment :
+    corporate_approval_statement true true true true true true = true := rfl
+theorem corporate_approval_statement_depends_on_written :
+    (corporate_approval_statement false true true true true true = false) ∧
+      corporate_approval_statement true true true true true true = true := by constructor <;> rfl
+theorem corporate_approval_statement_depends_on_relatedParties :
+    (corporate_approval_statement true false true true true true = false) ∧
+      corporate_approval_statement true true true true true true = true := by constructor <;> rfl
+theorem corporate_approval_statement_depends_on_natureOfBenefits :
+    (corporate_approval_statement true true false true true true = false) ∧
+      corporate_approval_statement true true true true true true = true := by constructor <;> rfl
+theorem corporate_approval_statement_depends_on_eachDirectorRecommendationExplained :
+    (corporate_approval_statement true true true false true true = false) ∧
+      corporate_approval_statement true true true true true true = true := by constructor <;> rfl
+theorem corporate_approval_statement_depends_on_eachDirectorInterestDisclosed :
+    (corporate_approval_statement true true true true false true = false) ∧
+      corporate_approval_statement true true true true true true = true := by constructor <;> rfl
+theorem corporate_approval_statement_depends_on_otherRequiredKnownInformation :
+    (corporate_approval_statement true true true true true false = false) ∧
+      corporate_approval_statement true true true true true true = true := by constructor <;> rfl
+theorem corporate_approval_statement_rejecting_assignment :
+    corporate_approval_statement false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. For each director, disclose a wanted recommendation and reasons, why no recommendation was wanted, or why the director was unavailable.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 219 Requirements for explanatory statement to members / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a1dbfe62d8939d4c9a1e478b7fe4e062072688645dd5123a7e21e02a23f6f2a0. -/
+def corporate_approval_recommendation (wantedRecommendation recommendationAndReasons notWanted whyNot unavailable whyUnavailable : Bool) : Bool :=
+  ((wantedRecommendation && recommendationAndReasons) || (notWanted && whyNot) || (unavailable && whyUnavailable))
+theorem corporate_approval_recommendation_satisfying_assignment :
+    corporate_approval_recommendation false false false false true true = true := rfl
+theorem corporate_approval_recommendation_depends_on_wantedRecommendation :
+    (corporate_approval_recommendation false true false false false false = false) ∧
+      corporate_approval_recommendation true true false false false false = true := by constructor <;> rfl
+theorem corporate_approval_recommendation_depends_on_recommendationAndReasons :
+    (corporate_approval_recommendation true false false false false false = false) ∧
+      corporate_approval_recommendation true true false false false false = true := by constructor <;> rfl
+theorem corporate_approval_recommendation_depends_on_notWanted :
+    (corporate_approval_recommendation false false false true false false = false) ∧
+      corporate_approval_recommendation false false true true false false = true := by constructor <;> rfl
+theorem corporate_approval_recommendation_depends_on_whyNot :
+    (corporate_approval_recommendation false false true false false false = false) ∧
+      corporate_approval_recommendation false false true true false false = true := by constructor <;> rfl
+theorem corporate_approval_recommendation_depends_on_unavailable :
+    (corporate_approval_recommendation false false false false false true = false) ∧
+      corporate_approval_recommendation false false false false true true = true := by constructor <;> rfl
+theorem corporate_approval_recommendation_depends_on_whyUnavailable :
+    (corporate_approval_recommendation false false false false true false = false) ∧
+      corporate_approval_recommendation false false false false true true = true := by constructor <;> rfl
+theorem corporate_approval_recommendation_rejecting_assignment :
+    corporate_approval_recommendation false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. For each director disclose whether an interest existed and, if so, its nature.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 219 Requirements for explanatory statement to members / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: a1dbfe62d8939d4c9a1e478b7fe4e062072688645dd5123a7e21e02a23f6f2a0. -/
+def corporate_approval_interest (interestExists whetherDisclosed detailsDisclosed : Bool) : Bool :=
+  (whetherDisclosed && ((!interestExists) || detailsDisclosed))
+theorem corporate_approval_interest_satisfying_assignment :
+    corporate_approval_interest false true false = true := rfl
+theorem corporate_approval_interest_depends_on_interestExists :
+    (corporate_approval_interest false true false = true) ∧
+      corporate_approval_interest true true false = false := by constructor <;> rfl
+theorem corporate_approval_interest_depends_on_whetherDisclosed :
+    (corporate_approval_interest false false false = false) ∧
+      corporate_approval_interest false true false = true := by constructor <;> rfl
+theorem corporate_approval_interest_depends_on_detailsDisclosed :
+    (corporate_approval_interest true true false = false) ∧
+      corporate_approval_interest true true true = true := by constructor <;> rfl
+theorem corporate_approval_interest_rejecting_assignment :
+    corporate_approval_interest false false false = false := rfl
+
+/- Reviewed on 2026-12-19. ASIC may give written comments within 14 days of lodgement, excluding comments on whether the resolution is in the company’s best interests.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 220 ASIC may comment on proposed resolution / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1c0e1734fe824963fb8b8fc8b146eea9b7dd8f8239492d46c1394610fa342f6c. -/
+def corporate_approval_comments (lodgedUnder218 within14Days written notBestInterestsOpinion : Bool) : Bool :=
+  (lodgedUnder218 && within14Days && written && notBestInterestsOpinion)
+theorem corporate_approval_comments_satisfying_assignment :
+    corporate_approval_comments true true true true = true := rfl
+theorem corporate_approval_comments_depends_on_lodgedUnder218 :
+    (corporate_approval_comments false true true true = false) ∧
+      corporate_approval_comments true true true true = true := by constructor <;> rfl
+theorem corporate_approval_comments_depends_on_within14Days :
+    (corporate_approval_comments true false true true = false) ∧
+      corporate_approval_comments true true true true = true := by constructor <;> rfl
+theorem corporate_approval_comments_depends_on_written :
+    (corporate_approval_comments true true false true = false) ∧
+      corporate_approval_comments true true true true = true := by constructor <;> rfl
+theorem corporate_approval_comments_depends_on_notBestInterestsOpinion :
+    (corporate_approval_comments true true true false = false) ∧
+      corporate_approval_comments true true true true = true := by constructor <;> rfl
+theorem corporate_approval_comments_rejecting_assignment :
+    corporate_approval_comments false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. ASIC may consult the relevant market operator for comments if the company is listed. Subsection (3) preserves other consultation powers.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 220 ASIC may comment on proposed resolution / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1c0e1734fe824963fb8b8fc8b146eea9b7dd8f8239492d46c1394610fa342f6c. -/
+def corporate_approval_consult (listed consultingMarketOperator forComments : Bool) : Bool :=
+  (listed && consultingMarketOperator && forComments)
+theorem corporate_approval_consult_satisfying_assignment :
+    corporate_approval_consult true true true = true := rfl
+theorem corporate_approval_consult_depends_on_listed :
+    (corporate_approval_consult false true true = false) ∧
+      corporate_approval_consult true true true = true := by constructor <;> rfl
+theorem corporate_approval_consult_depends_on_consultingMarketOperator :
+    (corporate_approval_consult true false true = false) ∧
+      corporate_approval_consult true true true = true := by constructor <;> rfl
+theorem corporate_approval_consult_depends_on_forComments :
+    (corporate_approval_consult true true false = false) ∧
+      corporate_approval_consult true true true = true := by constructor <;> rfl
+theorem corporate_approval_consult_rejecting_assignment :
+    corporate_approval_consult false false false = false := rfl
+
+/- Reviewed on 2026-12-19. ASIC must keep a copy of written comments given under subsection (1).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 220 ASIC may comment on proposed resolution / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 1c0e1734fe824963fb8b8fc8b146eea9b7dd8f8239492d46c1394610fa342f6c. -/
+def corporate_approval_copy (writtenCommentsGivenUnder220 : Bool) : Bool :=
+  writtenCommentsGivenUnder220
+theorem corporate_approval_copy_satisfying_assignment :
+    corporate_approval_copy true = true := rfl
+theorem corporate_approval_copy_depends_on_writtenCommentsGivenUnder220 :
+    (corporate_approval_copy false = false) ∧
+      corporate_approval_copy true = true := by constructor <;> rfl
+theorem corporate_approval_copy_rejecting_assignment :
+    corporate_approval_copy false = false := rfl
+
+/- Reviewed on 2026-12-19. The notice and accompanying statement and documents must materially match the lodged versions, include any ASIC comments, and have no other accompanying documents. Inputs for absent required documents are true only when none is required.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 221 Requirements for notice of meeting.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 41b9d5285212697d082f1d81e0405b4895b568be4d4d2f6d1e3e1b12876541d3. -/
+def corporate_approval_notice (noticeMateriallySame statementMateriallySame documentsMateriallySame commentsIncluded noOtherDocuments : Bool) : Bool :=
+  (noticeMateriallySame && statementMateriallySame && documentsMateriallySame && commentsIncluded && noOtherDocuments)
+theorem corporate_approval_notice_satisfying_assignment :
+    corporate_approval_notice true true true true true = true := rfl
+theorem corporate_approval_notice_depends_on_noticeMateriallySame :
+    (corporate_approval_notice false true true true true = false) ∧
+      corporate_approval_notice true true true true true = true := by constructor <;> rfl
+theorem corporate_approval_notice_depends_on_statementMateriallySame :
+    (corporate_approval_notice true false true true true = false) ∧
+      corporate_approval_notice true true true true true = true := by constructor <;> rfl
+theorem corporate_approval_notice_depends_on_documentsMateriallySame :
+    (corporate_approval_notice true true false true true = false) ∧
+      corporate_approval_notice true true true true true = true := by constructor <;> rfl
+theorem corporate_approval_notice_depends_on_commentsIncluded :
+    (corporate_approval_notice true true true false true = false) ∧
+      corporate_approval_notice true true true true true = true := by constructor <;> rfl
+theorem corporate_approval_notice_depends_on_noOtherDocuments :
+    (corporate_approval_notice true true true true false = false) ∧
+      corporate_approval_notice true true true true true = true := by constructor <;> rfl
+theorem corporate_approval_notice_rejecting_assignment :
+    corporate_approval_notice false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Other material given to members before or at the meeting by the company, relevant related party or associate must materially match a document lodged under 218(1)(d).
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 222 Other material put to members.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 41fdff99940c97fe533c2ed8a863adce158b0dab711c010f1eb0d9eba994e253. -/
+def corporate_approval_other_material (didNotAccompany givenBySpecifiedPerson material materiallySameAsLodged : Bool) : Bool :=
+  ((!(didNotAccompany && givenBySpecifiedPerson && material)) || materiallySameAsLodged)
+theorem corporate_approval_other_material_satisfying_assignment :
+    corporate_approval_other_material false false false false = true := rfl
+theorem corporate_approval_other_material_depends_on_didNotAccompany :
+    (corporate_approval_other_material false true true false = true) ∧
+      corporate_approval_other_material true true true false = false := by constructor <;> rfl
+theorem corporate_approval_other_material_depends_on_givenBySpecifiedPerson :
+    (corporate_approval_other_material true false true false = true) ∧
+      corporate_approval_other_material true true true false = false := by constructor <;> rfl
+theorem corporate_approval_other_material_depends_on_material :
+    (corporate_approval_other_material true true false false = true) ∧
+      corporate_approval_other_material true true true false = false := by constructor <;> rfl
+theorem corporate_approval_other_material_depends_on_materiallySameAsLodged :
+    (corporate_approval_other_material true true true false = false) ∧
+      corporate_approval_other_material true true true true = true := by constructor <;> rfl
+theorem corporate_approval_other_material_rejecting_assignment :
+    corporate_approval_other_material true true true false = false := rfl
+
+/- Reviewed on 2026-12-19. The resolution must be the same as the proposed resolution in the lodged notice.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 223 Proposed resolution cannot be varied.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6b4353cb82c83ba2296401623013691dd63d6481ad72ae971a348983c97f76b0. -/
+def corporate_approval_resolution (sameAsLodgedProposal : Bool) : Bool :=
+  sameAsLodgedProposal
+theorem corporate_approval_resolution_satisfying_assignment :
+    corporate_approval_resolution true = true := rfl
+theorem corporate_approval_resolution_depends_on_sameAsLodgedProposal :
+    (corporate_approval_resolution false = false) ∧
+      corporate_approval_resolution true = true := by constructor <;> rfl
+theorem corporate_approval_resolution_rejecting_assignment :
+    corporate_approval_resolution false = false := rfl
+
+/- Reviewed on 2026-12-19. A vote at a general meeting by or on behalf of the interested related party or associate is prohibited unless an applicable exception or declaration applies. True denotes a prohibited vote.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 224 Voting by or on behalf of related party interested in proposed resolution / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c36a87ef26a4893a6a4f2d402f50d111ea673ea8c1a66845e49446a838b75c4c. -/
+def corporate_approval_restriction (atGeneralMeeting relatedPartyOrAssociate byOrOnBehalf proxyException prescribedException declarationInForce : Bool) : Bool :=
+  (atGeneralMeeting && relatedPartyOrAssociate && byOrOnBehalf && (!(proxyException || prescribedException || declarationInForce)))
+theorem corporate_approval_restriction_satisfying_assignment :
+    corporate_approval_restriction true true true false false false = true := rfl
+theorem corporate_approval_restriction_depends_on_atGeneralMeeting :
+    (corporate_approval_restriction false true true false false false = false) ∧
+      corporate_approval_restriction true true true false false false = true := by constructor <;> rfl
+theorem corporate_approval_restriction_depends_on_relatedPartyOrAssociate :
+    (corporate_approval_restriction true false true false false false = false) ∧
+      corporate_approval_restriction true true true false false false = true := by constructor <;> rfl
+theorem corporate_approval_restriction_depends_on_byOrOnBehalf :
+    (corporate_approval_restriction true true false false false false = false) ∧
+      corporate_approval_restriction true true true false false false = true := by constructor <;> rfl
+theorem corporate_approval_restriction_depends_on_proxyException :
+    (corporate_approval_restriction true true true false false false = true) ∧
+      corporate_approval_restriction true true true true false false = false := by constructor <;> rfl
+theorem corporate_approval_restriction_depends_on_prescribedException :
+    (corporate_approval_restriction true true true false false false = true) ∧
+      corporate_approval_restriction true true true false true false = false := by constructor <;> rfl
+theorem corporate_approval_restriction_depends_on_declarationInForce :
+    (corporate_approval_restriction true true true false false false = true) ∧
+      corporate_approval_restriction true true true false false true = false := by constructor <;> rfl
+theorem corporate_approval_restriction_rejecting_assignment :
+    corporate_approval_restriction false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A written proxy appointment specifying the vote permits casting it if it is not on behalf of an excluded related party or associate.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 224 Voting by or on behalf of related party interested in proposed resolution / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c36a87ef26a4893a6a4f2d402f50d111ea673ea8c1a66845e49446a838b75c4c. -/
+def corporate_approval_proxy (writtenAppointment specifiesVote notOnBehalfOfExcluded : Bool) : Bool :=
+  (writtenAppointment && specifiesVote && notOnBehalfOfExcluded)
+theorem corporate_approval_proxy_satisfying_assignment :
+    corporate_approval_proxy true true true = true := rfl
+theorem corporate_approval_proxy_depends_on_writtenAppointment :
+    (corporate_approval_proxy false true true = false) ∧
+      corporate_approval_proxy true true true = true := by constructor <;> rfl
+theorem corporate_approval_proxy_depends_on_specifiesVote :
+    (corporate_approval_proxy true false true = false) ∧
+      corporate_approval_proxy true true true = true := by constructor <;> rfl
+theorem corporate_approval_proxy_depends_on_notOnBehalfOfExcluded :
+    (corporate_approval_proxy true true false = false) ∧
+      corporate_approval_proxy true true true = true := by constructor <;> rfl
+theorem corporate_approval_proxy_rejecting_assignment :
+    corporate_approval_proxy false false false = false := rfl
+
+/- Reviewed on 2026-12-19. ASIC may make a written declaration for a specified resolution or entity or vote only if satisfied it causes no unfair prejudice to any member.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 224 Voting by or on behalf of related party interested in proposed resolution / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c36a87ef26a4893a6a4f2d402f50d111ea673ea8c1a66845e49446a838b75c4c. -/
+def corporate_approval_declaration (written specifiedResolution specifiedScope noUnfairPrejudice : Bool) : Bool :=
+  (written && specifiedResolution && specifiedScope && noUnfairPrejudice)
+theorem corporate_approval_declaration_satisfying_assignment :
+    corporate_approval_declaration true true true true = true := rfl
+theorem corporate_approval_declaration_depends_on_written :
+    (corporate_approval_declaration false true true true = false) ∧
+      corporate_approval_declaration true true true true = true := by constructor <;> rfl
+theorem corporate_approval_declaration_depends_on_specifiedResolution :
+    (corporate_approval_declaration true false true true = false) ∧
+      corporate_approval_declaration true true true true = true := by constructor <;> rfl
+theorem corporate_approval_declaration_depends_on_specifiedScope :
+    (corporate_approval_declaration true true false true = false) ∧
+      corporate_approval_declaration true true true true = true := by constructor <;> rfl
+theorem corporate_approval_declaration_depends_on_noUnfairPrejudice :
+    (corporate_approval_declaration true true true false = false) ∧
+      corporate_approval_declaration true true true true = true := by constructor <;> rfl
+theorem corporate_approval_declaration_rejecting_assignment :
+    corporate_approval_declaration false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. A vote is on behalf of an entity when cast as proxy, otherwise on its behalf, or in respect of a share for which it has voting power or power to exercise or control voting rights.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 224 Voting by or on behalf of related party interested in proposed resolution / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c36a87ef26a4893a6a4f2d402f50d111ea673ea8c1a66845e49446a838b75c4c. -/
+def corporate_approval_on_behalf (proxy otherwiseOnBehalf shareVotingPower controlsVotingRight : Bool) : Bool :=
+  (proxy || otherwiseOnBehalf || shareVotingPower || controlsVotingRight)
+theorem corporate_approval_on_behalf_satisfying_assignment :
+    corporate_approval_on_behalf false false false true = true := rfl
+theorem corporate_approval_on_behalf_depends_on_proxy :
+    (corporate_approval_on_behalf false false false false = false) ∧
+      corporate_approval_on_behalf true false false false = true := by constructor <;> rfl
+theorem corporate_approval_on_behalf_depends_on_otherwiseOnBehalf :
+    (corporate_approval_on_behalf false false false false = false) ∧
+      corporate_approval_on_behalf false true false false = true := by constructor <;> rfl
+theorem corporate_approval_on_behalf_depends_on_shareVotingPower :
+    (corporate_approval_on_behalf false false false false = false) ∧
+      corporate_approval_on_behalf false false true false = true := by constructor <;> rfl
+theorem corporate_approval_on_behalf_depends_on_controlsVotingRight :
+    (corporate_approval_on_behalf false false false false = false) ∧
+      corporate_approval_on_behalf false false false true = true := by constructor <;> rfl
+theorem corporate_approval_on_behalf_rejecting_assignment :
+    corporate_approval_on_behalf false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The related party or associate contravenes subsection (6) when a vote is cast contrary to subsection (1), irrespective of the resolution outcome.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 224 Voting by or on behalf of related party interested in proposed resolution / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c36a87ef26a4893a6a4f2d402f50d111ea673ea8c1a66845e49446a838b75c4c. -/
+def corporate_approval_contravention (voteContravenes224_1 : Bool) : Bool :=
+  voteContravenes224_1
+theorem corporate_approval_contravention_satisfying_assignment :
+    corporate_approval_contravention true = true := rfl
+theorem corporate_approval_contravention_depends_on_voteContravenes224_1 :
+    (corporate_approval_contravention false = false) ∧
+      corporate_approval_contravention true = true := by constructor <;> rfl
+theorem corporate_approval_contravention_rejecting_assignment :
+    corporate_approval_contravention false = false := rfl
+
+/- Reviewed on 2026-12-19. A contravention does not itself affect resolution validity, subject to subsection 225(1). This is not a complete validity test.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 224 Voting by or on behalf of related party interested in proposed resolution / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: c36a87ef26a4893a6a4f2d402f50d111ea673ea8c1a66845e49446a838b75c4c. -/
+def corporate_approval_validity (contravention outcomeAfterDisregardPasses : Bool) : Bool :=
+  ((!contravention) || outcomeAfterDisregardPasses)
+theorem corporate_approval_validity_satisfying_assignment :
+    corporate_approval_validity false false = true := rfl
+theorem corporate_approval_validity_depends_on_contravention :
+    (corporate_approval_validity false false = true) ∧
+      corporate_approval_validity true false = false := by constructor <;> rfl
+theorem corporate_approval_validity_depends_on_outcomeAfterDisregardPasses :
+    (corporate_approval_validity true false = false) ∧
+      corporate_approval_validity true true = true := by constructor <;> rfl
+theorem corporate_approval_validity_rejecting_assignment :
+    corporate_approval_validity true false = false := rfl
+
+/- Reviewed on 2026-12-19. If votes contravene 224(1), the resolution must still pass with those votes disregarded.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 225 Voting on the resolution / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: abe6b3ea11ff5ebf137b3ce20d4edbd75fa26c05b3952788247f99cbe4422543. -/
+def corporate_approval_disregard (contraryVotesCast passesWithoutContraryVotes : Bool) : Bool :=
+  ((!contraryVotesCast) || passesWithoutContraryVotes)
+theorem corporate_approval_disregard_satisfying_assignment :
+    corporate_approval_disregard false false = true := rfl
+theorem corporate_approval_disregard_depends_on_contraryVotesCast :
+    (corporate_approval_disregard false false = true) ∧
+      corporate_approval_disregard true false = false := by constructor <;> rfl
+theorem corporate_approval_disregard_depends_on_passesWithoutContraryVotes :
+    (corporate_approval_disregard true false = false) ∧
+      corporate_approval_disregard true true = true := by constructor <;> rfl
+theorem corporate_approval_disregard_rejecting_assignment :
+    corporate_approval_disregard true false = false := rfl
+
+/- Reviewed on 2026-12-19. Subsections (3) and (4) apply to voting on a duly demanded poll or a poll otherwise required by section 250JA.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 225 Voting on the resolution / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: abe6b3ea11ff5ebf137b3ce20d4edbd75fa26c05b3952788247f99cbe4422543. -/
+def corporate_approval_poll (dulyDemanded otherwiseRequired250JA : Bool) : Bool :=
+  (dulyDemanded || otherwiseRequired250JA)
+theorem corporate_approval_poll_satisfying_assignment :
+    corporate_approval_poll false true = true := rfl
+theorem corporate_approval_poll_depends_on_dulyDemanded :
+    (corporate_approval_poll false false = false) ∧
+      corporate_approval_poll true false = true := by constructor <;> rfl
+theorem corporate_approval_poll_depends_on_otherwiseRequired250JA :
+    (corporate_approval_poll false false = false) ∧
+      corporate_approval_poll false true = true := by constructor <;> rfl
+theorem corporate_approval_poll_rejecting_assignment :
+    corporate_approval_poll false false = false := rfl
+
+/- Reviewed on 2026-12-19. For each member voting in person on the poll, record the name and votes for and against in writing.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 225 Voting on the resolution / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: abe6b3ea11ff5ebf137b3ce20d4edbd75fa26c05b3952788247f99cbe4422543. -/
+def corporate_approval_in_person (pollRequired memberVotedInPerson nameRecorded forAndAgainstRecorded : Bool) : Bool :=
+  ((!(pollRequired && memberVotedInPerson)) || (nameRecorded && forAndAgainstRecorded))
+theorem corporate_approval_in_person_satisfying_assignment :
+    corporate_approval_in_person false false false false = true := rfl
+theorem corporate_approval_in_person_depends_on_pollRequired :
+    (corporate_approval_in_person false true false false = true) ∧
+      corporate_approval_in_person true true false false = false := by constructor <;> rfl
+theorem corporate_approval_in_person_depends_on_memberVotedInPerson :
+    (corporate_approval_in_person true false false false = true) ∧
+      corporate_approval_in_person true true false false = false := by constructor <;> rfl
+theorem corporate_approval_in_person_depends_on_nameRecorded :
+    (corporate_approval_in_person true true false true = false) ∧
+      corporate_approval_in_person true true true true = true := by constructor <;> rfl
+theorem corporate_approval_in_person_depends_on_forAndAgainstRecorded :
+    (corporate_approval_in_person true true true false = false) ∧
+      corporate_approval_in_person true true true true = true := by constructor <;> rfl
+theorem corporate_approval_in_person_rejecting_assignment :
+    corporate_approval_in_person true true false false = false := rfl
+
+/- Reviewed on 2026-12-19. For each member voting by proxy or authorised representative on the poll, record the member name and each voter’s name, total and for/against counts in writing.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 225 Voting on the resolution / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: abe6b3ea11ff5ebf137b3ce20d4edbd75fa26c05b3952788247f99cbe4422543. -/
+def corporate_approval_proxy_record (pollRequired proxyOrRepresentativeVoted memberNameRecorded voterNameRecorded totalRecorded forAndAgainstRecorded : Bool) : Bool :=
+  ((!(pollRequired && proxyOrRepresentativeVoted)) || (memberNameRecorded && voterNameRecorded && totalRecorded && forAndAgainstRecorded))
+theorem corporate_approval_proxy_record_satisfying_assignment :
+    corporate_approval_proxy_record false false false false false false = true := rfl
+theorem corporate_approval_proxy_record_depends_on_pollRequired :
+    (corporate_approval_proxy_record false true false false false false = true) ∧
+      corporate_approval_proxy_record true true false false false false = false := by constructor <;> rfl
+theorem corporate_approval_proxy_record_depends_on_proxyOrRepresentativeVoted :
+    (corporate_approval_proxy_record true false false false false false = true) ∧
+      corporate_approval_proxy_record true true false false false false = false := by constructor <;> rfl
+theorem corporate_approval_proxy_record_depends_on_memberNameRecorded :
+    (corporate_approval_proxy_record true true false true true true = false) ∧
+      corporate_approval_proxy_record true true true true true true = true := by constructor <;> rfl
+theorem corporate_approval_proxy_record_depends_on_voterNameRecorded :
+    (corporate_approval_proxy_record true true true false true true = false) ∧
+      corporate_approval_proxy_record true true true true true true = true := by constructor <;> rfl
+theorem corporate_approval_proxy_record_depends_on_totalRecorded :
+    (corporate_approval_proxy_record true true true true false true = false) ∧
+      corporate_approval_proxy_record true true true true true true = true := by constructor <;> rfl
+theorem corporate_approval_proxy_record_depends_on_forAndAgainstRecorded :
+    (corporate_approval_proxy_record true true true true true false = false) ∧
+      corporate_approval_proxy_record true true true true true true = true := by constructor <;> rfl
+theorem corporate_approval_proxy_record_rejecting_assignment :
+    corporate_approval_proxy_record true true false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Retain records made under section 225 for seven years after the day the resolution is passed.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 225 Voting on the resolution / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: abe6b3ea11ff5ebf137b3ce20d4edbd75fa26c05b3952788247f99cbe4422543. -/
+def corporate_approval_retention (resolutionPassed withinSevenYears recordsRetained : Bool) : Bool :=
+  ((!(resolutionPassed && withinSevenYears)) || recordsRetained)
+theorem corporate_approval_retention_satisfying_assignment :
+    corporate_approval_retention false false false = true := rfl
+theorem corporate_approval_retention_depends_on_resolutionPassed :
+    (corporate_approval_retention false true false = true) ∧
+      corporate_approval_retention true true false = false := by constructor <;> rfl
+theorem corporate_approval_retention_depends_on_withinSevenYears :
+    (corporate_approval_retention true false false = true) ∧
+      corporate_approval_retention true true false = false := by constructor <;> rfl
+theorem corporate_approval_retention_depends_on_recordsRetained :
+    (corporate_approval_retention true true false = false) ∧
+      corporate_approval_retention true true true = true := by constructor <;> rfl
+theorem corporate_approval_retention_rejecting_assignment :
+    corporate_approval_retention true true false = false := rfl
+
+/- Reviewed on 2026-12-19. An offence based on subsection (3), (4) or (5) is of strict liability. This does not establish that an offence occurred.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 225 Voting on the resolution / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: abe6b3ea11ff5ebf137b3ce20d4edbd75fa26c05b3952788247f99cbe4422543. -/
+def corporate_approval_strict_liability (offenceBasedOn3or4or5 : Bool) : Bool :=
+  offenceBasedOn3or4or5
+theorem corporate_approval_strict_liability_satisfying_assignment :
+    corporate_approval_strict_liability true = true := rfl
+theorem corporate_approval_strict_liability_depends_on_offenceBasedOn3or4or5 :
+    (corporate_approval_strict_liability false = false) ∧
+      corporate_approval_strict_liability true = true := by constructor <;> rfl
+theorem corporate_approval_strict_liability_rejecting_assignment :
+    corporate_approval_strict_liability false = false := rfl
+
+/- Reviewed on 2026-12-19. The public company must lodge notice setting out the resolution text within 14 days after it is passed.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 226 Notice of resolution to be lodged.
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 3d95aed2eccf64d174d5bb1ca994b32cba663b5b1d07e376e09159ffaba8247a. -/
+def corporate_approval_resolution_lodgement (resolutionPassed noticeSetsOutText lodgedWithin14Days : Bool) : Bool :=
+  ((!resolutionPassed) || (noticeSetsOutText && lodgedWithin14Days))
+theorem corporate_approval_resolution_lodgement_satisfying_assignment :
+    corporate_approval_resolution_lodgement false false false = true := rfl
+theorem corporate_approval_resolution_lodgement_depends_on_resolutionPassed :
+    (corporate_approval_resolution_lodgement false false false = true) ∧
+      corporate_approval_resolution_lodgement true false false = false := by constructor <;> rfl
+theorem corporate_approval_resolution_lodgement_depends_on_noticeSetsOutText :
+    (corporate_approval_resolution_lodgement true false true = false) ∧
+      corporate_approval_resolution_lodgement true true true = true := by constructor <;> rfl
+theorem corporate_approval_resolution_lodgement_depends_on_lodgedWithin14Days :
+    (corporate_approval_resolution_lodgement true true false = false) ∧
+      corporate_approval_resolution_lodgement true true true = true := by constructor <;> rfl
+theorem corporate_approval_resolution_lodgement_rejecting_assignment :
+    corporate_approval_resolution_lodgement true false false = false := rfl
+
+/- Reviewed on 2026-12-19. The Court may declare conditions satisfied on an interested person’s application if it finds substantial compliance. The screen describes prerequisites, not a mandatory declaration.
+   Source: Corporations Act 2001, C2026C00545, Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 227 Declaration by court of substantial compliance / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: ea9ae32b244ed596808b425b95c607cccab757b1500f8daab32d8c5eae7b869d. -/
+def corporate_approval_court_declaration (courtFindsSubstantialCompliance interestedPersonApplication : Bool) : Bool :=
+  (courtFindsSubstantialCompliance && interestedPersonApplication)
+theorem corporate_approval_court_declaration_satisfying_assignment :
+    corporate_approval_court_declaration true true = true := rfl
+theorem corporate_approval_court_declaration_depends_on_courtFindsSubstantialCompliance :
+    (corporate_approval_court_declaration false true = false) ∧
+      corporate_approval_court_declaration true true = true := by constructor <;> rfl
+theorem corporate_approval_court_declaration_depends_on_interestedPersonApplication :
+    (corporate_approval_court_declaration true false = false) ∧
+      corporate_approval_court_declaration true true = true := by constructor <;> rfl
+theorem corporate_approval_court_declaration_rejecting_assignment :
+    corporate_approval_court_declaration false false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -21971,5 +22535,317 @@ theorem corporate_benefit_court_order_input_assignments_are_distinct : (booleanA
 theorem corporate_benefit_court_order_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem corporate_benefit_court_order_truth_table_true_count : booleanTrueCount corporate_benefit_court_order_truth_table = 1 := by decide
 theorem corporate_benefit_court_order_truth_table_false_count : booleanFalseCount corporate_benefit_court_order_truth_table = 1 := by decide
+
+def corporate_approval_class_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [specifiedParticularly, specifiedByClassOrKind] =>
+        corporate_approval_class specifiedParticularly specifiedByClassOrKind
+    | _ => false)
+theorem corporate_approval_class_truth_table_row_count : corporate_approval_class_truth_table.length = 4 := by simp [corporate_approval_class_truth_table, booleanAssignments_length]
+theorem corporate_approval_class_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corporate_approval_class_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corporate_approval_class_truth_table_true_count : booleanTrueCount corporate_approval_class_truth_table = 3 := by decide
+theorem corporate_approval_class_truth_table_false_count : booleanFalseCount corporate_approval_class_truth_table = 1 := by decide
+
+def corporate_approval_lodgement_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [noticeWithResolution, explanatoryStatement219, accompanyingResolutionDocuments, otherMaterialDocuments] =>
+        corporate_approval_lodgement noticeWithResolution explanatoryStatement219 accompanyingResolutionDocuments otherMaterialDocuments
+    | _ => false)
+theorem corporate_approval_lodgement_truth_table_row_count : corporate_approval_lodgement_truth_table.length = 16 := by simp [corporate_approval_lodgement_truth_table, booleanAssignments_length]
+theorem corporate_approval_lodgement_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corporate_approval_lodgement_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corporate_approval_lodgement_truth_table_true_count : booleanTrueCount corporate_approval_lodgement_truth_table = 1 := by decide
+theorem corporate_approval_lodgement_truth_table_false_count : booleanFalseCount corporate_approval_lodgement_truth_table = 15 := by decide
+
+def corporate_approval_short_period_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [approvedInWriting, notRevokedInWriting] =>
+        corporate_approval_short_period approvedInWriting notRevokedInWriting
+    | _ => false)
+theorem corporate_approval_short_period_truth_table_row_count : corporate_approval_short_period_truth_table.length = 4 := by simp [corporate_approval_short_period_truth_table, booleanAssignments_length]
+theorem corporate_approval_short_period_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corporate_approval_short_period_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corporate_approval_short_period_truth_table_true_count : booleanTrueCount corporate_approval_short_period_truth_table = 1 := by decide
+theorem corporate_approval_short_period_truth_table_false_count : booleanFalseCount corporate_approval_short_period_truth_table = 3 := by decide
+
+def corporate_approval_statement_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [written, relatedParties, natureOfBenefits, eachDirectorRecommendationExplained, eachDirectorInterestDisclosed, otherRequiredKnownInformation] =>
+        corporate_approval_statement written relatedParties natureOfBenefits eachDirectorRecommendationExplained eachDirectorInterestDisclosed otherRequiredKnownInformation
+    | _ => false)
+theorem corporate_approval_statement_truth_table_row_count : corporate_approval_statement_truth_table.length = 64 := by simp [corporate_approval_statement_truth_table, booleanAssignments_length]
+theorem corporate_approval_statement_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem corporate_approval_statement_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem corporate_approval_statement_truth_table_true_count : booleanTrueCount corporate_approval_statement_truth_table = 1 := by decide
+theorem corporate_approval_statement_truth_table_false_count : booleanFalseCount corporate_approval_statement_truth_table = 63 := by decide
+
+def corporate_approval_recommendation_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [wantedRecommendation, recommendationAndReasons, notWanted, whyNot, unavailable, whyUnavailable] =>
+        corporate_approval_recommendation wantedRecommendation recommendationAndReasons notWanted whyNot unavailable whyUnavailable
+    | _ => false)
+theorem corporate_approval_recommendation_truth_table_row_count : corporate_approval_recommendation_truth_table.length = 64 := by simp [corporate_approval_recommendation_truth_table, booleanAssignments_length]
+theorem corporate_approval_recommendation_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem corporate_approval_recommendation_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem corporate_approval_recommendation_truth_table_true_count : booleanTrueCount corporate_approval_recommendation_truth_table = 37 := by decide
+theorem corporate_approval_recommendation_truth_table_false_count : booleanFalseCount corporate_approval_recommendation_truth_table = 27 := by decide
+
+def corporate_approval_interest_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [interestExists, whetherDisclosed, detailsDisclosed] =>
+        corporate_approval_interest interestExists whetherDisclosed detailsDisclosed
+    | _ => false)
+theorem corporate_approval_interest_truth_table_row_count : corporate_approval_interest_truth_table.length = 8 := by simp [corporate_approval_interest_truth_table, booleanAssignments_length]
+theorem corporate_approval_interest_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corporate_approval_interest_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corporate_approval_interest_truth_table_true_count : booleanTrueCount corporate_approval_interest_truth_table = 3 := by decide
+theorem corporate_approval_interest_truth_table_false_count : booleanFalseCount corporate_approval_interest_truth_table = 5 := by decide
+
+def corporate_approval_comments_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [lodgedUnder218, within14Days, written, notBestInterestsOpinion] =>
+        corporate_approval_comments lodgedUnder218 within14Days written notBestInterestsOpinion
+    | _ => false)
+theorem corporate_approval_comments_truth_table_row_count : corporate_approval_comments_truth_table.length = 16 := by simp [corporate_approval_comments_truth_table, booleanAssignments_length]
+theorem corporate_approval_comments_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corporate_approval_comments_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corporate_approval_comments_truth_table_true_count : booleanTrueCount corporate_approval_comments_truth_table = 1 := by decide
+theorem corporate_approval_comments_truth_table_false_count : booleanFalseCount corporate_approval_comments_truth_table = 15 := by decide
+
+def corporate_approval_consult_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [listed, consultingMarketOperator, forComments] =>
+        corporate_approval_consult listed consultingMarketOperator forComments
+    | _ => false)
+theorem corporate_approval_consult_truth_table_row_count : corporate_approval_consult_truth_table.length = 8 := by simp [corporate_approval_consult_truth_table, booleanAssignments_length]
+theorem corporate_approval_consult_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corporate_approval_consult_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corporate_approval_consult_truth_table_true_count : booleanTrueCount corporate_approval_consult_truth_table = 1 := by decide
+theorem corporate_approval_consult_truth_table_false_count : booleanFalseCount corporate_approval_consult_truth_table = 7 := by decide
+
+def corporate_approval_copy_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [writtenCommentsGivenUnder220] =>
+        corporate_approval_copy writtenCommentsGivenUnder220
+    | _ => false)
+theorem corporate_approval_copy_truth_table_row_count : corporate_approval_copy_truth_table.length = 2 := by simp [corporate_approval_copy_truth_table, booleanAssignments_length]
+theorem corporate_approval_copy_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corporate_approval_copy_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corporate_approval_copy_truth_table_true_count : booleanTrueCount corporate_approval_copy_truth_table = 1 := by decide
+theorem corporate_approval_copy_truth_table_false_count : booleanFalseCount corporate_approval_copy_truth_table = 1 := by decide
+
+def corporate_approval_notice_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [noticeMateriallySame, statementMateriallySame, documentsMateriallySame, commentsIncluded, noOtherDocuments] =>
+        corporate_approval_notice noticeMateriallySame statementMateriallySame documentsMateriallySame commentsIncluded noOtherDocuments
+    | _ => false)
+theorem corporate_approval_notice_truth_table_row_count : corporate_approval_notice_truth_table.length = 32 := by simp [corporate_approval_notice_truth_table, booleanAssignments_length]
+theorem corporate_approval_notice_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corporate_approval_notice_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corporate_approval_notice_truth_table_true_count : booleanTrueCount corporate_approval_notice_truth_table = 1 := by decide
+theorem corporate_approval_notice_truth_table_false_count : booleanFalseCount corporate_approval_notice_truth_table = 31 := by decide
+
+def corporate_approval_other_material_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [didNotAccompany, givenBySpecifiedPerson, material, materiallySameAsLodged] =>
+        corporate_approval_other_material didNotAccompany givenBySpecifiedPerson material materiallySameAsLodged
+    | _ => false)
+theorem corporate_approval_other_material_truth_table_row_count : corporate_approval_other_material_truth_table.length = 16 := by simp [corporate_approval_other_material_truth_table, booleanAssignments_length]
+theorem corporate_approval_other_material_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corporate_approval_other_material_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corporate_approval_other_material_truth_table_true_count : booleanTrueCount corporate_approval_other_material_truth_table = 15 := by decide
+theorem corporate_approval_other_material_truth_table_false_count : booleanFalseCount corporate_approval_other_material_truth_table = 1 := by decide
+
+def corporate_approval_resolution_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [sameAsLodgedProposal] =>
+        corporate_approval_resolution sameAsLodgedProposal
+    | _ => false)
+theorem corporate_approval_resolution_truth_table_row_count : corporate_approval_resolution_truth_table.length = 2 := by simp [corporate_approval_resolution_truth_table, booleanAssignments_length]
+theorem corporate_approval_resolution_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corporate_approval_resolution_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corporate_approval_resolution_truth_table_true_count : booleanTrueCount corporate_approval_resolution_truth_table = 1 := by decide
+theorem corporate_approval_resolution_truth_table_false_count : booleanFalseCount corporate_approval_resolution_truth_table = 1 := by decide
+
+def corporate_approval_restriction_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [atGeneralMeeting, relatedPartyOrAssociate, byOrOnBehalf, proxyException, prescribedException, declarationInForce] =>
+        corporate_approval_restriction atGeneralMeeting relatedPartyOrAssociate byOrOnBehalf proxyException prescribedException declarationInForce
+    | _ => false)
+theorem corporate_approval_restriction_truth_table_row_count : corporate_approval_restriction_truth_table.length = 64 := by simp [corporate_approval_restriction_truth_table, booleanAssignments_length]
+theorem corporate_approval_restriction_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem corporate_approval_restriction_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem corporate_approval_restriction_truth_table_true_count : booleanTrueCount corporate_approval_restriction_truth_table = 1 := by decide
+theorem corporate_approval_restriction_truth_table_false_count : booleanFalseCount corporate_approval_restriction_truth_table = 63 := by decide
+
+def corporate_approval_proxy_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [writtenAppointment, specifiesVote, notOnBehalfOfExcluded] =>
+        corporate_approval_proxy writtenAppointment specifiesVote notOnBehalfOfExcluded
+    | _ => false)
+theorem corporate_approval_proxy_truth_table_row_count : corporate_approval_proxy_truth_table.length = 8 := by simp [corporate_approval_proxy_truth_table, booleanAssignments_length]
+theorem corporate_approval_proxy_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corporate_approval_proxy_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corporate_approval_proxy_truth_table_true_count : booleanTrueCount corporate_approval_proxy_truth_table = 1 := by decide
+theorem corporate_approval_proxy_truth_table_false_count : booleanFalseCount corporate_approval_proxy_truth_table = 7 := by decide
+
+def corporate_approval_declaration_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [written, specifiedResolution, specifiedScope, noUnfairPrejudice] =>
+        corporate_approval_declaration written specifiedResolution specifiedScope noUnfairPrejudice
+    | _ => false)
+theorem corporate_approval_declaration_truth_table_row_count : corporate_approval_declaration_truth_table.length = 16 := by simp [corporate_approval_declaration_truth_table, booleanAssignments_length]
+theorem corporate_approval_declaration_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corporate_approval_declaration_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corporate_approval_declaration_truth_table_true_count : booleanTrueCount corporate_approval_declaration_truth_table = 1 := by decide
+theorem corporate_approval_declaration_truth_table_false_count : booleanFalseCount corporate_approval_declaration_truth_table = 15 := by decide
+
+def corporate_approval_on_behalf_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [proxy, otherwiseOnBehalf, shareVotingPower, controlsVotingRight] =>
+        corporate_approval_on_behalf proxy otherwiseOnBehalf shareVotingPower controlsVotingRight
+    | _ => false)
+theorem corporate_approval_on_behalf_truth_table_row_count : corporate_approval_on_behalf_truth_table.length = 16 := by simp [corporate_approval_on_behalf_truth_table, booleanAssignments_length]
+theorem corporate_approval_on_behalf_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corporate_approval_on_behalf_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corporate_approval_on_behalf_truth_table_true_count : booleanTrueCount corporate_approval_on_behalf_truth_table = 15 := by decide
+theorem corporate_approval_on_behalf_truth_table_false_count : booleanFalseCount corporate_approval_on_behalf_truth_table = 1 := by decide
+
+def corporate_approval_contravention_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [voteContravenes224_1] =>
+        corporate_approval_contravention voteContravenes224_1
+    | _ => false)
+theorem corporate_approval_contravention_truth_table_row_count : corporate_approval_contravention_truth_table.length = 2 := by simp [corporate_approval_contravention_truth_table, booleanAssignments_length]
+theorem corporate_approval_contravention_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corporate_approval_contravention_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corporate_approval_contravention_truth_table_true_count : booleanTrueCount corporate_approval_contravention_truth_table = 1 := by decide
+theorem corporate_approval_contravention_truth_table_false_count : booleanFalseCount corporate_approval_contravention_truth_table = 1 := by decide
+
+def corporate_approval_validity_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [contravention, outcomeAfterDisregardPasses] =>
+        corporate_approval_validity contravention outcomeAfterDisregardPasses
+    | _ => false)
+theorem corporate_approval_validity_truth_table_row_count : corporate_approval_validity_truth_table.length = 4 := by simp [corporate_approval_validity_truth_table, booleanAssignments_length]
+theorem corporate_approval_validity_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corporate_approval_validity_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corporate_approval_validity_truth_table_true_count : booleanTrueCount corporate_approval_validity_truth_table = 3 := by decide
+theorem corporate_approval_validity_truth_table_false_count : booleanFalseCount corporate_approval_validity_truth_table = 1 := by decide
+
+def corporate_approval_disregard_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [contraryVotesCast, passesWithoutContraryVotes] =>
+        corporate_approval_disregard contraryVotesCast passesWithoutContraryVotes
+    | _ => false)
+theorem corporate_approval_disregard_truth_table_row_count : corporate_approval_disregard_truth_table.length = 4 := by simp [corporate_approval_disregard_truth_table, booleanAssignments_length]
+theorem corporate_approval_disregard_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corporate_approval_disregard_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corporate_approval_disregard_truth_table_true_count : booleanTrueCount corporate_approval_disregard_truth_table = 3 := by decide
+theorem corporate_approval_disregard_truth_table_false_count : booleanFalseCount corporate_approval_disregard_truth_table = 1 := by decide
+
+def corporate_approval_poll_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [dulyDemanded, otherwiseRequired250JA] =>
+        corporate_approval_poll dulyDemanded otherwiseRequired250JA
+    | _ => false)
+theorem corporate_approval_poll_truth_table_row_count : corporate_approval_poll_truth_table.length = 4 := by simp [corporate_approval_poll_truth_table, booleanAssignments_length]
+theorem corporate_approval_poll_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corporate_approval_poll_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corporate_approval_poll_truth_table_true_count : booleanTrueCount corporate_approval_poll_truth_table = 3 := by decide
+theorem corporate_approval_poll_truth_table_false_count : booleanFalseCount corporate_approval_poll_truth_table = 1 := by decide
+
+def corporate_approval_in_person_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [pollRequired, memberVotedInPerson, nameRecorded, forAndAgainstRecorded] =>
+        corporate_approval_in_person pollRequired memberVotedInPerson nameRecorded forAndAgainstRecorded
+    | _ => false)
+theorem corporate_approval_in_person_truth_table_row_count : corporate_approval_in_person_truth_table.length = 16 := by simp [corporate_approval_in_person_truth_table, booleanAssignments_length]
+theorem corporate_approval_in_person_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem corporate_approval_in_person_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem corporate_approval_in_person_truth_table_true_count : booleanTrueCount corporate_approval_in_person_truth_table = 13 := by decide
+theorem corporate_approval_in_person_truth_table_false_count : booleanFalseCount corporate_approval_in_person_truth_table = 3 := by decide
+
+def corporate_approval_proxy_record_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [pollRequired, proxyOrRepresentativeVoted, memberNameRecorded, voterNameRecorded, totalRecorded, forAndAgainstRecorded] =>
+        corporate_approval_proxy_record pollRequired proxyOrRepresentativeVoted memberNameRecorded voterNameRecorded totalRecorded forAndAgainstRecorded
+    | _ => false)
+theorem corporate_approval_proxy_record_truth_table_row_count : corporate_approval_proxy_record_truth_table.length = 64 := by simp [corporate_approval_proxy_record_truth_table, booleanAssignments_length]
+theorem corporate_approval_proxy_record_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem corporate_approval_proxy_record_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem corporate_approval_proxy_record_truth_table_true_count : booleanTrueCount corporate_approval_proxy_record_truth_table = 49 := by decide
+theorem corporate_approval_proxy_record_truth_table_false_count : booleanFalseCount corporate_approval_proxy_record_truth_table = 15 := by decide
+
+def corporate_approval_retention_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [resolutionPassed, withinSevenYears, recordsRetained] =>
+        corporate_approval_retention resolutionPassed withinSevenYears recordsRetained
+    | _ => false)
+theorem corporate_approval_retention_truth_table_row_count : corporate_approval_retention_truth_table.length = 8 := by simp [corporate_approval_retention_truth_table, booleanAssignments_length]
+theorem corporate_approval_retention_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corporate_approval_retention_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corporate_approval_retention_truth_table_true_count : booleanTrueCount corporate_approval_retention_truth_table = 7 := by decide
+theorem corporate_approval_retention_truth_table_false_count : booleanFalseCount corporate_approval_retention_truth_table = 1 := by decide
+
+def corporate_approval_strict_liability_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceBasedOn3or4or5] =>
+        corporate_approval_strict_liability offenceBasedOn3or4or5
+    | _ => false)
+theorem corporate_approval_strict_liability_truth_table_row_count : corporate_approval_strict_liability_truth_table.length = 2 := by simp [corporate_approval_strict_liability_truth_table, booleanAssignments_length]
+theorem corporate_approval_strict_liability_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corporate_approval_strict_liability_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corporate_approval_strict_liability_truth_table_true_count : booleanTrueCount corporate_approval_strict_liability_truth_table = 1 := by decide
+theorem corporate_approval_strict_liability_truth_table_false_count : booleanFalseCount corporate_approval_strict_liability_truth_table = 1 := by decide
+
+def corporate_approval_resolution_lodgement_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [resolutionPassed, noticeSetsOutText, lodgedWithin14Days] =>
+        corporate_approval_resolution_lodgement resolutionPassed noticeSetsOutText lodgedWithin14Days
+    | _ => false)
+theorem corporate_approval_resolution_lodgement_truth_table_row_count : corporate_approval_resolution_lodgement_truth_table.length = 8 := by simp [corporate_approval_resolution_lodgement_truth_table, booleanAssignments_length]
+theorem corporate_approval_resolution_lodgement_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corporate_approval_resolution_lodgement_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corporate_approval_resolution_lodgement_truth_table_true_count : booleanTrueCount corporate_approval_resolution_lodgement_truth_table = 5 := by decide
+theorem corporate_approval_resolution_lodgement_truth_table_false_count : booleanFalseCount corporate_approval_resolution_lodgement_truth_table = 3 := by decide
+
+def corporate_approval_court_declaration_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [courtFindsSubstantialCompliance, interestedPersonApplication] =>
+        corporate_approval_court_declaration courtFindsSubstantialCompliance interestedPersonApplication
+    | _ => false)
+theorem corporate_approval_court_declaration_truth_table_row_count : corporate_approval_court_declaration_truth_table.length = 4 := by simp [corporate_approval_court_declaration_truth_table, booleanAssignments_length]
+theorem corporate_approval_court_declaration_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corporate_approval_court_declaration_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corporate_approval_court_declaration_truth_table_true_count : booleanTrueCount corporate_approval_court_declaration_truth_table = 1 := by decide
+theorem corporate_approval_court_declaration_truth_table_false_count : booleanFalseCount corporate_approval_court_declaration_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

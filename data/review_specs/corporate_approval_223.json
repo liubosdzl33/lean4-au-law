@@ -1,0 +1,34 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "223",
+  "provision_key": "v3:cbf1fa09bf499b4325c6fd48d2b3426c7bf33b5886cdf4cabf4645d0be7f1eb7",
+  "provision_sha256": "6b4353cb82c83ba2296401623013691dd63d6481ad72ae971a348983c97f76b0",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "223": {
+      "start": 0,
+      "end": 156,
+      "sha256": "6b4353cb82c83ba2296401623013691dd63d6481ad72ae971a348983c97f76b0"
+    }
+  },
+  "rules": [
+    {
+      "id": "corporate_approval_resolution",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "sameAsLodgedProposal"
+      ],
+      "formula": {
+        "var": "sameAsLodgedProposal"
+      },
+      "review_note": "The resolution must be the same as the proposed resolution in the lodged notice.",
+      "passage_ids": [
+        "223"
+      ]
+    }
+  ]
+}

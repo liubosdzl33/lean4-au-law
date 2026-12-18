@@ -1,0 +1,52 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "227",
+  "provision_key": "v3:f204509bcf09328516ddaed21ef98b472d47062093ee39dc9521f370bef73a1e",
+  "provision_sha256": "ea9ae32b244ed596808b425b95c607cccab757b1500f8daab32d8c5eae7b869d",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "227": {
+      "start": 0,
+      "end": 280,
+      "sha256": "ea9ae32b244ed596808b425b95c607cccab757b1500f8daab32d8c5eae7b869d"
+    },
+    "227(1)": {
+      "start": 51,
+      "end": 201,
+      "sha256": "8133a22047f50cfa5e95e84319cd92b56c5c2df2f74ba884a0bd69caddcc7153"
+    },
+    "227(2)": {
+      "start": 202,
+      "end": 280,
+      "sha256": "a7a4afe56bd89a4736998aa82e77f3f26cf4e0700d9411ccd923b0ce40823b54"
+    }
+  },
+  "rules": [
+    {
+      "id": "corporate_approval_court_declaration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "courtFindsSubstantialCompliance",
+        "interestedPersonApplication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "courtFindsSubstantialCompliance"
+          },
+          {
+            "var": "interestedPersonApplication"
+          }
+        ]
+      },
+      "review_note": "The Court may declare conditions satisfied on an interested person\u2019s application if it finds substantial compliance. The screen describes prerequisites, not a mandatory declaration.",
+      "passage_ids": [
+        "227(1)"
+      ]
+    }
+  ]
+}

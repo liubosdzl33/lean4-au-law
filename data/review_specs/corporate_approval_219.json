@@ -1,0 +1,152 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "219",
+  "provision_key": "v3:2405a2e89d105ff11416c166b3d6dedfdf0e1bed919773514385d0d19cda27f9",
+  "provision_sha256": "a1dbfe62d8939d4c9a1e478b7fe4e062072688645dd5123a7e21e02a23f6f2a0",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "219": {
+      "start": 0,
+      "end": 1804,
+      "sha256": "a1dbfe62d8939d4c9a1e478b7fe4e062072688645dd5123a7e21e02a23f6f2a0"
+    },
+    "219(1)": {
+      "start": 54,
+      "end": 994,
+      "sha256": "5bcb2c1629b67ff31fd52445b9a5f4534951b066ec30d910f9c4db4ecf05cc86"
+    },
+    "219(2)": {
+      "start": 995,
+      "end": 1804,
+      "sha256": "1a0b218b3bbe3076f1b8bf6bef95b93d7928edf8872b4655d7efb49b11b8b3de"
+    }
+  },
+  "rules": [
+    {
+      "id": "corporate_approval_statement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "written",
+        "relatedParties",
+        "natureOfBenefits",
+        "eachDirectorRecommendationExplained",
+        "eachDirectorInterestDisclosed",
+        "otherRequiredKnownInformation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "relatedParties"
+          },
+          {
+            "var": "natureOfBenefits"
+          },
+          {
+            "var": "eachDirectorRecommendationExplained"
+          },
+          {
+            "var": "eachDirectorInterestDisclosed"
+          },
+          {
+            "var": "otherRequiredKnownInformation"
+          }
+        ]
+      },
+      "review_note": "The written statement identifies the parties and benefits, explains each director\u2019s position and interests, and includes other reasonably required information known to the company or directors.",
+      "passage_ids": [
+        "219(1)"
+      ]
+    },
+    {
+      "id": "corporate_approval_recommendation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "wantedRecommendation",
+        "recommendationAndReasons",
+        "notWanted",
+        "whyNot",
+        "unavailable",
+        "whyUnavailable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "wantedRecommendation"
+              },
+              {
+                "var": "recommendationAndReasons"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "notWanted"
+              },
+              {
+                "var": "whyNot"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "unavailable"
+              },
+              {
+                "var": "whyUnavailable"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For each director, disclose a wanted recommendation and reasons, why no recommendation was wanted, or why the director was unavailable.",
+      "passage_ids": [
+        "219(1)"
+      ]
+    },
+    {
+      "id": "corporate_approval_interest",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "interestExists",
+        "whetherDisclosed",
+        "detailsDisclosed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "whetherDisclosed"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "interestExists"
+                }
+              },
+              {
+                "var": "detailsDisclosed"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For each director disclose whether an interest existed and, if so, its nature.",
+      "passage_ids": [
+        "219(1)"
+      ]
+    }
+  ]
+}

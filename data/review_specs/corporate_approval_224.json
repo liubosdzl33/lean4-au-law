@@ -1,0 +1,238 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "224",
+  "provision_key": "v3:eab22552489f3e6fe84573d37151d5ef32e89e97b21ebe3f69864ace188b6c74",
+  "provision_sha256": "c36a87ef26a4893a6a4f2d402f50d111ea673ea8c1a66845e49446a838b75c4c",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "224": {
+      "start": 0,
+      "end": 2069,
+      "sha256": "c36a87ef26a4893a6a4f2d402f50d111ea673ea8c1a66845e49446a838b75c4c"
+    },
+    "224(1)": {
+      "start": 78,
+      "end": 366,
+      "sha256": "5ab481b0e9439d268c273d566436ddc53b8ddaf6806c43510517510bb74bd4dc"
+    },
+    "224(2)": {
+      "start": 367,
+      "end": 661,
+      "sha256": "8d3beabecdcf6d388bef6478118ba84f933ef7f1151c1b4df7885d872e23b99f"
+    },
+    "224(3)": {
+      "start": 662,
+      "end": 738,
+      "sha256": "4f4f9df484eb636927cac7ba6160c39565770bed13eeec20b187908c2923c27c"
+    },
+    "224(4)": {
+      "start": 739,
+      "end": 1142,
+      "sha256": "c346389c7b5f264a06b41b9655c7f16e2db394e852cafad3db3ce5be84e46fef"
+    },
+    "224(5)": {
+      "start": 1143,
+      "end": 1214,
+      "sha256": "7d9d134ab04425882f4ba0eb9226f161b3d0d810378e0c677c62ba85d564594d"
+    },
+    "224(6)": {
+      "start": 1215,
+      "end": 1403,
+      "sha256": "aed8e29827518350d6f12ea822f9c943e55ca22c66090b978948db0d14ef9b00"
+    },
+    "224(7)": {
+      "start": 1404,
+      "end": 1735,
+      "sha256": "84a252841f9a5955316488a90aaeb8e9f6d53950209a94d1e58be725963d1fd1"
+    },
+    "224(8)": {
+      "start": 1736,
+      "end": 1847,
+      "sha256": "c86943c3e9bbb0b3a81e9c08ba6af85d16188042edb4fc87352b8f19d5e4ae0c"
+    },
+    "224(9)": {
+      "start": 1848,
+      "end": 2069,
+      "sha256": "148cbc88f297f572beff3817d9c6a961ec91e8dfefe90b097e3ef76af6a3ef4f"
+    }
+  },
+  "rules": [
+    {
+      "id": "corporate_approval_restriction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "atGeneralMeeting",
+        "relatedPartyOrAssociate",
+        "byOrOnBehalf",
+        "proxyException",
+        "prescribedException",
+        "declarationInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "atGeneralMeeting"
+          },
+          {
+            "var": "relatedPartyOrAssociate"
+          },
+          {
+            "var": "byOrOnBehalf"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "proxyException"
+                },
+                {
+                  "var": "prescribedException"
+                },
+                {
+                  "var": "declarationInForce"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "A vote at a general meeting by or on behalf of the interested related party or associate is prohibited unless an applicable exception or declaration applies. True denotes a prohibited vote.",
+      "passage_ids": [
+        "224(1)"
+      ]
+    },
+    {
+      "id": "corporate_approval_proxy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "writtenAppointment",
+        "specifiesVote",
+        "notOnBehalfOfExcluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenAppointment"
+          },
+          {
+            "var": "specifiesVote"
+          },
+          {
+            "var": "notOnBehalfOfExcluded"
+          }
+        ]
+      },
+      "review_note": "A written proxy appointment specifying the vote permits casting it if it is not on behalf of an excluded related party or associate.",
+      "passage_ids": [
+        "224(2)"
+      ]
+    },
+    {
+      "id": "corporate_approval_declaration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "written",
+        "specifiedResolution",
+        "specifiedScope",
+        "noUnfairPrejudice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "specifiedResolution"
+          },
+          {
+            "var": "specifiedScope"
+          },
+          {
+            "var": "noUnfairPrejudice"
+          }
+        ]
+      },
+      "review_note": "ASIC may make a written declaration for a specified resolution or entity or vote only if satisfied it causes no unfair prejudice to any member.",
+      "passage_ids": [
+        "224(4)"
+      ]
+    },
+    {
+      "id": "corporate_approval_on_behalf",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "proxy",
+        "otherwiseOnBehalf",
+        "shareVotingPower",
+        "controlsVotingRight"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "proxy"
+          },
+          {
+            "var": "otherwiseOnBehalf"
+          },
+          {
+            "var": "shareVotingPower"
+          },
+          {
+            "var": "controlsVotingRight"
+          }
+        ]
+      },
+      "review_note": "A vote is on behalf of an entity when cast as proxy, otherwise on its behalf, or in respect of a share for which it has voting power or power to exercise or control voting rights.",
+      "passage_ids": [
+        "224(7)"
+      ]
+    },
+    {
+      "id": "corporate_approval_contravention",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "voteContravenes224_1"
+      ],
+      "formula": {
+        "var": "voteContravenes224_1"
+      },
+      "review_note": "The related party or associate contravenes subsection (6) when a vote is cast contrary to subsection (1), irrespective of the resolution outcome.",
+      "passage_ids": [
+        "224(6)"
+      ]
+    },
+    {
+      "id": "corporate_approval_validity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "contravention",
+        "outcomeAfterDisregardPasses"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "contravention"
+            }
+          },
+          {
+            "var": "outcomeAfterDisregardPasses"
+          }
+        ]
+      },
+      "review_note": "A contravention does not itself affect resolution validity, subject to subsection 225(1). This is not a complete validity test.",
+      "passage_ids": [
+        "224(8)"
+      ]
+    }
+  ]
+}

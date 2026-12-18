@@ -728,3 +728,5 @@ import LeanAuLaw.Commonwealth.EvidencePrivilege
 import LeanAuLaw.Commonwealth.EvidencePrivilegeLoss
 
 import LeanAuLaw.Commonwealth.CorporateRelatedBenefits
+
+import LeanAuLaw.Commonwealth.CorporateMemberApproval

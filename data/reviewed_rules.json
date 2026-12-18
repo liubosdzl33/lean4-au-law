@@ -216110,6 +216110,860 @@
       "excerpt_sha256": "adacfb6e83c86a5dabc8c44da3964e2a29f332b5654126f5c47d22c516b344d9",
       "reviewed_on": "2026-12-19",
       "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 2 — Exceptions to the requirement for member approval / section 216 Court order"
+    },
+    {
+      "id": "corporate_approval_class",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A resolution under the Division may specify matters particularly or by class or kind.",
+      "boolean_inputs": [
+        "specifiedParticularly",
+        "specifiedByClassOrKind"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "specifiedParticularly"
+          },
+          {
+            "var": "specifiedByClassOrKind"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "217",
+      "provision_key": "v3:08f060056be4ab7d7ab23897fdac0ab7e25230f9a179b7a73564ba4625b64122",
+      "extractor_version": 5,
+      "excerpt_sha256": "ba27ec7f417d3eb79682021fc111036688b565b14eef142f40ec3a692b786508",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 217 Resolution may specify matters by class or kind"
+    },
+    {
+      "id": "corporate_approval_lodgement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Lodge the proposed notice and statement and applicable accompanying and other material documents. The inputs mean all documents in each category have been lodged.",
+      "boolean_inputs": [
+        "noticeWithResolution",
+        "explanatoryStatement219",
+        "accompanyingResolutionDocuments",
+        "otherMaterialDocuments"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeWithResolution"
+          },
+          {
+            "var": "explanatoryStatement219"
+          },
+          {
+            "var": "accompanyingResolutionDocuments"
+          },
+          {
+            "var": "otherMaterialDocuments"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "218",
+      "provision_key": "v3:d95a46f6e90c998443b5f73556e96b42be3be5ef7904e0e4cda6b12c525202f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "b4139c49d469ca1eb1d95db7192796b4eaf74517d9be4f835e691d35b9a9de32",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 218 Company must lodge material that will be put to members with ASIC / subsection (1)"
+    },
+    {
+      "id": "corporate_approval_short_period",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A shorter period replaces 14 days if ASIC approved it in writing and has not revoked approval by written notice when the meeting notice is given.",
+      "boolean_inputs": [
+        "approvedInWriting",
+        "notRevokedInWriting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "approvedInWriting"
+          },
+          {
+            "var": "notRevokedInWriting"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "218",
+      "provision_key": "v3:d95a46f6e90c998443b5f73556e96b42be3be5ef7904e0e4cda6b12c525202f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "b4139c49d469ca1eb1d95db7192796b4eaf74517d9be4f835e691d35b9a9de32",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 218 Company must lodge material that will be put to members with ASIC / subsection (2)"
+    },
+    {
+      "id": "corporate_approval_statement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The written statement identifies the parties and benefits, explains each director’s position and interests, and includes other reasonably required information known to the company or directors.",
+      "boolean_inputs": [
+        "written",
+        "relatedParties",
+        "natureOfBenefits",
+        "eachDirectorRecommendationExplained",
+        "eachDirectorInterestDisclosed",
+        "otherRequiredKnownInformation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "relatedParties"
+          },
+          {
+            "var": "natureOfBenefits"
+          },
+          {
+            "var": "eachDirectorRecommendationExplained"
+          },
+          {
+            "var": "eachDirectorInterestDisclosed"
+          },
+          {
+            "var": "otherRequiredKnownInformation"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "219",
+      "provision_key": "v3:2405a2e89d105ff11416c166b3d6dedfdf0e1bed919773514385d0d19cda27f9",
+      "extractor_version": 5,
+      "excerpt_sha256": "a1dbfe62d8939d4c9a1e478b7fe4e062072688645dd5123a7e21e02a23f6f2a0",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 219 Requirements for explanatory statement to members / subsection (1)"
+    },
+    {
+      "id": "corporate_approval_recommendation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For each director, disclose a wanted recommendation and reasons, why no recommendation was wanted, or why the director was unavailable.",
+      "boolean_inputs": [
+        "wantedRecommendation",
+        "recommendationAndReasons",
+        "notWanted",
+        "whyNot",
+        "unavailable",
+        "whyUnavailable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "wantedRecommendation"
+              },
+              {
+                "var": "recommendationAndReasons"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "notWanted"
+              },
+              {
+                "var": "whyNot"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "unavailable"
+              },
+              {
+                "var": "whyUnavailable"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "219",
+      "provision_key": "v3:2405a2e89d105ff11416c166b3d6dedfdf0e1bed919773514385d0d19cda27f9",
+      "extractor_version": 5,
+      "excerpt_sha256": "a1dbfe62d8939d4c9a1e478b7fe4e062072688645dd5123a7e21e02a23f6f2a0",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 219 Requirements for explanatory statement to members / subsection (1)"
+    },
+    {
+      "id": "corporate_approval_interest",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For each director disclose whether an interest existed and, if so, its nature.",
+      "boolean_inputs": [
+        "interestExists",
+        "whetherDisclosed",
+        "detailsDisclosed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "whetherDisclosed"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "interestExists"
+                }
+              },
+              {
+                "var": "detailsDisclosed"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "219",
+      "provision_key": "v3:2405a2e89d105ff11416c166b3d6dedfdf0e1bed919773514385d0d19cda27f9",
+      "extractor_version": 5,
+      "excerpt_sha256": "a1dbfe62d8939d4c9a1e478b7fe4e062072688645dd5123a7e21e02a23f6f2a0",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 219 Requirements for explanatory statement to members / subsection (1)"
+    },
+    {
+      "id": "corporate_approval_comments",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may give written comments within 14 days of lodgement, excluding comments on whether the resolution is in the company’s best interests.",
+      "boolean_inputs": [
+        "lodgedUnder218",
+        "within14Days",
+        "written",
+        "notBestInterestsOpinion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lodgedUnder218"
+          },
+          {
+            "var": "within14Days"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "notBestInterestsOpinion"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "220",
+      "provision_key": "v3:656a12e2b4d5ded19c7e8566231313319001316d2d5c4a9e9b41f8302478fcbb",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c0e1734fe824963fb8b8fc8b146eea9b7dd8f8239492d46c1394610fa342f6c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 220 ASIC may comment on proposed resolution / subsection (1)"
+    },
+    {
+      "id": "corporate_approval_consult",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may consult the relevant market operator for comments if the company is listed. Subsection (3) preserves other consultation powers.",
+      "boolean_inputs": [
+        "listed",
+        "consultingMarketOperator",
+        "forComments"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listed"
+          },
+          {
+            "var": "consultingMarketOperator"
+          },
+          {
+            "var": "forComments"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "220",
+      "provision_key": "v3:656a12e2b4d5ded19c7e8566231313319001316d2d5c4a9e9b41f8302478fcbb",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c0e1734fe824963fb8b8fc8b146eea9b7dd8f8239492d46c1394610fa342f6c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 220 ASIC may comment on proposed resolution / subsection (2)"
+    },
+    {
+      "id": "corporate_approval_copy",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must keep a copy of written comments given under subsection (1).",
+      "boolean_inputs": [
+        "writtenCommentsGivenUnder220"
+      ],
+      "formula": {
+        "var": "writtenCommentsGivenUnder220"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "220",
+      "provision_key": "v3:656a12e2b4d5ded19c7e8566231313319001316d2d5c4a9e9b41f8302478fcbb",
+      "extractor_version": 5,
+      "excerpt_sha256": "1c0e1734fe824963fb8b8fc8b146eea9b7dd8f8239492d46c1394610fa342f6c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 220 ASIC may comment on proposed resolution / subsection (4)"
+    },
+    {
+      "id": "corporate_approval_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice and accompanying statement and documents must materially match the lodged versions, include any ASIC comments, and have no other accompanying documents. Inputs for absent required documents are true only when none is required.",
+      "boolean_inputs": [
+        "noticeMateriallySame",
+        "statementMateriallySame",
+        "documentsMateriallySame",
+        "commentsIncluded",
+        "noOtherDocuments"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "noticeMateriallySame"
+          },
+          {
+            "var": "statementMateriallySame"
+          },
+          {
+            "var": "documentsMateriallySame"
+          },
+          {
+            "var": "commentsIncluded"
+          },
+          {
+            "var": "noOtherDocuments"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "221",
+      "provision_key": "v3:2ffffa0af34180a511b9289f4218d4bd6c8baae153e2e73a6c96fa55d878b2e7",
+      "extractor_version": 5,
+      "excerpt_sha256": "41b9d5285212697d082f1d81e0405b4895b568be4d4d2f6d1e3e1b12876541d3",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 221 Requirements for notice of meeting"
+    },
+    {
+      "id": "corporate_approval_other_material",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other material given to members before or at the meeting by the company, relevant related party or associate must materially match a document lodged under 218(1)(d).",
+      "boolean_inputs": [
+        "didNotAccompany",
+        "givenBySpecifiedPerson",
+        "material",
+        "materiallySameAsLodged"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "didNotAccompany"
+                },
+                {
+                  "var": "givenBySpecifiedPerson"
+                },
+                {
+                  "var": "material"
+                }
+              ]
+            }
+          },
+          {
+            "var": "materiallySameAsLodged"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "222",
+      "provision_key": "v3:b3749bc70a5f6172588a0c8cd1cfb36ed0453d95de5c077c96dd484a6177fbd7",
+      "extractor_version": 5,
+      "excerpt_sha256": "41fdff99940c97fe533c2ed8a863adce158b0dab711c010f1eb0d9eba994e253",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 222 Other material put to members"
+    },
+    {
+      "id": "corporate_approval_resolution",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The resolution must be the same as the proposed resolution in the lodged notice.",
+      "boolean_inputs": [
+        "sameAsLodgedProposal"
+      ],
+      "formula": {
+        "var": "sameAsLodgedProposal"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "223",
+      "provision_key": "v3:cbf1fa09bf499b4325c6fd48d2b3426c7bf33b5886cdf4cabf4645d0be7f1eb7",
+      "extractor_version": 5,
+      "excerpt_sha256": "6b4353cb82c83ba2296401623013691dd63d6481ad72ae971a348983c97f76b0",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 223 Proposed resolution cannot be varied"
+    },
+    {
+      "id": "corporate_approval_restriction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A vote at a general meeting by or on behalf of the interested related party or associate is prohibited unless an applicable exception or declaration applies. True denotes a prohibited vote.",
+      "boolean_inputs": [
+        "atGeneralMeeting",
+        "relatedPartyOrAssociate",
+        "byOrOnBehalf",
+        "proxyException",
+        "prescribedException",
+        "declarationInForce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "atGeneralMeeting"
+          },
+          {
+            "var": "relatedPartyOrAssociate"
+          },
+          {
+            "var": "byOrOnBehalf"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "proxyException"
+                },
+                {
+                  "var": "prescribedException"
+                },
+                {
+                  "var": "declarationInForce"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "224",
+      "provision_key": "v3:eab22552489f3e6fe84573d37151d5ef32e89e97b21ebe3f69864ace188b6c74",
+      "extractor_version": 5,
+      "excerpt_sha256": "c36a87ef26a4893a6a4f2d402f50d111ea673ea8c1a66845e49446a838b75c4c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 224 Voting by or on behalf of related party interested in proposed resolution / subsection (1)"
+    },
+    {
+      "id": "corporate_approval_proxy",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A written proxy appointment specifying the vote permits casting it if it is not on behalf of an excluded related party or associate.",
+      "boolean_inputs": [
+        "writtenAppointment",
+        "specifiesVote",
+        "notOnBehalfOfExcluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenAppointment"
+          },
+          {
+            "var": "specifiesVote"
+          },
+          {
+            "var": "notOnBehalfOfExcluded"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "224",
+      "provision_key": "v3:eab22552489f3e6fe84573d37151d5ef32e89e97b21ebe3f69864ace188b6c74",
+      "extractor_version": 5,
+      "excerpt_sha256": "c36a87ef26a4893a6a4f2d402f50d111ea673ea8c1a66845e49446a838b75c4c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 224 Voting by or on behalf of related party interested in proposed resolution / subsection (2)"
+    },
+    {
+      "id": "corporate_approval_declaration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may make a written declaration for a specified resolution or entity or vote only if satisfied it causes no unfair prejudice to any member.",
+      "boolean_inputs": [
+        "written",
+        "specifiedResolution",
+        "specifiedScope",
+        "noUnfairPrejudice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "specifiedResolution"
+          },
+          {
+            "var": "specifiedScope"
+          },
+          {
+            "var": "noUnfairPrejudice"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "224",
+      "provision_key": "v3:eab22552489f3e6fe84573d37151d5ef32e89e97b21ebe3f69864ace188b6c74",
+      "extractor_version": 5,
+      "excerpt_sha256": "c36a87ef26a4893a6a4f2d402f50d111ea673ea8c1a66845e49446a838b75c4c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 224 Voting by or on behalf of related party interested in proposed resolution / subsection (4)"
+    },
+    {
+      "id": "corporate_approval_on_behalf",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A vote is on behalf of an entity when cast as proxy, otherwise on its behalf, or in respect of a share for which it has voting power or power to exercise or control voting rights.",
+      "boolean_inputs": [
+        "proxy",
+        "otherwiseOnBehalf",
+        "shareVotingPower",
+        "controlsVotingRight"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "proxy"
+          },
+          {
+            "var": "otherwiseOnBehalf"
+          },
+          {
+            "var": "shareVotingPower"
+          },
+          {
+            "var": "controlsVotingRight"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "224",
+      "provision_key": "v3:eab22552489f3e6fe84573d37151d5ef32e89e97b21ebe3f69864ace188b6c74",
+      "extractor_version": 5,
+      "excerpt_sha256": "c36a87ef26a4893a6a4f2d402f50d111ea673ea8c1a66845e49446a838b75c4c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 224 Voting by or on behalf of related party interested in proposed resolution / subsection (7)"
+    },
+    {
+      "id": "corporate_approval_contravention",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The related party or associate contravenes subsection (6) when a vote is cast contrary to subsection (1), irrespective of the resolution outcome.",
+      "boolean_inputs": [
+        "voteContravenes224_1"
+      ],
+      "formula": {
+        "var": "voteContravenes224_1"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "224",
+      "provision_key": "v3:eab22552489f3e6fe84573d37151d5ef32e89e97b21ebe3f69864ace188b6c74",
+      "extractor_version": 5,
+      "excerpt_sha256": "c36a87ef26a4893a6a4f2d402f50d111ea673ea8c1a66845e49446a838b75c4c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 224 Voting by or on behalf of related party interested in proposed resolution / subsection (6)"
+    },
+    {
+      "id": "corporate_approval_validity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A contravention does not itself affect resolution validity, subject to subsection 225(1). This is not a complete validity test.",
+      "boolean_inputs": [
+        "contravention",
+        "outcomeAfterDisregardPasses"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "contravention"
+            }
+          },
+          {
+            "var": "outcomeAfterDisregardPasses"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "224",
+      "provision_key": "v3:eab22552489f3e6fe84573d37151d5ef32e89e97b21ebe3f69864ace188b6c74",
+      "extractor_version": 5,
+      "excerpt_sha256": "c36a87ef26a4893a6a4f2d402f50d111ea673ea8c1a66845e49446a838b75c4c",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 224 Voting by or on behalf of related party interested in proposed resolution / subsection (8)"
+    },
+    {
+      "id": "corporate_approval_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If votes contravene 224(1), the resolution must still pass with those votes disregarded.",
+      "boolean_inputs": [
+        "contraryVotesCast",
+        "passesWithoutContraryVotes"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "contraryVotesCast"
+            }
+          },
+          {
+            "var": "passesWithoutContraryVotes"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "225",
+      "provision_key": "v3:3ad0c18973c1928ac0e9ff17d6ae4ea4fc7209e8433cbe14ea8b87f8f6ebac03",
+      "extractor_version": 5,
+      "excerpt_sha256": "abe6b3ea11ff5ebf137b3ce20d4edbd75fa26c05b3952788247f99cbe4422543",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 225 Voting on the resolution / subsection (1)"
+    },
+    {
+      "id": "corporate_approval_poll",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (3) and (4) apply to voting on a duly demanded poll or a poll otherwise required by section 250JA.",
+      "boolean_inputs": [
+        "dulyDemanded",
+        "otherwiseRequired250JA"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "dulyDemanded"
+          },
+          {
+            "var": "otherwiseRequired250JA"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "225",
+      "provision_key": "v3:3ad0c18973c1928ac0e9ff17d6ae4ea4fc7209e8433cbe14ea8b87f8f6ebac03",
+      "extractor_version": 5,
+      "excerpt_sha256": "abe6b3ea11ff5ebf137b3ce20d4edbd75fa26c05b3952788247f99cbe4422543",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 225 Voting on the resolution / subsection (2)"
+    },
+    {
+      "id": "corporate_approval_in_person",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For each member voting in person on the poll, record the name and votes for and against in writing.",
+      "boolean_inputs": [
+        "pollRequired",
+        "memberVotedInPerson",
+        "nameRecorded",
+        "forAndAgainstRecorded"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "pollRequired"
+                },
+                {
+                  "var": "memberVotedInPerson"
+                }
+              ]
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "nameRecorded"
+              },
+              {
+                "var": "forAndAgainstRecorded"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "225",
+      "provision_key": "v3:3ad0c18973c1928ac0e9ff17d6ae4ea4fc7209e8433cbe14ea8b87f8f6ebac03",
+      "extractor_version": 5,
+      "excerpt_sha256": "abe6b3ea11ff5ebf137b3ce20d4edbd75fa26c05b3952788247f99cbe4422543",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 225 Voting on the resolution / subsection (3)"
+    },
+    {
+      "id": "corporate_approval_proxy_record",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For each member voting by proxy or authorised representative on the poll, record the member name and each voter’s name, total and for/against counts in writing.",
+      "boolean_inputs": [
+        "pollRequired",
+        "proxyOrRepresentativeVoted",
+        "memberNameRecorded",
+        "voterNameRecorded",
+        "totalRecorded",
+        "forAndAgainstRecorded"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "pollRequired"
+                },
+                {
+                  "var": "proxyOrRepresentativeVoted"
+                }
+              ]
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "memberNameRecorded"
+              },
+              {
+                "var": "voterNameRecorded"
+              },
+              {
+                "var": "totalRecorded"
+              },
+              {
+                "var": "forAndAgainstRecorded"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "225",
+      "provision_key": "v3:3ad0c18973c1928ac0e9ff17d6ae4ea4fc7209e8433cbe14ea8b87f8f6ebac03",
+      "extractor_version": 5,
+      "excerpt_sha256": "abe6b3ea11ff5ebf137b3ce20d4edbd75fa26c05b3952788247f99cbe4422543",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 225 Voting on the resolution / subsection (4)"
+    },
+    {
+      "id": "corporate_approval_retention",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Retain records made under section 225 for seven years after the day the resolution is passed.",
+      "boolean_inputs": [
+        "resolutionPassed",
+        "withinSevenYears",
+        "recordsRetained"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "resolutionPassed"
+                },
+                {
+                  "var": "withinSevenYears"
+                }
+              ]
+            }
+          },
+          {
+            "var": "recordsRetained"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "225",
+      "provision_key": "v3:3ad0c18973c1928ac0e9ff17d6ae4ea4fc7209e8433cbe14ea8b87f8f6ebac03",
+      "extractor_version": 5,
+      "excerpt_sha256": "abe6b3ea11ff5ebf137b3ce20d4edbd75fa26c05b3952788247f99cbe4422543",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 225 Voting on the resolution / subsection (5)"
+    },
+    {
+      "id": "corporate_approval_strict_liability",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offence based on subsection (3), (4) or (5) is of strict liability. This does not establish that an offence occurred.",
+      "boolean_inputs": [
+        "offenceBasedOn3or4or5"
+      ],
+      "formula": {
+        "var": "offenceBasedOn3or4or5"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "225",
+      "provision_key": "v3:3ad0c18973c1928ac0e9ff17d6ae4ea4fc7209e8433cbe14ea8b87f8f6ebac03",
+      "extractor_version": 5,
+      "excerpt_sha256": "abe6b3ea11ff5ebf137b3ce20d4edbd75fa26c05b3952788247f99cbe4422543",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 225 Voting on the resolution / subsection (6)"
+    },
+    {
+      "id": "corporate_approval_resolution_lodgement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The public company must lodge notice setting out the resolution text within 14 days after it is passed.",
+      "boolean_inputs": [
+        "resolutionPassed",
+        "noticeSetsOutText",
+        "lodgedWithin14Days"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "resolutionPassed"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "noticeSetsOutText"
+              },
+              {
+                "var": "lodgedWithin14Days"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "226",
+      "provision_key": "v3:a8eabceca4f16051dc5e6ef66d3eb264fb53df9ed65abf44db7d7e4b4eaf9089",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d95aed2eccf64d174d5bb1ca994b32cba663b5b1d07e376e09159ffaba8247a",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 226 Notice of resolution to be lodged"
+    },
+    {
+      "id": "corporate_approval_court_declaration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court may declare conditions satisfied on an interested person’s application if it finds substantial compliance. The screen describes prerequisites, not a mandatory declaration.",
+      "boolean_inputs": [
+        "courtFindsSubstantialCompliance",
+        "interestedPersonApplication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "courtFindsSubstantialCompliance"
+          },
+          {
+            "var": "interestedPersonApplication"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "227",
+      "provision_key": "v3:f204509bcf09328516ddaed21ef98b472d47062093ee39dc9521f370bef73a1e",
+      "extractor_version": 5,
+      "excerpt_sha256": "ea9ae32b244ed596808b425b95c607cccab757b1500f8daab32d8c5eae7b869d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 2E — Related party transactions / Part 2E.1 — Member approval needed for related party benefit / Division 3 — Procedure for obtaining member approval / section 227 Declaration by court of substantial compliance / subsection (1)"
     }
   ]
 }

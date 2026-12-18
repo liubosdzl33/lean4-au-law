@@ -1,0 +1,56 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "222",
+  "provision_key": "v3:b3749bc70a5f6172588a0c8cd1cfb36ed0453d95de5c077c96dd484a6177fbd7",
+  "provision_sha256": "41fdff99940c97fe533c2ed8a863adce158b0dab711c010f1eb0d9eba994e253",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "222": {
+      "start": 0,
+      "end": 631,
+      "sha256": "41fdff99940c97fe533c2ed8a863adce158b0dab711c010f1eb0d9eba994e253"
+    }
+  },
+  "rules": [
+    {
+      "id": "corporate_approval_other_material",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "didNotAccompany",
+        "givenBySpecifiedPerson",
+        "material",
+        "materiallySameAsLodged"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "didNotAccompany"
+                },
+                {
+                  "var": "givenBySpecifiedPerson"
+                },
+                {
+                  "var": "material"
+                }
+              ]
+            }
+          },
+          {
+            "var": "materiallySameAsLodged"
+          }
+        ]
+      },
+      "review_note": "Other material given to members before or at the meeting by the company, relevant related party or associate must materially match a document lodged under 218(1)(d).",
+      "passage_ids": [
+        "222"
+      ]
+    }
+  ]
+}

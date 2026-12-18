@@ -1,0 +1,117 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "220",
+  "provision_key": "v3:656a12e2b4d5ded19c7e8566231313319001316d2d5c4a9e9b41f8302478fcbb",
+  "provision_sha256": "1c0e1734fe824963fb8b8fc8b146eea9b7dd8f8239492d46c1394610fa342f6c",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "220": {
+      "start": 0,
+      "end": 879,
+      "sha256": "1c0e1734fe824963fb8b8fc8b146eea9b7dd8f8239492d46c1394610fa342f6c"
+    },
+    "220(1)": {
+      "start": 44,
+      "end": 282,
+      "sha256": "fea022ba819f81317f4be2380f1bae42f77649ba7ee41d70e6e9685e8c8249f5"
+    },
+    "220(2)": {
+      "start": 283,
+      "end": 415,
+      "sha256": "f2be943b6bdd1f7d662114d7622e6d73269b670d30024a0149e6caadec5e7ef4"
+    },
+    "220(3)": {
+      "start": 416,
+      "end": 489,
+      "sha256": "c33e68f1fe1b76468420b080535efc95187d29f73159e15d8274aca97e3e86d7"
+    },
+    "220(4)": {
+      "start": 490,
+      "end": 676,
+      "sha256": "ae7a8a871609de04e264c8e1663307106333e47d19153f193790bfd7382009ca"
+    },
+    "220(5)": {
+      "start": 677,
+      "end": 879,
+      "sha256": "cdae1347e0bc43889118f1096ea11156dbdbfb1d12f18e8f63c7bab8854584cf"
+    }
+  },
+  "rules": [
+    {
+      "id": "corporate_approval_comments",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "lodgedUnder218",
+        "within14Days",
+        "written",
+        "notBestInterestsOpinion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lodgedUnder218"
+          },
+          {
+            "var": "within14Days"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "notBestInterestsOpinion"
+          }
+        ]
+      },
+      "review_note": "ASIC may give written comments within 14 days of lodgement, excluding comments on whether the resolution is in the company\u2019s best interests.",
+      "passage_ids": [
+        "220(1)"
+      ]
+    },
+    {
+      "id": "corporate_approval_consult",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "listed",
+        "consultingMarketOperator",
+        "forComments"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listed"
+          },
+          {
+            "var": "consultingMarketOperator"
+          },
+          {
+            "var": "forComments"
+          }
+        ]
+      },
+      "review_note": "ASIC may consult the relevant market operator for comments if the company is listed. Subsection (3) preserves other consultation powers.",
+      "passage_ids": [
+        "220(2)"
+      ]
+    },
+    {
+      "id": "corporate_approval_copy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "writtenCommentsGivenUnder220"
+      ],
+      "formula": {
+        "var": "writtenCommentsGivenUnder220"
+      },
+      "review_note": "ASIC must keep a copy of written comments given under subsection (1).",
+      "passage_ids": [
+        "220(4)"
+      ]
+    }
+  ]
+}

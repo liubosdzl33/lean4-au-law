@@ -222,5 +222,19 @@
     "source_pins": "data/vic_room_envelope_boundaries.json",
     "model_path": "LeanAuLaw/Victoria/RoomingHouseEnvelope.lean",
     "label": "Rooming-house envelope"
+  },
+  {
+    "source_key": "corporations-act-2001",
+    "version_id": "C2026C00545",
+    "source_pins": "data/corporate_benefit_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/CorporateRelatedBenefits.lean",
+    "label": "Related-party benefits"
+  },
+  {
+    "source_key": "corporations-act-2001",
+    "version_id": "C2026C00545",
+    "source_pins": "data/corporate_approval_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/CorporateMemberApproval.lean",
+    "label": "Member approval"
   }
 ]

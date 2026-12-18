@@ -1,0 +1,52 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "226",
+  "provision_key": "v3:a8eabceca4f16051dc5e6ef66d3eb264fb53df9ed65abf44db7d7e4b4eaf9089",
+  "provision_sha256": "3d95aed2eccf64d174d5bb1ca994b32cba663b5b1d07e376e09159ffaba8247a",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "226": {
+      "start": 0,
+      "end": 162,
+      "sha256": "3d95aed2eccf64d174d5bb1ca994b32cba663b5b1d07e376e09159ffaba8247a"
+    }
+  },
+  "rules": [
+    {
+      "id": "corporate_approval_resolution_lodgement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "resolutionPassed",
+        "noticeSetsOutText",
+        "lodgedWithin14Days"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "resolutionPassed"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "noticeSetsOutText"
+              },
+              {
+                "var": "lodgedWithin14Days"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The public company must lodge notice setting out the resolution text within 14 days after it is passed.",
+      "passage_ids": [
+        "226"
+      ]
+    }
+  ]
+}

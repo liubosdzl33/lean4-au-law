@@ -1,0 +1,495 @@
+{
+  "config": {
+    "source_key": "corporations-act-2001",
+    "version_id": "C2026C00545",
+    "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+    "model": "qwen3:8b",
+    "jobs": {
+      "218_2": {
+        "task": "When may the shorter ASIC-approved lodgement period apply?",
+        "inputs": [
+          "approved_in_writing",
+          "not_revoked_in_writing"
+        ]
+      },
+      "224_2": {
+        "task": "When does the written proxy exception allow the vote?",
+        "inputs": [
+          "written_appointment",
+          "specifies_vote",
+          "not_on_behalf_of_excluded"
+        ]
+      },
+      "225_1": {
+        "task": "What condition must the resolution meet if contrary votes were cast?",
+        "inputs": [
+          "contrary_votes_cast",
+          "passes_without_contrary_votes"
+        ]
+      },
+      "226": {
+        "task": "When does the public company meet its notice lodgement duty?",
+        "inputs": [
+          "resolution_passed",
+          "notice_sets_out_text",
+          "lodged_within_14_days"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "218_2": {
+      "binding": {
+        "section": "218",
+        "focus": "2",
+        "start": 895,
+        "end": 1224,
+        "sha256": "45c338f630518b037ea14bdb910eab4a646c51d92d0b2f2fc8db83d4f7d65451"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2346.6,
+            "prompt_sha256": "472b1c538e2b009e714296c9d89e46b93c4de53f089e84dc07c38bcb0a7ee0e6",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 368,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 175,
+            "load_duration_ns": 130891895,
+            "input_vocabulary": [
+              "approved_in_writing",
+              "not_revoked_in_writing"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "shorter_period_applies",
+        "meaning": "the shorter asic-approved lodgement period is applicable",
+        "inputs": [
+          "approved_in_writing",
+          "not_revoked_in_writing"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "approved_in_writing",
+              "value": true
+            },
+            {
+              "input": "not_revoked_in_writing",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3",
+        "limitations": [
+          "the condition is dependent on the notice being given as described in L1",
+          "the approval must be for a period of less than 14 days",
+          "the revocation must be by written notice to the public company"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "approved_in_writing"
+          },
+          {
+            "var": "not_revoked_in_writing"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 62,
+        "end": 233,
+        "sha256": "7f10d8f8185f0b8a36199fed457a85e47c225ee9535c0d3a2a1889826ffb1462",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_shorter_period_applies (arg_approved_in_writing arg_not_revoked_in_writing : Bool) : Bool :=\n  (arg_approved_in_writing && arg_not_revoked_in_writing)\ntheorem candidate_shorter_period_applies_has_true_case : candidate_shorter_period_applies true true = true := by decide\ntheorem candidate_shorter_period_applies_has_false_case : candidate_shorter_period_applies false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "224_2": {
+      "binding": {
+        "section": "224",
+        "focus": "2",
+        "start": 367,
+        "end": 662,
+        "sha256": "a81df266cb0e60af5472c98516503119612504d875a49c7782f8a35750b83272"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1968.22,
+            "prompt_sha256": "2471db72b2b9776c3d07522d0169de285af6cf85cc4f42f45fcd8ef75b3519e6",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 359,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 187,
+            "load_duration_ns": 130928562,
+            "input_vocabulary": [
+              "written_appointment",
+              "specifies_vote",
+              "not_on_behalf_of_excluded"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "allows_written_proxy_vote",
+        "meaning": "true means the written proxy exception allows the vote",
+        "inputs": [
+          "written_appointment",
+          "specifies_vote",
+          "not_on_behalf_of_excluded"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "written_appointment",
+              "value": true
+            },
+            {
+              "input": "specifies_vote",
+              "value": true
+            },
+            {
+              "input": "not_on_behalf_of_excluded",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the requirement that the proxy must be appointed by writing",
+          "does not model the requirement that the proxy must be for a specific resolution",
+          "does not model the exact definition of 'related party' or 'associate'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "written_appointment"
+          },
+          {
+            "var": "specifies_vote"
+          },
+          {
+            "var": "not_on_behalf_of_excluded"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 294,
+        "sha256": "8d3beabecdcf6d388bef6478118ba84f933ef7f1151c1b4df7885d872e23b99f",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_allows_written_proxy_vote (arg_written_appointment arg_specifies_vote arg_not_on_behalf_of_excluded : Bool) : Bool :=\n  (arg_written_appointment && arg_specifies_vote && arg_not_on_behalf_of_excluded)\ntheorem candidate_allows_written_proxy_vote_has_true_case : candidate_allows_written_proxy_vote true true true = true := by decide\ntheorem candidate_allows_written_proxy_vote_has_false_case : candidate_allows_written_proxy_vote false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "225_1": {
+      "binding": {
+        "section": "225",
+        "focus": "1",
+        "start": 29,
+        "end": 212,
+        "sha256": "0e488c25b4ca4c1b7872b11bd8be20ce1d804e27f74e3122d56996f265bc2836"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1094.85,
+            "prompt_sha256": "c6d9374a8a22287efec4df731d7f2576a8053f99dc0f11ec01a65791219f1ff6",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 321,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 91,
+            "load_duration_ns": 130721773,
+            "input_vocabulary": [
+              "contrary_votes_cast",
+              "passes_without_contrary_votes"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "passes_without_contrary_votes",
+            "meaning": "the resolution passes without the contrary votes",
+            "inputs": [
+              "contrary_votes_cast"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "contrary_votes_cast",
+                  "value": false
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the legal effect of disregarded votes is not modeled",
+              "the condition of passing without contrary votes is not explicitly defined in the source"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1144.03,
+            "prompt_sha256": "ac226e794c80b0c2c913b55540ba3206b2850a3f4ef54865e43b11bb3a8ef8a8",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 431,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 97,
+            "load_duration_ns": 129256693,
+            "input_vocabulary": [
+              "contrary_votes_cast",
+              "passes_without_contrary_votes"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "passes_with_disregarded_votes",
+            "meaning": "true means the resolution passes even if contrary votes are disregarded",
+            "inputs": [
+              "contrary_votes_cast"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "contrary_votes_cast",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the legal effect of disregarded votes is not modeled",
+              "the condition of passing without contrary votes is not explicitly defined in the source"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2405.59,
+            "prompt_sha256": "7889a35bbe247c5ea6af5e4ffd64632063fb554658cddf72e9f067fdf4fa0e1b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 379,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 197,
+            "load_duration_ns": 134495173,
+            "input_vocabulary": [
+              "contrary_votes_cast",
+              "passes_without_contrary_votes"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "resolution_passes_with_contradictory_votes",
+        "meaning": "true means the resolution passes even if contrary votes are disregarded",
+        "inputs": [
+          "contrary_votes_cast",
+          "passes_without_contrary_votes"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "contrary_votes_cast",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "contrary_votes_cast",
+              "value": true
+            },
+            {
+              "input": "passes_without_contrary_votes",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the nature of the votes or the specific contravention",
+          "does not model the procedural mechanism for disregarding votes",
+          "does not model the legal effect of the resolution passing or failing"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "contrary_votes_cast"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "contrary_votes_cast"
+              },
+              {
+                "var": "passes_without_contrary_votes"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 182,
+        "sha256": "9319acd280b3cea0ad7b418c53e0584f1fd67f7041e43a16c9a962a15a6344e9",
+        "truth_table_rows": 4,
+        "true_rows": 3
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_resolution_passes_with_contradictory_votes (arg_contrary_votes_cast arg_passes_without_contrary_votes : Bool) : Bool :=\n  ((!arg_contrary_votes_cast) || (arg_contrary_votes_cast && arg_passes_without_contrary_votes))\ntheorem candidate_resolution_passes_with_contradictory_votes_has_true_case : candidate_resolution_passes_with_contradictory_votes false false = true := by decide\ntheorem candidate_resolution_passes_with_contradictory_votes_has_false_case : candidate_resolution_passes_with_contradictory_votes true false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "226": {
+      "binding": {
+        "section": "226",
+        "focus": "",
+        "start": 0,
+        "end": 162,
+        "sha256": "3d95aed2eccf64d174d5bb1ca994b32cba663b5b1d07e376e09159ffaba8247a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1349.83,
+            "prompt_sha256": "3bed34ae81f604a964f4e1e4b4daa57de7a068a234f89f3ec147b3b322497263",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 321,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 107,
+            "load_duration_ns": 134255464,
+            "input_vocabulary": [
+              "resolution_passed",
+              "notice_sets_out_text",
+              "lodged_within_14_days"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "notice_lodgement_duty_met",
+            "meaning": "true means the public company has lodged the notice within 14 days after the resolution is passed",
+            "inputs": [
+              "resolution_passed",
+              "lodged_within_14_days"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "resolution_passed",
+                  "value": true
+                },
+                {
+                  "input": "lodged_within_14_days",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2",
+            "limitations": [
+              "notice_sets_out_text"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1941.29,
+            "prompt_sha256": "c838c9a2ffbc49f111a88140c40999d556d722129c051feac92552c13090abfd",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 445,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 151,
+            "load_duration_ns": 132558119,
+            "input_vocabulary": [
+              "resolution_passed",
+              "notice_sets_out_text",
+              "lodged_within_14_days"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "notice_lodgement_duty_met",
+        "meaning": "true means the public company has lodged the notice within 14 days after the resolution is passed and the notice sets out the text of the resolution",
+        "inputs": [
+          "resolution_passed",
+          "lodged_within_14_days",
+          "notice_sets_out_text"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "resolution_passed",
+              "value": true
+            },
+            {
+              "input": "lodged_within_14_days",
+              "value": true
+            },
+            {
+              "input": "notice_sets_out_text",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "notice_sets_out_text"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "resolution_passed"
+          },
+          {
+            "var": "lodged_within_14_days"
+          },
+          {
+            "var": "notice_sets_out_text"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 38,
+        "end": 162,
+        "sha256": "22eb91dabe058a48cd5e7343dba5cdf34c6c5e9e853a11213802c5dd5dd517f1",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_notice_lodgement_duty_met (arg_resolution_passed arg_lodged_within_14_days arg_notice_sets_out_text : Bool) : Bool :=\n  (arg_resolution_passed && arg_lodged_within_14_days && arg_notice_sets_out_text)\ntheorem candidate_notice_lodgement_duty_met_has_true_case : candidate_notice_lodgement_duty_met true true true = true := by decide\ntheorem candidate_notice_lodgement_duty_met_has_false_case : candidate_notice_lodgement_duty_met false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

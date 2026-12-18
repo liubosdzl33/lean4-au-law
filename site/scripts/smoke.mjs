@@ -224,6 +224,11 @@ try {
   await page.getByRole('link', { name: 'Explore the visual guides' }).click();
   await page.getByRole('heading', { name: 'Project posters', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Search documentation' }).click();
+  await page.getByRole('textbox', { name: 'Search project documentation' }).fill('GST periods and attribution');
+  await page.getByRole('dialog').getByRole('link', { name: /GST periods and attribution/ }).first().click();
+  await page.getByRole('heading', { name: 'GST periods and attribution', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Tax periods', exact: true }).waitFor();
+  await page.getByRole('button', { name: 'Search documentation' }).click();
   await page.getByRole('textbox', { name: 'Search project documentation' }).fill('GST registration and cancellation');
   await page.getByRole('dialog').getByRole('link', { name: /GST registration and cancellation/ }).first().click();
   await page.getByRole('heading', { name: 'GST registration and cancellation', exact: true }).waitFor();

@@ -1,0 +1,251 @@
+{
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "drafts_sha256": "7a989d731c394732c3953b4c84414f35520a397c81ca97ec07855ddc14f18e8f",
+  "model_sha256": "41999f4aa3bbab039990fcd0d32011bcc08bf4aaaf9d668d45ec52752d344893",
+  "checks_sha256": "4ce7390f4b4f8f7cf8f78b44c119521870d2a3681c629682109ffc02c144f9ba",
+  "usage": {
+    "attempts": 4,
+    "prompt_tokens": 1992,
+    "generated_tokens": 768,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "27-15(1)",
+      "status": "compared",
+      "assumptions": "The supplied findings are the Commissioner's satisfaction under subsection 1.",
+      "cases": 8,
+      "disagreements": 6,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 6,
+      "witnesses": [
+        {
+          "inputs": {
+            "turnover_meets": false,
+            "short_enterprise_period": false,
+            "compliance_history": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "turnover_meets": false,
+            "short_enterprise_period": true,
+            "compliance_history": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "turnover_meets": false,
+            "short_enterprise_period": true,
+            "compliance_history": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "turnover_meets": true,
+            "short_enterprise_period": false,
+            "compliance_history": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "turnover_meets": true,
+            "short_enterprise_period": false,
+            "compliance_history": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "turnover_meets": true,
+            "short_enterprise_period": true,
+            "compliance_history": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ]
+    },
+    {
+      "section": "27-37(1)",
+      "status": "compared",
+      "assumptions": "The approved-form request and all findings concern the proposed periods.",
+      "cases": 32,
+      "disagreements": 0,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "29-40(1)",
+      "status": "compared",
+      "assumptions": "Each input represents the complete statutory route, including its qualifications.",
+      "cases": 16,
+      "disagreements": 14,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 14,
+      "witnesses": [
+        {
+          "inputs": {
+            "small_business_eligible": false,
+            "no_business_within_threshold": false,
+            "receipts_method": false,
+            "all_enterprises_determined": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "small_business_eligible": false,
+            "no_business_within_threshold": false,
+            "receipts_method": true,
+            "all_enterprises_determined": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "small_business_eligible": false,
+            "no_business_within_threshold": false,
+            "receipts_method": true,
+            "all_enterprises_determined": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "small_business_eligible": false,
+            "no_business_within_threshold": true,
+            "receipts_method": false,
+            "all_enterprises_determined": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "small_business_eligible": false,
+            "no_business_within_threshold": true,
+            "receipts_method": false,
+            "all_enterprises_determined": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "small_business_eligible": false,
+            "no_business_within_threshold": true,
+            "receipts_method": true,
+            "all_enterprises_determined": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "small_business_eligible": false,
+            "no_business_within_threshold": true,
+            "receipts_method": true,
+            "all_enterprises_determined": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "small_business_eligible": true,
+            "no_business_within_threshold": false,
+            "receipts_method": false,
+            "all_enterprises_determined": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "small_business_eligible": true,
+            "no_business_within_threshold": false,
+            "receipts_method": false,
+            "all_enterprises_determined": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "small_business_eligible": true,
+            "no_business_within_threshold": false,
+            "receipts_method": true,
+            "all_enterprises_determined": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "small_business_eligible": true,
+            "no_business_within_threshold": false,
+            "receipts_method": true,
+            "all_enterprises_determined": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "small_business_eligible": true,
+            "no_business_within_threshold": true,
+            "receipts_method": false,
+            "all_enterprises_determined": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "small_business_eligible": true,
+            "no_business_within_threshold": true,
+            "receipts_method": false,
+            "all_enterprises_determined": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "small_business_eligible": true,
+            "no_business_within_threshold": true,
+            "receipts_method": true,
+            "all_enterprises_determined": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ]
+    },
+    {
+      "section": "29-45(1)",
+      "status": "compared",
+      "assumptions": "The gate permits a discretionary decision and does not require permission.",
+      "cases": 4,
+      "disagreements": 0,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Disagreements concern candidate encodings under supplied findings."
+}

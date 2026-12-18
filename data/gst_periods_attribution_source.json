@@ -1,0 +1,109 @@
+{
+  "source_key": "goods-and-services-tax-act-1999",
+  "version_id": "C2026C00081",
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "source_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/GstPeriodsAttribution.lean",
+  "sections": {
+    "27-5": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 6 \u2014 Tax periods / Division 27 \u2014 How to work out the tax periods that apply to you / section 27-5 General rule\u20143 month tax periods",
+      "provision_key": "v3:8a039687a6d80ab6615f6f3c87dbef0b7b274a58ad3fe99b4e717519e8c271a1",
+      "text_sha256": "7cf8141f133ff12776069a2b58d17d52d048236081ae3b25eac72a82aa04881d"
+    },
+    "27-10": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 6 \u2014 Tax periods / Division 27 \u2014 How to work out the tax periods that apply to you / section 27-10 Election of one month tax periods",
+      "provision_key": "v3:784d88f49a96ae8ecaed80cacdedcac39c3abd961cfb446d268a6256a7995683",
+      "text_sha256": "e8d98f70ac338f66b53b9ed8726725f5d4e39e5119cadedcb4f9a092f9833269"
+    },
+    "27-15": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 6 \u2014 Tax periods / Division 27 \u2014 How to work out the tax periods that apply to you / section 27-15 Determination of one month tax periods",
+      "provision_key": "v3:619918556661e311f391ab66c5affeecdd1f69648f4aef3c8000bf6958ad10de",
+      "text_sha256": "661eb8169d9a158c27768e23fab0f316953eddd85370c22103b17e7aa8adf652"
+    },
+    "27-20": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 6 \u2014 Tax periods / Division 27 \u2014 How to work out the tax periods that apply to you / section 27-20 Withdrawing elections of one month tax periods",
+      "provision_key": "v3:686e5a04d3783be8b4aebb445ffc2c0c8991d6745d4fe31602715247037ebc25",
+      "text_sha256": "63b1145f1b5249c4f45b2cf007085b4ceb96c8bb5869f9d8a3013ebb314aa420"
+    },
+    "27-22": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 6 \u2014 Tax periods / Division 27 \u2014 How to work out the tax periods that apply to you / section 27-22 Revoking elections of one month tax periods",
+      "provision_key": "v3:e93ba753301b7df23106490e63a41e25ffbdabb8bc3b0ffd708f7f7ca69315a1",
+      "text_sha256": "42e99229ad45049d2fd0180ae86230826d05527b2b457e121ac9a3454e26e803"
+    },
+    "27-25": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 6 \u2014 Tax periods / Division 27 \u2014 How to work out the tax periods that apply to you / section 27-25 Revoking determinations of one month tax periods",
+      "provision_key": "v3:0942644eb9b99e586c21cb394dcad8a602bf4ea397e1e35c6238bc733e5f5a61",
+      "text_sha256": "cad1a3d4d81a220e3700281bd6d4bd76e35c235985aaeaefecaaaa7a0d183ae5"
+    },
+    "27-30": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 6 \u2014 Tax periods / Division 27 \u2014 How to work out the tax periods that apply to you / section 27-30 Tax periods determined by the Commissioner to take account of changes in tax periods",
+      "provision_key": "v3:cd1add9e314f97635e4375c3bcaa9c78bc5ca0b49313c964f20f842a13e664cf",
+      "text_sha256": "40ed62c9f3ada0c1c650803476002e4a372674f099a1c13a1b48f88a52136dc7"
+    },
+    "27-35": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 6 \u2014 Tax periods / Division 27 \u2014 How to work out the tax periods that apply to you / section 27-35 Changing the days on which your tax periods end",
+      "provision_key": "v3:2f861b8d338c620e58de905bcd60623d40a335726ff11c74df28bb0e856c1022",
+      "text_sha256": "94f148b4d7b54392f10de772772f5c379e939bc0c2c7d3229e0b053f9787ae5e"
+    },
+    "27-37": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 6 \u2014 Tax periods / Division 27 \u2014 How to work out the tax periods that apply to you / section 27-37 Special determination of tax periods on request",
+      "provision_key": "v3:2529180996d60dfa103a53e253e3b20a4fbc0e229562e5171597a9696c285fdd",
+      "text_sha256": "c688ed458c04e80f9880b1d70481f100b8c8dfe379e5781dd5a22c7df7b486f8"
+    },
+    "27-38": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 6 \u2014 Tax periods / Division 27 \u2014 How to work out the tax periods that apply to you / section 27-38 Revoking special determination of tax periods",
+      "provision_key": "v3:0c3ba9f16448cc2e34431806b74ab4082b8ecbd6e63552128088a526df6b0d18",
+      "text_sha256": "614d68c5c0bed01a3fde2c4c8acfcd360dd625deab66394da029a2c464679d4b"
+    },
+    "27-39": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 6 \u2014 Tax periods / Division 27 \u2014 How to work out the tax periods that apply to you / section 27-39 Tax periods of incapacitated entities",
+      "provision_key": "v3:6583b2a25ea217f3e262e8354242a992aa79399af3b320c0fcdcb4a659a8229a",
+      "text_sha256": "a01f1b79fab494296d10197ce51e6d929f2fdfe327e9a577102cd5617db780b0"
+    },
+    "27-40": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 6 \u2014 Tax periods / Division 27 \u2014 How to work out the tax periods that apply to you / section 27-40 An entity\u2019s concluding tax period",
+      "provision_key": "v3:4884b1805c815223249c973ee6c49878675787c67857188857f1f1b110b3f23b",
+      "text_sha256": "0ec72bedd30a451166729fba06f5106ec0786ad764811e5ecc989b84a5fcfa8d"
+    },
+    "29-5": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 6 \u2014 Tax periods / Division 29 \u2014 What is attributable to tax periods / Subdivision 29 \u2011 A \u2014 The attribution rules / section 29-5 Attributing the GST on your taxable supplies",
+      "provision_key": "v3:1d6d85db53d59e1a1c1a58fef79438332646d45923d561f0e0da5d923d991bda",
+      "text_sha256": "254ffc7df3b0b93c769e7f7e0b08d41fda46e8a9c9bb97f8d52f18b9459bea60"
+    },
+    "29-10": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 6 \u2014 Tax periods / Division 29 \u2014 What is attributable to tax periods / Subdivision 29 \u2011 A \u2014 The attribution rules / section 29-10 Attributing the input tax credits for your creditable acquisitions",
+      "provision_key": "v3:742695532e8ff8d456c5e750e882d5aa7c1cca8c0e6948c050a9f10707e6dd60",
+      "text_sha256": "f1c35bc860da44cc78a5209af0ee0c1631f8b32012f240d5c6bcd6e99812a4d8"
+    },
+    "29-15": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 6 \u2014 Tax periods / Division 29 \u2014 What is attributable to tax periods / Subdivision 29 \u2011 A \u2014 The attribution rules / section 29-15 Attributing the input tax credits for your creditable importations",
+      "provision_key": "v3:08fd40d9c213e554b25ac386339f34ba41125085d91788f23a2b4bc1d44222bd",
+      "text_sha256": "801de2a5001f871b70701eccf70d2057a7f4b6be281174dea7549cda40039748"
+    },
+    "29-20": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 6 \u2014 Tax periods / Division 29 \u2014 What is attributable to tax periods / Subdivision 29 \u2011 A \u2014 The attribution rules / section 29-20 Attributing your adjustments",
+      "provision_key": "v3:f1951cc72f912296dbb2030b9f71d342dc020d9c9624ebbadf7c3e1c5d722aa2",
+      "text_sha256": "e32f7331674a338564b3279410a7091016ec973e5cca3b74f7d98165374aa1ec"
+    },
+    "29-25": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 6 \u2014 Tax periods / Division 29 \u2014 What is attributable to tax periods / Subdivision 29 \u2011 A \u2014 The attribution rules / section 29-25 Commissioner may determine particular attribution rules",
+      "provision_key": "v3:9ffbacb407e418998d4e6bfeb8bda389cfdad555bd1befa55dbb9946755782a1",
+      "text_sha256": "bbeeb444d5a46dc22b75742efac54823e4569fe12d3face3e289191806ca8aa4"
+    },
+    "29-40": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 6 \u2014 Tax periods / Division 29 \u2014 What is attributable to tax periods / Subdivision 29 \u2011 B \u2014 Accounting on a cash basis / section 29-40 Choosing to account on a cash basis",
+      "provision_key": "v3:6e057988f1a7491605ee305c942bf0980a026c3010daa52ebd6bc9f0e11f05a1",
+      "text_sha256": "18dd101fddbbd25b435a29467ad56e85e37ff10f447efbe9cbe42b2c6d8aaa6f"
+    },
+    "29-45": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 6 \u2014 Tax periods / Division 29 \u2014 What is attributable to tax periods / Subdivision 29 \u2011 B \u2014 Accounting on a cash basis / section 29-45 Permission to account on a cash basis",
+      "provision_key": "v3:36a6a3b9b7613900d4e1e10e7e0fb4563d98d70bcfe202c4f23a56f347ed1078",
+      "text_sha256": "abc39777342bb58377222b01d791e698f817965a1973a0c9470a3c727b4ea720"
+    },
+    "29-50": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 6 \u2014 Tax periods / Division 29 \u2014 What is attributable to tax periods / Subdivision 29 \u2011 B \u2014 Accounting on a cash basis / section 29-50 Ceasing to account on a cash basis",
+      "provision_key": "v3:a906d1bba6cf2461737b697705ca7225026b8aa32e18a081e73518ed118ad5ea",
+      "text_sha256": "e2beecc3f312fe65166224c23e45eec4e087f49c19e709d9a2a79d2833f11bca"
+    }
+  }
+}

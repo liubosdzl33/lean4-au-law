@@ -7,6 +7,8 @@ The [source pins](../data/gst_registration_source.json) identify the sections
 and their text hashes. The [supply and credit model](GST_SUPPLIES_AND_CREDITS.md)
 uses the separate registered and required-to-register findings.
 
+See also the [period and attribution model](GST_PERIODS_ATTRIBUTION.md).
+
 ## Rules represented
 
 Sections 23-10, 23-15 and 23-20 cover permission to register, the statutory

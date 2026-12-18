@@ -1,0 +1,426 @@
+{
+  "config": {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+    "model": "qwen3:8b",
+    "jobs": {
+      "27-15(1)": {
+        "section": "27-15",
+        "focus": "1",
+        "task": "Determine whether the Commissioner must determine monthly periods under subsection 1.",
+        "inputs": [
+          "turnover_meets",
+          "short_enterprise_period",
+          "compliance_history"
+        ]
+      },
+      "27-37(1)": {
+        "section": "27-37",
+        "focus": "1",
+        "task": "Determine whether the conditions for a special period determination are met.",
+        "inputs": [
+          "approved_request",
+          "turnover_meets",
+          "commercial_consistent",
+          "twelve_complete",
+          "regulatory_requirements"
+        ]
+      },
+      "29-40(1)": {
+        "section": "29-40",
+        "focus": "1",
+        "task": "Determine whether the entity may choose cash accounting under subsection 1.",
+        "inputs": [
+          "small_business_eligible",
+          "no_business_within_threshold",
+          "receipts_method",
+          "all_enterprises_determined"
+        ]
+      },
+      "29-45(1)": {
+        "section": "29-45",
+        "focus": "1",
+        "task": "Determine whether the conditions for permitting cash accounting are met.",
+        "inputs": [
+          "approved_application",
+          "satisfied_appropriate"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "27-15(1)": {
+      "binding": {
+        "section": "27-15",
+        "focus": "1",
+        "start": 47,
+        "end": 715,
+        "text_sha256": "221b7a43a33548c560e3495e25485b01ae1b1285a94b6c95e7316d5da328a39d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2803.52,
+            "prompt_sha256": "b3b1f96c3289f986cd9118daef9d53385a831ccfb52824032f2cb52f339911d7",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 475,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 219,
+            "load_duration_ns": 130874384,
+            "input_vocabulary": [
+              "turnover_meets",
+              "short_enterprise_period",
+              "compliance_history"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_determine_monthly_periods",
+        "meaning": "true means the Commissioner must determine monthly periods under subsection 1",
+        "inputs": [
+          "turnover_meets",
+          "short_enterprise_period",
+          "compliance_history"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "turnover_meets",
+              "value": true
+            },
+            {
+              "input": "short_enterprise_period",
+              "value": true
+            },
+            {
+              "input": "compliance_history",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the exact criteria for 'GST turnover meets the tax period turnover threshold' is not modeled",
+          "the exact criteria for 'carrying on an enterprise in the indirect tax zone' is not modeled",
+          "the exact criteria for 'history of failing to comply with your obligations under a taxation law' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "turnover_meets"
+          },
+          {
+            "var": "short_enterprise_period"
+          },
+          {
+            "var": "compliance_history"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 362,
+        "sha256": "fc2e98e1a83c76930e432f64a352422097599c68fdada1f560233f1858aaafb3",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_determine_monthly_periods (arg_turnover_meets arg_short_enterprise_period arg_compliance_history : Bool) : Bool :=\n  (arg_turnover_meets && arg_short_enterprise_period && arg_compliance_history)\ntheorem candidate_must_determine_monthly_periods_has_true_case : candidate_must_determine_monthly_periods true true true = true := by decide\ntheorem candidate_must_determine_monthly_periods_has_false_case : candidate_must_determine_monthly_periods false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "27-37(1)": {
+      "binding": {
+        "section": "27-37",
+        "focus": "1",
+        "start": 56,
+        "end": 853,
+        "text_sha256": "24da425c9cd7099f2c99ad94d4d7aa57fa8c9b9a6619215df861a58d1bbd78da"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3130.97,
+            "prompt_sha256": "054a383e09a9e901110bd55ea7493dee49f423023be5359a7f85cb0a20608074",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 508,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 202,
+            "load_duration_ns": 127854261,
+            "input_vocabulary": [
+              "approved_request",
+              "turnover_meets",
+              "commercial_consistent",
+              "twelve_complete",
+              "regulatory_requirements"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "special_period_determination",
+        "meaning": "true means the Commissioner may determine the tax periods applying to you to be the tax periods specified in the request",
+        "inputs": [
+          "approved_request",
+          "turnover_meets",
+          "commercial_consistent",
+          "twelve_complete",
+          "regulatory_requirements"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "approved_request",
+              "value": true
+            },
+            {
+              "input": "turnover_meets",
+              "value": true
+            },
+            {
+              "input": "commercial_consistent",
+              "value": true
+            },
+            {
+              "input": "twelve_complete",
+              "value": true
+            },
+            {
+              "input": "regulatory_requirements",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the Commissioner's satisfaction is not modeled",
+          "the note about reviewable decision is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "approved_request"
+          },
+          {
+            "var": "turnover_meets"
+          },
+          {
+            "var": "commercial_consistent"
+          },
+          {
+            "var": "twelve_complete"
+          },
+          {
+            "var": "regulatory_requirements"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 408,
+        "sha256": "6639fab55131c52ebe23e34e2538e30b2e9d6fcf131a624d93529d7c3f08eabc",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_special_period_determination (arg_approved_request arg_turnover_meets arg_commercial_consistent arg_twelve_complete arg_regulatory_requirements : Bool) : Bool :=\n  (arg_approved_request && arg_turnover_meets && arg_commercial_consistent && arg_twelve_complete && arg_regulatory_requirements)\ntheorem candidate_special_period_determination_has_true_case : candidate_special_period_determination true true true true true = true := by decide\ntheorem candidate_special_period_determination_has_false_case : candidate_special_period_determination false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "29-40(1)": {
+      "binding": {
+        "section": "29-40",
+        "focus": "1",
+        "start": 44,
+        "end": 774,
+        "text_sha256": "f53f2d3dbb6356610eef4c4c50a1f72f330e8a81424f385b14452b18c67e0c8f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2760.54,
+            "prompt_sha256": "934cb8e34850f969eb046bf3d5df2f2aab33922830d2b522d15d6d76aac81528",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 529,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 190,
+            "load_duration_ns": 129410695,
+            "input_vocabulary": [
+              "small_business_eligible",
+              "no_business_within_threshold",
+              "receipts_method",
+              "all_enterprises_determined"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_choose_cash_accounting",
+        "meaning": "true means the entity is eligible to choose cash accounting under subsection 1",
+        "inputs": [
+          "small_business_eligible",
+          "no_business_within_threshold",
+          "receipts_method",
+          "all_enterprises_determined"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "small_business_eligible",
+              "value": true
+            },
+            {
+              "input": "no_business_within_threshold",
+              "value": true
+            },
+            {
+              "input": "receipts_method",
+              "value": true
+            },
+            {
+              "input": "all_enterprises_determined",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the conditions in subsection 1 are not exhaustive",
+          "the eligibility for cash accounting may depend on other provisions not modeled here"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "small_business_eligible"
+          },
+          {
+            "var": "no_business_within_threshold"
+          },
+          {
+            "var": "receipts_method"
+          },
+          {
+            "var": "all_enterprises_determined"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 402,
+        "sha256": "85d8dd7fe0dacf3ed75f9604061b1834756dbc15a912fcbeb5179c46b3049190",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_choose_cash_accounting (arg_small_business_eligible arg_no_business_within_threshold arg_receipts_method arg_all_enterprises_determined : Bool) : Bool :=\n  (arg_small_business_eligible && arg_no_business_within_threshold && arg_receipts_method && arg_all_enterprises_determined)\ntheorem candidate_may_choose_cash_accounting_has_true_case : candidate_may_choose_cash_accounting true true true true = true := by decide\ntheorem candidate_may_choose_cash_accounting_has_false_case : candidate_may_choose_cash_accounting false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "29-45(1)": {
+      "binding": {
+        "section": "29-45",
+        "focus": "1",
+        "start": 46,
+        "end": 628,
+        "text_sha256": "4d48a5ff66adce02bc1f3be7ef21059dee9c466ce4af0a5d82510a676c3df263"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1909.31,
+            "prompt_sha256": "9f0454f2fdc4746684c1cbf607646eef159f41ba547ae6f974379469f6c436ad",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 480,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 157,
+            "load_duration_ns": 126717563,
+            "input_vocabulary": [
+              "approved_application",
+              "satisfied_appropriate"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "permit_cash_accounting",
+        "meaning": "true means the Commissioner may permit cash accounting as per the conditions in subsection 1",
+        "inputs": [
+          "approved_application",
+          "satisfied_appropriate"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "approved_application",
+              "value": true
+            },
+            {
+              "input": "satisfied_appropriate",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the nature and size of the enterprise",
+          "the nature of the accounting system",
+          "the Commissioner's discretion in determining appropriateness"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "approved_application"
+          },
+          {
+            "var": "satisfied_appropriate"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 230,
+        "sha256": "798edb87fdf6a969f9ccdedb694fb8c42c198f0b304ad05038dea437c02e2055",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_permit_cash_accounting (arg_approved_application arg_satisfied_appropriate : Bool) : Bool :=\n  (arg_approved_application && arg_satisfied_appropriate)\ntheorem candidate_permit_cash_accounting_has_true_case : candidate_permit_cash_accounting true true = true := by decide\ntheorem candidate_permit_cash_accounting_has_false_case : candidate_permit_cash_accounting false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

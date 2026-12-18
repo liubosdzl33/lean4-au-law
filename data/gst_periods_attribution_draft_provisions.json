@@ -1,0 +1,32 @@
+{
+  "source_key": "goods-and-services-tax-act-1999",
+  "version_id": "C2026C00081",
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "source_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+  "provisions": {
+    "27-15": {
+      "label": "27-15",
+      "locator": "Chapter 2 — The basic rules / Part 2 ‑ 6 — Tax periods / Division 27 — How to work out the tax periods that apply to you / section 27-15 Determination of one month tax periods",
+      "provision_key": "v3:619918556661e311f391ab66c5affeecdd1f69648f4aef3c8000bf6958ad10de",
+      "text": "27 ‑ 15 Determination of one month tax periods\n(1) The Commissioner must determine that the tax periods that apply to you are each individual month if:\n(a) the Commissioner is satisfied that your * GST turnover meets the * tax period turnover threshold; or\n(b) the Commissioner is satisfied that the period for which you will be * carrying on an * enterprise in the indirect tax zone is less than 3 months; or\n(c) the Commissioner is satisfied that you have a history of failing to comply with your obligations under a * taxation law.\nNote: Determining under this section the tax periods applying to you is a reviewable GST decision (see Subdivision 110 ‑ F in Schedule 1 to the Taxation Administration Act 1953 ).\n(2) The determination takes effect on the day specified in the determination. However, the day specified must be 1 January, 1 April, 1 July or 1 October.\nNote: Deciding the date of effect of the determination is a reviewable GST decision (see Subdivision 110 ‑ F in Schedule 1 to the Taxation Administration Act 1953 ).\n(3) The tax period turnover threshold is:\n(a) $20 million; or\n(b) such other amount as the regulations specify.\nHowever, if the regulations change the tax period turnover threshold, the change does not apply to you until the start of the next tax period that starts after the regulation in question comes into operation."
+    },
+    "27-37": {
+      "label": "27-37",
+      "locator": "Chapter 2 — The basic rules / Part 2 ‑ 6 — Tax periods / Division 27 — How to work out the tax periods that apply to you / section 27-37 Special determination of tax periods on request",
+      "provision_key": "v3:2529180996d60dfa103a53e253e3b20a4fbc0e229562e5171597a9696c285fdd",
+      "text": "27 ‑ 37 Special determination of tax periods on request\n(1) The Commissioner may, in accordance with a request you make in the * approved form, determine the tax periods applying to you to be the tax periods specified in the request if the Commissioner is satisfied that:\n(a) your * GST turnover meets the * tax period turnover threshold; and\n(b) the tax periods specified in the request are consistent with the commercial accounting periods that apply to you; and\n(c) the tax periods specified in the request would, if determined under this section, result in 12 complete tax periods in each year; and\n(d) any other requirements specified in the regulations are complied with.\nNote: Refusing a request for a determination under this section is a reviewable GST decision (see Subdivision 110 ‑ F in Schedule 1 to the Taxation Administration Act 1953 ).\n(2) A determination under this section overrides any determination under section 27 ‑ 15 or 27 ‑ 30 relating to tax periods applying to you."
+    },
+    "29-40": {
+      "label": "29-40",
+      "locator": "Chapter 2 — The basic rules / Part 2 ‑ 6 — Tax periods / Division 29 — What is attributable to tax periods / Subdivision 29 ‑ B — Accounting on a cash basis / section 29-40 Choosing to account on a cash basis",
+      "provision_key": "v3:6e057988f1a7491605ee305c942bf0980a026c3010daa52ebd6bc9f0e11f05a1",
+      "text": "29 ‑ 40 Choosing to account on a cash basis\n(1) You may choose to * account on a cash basis, with effect from the first day of the tax period that you choose, if:\n(a) you are a * small business entity (other than because of subsection 328 ‑ 110(4) of the * ITAA 1997) for the * income year in which you make your choice; or\n(ab) you do not carry on a * business and your * GST turnover does not exceed the * cash accounting turnover threshold; or\n(b) for income tax purposes, you account for your income using the receipts method; or\n(c) each of the * enterprises that you * carry on is an enterprise of a kind that the Commissioner determines, in writing, to be a kind of enterprise in respect of which a choice to * account on a cash basis may be made under this section.\n(3) The cash accounting turnover threshold is:\n(a) $2 million; or\n(b) such higher amount as the regulations specify."
+    },
+    "29-45": {
+      "label": "29-45",
+      "locator": "Chapter 2 — The basic rules / Part 2 ‑ 6 — Tax periods / Division 29 — What is attributable to tax periods / Subdivision 29 ‑ B — Accounting on a cash basis / section 29-45 Permission to account on a cash basis",
+      "provision_key": "v3:36a6a3b9b7613900d4e1e10e7e0fb4563d98d70bcfe202c4f23a56f347ed1078",
+      "text": "29 ‑ 45 Permission to account on a cash basis\n(1) The Commissioner may permit you to * account on a cash basis if:\n(a) you apply to the Commissioner in the * approved form for permission to account on a cash basis; and\n(b) the Commissioner is satisfied that, having regard to:\n(i) the nature and size of the * enterprise that you * carry on; and\n(ii) the nature of the accounting system that you use;\nit is appropriate to permit you to account on a cash basis.\nNote: Refusing to permit you to account on a cash basis is a reviewable GST decision (see Subdivision 110 ‑ F in Schedule 1 to the Taxation Administration Act 1953 ).\n(2) The Commissioner must notify you in writing of any decision he or she makes in relation to you under this section. If the Commissioner decides to permit you to * account on a cash basis, the notice must specify the date of effect of your permission.\nNote: Deciding the date of effect of your permission to account on a cash basis is a reviewable GST decision (see Subdivision 110 ‑ F in Schedule 1 to the Taxation Administration Act 1953 )."
+    }
+  }
+}

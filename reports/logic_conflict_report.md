@@ -5184,3 +5184,10 @@ The [privilege model](../docs/ASIC_PRIVILEGE_AND_COMPLIANCE.md) adds sections
 66–70. The [interaction checks](rule_conflict_checks.json) screen reasonable
 excuse, prior claims, falsity exceptions, consent and written certification.
 These checks cover configured interactions only.
+
+## ASIC orders
+
+The [orders model](../docs/ASIC_ORDERS.md) adds sections 71–73 and 75.
+The [interaction checks](rule_conflict_checks.json) screen the information
+failure, order categories, operator rights, Gazette notice and copies.
+These checks cover configured interactions only.

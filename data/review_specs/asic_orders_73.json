@@ -1,0 +1,193 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "73",
+  "provision_key": "v3:d70717463539de15995a2f45993a81e25d0081c71f5a7e1d9defe7b4109768f2",
+  "provision_sha256": "e3b7d280a2f7c9d1ca0ca4db0c60b07a66e93728918a383eaec6a2100ae5675b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "73": {
+      "start": 0,
+      "end": 2595,
+      "sha256": "e3b7d280a2f7c9d1ca0ca4db0c60b07a66e93728918a383eaec6a2100ae5675b"
+    },
+    "73(1)": {
+      "start": 73,
+      "end": 1450,
+      "sha256": "729bb14950732194ee17e682175ba7989bc085c250549e575a5863089cceb44e"
+    },
+    "73(1A)": {
+      "start": 1451,
+      "end": 2008,
+      "sha256": "ff620ef64b1976e0a08d4601e74119376b0df68901d617da976caeb600d949e3"
+    },
+    "73(2)": {
+      "start": 2009,
+      "end": 2403,
+      "sha256": "3fd2c16526a435571e424477b9d1323457b8760685497348582dfc4683fa6c5e"
+    },
+    "73(3)": {
+      "start": 2404,
+      "end": 2595,
+      "sha256": "80766aa7f30170962e10b0e5167c00aa03bcbede135eee02ddeb7db359386d6a"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_73_products",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "productsInformationApplies",
+        "listedOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "productsInformationApplies"
+          },
+          {
+            "var": "listedOrder"
+          }
+        ]
+      },
+      "review_note": "Paragraph 71(b) permits the listed financial product orders, including specified derivatives.",
+      "passage_ids": [
+        "73(1)"
+      ]
+    },
+    {
+      "id": "asic_73_trust",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "trustInformationApplies",
+        "listedOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trustInformationApplies"
+          },
+          {
+            "var": "listedOrder"
+          }
+        ]
+      },
+      "review_note": "Paragraph 71(c) permits the listed trust-property orders.",
+      "passage_ids": [
+        "73(1A)"
+      ]
+    },
+    {
+      "id": "asic_73_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "orderInForce",
+        "holder",
+        "knowsVotingEntitlement",
+        "writtenNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderInForce"
+          },
+          {
+            "var": "holder"
+          },
+          {
+            "var": "knowsVotingEntitlement"
+          },
+          {
+            "var": "writtenNotice"
+          }
+        ]
+      },
+      "review_note": "The notice order concerns a holder of products subject to an order in force and known voting entitlement.",
+      "passage_ids": [
+        "73(1)"
+      ]
+    },
+    {
+      "id": "asic_73_issue",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "shareholder",
+        "becauseHeld",
+        "orOfferBecauseHeld"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "shareholder"
+          },
+          {
+            "or": [
+              {
+                "var": "becauseHeld"
+              },
+              {
+                "var": "orOfferBecauseHeld"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The issue restriction concerns shares proposed because of shareholding or a related offer or invitation.",
+      "passage_ids": [
+        "73(1)"
+      ]
+    },
+    {
+      "id": "asic_73_operator",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "operatorRight",
+        "closeOutOrReregister"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "operatorRight"
+          },
+          {
+            "var": "closeOutOrReregister"
+          }
+        ]
+      },
+      "review_note": "The specified operator rights are unaffected by an order under subsection 1 or 1A.",
+      "passage_ids": [
+        "73(2)"
+      ]
+    },
+    {
+      "id": "asic_73_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "offence75_5",
+        "relatedTo1Or1A"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence75_5"
+          },
+          {
+            "var": "relatedTo1Or1A"
+          }
+        ]
+      },
+      "review_note": "The specified subsection 75(5) offence is strict liability.",
+      "passage_ids": [
+        "73(3)"
+      ]
+    }
+  ]
+}

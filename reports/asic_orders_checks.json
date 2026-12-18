@@ -1,0 +1,73 @@
+{
+  "model_sha256": "14d00081b74fe39930f7d7b33aa3390bbc0ccf333f1a2dfeebb537a871e9d00f",
+  "spec_sha256": {
+    "71": "40a21c5bb140813410ea00928d61aa5c5faa8c40a7049892eeba3177e5544222",
+    "72": "cfd8cf0b38ab6567412f3f8306c7e1c9b95c051925deb0e7923e892a4ff723fe",
+    "73": "0d18e1d4865a4f01e9c800621dbaf59c4effd05284476246e13bc0fb81013434",
+    "75": "63903d3d99387e44024ebb091ad7e7b01ca11e0f22dc7b9d2d71f75340bad0c3"
+  },
+  "draft_sha256": "bb8d415943101d505118dfd3c813056bc1ba11d92ada984c2ce238b4cab14d87",
+  "checks": [
+    {
+      "scenario": "scope",
+      "assignments": 32
+    },
+    {
+      "scenario": "order",
+      "assignments": 24
+    },
+    {
+      "scenario": "notice-order",
+      "assignments": 64
+    },
+    {
+      "scenario": "issue-order",
+      "assignments": 32
+    },
+    {
+      "scenario": "derivative-order",
+      "assignments": 8
+    },
+    {
+      "scenario": "directed-copies",
+      "assignments": 16
+    },
+    {
+      "scenario": "product-copies",
+      "assignments": 48
+    },
+    {
+      "scenario": "operator",
+      "assignments": 6
+    },
+    {
+      "scenario": "noncompliance",
+      "assignments": 4
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "71",
+      "note": "The draft omits the purpose and inability-to-obtain conditions as distinct findings."
+    },
+    {
+      "provision": "72",
+      "note": "The draft omits the notice, payment, registration and share-issue orders."
+    },
+    {
+      "provision": "73",
+      "note": "The draft omits the separate trust-property and derivative routes and the precise operator-rights protection."
+    },
+    {
+      "provision": "75",
+      "note": "The draft omits copies to directed persons and specified financial-product recipients."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2436,
+    "generated_tokens": 662,
+    "load_duration_ns": 552640482,
+    "total_duration_ns": 7444725726
+  },
+  "limits": "Information need, order terms and service facts are supplied. Recipient screening does not establish complete service."
+}

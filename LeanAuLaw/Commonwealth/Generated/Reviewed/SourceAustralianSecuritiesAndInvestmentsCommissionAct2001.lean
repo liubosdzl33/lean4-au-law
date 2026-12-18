@@ -12487,6 +12487,339 @@ theorem asic_70_inquire_depends_on_certified :
 theorem asic_70_inquire_rejecting_assignment :
     asic_70_inquire false = false := rfl
 
+/- Reviewed on 2026-12-18. The Division requires specified information needed for a Part power and unavailable because a person failed to comply with a Part requirement.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 71 Orders by ASIC.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e300afb622d45f59dcd10f6cb300e251793192c9cd8653bb302405eae6142db3. -/
+def asic_71_scope (listedInformation asicOpinion purposePartPower cannotFindDueToFailure : Bool) : Bool :=
+  (listedInformation && asicOpinion && purposePartPower && cannotFindDueToFailure)
+theorem asic_71_scope_satisfying_assignment :
+    asic_71_scope true true true true = true := rfl
+theorem asic_71_scope_depends_on_listedInformation :
+    (asic_71_scope false true true true = false) ∧
+      asic_71_scope true true true true = true := by constructor <;> rfl
+theorem asic_71_scope_depends_on_asicOpinion :
+    (asic_71_scope true false true true = false) ∧
+      asic_71_scope true true true true = true := by constructor <;> rfl
+theorem asic_71_scope_depends_on_purposePartPower :
+    (asic_71_scope true true false true = false) ∧
+      asic_71_scope true true true true = true := by constructor <;> rfl
+theorem asic_71_scope_depends_on_cannotFindDueToFailure :
+    (asic_71_scope true true true false = false) ∧
+      asic_71_scope true true true true = true := by constructor <;> rfl
+theorem asic_71_scope_rejecting_assignment :
+    asic_71_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may make one or more listed orders concerning securities of the relevant body.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 72 Orders in relation to securities of a body corporate / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 72469df5bcbe8a1b82d8923ebb6378e0a452361d06bad563c6252aa721427465. -/
+def asic_72_order (corporateInformationApplies listedOrder : Bool) : Bool :=
+  (corporateInformationApplies && listedOrder)
+theorem asic_72_order_satisfying_assignment :
+    asic_72_order true true = true := rfl
+theorem asic_72_order_depends_on_corporateInformationApplies :
+    (asic_72_order false true = false) ∧
+      asic_72_order true true = true := by constructor <;> rfl
+theorem asic_72_order_depends_on_listedOrder :
+    (asic_72_order true false = false) ∧
+      asic_72_order true true = true := by constructor <;> rfl
+theorem asic_72_order_rejecting_assignment :
+    asic_72_order false false = false := rfl
+
+/- Reviewed on 2026-12-18. The notice order concerns a holder of securities subject to an order in force and known voting entitlement.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 72 Orders in relation to securities of a body corporate / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 72469df5bcbe8a1b82d8923ebb6378e0a452361d06bad563c6252aa721427465. -/
+def asic_72_notice (orderInForce holder knowsVotingEntitlement writtenNotice : Bool) : Bool :=
+  (orderInForce && holder && knowsVotingEntitlement && writtenNotice)
+theorem asic_72_notice_satisfying_assignment :
+    asic_72_notice true true true true = true := rfl
+theorem asic_72_notice_depends_on_orderInForce :
+    (asic_72_notice false true true true = false) ∧
+      asic_72_notice true true true true = true := by constructor <;> rfl
+theorem asic_72_notice_depends_on_holder :
+    (asic_72_notice true false true true = false) ∧
+      asic_72_notice true true true true = true := by constructor <;> rfl
+theorem asic_72_notice_depends_on_knowsVotingEntitlement :
+    (asic_72_notice true true false true = false) ∧
+      asic_72_notice true true true true = true := by constructor <;> rfl
+theorem asic_72_notice_depends_on_writtenNotice :
+    (asic_72_notice true true true false = false) ∧
+      asic_72_notice true true true true = true := by constructor <;> rfl
+theorem asic_72_notice_rejecting_assignment :
+    asic_72_notice false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The issue restriction concerns shares proposed because of shareholding or an offer or invitation made for that reason.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 72 Orders in relation to securities of a body corporate / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 72469df5bcbe8a1b82d8923ebb6378e0a452361d06bad563c6252aa721427465. -/
+def asic_72_issue (shareholder becauseHeld orOfferBecauseHeld : Bool) : Bool :=
+  (shareholder && (becauseHeld || orOfferBecauseHeld))
+theorem asic_72_issue_satisfying_assignment :
+    asic_72_issue true false true = true := rfl
+theorem asic_72_issue_depends_on_shareholder :
+    (asic_72_issue false false true = false) ∧
+      asic_72_issue true false true = true := by constructor <;> rfl
+theorem asic_72_issue_depends_on_becauseHeld :
+    (asic_72_issue true false false = false) ∧
+      asic_72_issue true true false = true := by constructor <;> rfl
+theorem asic_72_issue_depends_on_orOfferBecauseHeld :
+    (asic_72_issue true false false = false) ∧
+      asic_72_issue true false true = true := by constructor <;> rfl
+theorem asic_72_issue_rejecting_assignment :
+    asic_72_issue false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified subsection 75(5) offence is strict liability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 72 Orders in relation to securities of a body corporate / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 72469df5bcbe8a1b82d8923ebb6378e0a452361d06bad563c6252aa721427465. -/
+def asic_72_strict (offence75_5 relatedTo1 : Bool) : Bool :=
+  (offence75_5 && relatedTo1)
+theorem asic_72_strict_satisfying_assignment :
+    asic_72_strict true true = true := rfl
+theorem asic_72_strict_depends_on_offence75_5 :
+    (asic_72_strict false true = false) ∧
+      asic_72_strict true true = true := by constructor <;> rfl
+theorem asic_72_strict_depends_on_relatedTo1 :
+    (asic_72_strict true false = false) ∧
+      asic_72_strict true true = true := by constructor <;> rfl
+theorem asic_72_strict_rejecting_assignment :
+    asic_72_strict false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 71(b) permits the listed financial product orders, including specified derivatives.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 73 Orders in relation to financial products and trust property generally / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e3b7d280a2f7c9d1ca0ca4db0c60b07a66e93728918a383eaec6a2100ae5675b. -/
+def asic_73_products (productsInformationApplies listedOrder : Bool) : Bool :=
+  (productsInformationApplies && listedOrder)
+theorem asic_73_products_satisfying_assignment :
+    asic_73_products true true = true := rfl
+theorem asic_73_products_depends_on_productsInformationApplies :
+    (asic_73_products false true = false) ∧
+      asic_73_products true true = true := by constructor <;> rfl
+theorem asic_73_products_depends_on_listedOrder :
+    (asic_73_products true false = false) ∧
+      asic_73_products true true = true := by constructor <;> rfl
+theorem asic_73_products_rejecting_assignment :
+    asic_73_products false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 71(c) permits the listed trust-property orders.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 73 Orders in relation to financial products and trust property generally / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e3b7d280a2f7c9d1ca0ca4db0c60b07a66e93728918a383eaec6a2100ae5675b. -/
+def asic_73_trust (trustInformationApplies listedOrder : Bool) : Bool :=
+  (trustInformationApplies && listedOrder)
+theorem asic_73_trust_satisfying_assignment :
+    asic_73_trust true true = true := rfl
+theorem asic_73_trust_depends_on_trustInformationApplies :
+    (asic_73_trust false true = false) ∧
+      asic_73_trust true true = true := by constructor <;> rfl
+theorem asic_73_trust_depends_on_listedOrder :
+    (asic_73_trust true false = false) ∧
+      asic_73_trust true true = true := by constructor <;> rfl
+theorem asic_73_trust_rejecting_assignment :
+    asic_73_trust false false = false := rfl
+
+/- Reviewed on 2026-12-18. The notice order concerns a holder of products subject to an order in force and known voting entitlement.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 73 Orders in relation to financial products and trust property generally / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e3b7d280a2f7c9d1ca0ca4db0c60b07a66e93728918a383eaec6a2100ae5675b. -/
+def asic_73_notice (orderInForce holder knowsVotingEntitlement writtenNotice : Bool) : Bool :=
+  (orderInForce && holder && knowsVotingEntitlement && writtenNotice)
+theorem asic_73_notice_satisfying_assignment :
+    asic_73_notice true true true true = true := rfl
+theorem asic_73_notice_depends_on_orderInForce :
+    (asic_73_notice false true true true = false) ∧
+      asic_73_notice true true true true = true := by constructor <;> rfl
+theorem asic_73_notice_depends_on_holder :
+    (asic_73_notice true false true true = false) ∧
+      asic_73_notice true true true true = true := by constructor <;> rfl
+theorem asic_73_notice_depends_on_knowsVotingEntitlement :
+    (asic_73_notice true true false true = false) ∧
+      asic_73_notice true true true true = true := by constructor <;> rfl
+theorem asic_73_notice_depends_on_writtenNotice :
+    (asic_73_notice true true true false = false) ∧
+      asic_73_notice true true true true = true := by constructor <;> rfl
+theorem asic_73_notice_rejecting_assignment :
+    asic_73_notice false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The issue restriction concerns shares proposed because of shareholding or a related offer or invitation.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 73 Orders in relation to financial products and trust property generally / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e3b7d280a2f7c9d1ca0ca4db0c60b07a66e93728918a383eaec6a2100ae5675b. -/
+def asic_73_issue (shareholder becauseHeld orOfferBecauseHeld : Bool) : Bool :=
+  (shareholder && (becauseHeld || orOfferBecauseHeld))
+theorem asic_73_issue_satisfying_assignment :
+    asic_73_issue true false true = true := rfl
+theorem asic_73_issue_depends_on_shareholder :
+    (asic_73_issue false false true = false) ∧
+      asic_73_issue true false true = true := by constructor <;> rfl
+theorem asic_73_issue_depends_on_becauseHeld :
+    (asic_73_issue true false false = false) ∧
+      asic_73_issue true true false = true := by constructor <;> rfl
+theorem asic_73_issue_depends_on_orOfferBecauseHeld :
+    (asic_73_issue true false false = false) ∧
+      asic_73_issue true false true = true := by constructor <;> rfl
+theorem asic_73_issue_rejecting_assignment :
+    asic_73_issue false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified operator rights are unaffected by an order under subsection 1 or 1A.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 73 Orders in relation to financial products and trust property generally / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e3b7d280a2f7c9d1ca0ca4db0c60b07a66e93728918a383eaec6a2100ae5675b. -/
+def asic_73_operator (operatorRight closeOutOrReregister : Bool) : Bool :=
+  (operatorRight && closeOutOrReregister)
+theorem asic_73_operator_satisfying_assignment :
+    asic_73_operator true true = true := rfl
+theorem asic_73_operator_depends_on_operatorRight :
+    (asic_73_operator false true = false) ∧
+      asic_73_operator true true = true := by constructor <;> rfl
+theorem asic_73_operator_depends_on_closeOutOrReregister :
+    (asic_73_operator true false = false) ∧
+      asic_73_operator true true = true := by constructor <;> rfl
+theorem asic_73_operator_rejecting_assignment :
+    asic_73_operator false false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified subsection 75(5) offence is strict liability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 73 Orders in relation to financial products and trust property generally / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e3b7d280a2f7c9d1ca0ca4db0c60b07a66e93728918a383eaec6a2100ae5675b. -/
+def asic_73_strict (offence75_5 relatedTo1Or1A : Bool) : Bool :=
+  (offence75_5 && relatedTo1Or1A)
+theorem asic_73_strict_satisfying_assignment :
+    asic_73_strict true true = true := rfl
+theorem asic_73_strict_depends_on_offence75_5 :
+    (asic_73_strict false true = false) ∧
+      asic_73_strict true true = true := by constructor <;> rfl
+theorem asic_73_strict_depends_on_relatedTo1Or1A :
+    (asic_73_strict true false = false) ∧
+      asic_73_strict true true = true := by constructor <;> rfl
+theorem asic_73_strict_rejecting_assignment :
+    asic_73_strict false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may vary or revoke an order in force under the Division.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 75 Orders under this Division / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c16b4b1a3485c8b4db91ff78fbe78ce228854dbf4b9444e27b2b6b242fc69259. -/
+def asic_75_vary (orderInForce varyOrRevoke : Bool) : Bool :=
+  (orderInForce && varyOrRevoke)
+theorem asic_75_vary_satisfying_assignment :
+    asic_75_vary true true = true := rfl
+theorem asic_75_vary_depends_on_orderInForce :
+    (asic_75_vary false true = false) ∧
+      asic_75_vary true true = true := by constructor <;> rfl
+theorem asic_75_vary_depends_on_varyOrRevoke :
+    (asic_75_vary true false = false) ∧
+      asic_75_vary true true = true := by constructor <;> rfl
+theorem asic_75_vary_rejecting_assignment :
+    asic_75_vary false false = false := rfl
+
+/- Reviewed on 2026-12-18. An order under the Division must be made by Gazette notice.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 75 Orders under this Division / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c16b4b1a3485c8b4db91ff78fbe78ce228854dbf4b9444e27b2b6b242fc69259. -/
+def asic_75_gazette (orderUnderDivision publishedNotice : Bool) : Bool :=
+  (orderUnderDivision && publishedNotice)
+theorem asic_75_gazette_satisfying_assignment :
+    asic_75_gazette true true = true := rfl
+theorem asic_75_gazette_depends_on_orderUnderDivision :
+    (asic_75_gazette false true = false) ∧
+      asic_75_gazette true true = true := by constructor <;> rfl
+theorem asic_75_gazette_depends_on_publishedNotice :
+    (asic_75_gazette true false = false) ∧
+      asic_75_gazette true true = true := by constructor <;> rfl
+theorem asic_75_gazette_rejecting_assignment :
+    asic_75_gazette false false = false := rfl
+
+/- Reviewed on 2026-12-18. For an original order ASIC must cause the directed person to receive it and each variation or revocation.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 75 Orders under this Division / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c16b4b1a3485c8b4db91ff78fbe78ce228854dbf4b9444e27b2b6b242fc69259. -/
+def asic_75_directed (originalOrder directed copyOriginal copyEachChange : Bool) : Bool :=
+  (originalOrder && directed && copyOriginal && copyEachChange)
+theorem asic_75_directed_satisfying_assignment :
+    asic_75_directed true true true true = true := rfl
+theorem asic_75_directed_depends_on_originalOrder :
+    (asic_75_directed false true true true = false) ∧
+      asic_75_directed true true true true = true := by constructor <;> rfl
+theorem asic_75_directed_depends_on_directed :
+    (asic_75_directed true false true true = false) ∧
+      asic_75_directed true true true true = true := by constructor <;> rfl
+theorem asic_75_directed_depends_on_copyOriginal :
+    (asic_75_directed true true false true = false) ∧
+      asic_75_directed true true true true = true := by constructor <;> rfl
+theorem asic_75_directed_depends_on_copyEachChange :
+    (asic_75_directed true true true false = false) ∧
+      asic_75_directed true true true true = true := by constructor <;> rfl
+theorem asic_75_directed_rejecting_assignment :
+    asic_75_directed false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For financial product orders, copies of the order and changes must be given to the specified recipient.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 75 Orders under this Division / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c16b4b1a3485c8b4db91ff78fbe78ce228854dbf4b9444e27b2b6b242fc69259. -/
+def asic_75_products (productOrder copyOriginal copyEachChange eligibleRecipient : Bool) : Bool :=
+  (productOrder && copyOriginal && copyEachChange && eligibleRecipient)
+theorem asic_75_products_satisfying_assignment :
+    asic_75_products true true true true = true := rfl
+theorem asic_75_products_depends_on_productOrder :
+    (asic_75_products false true true true = false) ∧
+      asic_75_products true true true true = true := by constructor <;> rfl
+theorem asic_75_products_depends_on_copyOriginal :
+    (asic_75_products true false true true = false) ∧
+      asic_75_products true true true true = true := by constructor <;> rfl
+theorem asic_75_products_depends_on_copyEachChange :
+    (asic_75_products true true false true = false) ∧
+      asic_75_products true true true true = true := by constructor <;> rfl
+theorem asic_75_products_depends_on_eligibleRecipient :
+    (asic_75_products true true true false = false) ∧
+      asic_75_products true true true true = true := by constructor <;> rfl
+theorem asic_75_products_rejecting_assignment :
+    asic_75_products false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A person must comply with an order in force; this screen identifies non-compliance.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 75 Orders under this Division / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c16b4b1a3485c8b4db91ff78fbe78ce228854dbf4b9444e27b2b6b242fc69259. -/
+def asic_75_comply (orderInForce complied : Bool) : Bool :=
+  (orderInForce && (!complied))
+theorem asic_75_comply_satisfying_assignment :
+    asic_75_comply true false = true := rfl
+theorem asic_75_comply_depends_on_orderInForce :
+    (asic_75_comply false false = false) ∧
+      asic_75_comply true false = true := by constructor <;> rfl
+theorem asic_75_comply_depends_on_complied :
+    (asic_75_comply true false = true) ∧
+      asic_75_comply true true = false := by constructor <;> rfl
+theorem asic_75_comply_rejecting_assignment :
+    asic_75_comply false false = false := rfl
+
+/- Reviewed on 2026-12-18. The stated subsection 5 penalty is 60 penalty units.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 75 Orders under this Division / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c16b4b1a3485c8b4db91ff78fbe78ce228854dbf4b9444e27b2b6b242fc69259. -/
+/-- The source amount is expressed in penalty_units. -/
+def asic_75_units : Nat := 60
+theorem asic_75_units_equals_60 : asic_75_units = 60 := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -19506,5 +19839,197 @@ theorem asic_70_inquire_input_assignments_are_distinct : (booleanAssignments 1).
 theorem asic_70_inquire_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem asic_70_inquire_truth_table_true_count : booleanTrueCount asic_70_inquire_truth_table = 1 := by decide
 theorem asic_70_inquire_truth_table_false_count : booleanFalseCount asic_70_inquire_truth_table = 1 := by decide
+
+def asic_71_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [listedInformation, asicOpinion, purposePartPower, cannotFindDueToFailure] =>
+        asic_71_scope listedInformation asicOpinion purposePartPower cannotFindDueToFailure
+    | _ => false)
+theorem asic_71_scope_truth_table_row_count : asic_71_scope_truth_table.length = 16 := by simp [asic_71_scope_truth_table, booleanAssignments_length]
+theorem asic_71_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_71_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_71_scope_truth_table_true_count : booleanTrueCount asic_71_scope_truth_table = 1 := by decide
+theorem asic_71_scope_truth_table_false_count : booleanFalseCount asic_71_scope_truth_table = 15 := by decide
+
+def asic_72_order_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [corporateInformationApplies, listedOrder] =>
+        asic_72_order corporateInformationApplies listedOrder
+    | _ => false)
+theorem asic_72_order_truth_table_row_count : asic_72_order_truth_table.length = 4 := by simp [asic_72_order_truth_table, booleanAssignments_length]
+theorem asic_72_order_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_72_order_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_72_order_truth_table_true_count : booleanTrueCount asic_72_order_truth_table = 1 := by decide
+theorem asic_72_order_truth_table_false_count : booleanFalseCount asic_72_order_truth_table = 3 := by decide
+
+def asic_72_notice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [orderInForce, holder, knowsVotingEntitlement, writtenNotice] =>
+        asic_72_notice orderInForce holder knowsVotingEntitlement writtenNotice
+    | _ => false)
+theorem asic_72_notice_truth_table_row_count : asic_72_notice_truth_table.length = 16 := by simp [asic_72_notice_truth_table, booleanAssignments_length]
+theorem asic_72_notice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_72_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_72_notice_truth_table_true_count : booleanTrueCount asic_72_notice_truth_table = 1 := by decide
+theorem asic_72_notice_truth_table_false_count : booleanFalseCount asic_72_notice_truth_table = 15 := by decide
+
+def asic_72_issue_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [shareholder, becauseHeld, orOfferBecauseHeld] =>
+        asic_72_issue shareholder becauseHeld orOfferBecauseHeld
+    | _ => false)
+theorem asic_72_issue_truth_table_row_count : asic_72_issue_truth_table.length = 8 := by simp [asic_72_issue_truth_table, booleanAssignments_length]
+theorem asic_72_issue_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_72_issue_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_72_issue_truth_table_true_count : booleanTrueCount asic_72_issue_truth_table = 3 := by decide
+theorem asic_72_issue_truth_table_false_count : booleanFalseCount asic_72_issue_truth_table = 5 := by decide
+
+def asic_72_strict_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [offence75_5, relatedTo1] =>
+        asic_72_strict offence75_5 relatedTo1
+    | _ => false)
+theorem asic_72_strict_truth_table_row_count : asic_72_strict_truth_table.length = 4 := by simp [asic_72_strict_truth_table, booleanAssignments_length]
+theorem asic_72_strict_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_72_strict_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_72_strict_truth_table_true_count : booleanTrueCount asic_72_strict_truth_table = 1 := by decide
+theorem asic_72_strict_truth_table_false_count : booleanFalseCount asic_72_strict_truth_table = 3 := by decide
+
+def asic_73_products_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [productsInformationApplies, listedOrder] =>
+        asic_73_products productsInformationApplies listedOrder
+    | _ => false)
+theorem asic_73_products_truth_table_row_count : asic_73_products_truth_table.length = 4 := by simp [asic_73_products_truth_table, booleanAssignments_length]
+theorem asic_73_products_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_73_products_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_73_products_truth_table_true_count : booleanTrueCount asic_73_products_truth_table = 1 := by decide
+theorem asic_73_products_truth_table_false_count : booleanFalseCount asic_73_products_truth_table = 3 := by decide
+
+def asic_73_trust_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [trustInformationApplies, listedOrder] =>
+        asic_73_trust trustInformationApplies listedOrder
+    | _ => false)
+theorem asic_73_trust_truth_table_row_count : asic_73_trust_truth_table.length = 4 := by simp [asic_73_trust_truth_table, booleanAssignments_length]
+theorem asic_73_trust_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_73_trust_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_73_trust_truth_table_true_count : booleanTrueCount asic_73_trust_truth_table = 1 := by decide
+theorem asic_73_trust_truth_table_false_count : booleanFalseCount asic_73_trust_truth_table = 3 := by decide
+
+def asic_73_notice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [orderInForce, holder, knowsVotingEntitlement, writtenNotice] =>
+        asic_73_notice orderInForce holder knowsVotingEntitlement writtenNotice
+    | _ => false)
+theorem asic_73_notice_truth_table_row_count : asic_73_notice_truth_table.length = 16 := by simp [asic_73_notice_truth_table, booleanAssignments_length]
+theorem asic_73_notice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_73_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_73_notice_truth_table_true_count : booleanTrueCount asic_73_notice_truth_table = 1 := by decide
+theorem asic_73_notice_truth_table_false_count : booleanFalseCount asic_73_notice_truth_table = 15 := by decide
+
+def asic_73_issue_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [shareholder, becauseHeld, orOfferBecauseHeld] =>
+        asic_73_issue shareholder becauseHeld orOfferBecauseHeld
+    | _ => false)
+theorem asic_73_issue_truth_table_row_count : asic_73_issue_truth_table.length = 8 := by simp [asic_73_issue_truth_table, booleanAssignments_length]
+theorem asic_73_issue_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_73_issue_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_73_issue_truth_table_true_count : booleanTrueCount asic_73_issue_truth_table = 3 := by decide
+theorem asic_73_issue_truth_table_false_count : booleanFalseCount asic_73_issue_truth_table = 5 := by decide
+
+def asic_73_operator_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [operatorRight, closeOutOrReregister] =>
+        asic_73_operator operatorRight closeOutOrReregister
+    | _ => false)
+theorem asic_73_operator_truth_table_row_count : asic_73_operator_truth_table.length = 4 := by simp [asic_73_operator_truth_table, booleanAssignments_length]
+theorem asic_73_operator_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_73_operator_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_73_operator_truth_table_true_count : booleanTrueCount asic_73_operator_truth_table = 1 := by decide
+theorem asic_73_operator_truth_table_false_count : booleanFalseCount asic_73_operator_truth_table = 3 := by decide
+
+def asic_73_strict_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [offence75_5, relatedTo1Or1A] =>
+        asic_73_strict offence75_5 relatedTo1Or1A
+    | _ => false)
+theorem asic_73_strict_truth_table_row_count : asic_73_strict_truth_table.length = 4 := by simp [asic_73_strict_truth_table, booleanAssignments_length]
+theorem asic_73_strict_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_73_strict_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_73_strict_truth_table_true_count : booleanTrueCount asic_73_strict_truth_table = 1 := by decide
+theorem asic_73_strict_truth_table_false_count : booleanFalseCount asic_73_strict_truth_table = 3 := by decide
+
+def asic_75_vary_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [orderInForce, varyOrRevoke] =>
+        asic_75_vary orderInForce varyOrRevoke
+    | _ => false)
+theorem asic_75_vary_truth_table_row_count : asic_75_vary_truth_table.length = 4 := by simp [asic_75_vary_truth_table, booleanAssignments_length]
+theorem asic_75_vary_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_75_vary_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_75_vary_truth_table_true_count : booleanTrueCount asic_75_vary_truth_table = 1 := by decide
+theorem asic_75_vary_truth_table_false_count : booleanFalseCount asic_75_vary_truth_table = 3 := by decide
+
+def asic_75_gazette_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [orderUnderDivision, publishedNotice] =>
+        asic_75_gazette orderUnderDivision publishedNotice
+    | _ => false)
+theorem asic_75_gazette_truth_table_row_count : asic_75_gazette_truth_table.length = 4 := by simp [asic_75_gazette_truth_table, booleanAssignments_length]
+theorem asic_75_gazette_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_75_gazette_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_75_gazette_truth_table_true_count : booleanTrueCount asic_75_gazette_truth_table = 1 := by decide
+theorem asic_75_gazette_truth_table_false_count : booleanFalseCount asic_75_gazette_truth_table = 3 := by decide
+
+def asic_75_directed_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [originalOrder, directed, copyOriginal, copyEachChange] =>
+        asic_75_directed originalOrder directed copyOriginal copyEachChange
+    | _ => false)
+theorem asic_75_directed_truth_table_row_count : asic_75_directed_truth_table.length = 16 := by simp [asic_75_directed_truth_table, booleanAssignments_length]
+theorem asic_75_directed_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_75_directed_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_75_directed_truth_table_true_count : booleanTrueCount asic_75_directed_truth_table = 1 := by decide
+theorem asic_75_directed_truth_table_false_count : booleanFalseCount asic_75_directed_truth_table = 15 := by decide
+
+def asic_75_products_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [productOrder, copyOriginal, copyEachChange, eligibleRecipient] =>
+        asic_75_products productOrder copyOriginal copyEachChange eligibleRecipient
+    | _ => false)
+theorem asic_75_products_truth_table_row_count : asic_75_products_truth_table.length = 16 := by simp [asic_75_products_truth_table, booleanAssignments_length]
+theorem asic_75_products_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_75_products_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_75_products_truth_table_true_count : booleanTrueCount asic_75_products_truth_table = 1 := by decide
+theorem asic_75_products_truth_table_false_count : booleanFalseCount asic_75_products_truth_table = 15 := by decide
+
+def asic_75_comply_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [orderInForce, complied] =>
+        asic_75_comply orderInForce complied
+    | _ => false)
+theorem asic_75_comply_truth_table_row_count : asic_75_comply_truth_table.length = 4 := by simp [asic_75_comply_truth_table, booleanAssignments_length]
+theorem asic_75_comply_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_75_comply_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_75_comply_truth_table_true_count : booleanTrueCount asic_75_comply_truth_table = 1 := by decide
+theorem asic_75_comply_truth_table_false_count : booleanFalseCount asic_75_comply_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

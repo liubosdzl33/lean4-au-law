@@ -1,0 +1,137 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "72",
+  "provision_key": "v3:24f5dd167fc321d6da7438c757a650fdd3bd6636a0b0307e25c676900b92b560",
+  "provision_sha256": "72469df5bcbe8a1b82d8923ebb6378e0a452361d06bad563c6252aa721427465",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "72": {
+      "start": 0,
+      "end": 1510,
+      "sha256": "72469df5bcbe8a1b82d8923ebb6378e0a452361d06bad563c6252aa721427465"
+    },
+    "72(1)": {
+      "start": 56,
+      "end": 1326,
+      "sha256": "cf513b9f3e04fb8ecd0c8c0183bcb72b3ad7df051622a488fec6aa4037deba83"
+    },
+    "72(2)": {
+      "start": 1327,
+      "end": 1510,
+      "sha256": "7e14b45773091986293323053c8ce00cae60f9289dd388084917e9465c19bafa"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_72_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "corporateInformationApplies",
+        "listedOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporateInformationApplies"
+          },
+          {
+            "var": "listedOrder"
+          }
+        ]
+      },
+      "review_note": "ASIC may make one or more listed orders concerning securities of the relevant body.",
+      "passage_ids": [
+        "72(1)"
+      ]
+    },
+    {
+      "id": "asic_72_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "orderInForce",
+        "holder",
+        "knowsVotingEntitlement",
+        "writtenNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderInForce"
+          },
+          {
+            "var": "holder"
+          },
+          {
+            "var": "knowsVotingEntitlement"
+          },
+          {
+            "var": "writtenNotice"
+          }
+        ]
+      },
+      "review_note": "The notice order concerns a holder of securities subject to an order in force and known voting entitlement.",
+      "passage_ids": [
+        "72(1)"
+      ]
+    },
+    {
+      "id": "asic_72_issue",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "shareholder",
+        "becauseHeld",
+        "orOfferBecauseHeld"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "shareholder"
+          },
+          {
+            "or": [
+              {
+                "var": "becauseHeld"
+              },
+              {
+                "var": "orOfferBecauseHeld"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The issue restriction concerns shares proposed because of shareholding or an offer or invitation made for that reason.",
+      "passage_ids": [
+        "72(1)"
+      ]
+    },
+    {
+      "id": "asic_72_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "offence75_5",
+        "relatedTo1"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence75_5"
+          },
+          {
+            "var": "relatedTo1"
+          }
+        ]
+      },
+      "review_note": "The specified subsection 75(5) offence is strict liability.",
+      "passage_ids": [
+        "72(2)"
+      ]
+    }
+  ]
+}

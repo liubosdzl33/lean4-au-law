@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "03748164af72285e4a3b4dc39d71e14c12dbb0be428a9d9e004c00674b093437",
+  "scenarios_sha256": "e3df0bf1ebfd0348c01dd8af689f7d817df3113c7d87fa597532f18044a58f06",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -20950,6 +20950,139 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "70",
           "sha256": "e107659c05eb42515c5fe8674fbd9c87b5536f320dc33e45d2c6d38ce3817c6d"
+        }
+      ]
+    },
+    {
+      "id": "asic-71-failure",
+      "interpretation": "The information must be unavailable because of non-compliance.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_71_scope",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "71",
+          "sha256": "a50ebc9350e9236ae7d2c839387aa04bc7f44b394a6577d06b32b2d8ff7221f4"
+        }
+      ]
+    },
+    {
+      "id": "asic-72-notice",
+      "interpretation": "The notice order concerns a known voting entitlement.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_72_notice",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "72",
+          "sha256": "a2bc4208adbddb7822288660370e74de79c5752adae9e4553e545fd84e9c4c3d"
+        }
+      ]
+    },
+    {
+      "id": "asic-73-trust",
+      "interpretation": "The trust-property route requires paragraph 71(c).",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_73_trust",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "73",
+          "sha256": "b1150725345ee0a5226fd4c6dd8ae0668defe01560850fe4aa6101fc41e23ae2"
+        }
+      ]
+    },
+    {
+      "id": "asic-73-operator",
+      "interpretation": "The preservation concerns rights of the specified operators.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_73_operator",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "73",
+          "sha256": "52a21db8d38549d8859e027697f70fe0cfbef7a6cc2155cbd79cc24486c1b18f"
+        }
+      ]
+    },
+    {
+      "id": "asic-75-gazette",
+      "interpretation": "An order under the Division must be made by Gazette notice.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_75_gazette",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "75",
+          "sha256": "347920a5c75ff048b109d9ce573a2425a96884f588e401d38a5b29c563f574e2"
+        }
+      ]
+    },
+    {
+      "id": "asic-75-directed-copies",
+      "interpretation": "The directed person receives each variation or revocation as well as the original.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_75_directed",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "75",
+          "sha256": "a25866fb6d464f3e2411c7fff4a9f2dee743c7ff7cdad050609efb1d297746d0"
+        }
+      ]
+    },
+    {
+      "id": "asic-75-compliance",
+      "interpretation": "The non-compliance screen requires failure to comply with an order in force.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_75_comply",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "75",
+          "sha256": "c50b29479d4357efa404b5827c7f8674eb42fbd90b6f8ea9898efed0a24639e1"
         }
       ]
     }

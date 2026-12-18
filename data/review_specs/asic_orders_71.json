@@ -1,0 +1,50 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "71",
+  "provision_key": "v3:ed3a70ded8ce6b0e6d618cedf15c356db7e3f34b7693b24f592a6d57804a0c58",
+  "provision_sha256": "e300afb622d45f59dcd10f6cb300e251793192c9cd8653bb302405eae6142db3",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "71": {
+      "start": 0,
+      "end": 410,
+      "sha256": "e300afb622d45f59dcd10f6cb300e251793192c9cd8653bb302405eae6142db3"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_71_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "listedInformation",
+        "asicOpinion",
+        "purposePartPower",
+        "cannotFindDueToFailure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedInformation"
+          },
+          {
+            "var": "asicOpinion"
+          },
+          {
+            "var": "purposePartPower"
+          },
+          {
+            "var": "cannotFindDueToFailure"
+          }
+        ]
+      },
+      "review_note": "The Division requires specified information needed for a Part power and unavailable because a person failed to comply with a Part requirement.",
+      "passage_ids": [
+        "71"
+      ]
+    }
+  ]
+}

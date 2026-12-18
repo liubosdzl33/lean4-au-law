@@ -177272,6 +177272,494 @@
       "excerpt_sha256": "3d1c2fa69b794a06538456d69fe3a6a851b5cefb6382edd6b5d3d58ac8c660d8",
       "reviewed_on": "2026-12-18",
       "locator": "Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 70 Powers of Court where non ‑ compliance with Part / subsection (3)"
+    },
+    {
+      "id": "asic_71_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Division requires specified information needed for a Part power and unavailable because a person failed to comply with a Part requirement.",
+      "boolean_inputs": [
+        "listedInformation",
+        "asicOpinion",
+        "purposePartPower",
+        "cannotFindDueToFailure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedInformation"
+          },
+          {
+            "var": "asicOpinion"
+          },
+          {
+            "var": "purposePartPower"
+          },
+          {
+            "var": "cannotFindDueToFailure"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "71",
+      "provision_key": "v3:ed3a70ded8ce6b0e6d618cedf15c356db7e3f34b7693b24f592a6d57804a0c58",
+      "extractor_version": 5,
+      "excerpt_sha256": "e300afb622d45f59dcd10f6cb300e251793192c9cd8653bb302405eae6142db3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 71 Orders by ASIC"
+    },
+    {
+      "id": "asic_72_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may make one or more listed orders concerning securities of the relevant body.",
+      "boolean_inputs": [
+        "corporateInformationApplies",
+        "listedOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporateInformationApplies"
+          },
+          {
+            "var": "listedOrder"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "72",
+      "provision_key": "v3:24f5dd167fc321d6da7438c757a650fdd3bd6636a0b0307e25c676900b92b560",
+      "extractor_version": 5,
+      "excerpt_sha256": "72469df5bcbe8a1b82d8923ebb6378e0a452361d06bad563c6252aa721427465",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 72 Orders in relation to securities of a body corporate / subsection (1)"
+    },
+    {
+      "id": "asic_72_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice order concerns a holder of securities subject to an order in force and known voting entitlement.",
+      "boolean_inputs": [
+        "orderInForce",
+        "holder",
+        "knowsVotingEntitlement",
+        "writtenNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderInForce"
+          },
+          {
+            "var": "holder"
+          },
+          {
+            "var": "knowsVotingEntitlement"
+          },
+          {
+            "var": "writtenNotice"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "72",
+      "provision_key": "v3:24f5dd167fc321d6da7438c757a650fdd3bd6636a0b0307e25c676900b92b560",
+      "extractor_version": 5,
+      "excerpt_sha256": "72469df5bcbe8a1b82d8923ebb6378e0a452361d06bad563c6252aa721427465",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 72 Orders in relation to securities of a body corporate / subsection (1)"
+    },
+    {
+      "id": "asic_72_issue",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The issue restriction concerns shares proposed because of shareholding or an offer or invitation made for that reason.",
+      "boolean_inputs": [
+        "shareholder",
+        "becauseHeld",
+        "orOfferBecauseHeld"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "shareholder"
+          },
+          {
+            "or": [
+              {
+                "var": "becauseHeld"
+              },
+              {
+                "var": "orOfferBecauseHeld"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "72",
+      "provision_key": "v3:24f5dd167fc321d6da7438c757a650fdd3bd6636a0b0307e25c676900b92b560",
+      "extractor_version": 5,
+      "excerpt_sha256": "72469df5bcbe8a1b82d8923ebb6378e0a452361d06bad563c6252aa721427465",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 72 Orders in relation to securities of a body corporate / subsection (1)"
+    },
+    {
+      "id": "asic_72_strict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified subsection 75(5) offence is strict liability.",
+      "boolean_inputs": [
+        "offence75_5",
+        "relatedTo1"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence75_5"
+          },
+          {
+            "var": "relatedTo1"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "72",
+      "provision_key": "v3:24f5dd167fc321d6da7438c757a650fdd3bd6636a0b0307e25c676900b92b560",
+      "extractor_version": 5,
+      "excerpt_sha256": "72469df5bcbe8a1b82d8923ebb6378e0a452361d06bad563c6252aa721427465",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 72 Orders in relation to securities of a body corporate / subsection (2)"
+    },
+    {
+      "id": "asic_73_products",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 71(b) permits the listed financial product orders, including specified derivatives.",
+      "boolean_inputs": [
+        "productsInformationApplies",
+        "listedOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "productsInformationApplies"
+          },
+          {
+            "var": "listedOrder"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "73",
+      "provision_key": "v3:d70717463539de15995a2f45993a81e25d0081c71f5a7e1d9defe7b4109768f2",
+      "extractor_version": 5,
+      "excerpt_sha256": "e3b7d280a2f7c9d1ca0ca4db0c60b07a66e93728918a383eaec6a2100ae5675b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 73 Orders in relation to financial products and trust property generally / subsection (1)"
+    },
+    {
+      "id": "asic_73_trust",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 71(c) permits the listed trust-property orders.",
+      "boolean_inputs": [
+        "trustInformationApplies",
+        "listedOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trustInformationApplies"
+          },
+          {
+            "var": "listedOrder"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "73",
+      "provision_key": "v3:d70717463539de15995a2f45993a81e25d0081c71f5a7e1d9defe7b4109768f2",
+      "extractor_version": 5,
+      "excerpt_sha256": "e3b7d280a2f7c9d1ca0ca4db0c60b07a66e93728918a383eaec6a2100ae5675b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 73 Orders in relation to financial products and trust property generally / subsection (1A)"
+    },
+    {
+      "id": "asic_73_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The notice order concerns a holder of products subject to an order in force and known voting entitlement.",
+      "boolean_inputs": [
+        "orderInForce",
+        "holder",
+        "knowsVotingEntitlement",
+        "writtenNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderInForce"
+          },
+          {
+            "var": "holder"
+          },
+          {
+            "var": "knowsVotingEntitlement"
+          },
+          {
+            "var": "writtenNotice"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "73",
+      "provision_key": "v3:d70717463539de15995a2f45993a81e25d0081c71f5a7e1d9defe7b4109768f2",
+      "extractor_version": 5,
+      "excerpt_sha256": "e3b7d280a2f7c9d1ca0ca4db0c60b07a66e93728918a383eaec6a2100ae5675b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 73 Orders in relation to financial products and trust property generally / subsection (1)"
+    },
+    {
+      "id": "asic_73_issue",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The issue restriction concerns shares proposed because of shareholding or a related offer or invitation.",
+      "boolean_inputs": [
+        "shareholder",
+        "becauseHeld",
+        "orOfferBecauseHeld"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "shareholder"
+          },
+          {
+            "or": [
+              {
+                "var": "becauseHeld"
+              },
+              {
+                "var": "orOfferBecauseHeld"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "73",
+      "provision_key": "v3:d70717463539de15995a2f45993a81e25d0081c71f5a7e1d9defe7b4109768f2",
+      "extractor_version": 5,
+      "excerpt_sha256": "e3b7d280a2f7c9d1ca0ca4db0c60b07a66e93728918a383eaec6a2100ae5675b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 73 Orders in relation to financial products and trust property generally / subsection (1)"
+    },
+    {
+      "id": "asic_73_operator",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified operator rights are unaffected by an order under subsection 1 or 1A.",
+      "boolean_inputs": [
+        "operatorRight",
+        "closeOutOrReregister"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "operatorRight"
+          },
+          {
+            "var": "closeOutOrReregister"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "73",
+      "provision_key": "v3:d70717463539de15995a2f45993a81e25d0081c71f5a7e1d9defe7b4109768f2",
+      "extractor_version": 5,
+      "excerpt_sha256": "e3b7d280a2f7c9d1ca0ca4db0c60b07a66e93728918a383eaec6a2100ae5675b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 73 Orders in relation to financial products and trust property generally / subsection (2)"
+    },
+    {
+      "id": "asic_73_strict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified subsection 75(5) offence is strict liability.",
+      "boolean_inputs": [
+        "offence75_5",
+        "relatedTo1Or1A"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence75_5"
+          },
+          {
+            "var": "relatedTo1Or1A"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "73",
+      "provision_key": "v3:d70717463539de15995a2f45993a81e25d0081c71f5a7e1d9defe7b4109768f2",
+      "extractor_version": 5,
+      "excerpt_sha256": "e3b7d280a2f7c9d1ca0ca4db0c60b07a66e93728918a383eaec6a2100ae5675b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 73 Orders in relation to financial products and trust property generally / subsection (3)"
+    },
+    {
+      "id": "asic_75_vary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may vary or revoke an order in force under the Division.",
+      "boolean_inputs": [
+        "orderInForce",
+        "varyOrRevoke"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderInForce"
+          },
+          {
+            "var": "varyOrRevoke"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "75",
+      "provision_key": "v3:127353905570b41def966c487ad6c2e9109c5341277dc970d1bf7b784aba676b",
+      "extractor_version": 5,
+      "excerpt_sha256": "c16b4b1a3485c8b4db91ff78fbe78ce228854dbf4b9444e27b2b6b242fc69259",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 75 Orders under this Division / subsection (1)"
+    },
+    {
+      "id": "asic_75_gazette",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order under the Division must be made by Gazette notice.",
+      "boolean_inputs": [
+        "orderUnderDivision",
+        "publishedNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnderDivision"
+          },
+          {
+            "var": "publishedNotice"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "75",
+      "provision_key": "v3:127353905570b41def966c487ad6c2e9109c5341277dc970d1bf7b784aba676b",
+      "extractor_version": 5,
+      "excerpt_sha256": "c16b4b1a3485c8b4db91ff78fbe78ce228854dbf4b9444e27b2b6b242fc69259",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 75 Orders under this Division / subsection (2)"
+    },
+    {
+      "id": "asic_75_directed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For an original order ASIC must cause the directed person to receive it and each variation or revocation.",
+      "boolean_inputs": [
+        "originalOrder",
+        "directed",
+        "copyOriginal",
+        "copyEachChange"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalOrder"
+          },
+          {
+            "var": "directed"
+          },
+          {
+            "var": "copyOriginal"
+          },
+          {
+            "var": "copyEachChange"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "75",
+      "provision_key": "v3:127353905570b41def966c487ad6c2e9109c5341277dc970d1bf7b784aba676b",
+      "extractor_version": 5,
+      "excerpt_sha256": "c16b4b1a3485c8b4db91ff78fbe78ce228854dbf4b9444e27b2b6b242fc69259",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 75 Orders under this Division / subsection (3)"
+    },
+    {
+      "id": "asic_75_products",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For financial product orders, copies of the order and changes must be given to the specified recipient.",
+      "boolean_inputs": [
+        "productOrder",
+        "copyOriginal",
+        "copyEachChange",
+        "eligibleRecipient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "productOrder"
+          },
+          {
+            "var": "copyOriginal"
+          },
+          {
+            "var": "copyEachChange"
+          },
+          {
+            "var": "eligibleRecipient"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "75",
+      "provision_key": "v3:127353905570b41def966c487ad6c2e9109c5341277dc970d1bf7b784aba676b",
+      "extractor_version": 5,
+      "excerpt_sha256": "c16b4b1a3485c8b4db91ff78fbe78ce228854dbf4b9444e27b2b6b242fc69259",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 75 Orders under this Division / subsection (4)"
+    },
+    {
+      "id": "asic_75_comply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person must comply with an order in force; this screen identifies non-compliance.",
+      "boolean_inputs": [
+        "orderInForce",
+        "complied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderInForce"
+          },
+          {
+            "not": {
+              "var": "complied"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "75",
+      "provision_key": "v3:127353905570b41def966c487ad6c2e9109c5341277dc970d1bf7b784aba676b",
+      "extractor_version": 5,
+      "excerpt_sha256": "c16b4b1a3485c8b4db91ff78fbe78ce228854dbf4b9444e27b2b6b242fc69259",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 75 Orders under this Division / subsection (5)"
+    },
+    {
+      "id": "asic_75_units",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The stated subsection 5 penalty is 60 penalty units.",
+      "unit": "penalty_units",
+      "value": 60,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "75",
+      "provision_key": "v3:127353905570b41def966c487ad6c2e9109c5341277dc970d1bf7b784aba676b",
+      "extractor_version": 5,
+      "excerpt_sha256": "c16b4b1a3485c8b4db91ff78fbe78ce228854dbf4b9444e27b2b6b242fc69259",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 8 — ASIC’s powers where non ‑ compliance with Part / section 75 Orders under this Division / subsection (5)"
     }
   ]
 }

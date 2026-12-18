@@ -1,0 +1,188 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "75",
+  "provision_key": "v3:127353905570b41def966c487ad6c2e9109c5341277dc970d1bf7b784aba676b",
+  "provision_sha256": "c16b4b1a3485c8b4db91ff78fbe78ce228854dbf4b9444e27b2b6b242fc69259",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "75": {
+      "start": 0,
+      "end": 948,
+      "sha256": "c16b4b1a3485c8b4db91ff78fbe78ce228854dbf4b9444e27b2b6b242fc69259"
+    },
+    "75(1)": {
+      "start": 30,
+      "end": 115,
+      "sha256": "d1edbf464603bfc046e4fa53a75174b5bc0c835a7d91cb2428864d18f10819bd"
+    },
+    "75(2)": {
+      "start": 116,
+      "end": 198,
+      "sha256": "55930af3b386e55cf129bfd901f21477b327c462fd29ad8fac1ebefb954dc2cc"
+    },
+    "75(3)": {
+      "start": 199,
+      "end": 425,
+      "sha256": "a2630b632f85a6ee4e3764d2477026ab2690e493c1d3e239c9275207277f0929"
+    },
+    "75(4)": {
+      "start": 426,
+      "end": 852,
+      "sha256": "ac8e6fa393e975859f96e22f1277c7e2c4cb795939f3734e00f4b63145ff0cf9"
+    },
+    "75(5)": {
+      "start": 853,
+      "end": 948,
+      "sha256": "1fee478f9095fda82e0f32b57780bf0258e16e877c02648fb03f598b7e3d55d1"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_75_vary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "orderInForce",
+        "varyOrRevoke"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderInForce"
+          },
+          {
+            "var": "varyOrRevoke"
+          }
+        ]
+      },
+      "review_note": "ASIC may vary or revoke an order in force under the Division.",
+      "passage_ids": [
+        "75(1)"
+      ]
+    },
+    {
+      "id": "asic_75_gazette",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "orderUnderDivision",
+        "publishedNotice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderUnderDivision"
+          },
+          {
+            "var": "publishedNotice"
+          }
+        ]
+      },
+      "review_note": "An order under the Division must be made by Gazette notice.",
+      "passage_ids": [
+        "75(2)"
+      ]
+    },
+    {
+      "id": "asic_75_directed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "originalOrder",
+        "directed",
+        "copyOriginal",
+        "copyEachChange"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "originalOrder"
+          },
+          {
+            "var": "directed"
+          },
+          {
+            "var": "copyOriginal"
+          },
+          {
+            "var": "copyEachChange"
+          }
+        ]
+      },
+      "review_note": "For an original order ASIC must cause the directed person to receive it and each variation or revocation.",
+      "passage_ids": [
+        "75(3)"
+      ]
+    },
+    {
+      "id": "asic_75_products",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "productOrder",
+        "copyOriginal",
+        "copyEachChange",
+        "eligibleRecipient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "productOrder"
+          },
+          {
+            "var": "copyOriginal"
+          },
+          {
+            "var": "copyEachChange"
+          },
+          {
+            "var": "eligibleRecipient"
+          }
+        ]
+      },
+      "review_note": "For financial product orders, copies of the order and changes must be given to the specified recipient.",
+      "passage_ids": [
+        "75(4)"
+      ]
+    },
+    {
+      "id": "asic_75_comply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "orderInForce",
+        "complied"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "orderInForce"
+          },
+          {
+            "not": {
+              "var": "complied"
+            }
+          }
+        ]
+      },
+      "review_note": "A person must comply with an order in force; this screen identifies non-compliance.",
+      "passage_ids": [
+        "75(5)"
+      ]
+    },
+    {
+      "id": "asic_75_units",
+      "kind": "reviewed_natural_constant",
+      "subsection": "5",
+      "value": 60,
+      "unit": "penalty_units",
+      "review_note": "The stated subsection 5 penalty is 60 penalty units.",
+      "passage_ids": [
+        "75(5)"
+      ]
+    }
+  ]
+}

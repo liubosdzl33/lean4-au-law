@@ -35059,6 +35059,217 @@
       },
       "expect": "disjoint",
       "interpretation": "ASIC certifies the failure to the Court in writing."
+    },
+    {
+      "id": "asic-71-failure",
+      "variables": [
+        "listed",
+        "opinion",
+        "purpose",
+        "failure"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_71_scope",
+          "inputs": {
+            "listedInformation": {
+              "var": "listed"
+            },
+            "asicOpinion": {
+              "var": "opinion"
+            },
+            "purposePartPower": {
+              "var": "purpose"
+            },
+            "cannotFindDueToFailure": {
+              "var": "failure"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "failure"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The information must be unavailable because of non-compliance."
+    },
+    {
+      "id": "asic-72-notice",
+      "variables": [
+        "force",
+        "holder",
+        "entitlement",
+        "written"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_72_notice",
+          "inputs": {
+            "orderInForce": {
+              "var": "force"
+            },
+            "holder": {
+              "var": "holder"
+            },
+            "knowsVotingEntitlement": {
+              "var": "entitlement"
+            },
+            "writtenNotice": {
+              "var": "written"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "entitlement"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The notice order concerns a known voting entitlement."
+    },
+    {
+      "id": "asic-73-trust",
+      "variables": [
+        "scope",
+        "order"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_73_trust",
+          "inputs": {
+            "trustInformationApplies": {
+              "var": "scope"
+            },
+            "listedOrder": {
+              "var": "order"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "scope"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The trust-property route requires paragraph 71(c)."
+    },
+    {
+      "id": "asic-73-operator",
+      "variables": [
+        "operator",
+        "right"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_73_operator",
+          "inputs": {
+            "operatorRight": {
+              "var": "operator"
+            },
+            "closeOutOrReregister": {
+              "var": "right"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "operator"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The preservation concerns rights of the specified operators."
+    },
+    {
+      "id": "asic-75-gazette",
+      "variables": [
+        "order",
+        "published"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_75_gazette",
+          "inputs": {
+            "orderUnderDivision": {
+              "var": "order"
+            },
+            "publishedNotice": {
+              "var": "published"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "published"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An order under the Division must be made by Gazette notice."
+    },
+    {
+      "id": "asic-75-directed-copies",
+      "variables": [
+        "original",
+        "directed",
+        "copy",
+        "changes"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_75_directed",
+          "inputs": {
+            "originalOrder": {
+              "var": "original"
+            },
+            "directed": {
+              "var": "directed"
+            },
+            "copyOriginal": {
+              "var": "copy"
+            },
+            "copyEachChange": {
+              "var": "changes"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "changes"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The directed person receives each variation or revocation as well as the original."
+    },
+    {
+      "id": "asic-75-compliance",
+      "variables": [
+        "force",
+        "complied"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_75_comply",
+          "inputs": {
+            "orderInForce": {
+              "var": "force"
+            },
+            "complied": {
+              "var": "complied"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "complied"
+      },
+      "expect": "disjoint",
+      "interpretation": "The non-compliance screen requires failure to comply with an order in force."
     }
   ]
 }

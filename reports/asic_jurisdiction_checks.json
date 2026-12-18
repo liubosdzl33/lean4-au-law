@@ -1,0 +1,93 @@
+{
+  "model_sha256": "2c8a826c5266c031f30f35bd561ef94cae6a9840ad153b6979371294f6423d77",
+  "spec_sha256": {
+    "12HA": "1b9ddad1f6e1cdd246888642deb7ad6e15e3ad0d8848b04fa11a6361195f1ba1",
+    "12HB": "9d74a83003582e36fe7453c273f7b0135ddf430d942cd2332ad190de032c4b73",
+    "12HC": "920c67617f37be56e2e938d4ac2d7f0da9e04ebe2df191b1242212a714271aab",
+    "12HD": "06478819fbd20a0738da0c970effe88b3ee118382b0577e969013a841baad19a"
+  },
+  "draft_sha256": "221b3c151eca5ea20b1a5e7d3c8cf76aa0eefda6f5bffed95826fbcdf7ca3840",
+  "checks": [
+    {
+      "scenario": "document",
+      "assignments": 32
+    },
+    {
+      "scenario": "consent",
+      "assignments": 32
+    },
+    {
+      "scenario": "trigger",
+      "assignments": 18
+    },
+    {
+      "scenario": "power",
+      "assignments": 4
+    },
+    {
+      "scenario": "fee",
+      "assignments": 4
+    },
+    {
+      "scenario": "order",
+      "assignments": 4
+    },
+    {
+      "scenario": "refusal",
+      "assignments": 24
+    },
+    {
+      "scenario": "order-for-part",
+      "assignments": 24
+    },
+    {
+      "scenario": "validity",
+      "assignments": 6
+    },
+    {
+      "scenario": "operation",
+      "assignments": 4
+    },
+    {
+      "scenario": "writ",
+      "assignments": 4
+    },
+    {
+      "scenario": "jurisdiction",
+      "assignments": 3
+    },
+    {
+      "scenario": "empty-relief",
+      "assignments": 3
+    },
+    {
+      "scenario": "minister-intervention",
+      "assignments": 8
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "12HA",
+      "note": "The draft captures the Part 3 relationship. The investigation must concern this Division."
+    },
+    {
+      "provision": "12HB",
+      "note": "The draft incorrectly makes court enforcement discretionary. It omits the triggering proceedings, document classes and other refusal reasons."
+    },
+    {
+      "provision": "12HC",
+      "note": "The draft omits Part 3 investigation offences and the written authorisation and consent requirements."
+    },
+    {
+      "provision": "12HD",
+      "note": "The draft omits the operation-declaration exclusion's limited scope and the cross-proceeding definition."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2305,
+    "generated_tokens": 675,
+    "load_duration_ns": 524683868,
+    "total_duration_ns": 7763209049
+  },
+  "limits": "Court findings, relevance, discretion and authorised consents are supplied."
+}

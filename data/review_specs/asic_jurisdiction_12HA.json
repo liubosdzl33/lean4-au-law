@@ -1,0 +1,67 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12HA",
+  "provision_key": "v3:5fd6a293e263b28a3a6a46f1908cbb9bc8925293bc15623165287333b4ed2fe6",
+  "provision_sha256": "a07d467c092e9f69e6fd78c23ddffb90f976162699c751dd6eb68ffd954b4d74",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12HA": {
+      "start": 0,
+      "end": 476,
+      "sha256": "a07d467c092e9f69e6fd78c23ddffb90f976162699c751dd6eb68ffd954b4d74"
+    },
+    "12HA(1)": {
+      "start": 48,
+      "end": 321,
+      "sha256": "14eb0ef8b2c4c2d97111dac21ec58b2317393988fd70f3c0080890bd67c47e2d"
+    },
+    "12HA(2)": {
+      "start": 322,
+      "end": 476,
+      "sha256": "0822b2ad03b36f2bb08ae6593245e0af235093c4b9c57caaa39268e1f6c0bca4"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12ha_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "subdivisionPower",
+        "investigatingDivisionContraventionOrSuspicion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subdivisionPower"
+          },
+          {
+            "var": "investigatingDivisionContraventionOrSuspicion"
+          }
+        ]
+      },
+      "review_note": "The powers and restrictions are additional to Part 3 powers and may be used only when investigating a contravention or suspected contravention of this Division.",
+      "passage_ids": [
+        "12HA(1)"
+      ]
+    },
+    {
+      "id": "asic_12ha_deemed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "exerciseSubdivisionPower"
+      ],
+      "formula": {
+        "var": "exerciseSubdivisionPower"
+      },
+      "review_note": "For Part 3 purposes an exercise of the power is taken to be an exercise under or for Part 3.",
+      "passage_ids": [
+        "12HA(2)"
+      ]
+    }
+  ]
+}

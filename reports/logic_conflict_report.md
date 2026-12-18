@@ -5079,3 +5079,11 @@ the particular-material privilege from the general compliance duty, and
 screen the knowledge and accompanying-statement exceptions. An application
 and an extension can coincide, but only an operative extension changes the
 deadline. The checks use supplied legal findings.
+## ASIC jurisdiction and disclosure
+
+The [jurisdiction and disclosure model](../docs/ASIC_JURISDICTION_DISCLOSURE.md)
+adds sections 12HA–12HD. The [interaction checks](rule_conflict_checks.json)
+require an investigation for the Subdivision power, exclude documents
+obtained from the person, and distinguish the mandatory compliance order
+from the Court's document-specific refusal power. They also screen
+written consent and the separate Part 3 declaration route.

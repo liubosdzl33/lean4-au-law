@@ -1,0 +1,139 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12HC",
+  "provision_key": "v3:bda8014f7e3721d6609a8c68e79daf0d1cc357effa240664189aad83da2c8df6",
+  "provision_sha256": "0418411cd65bccc9f6892af764e697959f45c263ebf385d9e132524d7fcfb5b4",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12HC": {
+      "start": 0,
+      "end": 744,
+      "sha256": "0418411cd65bccc9f6892af764e697959f45c263ebf385d9e132524d7fcfb5b4"
+    },
+    "12HC(1)": {
+      "start": 58,
+      "end": 260,
+      "sha256": "a574b398aa1305f045c81b7c851384d23fe1f693c37199a3b9e92a1ac0c4d508"
+    },
+    "12HC(2)": {
+      "start": 261,
+      "end": 344,
+      "sha256": "55d9572433de15a2ea77a22ba2ee54db0a8ffe7fab2f2251d839c82b500dd84d"
+    },
+    "12HC(3)": {
+      "start": 345,
+      "end": 642,
+      "sha256": "06feda03876a7704fbc77795183e46e0e0daa95a1165b833d5dc8a7aa58714ea"
+    },
+    "12HC(4)": {
+      "start": 643,
+      "end": 744,
+      "sha256": "f03e848570939f5928076d0ef4f0f1960f490e08fbb981aebed9c15808d6fad2"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12hc_exclusive",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "divisionOffence",
+        "part3InvestigationOffence"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "divisionOffence"
+          },
+          {
+            "var": "part3InvestigationOffence"
+          }
+        ]
+      },
+      "review_note": "Prosecutions for Division offences or Part 3 offences in its application to Division investigations must be brought only in the Court.",
+      "passage_ids": [
+        "12HC(1)"
+      ]
+    },
+    {
+      "id": "asic_12hc_jurisdiction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "coveredProsecution"
+      ],
+      "formula": {
+        "var": "coveredProsecution"
+      },
+      "review_note": "Jurisdiction to hear and determine the covered prosecutions is conferred on the Court.",
+      "passage_ids": [
+        "12HC(2)"
+      ]
+    },
+    {
+      "id": "asic_12hc_consent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "proceedingUnderSection",
+        "institutedByASIC",
+        "authorisedInWriting",
+        "ministerWrittenConsent",
+        "authorisedWrittenConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceedingUnderSection"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "institutedByASIC"
+                },
+                {
+                  "var": "authorisedInWriting"
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "ministerWrittenConsent"
+                },
+                {
+                  "var": "authorisedWrittenConsent"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Other proceedings require written consent from the Minister or a person authorised in writing by the Minister.",
+      "passage_ids": [
+        "12HC(3)"
+      ]
+    },
+    {
+      "id": "asic_12hc_dpp",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "dppActOperation"
+      ],
+      "formula": {
+        "var": "dppActOperation"
+      },
+      "review_note": "Subsection (3) does not affect the operation of the Director of Public Prosecutions Act 1983.",
+      "passage_ids": [
+        "12HC(4)"
+      ]
+    }
+  ]
+}

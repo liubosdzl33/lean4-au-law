@@ -1,0 +1,199 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12HD",
+  "provision_key": "v3:545b53a7aad1e526ee6bf31b3eff99950bbbe0c571c7e2091c47e8153f82278d",
+  "provision_sha256": "f5965cc595d872a968b6419f90259d555327b484d3cffe05c819d366d852277b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12HD": {
+      "start": 0,
+      "end": 1259,
+      "sha256": "f5965cc595d872a968b6419f90259d555327b484d3cffe05c819d366d852277b"
+    },
+    "12HD(1)": {
+      "start": 59,
+      "end": 885,
+      "sha256": "6e8fb5f3b185b895753367e410aa8e967396db38dc34dcaee67d1506bb491c99"
+    },
+    "12HD(2)": {
+      "start": 886,
+      "end": 1196,
+      "sha256": "679de919b84a9a9c8dd1dae4ddb0032ecfd9d065b347101f498881dacea1dad6"
+    },
+    "12HD(3)": {
+      "start": 1197,
+      "end": 1259,
+      "sha256": "c803a1f4bcbcae5f1a319ba70d1f4c65365b81dc7362303bf2a7584ff69e9c81"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12hd_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "divisionMatter",
+        "part3InvestigationMatter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "divisionMatter"
+          },
+          {
+            "var": "part3InvestigationMatter"
+          }
+        ]
+      },
+      "review_note": "The proceeding must concern a matter under the Division or Part 3 as applied to a Division investigation.",
+      "passage_ids": [
+        "12HD(1)"
+      ]
+    },
+    {
+      "id": "asic_12hd_operation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "divisionOtherThanE",
+        "part3AsApplying"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "divisionOtherThanE"
+          },
+          {
+            "var": "part3AsApplying"
+          }
+        ]
+      },
+      "review_note": "An operation or effect declaration excludes Subdivision E of the Division and includes Part 3 as so applying.",
+      "passage_ids": [
+        "12HD(1)"
+      ]
+    },
+    {
+      "id": "asic_12hd_validity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "actUnderDivision",
+        "actUnderPart3AsApplying"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "actUnderDivision"
+          },
+          {
+            "var": "actUnderPart3AsApplying"
+          }
+        ]
+      },
+      "review_note": "A validity declaration may concern an act or thing done, proposed or purported under the Division or Part 3 as so applying.",
+      "passage_ids": [
+        "12HD(1)"
+      ]
+    },
+    {
+      "id": "asic_12hd_relief",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "operationDeclaration",
+        "validityDeclaration",
+        "prerogativeOrder"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "operationDeclaration"
+          },
+          {
+            "var": "validityDeclaration"
+          },
+          {
+            "var": "prerogativeOrder"
+          }
+        ]
+      },
+      "review_note": "The Court has jurisdiction for the specified declarations or an order in the nature of prohibition, certiorari or mandamus, or both.",
+      "passage_ids": [
+        "12HD(1)"
+      ]
+    },
+    {
+      "id": "asic_12hd_institute",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "minister",
+        "proceedingUnderSection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "minister"
+          },
+          {
+            "var": "proceedingUnderSection"
+          }
+        ]
+      },
+      "review_note": "The Minister may institute a proceeding in the Court under this section.",
+      "passage_ids": [
+        "12HD(2)"
+      ]
+    },
+    {
+      "id": "asic_12hd_intervene",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "minister",
+        "courtUnderSection",
+        "otherCourtSeekingSpecifiedRelief"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "minister"
+          },
+          {
+            "or": [
+              {
+                "var": "courtUnderSection"
+              },
+              {
+                "var": "otherCourtSeekingSpecifiedRelief"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The Minister may intervene in a Court proceeding under this section or another court proceeding seeking the specified relief.",
+      "passage_ids": [
+        "12HD(2)"
+      ]
+    },
+    {
+      "id": "asic_12hd_cross",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "crossProceeding"
+      ],
+      "formula": {
+        "var": "crossProceeding"
+      },
+      "review_note": "Proceeding includes a cross-proceeding.",
+      "passage_ids": [
+        "12HD(3)"
+      ]
+    }
+  ]
+}

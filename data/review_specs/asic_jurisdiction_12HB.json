@@ -1,0 +1,233 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12HB",
+  "provision_key": "v3:845a7e43a09e82735e8b4efe746569b348ebd1784eae4b7d569546cdcefe64c1",
+  "provision_sha256": "9dde3cebea76129c08f1b90237477ded1d9a5268b00c4cb7655f29cf0a4ec283",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12HB": {
+      "start": 0,
+      "end": 1683,
+      "sha256": "9dde3cebea76129c08f1b90237477ded1d9a5268b00c4cb7655f29cf0a4ec283"
+    },
+    "12HB(1)": {
+      "start": 37,
+      "end": 906,
+      "sha256": "a2efc1b55b99c25e97285c8379460d5e8f3021bdc5f1819f713f5d420c332345"
+    },
+    "12HB(2)": {
+      "start": 907,
+      "end": 1124,
+      "sha256": "734cb95c28a98fadbe9523e60b0757bfc494a484ed63420839801b49a6e6a4e3"
+    },
+    "12HB(3)": {
+      "start": 1125,
+      "end": 1431,
+      "sha256": "a83afa417fdc4d9637345df2caa38d75aff8ac3dfaf45be980078ee5954799eb"
+    },
+    "12HB(4)": {
+      "start": 1432,
+      "end": 1582,
+      "sha256": "2d32a7530df8647d324afb40f62b149c742c7ed069f22109aad016a76ee2704c"
+    },
+    "12HB(5)": {
+      "start": 1583,
+      "end": 1683,
+      "sha256": "6114ff1416b4fccf0d5b962f92e2f3479fd77c344caa36a052c162f30451172f"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12hb_trigger",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "proceeding12GD",
+        "listedApplication",
+        "againstPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "proceeding12GD"
+              },
+              {
+                "var": "listedApplication"
+              }
+            ]
+          },
+          {
+            "var": "againstPerson"
+          }
+        ]
+      },
+      "review_note": "The duty arises for a 12GD proceeding or an application for an order under the listed sections against the person.",
+      "passage_ids": [
+        "12HB(1)"
+      ]
+    },
+    {
+      "id": "asic_12hb_document",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "givenOrObtainedConnected",
+        "otherPossessedAttentionConnected",
+        "tendsEstablishCase",
+        "obtainedFromPerson",
+        "preparedByOfficerOrAdviser"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "givenOrObtainedConnected"
+              },
+              {
+                "var": "otherPossessedAttentionConnected"
+              }
+            ]
+          },
+          {
+            "var": "tendsEstablishCase"
+          },
+          {
+            "not": {
+              "var": "obtainedFromPerson"
+            }
+          },
+          {
+            "not": {
+              "var": "preparedByOfficerOrAdviser"
+            }
+          }
+        ]
+      },
+      "review_note": "Both document classes must tend to establish the person’s case. Documents obtained from the person or prepared by an ASIC officer or professional adviser are excluded.",
+      "passage_ids": [
+        "12HB(1)"
+      ]
+    },
+    {
+      "id": "asic_12hb_disclose",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "trigger",
+        "request",
+        "feeSatisfied",
+        "qualifyingDocument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trigger"
+          },
+          {
+            "var": "request"
+          },
+          {
+            "var": "feeSatisfied"
+          },
+          {
+            "var": "qualifyingDocument"
+          }
+        ]
+      },
+      "review_note": "ASIC must provide copies of qualifying documents on request and payment of any prescribed fee.",
+      "passage_ids": [
+        "12HB(1)"
+      ]
+    },
+    {
+      "id": "asic_12hb_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "nonCompliance",
+        "requesterApplication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonCompliance"
+          },
+          {
+            "var": "requesterApplication"
+          }
+        ]
+      },
+      "review_note": "Subject to subsection (3), the Court must direct compliance on application by the requester if ASIC has not complied.",
+      "passage_ids": [
+        "12HB(2)"
+      ]
+    },
+    {
+      "id": "asic_12hb_refuse",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "documentOrPart",
+        "courtConsidersInappropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "documentOrPart"
+          },
+          {
+            "var": "courtConsidersInappropriate"
+          }
+        ]
+      },
+      "review_note": "The Court may refuse for prejudice to any person or any other reason it considers disclosure inappropriate.",
+      "passage_ids": [
+        "12HB(3)"
+      ]
+    },
+    {
+      "id": "asic_12hb_inspect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "beforeDecision",
+        "applicationUnder2"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeDecision"
+          },
+          {
+            "var": "applicationUnder2"
+          }
+        ]
+      },
+      "review_note": "Before deciding the subsection (2) application the Court may require documents for inspection.",
+      "passage_ids": [
+        "12HB(4)"
+      ]
+    },
+    {
+      "id": "asic_12hb_conditions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "orderUnderSection"
+      ],
+      "formula": {
+        "var": "orderUnderSection"
+      },
+      "review_note": "An order under the section may be made subject to specified conditions.",
+      "passage_ids": [
+        "12HB(5)"
+      ]
+    }
+  ]
+}

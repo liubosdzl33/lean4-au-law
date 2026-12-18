@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "65ae8a667ac5d1d34b2c17cf412a05c8f03e63f3eabccdfc87a65d3d67342380",
+  "scenarios_sha256": "40a41430316fd17060217a37c8775190bae781a8e0bbcf8f3c882cfaf3376c6f",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -19137,6 +19137,119 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "12GYA",
           "sha256": "796b72e80cd6d7487fdd8048a67ddb0c44b3d2235bafebe73291c45406104cf1"
+        }
+      ]
+    },
+    {
+      "id": "asic-12ha-investigation",
+      "interpretation": "Subdivision powers require a Division investigation or suspicion.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12ha_power",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12HA",
+          "sha256": "3dd0c86471a74584f1b417fd902d8c4e5223f937097546c12ab5697de7b9544b"
+        }
+      ]
+    },
+    {
+      "id": "asic-12hb-exclusion",
+      "interpretation": "A document obtained from the person is excluded.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 3,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12hb_document",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12HB",
+          "sha256": "cdba28169e741ff5a7159ebc5378f84f6b1bbc248d4dd4ddc1b47885ade5ed78"
+        }
+      ]
+    },
+    {
+      "id": "asic-12hb-refusal",
+      "interpretation": "The mandatory order route is subject to the document-specific refusal power.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 4,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "noncompliance": true,
+          "application": true,
+          "doc": true,
+          "inappropriate": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12hb_order",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12HB",
+          "sha256": "34d0403470a9d376b893556830f34dc3199f8659c7027f8504315f2fae59c8bf"
+        },
+        {
+          "id": "asic_12hb_refuse",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12HB",
+          "sha256": "42a78d6b416765a8ea77efd2c724505b258d92f3a5f7bcfffbf64fb3fde20b6c"
+        }
+      ]
+    },
+    {
+      "id": "asic-12hc-consent",
+      "interpretation": "Written ministerial consent removes the missing-consent condition.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12hc_consent",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12HC",
+          "sha256": "ad2ab8ae0c41ecddeaebfef2d362fb9e90f5f269d8a43d98b5cee5150a78309c"
+        }
+      ]
+    },
+    {
+      "id": "asic-12hd-operation",
+      "interpretation": "An applicable Part 3 provision can support an operation declaration independently of the Division route.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "division": false,
+          "part3": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12hd_operation",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12HD",
+          "sha256": "13d57ae6d1eb2bcaf6cc56c3ef3d099d8c58178f2f8370a4e4f5b436b4a9268e"
         }
       ]
     }

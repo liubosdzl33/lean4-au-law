@@ -31996,6 +31996,171 @@
       },
       "expect": "overlap",
       "interpretation": "A timely application and written extension may coincide, but application alone does not extend time."
+    },
+    {
+      "id": "asic-12ha-investigation",
+      "variables": [
+        "power",
+        "investigating"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12ha_power",
+          "inputs": {
+            "subdivisionPower": {
+              "var": "power"
+            },
+            "investigatingDivisionContraventionOrSuspicion": {
+              "var": "investigating"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "investigating"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Subdivision powers require a Division investigation or suspicion."
+    },
+    {
+      "id": "asic-12hb-exclusion",
+      "variables": [
+        "given",
+        "other",
+        "tends",
+        "own",
+        "prepared"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12hb_document",
+          "inputs": {
+            "givenOrObtainedConnected": {
+              "var": "given"
+            },
+            "otherPossessedAttentionConnected": {
+              "var": "other"
+            },
+            "tendsEstablishCase": {
+              "var": "tends"
+            },
+            "obtainedFromPerson": {
+              "var": "own"
+            },
+            "preparedByOfficerOrAdviser": {
+              "var": "prepared"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "own"
+      },
+      "expect": "disjoint",
+      "interpretation": "A document obtained from the person is excluded."
+    },
+    {
+      "id": "asic-12hb-refusal",
+      "variables": [
+        "noncompliance",
+        "application",
+        "doc",
+        "inappropriate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12hb_order",
+          "inputs": {
+            "nonCompliance": {
+              "var": "noncompliance"
+            },
+            "requesterApplication": {
+              "var": "application"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12hb_refuse",
+          "inputs": {
+            "documentOrPart": {
+              "var": "doc"
+            },
+            "courtConsidersInappropriate": {
+              "var": "inappropriate"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The mandatory order route is subject to the document-specific refusal power."
+    },
+    {
+      "id": "asic-12hc-consent",
+      "variables": [
+        "under",
+        "asic",
+        "authorised",
+        "minister",
+        "delegate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12hc_consent",
+          "inputs": {
+            "proceedingUnderSection": {
+              "var": "under"
+            },
+            "institutedByASIC": {
+              "var": "asic"
+            },
+            "authorisedInWriting": {
+              "var": "authorised"
+            },
+            "ministerWrittenConsent": {
+              "var": "minister"
+            },
+            "authorisedWrittenConsent": {
+              "var": "delegate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "minister"
+      },
+      "expect": "disjoint",
+      "interpretation": "Written ministerial consent removes the missing-consent condition."
+    },
+    {
+      "id": "asic-12hd-operation",
+      "variables": [
+        "division",
+        "part3"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12hd_operation",
+          "inputs": {
+            "divisionOtherThanE": {
+              "var": "division"
+            },
+            "part3AsApplying": {
+              "var": "part3"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "division"
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "An applicable Part 3 provision can support an operation declaration independently of the Division route."
     }
   ]
 }

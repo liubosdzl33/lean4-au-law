@@ -167938,6 +167938,558 @@
       "excerpt_sha256": "58241d1cc62582339ceef5ef83cf1e7e4135bb0a11fdfcb61933a0e0f093871f",
       "reviewed_on": "2026-12-18",
       "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision GC — Substantiation notices / section 12GYC False or misleading information etc. / subsection (2)"
+    },
+    {
+      "id": "asic_12ha_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The powers and restrictions are additional to Part 3 powers and may be used only when investigating a contravention or suspected contravention of this Division.",
+      "boolean_inputs": [
+        "subdivisionPower",
+        "investigatingDivisionContraventionOrSuspicion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subdivisionPower"
+          },
+          {
+            "var": "investigatingDivisionContraventionOrSuspicion"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12HA",
+      "provision_key": "v3:5fd6a293e263b28a3a6a46f1908cbb9bc8925293bc15623165287333b4ed2fe6",
+      "extractor_version": 5,
+      "excerpt_sha256": "a07d467c092e9f69e6fd78c23ddffb90f976162699c751dd6eb68ffd954b4d74",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision H — Miscellaneous / section 12HA Relationship of this Subdivision to Part 3 / subsection (1)"
+    },
+    {
+      "id": "asic_12ha_deemed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For Part 3 purposes an exercise of the power is taken to be an exercise under or for Part 3.",
+      "boolean_inputs": [
+        "exerciseSubdivisionPower"
+      ],
+      "formula": {
+        "var": "exerciseSubdivisionPower"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12HA",
+      "provision_key": "v3:5fd6a293e263b28a3a6a46f1908cbb9bc8925293bc15623165287333b4ed2fe6",
+      "extractor_version": 5,
+      "excerpt_sha256": "a07d467c092e9f69e6fd78c23ddffb90f976162699c751dd6eb68ffd954b4d74",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision H — Miscellaneous / section 12HA Relationship of this Subdivision to Part 3 / subsection (2)"
+    },
+    {
+      "id": "asic_12hb_trigger",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The duty arises for a 12GD proceeding or an application for an order under the listed sections against the person.",
+      "boolean_inputs": [
+        "proceeding12GD",
+        "listedApplication",
+        "againstPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "proceeding12GD"
+              },
+              {
+                "var": "listedApplication"
+              }
+            ]
+          },
+          {
+            "var": "againstPerson"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12HB",
+      "provision_key": "v3:845a7e43a09e82735e8b4efe746569b348ebd1784eae4b7d569546cdcefe64c1",
+      "extractor_version": 5,
+      "excerpt_sha256": "9dde3cebea76129c08f1b90237477ded1d9a5268b00c4cb7655f29cf0a4ec283",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision H — Miscellaneous / section 12HB Disclosure of documents by ASIC / subsection (1)"
+    },
+    {
+      "id": "asic_12hb_document",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Both document classes must tend to establish the person’s case. Documents obtained from the person or prepared by an ASIC officer or professional adviser are excluded.",
+      "boolean_inputs": [
+        "givenOrObtainedConnected",
+        "otherPossessedAttentionConnected",
+        "tendsEstablishCase",
+        "obtainedFromPerson",
+        "preparedByOfficerOrAdviser"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "givenOrObtainedConnected"
+              },
+              {
+                "var": "otherPossessedAttentionConnected"
+              }
+            ]
+          },
+          {
+            "var": "tendsEstablishCase"
+          },
+          {
+            "not": {
+              "var": "obtainedFromPerson"
+            }
+          },
+          {
+            "not": {
+              "var": "preparedByOfficerOrAdviser"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12HB",
+      "provision_key": "v3:845a7e43a09e82735e8b4efe746569b348ebd1784eae4b7d569546cdcefe64c1",
+      "extractor_version": 5,
+      "excerpt_sha256": "9dde3cebea76129c08f1b90237477ded1d9a5268b00c4cb7655f29cf0a4ec283",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision H — Miscellaneous / section 12HB Disclosure of documents by ASIC / subsection (1)"
+    },
+    {
+      "id": "asic_12hb_disclose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must provide copies of qualifying documents on request and payment of any prescribed fee.",
+      "boolean_inputs": [
+        "trigger",
+        "request",
+        "feeSatisfied",
+        "qualifyingDocument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trigger"
+          },
+          {
+            "var": "request"
+          },
+          {
+            "var": "feeSatisfied"
+          },
+          {
+            "var": "qualifyingDocument"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12HB",
+      "provision_key": "v3:845a7e43a09e82735e8b4efe746569b348ebd1784eae4b7d569546cdcefe64c1",
+      "extractor_version": 5,
+      "excerpt_sha256": "9dde3cebea76129c08f1b90237477ded1d9a5268b00c4cb7655f29cf0a4ec283",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision H — Miscellaneous / section 12HB Disclosure of documents by ASIC / subsection (1)"
+    },
+    {
+      "id": "asic_12hb_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to subsection (3), the Court must direct compliance on application by the requester if ASIC has not complied.",
+      "boolean_inputs": [
+        "nonCompliance",
+        "requesterApplication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonCompliance"
+          },
+          {
+            "var": "requesterApplication"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12HB",
+      "provision_key": "v3:845a7e43a09e82735e8b4efe746569b348ebd1784eae4b7d569546cdcefe64c1",
+      "extractor_version": 5,
+      "excerpt_sha256": "9dde3cebea76129c08f1b90237477ded1d9a5268b00c4cb7655f29cf0a4ec283",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision H — Miscellaneous / section 12HB Disclosure of documents by ASIC / subsection (2)"
+    },
+    {
+      "id": "asic_12hb_refuse",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court may refuse for prejudice to any person or any other reason it considers disclosure inappropriate.",
+      "boolean_inputs": [
+        "documentOrPart",
+        "courtConsidersInappropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "documentOrPart"
+          },
+          {
+            "var": "courtConsidersInappropriate"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12HB",
+      "provision_key": "v3:845a7e43a09e82735e8b4efe746569b348ebd1784eae4b7d569546cdcefe64c1",
+      "extractor_version": 5,
+      "excerpt_sha256": "9dde3cebea76129c08f1b90237477ded1d9a5268b00c4cb7655f29cf0a4ec283",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision H — Miscellaneous / section 12HB Disclosure of documents by ASIC / subsection (3)"
+    },
+    {
+      "id": "asic_12hb_inspect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Before deciding the subsection (2) application the Court may require documents for inspection.",
+      "boolean_inputs": [
+        "beforeDecision",
+        "applicationUnder2"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeDecision"
+          },
+          {
+            "var": "applicationUnder2"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12HB",
+      "provision_key": "v3:845a7e43a09e82735e8b4efe746569b348ebd1784eae4b7d569546cdcefe64c1",
+      "extractor_version": 5,
+      "excerpt_sha256": "9dde3cebea76129c08f1b90237477ded1d9a5268b00c4cb7655f29cf0a4ec283",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision H — Miscellaneous / section 12HB Disclosure of documents by ASIC / subsection (4)"
+    },
+    {
+      "id": "asic_12hb_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order under the section may be made subject to specified conditions.",
+      "boolean_inputs": [
+        "orderUnderSection"
+      ],
+      "formula": {
+        "var": "orderUnderSection"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12HB",
+      "provision_key": "v3:845a7e43a09e82735e8b4efe746569b348ebd1784eae4b7d569546cdcefe64c1",
+      "extractor_version": 5,
+      "excerpt_sha256": "9dde3cebea76129c08f1b90237477ded1d9a5268b00c4cb7655f29cf0a4ec283",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision H — Miscellaneous / section 12HB Disclosure of documents by ASIC / subsection (5)"
+    },
+    {
+      "id": "asic_12hc_exclusive",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Prosecutions for Division offences or Part 3 offences in its application to Division investigations must be brought only in the Court.",
+      "boolean_inputs": [
+        "divisionOffence",
+        "part3InvestigationOffence"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "divisionOffence"
+          },
+          {
+            "var": "part3InvestigationOffence"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12HC",
+      "provision_key": "v3:bda8014f7e3721d6609a8c68e79daf0d1cc357effa240664189aad83da2c8df6",
+      "extractor_version": 5,
+      "excerpt_sha256": "0418411cd65bccc9f6892af764e697959f45c263ebf385d9e132524d7fcfb5b4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision H — Miscellaneous / section 12HC Prosecutions for offences against this Division etc. / subsection (1)"
+    },
+    {
+      "id": "asic_12hc_jurisdiction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Jurisdiction to hear and determine the covered prosecutions is conferred on the Court.",
+      "boolean_inputs": [
+        "coveredProsecution"
+      ],
+      "formula": {
+        "var": "coveredProsecution"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12HC",
+      "provision_key": "v3:bda8014f7e3721d6609a8c68e79daf0d1cc357effa240664189aad83da2c8df6",
+      "extractor_version": 5,
+      "excerpt_sha256": "0418411cd65bccc9f6892af764e697959f45c263ebf385d9e132524d7fcfb5b4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision H — Miscellaneous / section 12HC Prosecutions for offences against this Division etc. / subsection (2)"
+    },
+    {
+      "id": "asic_12hc_consent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other proceedings require written consent from the Minister or a person authorised in writing by the Minister.",
+      "boolean_inputs": [
+        "proceedingUnderSection",
+        "institutedByASIC",
+        "authorisedInWriting",
+        "ministerWrittenConsent",
+        "authorisedWrittenConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceedingUnderSection"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "institutedByASIC"
+                },
+                {
+                  "var": "authorisedInWriting"
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "ministerWrittenConsent"
+                },
+                {
+                  "var": "authorisedWrittenConsent"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12HC",
+      "provision_key": "v3:bda8014f7e3721d6609a8c68e79daf0d1cc357effa240664189aad83da2c8df6",
+      "extractor_version": 5,
+      "excerpt_sha256": "0418411cd65bccc9f6892af764e697959f45c263ebf385d9e132524d7fcfb5b4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision H — Miscellaneous / section 12HC Prosecutions for offences against this Division etc. / subsection (3)"
+    },
+    {
+      "id": "asic_12hc_dpp",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) does not affect the operation of the Director of Public Prosecutions Act 1983.",
+      "boolean_inputs": [
+        "dppActOperation"
+      ],
+      "formula": {
+        "var": "dppActOperation"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12HC",
+      "provision_key": "v3:bda8014f7e3721d6609a8c68e79daf0d1cc357effa240664189aad83da2c8df6",
+      "extractor_version": 5,
+      "excerpt_sha256": "0418411cd65bccc9f6892af764e697959f45c263ebf385d9e132524d7fcfb5b4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision H — Miscellaneous / section 12HC Prosecutions for offences against this Division etc. / subsection (4)"
+    },
+    {
+      "id": "asic_12hd_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The proceeding must concern a matter under the Division or Part 3 as applied to a Division investigation.",
+      "boolean_inputs": [
+        "divisionMatter",
+        "part3InvestigationMatter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "divisionMatter"
+          },
+          {
+            "var": "part3InvestigationMatter"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12HD",
+      "provision_key": "v3:545b53a7aad1e526ee6bf31b3eff99950bbbe0c571c7e2091c47e8153f82278d",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5965cc595d872a968b6419f90259d555327b484d3cffe05c819d366d852277b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision H — Miscellaneous / section 12HD Jurisdiction of Court to make declarations and orders / subsection (1)"
+    },
+    {
+      "id": "asic_12hd_operation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An operation or effect declaration excludes Subdivision E of the Division and includes Part 3 as so applying.",
+      "boolean_inputs": [
+        "divisionOtherThanE",
+        "part3AsApplying"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "divisionOtherThanE"
+          },
+          {
+            "var": "part3AsApplying"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12HD",
+      "provision_key": "v3:545b53a7aad1e526ee6bf31b3eff99950bbbe0c571c7e2091c47e8153f82278d",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5965cc595d872a968b6419f90259d555327b484d3cffe05c819d366d852277b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision H — Miscellaneous / section 12HD Jurisdiction of Court to make declarations and orders / subsection (1)"
+    },
+    {
+      "id": "asic_12hd_validity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A validity declaration may concern an act or thing done, proposed or purported under the Division or Part 3 as so applying.",
+      "boolean_inputs": [
+        "actUnderDivision",
+        "actUnderPart3AsApplying"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "actUnderDivision"
+          },
+          {
+            "var": "actUnderPart3AsApplying"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12HD",
+      "provision_key": "v3:545b53a7aad1e526ee6bf31b3eff99950bbbe0c571c7e2091c47e8153f82278d",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5965cc595d872a968b6419f90259d555327b484d3cffe05c819d366d852277b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision H — Miscellaneous / section 12HD Jurisdiction of Court to make declarations and orders / subsection (1)"
+    },
+    {
+      "id": "asic_12hd_relief",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Court has jurisdiction for the specified declarations or an order in the nature of prohibition, certiorari or mandamus, or both.",
+      "boolean_inputs": [
+        "operationDeclaration",
+        "validityDeclaration",
+        "prerogativeOrder"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "operationDeclaration"
+          },
+          {
+            "var": "validityDeclaration"
+          },
+          {
+            "var": "prerogativeOrder"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12HD",
+      "provision_key": "v3:545b53a7aad1e526ee6bf31b3eff99950bbbe0c571c7e2091c47e8153f82278d",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5965cc595d872a968b6419f90259d555327b484d3cffe05c819d366d852277b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision H — Miscellaneous / section 12HD Jurisdiction of Court to make declarations and orders / subsection (1)"
+    },
+    {
+      "id": "asic_12hd_institute",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may institute a proceeding in the Court under this section.",
+      "boolean_inputs": [
+        "minister",
+        "proceedingUnderSection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "minister"
+          },
+          {
+            "var": "proceedingUnderSection"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12HD",
+      "provision_key": "v3:545b53a7aad1e526ee6bf31b3eff99950bbbe0c571c7e2091c47e8153f82278d",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5965cc595d872a968b6419f90259d555327b484d3cffe05c819d366d852277b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision H — Miscellaneous / section 12HD Jurisdiction of Court to make declarations and orders / subsection (2)"
+    },
+    {
+      "id": "asic_12hd_intervene",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may intervene in a Court proceeding under this section or another court proceeding seeking the specified relief.",
+      "boolean_inputs": [
+        "minister",
+        "courtUnderSection",
+        "otherCourtSeekingSpecifiedRelief"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "minister"
+          },
+          {
+            "or": [
+              {
+                "var": "courtUnderSection"
+              },
+              {
+                "var": "otherCourtSeekingSpecifiedRelief"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12HD",
+      "provision_key": "v3:545b53a7aad1e526ee6bf31b3eff99950bbbe0c571c7e2091c47e8153f82278d",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5965cc595d872a968b6419f90259d555327b484d3cffe05c819d366d852277b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision H — Miscellaneous / section 12HD Jurisdiction of Court to make declarations and orders / subsection (2)"
+    },
+    {
+      "id": "asic_12hd_cross",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Proceeding includes a cross-proceeding.",
+      "boolean_inputs": [
+        "crossProceeding"
+      ],
+      "formula": {
+        "var": "crossProceeding"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12HD",
+      "provision_key": "v3:545b53a7aad1e526ee6bf31b3eff99950bbbe0c571c7e2091c47e8153f82278d",
+      "extractor_version": 5,
+      "excerpt_sha256": "f5965cc595d872a968b6419f90259d555327b484d3cffe05c819d366d852277b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision H — Miscellaneous / section 12HD Jurisdiction of Court to make declarations and orders / subsection (3)"
     }
   ]
 }

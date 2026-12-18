@@ -1,0 +1,77 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "50",
+  "provision_key": "v3:a492242bd633d1b05849f0d6c409df8d4f41440465d4f4672c411e07e691b651",
+  "provision_sha256": "ce4e7edb11ffc85bb0609e4b83c0a4f827dadf7e670aba48219de1130ac9428d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "50": {
+      "start": 0,
+      "end": 696,
+      "sha256": "ce4e7edb11ffc85bb0609e4b83c0a4f827dadf7e670aba48219de1130ac9428d"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_50_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "resultUnderPart",
+        "publicInterest",
+        "specifiedRecovery"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "resultUnderPart"
+          },
+          {
+            "var": "publicInterest"
+          },
+          {
+            "var": "specifiedRecovery"
+          }
+        ]
+      },
+      "review_note": "ASIC must consider the proceeding in the public interest on the basis of the specified investigation or examination record.",
+      "passage_ids": [
+        "50"
+      ]
+    },
+    {
+      "id": "asic_50_consent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "scope",
+        "company",
+        "writtenConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "or": [
+              {
+                "var": "company"
+              },
+              {
+                "var": "writtenConsent"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "ASIC may cause proceedings in the person’s name without written consent for a company, or with written consent otherwise.",
+      "passage_ids": [
+        "50"
+      ]
+    }
+  ]
+}

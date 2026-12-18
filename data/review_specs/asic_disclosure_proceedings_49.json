@@ -1,0 +1,213 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "49",
+  "provision_key": "v3:f8215e7e73e81beceae28f939365e194c0f2d0bf09b9f7fb1e78e0d9c6f459f6",
+  "provision_sha256": "123f7d6a162cd7b5ecc83a7b9214dabccb9535770e3085984d0fee48ff49aca6",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "49": {
+      "start": 0,
+      "end": 1656,
+      "sha256": "123f7d6a162cd7b5ecc83a7b9214dabccb9535770e3085984d0fee48ff49aca6"
+    },
+    "49(1)": {
+      "start": 42,
+      "end": 331,
+      "sha256": "978e0b29b4117240011118708683d99bd36b8ed13d4341609244ef38a64d9eb3"
+    },
+    "49(2)": {
+      "start": 332,
+      "end": 422,
+      "sha256": "77724036d9533dec96667547ad74a060c37b039c31dfad5a390e089719ececbb"
+    },
+    "49(3)": {
+      "start": 423,
+      "end": 1082,
+      "sha256": "240540fd0cf7732a4769b13fcc5eaf2c5381060a9756db634756872281468813"
+    },
+    "49(3A)": {
+      "start": 1083,
+      "end": 1267,
+      "sha256": "e211e76fa52fd7eb0b6554b99a55451dce0c429d3a771d933d40e746040b5ca2"
+    },
+    "49(4)": {
+      "start": 1268,
+      "end": 1556,
+      "sha256": "32bf78069219bbba9634d2688c6d860b12650c8d69b80c787eca4994c4a735af"
+    },
+    "49(5)": {
+      "start": 1557,
+      "end": 1656,
+      "sha256": "051a40ffd8cca86950b0ad23e4b48a0b6d14be30734172182528695bb8f931b5"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_49_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "resultOfInvestigationOrExamination",
+        "underPart",
+        "possibleCorporationsOffence",
+        "oughtProsecuted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "resultOfInvestigationOrExamination"
+          },
+          {
+            "var": "underPart"
+          },
+          {
+            "var": "possibleCorporationsOffence"
+          },
+          {
+            "var": "oughtProsecuted"
+          }
+        ]
+      },
+      "review_note": "The section applies where ASIC reaches both specified views from an investigation or examination record under this Part.",
+      "passage_ids": [
+        "49(1)"
+      ]
+    },
+    {
+      "id": "asic_49_prosecute",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sectionApplies"
+      ],
+      "formula": {
+        "var": "sectionApplies"
+      },
+      "review_note": "ASIC may cause prosecution to be begun and carried on.",
+      "passage_ids": [
+        "49(2)"
+      ]
+    },
+    {
+      "id": "asic_49_assistance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "sectionApplies",
+        "reasonableInformationGrounds",
+        "person",
+        "corporateAffairs",
+        "eligiblePerson",
+        "written",
+        "excludedPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "not": {
+              "var": "excludedPerson"
+            }
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "reasonableInformationGrounds"
+                  },
+                  {
+                    "var": "person"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "corporateAffairs"
+                  },
+                  {
+                    "var": "eligiblePerson"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Written reasonable-assistance requirements may be given before or after prosecution begins, subject to subsection (4).",
+      "passage_ids": [
+        "49(3)"
+      ]
+    },
+    {
+      "id": "asic_49_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3A",
+      "boolean_inputs": [
+        "offence63_3",
+        "relatedTo3"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence63_3"
+          },
+          {
+            "var": "relatedTo3"
+          }
+        ]
+      },
+      "review_note": "A section 63(3) offence relating to subsection (3) is of strict liability.",
+      "passage_ids": [
+        "49(3A)"
+      ]
+    },
+    {
+      "id": "asic_49_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "subjectPerson",
+        "currentOrFormerLawyer"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "subjectPerson"
+          },
+          {
+            "var": "currentOrFormerLawyer"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) excludes the subject and the subject’s current or former lawyer.",
+      "passage_ids": [
+        "49(4)"
+      ]
+    },
+    {
+      "id": "asic_49_dpp",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "dppActOperation"
+      ],
+      "formula": {
+        "var": "dppActOperation"
+      },
+      "review_note": "Section 49 does not affect the operation of the DPP Act.",
+      "passage_ids": [
+        "49(5)"
+      ]
+    }
+  ]
+}

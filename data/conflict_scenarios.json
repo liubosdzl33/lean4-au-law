@@ -33641,6 +33641,262 @@
       },
       "expect": "disjoint",
       "interpretation": "The possible contravention must relate to trust property."
+    },
+    {
+      "id": "asic-47-attendance",
+      "variables": [
+        "under",
+        "member",
+        "staff",
+        "direction",
+        "lawyer"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_47_present",
+          "inputs": {
+            "disclosureUnderDivision": {
+              "var": "under"
+            },
+            "member": {
+              "var": "member"
+            },
+            "approvedStaff": {
+              "var": "staff"
+            },
+            "direction": {
+              "var": "direction"
+            },
+            "lawyer48": {
+              "var": "lawyer"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "member"
+            }
+          },
+          {
+            "not": {
+              "var": "staff"
+            }
+          },
+          {
+            "not": {
+              "var": "direction"
+            }
+          },
+          {
+            "not": {
+              "var": "lawyer"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Attendance requires a specified entitlement."
+    },
+    {
+      "id": "asic-48-stop",
+      "variables": [
+        "presiding",
+        "opinion",
+        "exercising"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_48_stop",
+          "inputs": {
+            "presidingRepresentative": {
+              "var": "presiding"
+            },
+            "opinionTryingToObstruct": {
+              "var": "opinion"
+            },
+            "exercisingRights": {
+              "var": "exercising"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "opinion"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A stop direction requires the presiding representative\u2019s opinion of obstruction."
+    },
+    {
+      "id": "asic-49-ought",
+      "variables": [
+        "origin",
+        "part",
+        "offence",
+        "ought"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_49_scope",
+          "inputs": {
+            "resultOfInvestigationOrExamination": {
+              "var": "origin"
+            },
+            "underPart": {
+              "var": "part"
+            },
+            "possibleCorporationsOffence": {
+              "var": "offence"
+            },
+            "oughtProsecuted": {
+              "var": "ought"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "ought"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 49 requires the ought-to-prosecute finding."
+    },
+    {
+      "id": "asic-49-excluded",
+      "variables": [
+        "scope",
+        "reasonable",
+        "person",
+        "corporate",
+        "eligible",
+        "written",
+        "excluded"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_49_assistance",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "reasonableInformationGrounds": {
+              "var": "reasonable"
+            },
+            "person": {
+              "var": "person"
+            },
+            "corporateAffairs": {
+              "var": "corporate"
+            },
+            "eligiblePerson": {
+              "var": "eligible"
+            },
+            "written": {
+              "var": "written"
+            },
+            "excludedPerson": {
+              "var": "excluded"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "excluded"
+      },
+      "expect": "disjoint",
+      "interpretation": "The subject and current or former lawyer are excluded from subsection (3)."
+    },
+    {
+      "id": "asic-49-written",
+      "variables": [
+        "scope",
+        "reasonable",
+        "person",
+        "corporate",
+        "eligible",
+        "written",
+        "excluded"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_49_assistance",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "reasonableInformationGrounds": {
+              "var": "reasonable"
+            },
+            "person": {
+              "var": "person"
+            },
+            "corporateAffairs": {
+              "var": "corporate"
+            },
+            "eligiblePerson": {
+              "var": "eligible"
+            },
+            "written": {
+              "var": "written"
+            },
+            "excludedPerson": {
+              "var": "excluded"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "written"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An assistance requirement must be given in writing."
+    },
+    {
+      "id": "asic-50-consent",
+      "variables": [
+        "scope",
+        "company",
+        "consent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_50_consent",
+          "inputs": {
+            "scope": {
+              "var": "scope"
+            },
+            "company": {
+              "var": "company"
+            },
+            "writtenConsent": {
+              "var": "consent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "company"
+            }
+          },
+          {
+            "not": {
+              "var": "consent"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A non-company requires written consent."
     }
   ]
 }

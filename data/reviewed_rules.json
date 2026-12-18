@@ -173776,6 +173776,468 @@
       "excerpt_sha256": "26211c41dc7ae635045b9f5feee918611b98eaeb1eb0acba297c7e277fb21a52",
       "reviewed_on": "2026-12-18",
       "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 44 Exercise of certain powers of ASIC in relation to trust property acquired or disposed of by trustee company / subsection (5)"
+    },
+    {
+      "id": "asic_47_private",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A disclosure to ASIC under a requirement of this Division must occur in private.",
+      "boolean_inputs": [
+        "disclosureUnderDivision"
+      ],
+      "formula": {
+        "var": "disclosureUnderDivision"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "47",
+      "provision_key": "v3:2d6467c99b57124195e80eb324901cc38fae115a3033f3b3fcb805e1db4dfa39",
+      "extractor_version": 5,
+      "excerpt_sha256": "26839fcb1cb63774efc7abb3931d1852c212bd7dec903329c04210b2b3a72ac0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 47 Disclosures to take place in private / subsection (1)"
+    },
+    {
+      "id": "asic_47_direction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may give directions about attendance during all or part of the disclosure.",
+      "boolean_inputs": [
+        "disclosureUnderDivision"
+      ],
+      "formula": {
+        "var": "disclosureUnderDivision"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "47",
+      "provision_key": "v3:2d6467c99b57124195e80eb324901cc38fae115a3033f3b3fcb805e1db4dfa39",
+      "extractor_version": 5,
+      "excerpt_sha256": "26839fcb1cb63774efc7abb3931d1852c212bd7dec903329c04210b2b3a72ac0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 47 Disclosures to take place in private / subsection (1)"
+    },
+    {
+      "id": "asic_47_present",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Presence is limited to members, approved staff, persons entitled by direction and persons entitled under 48(1).",
+      "boolean_inputs": [
+        "disclosureUnderDivision",
+        "member",
+        "approvedStaff",
+        "direction",
+        "lawyer48"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disclosureUnderDivision"
+          },
+          {
+            "or": [
+              {
+                "var": "member"
+              },
+              {
+                "var": "approvedStaff"
+              },
+              {
+                "var": "direction"
+              },
+              {
+                "var": "lawyer48"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "47",
+      "provision_key": "v3:2d6467c99b57124195e80eb324901cc38fae115a3033f3b3fcb805e1db4dfa39",
+      "extractor_version": 5,
+      "excerpt_sha256": "26839fcb1cb63774efc7abb3931d1852c212bd7dec903329c04210b2b3a72ac0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 47 Disclosures to take place in private / subsection (2)"
+    },
+    {
+      "id": "asic_47_strict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) is an offence of strict liability.",
+      "boolean_inputs": [
+        "offenceUnder2"
+      ],
+      "formula": {
+        "var": "offenceUnder2"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "47",
+      "provision_key": "v3:2d6467c99b57124195e80eb324901cc38fae115a3033f3b3fcb805e1db4dfa39",
+      "extractor_version": 5,
+      "excerpt_sha256": "26839fcb1cb63774efc7abb3931d1852c212bd7dec903329c04210b2b3a72ac0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 47 Disclosures to take place in private / subsection (3)"
+    },
+    {
+      "id": "asic_48_attend",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The discloser’s lawyer may be present during the disclosure.",
+      "boolean_inputs": [
+        "lawyer",
+        "discloser",
+        "disclosureUnderDivision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lawyer"
+          },
+          {
+            "var": "discloser"
+          },
+          {
+            "var": "disclosureUnderDivision"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "48",
+      "provision_key": "v3:231c631c537431352a5486abb33bfc9f1a94fd3f588c35f598c782497fa61795",
+      "extractor_version": 5,
+      "excerpt_sha256": "0ef1bffeeed8ed90f03bdaf776b5f68fed5f45017d7365cf59c08c2780cb295c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 48 Lawyer of person making disclosure may attend / subsection (1)"
+    },
+    {
+      "id": "asic_48_address",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The lawyer may address ASIC representatives about the disclosure at times determined by the presiding representative.",
+      "boolean_inputs": [
+        "lawyer",
+        "discloser",
+        "disclosureUnderDivision",
+        "timeDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lawyer"
+          },
+          {
+            "var": "discloser"
+          },
+          {
+            "var": "disclosureUnderDivision"
+          },
+          {
+            "var": "timeDetermined"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "48",
+      "provision_key": "v3:231c631c537431352a5486abb33bfc9f1a94fd3f588c35f598c782497fa61795",
+      "extractor_version": 5,
+      "excerpt_sha256": "0ef1bffeeed8ed90f03bdaf776b5f68fed5f45017d7365cf59c08c2780cb295c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 48 Lawyer of person making disclosure may attend / subsection (1)"
+    },
+    {
+      "id": "asic_48_stop",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The presiding representative may require a person to stop addressing ASIC if in the representative’s opinion the person is trying to obstruct disclosure by exercising subsection (1) rights.",
+      "boolean_inputs": [
+        "presidingRepresentative",
+        "opinionTryingToObstruct",
+        "exercisingRights"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "presidingRepresentative"
+          },
+          {
+            "var": "opinionTryingToObstruct"
+          },
+          {
+            "var": "exercisingRights"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "48",
+      "provision_key": "v3:231c631c537431352a5486abb33bfc9f1a94fd3f588c35f598c782497fa61795",
+      "extractor_version": 5,
+      "excerpt_sha256": "0ef1bffeeed8ed90f03bdaf776b5f68fed5f45017d7365cf59c08c2780cb295c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 48 Lawyer of person making disclosure may attend / subsection (2)"
+    },
+    {
+      "id": "asic_48_strict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A section 63(4) offence relating to subsection (2) is of strict liability.",
+      "boolean_inputs": [
+        "offence63_4",
+        "relatedTo2"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence63_4"
+          },
+          {
+            "var": "relatedTo2"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "48",
+      "provision_key": "v3:231c631c537431352a5486abb33bfc9f1a94fd3f588c35f598c782497fa61795",
+      "extractor_version": 5,
+      "excerpt_sha256": "0ef1bffeeed8ed90f03bdaf776b5f68fed5f45017d7365cf59c08c2780cb295c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 48 Lawyer of person making disclosure may attend / subsection (3)"
+    },
+    {
+      "id": "asic_49_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section applies where ASIC reaches both specified views from an investigation or examination record under this Part.",
+      "boolean_inputs": [
+        "resultOfInvestigationOrExamination",
+        "underPart",
+        "possibleCorporationsOffence",
+        "oughtProsecuted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "resultOfInvestigationOrExamination"
+          },
+          {
+            "var": "underPart"
+          },
+          {
+            "var": "possibleCorporationsOffence"
+          },
+          {
+            "var": "oughtProsecuted"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "49",
+      "provision_key": "v3:f8215e7e73e81beceae28f939365e194c0f2d0bf09b9f7fb1e78e0d9c6f459f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "123f7d6a162cd7b5ecc83a7b9214dabccb9535770e3085984d0fee48ff49aca6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5 — Proceedings after an investigation / section 49 ASIC may cause prosecution to be begun / subsection (1)"
+    },
+    {
+      "id": "asic_49_prosecute",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may cause prosecution to be begun and carried on.",
+      "boolean_inputs": [
+        "sectionApplies"
+      ],
+      "formula": {
+        "var": "sectionApplies"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "49",
+      "provision_key": "v3:f8215e7e73e81beceae28f939365e194c0f2d0bf09b9f7fb1e78e0d9c6f459f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "123f7d6a162cd7b5ecc83a7b9214dabccb9535770e3085984d0fee48ff49aca6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5 — Proceedings after an investigation / section 49 ASIC may cause prosecution to be begun / subsection (2)"
+    },
+    {
+      "id": "asic_49_assistance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Written reasonable-assistance requirements may be given before or after prosecution begins, subject to subsection (4).",
+      "boolean_inputs": [
+        "sectionApplies",
+        "reasonableInformationGrounds",
+        "person",
+        "corporateAffairs",
+        "eligiblePerson",
+        "written",
+        "excludedPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "not": {
+              "var": "excludedPerson"
+            }
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "var": "reasonableInformationGrounds"
+                  },
+                  {
+                    "var": "person"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "corporateAffairs"
+                  },
+                  {
+                    "var": "eligiblePerson"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "49",
+      "provision_key": "v3:f8215e7e73e81beceae28f939365e194c0f2d0bf09b9f7fb1e78e0d9c6f459f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "123f7d6a162cd7b5ecc83a7b9214dabccb9535770e3085984d0fee48ff49aca6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5 — Proceedings after an investigation / section 49 ASIC may cause prosecution to be begun / subsection (3)"
+    },
+    {
+      "id": "asic_49_strict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A section 63(3) offence relating to subsection (3) is of strict liability.",
+      "boolean_inputs": [
+        "offence63_3",
+        "relatedTo3"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence63_3"
+          },
+          {
+            "var": "relatedTo3"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "49",
+      "provision_key": "v3:f8215e7e73e81beceae28f939365e194c0f2d0bf09b9f7fb1e78e0d9c6f459f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "123f7d6a162cd7b5ecc83a7b9214dabccb9535770e3085984d0fee48ff49aca6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5 — Proceedings after an investigation / section 49 ASIC may cause prosecution to be begun / subsection (3A)"
+    },
+    {
+      "id": "asic_49_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) excludes the subject and the subject’s current or former lawyer.",
+      "boolean_inputs": [
+        "subjectPerson",
+        "currentOrFormerLawyer"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "subjectPerson"
+          },
+          {
+            "var": "currentOrFormerLawyer"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "49",
+      "provision_key": "v3:f8215e7e73e81beceae28f939365e194c0f2d0bf09b9f7fb1e78e0d9c6f459f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "123f7d6a162cd7b5ecc83a7b9214dabccb9535770e3085984d0fee48ff49aca6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5 — Proceedings after an investigation / section 49 ASIC may cause prosecution to be begun / subsection (4)"
+    },
+    {
+      "id": "asic_49_dpp",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 49 does not affect the operation of the DPP Act.",
+      "boolean_inputs": [
+        "dppActOperation"
+      ],
+      "formula": {
+        "var": "dppActOperation"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "49",
+      "provision_key": "v3:f8215e7e73e81beceae28f939365e194c0f2d0bf09b9f7fb1e78e0d9c6f459f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "123f7d6a162cd7b5ecc83a7b9214dabccb9535770e3085984d0fee48ff49aca6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5 — Proceedings after an investigation / section 49 ASIC may cause prosecution to be begun / subsection (5)"
+    },
+    {
+      "id": "asic_50_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must consider the proceeding in the public interest on the basis of the specified investigation or examination record.",
+      "boolean_inputs": [
+        "resultUnderPart",
+        "publicInterest",
+        "specifiedRecovery"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "resultUnderPart"
+          },
+          {
+            "var": "publicInterest"
+          },
+          {
+            "var": "specifiedRecovery"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "50",
+      "provision_key": "v3:a492242bd633d1b05849f0d6c409df8d4f41440465d4f4672c411e07e691b651",
+      "extractor_version": 5,
+      "excerpt_sha256": "ce4e7edb11ffc85bb0609e4b83c0a4f827dadf7e670aba48219de1130ac9428d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5 — Proceedings after an investigation / section 50 ASIC may cause civil proceeding to be begun"
+    },
+    {
+      "id": "asic_50_consent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may cause proceedings in the person’s name without written consent for a company, or with written consent otherwise.",
+      "boolean_inputs": [
+        "scope",
+        "company",
+        "writtenConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "or": [
+              {
+                "var": "company"
+              },
+              {
+                "var": "writtenConsent"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "50",
+      "provision_key": "v3:a492242bd633d1b05849f0d6c409df8d4f41440465d4f4672c411e07e691b651",
+      "extractor_version": 5,
+      "excerpt_sha256": "ce4e7edb11ffc85bb0609e4b83c0a4f827dadf7e670aba48219de1130ac9428d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 5 — Proceedings after an investigation / section 50 ASIC may cause civil proceeding to be begun"
     }
   ]
 }

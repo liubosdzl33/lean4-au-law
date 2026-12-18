@@ -1,0 +1,142 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "48",
+  "provision_key": "v3:231c631c537431352a5486abb33bfc9f1a94fd3f588c35f598c782497fa61795",
+  "provision_sha256": "0ef1bffeeed8ed90f03bdaf776b5f68fed5f45017d7365cf59c08c2780cb295c",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "48": {
+      "start": 0,
+      "end": 911,
+      "sha256": "0ef1bffeeed8ed90f03bdaf776b5f68fed5f45017d7365cf59c08c2780cb295c"
+    },
+    "48(1)": {
+      "start": 49,
+      "end": 385,
+      "sha256": "71f1bd6c5eb04863cc4e6118a853246b21eebd2d224d3d2b61d25a4170b7d9ba"
+    },
+    "48(2)": {
+      "start": 386,
+      "end": 727,
+      "sha256": "b4895fa9adff18f180246e7826df953c54b9badc1d6b3f24450f7e2e1d39ed20"
+    },
+    "48(3)": {
+      "start": 728,
+      "end": 911,
+      "sha256": "6095daa40a2588bbed05ea01937213bf9e250bd67831e53a7ad62aee2efc7228"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_48_attend",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "lawyer",
+        "discloser",
+        "disclosureUnderDivision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lawyer"
+          },
+          {
+            "var": "discloser"
+          },
+          {
+            "var": "disclosureUnderDivision"
+          }
+        ]
+      },
+      "review_note": "The discloser’s lawyer may be present during the disclosure.",
+      "passage_ids": [
+        "48(1)"
+      ]
+    },
+    {
+      "id": "asic_48_address",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "lawyer",
+        "discloser",
+        "disclosureUnderDivision",
+        "timeDetermined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lawyer"
+          },
+          {
+            "var": "discloser"
+          },
+          {
+            "var": "disclosureUnderDivision"
+          },
+          {
+            "var": "timeDetermined"
+          }
+        ]
+      },
+      "review_note": "The lawyer may address ASIC representatives about the disclosure at times determined by the presiding representative.",
+      "passage_ids": [
+        "48(1)"
+      ]
+    },
+    {
+      "id": "asic_48_stop",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "presidingRepresentative",
+        "opinionTryingToObstruct",
+        "exercisingRights"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "presidingRepresentative"
+          },
+          {
+            "var": "opinionTryingToObstruct"
+          },
+          {
+            "var": "exercisingRights"
+          }
+        ]
+      },
+      "review_note": "The presiding representative may require a person to stop addressing ASIC if in the representative’s opinion the person is trying to obstruct disclosure by exercising subsection (1) rights.",
+      "passage_ids": [
+        "48(2)"
+      ]
+    },
+    {
+      "id": "asic_48_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "offence63_4",
+        "relatedTo2"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence63_4"
+          },
+          {
+            "var": "relatedTo2"
+          }
+        ]
+      },
+      "review_note": "A section 63(4) offence relating to subsection (2) is of strict liability.",
+      "passage_ids": [
+        "48(3)"
+      ]
+    }
+  ]
+}

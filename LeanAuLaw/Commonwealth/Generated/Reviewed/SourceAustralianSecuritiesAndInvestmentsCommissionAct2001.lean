@@ -10129,6 +10129,327 @@ theorem asic_44_purpose_depends_on_investigateContravention :
 theorem asic_44_purpose_rejecting_assignment :
     asic_44_purpose false false = false := rfl
 
+/- Reviewed on 2026-12-18. A disclosure to ASIC under a requirement of this Division must occur in private.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 47 Disclosures to take place in private / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 26839fcb1cb63774efc7abb3931d1852c212bd7dec903329c04210b2b3a72ac0. -/
+def asic_47_private (disclosureUnderDivision : Bool) : Bool :=
+  disclosureUnderDivision
+theorem asic_47_private_satisfying_assignment :
+    asic_47_private true = true := rfl
+theorem asic_47_private_depends_on_disclosureUnderDivision :
+    (asic_47_private false = false) ∧
+      asic_47_private true = true := by constructor <;> rfl
+theorem asic_47_private_rejecting_assignment :
+    asic_47_private false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may give directions about attendance during all or part of the disclosure.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 47 Disclosures to take place in private / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 26839fcb1cb63774efc7abb3931d1852c212bd7dec903329c04210b2b3a72ac0. -/
+def asic_47_direction (disclosureUnderDivision : Bool) : Bool :=
+  disclosureUnderDivision
+theorem asic_47_direction_satisfying_assignment :
+    asic_47_direction true = true := rfl
+theorem asic_47_direction_depends_on_disclosureUnderDivision :
+    (asic_47_direction false = false) ∧
+      asic_47_direction true = true := by constructor <;> rfl
+theorem asic_47_direction_rejecting_assignment :
+    asic_47_direction false = false := rfl
+
+/- Reviewed on 2026-12-18. Presence is limited to members, approved staff, persons entitled by direction and persons entitled under 48(1).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 47 Disclosures to take place in private / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 26839fcb1cb63774efc7abb3931d1852c212bd7dec903329c04210b2b3a72ac0. -/
+def asic_47_present (disclosureUnderDivision member approvedStaff direction lawyer48 : Bool) : Bool :=
+  (disclosureUnderDivision && (member || approvedStaff || direction || lawyer48))
+theorem asic_47_present_satisfying_assignment :
+    asic_47_present true false false false true = true := rfl
+theorem asic_47_present_depends_on_disclosureUnderDivision :
+    (asic_47_present false false false false true = false) ∧
+      asic_47_present true false false false true = true := by constructor <;> rfl
+theorem asic_47_present_depends_on_member :
+    (asic_47_present true false false false false = false) ∧
+      asic_47_present true true false false false = true := by constructor <;> rfl
+theorem asic_47_present_depends_on_approvedStaff :
+    (asic_47_present true false false false false = false) ∧
+      asic_47_present true false true false false = true := by constructor <;> rfl
+theorem asic_47_present_depends_on_direction :
+    (asic_47_present true false false false false = false) ∧
+      asic_47_present true false false true false = true := by constructor <;> rfl
+theorem asic_47_present_depends_on_lawyer48 :
+    (asic_47_present true false false false false = false) ∧
+      asic_47_present true false false false true = true := by constructor <;> rfl
+theorem asic_47_present_rejecting_assignment :
+    asic_47_present false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2) is an offence of strict liability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 47 Disclosures to take place in private / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 26839fcb1cb63774efc7abb3931d1852c212bd7dec903329c04210b2b3a72ac0. -/
+def asic_47_strict (offenceUnder2 : Bool) : Bool :=
+  offenceUnder2
+theorem asic_47_strict_satisfying_assignment :
+    asic_47_strict true = true := rfl
+theorem asic_47_strict_depends_on_offenceUnder2 :
+    (asic_47_strict false = false) ∧
+      asic_47_strict true = true := by constructor <;> rfl
+theorem asic_47_strict_rejecting_assignment :
+    asic_47_strict false = false := rfl
+
+/- Reviewed on 2026-12-18. The discloser’s lawyer may be present during the disclosure.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 48 Lawyer of person making disclosure may attend / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0ef1bffeeed8ed90f03bdaf776b5f68fed5f45017d7365cf59c08c2780cb295c. -/
+def asic_48_attend (lawyer discloser disclosureUnderDivision : Bool) : Bool :=
+  (lawyer && discloser && disclosureUnderDivision)
+theorem asic_48_attend_satisfying_assignment :
+    asic_48_attend true true true = true := rfl
+theorem asic_48_attend_depends_on_lawyer :
+    (asic_48_attend false true true = false) ∧
+      asic_48_attend true true true = true := by constructor <;> rfl
+theorem asic_48_attend_depends_on_discloser :
+    (asic_48_attend true false true = false) ∧
+      asic_48_attend true true true = true := by constructor <;> rfl
+theorem asic_48_attend_depends_on_disclosureUnderDivision :
+    (asic_48_attend true true false = false) ∧
+      asic_48_attend true true true = true := by constructor <;> rfl
+theorem asic_48_attend_rejecting_assignment :
+    asic_48_attend false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The lawyer may address ASIC representatives about the disclosure at times determined by the presiding representative.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 48 Lawyer of person making disclosure may attend / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0ef1bffeeed8ed90f03bdaf776b5f68fed5f45017d7365cf59c08c2780cb295c. -/
+def asic_48_address (lawyer discloser disclosureUnderDivision timeDetermined : Bool) : Bool :=
+  (lawyer && discloser && disclosureUnderDivision && timeDetermined)
+theorem asic_48_address_satisfying_assignment :
+    asic_48_address true true true true = true := rfl
+theorem asic_48_address_depends_on_lawyer :
+    (asic_48_address false true true true = false) ∧
+      asic_48_address true true true true = true := by constructor <;> rfl
+theorem asic_48_address_depends_on_discloser :
+    (asic_48_address true false true true = false) ∧
+      asic_48_address true true true true = true := by constructor <;> rfl
+theorem asic_48_address_depends_on_disclosureUnderDivision :
+    (asic_48_address true true false true = false) ∧
+      asic_48_address true true true true = true := by constructor <;> rfl
+theorem asic_48_address_depends_on_timeDetermined :
+    (asic_48_address true true true false = false) ∧
+      asic_48_address true true true true = true := by constructor <;> rfl
+theorem asic_48_address_rejecting_assignment :
+    asic_48_address false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The presiding representative may require a person to stop addressing ASIC if in the representative’s opinion the person is trying to obstruct disclosure by exercising subsection (1) rights.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 48 Lawyer of person making disclosure may attend / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0ef1bffeeed8ed90f03bdaf776b5f68fed5f45017d7365cf59c08c2780cb295c. -/
+def asic_48_stop (presidingRepresentative opinionTryingToObstruct exercisingRights : Bool) : Bool :=
+  (presidingRepresentative && opinionTryingToObstruct && exercisingRights)
+theorem asic_48_stop_satisfying_assignment :
+    asic_48_stop true true true = true := rfl
+theorem asic_48_stop_depends_on_presidingRepresentative :
+    (asic_48_stop false true true = false) ∧
+      asic_48_stop true true true = true := by constructor <;> rfl
+theorem asic_48_stop_depends_on_opinionTryingToObstruct :
+    (asic_48_stop true false true = false) ∧
+      asic_48_stop true true true = true := by constructor <;> rfl
+theorem asic_48_stop_depends_on_exercisingRights :
+    (asic_48_stop true true false = false) ∧
+      asic_48_stop true true true = true := by constructor <;> rfl
+theorem asic_48_stop_rejecting_assignment :
+    asic_48_stop false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A section 63(4) offence relating to subsection (2) is of strict liability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 4 — Requirements to disclose information / section 48 Lawyer of person making disclosure may attend / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0ef1bffeeed8ed90f03bdaf776b5f68fed5f45017d7365cf59c08c2780cb295c. -/
+def asic_48_strict (offence63_4 relatedTo2 : Bool) : Bool :=
+  (offence63_4 && relatedTo2)
+theorem asic_48_strict_satisfying_assignment :
+    asic_48_strict true true = true := rfl
+theorem asic_48_strict_depends_on_offence63_4 :
+    (asic_48_strict false true = false) ∧
+      asic_48_strict true true = true := by constructor <;> rfl
+theorem asic_48_strict_depends_on_relatedTo2 :
+    (asic_48_strict true false = false) ∧
+      asic_48_strict true true = true := by constructor <;> rfl
+theorem asic_48_strict_rejecting_assignment :
+    asic_48_strict false false = false := rfl
+
+/- Reviewed on 2026-12-18. The section applies where ASIC reaches both specified views from an investigation or examination record under this Part.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5 — Proceedings after an investigation / section 49 ASIC may cause prosecution to be begun / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 123f7d6a162cd7b5ecc83a7b9214dabccb9535770e3085984d0fee48ff49aca6. -/
+def asic_49_scope (resultOfInvestigationOrExamination underPart possibleCorporationsOffence oughtProsecuted : Bool) : Bool :=
+  (resultOfInvestigationOrExamination && underPart && possibleCorporationsOffence && oughtProsecuted)
+theorem asic_49_scope_satisfying_assignment :
+    asic_49_scope true true true true = true := rfl
+theorem asic_49_scope_depends_on_resultOfInvestigationOrExamination :
+    (asic_49_scope false true true true = false) ∧
+      asic_49_scope true true true true = true := by constructor <;> rfl
+theorem asic_49_scope_depends_on_underPart :
+    (asic_49_scope true false true true = false) ∧
+      asic_49_scope true true true true = true := by constructor <;> rfl
+theorem asic_49_scope_depends_on_possibleCorporationsOffence :
+    (asic_49_scope true true false true = false) ∧
+      asic_49_scope true true true true = true := by constructor <;> rfl
+theorem asic_49_scope_depends_on_oughtProsecuted :
+    (asic_49_scope true true true false = false) ∧
+      asic_49_scope true true true true = true := by constructor <;> rfl
+theorem asic_49_scope_rejecting_assignment :
+    asic_49_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may cause prosecution to be begun and carried on.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5 — Proceedings after an investigation / section 49 ASIC may cause prosecution to be begun / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 123f7d6a162cd7b5ecc83a7b9214dabccb9535770e3085984d0fee48ff49aca6. -/
+def asic_49_prosecute (sectionApplies : Bool) : Bool :=
+  sectionApplies
+theorem asic_49_prosecute_satisfying_assignment :
+    asic_49_prosecute true = true := rfl
+theorem asic_49_prosecute_depends_on_sectionApplies :
+    (asic_49_prosecute false = false) ∧
+      asic_49_prosecute true = true := by constructor <;> rfl
+theorem asic_49_prosecute_rejecting_assignment :
+    asic_49_prosecute false = false := rfl
+
+/- Reviewed on 2026-12-18. Written reasonable-assistance requirements may be given before or after prosecution begins, subject to subsection (4).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5 — Proceedings after an investigation / section 49 ASIC may cause prosecution to be begun / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 123f7d6a162cd7b5ecc83a7b9214dabccb9535770e3085984d0fee48ff49aca6. -/
+def asic_49_assistance (sectionApplies reasonableInformationGrounds person corporateAffairs eligiblePerson written excludedPerson : Bool) : Bool :=
+  (sectionApplies && written && (!excludedPerson) && ((reasonableInformationGrounds && person) || (corporateAffairs && eligiblePerson)))
+theorem asic_49_assistance_satisfying_assignment :
+    asic_49_assistance true false false true true true false = true := rfl
+theorem asic_49_assistance_depends_on_sectionApplies :
+    (asic_49_assistance false false false true true true false = false) ∧
+      asic_49_assistance true false false true true true false = true := by constructor <;> rfl
+theorem asic_49_assistance_depends_on_reasonableInformationGrounds :
+    (asic_49_assistance true false true false false true false = false) ∧
+      asic_49_assistance true true true false false true false = true := by constructor <;> rfl
+theorem asic_49_assistance_depends_on_person :
+    (asic_49_assistance true true false false false true false = false) ∧
+      asic_49_assistance true true true false false true false = true := by constructor <;> rfl
+theorem asic_49_assistance_depends_on_corporateAffairs :
+    (asic_49_assistance true false false false true true false = false) ∧
+      asic_49_assistance true false false true true true false = true := by constructor <;> rfl
+theorem asic_49_assistance_depends_on_eligiblePerson :
+    (asic_49_assistance true false false true false true false = false) ∧
+      asic_49_assistance true false false true true true false = true := by constructor <;> rfl
+theorem asic_49_assistance_depends_on_written :
+    (asic_49_assistance true false false true true false false = false) ∧
+      asic_49_assistance true false false true true true false = true := by constructor <;> rfl
+theorem asic_49_assistance_depends_on_excludedPerson :
+    (asic_49_assistance true false false true true true false = true) ∧
+      asic_49_assistance true false false true true true true = false := by constructor <;> rfl
+theorem asic_49_assistance_rejecting_assignment :
+    asic_49_assistance false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A section 63(3) offence relating to subsection (3) is of strict liability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5 — Proceedings after an investigation / section 49 ASIC may cause prosecution to be begun / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 123f7d6a162cd7b5ecc83a7b9214dabccb9535770e3085984d0fee48ff49aca6. -/
+def asic_49_strict (offence63_3 relatedTo3 : Bool) : Bool :=
+  (offence63_3 && relatedTo3)
+theorem asic_49_strict_satisfying_assignment :
+    asic_49_strict true true = true := rfl
+theorem asic_49_strict_depends_on_offence63_3 :
+    (asic_49_strict false true = false) ∧
+      asic_49_strict true true = true := by constructor <;> rfl
+theorem asic_49_strict_depends_on_relatedTo3 :
+    (asic_49_strict true false = false) ∧
+      asic_49_strict true true = true := by constructor <;> rfl
+theorem asic_49_strict_rejecting_assignment :
+    asic_49_strict false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (3) excludes the subject and the subject’s current or former lawyer.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5 — Proceedings after an investigation / section 49 ASIC may cause prosecution to be begun / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 123f7d6a162cd7b5ecc83a7b9214dabccb9535770e3085984d0fee48ff49aca6. -/
+def asic_49_excluded (subjectPerson currentOrFormerLawyer : Bool) : Bool :=
+  (subjectPerson || currentOrFormerLawyer)
+theorem asic_49_excluded_satisfying_assignment :
+    asic_49_excluded false true = true := rfl
+theorem asic_49_excluded_depends_on_subjectPerson :
+    (asic_49_excluded false false = false) ∧
+      asic_49_excluded true false = true := by constructor <;> rfl
+theorem asic_49_excluded_depends_on_currentOrFormerLawyer :
+    (asic_49_excluded false false = false) ∧
+      asic_49_excluded false true = true := by constructor <;> rfl
+theorem asic_49_excluded_rejecting_assignment :
+    asic_49_excluded false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 49 does not affect the operation of the DPP Act.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5 — Proceedings after an investigation / section 49 ASIC may cause prosecution to be begun / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 123f7d6a162cd7b5ecc83a7b9214dabccb9535770e3085984d0fee48ff49aca6. -/
+def asic_49_dpp (dppActOperation : Bool) : Bool :=
+  dppActOperation
+theorem asic_49_dpp_satisfying_assignment :
+    asic_49_dpp true = true := rfl
+theorem asic_49_dpp_depends_on_dppActOperation :
+    (asic_49_dpp false = false) ∧
+      asic_49_dpp true = true := by constructor <;> rfl
+theorem asic_49_dpp_rejecting_assignment :
+    asic_49_dpp false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC must consider the proceeding in the public interest on the basis of the specified investigation or examination record.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5 — Proceedings after an investigation / section 50 ASIC may cause civil proceeding to be begun.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ce4e7edb11ffc85bb0609e4b83c0a4f827dadf7e670aba48219de1130ac9428d. -/
+def asic_50_scope (resultUnderPart publicInterest specifiedRecovery : Bool) : Bool :=
+  (resultUnderPart && publicInterest && specifiedRecovery)
+theorem asic_50_scope_satisfying_assignment :
+    asic_50_scope true true true = true := rfl
+theorem asic_50_scope_depends_on_resultUnderPart :
+    (asic_50_scope false true true = false) ∧
+      asic_50_scope true true true = true := by constructor <;> rfl
+theorem asic_50_scope_depends_on_publicInterest :
+    (asic_50_scope true false true = false) ∧
+      asic_50_scope true true true = true := by constructor <;> rfl
+theorem asic_50_scope_depends_on_specifiedRecovery :
+    (asic_50_scope true true false = false) ∧
+      asic_50_scope true true true = true := by constructor <;> rfl
+theorem asic_50_scope_rejecting_assignment :
+    asic_50_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may cause proceedings in the person’s name without written consent for a company, or with written consent otherwise.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 5 — Proceedings after an investigation / section 50 ASIC may cause civil proceeding to be begun.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ce4e7edb11ffc85bb0609e4b83c0a4f827dadf7e670aba48219de1130ac9428d. -/
+def asic_50_consent (scope company writtenConsent : Bool) : Bool :=
+  (scope && (company || writtenConsent))
+theorem asic_50_consent_satisfying_assignment :
+    asic_50_consent true false true = true := rfl
+theorem asic_50_consent_depends_on_scope :
+    (asic_50_consent false false true = false) ∧
+      asic_50_consent true false true = true := by constructor <;> rfl
+theorem asic_50_consent_depends_on_company :
+    (asic_50_consent true false false = false) ∧
+      asic_50_consent true true false = true := by constructor <;> rfl
+theorem asic_50_consent_depends_on_writtenConsent :
+    (asic_50_consent true false false = false) ∧
+      asic_50_consent true false true = true := by constructor <;> rfl
+theorem asic_50_consent_rejecting_assignment :
+    asic_50_consent false false false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -15864,5 +16185,197 @@ theorem asic_44_purpose_input_assignments_are_distinct : (booleanAssignments 2).
 theorem asic_44_purpose_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem asic_44_purpose_truth_table_true_count : booleanTrueCount asic_44_purpose_truth_table = 1 := by decide
 theorem asic_44_purpose_truth_table_false_count : booleanFalseCount asic_44_purpose_truth_table = 3 := by decide
+
+def asic_47_private_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [disclosureUnderDivision] =>
+        asic_47_private disclosureUnderDivision
+    | _ => false)
+theorem asic_47_private_truth_table_row_count : asic_47_private_truth_table.length = 2 := by simp [asic_47_private_truth_table, booleanAssignments_length]
+theorem asic_47_private_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_47_private_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_47_private_truth_table_true_count : booleanTrueCount asic_47_private_truth_table = 1 := by decide
+theorem asic_47_private_truth_table_false_count : booleanFalseCount asic_47_private_truth_table = 1 := by decide
+
+def asic_47_direction_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [disclosureUnderDivision] =>
+        asic_47_direction disclosureUnderDivision
+    | _ => false)
+theorem asic_47_direction_truth_table_row_count : asic_47_direction_truth_table.length = 2 := by simp [asic_47_direction_truth_table, booleanAssignments_length]
+theorem asic_47_direction_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_47_direction_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_47_direction_truth_table_true_count : booleanTrueCount asic_47_direction_truth_table = 1 := by decide
+theorem asic_47_direction_truth_table_false_count : booleanFalseCount asic_47_direction_truth_table = 1 := by decide
+
+def asic_47_present_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [disclosureUnderDivision, member, approvedStaff, direction, lawyer48] =>
+        asic_47_present disclosureUnderDivision member approvedStaff direction lawyer48
+    | _ => false)
+theorem asic_47_present_truth_table_row_count : asic_47_present_truth_table.length = 32 := by simp [asic_47_present_truth_table, booleanAssignments_length]
+theorem asic_47_present_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_47_present_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_47_present_truth_table_true_count : booleanTrueCount asic_47_present_truth_table = 15 := by decide
+theorem asic_47_present_truth_table_false_count : booleanFalseCount asic_47_present_truth_table = 17 := by decide
+
+def asic_47_strict_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceUnder2] =>
+        asic_47_strict offenceUnder2
+    | _ => false)
+theorem asic_47_strict_truth_table_row_count : asic_47_strict_truth_table.length = 2 := by simp [asic_47_strict_truth_table, booleanAssignments_length]
+theorem asic_47_strict_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_47_strict_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_47_strict_truth_table_true_count : booleanTrueCount asic_47_strict_truth_table = 1 := by decide
+theorem asic_47_strict_truth_table_false_count : booleanFalseCount asic_47_strict_truth_table = 1 := by decide
+
+def asic_48_attend_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [lawyer, discloser, disclosureUnderDivision] =>
+        asic_48_attend lawyer discloser disclosureUnderDivision
+    | _ => false)
+theorem asic_48_attend_truth_table_row_count : asic_48_attend_truth_table.length = 8 := by simp [asic_48_attend_truth_table, booleanAssignments_length]
+theorem asic_48_attend_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_48_attend_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_48_attend_truth_table_true_count : booleanTrueCount asic_48_attend_truth_table = 1 := by decide
+theorem asic_48_attend_truth_table_false_count : booleanFalseCount asic_48_attend_truth_table = 7 := by decide
+
+def asic_48_address_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [lawyer, discloser, disclosureUnderDivision, timeDetermined] =>
+        asic_48_address lawyer discloser disclosureUnderDivision timeDetermined
+    | _ => false)
+theorem asic_48_address_truth_table_row_count : asic_48_address_truth_table.length = 16 := by simp [asic_48_address_truth_table, booleanAssignments_length]
+theorem asic_48_address_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_48_address_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_48_address_truth_table_true_count : booleanTrueCount asic_48_address_truth_table = 1 := by decide
+theorem asic_48_address_truth_table_false_count : booleanFalseCount asic_48_address_truth_table = 15 := by decide
+
+def asic_48_stop_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [presidingRepresentative, opinionTryingToObstruct, exercisingRights] =>
+        asic_48_stop presidingRepresentative opinionTryingToObstruct exercisingRights
+    | _ => false)
+theorem asic_48_stop_truth_table_row_count : asic_48_stop_truth_table.length = 8 := by simp [asic_48_stop_truth_table, booleanAssignments_length]
+theorem asic_48_stop_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_48_stop_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_48_stop_truth_table_true_count : booleanTrueCount asic_48_stop_truth_table = 1 := by decide
+theorem asic_48_stop_truth_table_false_count : booleanFalseCount asic_48_stop_truth_table = 7 := by decide
+
+def asic_48_strict_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [offence63_4, relatedTo2] =>
+        asic_48_strict offence63_4 relatedTo2
+    | _ => false)
+theorem asic_48_strict_truth_table_row_count : asic_48_strict_truth_table.length = 4 := by simp [asic_48_strict_truth_table, booleanAssignments_length]
+theorem asic_48_strict_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_48_strict_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_48_strict_truth_table_true_count : booleanTrueCount asic_48_strict_truth_table = 1 := by decide
+theorem asic_48_strict_truth_table_false_count : booleanFalseCount asic_48_strict_truth_table = 3 := by decide
+
+def asic_49_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [resultOfInvestigationOrExamination, underPart, possibleCorporationsOffence, oughtProsecuted] =>
+        asic_49_scope resultOfInvestigationOrExamination underPart possibleCorporationsOffence oughtProsecuted
+    | _ => false)
+theorem asic_49_scope_truth_table_row_count : asic_49_scope_truth_table.length = 16 := by simp [asic_49_scope_truth_table, booleanAssignments_length]
+theorem asic_49_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_49_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_49_scope_truth_table_true_count : booleanTrueCount asic_49_scope_truth_table = 1 := by decide
+theorem asic_49_scope_truth_table_false_count : booleanFalseCount asic_49_scope_truth_table = 15 := by decide
+
+def asic_49_prosecute_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [sectionApplies] =>
+        asic_49_prosecute sectionApplies
+    | _ => false)
+theorem asic_49_prosecute_truth_table_row_count : asic_49_prosecute_truth_table.length = 2 := by simp [asic_49_prosecute_truth_table, booleanAssignments_length]
+theorem asic_49_prosecute_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_49_prosecute_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_49_prosecute_truth_table_true_count : booleanTrueCount asic_49_prosecute_truth_table = 1 := by decide
+theorem asic_49_prosecute_truth_table_false_count : booleanFalseCount asic_49_prosecute_truth_table = 1 := by decide
+
+def asic_49_assistance_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, reasonableInformationGrounds, person, corporateAffairs, eligiblePerson, written, excludedPerson] =>
+        asic_49_assistance sectionApplies reasonableInformationGrounds person corporateAffairs eligiblePerson written excludedPerson
+    | _ => false)
+theorem asic_49_assistance_truth_table_row_count : asic_49_assistance_truth_table.length = 128 := by simp [asic_49_assistance_truth_table, booleanAssignments_length]
+theorem asic_49_assistance_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem asic_49_assistance_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem asic_49_assistance_truth_table_true_count : booleanTrueCount asic_49_assistance_truth_table = 7 := by decide
+theorem asic_49_assistance_truth_table_false_count : booleanFalseCount asic_49_assistance_truth_table = 121 := by decide
+
+def asic_49_strict_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [offence63_3, relatedTo3] =>
+        asic_49_strict offence63_3 relatedTo3
+    | _ => false)
+theorem asic_49_strict_truth_table_row_count : asic_49_strict_truth_table.length = 4 := by simp [asic_49_strict_truth_table, booleanAssignments_length]
+theorem asic_49_strict_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_49_strict_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_49_strict_truth_table_true_count : booleanTrueCount asic_49_strict_truth_table = 1 := by decide
+theorem asic_49_strict_truth_table_false_count : booleanFalseCount asic_49_strict_truth_table = 3 := by decide
+
+def asic_49_excluded_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [subjectPerson, currentOrFormerLawyer] =>
+        asic_49_excluded subjectPerson currentOrFormerLawyer
+    | _ => false)
+theorem asic_49_excluded_truth_table_row_count : asic_49_excluded_truth_table.length = 4 := by simp [asic_49_excluded_truth_table, booleanAssignments_length]
+theorem asic_49_excluded_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_49_excluded_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_49_excluded_truth_table_true_count : booleanTrueCount asic_49_excluded_truth_table = 3 := by decide
+theorem asic_49_excluded_truth_table_false_count : booleanFalseCount asic_49_excluded_truth_table = 1 := by decide
+
+def asic_49_dpp_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [dppActOperation] =>
+        asic_49_dpp dppActOperation
+    | _ => false)
+theorem asic_49_dpp_truth_table_row_count : asic_49_dpp_truth_table.length = 2 := by simp [asic_49_dpp_truth_table, booleanAssignments_length]
+theorem asic_49_dpp_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_49_dpp_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_49_dpp_truth_table_true_count : booleanTrueCount asic_49_dpp_truth_table = 1 := by decide
+theorem asic_49_dpp_truth_table_false_count : booleanFalseCount asic_49_dpp_truth_table = 1 := by decide
+
+def asic_50_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [resultUnderPart, publicInterest, specifiedRecovery] =>
+        asic_50_scope resultUnderPart publicInterest specifiedRecovery
+    | _ => false)
+theorem asic_50_scope_truth_table_row_count : asic_50_scope_truth_table.length = 8 := by simp [asic_50_scope_truth_table, booleanAssignments_length]
+theorem asic_50_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_50_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_50_scope_truth_table_true_count : booleanTrueCount asic_50_scope_truth_table = 1 := by decide
+theorem asic_50_scope_truth_table_false_count : booleanFalseCount asic_50_scope_truth_table = 7 := by decide
+
+def asic_50_consent_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [scope, company, writtenConsent] =>
+        asic_50_consent scope company writtenConsent
+    | _ => false)
+theorem asic_50_consent_truth_table_row_count : asic_50_consent_truth_table.length = 8 := by simp [asic_50_consent_truth_table, booleanAssignments_length]
+theorem asic_50_consent_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_50_consent_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_50_consent_truth_table_true_count : booleanTrueCount asic_50_consent_truth_table = 3 := by decide
+theorem asic_50_consent_truth_table_false_count : booleanFalseCount asic_50_consent_truth_table = 5 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

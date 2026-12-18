@@ -1,0 +1,118 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "47",
+  "provision_key": "v3:2d6467c99b57124195e80eb324901cc38fae115a3033f3b3fcb805e1db4dfa39",
+  "provision_sha256": "26839fcb1cb63774efc7abb3931d1852c212bd7dec903329c04210b2b3a72ac0",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "47": {
+      "start": 0,
+      "end": 622,
+      "sha256": "26839fcb1cb63774efc7abb3931d1852c212bd7dec903329c04210b2b3a72ac0"
+    },
+    "47(1)": {
+      "start": 40,
+      "end": 231,
+      "sha256": "a08f7335b4e6de68751c1e4fa69761347ed1d2e66e33f755cae55972596496cb"
+    },
+    "47(2)": {
+      "start": 232,
+      "end": 500,
+      "sha256": "19fb913b6df41366ce4626e149e868a8466d4b4d657dc195b961bd3cc2e1ee0c"
+    },
+    "47(3)": {
+      "start": 501,
+      "end": 622,
+      "sha256": "42c41eea72eb7390feeb7d11250fd8c96aa4615dd09a5892790ce0f7d8e1969b"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_47_private",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "disclosureUnderDivision"
+      ],
+      "formula": {
+        "var": "disclosureUnderDivision"
+      },
+      "review_note": "A disclosure to ASIC under a requirement of this Division must occur in private.",
+      "passage_ids": [
+        "47(1)"
+      ]
+    },
+    {
+      "id": "asic_47_direction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "disclosureUnderDivision"
+      ],
+      "formula": {
+        "var": "disclosureUnderDivision"
+      },
+      "review_note": "ASIC may give directions about attendance during all or part of the disclosure.",
+      "passage_ids": [
+        "47(1)"
+      ]
+    },
+    {
+      "id": "asic_47_present",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "disclosureUnderDivision",
+        "member",
+        "approvedStaff",
+        "direction",
+        "lawyer48"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disclosureUnderDivision"
+          },
+          {
+            "or": [
+              {
+                "var": "member"
+              },
+              {
+                "var": "approvedStaff"
+              },
+              {
+                "var": "direction"
+              },
+              {
+                "var": "lawyer48"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Presence is limited to members, approved staff, persons entitled by direction and persons entitled under 48(1).",
+      "passage_ids": [
+        "47(2)"
+      ]
+    },
+    {
+      "id": "asic_47_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "offenceUnder2"
+      ],
+      "formula": {
+        "var": "offenceUnder2"
+      },
+      "review_note": "Subsection (2) is an offence of strict liability.",
+      "passage_ids": [
+        "47(3)"
+      ]
+    }
+  ]
+}

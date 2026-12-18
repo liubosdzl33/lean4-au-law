@@ -1,0 +1,61 @@
+{
+  "model_sha256": "050991f2a35439d317adc5bfdc4ab5ff857cc61fb4555f9c3e48113030cae97b",
+  "spec_sha256": {
+    "47": "ac1c51e96b010af98e6e851400dc561a8b0dfa05ff1e3979e7ed5fb3d32b4660",
+    "48": "4a26e8f1c1d62926e5b784559e99a6d7002af0677e6ff4b145eb3fdaa353b1eb",
+    "49": "6a913a7801708624da3466fb5f1d95fb69a32af5dd084575f668feaf2413f0dd",
+    "50": "b6d2ecfcb5da68bd3d683793bfc49502597b4332e382e669e913833b3915220a"
+  },
+  "draft_sha256": "5df6de4595aaa21adc318b179ef243a2c3204f9c75ccfe0e45b9f0de7f7b7487",
+  "checks": [
+    {
+      "scenario": "attendance",
+      "assignments": 20
+    },
+    {
+      "scenario": "address",
+      "assignments": 16
+    },
+    {
+      "scenario": "stop",
+      "assignments": 8
+    },
+    {
+      "scenario": "prosecution",
+      "assignments": 96
+    },
+    {
+      "scenario": "civil",
+      "assignments": 384
+    },
+    {
+      "scenario": "assistance",
+      "assignments": 256
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "47",
+      "note": "The draft omits the specific attendance categories, including the lawyer entitlement."
+    },
+    {
+      "provision": "48",
+      "note": "The draft captures the stop direction. The model requires the presiding representative's opinion and exercise of the relevant rights."
+    },
+    {
+      "provision": "49",
+      "note": "The draft omits the ought-to-prosecute finding, the corporate-affairs route and the requirement for a written request."
+    },
+    {
+      "provision": "50",
+      "note": "The draft names Part 3 without support. The model uses this Part and distinguishes company proceedings from written consent."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2116,
+    "generated_tokens": 657,
+    "load_duration_ns": 515686225,
+    "total_duration_ns": 8547951814
+  },
+  "limits": "Legal findings, entitlements and public interest are supplied. These examples do not establish legal correctness."
+}

@@ -5142,3 +5142,10 @@ The [disclosure model](../docs/ASIC_DISCLOSURE_POWERS.md) adds sections
 40 purposes, knowledge, matching section 43 grounds and purposes, and
 the section 44 investigation requirement. These checks cover configured
 interactions only.
+
+## ASIC private disclosures and proceedings
+
+The [proceedings model](../docs/ASIC_DISCLOSURE_PROCEEDINGS.md) adds sections
+47–50. The [interaction checks](rule_conflict_checks.json) screen attendance,
+stop directions, prosecution findings, assistance exclusions and written consent.
+These checks cover the configured interactions only.

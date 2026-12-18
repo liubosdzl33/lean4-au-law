@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "3fad0a217931f6a446ddf6da59e7a62dbbe2aee2a5596781a3be4f2f6d04dcbe",
+  "scenarios_sha256": "a71a0dc39dd4cbc0161e00e4fa069261f24bd95133dd15fe3da6d696a7d0c951",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -20203,6 +20203,120 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "44",
           "sha256": "ca627305b935203c7fb39faf90d03e1e84928d96505c228ff617e6cfa5251617"
+        }
+      ]
+    },
+    {
+      "id": "asic-47-attendance",
+      "interpretation": "Attendance requires a specified entitlement.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 15,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_47_present",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "47",
+          "sha256": "9e8ad62f8da0f767d25b679d907572aff3a4f8af0ec6056242ee1662437fd6e1"
+        }
+      ]
+    },
+    {
+      "id": "asic-48-stop",
+      "interpretation": "A stop direction requires the presiding representative’s opinion of obstruction.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_48_stop",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "48",
+          "sha256": "f4a3d294b4f1ac86b486c7ccd437126c64c5b876ebe10423a88335ce0017c822"
+        }
+      ]
+    },
+    {
+      "id": "asic-49-ought",
+      "interpretation": "Section 49 requires the ought-to-prosecute finding.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_49_scope",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "49",
+          "sha256": "994cd526b81db01602658baab66ffc7e1b644e9ae4fe4363ce9c59a7e8138901"
+        }
+      ]
+    },
+    {
+      "id": "asic-49-excluded",
+      "interpretation": "The subject and current or former lawyer are excluded from subsection (3).",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 7,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_49_assistance",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "49",
+          "sha256": "a8281d38ba7b648dceda2500527ac4e09982af4ace748e7ec660c9d8c3235e24"
+        }
+      ]
+    },
+    {
+      "id": "asic-49-written",
+      "interpretation": "An assistance requirement must be given in writing.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 7,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_49_assistance",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "49",
+          "sha256": "a8281d38ba7b648dceda2500527ac4e09982af4ace748e7ec660c9d8c3235e24"
+        }
+      ]
+    },
+    {
+      "id": "asic-50-consent",
+      "interpretation": "A non-company requires written consent.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_50_consent",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "50",
+          "sha256": "a338c067d0a84c19290043d15709757503cba349c653e5baa11a05089465270b"
         }
       ]
     }

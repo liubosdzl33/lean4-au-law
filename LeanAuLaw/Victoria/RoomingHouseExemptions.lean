@@ -1,6 +1,6 @@
 import LeanAuLaw.Victoria.RoomingHouseEnvelope
 
-/-! Selected rooming-house exemption rules, regulations 31–34, authorised
+/-! Selected rooming-house exemption rules, regulations 31–35, authorised
 version 002. Satisfaction, scope and safety assessments are supplied findings.
 Eligibility permits a decision and does not itself grant an exemption. -/
 namespace LeanAuLaw.Victoria.RoomingHouseExemptions
@@ -37,6 +37,24 @@ def noticeCompliant (f : NoticeFacts) : Bool :=
   !f.consideredApplication || (f.outcomeNotifiedInWriting &&
     (!f.granted || (f.identifiesStandards && f.statesConditionsOrUnconditional &&
       f.statesTotalOrLimited && (!f.isLimited || f.statesExtentIfLimited))))
+
+structure GazetteFacts where
+  granted : Bool
+  identifiesOperator : Bool
+  identifiesHouse : Bool
+  identifiesExemption : Bool
+  statesStartDate : Bool
+  publishedInGazette : Bool
+  asSoonAsPracticable : Bool
+  deriving Repr
+
+def gazetteCompliant (f : GazetteFacts) : Bool :=
+  !f.granted || (f.identifiesOperator && f.identifiesHouse && f.identifiesExemption &&
+    f.statesStartDate && f.publishedInGazette && f.asSoonAsPracticable)
+
+theorem grantRequiresGazette (f : GazetteFacts) (h : f.granted = true)
+    (missing : f.publishedInGazette = false) : gazetteCompliant f = false := by
+  simp [gazetteCompliant, h, missing]
 
 theorem excludedStandards :
     exemptible "7" = false ∧ exemptible "8" = false ∧ exemptible "11" = false ∧

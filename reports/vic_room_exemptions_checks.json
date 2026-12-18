@@ -1,13 +1,14 @@
 {
-  "model_sha256": "fcb23cde77372fc1f59b69f1095add749430acf5e1617b0ffdf0353fad22d592",
-  "pins_sha256": "aacf3e66a2a9cf2b7a9b51710e5899bb90737f4e89f54e1f1aa37eee56e096e3",
+  "model_sha256": "b6a09c20a0e533904723d6955590e49993531a476f9fc3444d0c807733b41145",
+  "pins_sha256": "1f41e24168e0347bb3201c07607ba38aaade98741012307d7cef76ee3e9ffbc5",
   "scenarios": {
     "applicationValid": 8,
     "groundsSatisfied": 8,
     "exemptible": 23,
     "mayGrant": 184,
-    "noticeCompliant": 256
+    "noticeCompliant": 256,
+    "gazetteCompliant": 128
   },
-  "assignments": 479,
+  "assignments": 607,
   "limits": "Finite screens assume valid standard labels and supplied Director findings. Eligibility does not compel a grant."
 }

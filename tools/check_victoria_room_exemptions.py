@@ -51,6 +51,10 @@ def main():
         facts = "(⟨" + ", ".join(map(b, v)) + "⟩ : NoticeFacts)"
         record("noticeCompliant", f"noticeCompliant {facts}", expected)
 
+    for v in product((False, True), repeat=7):
+        facts = "(⟨" + ", ".join(map(b, v)) + "⟩ : GazetteFacts)"
+        record("gazetteCompliant", f"gazetteCompliant {facts}", not v[0] or all(v[1:]))
+
     if args.verify_lean:
         with tempfile.NamedTemporaryFile(mode="w", suffix=".lean", dir=ROOT / ".lake") as file:
             file.write("import LeanAuLaw.Victoria.RoomingHouseExemptions\n"

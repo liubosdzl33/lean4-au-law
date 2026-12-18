@@ -1,0 +1,23 @@
+{
+  "observed_at_utc": "2026-12-18T18:29:41.622647+00:00",
+  "observation": "Host observation during the pilot. The model tag is mutable and this observation does not attest every inference.",
+  "ollama_version": "ollama version is 0.30.11",
+  "model": {
+    "name": "qwen3:8b",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "size": 5225388164,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 4096
+    }
+  },
+  "gpu": "NVIDIA GeForce RTX 3080, 10240 MiB, 580.196.07"
+}

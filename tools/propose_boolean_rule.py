@@ -284,11 +284,26 @@ def vocabulary_schema(schema: dict, names: tuple[str, ...]) -> dict:
     return {**schema, "properties": properties}
 
 
+def identifier_schema(schema: dict) -> dict:
+    """Constrain identifiers in the proposal and each literal for pilot runs."""
+    identifier = {"type": "string", "pattern": "^[a-z][a-z0-9_]{4,47}$"}
+    properties = dict(schema["properties"])
+    properties["name"] = identifier
+    properties["inputs"] = {**properties["inputs"], "items": identifier}
+    clauses = properties["any_of"]
+    literals = clauses["items"]
+    literal = literals["items"]
+    properties["any_of"] = {**clauses, "items": {**literals, "items": {
+        **literal, "properties": {**literal["properties"], "input": identifier}}}}
+    return {**schema, "properties": properties}
+
+
 def request_candidate(model: str, source: dict, provision: dict, focus: str, excerpt: str,
                       task: str, feedback: str = "", *, context_label: str | None = None,
                       previous_candidate: dict | None = None, refine: bool = False,
                       constrain_evidence: bool = False,
-                      input_vocabulary: tuple[str, ...] | None = None) -> tuple[dict | None, dict]:
+                      input_vocabulary: tuple[str, ...] | None = None,
+                      strict_identifiers: bool = False) -> tuple[dict | None, dict]:
     labelled = "\n".join(f"{label}: {excerpt[start:end]}" for label, (start, end) in focus_lines(excerpt).items())
     scope = "segment" if context_label else "subsection"
     prompt = (
@@ -315,6 +330,10 @@ def request_candidate(model: str, source: dict, provision: dict, focus: str, exc
     schema = evidence_schema(excerpt) if constrain_evidence else SCHEMA
     if input_vocabulary:
         schema = vocabulary_schema(schema, input_vocabulary)
+    if strict_identifiers:
+        if input_vocabulary:
+            raise ValueError("strict identifiers and a fixed vocabulary cannot be combined")
+        schema = identifier_schema(schema)
     body = {"model": model, "keep_alive": -1, "stream": False, "think": False, "format": schema,
             "messages": [{"role": "user", "content": prompt}],
             "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 900}}
@@ -325,7 +344,8 @@ def request_candidate(model: str, source: dict, provision: dict, focus: str, exc
         result = json.load(response)
     telemetry = {"elapsed_ms": round((time.perf_counter() - start) * 1000, 2),
                  "prompt_sha256": hash_text(prompt),
-                 "prompt_variant": ("boolean-line-enum-v1" if constrain_evidence else
+                 "prompt_variant": ("boolean-line-identifier-v1" if strict_identifiers else
+                                    "boolean-line-enum-v1" if constrain_evidence else
                                     "boolean-refine-v1" if refine else "boolean-v1"),
                  "prompt_tokens": result.get("prompt_eval_count"),
                  "prompt_cached_tokens": result.get("prompt_eval_cached_count"),

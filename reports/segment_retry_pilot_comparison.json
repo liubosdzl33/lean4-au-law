@@ -1,0 +1,109 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "sample_size": 12,
+  "left": {
+    "file": "segment_retry_pilot_spread.json",
+    "sha256": "72ce5321ac0f9a82513b3f12bdf5efedc445e726639195e557e2eb425983d376",
+    "variant": "constrained-evidence-refine-v1",
+    "totals": {
+      "selected": 12,
+      "unreviewed": 7,
+      "failed": 5,
+      "usage": {
+        "attempts": 17,
+        "prompt_tokens": 14095,
+        "generated_tokens": 5749,
+        "elapsed_ms": 80251.26,
+        "attempts_without_usage": 0
+      }
+    }
+  },
+  "right": {
+    "file": "segment_retry_pilot_strict.json",
+    "sha256": "22b24ac55ce8f1b590d3183df3f57e630131351b4f47f467661f1926dbc32ce6",
+    "variant": "constrained-identifier-refine-v1",
+    "totals": {
+      "selected": 12,
+      "unreviewed": 10,
+      "failed": 2,
+      "usage": {
+        "attempts": 14,
+        "prompt_tokens": 10972,
+        "generated_tokens": 3653,
+        "elapsed_ms": 50315.64,
+        "attempts_without_usage": 0
+      }
+    }
+  },
+  "paired_counts": {
+    "both": 7,
+    "left_only": 0,
+    "right_only": 3,
+    "neither": 2
+  },
+  "outcomes": [
+    {
+      "segment_id": "a8dd40b156871974898dd6e5880f4d53fa0ab4ff06bdefc75c205c8daa0561bb",
+      "left": "unreviewed",
+      "right": "unreviewed"
+    },
+    {
+      "segment_id": "263f2fcfddfc92e6e0d6fc0f05338ed31f821e7fad049b8e0e8c4775ba979bc4",
+      "left": "unreviewed",
+      "right": "unreviewed"
+    },
+    {
+      "segment_id": "83b55af29416539434f90536506a72cdbfef46f9f3ed5add377163eacb71c6e4",
+      "left": "failed",
+      "right": "unreviewed"
+    },
+    {
+      "segment_id": "1698d029420518145a03c789cadae547eb306afb2e151b91cd31c9f5f0714333",
+      "left": "unreviewed",
+      "right": "unreviewed"
+    },
+    {
+      "segment_id": "e07c1115710cb9d64a8e65dedda1f65f7c7ddabc95a9f13fe3df764bcef1e51e",
+      "left": "unreviewed",
+      "right": "unreviewed"
+    },
+    {
+      "segment_id": "32fd6309dcc6618d7be1d3b1498ac9095cf4f760bb96d5bc92b0ca7703a2874c",
+      "left": "unreviewed",
+      "right": "unreviewed"
+    },
+    {
+      "segment_id": "645327a94836cbd09f37f0f238f50d444dc71f7a25d3af91d7413b80e5bc6f67",
+      "left": "unreviewed",
+      "right": "unreviewed"
+    },
+    {
+      "segment_id": "259bc350250d08b146681a97958a4ccd0669b5dfe24bc12b5912712c695c4c93",
+      "left": "failed",
+      "right": "unreviewed"
+    },
+    {
+      "segment_id": "ebe17ec4de532e14c717beb987abf3114acf4c4cf98b6919b06e2df5390a66de",
+      "left": "failed",
+      "right": "unreviewed"
+    },
+    {
+      "segment_id": "26dca4c2155c96acc9e010e3aa370a947caced7eac303a88b30d643a5c4be05d",
+      "left": "unreviewed",
+      "right": "unreviewed"
+    },
+    {
+      "segment_id": "f23b02afdc85a2cdd6e99b5484c1e541cc375e79575aa36af072d0f7c0f8d943",
+      "left": "failed",
+      "right": "failed"
+    },
+    {
+      "segment_id": "5a2cb493a63f3ea45c6ff132edb2431a9bcb638ed6622721ef777bcb630aa1f6",
+      "left": "failed",
+      "right": "failed"
+    }
+  ],
+  "limits": "Compilation and schema validity only. This selected sample does not measure legal accuracy or overall recovery."
+}

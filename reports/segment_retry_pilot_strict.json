@@ -1,0 +1,1171 @@
+{
+  "config": {
+    "source_key": "corporations-act-2001",
+    "version_id": "C2026C00545",
+    "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+    "checkpoint_config": {
+      "version": 1,
+      "extractor_version": 5,
+      "source_key": "corporations-act-2001",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "max_chars": 6000,
+      "model": "qwen3:8b",
+      "task": "Identify one explicit Boolean condition stated in this segment. Use only conditions supported by the cited line and list missing context.",
+      "check_lean": true
+    },
+    "limit": 12,
+    "attempts": 2,
+    "variant": "constrained-identifier-refine-v1",
+    "selection": "stable hash order, at most one segment per provision",
+    "selected": [
+      "a8dd40b156871974898dd6e5880f4d53fa0ab4ff06bdefc75c205c8daa0561bb",
+      "263f2fcfddfc92e6e0d6fc0f05338ed31f821e7fad049b8e0e8c4775ba979bc4",
+      "83b55af29416539434f90536506a72cdbfef46f9f3ed5add377163eacb71c6e4",
+      "1698d029420518145a03c789cadae547eb306afb2e151b91cd31c9f5f0714333",
+      "e07c1115710cb9d64a8e65dedda1f65f7c7ddabc95a9f13fe3df764bcef1e51e",
+      "32fd6309dcc6618d7be1d3b1498ac9095cf4f760bb96d5bc92b0ca7703a2874c",
+      "645327a94836cbd09f37f0f238f50d444dc71f7a25d3af91d7413b80e5bc6f67",
+      "259bc350250d08b146681a97958a4ccd0669b5dfe24bc12b5912712c695c4c93",
+      "ebe17ec4de532e14c717beb987abf3114acf4c4cf98b6919b06e2df5390a66de",
+      "26dca4c2155c96acc9e010e3aa370a947caced7eac303a88b30d643a5c4be05d",
+      "f23b02afdc85a2cdd6e99b5484c1e541cc375e79575aa36af072d0f7c0f8d943",
+      "5a2cb493a63f3ea45c6ff132edb2431a9bcb638ed6622721ef777bcb630aa1f6"
+    ]
+  },
+  "results": {
+    "a8dd40b156871974898dd6e5880f4d53fa0ab4ff06bdefc75c205c8daa0561bb": {
+      "binding": {
+        "segment": {
+          "id": "a8dd40b156871974898dd6e5880f4d53fa0ab4ff06bdefc75c205c8daa0561bb",
+          "provision": "921L",
+          "provision_key": "v3:202f1b8bb3c047581ae848747d22c19e4917b79ea5824dd58741da59ef3366de",
+          "locator": "Chapter 7 — Financial services and markets / Part 7.6 — Licensing of providers of financial services / Division 8B — Action against relevant providers / Subdivision A — Action by Financial Services and Credit Panels / section 921L Instruments that Financial Services and Credit Panels may make in relation to relevant providers",
+          "provision_sha256": "1b80e0ee800080749ce4d808f0a77be180101ab97fa9f87b49dc613349f77452",
+          "start": 0,
+          "end": 2762,
+          "sha256": "1b80e0ee800080749ce4d808f0a77be180101ab97fa9f87b49dc613349f77452"
+        },
+        "baseline_sha256": "2592f91aa8cf9878d9ab9c12a0e92dc01ebca9a263dddafd311875fe31baad82",
+        "baseline_errors": [
+          "inputs must be distinct short lowercase identifiers",
+          "unknown or repeated input, or non-Boolean literal",
+          "inputs must be distinct short lowercase identifiers"
+        ]
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1923.37,
+            "prompt_sha256": "382a67e4dd6d63810abfa524404347bee0675acac4060d1423a52dd0ef960759",
+            "prompt_variant": "boolean-line-identifier-v1",
+            "prompt_tokens": 1041,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 136,
+            "load_duration_ns": 125577144
+          }
+        }
+      ],
+      "candidate": {
+        "name": "registration_suspension_order_in_force",
+        "meaning": "true means the order is in force and the provider's registrations are not in force during the suspension period",
+        "inputs": [
+          "order_given_to_provider",
+          "suspension_period_specified"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "order_given_to_provider",
+              "value": true
+            },
+            {
+              "input": "suspension_period_specified",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L19, L20",
+        "limitations": [
+          "the exact timing of the suspension period is not modeled",
+          "the effect on the provider's registrations is modeled but not all implications"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "order_given_to_provider"
+          },
+          {
+            "var": "suspension_period_specified"
+          }
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_registration_suspension_order_in_force (arg_order_given_to_provider arg_suspension_period_specified : Bool) : Bool :=\n  (arg_order_given_to_provider && arg_suspension_period_specified)\ntheorem candidate_registration_suspension_order_in_force_has_true_case : candidate_registration_suspension_order_in_force true true = true := by decide\ntheorem candidate_registration_suspension_order_in_force_has_false_case : candidate_registration_suspension_order_in_force false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      },
+      "evidence_span": {
+        "start": 1804,
+        "end": 2101,
+        "sha256": "d784646dd67434bda1324d374790d9713490e1ec0059972b821fd3c543ec727d"
+      }
+    },
+    "263f2fcfddfc92e6e0d6fc0f05338ed31f821e7fad049b8e0e8c4775ba979bc4": {
+      "binding": {
+        "segment": {
+          "id": "263f2fcfddfc92e6e0d6fc0f05338ed31f821e7fad049b8e0e8c4775ba979bc4",
+          "provision": "985A",
+          "provision_key": "v3:bb8e8c4938ae10500483a75a120f31b97c87455d79d32c9c66294d51a160e4db",
+          "locator": "Chapter 7 — Financial services and markets / Part 7.8 — Other provisions relating to conduct etc. connected with financial products and financial services, other than financial product disclosure / Division 4 — Special provisions relating to insurance / section 985A Meaning of contract of insurance and insured",
+          "provision_sha256": "67f19ef5fddf9ce10d0815056df42829a2a1f30975811bdfe36389d62212d618",
+          "start": 0,
+          "end": 920,
+          "sha256": "67f19ef5fddf9ce10d0815056df42829a2a1f30975811bdfe36389d62212d618"
+        },
+        "baseline_sha256": "f18c21ea098ada04e1b9f5d97eb7b1684abab4b6430c48245f5e15d8f43aa173",
+        "baseline_errors": [
+          "inputs must be distinct short lowercase identifiers",
+          "inputs must be distinct short lowercase identifiers",
+          "inputs must be distinct short lowercase identifiers"
+        ]
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3005.4,
+            "prompt_sha256": "ecc488c7151813d1f42b882d993272c7e654b55b9745d2125f714c447b1d768c",
+            "prompt_variant": "boolean-line-identifier-v1",
+            "prompt_tokens": 574,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 242,
+            "load_duration_ns": 136973085
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_life_insurance_contract",
+        "meaning": "true means the policy is taken to be a contract of life insurance under section 985A(2) of the Corporations Act 2001",
+        "inputs": [
+          "life_policy_not_ordinarily_life_insurance",
+          "liability_borne_by_registered_company",
+          "policy_entered_after_9d_commencement"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "life_policy_not_ordinarily_life_insurance",
+              "value": true
+            },
+            {
+              "input": "liability_borne_by_registered_company",
+              "value": true
+            },
+            {
+              "input": "policy_entered_after_9d_commencement",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L10, L11",
+        "limitations": [
+          "the meaning of 'life policy' is not defined in the segment",
+          "the meaning of 'registered company' is not defined in the segment",
+          "the meaning of 'policy entered after commencement of section 9D' is not defined in the segment"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "life_policy_not_ordinarily_life_insurance"
+          },
+          {
+            "var": "liability_borne_by_registered_company"
+          },
+          {
+            "var": "policy_entered_after_9d_commencement"
+          }
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_life_insurance_contract (arg_life_policy_not_ordinarily_life_insurance arg_liability_borne_by_registered_company arg_policy_entered_after_9d_commencement : Bool) : Bool :=\n  (arg_life_policy_not_ordinarily_life_insurance && arg_liability_borne_by_registered_company && arg_policy_entered_after_9d_commencement)\ntheorem candidate_is_life_insurance_contract_has_true_case : candidate_is_life_insurance_contract true true true = true := by decide\ntheorem candidate_is_life_insurance_contract_has_false_case : candidate_is_life_insurance_contract false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      },
+      "evidence_span": {
+        "start": 696,
+        "end": 920,
+        "sha256": "c2ce8aa20539bfb668814df50500d806ed5c355b938bdfa6f663d519dc4dc2f9"
+      }
+    },
+    "83b55af29416539434f90536506a72cdbfef46f9f3ed5add377163eacb71c6e4": {
+      "binding": {
+        "segment": {
+          "id": "83b55af29416539434f90536506a72cdbfef46f9f3ed5add377163eacb71c6e4",
+          "provision": "1617",
+          "provision_key": "v3:07396f5a6cf5893ef805f377e9ec134a41f6a4cfff80f13126dcf5d319a44c93",
+          "locator": "Chapter 10 — Transitional provisions / Part 10.25 — Transitional provisions relating to the Insolvency Practice Schedule (Corporations) / Division 3 — Application of Part 3 of the Insolvency Practice Schedule (Corporations) and related consequential amendments / Subdivision H — Review of the external administration of a company / section 1617 Old Act continues to apply in relation to ongoing proceedings before a court—general rule",
+          "provision_sha256": "ccee15bed8f8da28601286274ce3be1131cc3c74bfa8c8b8cbad4846724ec70a",
+          "start": 0,
+          "end": 1216,
+          "sha256": "ccee15bed8f8da28601286274ce3be1131cc3c74bfa8c8b8cbad4846724ec70a"
+        },
+        "baseline_sha256": "719bde91534d8371875d708a090a17f98b6403c0c14625a137f5295093940ce8",
+        "baseline_errors": [
+          "inputs must be distinct short lowercase identifiers",
+          "inputs must be distinct short lowercase identifiers",
+          "inputs must be distinct short lowercase identifiers"
+        ]
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4156.18,
+            "prompt_sha256": "168575d93ae9136a1ead75c07f8367cc345a694da8f33e97adf5b34d6762dc30",
+            "prompt_variant": "boolean-line-identifier-v1",
+            "prompt_tokens": 686,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 254,
+            "load_duration_ns": 134703007
+          }
+        }
+      ],
+      "candidate": {
+        "name": "old_act_applies_to_ongoing_proceedings",
+        "meaning": "true means the old Act continues to apply to ongoing proceedings before a court",
+        "inputs": [
+          "proceedings_brought_under_old_act",
+          "proceedings_before_commencement_day",
+          "proceedings_on_or_after_commencement_day_in_acc_"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "proceedings_brought_under_old_act",
+              "value": true
+            },
+            {
+              "input": "proceedings_before_commencement_day",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "proceedings_brought_under_old_act",
+              "value": true
+            },
+            {
+              "input": "proceedings_on_or_after_commencement_day_in_acc_",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the exact nature of the proceedings is not modeled",
+          "the definition of 'proceedings' is not fully expanded",
+          "the effect of Schedule 2 to the Insolvency Law Reform Act 2016 is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "proceedings_brought_under_old_act"
+              },
+              {
+                "var": "proceedings_before_commencement_day"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "proceedings_brought_under_old_act"
+              },
+              {
+                "var": "proceedings_on_or_after_commencement_day_in_acc_"
+              }
+            ]
+          }
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_old_act_applies_to_ongoing_proceedings (arg_proceedings_brought_under_old_act arg_proceedings_before_commencement_day arg_proceedings_on_or_after_commencement_day_in_acc_ : Bool) : Bool :=\n  ((arg_proceedings_brought_under_old_act && arg_proceedings_before_commencement_day) || (arg_proceedings_brought_under_old_act && arg_proceedings_on_or_after_commencement_day_in_acc_))\ntheorem candidate_old_act_applies_to_ongoing_proceedings_has_true_case : candidate_old_act_applies_to_ongoing_proceedings true false true = true := by decide\ntheorem candidate_old_act_applies_to_ongoing_proceedings_has_false_case : candidate_old_act_applies_to_ongoing_proceedings false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      },
+      "evidence_span": {
+        "start": 0,
+        "end": 326,
+        "sha256": "573cd7d5de7e68fc278db1b5103a43396d44a19f52e00359640c54053ed099d2"
+      }
+    },
+    "1698d029420518145a03c789cadae547eb306afb2e151b91cd31c9f5f0714333": {
+      "binding": {
+        "segment": {
+          "id": "1698d029420518145a03c789cadae547eb306afb2e151b91cd31c9f5f0714333",
+          "provision": "601",
+          "provision_key": "v3:d062afdf681d5037ec0cf0c314ca5e6791af91c68046f3de3d152dc337972c0d",
+          "locator": "Chapter 5A — Deregistration, and transfer of registration, of companies / Part 5A.1 — Deregistration / section 601 Meaning of property",
+          "provision_sha256": "d68f0c177c35430950a6e2e34ab9f2fab64996b803acdc5788ab55564eafd681",
+          "start": 0,
+          "end": 514,
+          "sha256": "d68f0c177c35430950a6e2e34ab9f2fab64996b803acdc5788ab55564eafd681"
+        },
+        "baseline_sha256": "8b42c0d0fbc1665f0f811812542e4a699a577e41b13342ab30d1257c3a539fcc",
+        "baseline_errors": [
+          "inputs must be distinct short lowercase identifiers",
+          "unknown or repeated input, or non-Boolean literal",
+          "inputs must be distinct short lowercase identifiers"
+        ]
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3156.14,
+            "prompt_sha256": "2222159615f3a0317e77c956de5c619a56076683a5b148e01d6643128bb20fc7",
+            "prompt_variant": "boolean-line-identifier-v1",
+            "prompt_tokens": 454,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 206,
+            "load_duration_ns": 129494285
+          }
+        }
+      ],
+      "candidate": {
+        "name": "property_includes_retention_of_title",
+        "meaning": "true means the security interest in the property is vested in the company because of the operation of section 588FL of this Act",
+        "inputs": [
+          "security_interest_vested_in_company",
+          "section_588fl_operation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "security_interest_vested_in_company",
+              "value": true
+            },
+            {
+              "input": "section_588fl_operation",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5",
+        "limitations": [
+          "does not model the definition of 'property' from section 9",
+          "does not model the definition of 'PPSA retention of title property' from section 51F",
+          "does not model the inclusion of PPSA retention of title property from section 588FL"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "security_interest_vested_in_company"
+          },
+          {
+            "var": "section_588fl_operation"
+          }
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_property_includes_retention_of_title (arg_security_interest_vested_in_company arg_section_588fl_operation : Bool) : Bool :=\n  (arg_security_interest_vested_in_company && arg_section_588fl_operation)\ntheorem candidate_property_includes_retention_of_title_has_true_case : candidate_property_includes_retention_of_title true true = true := by decide\ntheorem candidate_property_includes_retention_of_title_has_false_case : candidate_property_includes_retention_of_title false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      },
+      "evidence_span": {
+        "start": 38,
+        "end": 423,
+        "sha256": "d349a3a20b297ba917c6fb99e2f7d3f02eaf04dd8f4d2f53a7ccc426794fd7f8"
+      }
+    },
+    "e07c1115710cb9d64a8e65dedda1f65f7c7ddabc95a9f13fe3df764bcef1e51e": {
+      "binding": {
+        "segment": {
+          "id": "e07c1115710cb9d64a8e65dedda1f65f7c7ddabc95a9f13fe3df764bcef1e51e",
+          "provision": "907A",
+          "provision_key": "v3:b3dc4d953f673e7a4c2f6dbbcee59877f3f5d9681ef875d681d1fef9caf3bf32",
+          "locator": "Chapter 7 — Financial services and markets / Part 7.5A — Regulation of derivative transactions and derivative trade repositories / Division 8 — Other matters / section 907A Other prohibitions on holding out",
+          "provision_sha256": "f41a2b26b149ff5fff02d6d52f86fbd14ec2dcefb16ad15f82986d37297bbd8a",
+          "start": 0,
+          "end": 805,
+          "sha256": "f41a2b26b149ff5fff02d6d52f86fbd14ec2dcefb16ad15f82986d37297bbd8a"
+        },
+        "baseline_sha256": "92816662b94a4fbb76b2b17294f676a83e482b2af01afe2ffbf659ffdc334380",
+        "baseline_errors": [
+          "inputs must be distinct short lowercase identifiers",
+          "inputs must be distinct short lowercase identifiers",
+          "inputs must be distinct short lowercase identifiers"
+        ]
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1616.39,
+            "prompt_sha256": "1844b7a5353b7c3e35d4843cdba91a755895909765654147f884f7435653a327",
+            "prompt_variant": "boolean-line-identifier-v1",
+            "prompt_tokens": 548,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 143,
+            "load_duration_ns": 128148393
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prohibits_holding_out_licence",
+        "meaning": "true means the person is prohibited from holding out that they have an Australian derivative trade repository licence",
+        "inputs": [
+          "has_licence"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "has_licence",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L3",
+        "limitations": [
+          "the text does not specify what constitutes 'holding out'",
+          "the text does not specify the consequences beyond being an offence",
+          "the text does not specify the definition of an 'Australian derivative trade repository licence'"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "has_licence"
+        }
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prohibits_holding_out_licence (arg_has_licence : Bool) : Bool :=\n  (!arg_has_licence)\ntheorem candidate_prohibits_holding_out_licence_has_true_case : candidate_prohibits_holding_out_licence false = true := by decide\ntheorem candidate_prohibits_holding_out_licence_has_false_case : candidate_prohibits_holding_out_licence true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      },
+      "evidence_span": {
+        "start": 67,
+        "end": 144,
+        "sha256": "3aeffd15760b7c55622109cfac00f5cb3b24479a75be52c8ddd44b30b0cc72be"
+      }
+    },
+    "32fd6309dcc6618d7be1d3b1498ac9095cf4f760bb96d5bc92b0ca7703a2874c": {
+      "binding": {
+        "segment": {
+          "id": "32fd6309dcc6618d7be1d3b1498ac9095cf4f760bb96d5bc92b0ca7703a2874c",
+          "provision": "670D",
+          "provision_key": "v3:fc373396d9a75a095ea2288b2c353bca2e1c8a2e4532bdf8e9dd9b0dc097ae5e",
+          "locator": "Chapter 6B — Rights and liabilities in relation to Chapter 6 and 6A matters / section 670D Defences against prosecutions under subsection 670A(3) and actions under section 670B",
+          "provision_sha256": "83b7983219f66d7a897eb22a489591aee3582f87064bdec4ce5676c8a07901cf",
+          "start": 0,
+          "end": 2469,
+          "sha256": "83b7983219f66d7a897eb22a489591aee3582f87064bdec4ce5676c8a07901cf"
+        },
+        "baseline_sha256": "301f8f6502113ca87a6a7c05ee36cef6b7f29acfb7a1bdcf3531c5434424561c",
+        "baseline_errors": [
+          "inputs must be distinct short lowercase identifiers",
+          "evidence span must contain 8–2000 characters",
+          "inputs must be distinct short lowercase identifiers"
+        ]
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1844.82,
+            "prompt_sha256": "9dc726d44a7c58cad45278b8d6afe6baf06300318d1df34ab5d56fdf09775640",
+            "prompt_variant": "boolean-line-identifier-v1",
+            "prompt_tokens": 969,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 159,
+            "load_duration_ns": 130374373
+          }
+        }
+      ],
+      "candidate": {
+        "name": "not_knowing_statement_misleading",
+        "meaning": "true means the person did not know that the statement was misleading or deceptive",
+        "inputs": [
+          "statement_misleading",
+          "person_knew_statement_misleading"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "statement_misleading",
+              "value": true
+            },
+            {
+              "input": "person_knew_statement_misleading",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L3",
+        "limitations": [
+          "the nature of the misleading statement is not modeled",
+          "the context of the document is not modeled",
+          "the legal consequences of the defense are not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "statement_misleading"
+          },
+          {
+            "not": {
+              "var": "person_knew_statement_misleading"
+            }
+          }
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_not_knowing_statement_misleading (arg_statement_misleading arg_person_knew_statement_misleading : Bool) : Bool :=\n  (arg_statement_misleading && (!arg_person_knew_statement_misleading))\ntheorem candidate_not_knowing_statement_misleading_has_true_case : candidate_not_knowing_statement_misleading true false = true := by decide\ntheorem candidate_not_knowing_statement_misleading_has_false_case : candidate_not_knowing_statement_misleading false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      },
+      "evidence_span": {
+        "start": 137,
+        "end": 437,
+        "sha256": "ef2ca71fbe83e234897fee6ad6355056951b5f8983eb282c8938d583903e1d20"
+      }
+    },
+    "645327a94836cbd09f37f0f238f50d444dc71f7a25d3af91d7413b80e5bc6f67": {
+      "binding": {
+        "segment": {
+          "id": "645327a94836cbd09f37f0f238f50d444dc71f7a25d3af91d7413b80e5bc6f67",
+          "provision": "700",
+          "provision_key": "v3:fd86a6f786209c9ed7a9b25ac5021c2862da4a40927117c05792d4324991da60",
+          "locator": "Chapter 6D — Fundraising / Part 6D.1 — Application of the fundraising provisions / section 700 Coverage of the fundraising rules",
+          "provision_sha256": "3aa9d0b6ae223bbb958cf0c5d53635513064bbeb042aade012157e8e641263d2",
+          "start": 0,
+          "end": 685,
+          "sha256": "3aa9d0b6ae223bbb958cf0c5d53635513064bbeb042aade012157e8e641263d2"
+        },
+        "baseline_sha256": "4dbad02023c110a46581793faab64724a35112f08d5a1e0f0bb28e3e9fecac14",
+        "baseline_errors": [
+          "inputs must be distinct short lowercase identifiers",
+          "inputs must be distinct short lowercase identifiers",
+          "inputs must be distinct short lowercase identifiers"
+        ]
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2252.54,
+            "prompt_sha256": "2dfc99bdca42126075cf1d4cc5e96d9ad6654b941882c4ee3269145e101df13e",
+            "prompt_variant": "boolean-line-identifier-v1",
+            "prompt_tokens": 492,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 178,
+            "load_duration_ns": 136595653
+          }
+        }
+      ],
+      "candidate": {
+        "name": "securities_excluded_from_chapter_700",
+        "meaning": "true means the security is excluded from the scope of Chapter 7 under section 700",
+        "inputs": [
+          "notice_given",
+          "security_defined_in_92_5_e_or_f",
+          "simple_corporate_bonds_depository_interest"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "security_defined_in_92_5_e_or_f",
+              "value": false
+            },
+            {
+              "input": "simple_corporate_bonds_depository_interest",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5",
+        "limitations": [
+          "definition of 'securities' in Chapter 7 is not fully modeled",
+          "reference to CCIV and section 1240G is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "security_defined_in_92_5_e_or_f"
+                }
+              },
+              {
+                "var": "simple_corporate_bonds_depository_interest"
+              }
+            ]
+          },
+          {
+            "var": "notice_given"
+          }
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_securities_excluded_from_chapter_700 (arg_notice_given arg_security_defined_in_92_5_e_or_f arg_simple_corporate_bonds_depository_interest : Bool) : Bool :=\n  (((!arg_security_defined_in_92_5_e_or_f) && arg_simple_corporate_bonds_depository_interest) || arg_notice_given)\ntheorem candidate_securities_excluded_from_chapter_700_has_true_case : candidate_securities_excluded_from_chapter_700 false false true = true := by decide\ntheorem candidate_securities_excluded_from_chapter_700_has_false_case : candidate_securities_excluded_from_chapter_700 false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      },
+      "evidence_span": {
+        "start": 137,
+        "end": 497,
+        "sha256": "0e02101c7eff68e93201aeb05cf882acf733f2441a21ba959f8219fd931bb35f"
+      }
+    },
+    "259bc350250d08b146681a97958a4ccd0669b5dfe24bc12b5912712c695c4c93": {
+      "binding": {
+        "segment": {
+          "id": "259bc350250d08b146681a97958a4ccd0669b5dfe24bc12b5912712c695c4c93",
+          "provision": "820E",
+          "provision_key": "v3:1995d0bb210ee047d343ab3d8d3b553747d7682469d44d5f95a9a61f36e4870e",
+          "locator": "Chapter 7 — Financial services and markets / Part 7.3 — Licensing of clearing and settlement facilities / Division 1 — Requirement to be licensed / section 820E Criteria for declarations that clearing and settlement facilities have a material connection with this jurisdiction",
+          "provision_sha256": "6f094dd987adb6a87023c8c73f2559d8da250aec25444a08b56d590b8f605fa2",
+          "start": 0,
+          "end": 3297,
+          "sha256": "6f094dd987adb6a87023c8c73f2559d8da250aec25444a08b56d590b8f605fa2"
+        },
+        "baseline_sha256": "7dc4348119daefdb248b20e45c617f3134d391f4eb7455ff6129d1d62cf4ecce",
+        "baseline_errors": [
+          "inputs must be distinct short lowercase identifiers",
+          "inputs must be distinct short lowercase identifiers",
+          "candidate fields do not match the schema"
+        ]
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4750.2,
+            "prompt_sha256": "9a78d86defb92aaa82f27e7db2f58a21ad418a8f8d4b14a83d563aa0b7f013fd",
+            "prompt_variant": "boolean-line-identifier-v1",
+            "prompt_tokens": 1152,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 331,
+            "load_duration_ns": 129362636
+          }
+        }
+      ],
+      "candidate": {
+        "name": "connection_exists",
+        "meaning": "true means the facility has a connection with this jurisdiction as defined in the criteria",
+        "inputs": [
+          "operations_in_jurisdiction",
+          "services_for_australian_currency",
+          "services_for_domestic_issuer",
+          "services_for_jurisdictional_asset",
+          "services_for_jurisdictional_rate",
+          "services_for_jurisdictional_index",
+          "services_for_jurisdictional_commodity",
+          "participants_resident_in_jurisdiction_current_or"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "operations_in_jurisdiction",
+              "value": true
+            },
+            {
+              "input": "services_for_australian_currency",
+              "value": true
+            },
+            {
+              "input": "services_for_domestic_issuer",
+              "value": true
+            },
+            {
+              "input": "services_for_jurisdictional_asset",
+              "value": true
+            },
+            {
+              "input": "services_for_jurisdictional_rate",
+              "value": true
+            },
+            {
+              "input": "services_for_jurisdictional_index",
+              "value": true
+            },
+            {
+              "input": "services_for_jurisdictional_commodity",
+              "value": true
+            },
+            {
+              "input": "participants_resident_in_jurisdiction_current_or",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6, L7, L8",
+        "limitations": [
+          "participants_resident_in_jurisdiction_expected",
+          "arrangement_with_licence_holder",
+          "arrangement_with_payments_system",
+          "circumstances_under_820F"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "operations_in_jurisdiction"
+          },
+          {
+            "var": "services_for_australian_currency"
+          },
+          {
+            "var": "services_for_domestic_issuer"
+          },
+          {
+            "var": "services_for_jurisdictional_asset"
+          },
+          {
+            "var": "services_for_jurisdictional_rate"
+          },
+          {
+            "var": "services_for_jurisdictional_index"
+          },
+          {
+            "var": "services_for_jurisdictional_commodity"
+          },
+          {
+            "var": "participants_resident_in_jurisdiction_current_or"
+          }
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_connection_exists (arg_operations_in_jurisdiction arg_services_for_australian_currency arg_services_for_domestic_issuer arg_services_for_jurisdictional_asset arg_services_for_jurisdictional_rate arg_services_for_jurisdictional_index arg_services_for_jurisdictional_commodity arg_participants_resident_in_jurisdiction_current_or : Bool) : Bool :=\n  (arg_operations_in_jurisdiction && arg_services_for_australian_currency && arg_services_for_domestic_issuer && arg_services_for_jurisdictional_asset && arg_services_for_jurisdictional_rate && arg_services_for_jurisdictional_index && arg_services_for_jurisdictional_commodity && arg_participants_resident_in_jurisdiction_current_or)\ntheorem candidate_connection_exists_has_true_case : candidate_connection_exists true true true true true true true true = true := by decide\ntheorem candidate_connection_exists_has_false_case : candidate_connection_exists false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      },
+      "evidence_span": {
+        "start": 544,
+        "end": 811,
+        "sha256": "25b409a68b2773687dcc38e94a9be115b8f58a4d4d39c90657b59701b237f96b"
+      }
+    },
+    "ebe17ec4de532e14c717beb987abf3114acf4c4cf98b6919b06e2df5390a66de": {
+      "binding": {
+        "segment": {
+          "id": "ebe17ec4de532e14c717beb987abf3114acf4c4cf98b6919b06e2df5390a66de",
+          "provision": "1317AAB",
+          "provision_key": "v3:f934fa3810ce171a5ac4e79d976c40c137144eec9398e6f9da6d313edaf9607b",
+          "locator": "Chapter 9 — Miscellaneous / Part 9.4AAA — Protection for whistleblowers / section 1317AAB Meaning of regulated entity",
+          "provision_sha256": "59b3f8fb545709f50299d86afdbffb40cbf3770069b0426fef32ea09ea6aefcf",
+          "start": 0,
+          "end": 840,
+          "sha256": "59b3f8fb545709f50299d86afdbffb40cbf3770069b0426fef32ea09ea6aefcf"
+        },
+        "baseline_sha256": "bd25e2baaca0c26d24ba97e67fc518541112c16b3776d385071ccbeebe3df6bd",
+        "baseline_errors": [
+          "evidence must be supplied line IDs",
+          "inputs must be distinct short lowercase identifiers",
+          "candidate fields do not match the schema"
+        ]
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4505.18,
+            "prompt_sha256": "e19b19225e40b2d63dcf756fe2f2bed6317b34a04dd2ec7dfcc15a4bb6af2192",
+            "prompt_variant": "boolean-line-identifier-v1",
+            "prompt_tokens": 548,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 332,
+            "load_duration_ns": 129427318
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_regulated_entity",
+        "meaning": "true means the entity is explicitly listed in subsection (a) to (g) of section 1317AAB",
+        "inputs": [
+          "is_company",
+          "is_corporation_with_51xx",
+          "is_adi_or_subsidary",
+          "is_general_insurer_or_subsidary",
+          "is_life_company_or_subsidary",
+          "is_superannuation_entity_or_trustee",
+          "is_prescribed_entity"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_company",
+              "value": true
+            },
+            {
+              "input": "is_corporation_with_51xx",
+              "value": true
+            },
+            {
+              "input": "is_adi_or_subsidary",
+              "value": true
+            },
+            {
+              "input": "is_general_insurer_or_subsidary",
+              "value": true
+            },
+            {
+              "input": "is_life_company_or_subsidary",
+              "value": true
+            },
+            {
+              "input": "is_superannuation_entity_or_trustee",
+              "value": true
+            },
+            {
+              "input": "is_prescribed_entity",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "The definition does not include all entities, only those explicitly listed",
+          "The meaning of 'ADI', 'NOHC', and other terms is not defined in this segment",
+          "The term 'prescribed by the regulations' is not defined in this segment"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "is_company"
+          },
+          {
+            "var": "is_corporation_with_51xx"
+          },
+          {
+            "var": "is_adi_or_subsidary"
+          },
+          {
+            "var": "is_general_insurer_or_subsidary"
+          },
+          {
+            "var": "is_life_company_or_subsidary"
+          },
+          {
+            "var": "is_superannuation_entity_or_trustee"
+          },
+          {
+            "var": "is_prescribed_entity"
+          }
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_regulated_entity (arg_is_company arg_is_corporation_with_51xx arg_is_adi_or_subsidary arg_is_general_insurer_or_subsidary arg_is_life_company_or_subsidary arg_is_superannuation_entity_or_trustee arg_is_prescribed_entity : Bool) : Bool :=\n  (arg_is_company && arg_is_corporation_with_51xx && arg_is_adi_or_subsidary && arg_is_general_insurer_or_subsidary && arg_is_life_company_or_subsidary && arg_is_superannuation_entity_or_trustee && arg_is_prescribed_entity)\ntheorem candidate_is_regulated_entity_has_true_case : candidate_is_regulated_entity true true true true true true true = true := by decide\ntheorem candidate_is_regulated_entity_has_false_case : candidate_is_regulated_entity false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      },
+      "evidence_span": {
+        "start": 0,
+        "end": 96,
+        "sha256": "94b09e2e95b206fc12e88c1be19d129a6e2c58c66ca26d35782d58e15bc2202c"
+      }
+    },
+    "26dca4c2155c96acc9e010e3aa370a947caced7eac303a88b30d643a5c4be05d": {
+      "binding": {
+        "segment": {
+          "id": "26dca4c2155c96acc9e010e3aa370a947caced7eac303a88b30d643a5c4be05d",
+          "provision": "249S",
+          "provision_key": "v3:f017646fcbc8508301bd9ec701281d64901adf5b252a776e431375b5260773f8",
+          "locator": "Chapter 2G — Meetings / Part 2G.2 — Meetings of members of companies / Division 5 — Holding meetings of members / section 249S Reasonable opportunity to participate",
+          "provision_sha256": "6291b55596b1e455c9c2eb8d9f4fa1f47e35d8a8b265b49e743a392631dc4a51",
+          "start": 0,
+          "end": 2045,
+          "sha256": "6291b55596b1e455c9c2eb8d9f4fa1f47e35d8a8b265b49e743a392631dc4a51"
+        },
+        "baseline_sha256": "0657c4d2d8895ef4811d2ae68262afd04ed7aeb7c9917ff85c7accfa179210a7",
+        "baseline_errors": [
+          "unknown or repeated input, or non-Boolean literal",
+          "unknown or repeated input, or non-Boolean literal",
+          "unknown or repeated input, or non-Boolean literal"
+        ]
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 6140.3,
+            "prompt_sha256": "3368e3aa6f7125ab28bcb38e292a84ab1ec230d5267fdacd889ac51921edd813",
+            "prompt_variant": "boolean-line-identifier-v1",
+            "prompt_tokens": 807,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 421,
+            "load_duration_ns": 132266999
+          }
+        }
+      ],
+      "candidate": {
+        "name": "reasonable_opportunity_to_participate",
+        "meaning": "true means the members entitled to attend the meeting, as a whole, have a reasonable opportunity to participate in the meeting.",
+        "inputs": [
+          "notice_of_meeting_published",
+          "meeting_held_at_one_physical_venue",
+          "meeting_held_at_multiple_physical_venues",
+          "virtual_meeting_technology_used",
+          "technology_reasonable",
+          "members_able_to_ask_questions",
+          "members_able_to_make_comments"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_of_meeting_published",
+              "value": true
+            },
+            {
+              "input": "meeting_held_at_one_physical_venue",
+              "value": true
+            },
+            {
+              "input": "virtual_meeting_technology_used",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "notice_of_meeting_published",
+              "value": true
+            },
+            {
+              "input": "meeting_held_at_multiple_physical_venues",
+              "value": true
+            },
+            {
+              "input": "technology_reasonable",
+              "value": true
+            },
+            {
+              "input": "members_able_to_ask_questions",
+              "value": true
+            },
+            {
+              "input": "members_able_to_make_comments",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "notice_of_meeting_published",
+              "value": true
+            },
+            {
+              "input": "virtual_meeting_technology_used",
+              "value": true
+            },
+            {
+              "input": "technology_reasonable",
+              "value": true
+            },
+            {
+              "input": "members_able_to_ask_questions",
+              "value": true
+            },
+            {
+              "input": "members_able_to_make_comments",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2",
+        "limitations": [
+          "the definition of 'reasonable' is not explicitly defined in the segment",
+          "the context of 'reasonable opportunity' is not fully modeled in terms of member participation",
+          "the consequences of a breach are referenced but not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_of_meeting_published"
+              },
+              {
+                "var": "meeting_held_at_one_physical_venue"
+              },
+              {
+                "not": {
+                  "var": "virtual_meeting_technology_used"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "notice_of_meeting_published"
+              },
+              {
+                "var": "meeting_held_at_multiple_physical_venues"
+              },
+              {
+                "var": "technology_reasonable"
+              },
+              {
+                "var": "members_able_to_ask_questions"
+              },
+              {
+                "var": "members_able_to_make_comments"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "notice_of_meeting_published"
+              },
+              {
+                "var": "virtual_meeting_technology_used"
+              },
+              {
+                "var": "technology_reasonable"
+              },
+              {
+                "var": "members_able_to_ask_questions"
+              },
+              {
+                "var": "members_able_to_make_comments"
+              }
+            ]
+          }
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_reasonable_opportunity_to_participate (arg_notice_of_meeting_published arg_meeting_held_at_one_physical_venue arg_meeting_held_at_multiple_physical_venues arg_virtual_meeting_technology_used arg_technology_reasonable arg_members_able_to_ask_questions arg_members_able_to_make_comments : Bool) : Bool :=\n  ((arg_notice_of_meeting_published && arg_meeting_held_at_one_physical_venue && (!arg_virtual_meeting_technology_used)) || (arg_notice_of_meeting_published && arg_meeting_held_at_multiple_physical_venues && arg_technology_reasonable && arg_members_able_to_ask_questions && arg_members_able_to_make_comments) || (arg_notice_of_meeting_published && arg_virtual_meeting_technology_used && arg_technology_reasonable && arg_members_able_to_ask_questions && arg_members_able_to_make_comments))\ntheorem candidate_reasonable_opportunity_to_participate_has_true_case : candidate_reasonable_opportunity_to_participate true false false true true true true = true := by decide\ntheorem candidate_reasonable_opportunity_to_participate_has_false_case : candidate_reasonable_opportunity_to_participate false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      },
+      "evidence_span": {
+        "start": 0,
+        "end": 214,
+        "sha256": "7ea83e9cda985ec705ef50659e9c6cc0eaf6ba0331a9330f18f7e68169b05463"
+      }
+    },
+    "f23b02afdc85a2cdd6e99b5484c1e541cc375e79575aa36af072d0f7c0f8d943": {
+      "binding": {
+        "segment": {
+          "id": "f23b02afdc85a2cdd6e99b5484c1e541cc375e79575aa36af072d0f7c0f8d943",
+          "provision": "9AD",
+          "provision_key": "v3:2c97bc078ab055e951df9fb45a492c72b3f938b8f6e37962f5fc520300b46df0",
+          "locator": "Chapter 1 — Introductory / Part 1.2 — Interpretation / Division 1 — General / section 9AD Meaning of officer",
+          "provision_sha256": "7e92a1304a4883739fd6b3154c0a2998b0ab96e1888d763fd0233a748f30f52a",
+          "start": 0,
+          "end": 2544,
+          "sha256": "7e92a1304a4883739fd6b3154c0a2998b0ab96e1888d763fd0233a748f30f52a"
+        },
+        "baseline_sha256": "de83b289fe5f343ccbb9036660fdc1bf34e34a39e7438c3b6a1fffeb5519f6b0",
+        "baseline_errors": [
+          "candidate fields do not match the schema",
+          "inputs must be distinct short lowercase identifiers",
+          "candidate fields do not match the schema"
+        ]
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4486.64,
+            "prompt_sha256": "af750d76539c4173ad16f29567de65f559eceee26c3205efb1ba159398f94e65",
+            "prompt_variant": "boolean-line-identifier-v1",
+            "prompt_tokens": 985,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 351,
+            "load_duration_ns": 129774717
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5262.19,
+            "prompt_sha256": "3f1eddb145e55fa5e2216a6e1834b52c8ed112c65a33ae4bd9974f5cc44e9435",
+            "prompt_variant": "boolean-line-identifier-v1",
+            "prompt_tokens": 1355,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 379,
+            "load_duration_ns": 132573048
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        }
+      ]
+    },
+    "5a2cb493a63f3ea45c6ff132edb2431a9bcb638ed6622721ef777bcb630aa1f6": {
+      "binding": {
+        "segment": {
+          "id": "5a2cb493a63f3ea45c6ff132edb2431a9bcb638ed6622721ef777bcb630aa1f6",
+          "provision": "1242C",
+          "provision_key": "v3:2097669f7929aa3f99776446b7a35047272380230c820089039e39f78adfaf2f",
+          "locator": "Chapter 8B — Corporate collective investment vehicles / Part 8B.8 — Miscellaneous / section 1242C Falsification of books",
+          "provision_sha256": "fa92d44bdd55d0b34ac81b25cef16ead665cfa607ec1d293ecf5321b874f3fc8",
+          "start": 0,
+          "end": 624,
+          "sha256": "fa92d44bdd55d0b34ac81b25cef16ead665cfa607ec1d293ecf5321b874f3fc8"
+        },
+        "baseline_sha256": "5750daa8e9598b3d777aceeca0385b25f211d971d971212677c6cb29026f21a5",
+        "baseline_errors": [
+          "unknown or repeated input, or non-Boolean literal",
+          "unknown or repeated input, or non-Boolean literal",
+          "unknown or repeated input, or non-Boolean literal"
+        ]
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3874.09,
+            "prompt_sha256": "79f41c1897303ac11bea67eb8b9794c5e5049a480454637c7ba28aae7317005d",
+            "prompt_variant": "boolean-line-identifier-v1",
+            "prompt_tokens": 528,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 281,
+            "load_duration_ns": 127265744
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3342.2,
+            "prompt_sha256": "b85fc05cc13351dbe5e31e021eb2071260f6859ba7720fc8c17a780515ea8f69",
+            "prompt_variant": "boolean-line-identifier-v1",
+            "prompt_tokens": 833,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 240,
+            "load_duration_ns": 130292148
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        }
+      ]
+    }
+  },
+  "totals": {
+    "selected": 12,
+    "unreviewed": 10,
+    "failed": 2,
+    "usage": {
+      "attempts": 14,
+      "prompt_tokens": 10972,
+      "generated_tokens": 3653,
+      "elapsed_ms": 50315.64,
+      "attempts_without_usage": 0
+    }
+  }
+}

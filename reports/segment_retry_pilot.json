@@ -1,0 +1,973 @@
+{
+  "config": {
+    "source_key": "corporations-act-2001",
+    "version_id": "C2026C00545",
+    "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+    "checkpoint_config": {
+      "version": 1,
+      "extractor_version": 5,
+      "source_key": "corporations-act-2001",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "max_chars": 6000,
+      "model": "qwen3:8b",
+      "task": "Identify one explicit Boolean condition stated in this segment. Use only conditions supported by the cited line and list missing context.",
+      "check_lean": true
+    },
+    "limit": 12,
+    "attempts": 2,
+    "variant": "constrained-evidence-refine-v1",
+    "selection": "first failed records in checkpoint order",
+    "selected": [
+      "e03840919419dcbf249a5519fa2ddd570fba9222efbe0036e3caca4e7383f5d8",
+      "1ce32ed13c8a052ee06b77434ea8a28d090e4befc68d25399a194b43f964e230",
+      "60ff44fb619018443dfd42a03bdf4b6ad1852ef7f179e93e6b3d39effb11f118",
+      "108bedb53146fe5beab4ab41d3aa9fa0bedecc95c84efc0842be2b15ad71b369",
+      "b65c83a3bca1a1d0a76a40950511cb9d9ded493d301a4dbfc75cf0f495a91ad1",
+      "13050d7c9325e4e5516baa1e70b1653bf92ce4c806295318d41189e08a309195",
+      "b158380a9503ae4478d3517f9f2a0736ede1492f46f2857e7c3ac179f98435d0",
+      "bd87cc9411d140d8490440936b150a58f71bdeaaeb1b7d185797866ca1eedb79",
+      "bf951d43576348e9069b3fd3d04f8c016cf54635c550f8a42683fd57f0ffa1cf",
+      "38b50c018227178ce36833a6c7594478d7eb8350a74db4656fe4a1436c917c7b",
+      "f23b02afdc85a2cdd6e99b5484c1e541cc375e79575aa36af072d0f7c0f8d943",
+      "e2b03a4b3f27b8f77dea33967d36334af5d536b3fc2abb065f5043f6febd7627"
+    ]
+  },
+  "results": {
+    "e03840919419dcbf249a5519fa2ddd570fba9222efbe0036e3caca4e7383f5d8": {
+      "binding": {
+        "segment": {
+          "id": "e03840919419dcbf249a5519fa2ddd570fba9222efbe0036e3caca4e7383f5d8",
+          "provision": "5A",
+          "provision_key": "v3:a78e3e0011f954b2ad4694d783f08a3de0967a759ea314c319a6feb98feb353a",
+          "locator": "Chapter 1 — Introductory / Part 1.1 — Preliminary / section 5A Application to the Crown",
+          "provision_sha256": "783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607",
+          "start": 0,
+          "end": 857,
+          "sha256": "783a2f2d3c360af98ed5cb65b4e9c1c9ee44f17ca0d310a1bbfabb7a52bd0607"
+        },
+        "baseline_sha256": "000178b9d292efa0898d7fa8555583cf28184dea1c794e4030741b9b5eab381c",
+        "baseline_errors": [
+          "evidence must be one of the supplied line IDs",
+          "inputs must be distinct short lowercase identifiers",
+          "unknown or repeated input, or non-Boolean literal"
+        ]
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3155.26,
+            "prompt_sha256": "265fd0648b2f08c1a6f02e159915f64e0492f9158bd853215de179e99b6f5ed6",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 537,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 267,
+            "load_duration_ns": 137053063
+          }
+        }
+      ],
+      "candidate": {
+        "name": "crown_bound_in_right_of_commonwealth",
+        "meaning": "true means the Crown is bound in the right of the Commonwealth",
+        "inputs": [
+          "chapter_5_binds_crown_commonwealth",
+          "chapter_5_not_part_5_8",
+          "chapter_6_6a_6b_6c_6d",
+          "chapter_5d_6ca_7_regulations"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "chapter_5_binds_crown_commonwealth",
+              "value": true
+            },
+            {
+              "input": "chapter_5_not_part_5_8",
+              "value": true
+            },
+            {
+              "input": "chapter_6_6a_6b_6c_6d",
+              "value": true
+            },
+            {
+              "input": "chapter_5d_6ca_7_regulations",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5",
+        "limitations": [
+          "the exact scope of 'right of the Commonwealth' is not modeled",
+          "the effect of regulations on binding is not fully modeled",
+          "the distinction between 'right of the Commonwealth' and other rights is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "chapter_5_binds_crown_commonwealth"
+          },
+          {
+            "var": "chapter_5_not_part_5_8"
+          },
+          {
+            "var": "chapter_6_6a_6b_6c_6d"
+          },
+          {
+            "var": "chapter_5d_6ca_7_regulations"
+          }
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_crown_bound_in_right_of_commonwealth (arg_chapter_5_binds_crown_commonwealth arg_chapter_5_not_part_5_8 arg_chapter_6_6a_6b_6c_6d arg_chapter_5d_6ca_7_regulations : Bool) : Bool :=\n  (arg_chapter_5_binds_crown_commonwealth && arg_chapter_5_not_part_5_8 && arg_chapter_6_6a_6b_6c_6d && arg_chapter_5d_6ca_7_regulations)\ntheorem candidate_crown_bound_in_right_of_commonwealth_has_true_case : candidate_crown_bound_in_right_of_commonwealth true true true true = true := by decide\ntheorem candidate_crown_bound_in_right_of_commonwealth_has_false_case : candidate_crown_bound_in_right_of_commonwealth false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      },
+      "evidence_span": {
+        "start": 226,
+        "end": 481,
+        "sha256": "d4bb593a05ce8cf4f28632aa3931d7b388532c7697f1e416abc4c98b4f649c2c"
+      }
+    },
+    "1ce32ed13c8a052ee06b77434ea8a28d090e4befc68d25399a194b43f964e230": {
+      "binding": {
+        "segment": {
+          "id": "1ce32ed13c8a052ee06b77434ea8a28d090e4befc68d25399a194b43f964e230",
+          "provision": "5E",
+          "provision_key": "v3:f5963b986b2c59351a6522b3311725397d9cb9ee7bf5bb22862e3d2e3166d8cb",
+          "locator": "Chapter 1 — Introductory / Part 1.1A — Interaction between Corporations legislation and State and Territory laws / section 5E Concurrent operation intended",
+          "provision_sha256": "7f5c6b420c13464b2480b668a7284ed9d4e9d96ca783c80afd66d9d5d6c7441b",
+          "start": 0,
+          "end": 2089,
+          "sha256": "7f5c6b420c13464b2480b668a7284ed9d4e9d96ca783c80afd66d9d5d6c7441b"
+        },
+        "baseline_sha256": "1b9c1400ba9101f508ae7ff056057952d156b81d85314dc8d6237b5dbd19d126",
+        "baseline_errors": [
+          "name must be a short lowercase identifier",
+          "inputs must describe specific source conditions, not generic placeholders",
+          "name must be a short lowercase identifier"
+        ]
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 7416.89,
+            "prompt_sha256": "5626b896fcde2981de222a48f79fb7cda2d9d618580ae97653fc5e524845817b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 860,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 560,
+            "load_duration_ns": 135158434
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2328.15,
+            "prompt_sha256": "2f9e59de02aab0bf784f43c82b430b4a3068b4ee1f93e2a50d30716b5b829afc",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1373,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 211,
+            "load_duration_ns": 128943742
+          }
+        }
+      ],
+      "candidate": {
+        "name": "corporations_legislation_not_exclude_state_law",
+        "meaning": "true means the Corporations legislation does not exclude or limit the concurrent operation of a law of a State or Territory",
+        "inputs": [
+          "corporations_legislation",
+          "state_or_territory_law"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "corporations_legislation",
+              "value": true
+            },
+            {
+              "input": "state_or_territory_law",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "corporations_legislation",
+              "value": true
+            },
+            {
+              "input": "state_or_territory_law",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "corporations_legislation",
+              "value": true
+            },
+            {
+              "input": "state_or_territory_law",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "the intent of the Corporations legislation is not explicitly defined in this segment",
+          "the definition of 'law of a State or Territory' is not explicitly defined in this segment"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "corporations_legislation"
+              },
+              {
+                "var": "state_or_territory_law"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "corporations_legislation"
+              },
+              {
+                "var": "state_or_territory_law"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "corporations_legislation"
+              },
+              {
+                "var": "state_or_territory_law"
+              }
+            ]
+          }
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_corporations_legislation_not_exclude_state_law (arg_corporations_legislation arg_state_or_territory_law : Bool) : Bool :=\n  ((arg_corporations_legislation && arg_state_or_territory_law) || (arg_corporations_legislation && arg_state_or_territory_law) || (arg_corporations_legislation && arg_state_or_territory_law))\ntheorem candidate_corporations_legislation_not_exclude_state_law_has_true_case : candidate_corporations_legislation_not_exclude_state_law true true = true := by decide\ntheorem candidate_corporations_legislation_not_exclude_state_law_has_false_case : candidate_corporations_legislation_not_exclude_state_law false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      },
+      "evidence_span": {
+        "start": 33,
+        "end": 162,
+        "sha256": "e725cf28f6d3d29d891995c4f5b86362174404841d2ce1e67d84d17e77ecaa5a"
+      }
+    },
+    "60ff44fb619018443dfd42a03bdf4b6ad1852ef7f179e93e6b3d39effb11f118": {
+      "binding": {
+        "segment": {
+          "id": "60ff44fb619018443dfd42a03bdf4b6ad1852ef7f179e93e6b3d39effb11f118",
+          "provision": "9",
+          "provision_key": "v3:7c7c247b2f664edaa0f4a484edfd3035269c63390f644fe139fc536fa4bb6d9d",
+          "locator": "Chapter 1 — Introductory / Part 1.2 — Interpretation / Division 1 — General / section 9 Dictionary",
+          "provision_sha256": "fb5b27ee380bce33d79b9850eedbb7a3f152bba41e792b3f587e1b1a4b5a76a8",
+          "start": 11974,
+          "end": 17941,
+          "sha256": "26a9fbbadc7164d759f5536ea0be28d49deb7b8f1e71f8b2908a1558496c9e4b"
+        },
+        "baseline_sha256": "e417621458c49170b121be4ac5e721f44c77a9753e476d6980a4bd0e8236022d",
+        "baseline_errors": [
+          "inputs must be distinct short lowercase identifiers",
+          "inputs must be distinct short lowercase identifiers",
+          "inputs must be distinct short lowercase identifiers"
+        ]
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4557.53,
+            "prompt_sha256": "b2cbc39331141a3ff504ff754e33f3779d769f76c87152d211004b59e5f1b7a3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1923,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 316,
+            "load_duration_ns": 128547127
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 4381.03,
+            "prompt_sha256": "44ed165e3f48934412f736d37608cde09bfd07536e0e5d93abf4a5e7b044669a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 2231,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 313,
+            "load_duration_ns": 129405224
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        }
+      ]
+    },
+    "108bedb53146fe5beab4ab41d3aa9fa0bedecc95c84efc0842be2b15ad71b369": {
+      "binding": {
+        "segment": {
+          "id": "108bedb53146fe5beab4ab41d3aa9fa0bedecc95c84efc0842be2b15ad71b369",
+          "provision": "9",
+          "provision_key": "v3:7c7c247b2f664edaa0f4a484edfd3035269c63390f644fe139fc536fa4bb6d9d",
+          "locator": "Chapter 1 — Introductory / Part 1.2 — Interpretation / Division 1 — General / section 9 Dictionary",
+          "provision_sha256": "fb5b27ee380bce33d79b9850eedbb7a3f152bba41e792b3f587e1b1a4b5a76a8",
+          "start": 41461,
+          "end": 47382,
+          "sha256": "f09276be70cda29ffcbb0d51d1c86ed01d22c3fb523584294fbd2704a32abd2d"
+        },
+        "baseline_sha256": "d568aa5dc1c6d7db59469cb6e1950b6c85d73969a11fb44db83a9a691d225672",
+        "baseline_errors": [
+          "inputs must be distinct short lowercase identifiers",
+          "inputs must be distinct short lowercase identifiers",
+          "inputs must be distinct short lowercase identifiers"
+        ]
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3856.07,
+            "prompt_sha256": "57b914018d188fa4eff1509114f6d4dd27d153d3401f9d496c0371d890204d61",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1930,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 254,
+            "load_duration_ns": 132482087
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3147.08,
+            "prompt_sha256": "82ff89bdd3ce3c4954de352443efd5369d1cf08803970706bd9708a37c9c58fb",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 2168,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 243,
+            "load_duration_ns": 139304566
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        }
+      ]
+    },
+    "b65c83a3bca1a1d0a76a40950511cb9d9ded493d301a4dbfc75cf0f495a91ad1": {
+      "binding": {
+        "segment": {
+          "id": "b65c83a3bca1a1d0a76a40950511cb9d9ded493d301a4dbfc75cf0f495a91ad1",
+          "provision": "9",
+          "provision_key": "v3:7c7c247b2f664edaa0f4a484edfd3035269c63390f644fe139fc536fa4bb6d9d",
+          "locator": "Chapter 1 — Introductory / Part 1.2 — Interpretation / Division 1 — General / section 9 Dictionary",
+          "provision_sha256": "fb5b27ee380bce33d79b9850eedbb7a3f152bba41e792b3f587e1b1a4b5a76a8",
+          "start": 59278,
+          "end": 65229,
+          "sha256": "920f809ff408f29f5da901a262c02b0ea448386316039b24ce6b0c3c5eba0a0e"
+        },
+        "baseline_sha256": "b6b1530a210673cb5bf1a0c7fbb5b5aec79cd13c69ee07bba7c733d9914e8650",
+        "baseline_errors": [
+          "inputs must be distinct short lowercase identifiers",
+          "inputs must be distinct short lowercase identifiers",
+          "inputs must be distinct short lowercase identifiers"
+        ]
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3254.46,
+            "prompt_sha256": "e61b5e76951431bedf641f3cce408dafa8ea0ec689fd79850d1fa12ecbc668e1",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1983,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 252,
+            "load_duration_ns": 127716610
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2612.19,
+            "prompt_sha256": "9f339181e6f7168072f1a0791fa2c6bcc19cc021aebe1c3b751f7929053a6454",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 2218,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 222,
+            "load_duration_ns": 133082694
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        }
+      ]
+    },
+    "13050d7c9325e4e5516baa1e70b1653bf92ce4c806295318d41189e08a309195": {
+      "binding": {
+        "segment": {
+          "id": "13050d7c9325e4e5516baa1e70b1653bf92ce4c806295318d41189e08a309195",
+          "provision": "9",
+          "provision_key": "v3:7c7c247b2f664edaa0f4a484edfd3035269c63390f644fe139fc536fa4bb6d9d",
+          "locator": "Chapter 1 — Introductory / Part 1.2 — Interpretation / Division 1 — General / section 9 Dictionary",
+          "provision_sha256": "fb5b27ee380bce33d79b9850eedbb7a3f152bba41e792b3f587e1b1a4b5a76a8",
+          "start": 77175,
+          "end": 83021,
+          "sha256": "bd9261212d724c618635a59c40239f43aede4bb85a547e0fb0b38e12e9bdb366"
+        },
+        "baseline_sha256": "946a3e80d381d6e4fae9461b86e35b2a2e27def6a3dd03a7302e28bec3e58209",
+        "baseline_errors": [
+          "unknown or repeated input, or non-Boolean literal",
+          "unknown or repeated input, or non-Boolean literal",
+          "unknown or repeated input, or non-Boolean literal"
+        ]
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 6816.62,
+            "prompt_sha256": "3614c89aabef00e2b830287fdfafac9b885eb3cceee1adeb8f5a18a11fd9f709",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1973,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 480,
+            "load_duration_ns": 132199673
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1876.55,
+            "prompt_sha256": "f660d74518045a4aee2b342539623d0ba2700b9123d346dd4f4e7bcab6c3d6ca",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 2418,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 151,
+            "load_duration_ns": 136143533
+          }
+        }
+      ],
+      "candidate": {
+        "name": "insolvent_under_administration",
+        "meaning": "a person who, under the Bankruptcy Act 1966, is a bankrupt in respect of a bankruptcy from which the person has not been discharged",
+        "inputs": [
+          "bankrupt_under_bankruptcy_act_1966",
+          "not_discharged_from_bankruptcy"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "bankrupt_under_bankruptcy_act_1966",
+              "value": true
+            },
+            {
+              "input": "not_discharged_from_bankruptcy",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L6, L7",
+        "limitations": [
+          "definition of 'bankrupt' is not modeled",
+          "definition of 'not discharged' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "bankrupt_under_bankruptcy_act_1966"
+          },
+          {
+            "var": "not_discharged_from_bankruptcy"
+          }
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_insolvent_under_administration (arg_bankrupt_under_bankruptcy_act_1966 arg_not_discharged_from_bankruptcy : Bool) : Bool :=\n  (arg_bankrupt_under_bankruptcy_act_1966 && arg_not_discharged_from_bankruptcy)\ntheorem candidate_insolvent_under_administration_has_true_case : candidate_insolvent_under_administration true true = true := by decide\ntheorem candidate_insolvent_under_administration_has_false_case : candidate_insolvent_under_administration false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      },
+      "evidence_span": {
+        "start": 77513,
+        "end": 77691,
+        "sha256": "a85db3151932bc61def1ecd817ce8bfc62b8f58ed475ea71df419d7da01eacd1"
+      }
+    },
+    "b158380a9503ae4478d3517f9f2a0736ede1492f46f2857e7c3ac179f98435d0": {
+      "binding": {
+        "segment": {
+          "id": "b158380a9503ae4478d3517f9f2a0736ede1492f46f2857e7c3ac179f98435d0",
+          "provision": "9",
+          "provision_key": "v3:7c7c247b2f664edaa0f4a484edfd3035269c63390f644fe139fc536fa4bb6d9d",
+          "locator": "Chapter 1 — Introductory / Part 1.2 — Interpretation / Division 1 — General / section 9 Dictionary",
+          "provision_sha256": "fb5b27ee380bce33d79b9850eedbb7a3f152bba41e792b3f587e1b1a4b5a76a8",
+          "start": 83021,
+          "end": 89000,
+          "sha256": "0d7d6dd8c32574ad18364ef243129e9a6ce0d7d378ab65304b5a855c0b895eef"
+        },
+        "baseline_sha256": "80ff6a137ab0c8a03c4da0a717a510c4472864b9c9776bbdda7144467c31021f",
+        "baseline_errors": [
+          "inputs must be distinct short lowercase identifiers",
+          "meaning must be a short statement of the predicate",
+          "meaning must be a short statement of the predicate"
+        ]
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3382.04,
+            "prompt_sha256": "775978c056a3918fcd714d8eee028dd6e25e2b14daceea9f18f75f4a4cb88c9d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1972,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 269,
+            "load_duration_ns": 126862735
+          },
+          "error": "meaning must be a short statement of the predicate"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1718.71,
+            "prompt_sha256": "018dc952adcbe77420d939484bd0e91410f3dc693d8fcb5d9e8740b8e1cda06a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 2262,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 146,
+            "load_duration_ns": 128943432
+          }
+        }
+      ],
+      "candidate": {
+        "name": "investment_contract",
+        "meaning": "a contract, scheme or arrangement that involves the investment of money and the investor acquires or may acquire an interest in property",
+        "inputs": [
+          "money_invested",
+          "property_interest_acquired"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "money_invested",
+              "value": true
+            },
+            {
+              "input": "property_interest_acquired",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "money_invested",
+              "value": true
+            },
+            {
+              "input": "property_interest_acquired",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "terms_of_investment and other aspects are not modeled",
+          "definition is based on substance over form"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "money_invested"
+              },
+              {
+                "var": "property_interest_acquired"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "money_invested"
+              },
+              {
+                "var": "property_interest_acquired"
+              }
+            ]
+          }
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_investment_contract (arg_money_invested arg_property_interest_acquired : Bool) : Bool :=\n  ((arg_money_invested && arg_property_interest_acquired) || (arg_money_invested && arg_property_interest_acquired))\ntheorem candidate_investment_contract_has_true_case : candidate_investment_contract true true = true := by decide\ntheorem candidate_investment_contract_has_false_case : candidate_investment_contract false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      },
+      "evidence_span": {
+        "start": 83021,
+        "end": 83610,
+        "sha256": "5ecb853e0b8b2f9dfe8827cafec9da4ef0cda95367e0f70d2410cb05573ab355"
+      }
+    },
+    "bd87cc9411d140d8490440936b150a58f71bdeaaeb1b7d185797866ca1eedb79": {
+      "binding": {
+        "segment": {
+          "id": "bd87cc9411d140d8490440936b150a58f71bdeaaeb1b7d185797866ca1eedb79",
+          "provision": "9",
+          "provision_key": "v3:7c7c247b2f664edaa0f4a484edfd3035269c63390f644fe139fc536fa4bb6d9d",
+          "locator": "Chapter 1 — Introductory / Part 1.2 — Interpretation / Division 1 — General / section 9 Dictionary",
+          "provision_sha256": "fb5b27ee380bce33d79b9850eedbb7a3f152bba41e792b3f587e1b1a4b5a76a8",
+          "start": 100769,
+          "end": 106735,
+          "sha256": "266a6081fe90d5d46162bf5f852d21f80eceedba8dd6ec4982977dc466ca7a71"
+        },
+        "baseline_sha256": "31491633566923ab73994cf775c3bac983ac2d136aff6b7f7b09e1afb726d2a1",
+        "baseline_errors": [
+          "inputs must be distinct short lowercase identifiers",
+          "unknown or repeated input, or non-Boolean literal",
+          "unknown or repeated input, or non-Boolean literal"
+        ]
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2363.41,
+            "prompt_sha256": "9a00d8969ca0bd843922eade392ee6b059b3819eb5ee52fc1a2a30d9fd489f62",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1897,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 158,
+            "load_duration_ns": 129501292
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2089.52,
+            "prompt_sha256": "5b163d106ff1ebc3bffeb8d025142cfc262fd3ea86769bef9c3895550bdcf23c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 2077,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 186,
+            "load_duration_ns": 126701186
+          }
+        }
+      ],
+      "candidate": {
+        "name": "valid_electronic_address",
+        "meaning": "true means the originator believes on reasonable grounds that the electronic address is current for the addressee",
+        "inputs": [
+          "addressee_has_nominated_address",
+          "originator_believes_address_current",
+          "addressee_has_not_nominated_address"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "addressee_has_nominated_address",
+              "value": true
+            },
+            {
+              "input": "originator_believes_address_current",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "addressee_has_not_nominated_address",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L5, L6, L7",
+        "limitations": [
+          "the definition of 'reasonable grounds' is not modeled",
+          "the context of 'current electronic address' is not fully modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "addressee_has_nominated_address"
+              },
+              {
+                "var": "originator_believes_address_current"
+              }
+            ]
+          },
+          {
+            "var": "addressee_has_not_nominated_address"
+          }
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_valid_electronic_address (arg_addressee_has_nominated_address arg_originator_believes_address_current arg_addressee_has_not_nominated_address : Bool) : Bool :=\n  ((arg_addressee_has_nominated_address && arg_originator_believes_address_current) || arg_addressee_has_not_nominated_address)\ntheorem candidate_valid_electronic_address_has_true_case : candidate_valid_electronic_address false false true = true := by decide\ntheorem candidate_valid_electronic_address_has_false_case : candidate_valid_electronic_address false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      },
+      "evidence_span": {
+        "start": 101282,
+        "end": 101630,
+        "sha256": "da766ffe918294023f39e4e8d2e2196245645017ba5f2084e8875df24a02da01"
+      }
+    },
+    "bf951d43576348e9069b3fd3d04f8c016cf54635c550f8a42683fd57f0ffa1cf": {
+      "binding": {
+        "segment": {
+          "id": "bf951d43576348e9069b3fd3d04f8c016cf54635c550f8a42683fd57f0ffa1cf",
+          "provision": "9",
+          "provision_key": "v3:7c7c247b2f664edaa0f4a484edfd3035269c63390f644fe139fc536fa4bb6d9d",
+          "locator": "Chapter 1 — Introductory / Part 1.2 — Interpretation / Division 1 — General / section 9 Dictionary",
+          "provision_sha256": "fb5b27ee380bce33d79b9850eedbb7a3f152bba41e792b3f587e1b1a4b5a76a8",
+          "start": 154187,
+          "end": 160142,
+          "sha256": "b862003860d31461efb876c20712c1115bc99482163897ae66b24c960c4024ed"
+        },
+        "baseline_sha256": "fd90f247bd3f0a4e9e72bd94d9f86e9fd1eb1098c86032fd2929bde33f71821f",
+        "baseline_errors": [
+          "evidence must be one of the supplied line IDs",
+          "inputs must be distinct short lowercase identifiers",
+          "evidence must be one of the supplied line IDs"
+        ]
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2399.73,
+            "prompt_sha256": "7823193941930707ebc4d6b2410abfdadf0b2bd4659d6c6e98b87c43d85e94db",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 2127,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 168,
+            "load_duration_ns": 128273784
+          }
+        }
+      ],
+      "candidate": {
+        "name": "control_over_financials",
+        "meaning": "true means the person has the capacity to affect significantly the financial standing of the entity",
+        "inputs": [
+          "capacity_to_affect_financial_standing"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "capacity_to_affect_financial_standing",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2, L3, L4",
+        "limitations": [
+          "the exact definition of 'capacity to affect significantly' is not modeled",
+          "the context of 'financial standing' is not fully defined in this segment",
+          "the application of this condition to different entities (partnership, trust, joint venture) is not modeled"
+        ]
+      },
+      "formula": {
+        "var": "capacity_to_affect_financial_standing"
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_control_over_financials (arg_capacity_to_affect_financial_standing : Bool) : Bool :=\n  arg_capacity_to_affect_financial_standing\ntheorem candidate_control_over_financials_has_true_case : candidate_control_over_financials true = true := by decide\ntheorem candidate_control_over_financials_has_false_case : candidate_control_over_financials false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      },
+      "evidence_span": {
+        "start": 154263,
+        "end": 154553,
+        "sha256": "7dcdcb4f74cc62bc2162539c84f3c633cfc7c5ddd63374dff041e68af01b068e"
+      }
+    },
+    "38b50c018227178ce36833a6c7594478d7eb8350a74db4656fe4a1436c917c7b": {
+      "binding": {
+        "segment": {
+          "id": "38b50c018227178ce36833a6c7594478d7eb8350a74db4656fe4a1436c917c7b",
+          "provision": "9",
+          "provision_key": "v3:7c7c247b2f664edaa0f4a484edfd3035269c63390f644fe139fc536fa4bb6d9d",
+          "locator": "Chapter 1 — Introductory / Part 1.2 — Interpretation / Division 1 — General / section 9 Dictionary",
+          "provision_sha256": "fb5b27ee380bce33d79b9850eedbb7a3f152bba41e792b3f587e1b1a4b5a76a8",
+          "start": 160142,
+          "end": 166135,
+          "sha256": "54bac98b0c9e628ce7f47bff7e6fb0b35a31c073f31a2899dfb0c246f20f9095"
+        },
+        "baseline_sha256": "e24054dcf687165bf04d9856c36e6655cb8581fddf382975dc99cd330ac4814e",
+        "baseline_errors": [
+          "inputs must describe specific source conditions, not generic placeholders",
+          "unknown or repeated input, or non-Boolean literal",
+          "inputs must be distinct short lowercase identifiers"
+        ]
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2425.05,
+            "prompt_sha256": "580b58bb811355148e051cbbba4af8c846570f0ba6289f81853c3b907d0ac354",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1927,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 179,
+            "load_duration_ns": 136400268
+          },
+          "error": "constant predicates are not useful candidates"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1304.6,
+            "prompt_sha256": "d59056eaf86fc9b55ca85cf36e1d5ce529faac1d594af2901ae6cb0b600b5865",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 2087,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 107,
+            "load_duration_ns": 130955975
+          }
+        }
+      ],
+      "candidate": {
+        "name": "reserve_bank_control",
+        "meaning": "the Reserve Bank has control of the body corporate’s business under Part 7.3B",
+        "inputs": [
+          "reserve_bank_in_control"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reserve_bank_in_control",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the segment does not define what constitutes 'control' under Part 7.3B",
+          "the segment does not specify the conditions under which the Reserve Bank gains control"
+        ]
+      },
+      "formula": {
+        "var": "reserve_bank_in_control"
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_reserve_bank_control (arg_reserve_bank_in_control : Bool) : Bool :=\n  arg_reserve_bank_in_control\ntheorem candidate_reserve_bank_control_has_true_case : candidate_reserve_bank_control true = true := by decide\ntheorem candidate_reserve_bank_control_has_false_case : candidate_reserve_bank_control false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      },
+      "evidence_span": {
+        "start": 160142,
+        "end": 160250,
+        "sha256": "47c45fa21ff0bb814d9f3873283e8c34e469b3054cb456f891cda764c1a31716"
+      }
+    },
+    "f23b02afdc85a2cdd6e99b5484c1e541cc375e79575aa36af072d0f7c0f8d943": {
+      "binding": {
+        "segment": {
+          "id": "f23b02afdc85a2cdd6e99b5484c1e541cc375e79575aa36af072d0f7c0f8d943",
+          "provision": "9AD",
+          "provision_key": "v3:2c97bc078ab055e951df9fb45a492c72b3f938b8f6e37962f5fc520300b46df0",
+          "locator": "Chapter 1 — Introductory / Part 1.2 — Interpretation / Division 1 — General / section 9AD Meaning of officer",
+          "provision_sha256": "7e92a1304a4883739fd6b3154c0a2998b0ab96e1888d763fd0233a748f30f52a",
+          "start": 0,
+          "end": 2544,
+          "sha256": "7e92a1304a4883739fd6b3154c0a2998b0ab96e1888d763fd0233a748f30f52a"
+        },
+        "baseline_sha256": "de83b289fe5f343ccbb9036660fdc1bf34e34a39e7438c3b6a1fffeb5519f6b0",
+        "baseline_errors": [
+          "candidate fields do not match the schema",
+          "inputs must be distinct short lowercase identifiers",
+          "candidate fields do not match the schema"
+        ]
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 12336.72,
+            "prompt_sha256": "af750d76539c4173ad16f29567de65f559eceee26c3205efb1ba159398f94e65",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 985,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 900,
+            "load_duration_ns": 134618070
+          },
+          "error": "candidate fields do not match the schema"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 11322.67,
+            "prompt_sha256": "51de330137eeda75933b873af6fc48f455aa3d980a18ab3ba21e728ee5ffecf9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1002,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 883,
+            "load_duration_ns": 130760326
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        }
+      ]
+    },
+    "e2b03a4b3f27b8f77dea33967d36334af5d536b3fc2abb065f5043f6febd7627": {
+      "binding": {
+        "segment": {
+          "id": "e2b03a4b3f27b8f77dea33967d36334af5d536b3fc2abb065f5043f6febd7627",
+          "provision": "45B",
+          "provision_key": "v3:10535120540b14714aed41be635fc4d3e2647fe50a95a9097de5a4f5b99f1daf",
+          "locator": "Chapter 1 — Introductory / Part 1.2 — Interpretation / Division 5A — Types of company / section 45B Meaning of small company limited by guarantee",
+          "provision_sha256": "148e0ecfa587c10ed9de0ba02c2096c293988f2794d8d3f25418ea4096796bac",
+          "start": 0,
+          "end": 1914,
+          "sha256": "148e0ecfa587c10ed9de0ba02c2096c293988f2794d8d3f25418ea4096796bac"
+        },
+        "baseline_sha256": "aa246ada489915a08d4da39eff6f398d7a60aea3b422751588852b00989cbca3",
+        "baseline_errors": [
+          "inputs must be distinct short lowercase identifiers",
+          "inputs must be distinct short lowercase identifiers",
+          "inputs must be distinct short lowercase identifiers"
+        ]
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5955.77,
+            "prompt_sha256": "6d1698881bb80dbcc13dd07d72b35f7d42f43dfacc762af84cc99f6ec905a2e7",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 778,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 428,
+            "load_duration_ns": 130112237
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 5434.03,
+            "prompt_sha256": "4fbc84705e100dbb2308c588cadcbd68ffc5bdb94f38fb9b75d7b9745094bf54",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1184,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 426,
+            "load_duration_ns": 132186915
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        }
+      ]
+    }
+  },
+  "totals": {
+    "selected": 12,
+    "unreviewed": 7,
+    "failed": 5,
+    "usage": {
+      "attempts": 22,
+      "prompt_tokens": 37912,
+      "generated_tokens": 7119,
+      "elapsed_ms": 94134.08,
+      "attempts_without_usage": 0
+    }
+  }
+}

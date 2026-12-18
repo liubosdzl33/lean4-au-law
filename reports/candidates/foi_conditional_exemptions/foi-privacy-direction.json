@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T08:28:51.372423+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "47F",
+  "provision_key": "v3:57aa4d4b6dce7617fd1928cd1311dfe92de20a30ac3565d9b9433fc6188e4865",
+  "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47F Public interest conditional exemptions—personal privacy",
+  "extractor_version": 5,
+  "provision_sha256": "f9ae5e06dcea4628d26bc490e05630b2b3e0dd8ebba81cd5579206594130a308",
+  "focus": "5",
+  "focus_span": {
+    "start": 1605,
+    "end": 2084,
+    "sha256": "2f377dea845c64ea88124e9732063fe122636658ee08a531e32ec0f37cd3b99c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may access be directed to a qualified person under subsection 47F(5)?",
+  "usage": {
+    "elapsed_ms": 2228.51,
+    "prompt_sha256": "92af7b2e83908b9cd429c34543b9ecb8c8c5aa42977b052a358c2ee259216c53",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 405,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 199,
+    "load_duration_ns": 127798554
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2228.51,
+        "prompt_sha256": "92af7b2e83908b9cd429c34543b9ecb8c8c5aa42977b052a358c2ee259216c53",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 405,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 199,
+        "load_duration_ns": 127798554
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "access_directed_to_qualified_person",
+    "meaning": "true means access is directed to a qualified person as defined",
+    "inputs": [
+      "access_would_be_given_to_applicant",
+      "qualified_person_same_occupation",
+      "applicant_nominates_qualified_person"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "access_would_be_given_to_applicant",
+          "value": true
+        },
+        {
+          "input": "qualified_person_same_occupation",
+          "value": true
+        },
+        {
+          "input": "applicant_nominates_qualified_person",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the definition of qualified person in subsection (7)",
+      "does not model the condition that the document contains the information",
+      "does not model the role of the principal officer or Minister"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "access_would_be_given_to_applicant"
+      },
+      {
+        "var": "qualified_person_same_occupation"
+      },
+      {
+        "var": "applicant_nominates_qualified_person"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1605,
+    "end": 2083,
+    "sha256": "855c47f6b1a93a935b95790ab621e48d55139b1159eb9ce73fd4a5fc3b08eeee"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

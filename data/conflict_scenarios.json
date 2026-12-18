@@ -44402,6 +44402,363 @@
       },
       "expect": "overlap",
       "interpretation": "Sections 47B and 47C can both apply. The public-interest assessment remains separate."
+    },
+    {
+      "id": "foi-privacy-own-information",
+      "variables": [
+        "unreasonable",
+        "own"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_privacy_conditional",
+          "inputs": {
+            "unreasonablePersonalDisclosure": {
+              "var": "unreasonable"
+            },
+            "ownInformationOnly": {
+              "var": "own"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "own"
+      },
+      "expect": "disjoint",
+      "interpretation": "Subsection 47F(3) excludes the ground based only on the requester’s own information, subject to the special direction."
+    },
+    {
+      "id": "foi-business-trade-exclusion",
+      "variables": [
+        "info",
+        "adverse",
+        "trade",
+        "own"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_business_conditional",
+          "inputs": {
+            "qualifyingInformation": {
+              "var": "info"
+            },
+            "adverseOrSupply": {
+              "var": "adverse"
+            },
+            "section47Applies": {
+              "var": "trade"
+            },
+            "ownException": {
+              "var": "own"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "trade"
+      },
+      "expect": "disjoint",
+      "interpretation": "Subsection 47G(2) excludes information to which section 47 applies."
+    },
+    {
+      "id": "foi-business-own-exclusion",
+      "variables": [
+        "info",
+        "adverse",
+        "trade",
+        "own"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_business_conditional",
+          "inputs": {
+            "qualifyingInformation": {
+              "var": "info"
+            },
+            "adverseOrSupply": {
+              "var": "adverse"
+            },
+            "section47Applies": {
+              "var": "trade"
+            },
+            "ownException": {
+              "var": "own"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "own"
+      },
+      "expect": "disjoint",
+      "interpretation": "Subsection 47G(3) excludes the specified requester-only ground."
+    },
+    {
+      "id": "foi-privacy-direction-without-nomination",
+      "variables": [
+        "qualified",
+        "same",
+        "nominated"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_privacy_direction_recipient",
+          "inputs": {
+            "qualified": {
+              "var": "qualified"
+            },
+            "sameOccupationKind": {
+              "var": "same"
+            },
+            "nominatedByApplicant": {
+              "var": "nominated"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "nominated"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A qualified recipient must be nominated by the applicant."
+    },
+    {
+      "id": "foi-research-without-scheduled-officer",
+      "variables": [
+        "info",
+        "officer",
+        "disadvantage"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_research_conditional",
+          "inputs": {
+            "researchInformation": {
+              "var": "info"
+            },
+            "researchByScheduledOfficer": {
+              "var": "officer"
+            },
+            "likelyUnreasonableDisadvantageBeforeCompletion": {
+              "var": "disadvantage"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "officer"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 47H requires research by an officer of a Schedule 4 agency."
+    },
+    {
+      "id": "foi-financial-without-public-interest",
+      "variables": [
+        "commonwealth",
+        "agency",
+        "contrary"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_access_not_required_exemption",
+          "inputs": {
+            "inScope": true,
+            "nonconditionalExemption": false,
+            "conditionallyExempt": {
+              "or": [
+                {
+                  "var": "commonwealth"
+                },
+                {
+                  "var": "agency"
+                }
+              ]
+            },
+            "contraryToPublicInterest": {
+              "var": "contrary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "contrary"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A section 47D classification alone does not remove the access requirement without the public-interest finding."
+    },
+    {
+      "id": "foi-economy-subject-alone",
+      "variables": [
+        "influence",
+        "benefit",
+        "subject"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_economy_conditional",
+          "inputs": {
+            "substantialEffectThroughInfluence": {
+              "var": "influence"
+            },
+            "substantialEffectThroughUndueBenefit": {
+              "var": "benefit"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "subject"
+          },
+          {
+            "not": {
+              "var": "influence"
+            }
+          },
+          {
+            "not": {
+              "var": "benefit"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "An illustrative section 47J(3) subject alone cannot establish the exemption."
+    },
+    {
+      "id": "foi-operations-and-financial-overlap",
+      "variables": [
+        "tests",
+        "personnel",
+        "efficiency",
+        "commonwealth",
+        "agency"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_operations_conditional",
+          "inputs": {
+            "tests": {
+              "var": "tests"
+            },
+            "personnel": {
+              "var": "personnel"
+            },
+            "efficiency": {
+              "var": "efficiency"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "foi_financial_conditional",
+          "inputs": {
+            "substantialCommonwealthEffect": {
+              "var": "commonwealth"
+            },
+            "substantialAgencyEffect": {
+              "var": "agency"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Sections 47D and 47E may both apply to a document."
+    },
+    {
+      "id": "foi-privacy-business-overlap",
+      "variables": [
+        "unreasonable",
+        "ownPrivacy",
+        "info",
+        "adverse",
+        "trade",
+        "ownBusiness"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_privacy_conditional",
+          "inputs": {
+            "unreasonablePersonalDisclosure": {
+              "var": "unreasonable"
+            },
+            "ownInformationOnly": {
+              "var": "ownPrivacy"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "foi_business_conditional",
+          "inputs": {
+            "qualifyingInformation": {
+              "var": "info"
+            },
+            "adverseOrSupply": {
+              "var": "adverse"
+            },
+            "section47Applies": {
+              "var": "trade"
+            },
+            "ownException": {
+              "var": "ownBusiness"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A document may contain both personal and business information. Each exemption is assessed separately."
+    },
+    {
+      "id": "foi-research-economy-overlap",
+      "variables": [
+        "info",
+        "officer",
+        "disadvantage",
+        "influence",
+        "benefit"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "foi_research_conditional",
+          "inputs": {
+            "researchInformation": {
+              "var": "info"
+            },
+            "researchByScheduledOfficer": {
+              "var": "officer"
+            },
+            "likelyUnreasonableDisadvantageBeforeCompletion": {
+              "var": "disadvantage"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "foi_economy_conditional",
+          "inputs": {
+            "substantialEffectThroughInfluence": {
+              "var": "influence"
+            },
+            "substantialEffectThroughUndueBenefit": {
+              "var": "benefit"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Sections 47H and 47J can independently apply to the same document."
     }
   ]
 }

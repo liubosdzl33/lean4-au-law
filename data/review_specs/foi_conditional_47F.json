@@ -1,0 +1,241 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "47F",
+  "provision_key": "v3:57aa4d4b6dce7617fd1928cd1311dfe92de20a30ac3565d9b9433fc6188e4865",
+  "provision_sha256": "f9ae5e06dcea4628d26bc490e05630b2b3e0dd8ebba81cd5579206594130a308",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "47F": {
+      "start": 0,
+      "end": 2871,
+      "sha256": "f9ae5e06dcea4628d26bc490e05630b2b3e0dd8ebba81cd5579206594130a308"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_privacy_unreasonable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "personalInformation",
+        "unreasonablePersonalDisclosure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personalInformation"
+          },
+          {
+            "var": "unreasonablePersonalDisclosure"
+          }
+        ]
+      },
+      "review_note": "Subsection 47F(1) requires unreasonable disclosure of personal information, including about a deceased person.",
+      "passage_ids": [
+        "47F"
+      ]
+    },
+    {
+      "id": "foi_privacy_factors",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "extentWellKnownConsidered",
+        "associationConsidered",
+        "publicAvailabilityConsidered",
+        "otherRelevantConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "extentWellKnownConsidered"
+          },
+          {
+            "var": "associationConsidered"
+          },
+          {
+            "var": "publicAvailabilityConsidered"
+          },
+          {
+            "var": "otherRelevantConsidered"
+          }
+        ]
+      },
+      "review_note": "Subsection 47F(2) requires consideration of how well known the information is, association, public availability and other relevant matters.",
+      "passage_ids": [
+        "47F"
+      ]
+    },
+    {
+      "id": "foi_privacy_conditional",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "unreasonablePersonalDisclosure",
+        "ownInformationOnly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unreasonablePersonalDisclosure"
+          },
+          {
+            "not": {
+              "var": "ownInformationOnly"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection 47F(3) excludes the ground by reason only of the requester’s own information, subject to subsection (5). Unreasonable disclosure includes personal information.",
+      "passage_ids": [
+        "47F"
+      ]
+    },
+    {
+      "id": "foi_privacy_health_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "requestToAgencyOrMinister",
+        "agencyOrOfficialDocument",
+        "concernsApplicant",
+        "providedByQualifiedInCapacity",
+        "detrimentApparent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestToAgencyOrMinister"
+          },
+          {
+            "var": "agencyOrOfficialDocument"
+          },
+          {
+            "var": "concernsApplicant"
+          },
+          {
+            "var": "providedByQualifiedInCapacity"
+          },
+          {
+            "var": "detrimentApparent"
+          }
+        ]
+      },
+      "review_note": "Subsection 47F(4) applies to qualifying information where the principal officer or Minister considers disclosure to the applicant might harm their physical or mental health or wellbeing.",
+      "passage_ids": [
+        "47F"
+      ]
+    },
+    {
+      "id": "foi_privacy_direction_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "subsectionFourApplies",
+        "accessOtherwiseGiven",
+        "authorisedDecisionMaker"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsectionFourApplies"
+          },
+          {
+            "var": "accessOtherwiseGiven"
+          },
+          {
+            "var": "authorisedDecisionMaker"
+          }
+        ]
+      },
+      "review_note": "Subsection 47F(5) permits the specified direction where access would otherwise be given. Authority includes an officer under subsection (6).",
+      "passage_ids": [
+        "47F"
+      ]
+    },
+    {
+      "id": "foi_privacy_direction_recipient",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "qualified",
+        "sameOccupationKind",
+        "nominatedByApplicant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualified"
+          },
+          {
+            "var": "sameOccupationKind"
+          },
+          {
+            "var": "nominatedByApplicant"
+          }
+        ]
+      },
+      "review_note": "Subsection 47F(5) requires a qualified person carrying on the same kind of occupation and nominated by the applicant.",
+      "passage_ids": [
+        "47F"
+      ]
+    },
+    {
+      "id": "foi_privacy_qualified_person",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "carriesOn",
+        "entitledToCarryOn",
+        "careOccupation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "carriesOn"
+          },
+          {
+            "var": "entitledToCarryOn"
+          },
+          {
+            "var": "careOccupation"
+          }
+        ]
+      },
+      "review_note": "Subsection 47F(7) requires an occupation involving physical or mental health care or wellbeing and entitlement to carry it on. The listed occupations are examples.",
+      "passage_ids": [
+        "47F"
+      ]
+    },
+    {
+      "id": "foi_privacy_officer_authority",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agencyOfficer",
+        "withinAuthority",
+        "section23Arrangements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agencyOfficer"
+          },
+          {
+            "var": "withinAuthority"
+          },
+          {
+            "var": "section23Arrangements"
+          }
+        ]
+      },
+      "review_note": "Subsection 47F(6) permits an agency officer to exercise principal-officer functions within authority under section 23 arrangements.",
+      "passage_ids": [
+        "47F"
+      ]
+    }
+  ]
+}

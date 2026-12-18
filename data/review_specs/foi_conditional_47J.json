@@ -1,0 +1,112 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "47J",
+  "provision_key": "v3:9558c2983694ef36b30b2fbfd0f7a9b970e807ec7dc503a1dd92b61cc8c1732b",
+  "provision_sha256": "4a1e344b2ad0d17b71b179c2f522d9f87bf35167a4c745928c6686903f8abf4d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "47J": {
+      "start": 0,
+      "end": 1751,
+      "sha256": "4a1e344b2ad0d17b71b179c2f522d9f87bf35167a4c745928c6686903f8abf4d"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_economy_conditional",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "substantialEffectThroughInfluence",
+        "substantialEffectThroughUndueBenefit"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "substantialEffectThroughInfluence"
+          },
+          {
+            "var": "substantialEffectThroughUndueBenefit"
+          }
+        ]
+      },
+      "review_note": "Subsection 47J(1) requires actual or reasonably expected substantial adverse economic effect through influence on a decision or action, or undue business benefit or detriment through premature knowledge of proposed or possible action or inaction.",
+      "passage_ids": [
+        "47J"
+      ]
+    },
+    {
+      "id": "foi_economy_effect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "substantialNationalEffect",
+        "substantialSectorEffect",
+        "substantialRegionalEffect"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "substantialNationalEffect"
+          },
+          {
+            "var": "substantialSectorEffect"
+          },
+          {
+            "var": "substantialRegionalEffect"
+          }
+        ]
+      },
+      "review_note": "Subsections 47J(2) and (2A) include substantial effects on a sector or region, including Norfolk Island.",
+      "passage_ids": [
+        "47J"
+      ]
+    },
+    {
+      "id": "foi_economy_illustrative_subject",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "currency",
+        "interest",
+        "tax",
+        "financialRegulation",
+        "expenditure",
+        "foreignInvestment",
+        "borrowing"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "currency"
+          },
+          {
+            "var": "interest"
+          },
+          {
+            "var": "tax"
+          },
+          {
+            "var": "financialRegulation"
+          },
+          {
+            "var": "expenditure"
+          },
+          {
+            "var": "foreignInvestment"
+          },
+          {
+            "var": "borrowing"
+          }
+        ]
+      },
+      "review_note": "Subsection 47J(3) lists non-exhaustive examples of subject matter. Subject matter alone does not establish conditional exemption.",
+      "passage_ids": [
+        "47J"
+      ]
+    }
+  ]
+}

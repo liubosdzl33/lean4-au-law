@@ -1,0 +1,398 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/foi_conditional_exemptions/foi-financial.json",
+      "reviewed_rule": "foi_financial_conditional",
+      "variables": [
+        "substantial",
+        "commonwealth",
+        "agency"
+      ],
+      "candidate_bindings": {
+        "disclosure_substantial_adverse_effect": {
+          "var": "substantial"
+        },
+        "financial_property_interests_commonwealth_agency": {
+          "or": [
+            {
+              "var": "commonwealth"
+            },
+            {
+              "var": "agency"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "substantialCommonwealthEffect": {
+          "and": [
+            {
+              "var": "substantial"
+            },
+            {
+              "var": "commonwealth"
+            }
+          ]
+        },
+        "substantialAgencyEffect": {
+          "and": [
+            {
+              "var": "substantial"
+            },
+            {
+              "var": "agency"
+            }
+          ]
+        }
+      },
+      "assumptions": "The effect is on financial or property interests. Each affected entity is an alternative."
+    },
+    {
+      "candidate": "reports/candidates/foi_conditional_exemptions/foi-operations.json",
+      "reviewed_rule": "foi_operations_efficiency",
+      "variables": [
+        "substantial",
+        "efficient",
+        "agency"
+      ],
+      "candidate_bindings": {
+        "substantial_adverse_effect": {
+          "var": "substantial"
+        },
+        "proper_and_efficient_conduct": {
+          "var": "efficient"
+        },
+        "operations_of_agency": {
+          "var": "agency"
+        }
+      },
+      "reviewed_bindings": {
+        "substantialOperationsEffect": {
+          "and": [
+            {
+              "var": "substantial"
+            },
+            {
+              "var": "efficient"
+            },
+            {
+              "var": "agency"
+            }
+          ]
+        }
+      },
+      "assumptions": "The three flags jointly describe the paragraph 47E(d) effect, including the statutory expectation threshold."
+    },
+    {
+      "candidate": "reports/candidates/foi_conditional_exemptions/foi-privacy.json",
+      "reviewed_rule": "foi_privacy_unreasonable",
+      "variables": [
+        "unreasonable",
+        "personal",
+        "person",
+        "deceased"
+      ],
+      "candidate_bindings": {
+        "unreasonable_disclosure": {
+          "var": "unreasonable"
+        },
+        "personal_information": {
+          "var": "personal"
+        },
+        "about_any_person": {
+          "var": "person"
+        },
+        "including_deceased_person": {
+          "var": "deceased"
+        }
+      },
+      "reviewed_bindings": {
+        "personalInformation": {
+          "and": [
+            {
+              "var": "personal"
+            },
+            {
+              "var": "person"
+            }
+          ]
+        },
+        "unreasonablePersonalDisclosure": {
+          "var": "unreasonable"
+        }
+      },
+      "assumptions": "A person may be living or deceased. Inclusion of deceased persons is not a separate mandatory condition."
+    },
+    {
+      "candidate": "reports/candidates/foi_conditional_exemptions/foi-privacy-factors.json",
+      "reviewed_rule": "foi_privacy_factors",
+      "variables": [
+        "known",
+        "associated",
+        "public",
+        "other",
+        "consideredKnown",
+        "consideredAssociated",
+        "consideredPublic",
+        "consideredOther"
+      ],
+      "candidate_bindings": {
+        "information_well_known": {
+          "var": "known"
+        },
+        "person_associated_with_matters": {
+          "var": "associated"
+        },
+        "information_from_public_sources": {
+          "var": "public"
+        },
+        "other_relevant_matters": {
+          "var": "other"
+        }
+      },
+      "reviewed_bindings": {
+        "extentWellKnownConsidered": {
+          "var": "consideredKnown"
+        },
+        "associationConsidered": {
+          "var": "consideredAssociated"
+        },
+        "publicAvailabilityConsidered": {
+          "var": "consideredPublic"
+        },
+        "otherRelevantConsidered": {
+          "var": "consideredOther"
+        }
+      },
+      "assumptions": "Facts and whether they were considered are separate. Other matters are those considered relevant."
+    },
+    {
+      "candidate": "reports/candidates/foi_conditional_exemptions/foi-privacy-direction.json",
+      "reviewed_rule": "foi_privacy_direction_recipient",
+      "variables": [
+        "otherwise",
+        "qualified",
+        "same",
+        "nominated"
+      ],
+      "candidate_bindings": {
+        "access_would_be_given_to_applicant": {
+          "var": "otherwise"
+        },
+        "qualified_person_same_occupation": {
+          "and": [
+            {
+              "var": "qualified"
+            },
+            {
+              "var": "same"
+            }
+          ]
+        },
+        "applicant_nominates_qualified_person": {
+          "var": "nominated"
+        }
+      },
+      "reviewed_bindings": {
+        "qualified": {
+          "var": "qualified"
+        },
+        "sameOccupationKind": {
+          "var": "same"
+        },
+        "nominatedByApplicant": {
+          "var": "nominated"
+        }
+      },
+      "assumptions": "Assume access would otherwise be given and the decision maker has authority. Compare recipient requirements only.",
+      "domain": {
+        "var": "otherwise"
+      }
+    },
+    {
+      "candidate": "reports/candidates/foi_conditional_exemptions/foi-business.json",
+      "reviewed_rule": "foi_business_adverse",
+      "variables": [
+        "adverse",
+        "supply"
+      ],
+      "candidate_bindings": {
+        "unreasonably_affect_person": {
+          "var": "adverse"
+        },
+        "prejudice_future_supply": {
+          "var": "supply"
+        }
+      },
+      "reviewed_bindings": {
+        "unreasonableLawfulAffairsEffect": {
+          "var": "adverse"
+        },
+        "futureSupplyPrejudice": {
+          "var": "supply"
+        }
+      },
+      "assumptions": "Adverse effect concerns lawful affairs. Future supply prejudice includes the statutory purpose and expectation threshold."
+    },
+    {
+      "candidate": "reports/candidates/foi_conditional_exemptions/foi-business-trade.json",
+      "reviewed_rule": "foi_business_conditional",
+      "variables": [
+        "trade",
+        "info",
+        "adverse"
+      ],
+      "candidate_bindings": {
+        "trade_secret": {
+          "var": "trade"
+        },
+        "section_47_applies": {
+          "var": "trade"
+        }
+      },
+      "reviewed_bindings": {
+        "qualifyingInformation": {
+          "var": "info"
+        },
+        "adverseOrSupply": {
+          "var": "adverse"
+        },
+        "section47Applies": {
+          "var": "trade"
+        },
+        "ownException": false
+      },
+      "assumptions": "The request concerns qualifying business information, with no requester-only exception. Trade means section 47 applies."
+    },
+    {
+      "candidate": "reports/candidates/foi_conditional_exemptions/foi-business-own.json",
+      "reviewed_rule": "foi_business_own_exception",
+      "variables": [
+        "own",
+        "affairs",
+        "proprietor",
+        "organisation"
+      ],
+      "candidate_bindings": {
+        "requester_own_info": {
+          "var": "own"
+        },
+        "about_business_affairs": {
+          "var": "affairs"
+        },
+        "requester_is_proprietor": {
+          "var": "proprietor"
+        },
+        "requester_is_organisation": {
+          "var": "organisation"
+        }
+      },
+      "reviewed_bindings": {
+        "ownProfessionalBusinessOnly": false,
+        "ownUndertakingOnly": {
+          "and": [
+            {
+              "var": "own"
+            },
+            {
+              "var": "affairs"
+            },
+            {
+              "var": "proprietor"
+            }
+          ]
+        },
+        "ownOrganisationOnly": {
+          "and": [
+            {
+              "var": "own"
+            },
+            {
+              "var": "affairs"
+            },
+            {
+              "var": "organisation"
+            }
+          ]
+        }
+      },
+      "assumptions": "The information is solely about the relevant undertaking or organisation and the requester acts in the stated capacity."
+    },
+    {
+      "candidate": "reports/candidates/foi_conditional_exemptions/foi-research.json",
+      "reviewed_rule": "foi_research_conditional",
+      "variables": [
+        "info",
+        "officer",
+        "disadvantage"
+      ],
+      "candidate_bindings": {
+        "research_related": {
+          "var": "info"
+        },
+        "disclosure_unreasonable_disadvantage": {
+          "var": "disadvantage"
+        }
+      },
+      "reviewed_bindings": {
+        "researchInformation": {
+          "var": "info"
+        },
+        "researchByScheduledOfficer": {
+          "var": "officer"
+        },
+        "likelyUnreasonableDisadvantageBeforeCompletion": {
+          "var": "disadvantage"
+        }
+      },
+      "assumptions": "Disadvantage denotes likely unreasonable disadvantage from disclosure before research completion."
+    },
+    {
+      "candidate": "reports/candidates/foi_conditional_exemptions/foi-economy.json",
+      "reviewed_rule": "foi_economy_conditional",
+      "variables": [
+        "influence",
+        "benefit",
+        "premature",
+        "substantial"
+      ],
+      "candidate_bindings": {
+        "influencing_decision": {
+          "var": "influence"
+        },
+        "undue_benefit_detriment": {
+          "var": "benefit"
+        },
+        "premature_knowledge": {
+          "var": "premature"
+        }
+      },
+      "reviewed_bindings": {
+        "substantialEffectThroughInfluence": {
+          "and": [
+            {
+              "var": "influence"
+            },
+            {
+              "var": "substantial"
+            }
+          ]
+        },
+        "substantialEffectThroughUndueBenefit": {
+          "and": [
+            {
+              "var": "benefit"
+            },
+            {
+              "var": "premature"
+            },
+            {
+              "var": "substantial"
+            }
+          ]
+        }
+      },
+      "assumptions": "Substantial means the actual or reasonably expected adverse economic effect. The benefit route requires premature knowledge."
+    }
+  ]
+}

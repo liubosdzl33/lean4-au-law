@@ -1,0 +1,74 @@
+{
+  "updated_at_utc": "2026-12-18T08:29:35.595330+00:00",
+  "jobs_sha256": "9fce95976f1480102f83baf08955647ef8cf8a26dae9f5c38f7574f6834a759c",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "foi-financial",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "500948b547639fda9b47f954609475aec8d772b26cd5bb38b00a417d8fe355ce"
+    },
+    {
+      "name": "foi-operations",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f7f8117b39207241376b149da6a706d161733e081ed7516daf1eca7042b75bb0"
+    },
+    {
+      "name": "foi-privacy",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "90ed6877204c722b2a71d8e4c7c197c25826b1237c406f6ebb2636e173e3e889"
+    },
+    {
+      "name": "foi-privacy-factors",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3fcaaf059a0e88841f1be701d39be7ac02e7efbf9903245c9849d461fa995a04"
+    },
+    {
+      "name": "foi-privacy-own",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7117fe79388d42d72ab7aa2838ed62a1435cafc9f6c36140e7ba9ba49544918e"
+    },
+    {
+      "name": "foi-privacy-direction",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0d9e520729c6b445a766ff49de690c5bf0e366be033aca96a95e13bfc4912d35"
+    },
+    {
+      "name": "foi-business",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e6b1541ad2987cb6d3b36c4cce13a9effea9662bff00209aa65e5423f87a1f4c"
+    },
+    {
+      "name": "foi-business-trade",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "99dac2dc447c7ded662801bb8389fdd4dfc6d8328e531556890c9e2383f426a2"
+    },
+    {
+      "name": "foi-business-own",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8aa73561f5e584c86a52c3a4f0e097e07e005d69156675fd25bd53790417019a"
+    },
+    {
+      "name": "foi-business-status",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/foi_conditional_exemptions/foi-business-status.foi_conditional_exemptions_checkpoint.9fce95976f14.failure.json",
+      "failure_report_sha256": "02f4dcd4f1e88163b00f227a93ecf52665465ec1e1bfa4c997eb792986534ec1"
+    },
+    {
+      "name": "foi-research",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6bc231932dcd4d6c4a245311439ffb912a9891ed7fc65f171ea4cd57ed85da75"
+    },
+    {
+      "name": "foi-economy",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "375d5e0c35b77c8226c878c2b022515bd18a0ee98b81bac2f6e6634b667e5881"
+    },
+    {
+      "name": "foi-economy-region",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1c2f9e4b2383f6b618ed6c6c18d383d479e09482fea03debb92c476df4efdefb"
+    }
+  ]
+}

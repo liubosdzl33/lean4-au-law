@@ -1,0 +1,95 @@
+{
+  "jobs": [
+    {
+      "name": "foi-financial",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:496502e517ace26b5228497ee2159815298746453c5ee181ddd74881552d27cb",
+      "focus": "",
+      "task": "When is a document conditionally exempt under section 47D?"
+    },
+    {
+      "name": "foi-operations",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:726163cc52f2632b198b81e2273b2cfa605922dead4d3e8444c49cc66153a4d8",
+      "focus": "",
+      "task": "When does paragraph 47E(d) conditionally exempt a document?"
+    },
+    {
+      "name": "foi-privacy",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:57aa4d4b6dce7617fd1928cd1311dfe92de20a30ac3565d9b9433fc6188e4865",
+      "focus": "1",
+      "task": "When is a document conditionally exempt under subsection 47F(1)?"
+    },
+    {
+      "name": "foi-privacy-factors",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:57aa4d4b6dce7617fd1928cd1311dfe92de20a30ac3565d9b9433fc6188e4865",
+      "focus": "2",
+      "task": "What factors must be considered under subsection 47F(2)?"
+    },
+    {
+      "name": "foi-privacy-own",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:57aa4d4b6dce7617fd1928cd1311dfe92de20a30ac3565d9b9433fc6188e4865",
+      "focus": "3",
+      "task": "When does subsection 47F(3) exclude the privacy ground?"
+    },
+    {
+      "name": "foi-privacy-direction",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:57aa4d4b6dce7617fd1928cd1311dfe92de20a30ac3565d9b9433fc6188e4865",
+      "focus": "5",
+      "task": "When may access be directed to a qualified person under subsection 47F(5)?"
+    },
+    {
+      "name": "foi-business",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:7c5855dba9e2c0f295d6399682c6f0a00848d23b98a5f81720bb9a96abfcfbb0",
+      "focus": "1",
+      "task": "When does subsection 47G(1) conditionally exempt business information?"
+    },
+    {
+      "name": "foi-business-trade",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:7c5855dba9e2c0f295d6399682c6f0a00848d23b98a5f81720bb9a96abfcfbb0",
+      "focus": "2",
+      "task": "When does subsection 47G(2) exclude information covered by section 47?"
+    },
+    {
+      "name": "foi-business-own",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:7c5855dba9e2c0f295d6399682c6f0a00848d23b98a5f81720bb9a96abfcfbb0",
+      "focus": "3",
+      "task": "When does subsection 47G(3) exclude the requester\u2019s own information?"
+    },
+    {
+      "name": "foi-business-status",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:7c5855dba9e2c0f295d6399682c6f0a00848d23b98a5f81720bb9a96abfcfbb0",
+      "focus": "5",
+      "task": "Does professional status alone establish professional affairs under subsection 47G(5)?"
+    },
+    {
+      "name": "foi-research",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:0f0b5f2069d5f480a209d304bf1872595325eb7eb305985465fad9c25272bd70",
+      "focus": "",
+      "task": "When is a document conditionally exempt under section 47H?"
+    },
+    {
+      "name": "foi-economy",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:9558c2983694ef36b30b2fbfd0f7a9b970e807ec7dc503a1dd92b61cc8c1732b",
+      "focus": "1",
+      "task": "When is a document conditionally exempt under subsection 47J(1)?"
+    },
+    {
+      "name": "foi-economy-region",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:9558c2983694ef36b30b2fbfd0f7a9b970e807ec7dc503a1dd92b61cc8c1732b",
+      "focus": "2",
+      "task": "What regional effects are included under subsection 47J(2)?"
+    }
+  ]
+}

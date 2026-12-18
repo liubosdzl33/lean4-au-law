@@ -11,9 +11,16 @@ Australian legislation.
 
 
 The [configured interaction audit](rule_conflict_checks.json) passes all
-1,100 checks. Of these, 173 have expected overlapping routes or effects.
+1,110 checks. Of these, 176 have expected overlapping routes or effects.
 Overlap may indicate a statutory override or distinct effects. It does not
 establish a contradiction. This audit does not cover every Australian law.
+
+## FOI conditional exemptions
+
+The [conditional models](../docs/FOI_CONDITIONAL_EXEMPTIONS.md) add ten
+checks for requester-specific exclusions, public interest and overlapping
+conditional grounds. A financial or operational ground may coexist with
+another ground. Each public-interest assessment remains separate.
 
 ## FOI exemption families
 

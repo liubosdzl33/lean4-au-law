@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "e6e3a6d83949b2f9d70a5476f0182a829d08bd5ceda06dff8f830a5f716cf44d",
+  "scenarios_sha256": "a18cdec6b378f6f66dbdab8a7fecd063e53b6dce196adcc373e4d7bbc41579b1",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -26755,6 +26755,281 @@
           "source_key": "freedom-of-information-act-1982",
           "provision": "47B",
           "sha256": "e3a2ba46da8eeb9513df42f4ca7221ba7496f5e750dafb986ed89108ba300aae"
+        }
+      ]
+    },
+    {
+      "id": "foi-privacy-own-information",
+      "interpretation": "Subsection 47F(3) excludes the ground based only on the requester’s own information, subject to the special direction.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_privacy_conditional",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "47F",
+          "sha256": "052f245a04cdb2ef2c6798b76dfeb6156fae1a113b153bc2535690d3f9c397df"
+        }
+      ]
+    },
+    {
+      "id": "foi-business-trade-exclusion",
+      "interpretation": "Subsection 47G(2) excludes information to which section 47 applies.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_business_conditional",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "47G",
+          "sha256": "41245d4054547c567d380c4520905edddb498c2810c381b16d2a15eb2e66fc58"
+        }
+      ]
+    },
+    {
+      "id": "foi-business-own-exclusion",
+      "interpretation": "Subsection 47G(3) excludes the specified requester-only ground.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_business_conditional",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "47G",
+          "sha256": "41245d4054547c567d380c4520905edddb498c2810c381b16d2a15eb2e66fc58"
+        }
+      ]
+    },
+    {
+      "id": "foi-privacy-direction-without-nomination",
+      "interpretation": "A qualified recipient must be nominated by the applicant.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_privacy_direction_recipient",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "47F",
+          "sha256": "e1c1a3377ba7098c4721135f8c01d66a11cafcc1a4ebf25f739bc3d376551359"
+        }
+      ]
+    },
+    {
+      "id": "foi-research-without-scheduled-officer",
+      "interpretation": "Section 47H requires research by an officer of a Schedule 4 agency.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_research_conditional",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "47H",
+          "sha256": "27192a06b0f90da1384fd1426410992b062c3e17efa16d8034c565bbd00d5759"
+        }
+      ]
+    },
+    {
+      "id": "foi-financial-without-public-interest",
+      "interpretation": "A section 47D classification alone does not remove the access requirement without the public-interest finding.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_access_not_required_exemption",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "11A",
+          "sha256": "28e669a24b36a9537b0fb439cc483f3b3ad95490226fb3daff58851d69deae0c"
+        }
+      ]
+    },
+    {
+      "id": "foi-economy-subject-alone",
+      "interpretation": "An illustrative section 47J(3) subject alone cannot establish the exemption.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 6,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_economy_conditional",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "47J",
+          "sha256": "26a8fe490c33407f2b1adfa345e15a00d5fb698b851125550b778f2439568c57"
+        }
+      ]
+    },
+    {
+      "id": "foi-operations-and-financial-overlap",
+      "interpretation": "Sections 47D and 47E may both apply to a document.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 28,
+      "barred": 24,
+      "overlap": 21,
+      "witnesses": [
+        {
+          "tests": false,
+          "personnel": false,
+          "efficiency": true,
+          "commonwealth": false,
+          "agency": true
+        },
+        {
+          "tests": false,
+          "personnel": false,
+          "efficiency": true,
+          "commonwealth": true,
+          "agency": false
+        },
+        {
+          "tests": false,
+          "personnel": false,
+          "efficiency": true,
+          "commonwealth": true,
+          "agency": true
+        },
+        {
+          "tests": false,
+          "personnel": true,
+          "efficiency": false,
+          "commonwealth": false,
+          "agency": true
+        },
+        {
+          "tests": false,
+          "personnel": true,
+          "efficiency": false,
+          "commonwealth": true,
+          "agency": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_financial_conditional",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "47D",
+          "sha256": "5b02fec711e4eb764d8afc6bf47cdb51caaf7600b4046fb7a706105498a786d3"
+        },
+        {
+          "id": "foi_operations_conditional",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "47E",
+          "sha256": "3ed7f069770ebc9324441b777e4e3c9d4659214f1c99f235765cb2fccb9e789e"
+        }
+      ]
+    },
+    {
+      "id": "foi-privacy-business-overlap",
+      "interpretation": "A document may contain both personal and business information. Each exemption is assessed separately.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 16,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "unreasonable": true,
+          "ownPrivacy": false,
+          "info": true,
+          "adverse": true,
+          "trade": false,
+          "ownBusiness": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_business_conditional",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "47G",
+          "sha256": "41245d4054547c567d380c4520905edddb498c2810c381b16d2a15eb2e66fc58"
+        },
+        {
+          "id": "foi_privacy_conditional",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "47F",
+          "sha256": "052f245a04cdb2ef2c6798b76dfeb6156fae1a113b153bc2535690d3f9c397df"
+        }
+      ]
+    },
+    {
+      "id": "foi-research-economy-overlap",
+      "interpretation": "Sections 47H and 47J can independently apply to the same document.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 4,
+      "barred": 24,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "info": true,
+          "officer": true,
+          "disadvantage": true,
+          "influence": false,
+          "benefit": true
+        },
+        {
+          "info": true,
+          "officer": true,
+          "disadvantage": true,
+          "influence": true,
+          "benefit": false
+        },
+        {
+          "info": true,
+          "officer": true,
+          "disadvantage": true,
+          "influence": true,
+          "benefit": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "foi_economy_conditional",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "47J",
+          "sha256": "26a8fe490c33407f2b1adfa345e15a00d5fb698b851125550b778f2439568c57"
+        },
+        {
+          "id": "foi_research_conditional",
+          "source_key": "freedom-of-information-act-1982",
+          "provision": "47H",
+          "sha256": "27192a06b0f90da1384fd1426410992b062c3e17efa16d8034c565bbd00d5759"
         }
       ]
     }

@@ -1,0 +1,97 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T08:28:59.309232+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "47G",
+  "provision_key": "v3:7c5855dba9e2c0f295d6399682c6f0a00848d23b98a5f81720bb9a96abfcfbb0",
+  "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47G Public interest conditional exemptions—business",
+  "extractor_version": 5,
+  "provision_sha256": "d203191f0a720734cc431f80fe8864a7ea60fcb3c9f4c22bcaa59e1d58650feb",
+  "focus": "1",
+  "focus_span": {
+    "start": 52,
+    "end": 896,
+    "sha256": "8d46b294ccaa42cbf62052c8978907fa4e6b3749f3eeed61be625db761bbd7e1"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does subsection 47G(1) conditionally exempt business information?",
+  "usage": {
+    "elapsed_ms": 2554.15,
+    "prompt_sha256": "1cbeec6486cecb2558b19a21435ed573b7b1a65b0a66a681d483d9144785f51c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 450,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 205,
+    "load_duration_ns": 134091171
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2554.15,
+        "prompt_sha256": "1cbeec6486cecb2558b19a21435ed573b7b1a65b0a66a681d483d9144785f51c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 450,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 205,
+        "load_duration_ns": 134091171
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exempt_business_info",
+    "meaning": "true means the disclosure of the information would unreasonably affect the person adversely in respect of lawful business or professional affairs, or could reasonably be expected to prejudice the future supply of information to the Commonwealth or an agency.",
+    "inputs": [
+      "unreasonably_affect_person",
+      "prejudice_future_supply"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "unreasonably_affect_person",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "prejudice_future_supply",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the definition of 'person' or 'organisation'",
+      "does not model the definition of 'lawful business'",
+      "does not model the definition of 'information'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "var": "unreasonably_affect_person"
+      },
+      {
+        "var": "prejudice_future_supply"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 52,
+    "end": 895,
+    "sha256": "12a4462af4358ee57bda33c093b7dfef12986856a1742ff80cb75829086191fd"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

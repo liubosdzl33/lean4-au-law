@@ -6,6 +6,7 @@ const site = dirname(dirname(fileURLToPath(import.meta.url)));
 const root = dirname(site);
 const content = join(site, 'public/content');
 const curated = {
+  'docs/FOI_CONDITIONAL_EXEMPTIONS.md': ['Legal models', 'FOI conditional exemptions', 'Privacy, business, research and economic public-interest gates.'],
   'docs/FOI_EXEMPTION_FAMILIES.md': ['Legal models', 'FOI exemption families', 'Secrecy, privilege, confidence and conditional exemptions.'],
   'docs/FOI_CHARGES_EXEMPTIONS.md': ['Legal models', 'FOI charges and exemptions', 'Charge clocks, security grounds and Cabinet material.'],
   'docs/FOI_CONSULTATION_NOTICES.md': ['Legal models', 'FOI notices and consultation', 'Reasons, third-party consultation and review stays.'],

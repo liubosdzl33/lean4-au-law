@@ -26,7 +26,7 @@
   },
   "usage_sha256": "417db08eea8baefb91068ec20a64d911dba4a8286c0d67e0974c0cd5f24ebacc",
   "model_sha256": "7621e7ed81b77efdbdce94a461b62aa9969f17aab88c925c78ed10538a2408b3",
-  "generated_sha256": "be3fae1f66ba42ee90ea26716f1d4eb6ddc8c7eb99c0ec94e876a13906a989e9",
+  "generated_sha256": "add82d9f6d6d08170ab4b8cffc6ad09f9a319218b3382d14f2c1d35ddfdb770c",
   "reference_cases": {
     "foi_charge_notice_required": 2,
     "foi_charge_notice_complete": 1024,

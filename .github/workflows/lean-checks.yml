@@ -394,6 +394,8 @@ jobs:
           python3 tools/check_foi_consultation_notices.py --check --verify-lean
           python3 tools/check_foi_charges_exemptions.py --check --verify-lean
           python3 tools/check_foi_exemption_families.py --check --verify-lean
+          python3 tools/check_foi_conditional_exemptions.py --check --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/foi_conditional_exemptions.json --output reports/foi_conditional_exemptions_comparisons.json --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/foi_exemption_families.json --output reports/foi_exemption_families_comparisons.json --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/foi_charges_exemptions.json --output reports/foi_charges_exemptions_comparisons.json --check
           python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/foi_consultation_notices.json --output reports/foi_consultation_notices_comparisons.json --check

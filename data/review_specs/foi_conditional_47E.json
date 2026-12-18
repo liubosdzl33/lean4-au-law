@@ -1,0 +1,99 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "47E",
+  "provision_key": "v3:726163cc52f2632b198b81e2273b2cfa605922dead4d3e8444c49cc66153a4d8",
+  "provision_sha256": "83b428672ab0c49be97ba466cada37cd4b9aea247ce5a4bc9d434cae164af5d7",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "47E": {
+      "start": 0,
+      "end": 828,
+      "sha256": "83b428672ab0c49be97ba466cada37cd4b9aea247ce5a4bc9d434cae164af5d7"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_operations_tests",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "testMethodsPrejudiced",
+        "testObjectivesPrejudiced"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "testMethodsPrejudiced"
+          },
+          {
+            "var": "testObjectivesPrejudiced"
+          }
+        ]
+      },
+      "review_note": "Paragraphs 47E(a) and (b) cover prejudice to effectiveness of test, examination or audit methods or attainment of particular objectives. Inputs include reasonable expectation.",
+      "passage_ids": [
+        "47E"
+      ]
+    },
+    {
+      "id": "foi_operations_personnel",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "substantialPersonnelEffect"
+      ],
+      "formula": {
+        "var": "substantialPersonnelEffect"
+      },
+      "review_note": "Paragraph 47E(c) covers substantial adverse effect on Commonwealth or agency personnel management or assessment, including reasonable expectation.",
+      "passage_ids": [
+        "47E"
+      ]
+    },
+    {
+      "id": "foi_operations_efficiency",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "substantialOperationsEffect"
+      ],
+      "formula": {
+        "var": "substantialOperationsEffect"
+      },
+      "review_note": "Paragraph 47E(d) covers substantial adverse effect on proper and efficient agency operations, including reasonable expectation.",
+      "passage_ids": [
+        "47E"
+      ]
+    },
+    {
+      "id": "foi_operations_conditional",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "tests",
+        "personnel",
+        "efficiency"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "tests"
+          },
+          {
+            "var": "personnel"
+          },
+          {
+            "var": "efficiency"
+          }
+        ]
+      },
+      "review_note": "Section 47E provides alternative conditional grounds, subject to section 11A.",
+      "passage_ids": [
+        "47E"
+      ]
+    }
+  ]
+}

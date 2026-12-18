@@ -3493,6 +3493,468 @@ theorem foi_deliberative_conditionally_exempt_depends_on_reportException :
 theorem foi_deliberative_conditionally_exempt_rejecting_assignment :
     foi_deliberative_conditionally_exempt false false = false := rfl
 
+/- Reviewed on 2026-12-18. Section 47D requires a substantial adverse effect on Commonwealth or agency financial or property interests. Each input denotes that effect from disclosure.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47D Public interest conditional exemptions—financial or property interests of the Commonwealth.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 301deee75ea24373a9a9905254bf2dd2dc42fb5f681d6c1c8944dc710786880a. -/
+def foi_financial_conditional (substantialCommonwealthEffect substantialAgencyEffect : Bool) : Bool :=
+  (substantialCommonwealthEffect || substantialAgencyEffect)
+theorem foi_financial_conditional_satisfying_assignment :
+    foi_financial_conditional false true = true := rfl
+theorem foi_financial_conditional_depends_on_substantialCommonwealthEffect :
+    (foi_financial_conditional false false = false) ∧
+      foi_financial_conditional true false = true := by constructor <;> rfl
+theorem foi_financial_conditional_depends_on_substantialAgencyEffect :
+    (foi_financial_conditional false false = false) ∧
+      foi_financial_conditional false true = true := by constructor <;> rfl
+theorem foi_financial_conditional_rejecting_assignment :
+    foi_financial_conditional false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraphs 47E(a) and (b) cover prejudice to effectiveness of test, examination or audit methods or attainment of particular objectives. Inputs include reasonable expectation.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47E Public interest conditional exemptions—certain operations of agencies.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 83b428672ab0c49be97ba466cada37cd4b9aea247ce5a4bc9d434cae164af5d7. -/
+def foi_operations_tests (testMethodsPrejudiced testObjectivesPrejudiced : Bool) : Bool :=
+  (testMethodsPrejudiced || testObjectivesPrejudiced)
+theorem foi_operations_tests_satisfying_assignment :
+    foi_operations_tests false true = true := rfl
+theorem foi_operations_tests_depends_on_testMethodsPrejudiced :
+    (foi_operations_tests false false = false) ∧
+      foi_operations_tests true false = true := by constructor <;> rfl
+theorem foi_operations_tests_depends_on_testObjectivesPrejudiced :
+    (foi_operations_tests false false = false) ∧
+      foi_operations_tests false true = true := by constructor <;> rfl
+theorem foi_operations_tests_rejecting_assignment :
+    foi_operations_tests false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 47E(c) covers substantial adverse effect on Commonwealth or agency personnel management or assessment, including reasonable expectation.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47E Public interest conditional exemptions—certain operations of agencies.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 83b428672ab0c49be97ba466cada37cd4b9aea247ce5a4bc9d434cae164af5d7. -/
+def foi_operations_personnel (substantialPersonnelEffect : Bool) : Bool :=
+  substantialPersonnelEffect
+theorem foi_operations_personnel_satisfying_assignment :
+    foi_operations_personnel true = true := rfl
+theorem foi_operations_personnel_depends_on_substantialPersonnelEffect :
+    (foi_operations_personnel false = false) ∧
+      foi_operations_personnel true = true := by constructor <;> rfl
+theorem foi_operations_personnel_rejecting_assignment :
+    foi_operations_personnel false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 47E(d) covers substantial adverse effect on proper and efficient agency operations, including reasonable expectation.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47E Public interest conditional exemptions—certain operations of agencies.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 83b428672ab0c49be97ba466cada37cd4b9aea247ce5a4bc9d434cae164af5d7. -/
+def foi_operations_efficiency (substantialOperationsEffect : Bool) : Bool :=
+  substantialOperationsEffect
+theorem foi_operations_efficiency_satisfying_assignment :
+    foi_operations_efficiency true = true := rfl
+theorem foi_operations_efficiency_depends_on_substantialOperationsEffect :
+    (foi_operations_efficiency false = false) ∧
+      foi_operations_efficiency true = true := by constructor <;> rfl
+theorem foi_operations_efficiency_rejecting_assignment :
+    foi_operations_efficiency false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 47E provides alternative conditional grounds, subject to section 11A.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47E Public interest conditional exemptions—certain operations of agencies.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 83b428672ab0c49be97ba466cada37cd4b9aea247ce5a4bc9d434cae164af5d7. -/
+def foi_operations_conditional (tests personnel efficiency : Bool) : Bool :=
+  (tests || personnel || efficiency)
+theorem foi_operations_conditional_satisfying_assignment :
+    foi_operations_conditional false false true = true := rfl
+theorem foi_operations_conditional_depends_on_tests :
+    (foi_operations_conditional false false false = false) ∧
+      foi_operations_conditional true false false = true := by constructor <;> rfl
+theorem foi_operations_conditional_depends_on_personnel :
+    (foi_operations_conditional false false false = false) ∧
+      foi_operations_conditional false true false = true := by constructor <;> rfl
+theorem foi_operations_conditional_depends_on_efficiency :
+    (foi_operations_conditional false false false = false) ∧
+      foi_operations_conditional false false true = true := by constructor <;> rfl
+theorem foi_operations_conditional_rejecting_assignment :
+    foi_operations_conditional false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 47F(1) requires unreasonable disclosure of personal information, including about a deceased person.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47F Public interest conditional exemptions—personal privacy.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: f9ae5e06dcea4628d26bc490e05630b2b3e0dd8ebba81cd5579206594130a308. -/
+def foi_privacy_unreasonable (personalInformation unreasonablePersonalDisclosure : Bool) : Bool :=
+  (personalInformation && unreasonablePersonalDisclosure)
+theorem foi_privacy_unreasonable_satisfying_assignment :
+    foi_privacy_unreasonable true true = true := rfl
+theorem foi_privacy_unreasonable_depends_on_personalInformation :
+    (foi_privacy_unreasonable false true = false) ∧
+      foi_privacy_unreasonable true true = true := by constructor <;> rfl
+theorem foi_privacy_unreasonable_depends_on_unreasonablePersonalDisclosure :
+    (foi_privacy_unreasonable true false = false) ∧
+      foi_privacy_unreasonable true true = true := by constructor <;> rfl
+theorem foi_privacy_unreasonable_rejecting_assignment :
+    foi_privacy_unreasonable false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 47F(2) requires consideration of how well known the information is, association, public availability and other relevant matters.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47F Public interest conditional exemptions—personal privacy.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: f9ae5e06dcea4628d26bc490e05630b2b3e0dd8ebba81cd5579206594130a308. -/
+def foi_privacy_factors (extentWellKnownConsidered associationConsidered publicAvailabilityConsidered otherRelevantConsidered : Bool) : Bool :=
+  (extentWellKnownConsidered && associationConsidered && publicAvailabilityConsidered && otherRelevantConsidered)
+theorem foi_privacy_factors_satisfying_assignment :
+    foi_privacy_factors true true true true = true := rfl
+theorem foi_privacy_factors_depends_on_extentWellKnownConsidered :
+    (foi_privacy_factors false true true true = false) ∧
+      foi_privacy_factors true true true true = true := by constructor <;> rfl
+theorem foi_privacy_factors_depends_on_associationConsidered :
+    (foi_privacy_factors true false true true = false) ∧
+      foi_privacy_factors true true true true = true := by constructor <;> rfl
+theorem foi_privacy_factors_depends_on_publicAvailabilityConsidered :
+    (foi_privacy_factors true true false true = false) ∧
+      foi_privacy_factors true true true true = true := by constructor <;> rfl
+theorem foi_privacy_factors_depends_on_otherRelevantConsidered :
+    (foi_privacy_factors true true true false = false) ∧
+      foi_privacy_factors true true true true = true := by constructor <;> rfl
+theorem foi_privacy_factors_rejecting_assignment :
+    foi_privacy_factors false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 47F(3) excludes the ground by reason only of the requester’s own information, subject to subsection (5). Unreasonable disclosure includes personal information.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47F Public interest conditional exemptions—personal privacy.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: f9ae5e06dcea4628d26bc490e05630b2b3e0dd8ebba81cd5579206594130a308. -/
+def foi_privacy_conditional (unreasonablePersonalDisclosure ownInformationOnly : Bool) : Bool :=
+  (unreasonablePersonalDisclosure && (!ownInformationOnly))
+theorem foi_privacy_conditional_satisfying_assignment :
+    foi_privacy_conditional true false = true := rfl
+theorem foi_privacy_conditional_depends_on_unreasonablePersonalDisclosure :
+    (foi_privacy_conditional false false = false) ∧
+      foi_privacy_conditional true false = true := by constructor <;> rfl
+theorem foi_privacy_conditional_depends_on_ownInformationOnly :
+    (foi_privacy_conditional true false = true) ∧
+      foi_privacy_conditional true true = false := by constructor <;> rfl
+theorem foi_privacy_conditional_rejecting_assignment :
+    foi_privacy_conditional false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 47F(4) applies to qualifying information where the principal officer or Minister considers disclosure to the applicant might harm their physical or mental health or wellbeing.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47F Public interest conditional exemptions—personal privacy.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: f9ae5e06dcea4628d26bc490e05630b2b3e0dd8ebba81cd5579206594130a308. -/
+def foi_privacy_health_scope (requestToAgencyOrMinister agencyOrOfficialDocument concernsApplicant providedByQualifiedInCapacity detrimentApparent : Bool) : Bool :=
+  (requestToAgencyOrMinister && agencyOrOfficialDocument && concernsApplicant && providedByQualifiedInCapacity && detrimentApparent)
+theorem foi_privacy_health_scope_satisfying_assignment :
+    foi_privacy_health_scope true true true true true = true := rfl
+theorem foi_privacy_health_scope_depends_on_requestToAgencyOrMinister :
+    (foi_privacy_health_scope false true true true true = false) ∧
+      foi_privacy_health_scope true true true true true = true := by constructor <;> rfl
+theorem foi_privacy_health_scope_depends_on_agencyOrOfficialDocument :
+    (foi_privacy_health_scope true false true true true = false) ∧
+      foi_privacy_health_scope true true true true true = true := by constructor <;> rfl
+theorem foi_privacy_health_scope_depends_on_concernsApplicant :
+    (foi_privacy_health_scope true true false true true = false) ∧
+      foi_privacy_health_scope true true true true true = true := by constructor <;> rfl
+theorem foi_privacy_health_scope_depends_on_providedByQualifiedInCapacity :
+    (foi_privacy_health_scope true true true false true = false) ∧
+      foi_privacy_health_scope true true true true true = true := by constructor <;> rfl
+theorem foi_privacy_health_scope_depends_on_detrimentApparent :
+    (foi_privacy_health_scope true true true true false = false) ∧
+      foi_privacy_health_scope true true true true true = true := by constructor <;> rfl
+theorem foi_privacy_health_scope_rejecting_assignment :
+    foi_privacy_health_scope false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 47F(5) permits the specified direction where access would otherwise be given. Authority includes an officer under subsection (6).
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47F Public interest conditional exemptions—personal privacy.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: f9ae5e06dcea4628d26bc490e05630b2b3e0dd8ebba81cd5579206594130a308. -/
+def foi_privacy_direction_power (subsectionFourApplies accessOtherwiseGiven authorisedDecisionMaker : Bool) : Bool :=
+  (subsectionFourApplies && accessOtherwiseGiven && authorisedDecisionMaker)
+theorem foi_privacy_direction_power_satisfying_assignment :
+    foi_privacy_direction_power true true true = true := rfl
+theorem foi_privacy_direction_power_depends_on_subsectionFourApplies :
+    (foi_privacy_direction_power false true true = false) ∧
+      foi_privacy_direction_power true true true = true := by constructor <;> rfl
+theorem foi_privacy_direction_power_depends_on_accessOtherwiseGiven :
+    (foi_privacy_direction_power true false true = false) ∧
+      foi_privacy_direction_power true true true = true := by constructor <;> rfl
+theorem foi_privacy_direction_power_depends_on_authorisedDecisionMaker :
+    (foi_privacy_direction_power true true false = false) ∧
+      foi_privacy_direction_power true true true = true := by constructor <;> rfl
+theorem foi_privacy_direction_power_rejecting_assignment :
+    foi_privacy_direction_power false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 47F(5) requires a qualified person carrying on the same kind of occupation and nominated by the applicant.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47F Public interest conditional exemptions—personal privacy.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: f9ae5e06dcea4628d26bc490e05630b2b3e0dd8ebba81cd5579206594130a308. -/
+def foi_privacy_direction_recipient (qualified sameOccupationKind nominatedByApplicant : Bool) : Bool :=
+  (qualified && sameOccupationKind && nominatedByApplicant)
+theorem foi_privacy_direction_recipient_satisfying_assignment :
+    foi_privacy_direction_recipient true true true = true := rfl
+theorem foi_privacy_direction_recipient_depends_on_qualified :
+    (foi_privacy_direction_recipient false true true = false) ∧
+      foi_privacy_direction_recipient true true true = true := by constructor <;> rfl
+theorem foi_privacy_direction_recipient_depends_on_sameOccupationKind :
+    (foi_privacy_direction_recipient true false true = false) ∧
+      foi_privacy_direction_recipient true true true = true := by constructor <;> rfl
+theorem foi_privacy_direction_recipient_depends_on_nominatedByApplicant :
+    (foi_privacy_direction_recipient true true false = false) ∧
+      foi_privacy_direction_recipient true true true = true := by constructor <;> rfl
+theorem foi_privacy_direction_recipient_rejecting_assignment :
+    foi_privacy_direction_recipient false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 47F(7) requires an occupation involving physical or mental health care or wellbeing and entitlement to carry it on. The listed occupations are examples.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47F Public interest conditional exemptions—personal privacy.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: f9ae5e06dcea4628d26bc490e05630b2b3e0dd8ebba81cd5579206594130a308. -/
+def foi_privacy_qualified_person (carriesOn entitledToCarryOn careOccupation : Bool) : Bool :=
+  (carriesOn && entitledToCarryOn && careOccupation)
+theorem foi_privacy_qualified_person_satisfying_assignment :
+    foi_privacy_qualified_person true true true = true := rfl
+theorem foi_privacy_qualified_person_depends_on_carriesOn :
+    (foi_privacy_qualified_person false true true = false) ∧
+      foi_privacy_qualified_person true true true = true := by constructor <;> rfl
+theorem foi_privacy_qualified_person_depends_on_entitledToCarryOn :
+    (foi_privacy_qualified_person true false true = false) ∧
+      foi_privacy_qualified_person true true true = true := by constructor <;> rfl
+theorem foi_privacy_qualified_person_depends_on_careOccupation :
+    (foi_privacy_qualified_person true true false = false) ∧
+      foi_privacy_qualified_person true true true = true := by constructor <;> rfl
+theorem foi_privacy_qualified_person_rejecting_assignment :
+    foi_privacy_qualified_person false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 47F(6) permits an agency officer to exercise principal-officer functions within authority under section 23 arrangements.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47F Public interest conditional exemptions—personal privacy.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: f9ae5e06dcea4628d26bc490e05630b2b3e0dd8ebba81cd5579206594130a308. -/
+def foi_privacy_officer_authority (agencyOfficer withinAuthority section23Arrangements : Bool) : Bool :=
+  (agencyOfficer && withinAuthority && section23Arrangements)
+theorem foi_privacy_officer_authority_satisfying_assignment :
+    foi_privacy_officer_authority true true true = true := rfl
+theorem foi_privacy_officer_authority_depends_on_agencyOfficer :
+    (foi_privacy_officer_authority false true true = false) ∧
+      foi_privacy_officer_authority true true true = true := by constructor <;> rfl
+theorem foi_privacy_officer_authority_depends_on_withinAuthority :
+    (foi_privacy_officer_authority true false true = false) ∧
+      foi_privacy_officer_authority true true true = true := by constructor <;> rfl
+theorem foi_privacy_officer_authority_depends_on_section23Arrangements :
+    (foi_privacy_officer_authority true true false = false) ∧
+      foi_privacy_officer_authority true true true = true := by constructor <;> rfl
+theorem foi_privacy_officer_authority_rejecting_assignment :
+    foi_privacy_officer_authority false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 47G(1) and (5) cover specified business, professional, commercial or financial affairs. Professional membership status alone is insufficient.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47G Public interest conditional exemptions—business.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: d203191f0a720734cc431f80fe8864a7ea60fcb3c9f4c22bcaa59e1d58650feb. -/
+def foi_business_qualifying_info (personBusiness personProfessional statusOnly organisationAffairs : Bool) : Bool :=
+  (personBusiness || (personProfessional && (!statusOnly)) || organisationAffairs)
+theorem foi_business_qualifying_info_satisfying_assignment :
+    foi_business_qualifying_info false false false true = true := rfl
+theorem foi_business_qualifying_info_depends_on_personBusiness :
+    (foi_business_qualifying_info false false false false = false) ∧
+      foi_business_qualifying_info true false false false = true := by constructor <;> rfl
+theorem foi_business_qualifying_info_depends_on_personProfessional :
+    (foi_business_qualifying_info false false false false = false) ∧
+      foi_business_qualifying_info false true false false = true := by constructor <;> rfl
+theorem foi_business_qualifying_info_depends_on_statusOnly :
+    (foi_business_qualifying_info false true false false = true) ∧
+      foi_business_qualifying_info false true true false = false := by constructor <;> rfl
+theorem foi_business_qualifying_info_depends_on_organisationAffairs :
+    (foi_business_qualifying_info false false false false = false) ∧
+      foi_business_qualifying_info false false false true = true := by constructor <;> rfl
+theorem foi_business_qualifying_info_rejecting_assignment :
+    foi_business_qualifying_info false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraphs 47G(1)(a) and (b) cover unreasonable adverse effect on lawful affairs or reasonably expected prejudice to future information supply for the specified administration purposes.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47G Public interest conditional exemptions—business.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: d203191f0a720734cc431f80fe8864a7ea60fcb3c9f4c22bcaa59e1d58650feb. -/
+def foi_business_adverse (unreasonableLawfulAffairsEffect futureSupplyPrejudice : Bool) : Bool :=
+  (unreasonableLawfulAffairsEffect || futureSupplyPrejudice)
+theorem foi_business_adverse_satisfying_assignment :
+    foi_business_adverse false true = true := rfl
+theorem foi_business_adverse_depends_on_unreasonableLawfulAffairsEffect :
+    (foi_business_adverse false false = false) ∧
+      foi_business_adverse true false = true := by constructor <;> rfl
+theorem foi_business_adverse_depends_on_futureSupplyPrejudice :
+    (foi_business_adverse false false = false) ∧
+      foi_business_adverse false true = true := by constructor <;> rfl
+theorem foi_business_adverse_rejecting_assignment :
+    foi_business_adverse false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 47G(3) excludes specified information about the requester or represented undertaking or organisation when inclusion is the only reason.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47G Public interest conditional exemptions—business.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: d203191f0a720734cc431f80fe8864a7ea60fcb3c9f4c22bcaa59e1d58650feb. -/
+def foi_business_own_exception (ownProfessionalBusinessOnly ownUndertakingOnly ownOrganisationOnly : Bool) : Bool :=
+  (ownProfessionalBusinessOnly || ownUndertakingOnly || ownOrganisationOnly)
+theorem foi_business_own_exception_satisfying_assignment :
+    foi_business_own_exception false false true = true := rfl
+theorem foi_business_own_exception_depends_on_ownProfessionalBusinessOnly :
+    (foi_business_own_exception false false false = false) ∧
+      foi_business_own_exception true false false = true := by constructor <;> rfl
+theorem foi_business_own_exception_depends_on_ownUndertakingOnly :
+    (foi_business_own_exception false false false = false) ∧
+      foi_business_own_exception false true false = true := by constructor <;> rfl
+theorem foi_business_own_exception_depends_on_ownOrganisationOnly :
+    (foi_business_own_exception false false false = false) ∧
+      foi_business_own_exception false false true = true := by constructor <;> rfl
+theorem foi_business_own_exception_rejecting_assignment :
+    foi_business_own_exception false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 47G(1)–(3) make the ground conditional, excluding section 47 information and the requester-only cases.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47G Public interest conditional exemptions—business.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: d203191f0a720734cc431f80fe8864a7ea60fcb3c9f4c22bcaa59e1d58650feb. -/
+def foi_business_conditional (qualifyingInformation adverseOrSupply section47Applies ownException : Bool) : Bool :=
+  (qualifyingInformation && adverseOrSupply && (!section47Applies) && (!ownException))
+theorem foi_business_conditional_satisfying_assignment :
+    foi_business_conditional true true false false = true := rfl
+theorem foi_business_conditional_depends_on_qualifyingInformation :
+    (foi_business_conditional false true false false = false) ∧
+      foi_business_conditional true true false false = true := by constructor <;> rfl
+theorem foi_business_conditional_depends_on_adverseOrSupply :
+    (foi_business_conditional true false false false = false) ∧
+      foi_business_conditional true true false false = true := by constructor <;> rfl
+theorem foi_business_conditional_depends_on_section47Applies :
+    (foi_business_conditional true true false false = true) ∧
+      foi_business_conditional true true true false = false := by constructor <;> rfl
+theorem foi_business_conditional_depends_on_ownException :
+    (foi_business_conditional true true false false = true) ∧
+      foi_business_conditional true true false true = false := by constructor <;> rfl
+theorem foi_business_conditional_rejecting_assignment :
+    foi_business_conditional false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 47G(4) includes undertakings carried on by the Commonwealth, a State, their authorities, a Norfolk Island authority or local government authority.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47G Public interest conditional exemptions—business.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: d203191f0a720734cc431f80fe8864a7ea60fcb3c9f4c22bcaa59e1d58650feb. -/
+def foi_business_public_undertaking (commonwealthOrState authority localGovernment norfolkAuthority : Bool) : Bool :=
+  (commonwealthOrState || authority || localGovernment || norfolkAuthority)
+theorem foi_business_public_undertaking_satisfying_assignment :
+    foi_business_public_undertaking false false false true = true := rfl
+theorem foi_business_public_undertaking_depends_on_commonwealthOrState :
+    (foi_business_public_undertaking false false false false = false) ∧
+      foi_business_public_undertaking true false false false = true := by constructor <;> rfl
+theorem foi_business_public_undertaking_depends_on_authority :
+    (foi_business_public_undertaking false false false false = false) ∧
+      foi_business_public_undertaking false true false false = true := by constructor <;> rfl
+theorem foi_business_public_undertaking_depends_on_localGovernment :
+    (foi_business_public_undertaking false false false false = false) ∧
+      foi_business_public_undertaking false false true false = true := by constructor <;> rfl
+theorem foi_business_public_undertaking_depends_on_norfolkAuthority :
+    (foi_business_public_undertaking false false false false = false) ∧
+      foi_business_public_undertaking false false false true = true := by constructor <;> rfl
+theorem foi_business_public_undertaking_rejecting_assignment :
+    foi_business_public_undertaking false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 47H requires research being or to be undertaken by an officer of a Schedule 4 agency and likely unreasonable disadvantage from disclosure before completion.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47H Public interest conditional exemptions—research.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: ab7621b0ed27ea02ff7e3c0b723591a325afda7ecefce756d3955bb241713023. -/
+def foi_research_conditional (researchInformation researchByScheduledOfficer likelyUnreasonableDisadvantageBeforeCompletion : Bool) : Bool :=
+  (researchInformation && researchByScheduledOfficer && likelyUnreasonableDisadvantageBeforeCompletion)
+theorem foi_research_conditional_satisfying_assignment :
+    foi_research_conditional true true true = true := rfl
+theorem foi_research_conditional_depends_on_researchInformation :
+    (foi_research_conditional false true true = false) ∧
+      foi_research_conditional true true true = true := by constructor <;> rfl
+theorem foi_research_conditional_depends_on_researchByScheduledOfficer :
+    (foi_research_conditional true false true = false) ∧
+      foi_research_conditional true true true = true := by constructor <;> rfl
+theorem foi_research_conditional_depends_on_likelyUnreasonableDisadvantageBeforeCompletion :
+    (foi_research_conditional true true false = false) ∧
+      foi_research_conditional true true true = true := by constructor <;> rfl
+theorem foi_research_conditional_rejecting_assignment :
+    foi_research_conditional false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 47J(1) requires actual or reasonably expected substantial adverse economic effect through influence on a decision or action, or undue business benefit or detriment through premature knowledge of proposed or possible action or inaction.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47J Public interest conditional exemptions—the economy.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 4a1e344b2ad0d17b71b179c2f522d9f87bf35167a4c745928c6686903f8abf4d. -/
+def foi_economy_conditional (substantialEffectThroughInfluence substantialEffectThroughUndueBenefit : Bool) : Bool :=
+  (substantialEffectThroughInfluence || substantialEffectThroughUndueBenefit)
+theorem foi_economy_conditional_satisfying_assignment :
+    foi_economy_conditional false true = true := rfl
+theorem foi_economy_conditional_depends_on_substantialEffectThroughInfluence :
+    (foi_economy_conditional false false = false) ∧
+      foi_economy_conditional true false = true := by constructor <;> rfl
+theorem foi_economy_conditional_depends_on_substantialEffectThroughUndueBenefit :
+    (foi_economy_conditional false false = false) ∧
+      foi_economy_conditional false true = true := by constructor <;> rfl
+theorem foi_economy_conditional_rejecting_assignment :
+    foi_economy_conditional false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 47J(2) and (2A) include substantial effects on a sector or region, including Norfolk Island.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47J Public interest conditional exemptions—the economy.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 4a1e344b2ad0d17b71b179c2f522d9f87bf35167a4c745928c6686903f8abf4d. -/
+def foi_economy_effect (substantialNationalEffect substantialSectorEffect substantialRegionalEffect : Bool) : Bool :=
+  (substantialNationalEffect || substantialSectorEffect || substantialRegionalEffect)
+theorem foi_economy_effect_satisfying_assignment :
+    foi_economy_effect false false true = true := rfl
+theorem foi_economy_effect_depends_on_substantialNationalEffect :
+    (foi_economy_effect false false false = false) ∧
+      foi_economy_effect true false false = true := by constructor <;> rfl
+theorem foi_economy_effect_depends_on_substantialSectorEffect :
+    (foi_economy_effect false false false = false) ∧
+      foi_economy_effect false true false = true := by constructor <;> rfl
+theorem foi_economy_effect_depends_on_substantialRegionalEffect :
+    (foi_economy_effect false false false = false) ∧
+      foi_economy_effect false false true = true := by constructor <;> rfl
+theorem foi_economy_effect_rejecting_assignment :
+    foi_economy_effect false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 47J(3) lists non-exhaustive examples of subject matter. Subject matter alone does not establish conditional exemption.
+   Source: Freedom of Information Act 1982, C2026C00433, Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47J Public interest conditional exemptions—the economy.
+   Source URL: https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub
+   Source SHA-256: 0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e
+   Extracted provision SHA-256: 4a1e344b2ad0d17b71b179c2f522d9f87bf35167a4c745928c6686903f8abf4d. -/
+def foi_economy_illustrative_subject (currency interest tax financialRegulation expenditure foreignInvestment borrowing : Bool) : Bool :=
+  (currency || interest || tax || financialRegulation || expenditure || foreignInvestment || borrowing)
+theorem foi_economy_illustrative_subject_satisfying_assignment :
+    foi_economy_illustrative_subject false false false false false false true = true := rfl
+theorem foi_economy_illustrative_subject_depends_on_currency :
+    (foi_economy_illustrative_subject false false false false false false false = false) ∧
+      foi_economy_illustrative_subject true false false false false false false = true := by constructor <;> rfl
+theorem foi_economy_illustrative_subject_depends_on_interest :
+    (foi_economy_illustrative_subject false false false false false false false = false) ∧
+      foi_economy_illustrative_subject false true false false false false false = true := by constructor <;> rfl
+theorem foi_economy_illustrative_subject_depends_on_tax :
+    (foi_economy_illustrative_subject false false false false false false false = false) ∧
+      foi_economy_illustrative_subject false false true false false false false = true := by constructor <;> rfl
+theorem foi_economy_illustrative_subject_depends_on_financialRegulation :
+    (foi_economy_illustrative_subject false false false false false false false = false) ∧
+      foi_economy_illustrative_subject false false false true false false false = true := by constructor <;> rfl
+theorem foi_economy_illustrative_subject_depends_on_expenditure :
+    (foi_economy_illustrative_subject false false false false false false false = false) ∧
+      foi_economy_illustrative_subject false false false false true false false = true := by constructor <;> rfl
+theorem foi_economy_illustrative_subject_depends_on_foreignInvestment :
+    (foi_economy_illustrative_subject false false false false false false false = false) ∧
+      foi_economy_illustrative_subject false false false false false true false = true := by constructor <;> rfl
+theorem foi_economy_illustrative_subject_depends_on_borrowing :
+    (foi_economy_illustrative_subject false false false false false false false = false) ∧
+      foi_economy_illustrative_subject false false false false false false true = true := by constructor <;> rfl
+theorem foi_economy_illustrative_subject_rejecting_assignment :
+    foi_economy_illustrative_subject false false false false false false false = false := rfl
+
 def foi_document_access_right_truth_table : List Bool :=
   (booleanAssignments 4).map (fun inputs =>
     match inputs with
@@ -5532,5 +5994,269 @@ theorem foi_deliberative_conditionally_exempt_input_assignments_are_distinct : (
 theorem foi_deliberative_conditionally_exempt_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem foi_deliberative_conditionally_exempt_truth_table_true_count : booleanTrueCount foi_deliberative_conditionally_exempt_truth_table = 1 := by decide
 theorem foi_deliberative_conditionally_exempt_truth_table_false_count : booleanFalseCount foi_deliberative_conditionally_exempt_truth_table = 3 := by decide
+
+def foi_financial_conditional_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [substantialCommonwealthEffect, substantialAgencyEffect] =>
+        foi_financial_conditional substantialCommonwealthEffect substantialAgencyEffect
+    | _ => false)
+theorem foi_financial_conditional_truth_table_row_count : foi_financial_conditional_truth_table.length = 4 := by simp [foi_financial_conditional_truth_table, booleanAssignments_length]
+theorem foi_financial_conditional_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_financial_conditional_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_financial_conditional_truth_table_true_count : booleanTrueCount foi_financial_conditional_truth_table = 3 := by decide
+theorem foi_financial_conditional_truth_table_false_count : booleanFalseCount foi_financial_conditional_truth_table = 1 := by decide
+
+def foi_operations_tests_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [testMethodsPrejudiced, testObjectivesPrejudiced] =>
+        foi_operations_tests testMethodsPrejudiced testObjectivesPrejudiced
+    | _ => false)
+theorem foi_operations_tests_truth_table_row_count : foi_operations_tests_truth_table.length = 4 := by simp [foi_operations_tests_truth_table, booleanAssignments_length]
+theorem foi_operations_tests_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_operations_tests_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_operations_tests_truth_table_true_count : booleanTrueCount foi_operations_tests_truth_table = 3 := by decide
+theorem foi_operations_tests_truth_table_false_count : booleanFalseCount foi_operations_tests_truth_table = 1 := by decide
+
+def foi_operations_personnel_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [substantialPersonnelEffect] =>
+        foi_operations_personnel substantialPersonnelEffect
+    | _ => false)
+theorem foi_operations_personnel_truth_table_row_count : foi_operations_personnel_truth_table.length = 2 := by simp [foi_operations_personnel_truth_table, booleanAssignments_length]
+theorem foi_operations_personnel_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem foi_operations_personnel_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem foi_operations_personnel_truth_table_true_count : booleanTrueCount foi_operations_personnel_truth_table = 1 := by decide
+theorem foi_operations_personnel_truth_table_false_count : booleanFalseCount foi_operations_personnel_truth_table = 1 := by decide
+
+def foi_operations_efficiency_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [substantialOperationsEffect] =>
+        foi_operations_efficiency substantialOperationsEffect
+    | _ => false)
+theorem foi_operations_efficiency_truth_table_row_count : foi_operations_efficiency_truth_table.length = 2 := by simp [foi_operations_efficiency_truth_table, booleanAssignments_length]
+theorem foi_operations_efficiency_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem foi_operations_efficiency_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem foi_operations_efficiency_truth_table_true_count : booleanTrueCount foi_operations_efficiency_truth_table = 1 := by decide
+theorem foi_operations_efficiency_truth_table_false_count : booleanFalseCount foi_operations_efficiency_truth_table = 1 := by decide
+
+def foi_operations_conditional_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [tests, personnel, efficiency] =>
+        foi_operations_conditional tests personnel efficiency
+    | _ => false)
+theorem foi_operations_conditional_truth_table_row_count : foi_operations_conditional_truth_table.length = 8 := by simp [foi_operations_conditional_truth_table, booleanAssignments_length]
+theorem foi_operations_conditional_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_operations_conditional_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_operations_conditional_truth_table_true_count : booleanTrueCount foi_operations_conditional_truth_table = 7 := by decide
+theorem foi_operations_conditional_truth_table_false_count : booleanFalseCount foi_operations_conditional_truth_table = 1 := by decide
+
+def foi_privacy_unreasonable_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [personalInformation, unreasonablePersonalDisclosure] =>
+        foi_privacy_unreasonable personalInformation unreasonablePersonalDisclosure
+    | _ => false)
+theorem foi_privacy_unreasonable_truth_table_row_count : foi_privacy_unreasonable_truth_table.length = 4 := by simp [foi_privacy_unreasonable_truth_table, booleanAssignments_length]
+theorem foi_privacy_unreasonable_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_privacy_unreasonable_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_privacy_unreasonable_truth_table_true_count : booleanTrueCount foi_privacy_unreasonable_truth_table = 1 := by decide
+theorem foi_privacy_unreasonable_truth_table_false_count : booleanFalseCount foi_privacy_unreasonable_truth_table = 3 := by decide
+
+def foi_privacy_factors_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [extentWellKnownConsidered, associationConsidered, publicAvailabilityConsidered, otherRelevantConsidered] =>
+        foi_privacy_factors extentWellKnownConsidered associationConsidered publicAvailabilityConsidered otherRelevantConsidered
+    | _ => false)
+theorem foi_privacy_factors_truth_table_row_count : foi_privacy_factors_truth_table.length = 16 := by simp [foi_privacy_factors_truth_table, booleanAssignments_length]
+theorem foi_privacy_factors_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem foi_privacy_factors_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem foi_privacy_factors_truth_table_true_count : booleanTrueCount foi_privacy_factors_truth_table = 1 := by decide
+theorem foi_privacy_factors_truth_table_false_count : booleanFalseCount foi_privacy_factors_truth_table = 15 := by decide
+
+def foi_privacy_conditional_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [unreasonablePersonalDisclosure, ownInformationOnly] =>
+        foi_privacy_conditional unreasonablePersonalDisclosure ownInformationOnly
+    | _ => false)
+theorem foi_privacy_conditional_truth_table_row_count : foi_privacy_conditional_truth_table.length = 4 := by simp [foi_privacy_conditional_truth_table, booleanAssignments_length]
+theorem foi_privacy_conditional_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_privacy_conditional_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_privacy_conditional_truth_table_true_count : booleanTrueCount foi_privacy_conditional_truth_table = 1 := by decide
+theorem foi_privacy_conditional_truth_table_false_count : booleanFalseCount foi_privacy_conditional_truth_table = 3 := by decide
+
+def foi_privacy_health_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [requestToAgencyOrMinister, agencyOrOfficialDocument, concernsApplicant, providedByQualifiedInCapacity, detrimentApparent] =>
+        foi_privacy_health_scope requestToAgencyOrMinister agencyOrOfficialDocument concernsApplicant providedByQualifiedInCapacity detrimentApparent
+    | _ => false)
+theorem foi_privacy_health_scope_truth_table_row_count : foi_privacy_health_scope_truth_table.length = 32 := by simp [foi_privacy_health_scope_truth_table, booleanAssignments_length]
+theorem foi_privacy_health_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem foi_privacy_health_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem foi_privacy_health_scope_truth_table_true_count : booleanTrueCount foi_privacy_health_scope_truth_table = 1 := by decide
+theorem foi_privacy_health_scope_truth_table_false_count : booleanFalseCount foi_privacy_health_scope_truth_table = 31 := by decide
+
+def foi_privacy_direction_power_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [subsectionFourApplies, accessOtherwiseGiven, authorisedDecisionMaker] =>
+        foi_privacy_direction_power subsectionFourApplies accessOtherwiseGiven authorisedDecisionMaker
+    | _ => false)
+theorem foi_privacy_direction_power_truth_table_row_count : foi_privacy_direction_power_truth_table.length = 8 := by simp [foi_privacy_direction_power_truth_table, booleanAssignments_length]
+theorem foi_privacy_direction_power_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_privacy_direction_power_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_privacy_direction_power_truth_table_true_count : booleanTrueCount foi_privacy_direction_power_truth_table = 1 := by decide
+theorem foi_privacy_direction_power_truth_table_false_count : booleanFalseCount foi_privacy_direction_power_truth_table = 7 := by decide
+
+def foi_privacy_direction_recipient_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [qualified, sameOccupationKind, nominatedByApplicant] =>
+        foi_privacy_direction_recipient qualified sameOccupationKind nominatedByApplicant
+    | _ => false)
+theorem foi_privacy_direction_recipient_truth_table_row_count : foi_privacy_direction_recipient_truth_table.length = 8 := by simp [foi_privacy_direction_recipient_truth_table, booleanAssignments_length]
+theorem foi_privacy_direction_recipient_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_privacy_direction_recipient_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_privacy_direction_recipient_truth_table_true_count : booleanTrueCount foi_privacy_direction_recipient_truth_table = 1 := by decide
+theorem foi_privacy_direction_recipient_truth_table_false_count : booleanFalseCount foi_privacy_direction_recipient_truth_table = 7 := by decide
+
+def foi_privacy_qualified_person_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [carriesOn, entitledToCarryOn, careOccupation] =>
+        foi_privacy_qualified_person carriesOn entitledToCarryOn careOccupation
+    | _ => false)
+theorem foi_privacy_qualified_person_truth_table_row_count : foi_privacy_qualified_person_truth_table.length = 8 := by simp [foi_privacy_qualified_person_truth_table, booleanAssignments_length]
+theorem foi_privacy_qualified_person_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_privacy_qualified_person_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_privacy_qualified_person_truth_table_true_count : booleanTrueCount foi_privacy_qualified_person_truth_table = 1 := by decide
+theorem foi_privacy_qualified_person_truth_table_false_count : booleanFalseCount foi_privacy_qualified_person_truth_table = 7 := by decide
+
+def foi_privacy_officer_authority_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [agencyOfficer, withinAuthority, section23Arrangements] =>
+        foi_privacy_officer_authority agencyOfficer withinAuthority section23Arrangements
+    | _ => false)
+theorem foi_privacy_officer_authority_truth_table_row_count : foi_privacy_officer_authority_truth_table.length = 8 := by simp [foi_privacy_officer_authority_truth_table, booleanAssignments_length]
+theorem foi_privacy_officer_authority_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_privacy_officer_authority_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_privacy_officer_authority_truth_table_true_count : booleanTrueCount foi_privacy_officer_authority_truth_table = 1 := by decide
+theorem foi_privacy_officer_authority_truth_table_false_count : booleanFalseCount foi_privacy_officer_authority_truth_table = 7 := by decide
+
+def foi_business_qualifying_info_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [personBusiness, personProfessional, statusOnly, organisationAffairs] =>
+        foi_business_qualifying_info personBusiness personProfessional statusOnly organisationAffairs
+    | _ => false)
+theorem foi_business_qualifying_info_truth_table_row_count : foi_business_qualifying_info_truth_table.length = 16 := by simp [foi_business_qualifying_info_truth_table, booleanAssignments_length]
+theorem foi_business_qualifying_info_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem foi_business_qualifying_info_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem foi_business_qualifying_info_truth_table_true_count : booleanTrueCount foi_business_qualifying_info_truth_table = 13 := by decide
+theorem foi_business_qualifying_info_truth_table_false_count : booleanFalseCount foi_business_qualifying_info_truth_table = 3 := by decide
+
+def foi_business_adverse_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [unreasonableLawfulAffairsEffect, futureSupplyPrejudice] =>
+        foi_business_adverse unreasonableLawfulAffairsEffect futureSupplyPrejudice
+    | _ => false)
+theorem foi_business_adverse_truth_table_row_count : foi_business_adverse_truth_table.length = 4 := by simp [foi_business_adverse_truth_table, booleanAssignments_length]
+theorem foi_business_adverse_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_business_adverse_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_business_adverse_truth_table_true_count : booleanTrueCount foi_business_adverse_truth_table = 3 := by decide
+theorem foi_business_adverse_truth_table_false_count : booleanFalseCount foi_business_adverse_truth_table = 1 := by decide
+
+def foi_business_own_exception_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ownProfessionalBusinessOnly, ownUndertakingOnly, ownOrganisationOnly] =>
+        foi_business_own_exception ownProfessionalBusinessOnly ownUndertakingOnly ownOrganisationOnly
+    | _ => false)
+theorem foi_business_own_exception_truth_table_row_count : foi_business_own_exception_truth_table.length = 8 := by simp [foi_business_own_exception_truth_table, booleanAssignments_length]
+theorem foi_business_own_exception_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_business_own_exception_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_business_own_exception_truth_table_true_count : booleanTrueCount foi_business_own_exception_truth_table = 7 := by decide
+theorem foi_business_own_exception_truth_table_false_count : booleanFalseCount foi_business_own_exception_truth_table = 1 := by decide
+
+def foi_business_conditional_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [qualifyingInformation, adverseOrSupply, section47Applies, ownException] =>
+        foi_business_conditional qualifyingInformation adverseOrSupply section47Applies ownException
+    | _ => false)
+theorem foi_business_conditional_truth_table_row_count : foi_business_conditional_truth_table.length = 16 := by simp [foi_business_conditional_truth_table, booleanAssignments_length]
+theorem foi_business_conditional_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem foi_business_conditional_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem foi_business_conditional_truth_table_true_count : booleanTrueCount foi_business_conditional_truth_table = 1 := by decide
+theorem foi_business_conditional_truth_table_false_count : booleanFalseCount foi_business_conditional_truth_table = 15 := by decide
+
+def foi_business_public_undertaking_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [commonwealthOrState, authority, localGovernment, norfolkAuthority] =>
+        foi_business_public_undertaking commonwealthOrState authority localGovernment norfolkAuthority
+    | _ => false)
+theorem foi_business_public_undertaking_truth_table_row_count : foi_business_public_undertaking_truth_table.length = 16 := by simp [foi_business_public_undertaking_truth_table, booleanAssignments_length]
+theorem foi_business_public_undertaking_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem foi_business_public_undertaking_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem foi_business_public_undertaking_truth_table_true_count : booleanTrueCount foi_business_public_undertaking_truth_table = 15 := by decide
+theorem foi_business_public_undertaking_truth_table_false_count : booleanFalseCount foi_business_public_undertaking_truth_table = 1 := by decide
+
+def foi_research_conditional_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [researchInformation, researchByScheduledOfficer, likelyUnreasonableDisadvantageBeforeCompletion] =>
+        foi_research_conditional researchInformation researchByScheduledOfficer likelyUnreasonableDisadvantageBeforeCompletion
+    | _ => false)
+theorem foi_research_conditional_truth_table_row_count : foi_research_conditional_truth_table.length = 8 := by simp [foi_research_conditional_truth_table, booleanAssignments_length]
+theorem foi_research_conditional_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_research_conditional_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_research_conditional_truth_table_true_count : booleanTrueCount foi_research_conditional_truth_table = 1 := by decide
+theorem foi_research_conditional_truth_table_false_count : booleanFalseCount foi_research_conditional_truth_table = 7 := by decide
+
+def foi_economy_conditional_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [substantialEffectThroughInfluence, substantialEffectThroughUndueBenefit] =>
+        foi_economy_conditional substantialEffectThroughInfluence substantialEffectThroughUndueBenefit
+    | _ => false)
+theorem foi_economy_conditional_truth_table_row_count : foi_economy_conditional_truth_table.length = 4 := by simp [foi_economy_conditional_truth_table, booleanAssignments_length]
+theorem foi_economy_conditional_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem foi_economy_conditional_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem foi_economy_conditional_truth_table_true_count : booleanTrueCount foi_economy_conditional_truth_table = 3 := by decide
+theorem foi_economy_conditional_truth_table_false_count : booleanFalseCount foi_economy_conditional_truth_table = 1 := by decide
+
+def foi_economy_effect_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [substantialNationalEffect, substantialSectorEffect, substantialRegionalEffect] =>
+        foi_economy_effect substantialNationalEffect substantialSectorEffect substantialRegionalEffect
+    | _ => false)
+theorem foi_economy_effect_truth_table_row_count : foi_economy_effect_truth_table.length = 8 := by simp [foi_economy_effect_truth_table, booleanAssignments_length]
+theorem foi_economy_effect_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem foi_economy_effect_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem foi_economy_effect_truth_table_true_count : booleanTrueCount foi_economy_effect_truth_table = 7 := by decide
+theorem foi_economy_effect_truth_table_false_count : booleanFalseCount foi_economy_effect_truth_table = 1 := by decide
+
+def foi_economy_illustrative_subject_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [currency, interest, tax, financialRegulation, expenditure, foreignInvestment, borrowing] =>
+        foi_economy_illustrative_subject currency interest tax financialRegulation expenditure foreignInvestment borrowing
+    | _ => false)
+theorem foi_economy_illustrative_subject_truth_table_row_count : foi_economy_illustrative_subject_truth_table.length = 128 := by simp [foi_economy_illustrative_subject_truth_table, booleanAssignments_length]
+theorem foi_economy_illustrative_subject_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem foi_economy_illustrative_subject_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem foi_economy_illustrative_subject_truth_table_true_count : booleanTrueCount foi_economy_illustrative_subject_truth_table = 127 := by decide
+theorem foi_economy_illustrative_subject_truth_table_false_count : booleanFalseCount foi_economy_illustrative_subject_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

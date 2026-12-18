@@ -49329,6 +49329,72 @@
               "sha256": "93c45f9d826782b5e0d2f715d718d95db262043fa651234be0f2f45f0656883e"
             }
           }
+        },
+        "47D": {
+          "provision_key": "v3:496502e517ace26b5228497ee2159815298746453c5ee181ddd74881552d27cb",
+          "text_sha256": "301deee75ea24373a9a9905254bf2dd2dc42fb5f681d6c1c8944dc710786880a",
+          "passages": {
+            "47D": {
+              "start": 0,
+              "end": 420,
+              "sha256": "301deee75ea24373a9a9905254bf2dd2dc42fb5f681d6c1c8944dc710786880a"
+            }
+          }
+        },
+        "47E": {
+          "provision_key": "v3:726163cc52f2632b198b81e2273b2cfa605922dead4d3e8444c49cc66153a4d8",
+          "text_sha256": "83b428672ab0c49be97ba466cada37cd4b9aea247ce5a4bc9d434cae164af5d7",
+          "passages": {
+            "47E": {
+              "start": 0,
+              "end": 828,
+              "sha256": "83b428672ab0c49be97ba466cada37cd4b9aea247ce5a4bc9d434cae164af5d7"
+            }
+          }
+        },
+        "47F": {
+          "provision_key": "v3:57aa4d4b6dce7617fd1928cd1311dfe92de20a30ac3565d9b9433fc6188e4865",
+          "text_sha256": "f9ae5e06dcea4628d26bc490e05630b2b3e0dd8ebba81cd5579206594130a308",
+          "passages": {
+            "47F": {
+              "start": 0,
+              "end": 2871,
+              "sha256": "f9ae5e06dcea4628d26bc490e05630b2b3e0dd8ebba81cd5579206594130a308"
+            }
+          }
+        },
+        "47G": {
+          "provision_key": "v3:7c5855dba9e2c0f295d6399682c6f0a00848d23b98a5f81720bb9a96abfcfbb0",
+          "text_sha256": "d203191f0a720734cc431f80fe8864a7ea60fcb3c9f4c22bcaa59e1d58650feb",
+          "passages": {
+            "47G": {
+              "start": 0,
+              "end": 2406,
+              "sha256": "d203191f0a720734cc431f80fe8864a7ea60fcb3c9f4c22bcaa59e1d58650feb"
+            }
+          }
+        },
+        "47H": {
+          "provision_key": "v3:0f0b5f2069d5f480a209d304bf1872595325eb7eb305985465fad9c25272bd70",
+          "text_sha256": "ab7621b0ed27ea02ff7e3c0b723591a325afda7ecefce756d3955bb241713023",
+          "passages": {
+            "47H": {
+              "start": 0,
+              "end": 526,
+              "sha256": "ab7621b0ed27ea02ff7e3c0b723591a325afda7ecefce756d3955bb241713023"
+            }
+          }
+        },
+        "47J": {
+          "provision_key": "v3:9558c2983694ef36b30b2fbfd0f7a9b970e807ec7dc503a1dd92b61cc8c1732b",
+          "text_sha256": "4a1e344b2ad0d17b71b179c2f522d9f87bf35167a4c745928c6686903f8abf4d",
+          "passages": {
+            "47J": {
+              "start": 0,
+              "end": 1751,
+              "sha256": "4a1e344b2ad0d17b71b179c2f522d9f87bf35167a4c745928c6686903f8abf4d"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -49865,6 +49931,72 @@
         ],
         "foi_deliberative_conditionally_exempt": [
           "47C"
+        ],
+        "foi_financial_conditional": [
+          "47D"
+        ],
+        "foi_operations_tests": [
+          "47E"
+        ],
+        "foi_operations_personnel": [
+          "47E"
+        ],
+        "foi_operations_efficiency": [
+          "47E"
+        ],
+        "foi_operations_conditional": [
+          "47E"
+        ],
+        "foi_privacy_unreasonable": [
+          "47F"
+        ],
+        "foi_privacy_factors": [
+          "47F"
+        ],
+        "foi_privacy_conditional": [
+          "47F"
+        ],
+        "foi_privacy_health_scope": [
+          "47F"
+        ],
+        "foi_privacy_direction_power": [
+          "47F"
+        ],
+        "foi_privacy_direction_recipient": [
+          "47F"
+        ],
+        "foi_privacy_qualified_person": [
+          "47F"
+        ],
+        "foi_privacy_officer_authority": [
+          "47F"
+        ],
+        "foi_business_qualifying_info": [
+          "47G"
+        ],
+        "foi_business_adverse": [
+          "47G"
+        ],
+        "foi_business_own_exception": [
+          "47G"
+        ],
+        "foi_business_conditional": [
+          "47G"
+        ],
+        "foi_business_public_undertaking": [
+          "47G"
+        ],
+        "foi_research_conditional": [
+          "47H"
+        ],
+        "foi_economy_conditional": [
+          "47J"
+        ],
+        "foi_economy_effect": [
+          "47J"
+        ],
+        "foi_economy_illustrative_subject": [
+          "47J"
         ]
       }
     }

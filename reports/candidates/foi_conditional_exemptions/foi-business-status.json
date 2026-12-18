@@ -1,0 +1,89 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T08:29:59.691881+00:00",
+  "source": {
+    "key": "freedom-of-information-act-1982",
+    "title": "Freedom of Information Act 1982",
+    "version_id": "C2026C00433",
+    "url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+    "sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e"
+  },
+  "provision": "47G",
+  "provision_key": "v3:7c5855dba9e2c0f295d6399682c6f0a00848d23b98a5f81720bb9a96abfcfbb0",
+  "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47G Public interest conditional exemptions—business",
+  "extractor_version": 5,
+  "provision_sha256": "d203191f0a720734cc431f80fe8864a7ea60fcb3c9f4c22bcaa59e1d58650feb",
+  "focus": "5",
+  "focus_span": {
+    "start": 2039,
+    "end": 2406,
+    "sha256": "ee12a1560fbc02cf26a8631b5a8bd0b76a97d49732a2ab7ba9bd6d3f67d380f7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Does professional status alone establish professional affairs under subsection 47G(5)?",
+  "usage": {
+    "elapsed_ms": 1608.76,
+    "prompt_sha256": "1d28cfddcc65c4545a13170cbe408773cab85fd5d5e118d9bccba223c7667047",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 378,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 138,
+    "load_duration_ns": 138379567,
+    "input_vocabulary": [
+      "status_only"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1608.76,
+        "prompt_sha256": "1d28cfddcc65c4545a13170cbe408773cab85fd5d5e118d9bccba223c7667047",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 378,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 138,
+        "load_duration_ns": 138379567,
+        "input_vocabulary": [
+          "status_only"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "status_only",
+    "meaning": "true means that being a member of a profession alone is sufficient to establish professional affairs",
+    "inputs": [
+      "status_only"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "status_only",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the text does not model the public interest test in section 11A",
+      "the text does not model the interaction between subsection (1) and (5)",
+      "the text does not model the definition of 'professional affairs'"
+    ]
+  },
+  "formula": {
+    "var": "status_only"
+  },
+  "evidence_span": {
+    "start": 2039,
+    "end": 2264,
+    "sha256": "eee4f38b6f9dd7b42ba3233a557fe8b71a1d573cfd845ed51f8146c19d66cab8"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

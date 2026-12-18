@@ -1,0 +1,46 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "47H",
+  "provision_key": "v3:0f0b5f2069d5f480a209d304bf1872595325eb7eb305985465fad9c25272bd70",
+  "provision_sha256": "ab7621b0ed27ea02ff7e3c0b723591a325afda7ecefce756d3955bb241713023",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "47H": {
+      "start": 0,
+      "end": 526,
+      "sha256": "ab7621b0ed27ea02ff7e3c0b723591a325afda7ecefce756d3955bb241713023"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_research_conditional",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "researchInformation",
+        "researchByScheduledOfficer",
+        "likelyUnreasonableDisadvantageBeforeCompletion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "researchInformation"
+          },
+          {
+            "var": "researchByScheduledOfficer"
+          },
+          {
+            "var": "likelyUnreasonableDisadvantageBeforeCompletion"
+          }
+        ]
+      },
+      "review_note": "Section 47H requires research being or to be undertaken by an officer of a Schedule 4 agency and likely unreasonable disadvantage from disclosure before completion.",
+      "passage_ids": [
+        "47H"
+      ]
+    }
+  ]
+}

@@ -197965,6 +197965,670 @@
       "excerpt_sha256": "93c45f9d826782b5e0d2f715d718d95db262043fa651234be0f2f45f0656883e",
       "reviewed_on": "2026-12-18",
       "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47C Public interest conditional exemptions—deliberative processes"
+    },
+    {
+      "id": "foi_financial_conditional",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 47D requires a substantial adverse effect on Commonwealth or agency financial or property interests. Each input denotes that effect from disclosure.",
+      "boolean_inputs": [
+        "substantialCommonwealthEffect",
+        "substantialAgencyEffect"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "substantialCommonwealthEffect"
+          },
+          {
+            "var": "substantialAgencyEffect"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47D",
+      "provision_key": "v3:496502e517ace26b5228497ee2159815298746453c5ee181ddd74881552d27cb",
+      "extractor_version": 5,
+      "excerpt_sha256": "301deee75ea24373a9a9905254bf2dd2dc42fb5f681d6c1c8944dc710786880a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47D Public interest conditional exemptions—financial or property interests of the Commonwealth"
+    },
+    {
+      "id": "foi_operations_tests",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraphs 47E(a) and (b) cover prejudice to effectiveness of test, examination or audit methods or attainment of particular objectives. Inputs include reasonable expectation.",
+      "boolean_inputs": [
+        "testMethodsPrejudiced",
+        "testObjectivesPrejudiced"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "testMethodsPrejudiced"
+          },
+          {
+            "var": "testObjectivesPrejudiced"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47E",
+      "provision_key": "v3:726163cc52f2632b198b81e2273b2cfa605922dead4d3e8444c49cc66153a4d8",
+      "extractor_version": 5,
+      "excerpt_sha256": "83b428672ab0c49be97ba466cada37cd4b9aea247ce5a4bc9d434cae164af5d7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47E Public interest conditional exemptions—certain operations of agencies"
+    },
+    {
+      "id": "foi_operations_personnel",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 47E(c) covers substantial adverse effect on Commonwealth or agency personnel management or assessment, including reasonable expectation.",
+      "boolean_inputs": [
+        "substantialPersonnelEffect"
+      ],
+      "formula": {
+        "var": "substantialPersonnelEffect"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47E",
+      "provision_key": "v3:726163cc52f2632b198b81e2273b2cfa605922dead4d3e8444c49cc66153a4d8",
+      "extractor_version": 5,
+      "excerpt_sha256": "83b428672ab0c49be97ba466cada37cd4b9aea247ce5a4bc9d434cae164af5d7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47E Public interest conditional exemptions—certain operations of agencies"
+    },
+    {
+      "id": "foi_operations_efficiency",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 47E(d) covers substantial adverse effect on proper and efficient agency operations, including reasonable expectation.",
+      "boolean_inputs": [
+        "substantialOperationsEffect"
+      ],
+      "formula": {
+        "var": "substantialOperationsEffect"
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47E",
+      "provision_key": "v3:726163cc52f2632b198b81e2273b2cfa605922dead4d3e8444c49cc66153a4d8",
+      "extractor_version": 5,
+      "excerpt_sha256": "83b428672ab0c49be97ba466cada37cd4b9aea247ce5a4bc9d434cae164af5d7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47E Public interest conditional exemptions—certain operations of agencies"
+    },
+    {
+      "id": "foi_operations_conditional",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 47E provides alternative conditional grounds, subject to section 11A.",
+      "boolean_inputs": [
+        "tests",
+        "personnel",
+        "efficiency"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "tests"
+          },
+          {
+            "var": "personnel"
+          },
+          {
+            "var": "efficiency"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47E",
+      "provision_key": "v3:726163cc52f2632b198b81e2273b2cfa605922dead4d3e8444c49cc66153a4d8",
+      "extractor_version": 5,
+      "excerpt_sha256": "83b428672ab0c49be97ba466cada37cd4b9aea247ce5a4bc9d434cae164af5d7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47E Public interest conditional exemptions—certain operations of agencies"
+    },
+    {
+      "id": "foi_privacy_unreasonable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 47F(1) requires unreasonable disclosure of personal information, including about a deceased person.",
+      "boolean_inputs": [
+        "personalInformation",
+        "unreasonablePersonalDisclosure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personalInformation"
+          },
+          {
+            "var": "unreasonablePersonalDisclosure"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47F",
+      "provision_key": "v3:57aa4d4b6dce7617fd1928cd1311dfe92de20a30ac3565d9b9433fc6188e4865",
+      "extractor_version": 5,
+      "excerpt_sha256": "f9ae5e06dcea4628d26bc490e05630b2b3e0dd8ebba81cd5579206594130a308",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47F Public interest conditional exemptions—personal privacy"
+    },
+    {
+      "id": "foi_privacy_factors",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 47F(2) requires consideration of how well known the information is, association, public availability and other relevant matters.",
+      "boolean_inputs": [
+        "extentWellKnownConsidered",
+        "associationConsidered",
+        "publicAvailabilityConsidered",
+        "otherRelevantConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "extentWellKnownConsidered"
+          },
+          {
+            "var": "associationConsidered"
+          },
+          {
+            "var": "publicAvailabilityConsidered"
+          },
+          {
+            "var": "otherRelevantConsidered"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47F",
+      "provision_key": "v3:57aa4d4b6dce7617fd1928cd1311dfe92de20a30ac3565d9b9433fc6188e4865",
+      "extractor_version": 5,
+      "excerpt_sha256": "f9ae5e06dcea4628d26bc490e05630b2b3e0dd8ebba81cd5579206594130a308",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47F Public interest conditional exemptions—personal privacy"
+    },
+    {
+      "id": "foi_privacy_conditional",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 47F(3) excludes the ground by reason only of the requester’s own information, subject to subsection (5). Unreasonable disclosure includes personal information.",
+      "boolean_inputs": [
+        "unreasonablePersonalDisclosure",
+        "ownInformationOnly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "unreasonablePersonalDisclosure"
+          },
+          {
+            "not": {
+              "var": "ownInformationOnly"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47F",
+      "provision_key": "v3:57aa4d4b6dce7617fd1928cd1311dfe92de20a30ac3565d9b9433fc6188e4865",
+      "extractor_version": 5,
+      "excerpt_sha256": "f9ae5e06dcea4628d26bc490e05630b2b3e0dd8ebba81cd5579206594130a308",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47F Public interest conditional exemptions—personal privacy"
+    },
+    {
+      "id": "foi_privacy_health_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 47F(4) applies to qualifying information where the principal officer or Minister considers disclosure to the applicant might harm their physical or mental health or wellbeing.",
+      "boolean_inputs": [
+        "requestToAgencyOrMinister",
+        "agencyOrOfficialDocument",
+        "concernsApplicant",
+        "providedByQualifiedInCapacity",
+        "detrimentApparent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestToAgencyOrMinister"
+          },
+          {
+            "var": "agencyOrOfficialDocument"
+          },
+          {
+            "var": "concernsApplicant"
+          },
+          {
+            "var": "providedByQualifiedInCapacity"
+          },
+          {
+            "var": "detrimentApparent"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47F",
+      "provision_key": "v3:57aa4d4b6dce7617fd1928cd1311dfe92de20a30ac3565d9b9433fc6188e4865",
+      "extractor_version": 5,
+      "excerpt_sha256": "f9ae5e06dcea4628d26bc490e05630b2b3e0dd8ebba81cd5579206594130a308",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47F Public interest conditional exemptions—personal privacy"
+    },
+    {
+      "id": "foi_privacy_direction_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 47F(5) permits the specified direction where access would otherwise be given. Authority includes an officer under subsection (6).",
+      "boolean_inputs": [
+        "subsectionFourApplies",
+        "accessOtherwiseGiven",
+        "authorisedDecisionMaker"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsectionFourApplies"
+          },
+          {
+            "var": "accessOtherwiseGiven"
+          },
+          {
+            "var": "authorisedDecisionMaker"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47F",
+      "provision_key": "v3:57aa4d4b6dce7617fd1928cd1311dfe92de20a30ac3565d9b9433fc6188e4865",
+      "extractor_version": 5,
+      "excerpt_sha256": "f9ae5e06dcea4628d26bc490e05630b2b3e0dd8ebba81cd5579206594130a308",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47F Public interest conditional exemptions—personal privacy"
+    },
+    {
+      "id": "foi_privacy_direction_recipient",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 47F(5) requires a qualified person carrying on the same kind of occupation and nominated by the applicant.",
+      "boolean_inputs": [
+        "qualified",
+        "sameOccupationKind",
+        "nominatedByApplicant"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualified"
+          },
+          {
+            "var": "sameOccupationKind"
+          },
+          {
+            "var": "nominatedByApplicant"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47F",
+      "provision_key": "v3:57aa4d4b6dce7617fd1928cd1311dfe92de20a30ac3565d9b9433fc6188e4865",
+      "extractor_version": 5,
+      "excerpt_sha256": "f9ae5e06dcea4628d26bc490e05630b2b3e0dd8ebba81cd5579206594130a308",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47F Public interest conditional exemptions—personal privacy"
+    },
+    {
+      "id": "foi_privacy_qualified_person",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 47F(7) requires an occupation involving physical or mental health care or wellbeing and entitlement to carry it on. The listed occupations are examples.",
+      "boolean_inputs": [
+        "carriesOn",
+        "entitledToCarryOn",
+        "careOccupation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "carriesOn"
+          },
+          {
+            "var": "entitledToCarryOn"
+          },
+          {
+            "var": "careOccupation"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47F",
+      "provision_key": "v3:57aa4d4b6dce7617fd1928cd1311dfe92de20a30ac3565d9b9433fc6188e4865",
+      "extractor_version": 5,
+      "excerpt_sha256": "f9ae5e06dcea4628d26bc490e05630b2b3e0dd8ebba81cd5579206594130a308",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47F Public interest conditional exemptions—personal privacy"
+    },
+    {
+      "id": "foi_privacy_officer_authority",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 47F(6) permits an agency officer to exercise principal-officer functions within authority under section 23 arrangements.",
+      "boolean_inputs": [
+        "agencyOfficer",
+        "withinAuthority",
+        "section23Arrangements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agencyOfficer"
+          },
+          {
+            "var": "withinAuthority"
+          },
+          {
+            "var": "section23Arrangements"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47F",
+      "provision_key": "v3:57aa4d4b6dce7617fd1928cd1311dfe92de20a30ac3565d9b9433fc6188e4865",
+      "extractor_version": 5,
+      "excerpt_sha256": "f9ae5e06dcea4628d26bc490e05630b2b3e0dd8ebba81cd5579206594130a308",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47F Public interest conditional exemptions—personal privacy"
+    },
+    {
+      "id": "foi_business_qualifying_info",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 47G(1) and (5) cover specified business, professional, commercial or financial affairs. Professional membership status alone is insufficient.",
+      "boolean_inputs": [
+        "personBusiness",
+        "personProfessional",
+        "statusOnly",
+        "organisationAffairs"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "personBusiness"
+          },
+          {
+            "and": [
+              {
+                "var": "personProfessional"
+              },
+              {
+                "not": {
+                  "var": "statusOnly"
+                }
+              }
+            ]
+          },
+          {
+            "var": "organisationAffairs"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47G",
+      "provision_key": "v3:7c5855dba9e2c0f295d6399682c6f0a00848d23b98a5f81720bb9a96abfcfbb0",
+      "extractor_version": 5,
+      "excerpt_sha256": "d203191f0a720734cc431f80fe8864a7ea60fcb3c9f4c22bcaa59e1d58650feb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47G Public interest conditional exemptions—business"
+    },
+    {
+      "id": "foi_business_adverse",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraphs 47G(1)(a) and (b) cover unreasonable adverse effect on lawful affairs or reasonably expected prejudice to future information supply for the specified administration purposes.",
+      "boolean_inputs": [
+        "unreasonableLawfulAffairsEffect",
+        "futureSupplyPrejudice"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unreasonableLawfulAffairsEffect"
+          },
+          {
+            "var": "futureSupplyPrejudice"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47G",
+      "provision_key": "v3:7c5855dba9e2c0f295d6399682c6f0a00848d23b98a5f81720bb9a96abfcfbb0",
+      "extractor_version": 5,
+      "excerpt_sha256": "d203191f0a720734cc431f80fe8864a7ea60fcb3c9f4c22bcaa59e1d58650feb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47G Public interest conditional exemptions—business"
+    },
+    {
+      "id": "foi_business_own_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 47G(3) excludes specified information about the requester or represented undertaking or organisation when inclusion is the only reason.",
+      "boolean_inputs": [
+        "ownProfessionalBusinessOnly",
+        "ownUndertakingOnly",
+        "ownOrganisationOnly"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ownProfessionalBusinessOnly"
+          },
+          {
+            "var": "ownUndertakingOnly"
+          },
+          {
+            "var": "ownOrganisationOnly"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47G",
+      "provision_key": "v3:7c5855dba9e2c0f295d6399682c6f0a00848d23b98a5f81720bb9a96abfcfbb0",
+      "extractor_version": 5,
+      "excerpt_sha256": "d203191f0a720734cc431f80fe8864a7ea60fcb3c9f4c22bcaa59e1d58650feb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47G Public interest conditional exemptions—business"
+    },
+    {
+      "id": "foi_business_conditional",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 47G(1)–(3) make the ground conditional, excluding section 47 information and the requester-only cases.",
+      "boolean_inputs": [
+        "qualifyingInformation",
+        "adverseOrSupply",
+        "section47Applies",
+        "ownException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingInformation"
+          },
+          {
+            "var": "adverseOrSupply"
+          },
+          {
+            "not": {
+              "var": "section47Applies"
+            }
+          },
+          {
+            "not": {
+              "var": "ownException"
+            }
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47G",
+      "provision_key": "v3:7c5855dba9e2c0f295d6399682c6f0a00848d23b98a5f81720bb9a96abfcfbb0",
+      "extractor_version": 5,
+      "excerpt_sha256": "d203191f0a720734cc431f80fe8864a7ea60fcb3c9f4c22bcaa59e1d58650feb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47G Public interest conditional exemptions—business"
+    },
+    {
+      "id": "foi_business_public_undertaking",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 47G(4) includes undertakings carried on by the Commonwealth, a State, their authorities, a Norfolk Island authority or local government authority.",
+      "boolean_inputs": [
+        "commonwealthOrState",
+        "authority",
+        "localGovernment",
+        "norfolkAuthority"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "commonwealthOrState"
+          },
+          {
+            "var": "authority"
+          },
+          {
+            "var": "localGovernment"
+          },
+          {
+            "var": "norfolkAuthority"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47G",
+      "provision_key": "v3:7c5855dba9e2c0f295d6399682c6f0a00848d23b98a5f81720bb9a96abfcfbb0",
+      "extractor_version": 5,
+      "excerpt_sha256": "d203191f0a720734cc431f80fe8864a7ea60fcb3c9f4c22bcaa59e1d58650feb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47G Public interest conditional exemptions—business"
+    },
+    {
+      "id": "foi_research_conditional",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 47H requires research being or to be undertaken by an officer of a Schedule 4 agency and likely unreasonable disadvantage from disclosure before completion.",
+      "boolean_inputs": [
+        "researchInformation",
+        "researchByScheduledOfficer",
+        "likelyUnreasonableDisadvantageBeforeCompletion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "researchInformation"
+          },
+          {
+            "var": "researchByScheduledOfficer"
+          },
+          {
+            "var": "likelyUnreasonableDisadvantageBeforeCompletion"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47H",
+      "provision_key": "v3:0f0b5f2069d5f480a209d304bf1872595325eb7eb305985465fad9c25272bd70",
+      "extractor_version": 5,
+      "excerpt_sha256": "ab7621b0ed27ea02ff7e3c0b723591a325afda7ecefce756d3955bb241713023",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47H Public interest conditional exemptions—research"
+    },
+    {
+      "id": "foi_economy_conditional",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 47J(1) requires actual or reasonably expected substantial adverse economic effect through influence on a decision or action, or undue business benefit or detriment through premature knowledge of proposed or possible action or inaction.",
+      "boolean_inputs": [
+        "substantialEffectThroughInfluence",
+        "substantialEffectThroughUndueBenefit"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "substantialEffectThroughInfluence"
+          },
+          {
+            "var": "substantialEffectThroughUndueBenefit"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47J",
+      "provision_key": "v3:9558c2983694ef36b30b2fbfd0f7a9b970e807ec7dc503a1dd92b61cc8c1732b",
+      "extractor_version": 5,
+      "excerpt_sha256": "4a1e344b2ad0d17b71b179c2f522d9f87bf35167a4c745928c6686903f8abf4d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47J Public interest conditional exemptions—the economy"
+    },
+    {
+      "id": "foi_economy_effect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 47J(2) and (2A) include substantial effects on a sector or region, including Norfolk Island.",
+      "boolean_inputs": [
+        "substantialNationalEffect",
+        "substantialSectorEffect",
+        "substantialRegionalEffect"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "substantialNationalEffect"
+          },
+          {
+            "var": "substantialSectorEffect"
+          },
+          {
+            "var": "substantialRegionalEffect"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47J",
+      "provision_key": "v3:9558c2983694ef36b30b2fbfd0f7a9b970e807ec7dc503a1dd92b61cc8c1732b",
+      "extractor_version": 5,
+      "excerpt_sha256": "4a1e344b2ad0d17b71b179c2f522d9f87bf35167a4c745928c6686903f8abf4d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47J Public interest conditional exemptions—the economy"
+    },
+    {
+      "id": "foi_economy_illustrative_subject",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 47J(3) lists non-exhaustive examples of subject matter. Subject matter alone does not establish conditional exemption.",
+      "boolean_inputs": [
+        "currency",
+        "interest",
+        "tax",
+        "financialRegulation",
+        "expenditure",
+        "foreignInvestment",
+        "borrowing"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "currency"
+          },
+          {
+            "var": "interest"
+          },
+          {
+            "var": "tax"
+          },
+          {
+            "var": "financialRegulation"
+          },
+          {
+            "var": "expenditure"
+          },
+          {
+            "var": "foreignInvestment"
+          },
+          {
+            "var": "borrowing"
+          }
+        ]
+      },
+      "source_key": "freedom-of-information-act-1982",
+      "provision": "47J",
+      "provision_key": "v3:9558c2983694ef36b30b2fbfd0f7a9b970e807ec7dc503a1dd92b61cc8c1732b",
+      "extractor_version": 5,
+      "excerpt_sha256": "4a1e344b2ad0d17b71b179c2f522d9f87bf35167a4c745928c6686903f8abf4d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47J Public interest conditional exemptions—the economy"
     }
   ]
 }

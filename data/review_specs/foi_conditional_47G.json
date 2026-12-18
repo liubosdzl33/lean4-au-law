@@ -1,0 +1,172 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "47G",
+  "provision_key": "v3:7c5855dba9e2c0f295d6399682c6f0a00848d23b98a5f81720bb9a96abfcfbb0",
+  "provision_sha256": "d203191f0a720734cc431f80fe8864a7ea60fcb3c9f4c22bcaa59e1d58650feb",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "47G": {
+      "start": 0,
+      "end": 2406,
+      "sha256": "d203191f0a720734cc431f80fe8864a7ea60fcb3c9f4c22bcaa59e1d58650feb"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_business_qualifying_info",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "personBusiness",
+        "personProfessional",
+        "statusOnly",
+        "organisationAffairs"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "personBusiness"
+          },
+          {
+            "and": [
+              {
+                "var": "personProfessional"
+              },
+              {
+                "not": {
+                  "var": "statusOnly"
+                }
+              }
+            ]
+          },
+          {
+            "var": "organisationAffairs"
+          }
+        ]
+      },
+      "review_note": "Subsections 47G(1) and (5) cover specified business, professional, commercial or financial affairs. Professional membership status alone is insufficient.",
+      "passage_ids": [
+        "47G"
+      ]
+    },
+    {
+      "id": "foi_business_adverse",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "unreasonableLawfulAffairsEffect",
+        "futureSupplyPrejudice"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unreasonableLawfulAffairsEffect"
+          },
+          {
+            "var": "futureSupplyPrejudice"
+          }
+        ]
+      },
+      "review_note": "Paragraphs 47G(1)(a) and (b) cover unreasonable adverse effect on lawful affairs or reasonably expected prejudice to future information supply for the specified administration purposes.",
+      "passage_ids": [
+        "47G"
+      ]
+    },
+    {
+      "id": "foi_business_own_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "ownProfessionalBusinessOnly",
+        "ownUndertakingOnly",
+        "ownOrganisationOnly"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ownProfessionalBusinessOnly"
+          },
+          {
+            "var": "ownUndertakingOnly"
+          },
+          {
+            "var": "ownOrganisationOnly"
+          }
+        ]
+      },
+      "review_note": "Subsection 47G(3) excludes specified information about the requester or represented undertaking or organisation when inclusion is the only reason.",
+      "passage_ids": [
+        "47G"
+      ]
+    },
+    {
+      "id": "foi_business_conditional",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "qualifyingInformation",
+        "adverseOrSupply",
+        "section47Applies",
+        "ownException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingInformation"
+          },
+          {
+            "var": "adverseOrSupply"
+          },
+          {
+            "not": {
+              "var": "section47Applies"
+            }
+          },
+          {
+            "not": {
+              "var": "ownException"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsections 47G(1)–(3) make the ground conditional, excluding section 47 information and the requester-only cases.",
+      "passage_ids": [
+        "47G"
+      ]
+    },
+    {
+      "id": "foi_business_public_undertaking",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "commonwealthOrState",
+        "authority",
+        "localGovernment",
+        "norfolkAuthority"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "commonwealthOrState"
+          },
+          {
+            "var": "authority"
+          },
+          {
+            "var": "localGovernment"
+          },
+          {
+            "var": "norfolkAuthority"
+          }
+        ]
+      },
+      "review_note": "Subsection 47G(4) includes undertakings carried on by the Commonwealth, a State, their authorities, a Norfolk Island authority or local government authority.",
+      "passage_ids": [
+        "47G"
+      ]
+    }
+  ]
+}

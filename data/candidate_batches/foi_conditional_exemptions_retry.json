@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "foi-business-status",
+      "source_key": "freedom-of-information-act-1982",
+      "provision_key": "v3:7c5855dba9e2c0f295d6399682c6f0a00848d23b98a5f81720bb9a96abfcfbb0",
+      "focus": "5",
+      "task": "Does professional status alone establish professional affairs under subsection 47G(5)?"
+    }
+  ]
+}

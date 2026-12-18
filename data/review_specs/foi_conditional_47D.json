@@ -1,0 +1,42 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "provision": "47D",
+  "provision_key": "v3:496502e517ace26b5228497ee2159815298746453c5ee181ddd74881552d27cb",
+  "provision_sha256": "301deee75ea24373a9a9905254bf2dd2dc42fb5f681d6c1c8944dc710786880a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "47D": {
+      "start": 0,
+      "end": 420,
+      "sha256": "301deee75ea24373a9a9905254bf2dd2dc42fb5f681d6c1c8944dc710786880a"
+    }
+  },
+  "rules": [
+    {
+      "id": "foi_financial_conditional",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "substantialCommonwealthEffect",
+        "substantialAgencyEffect"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "substantialCommonwealthEffect"
+          },
+          {
+            "var": "substantialAgencyEffect"
+          }
+        ]
+      },
+      "review_note": "Section 47D requires a substantial adverse effect on Commonwealth or agency financial or property interests. Each input denotes that effect from disclosure.",
+      "passage_ids": [
+        "47D"
+      ]
+    }
+  ]
+}

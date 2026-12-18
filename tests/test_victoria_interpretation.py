@@ -47,7 +47,9 @@ class VictorianInterpretationTests(unittest.TestCase):
                           "100", "101", "102", "102A", "103", "104", "105",
                           "106", "106A", "107", "108", "109", "109A", "110",
                           "111", "112", "113", "114", "114A", "115", "116",
-                          "117", "118", "119", "120AA", "120AAB", "120", "120A", "121"})
+                          "117", "118", "119", "120AA", "120AAB", "120", "120A", "121",
+                          "131A", "142A", "142B", "142BA", "142BAA", "142BAB", "142C"} |
+                         {str(n) for n in range(124, 143)})
         for field in ("version_id", "sha256", "url", "version_date"):
             self.assertIn(source[field], lean)
 

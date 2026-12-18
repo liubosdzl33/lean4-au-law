@@ -1,0 +1,42 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "75",
+  "provision_key": "v3:1b9fe8a3840d771e29530ae0b0db7bdd276bc398e1ad7aa511f8675f69cd4bca",
+  "provision_sha256": "c9416d1b606b5f9f3b4c3f29268191fbd1abad27ff628ba15bed006667660bf2",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "75": {
+      "start": 0,
+      "end": 180,
+      "sha256": "c9416d1b606b5f9f3b4c3f29268191fbd1abad27ff628ba15bed006667660bf2"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_interlocutory_source_exception",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "interlocutory",
+        "partyAdducesSourceEvidence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interlocutory"
+          },
+          {
+            "var": "partyAdducesSourceEvidence"
+          }
+        ]
+      },
+      "review_note": "Section 75 requires an interlocutory proceeding and evidence of the source adduced by the same party adducing the hearsay evidence.",
+      "passage_ids": [
+        "75"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "specs_sha256": {
+    "evidence_reputation_72.json": "a0ad37450eb18824bd6418c82dda892c9694834775b3a006ad29532d7075a714",
+    "evidence_reputation_73.json": "ea59bf63cc8e18f2e471477b4d1471029de1c9e279cc83b34054f69ad1eed803",
+    "evidence_reputation_74.json": "c1cbec129fbaef151ad8dc760335bd291c9280044ac47d08b243b828e7b8fd2c",
+    "evidence_reputation_75.json": "fe086da44f9eb4013dbc2141b49a6792b3641749cdac0499ddfa67d3b0dc7d9f"
+  },
+  "model_sha256": "7646da87f4bd1b4000edcca4ab770c8d5a7402583d83cf388b9185587470dca0",
+  "generated_sha256": "2f987f93c9ff099a8ba71f3945021db2cd2b6c67d89e253f345f948c52c8cc21",
+  "cases": {
+    "evidence_traditional_laws_hearsay_exception": 4,
+    "evidence_relationship_reputation_subject": 32,
+    "evidence_relationship_defendant_limit": 16,
+    "evidence_relationship_prosecutor_limit": 8,
+    "evidence_public_right_reputation": 4,
+    "evidence_public_right_prosecutor_limit": 8,
+    "evidence_interlocutory_source_exception": 4,
+    "relationshipReputation": 768,
+    "publicRightReputation": 48
+  },
+  "assignments": 892,
+  "limits": "Findings of reputation, contradiction and notice are supplied. These screens address only the hearsay rule, not all admissibility or use restrictions."
+}

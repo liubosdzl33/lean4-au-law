@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
   "summary": {
-    "reports": 152,
-    "counted_rows": 1269,
-    "assignments": 28313,
+    "reports": 153,
+    "counted_rows": 1270,
+    "assignments": 28317,
     "disagreements": 9185,
     "reports_with_disagreements": 118,
-    "uncounted_rows": 246,
-    "unbound_rows": 21,
+    "uncounted_rows": 249,
+    "unbound_rows": 24,
     "unsupported_containers": 0
   },
   "reports": [
@@ -906,6 +906,17 @@
           "disagreements": 2
         }
       ],
+      "container": "list"
+    },
+    {
+      "file": "evidence_reputation_comparisons.json",
+      "sha256": "824e1511a2038fdc1d65913f3cba5288431986eb29ea541f8718712ec6d5b389",
+      "counted_rows": 1,
+      "assignments": 4,
+      "disagreements": 0,
+      "uncounted_rows": 3,
+      "unbound_rows": 3,
+      "disagreement_rows": [],
       "container": "list"
     },
     {

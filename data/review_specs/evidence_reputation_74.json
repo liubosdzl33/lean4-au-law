@@ -1,0 +1,83 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "74",
+  "provision_key": "v3:397d0a4294b8d2f037ee84f2786af92bb84f2e356db84e68fc5b872680e1beab",
+  "provision_sha256": "5925bae11df3f6e77f6c1967d5ed3e06db78666746709f4af6c197cd2d596eb1",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "74": {
+      "start": 0,
+      "end": 388,
+      "sha256": "5925bae11df3f6e77f6c1967d5ed3e06db78666746709f4af6c197cd2d596eb1"
+    },
+    "74(1)": {
+      "start": 53,
+      "end": 187,
+      "sha256": "a839fbde1a8e0504f206681025a21b532f29adcb92010da8a5d49651b95f9ae7"
+    },
+    "74(2)": {
+      "start": 188,
+      "end": 388,
+      "sha256": "74f8c2ac4e8b7891db5614a9af20ede977d9602b633044eb21774b667abdddbf"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_public_right_reputation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "reputationEvidence",
+        "publicOrGeneralRightExistenceNatureExtent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reputationEvidence"
+          },
+          {
+            "var": "publicOrGeneralRightExistenceNatureExtent"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) concerns reputation about the existence, nature or extent of a public or general right.",
+      "passage_ids": [
+        "74(1)"
+      ]
+    },
+    {
+      "id": "evidence_public_right_prosecutor_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "criminal",
+        "prosecutorAdduces",
+        "contradictsAdmittedKind"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "criminal"
+            }
+          },
+          {
+            "not": {
+              "var": "prosecutorAdduces"
+            }
+          },
+          {
+            "var": "contradictsAdmittedKind"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) restricts criminal prosecution evidence to contradiction of admitted evidence of the specified kind.",
+      "passage_ids": [
+        "74(2)"
+      ]
+    }
+  ]
+}

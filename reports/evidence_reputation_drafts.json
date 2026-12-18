@@ -1,0 +1,393 @@
+{
+  "config": {
+    "source_key": "evidence-act-1995",
+    "version_id": "C2025C00340",
+    "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+    "model": "qwen3:8b",
+    "jobs": {
+      "72": "When does section 72 remove the hearsay rule for traditional laws and customs?",
+      "73": "When does section 73 remove the hearsay rule for relationship or age reputation, including criminal limitations?",
+      "74": "When does section 74 remove the hearsay rule for reputation of public or general rights, including the prosecution limitation?",
+      "75": "When does section 75 remove the hearsay rule in interlocutory proceedings?"
+    }
+  },
+  "drafts": {
+    "72": {
+      "binding": {
+        "section": "72",
+        "provision_key": "v3:038a35e03e291acdc6a072c493679746ea9e18abd57e65b6f652961f436552be",
+        "sha256": "70bdcfbb1102ba3927210f1aecda4ec16bbef17afbc2487d94c5d5e2884a94e8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2207.48,
+            "prompt_sha256": "5db85ec524c75373920bcb4040d23c7b43a2e3dba43153da1550ec6a3f9ad903",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 371,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 165,
+            "load_duration_ns": 131740136
+          }
+        }
+      ],
+      "candidate": {
+        "name": "hearsay_rule_exemption_for_traditional_laws",
+        "meaning": "true means the hearsay rule does not apply to evidence of a representation about the existence or non-existence, or the content, of traditional laws and customs",
+        "inputs": [
+          "evidence_of_representation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "evidence_of_representation",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "does not model the specific Aboriginal or Torres Strait Islander group involved",
+          "does not model the nature of the representation (e.g., oral, written, etc.)",
+          "does not model the legal context or jurisdictional application"
+        ]
+      },
+      "formula": {
+        "var": "evidence_of_representation"
+      },
+      "evidence": {
+        "start": 81,
+        "end": 286,
+        "sha256": "aa08b94cfed7748c10896ee615b93e5a3aa8b8f2fca286ac234eb9a57e7c8905",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_hearsay_rule_exemption_for_traditional_laws (arg_evidence_of_representation : Bool) : Bool :=\n  arg_evidence_of_representation\ntheorem candidate_hearsay_rule_exemption_for_traditional_laws_has_true_case : candidate_hearsay_rule_exemption_for_traditional_laws true = true := by decide\ntheorem candidate_hearsay_rule_exemption_for_traditional_laws_has_false_case : candidate_hearsay_rule_exemption_for_traditional_laws false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "73": {
+      "binding": {
+        "section": "73",
+        "provision_key": "v3:26fb73b12585544522fb12bb926381b95ef6cac190c463ca899b53afc9fdb93b",
+        "sha256": "f1c593c7efe2b83df3cc44cfb4c7482331df5448bb5b9e033e56984b5cf7fc3e"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4677.5,
+            "prompt_sha256": "3e0e922f119a8278d45c6192149cde4426f7e256de02ce3a60d8c91466c59835",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 553,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 326,
+            "load_duration_ns": 130524860
+          }
+        }
+      ],
+      "candidate": {
+        "name": "reputation_evidence_allowed",
+        "meaning": "true means the evidence of reputation is admissible under section 73",
+        "inputs": [
+          "hearsay_rule_does_not_apply",
+          "evidence_of_married_person",
+          "evidence_of_cohabiting_married",
+          "evidence_of_age",
+          "evidence_of_family_relationship",
+          "criminal_proceeding",
+          "evidence_tends_to_contradict",
+          "defendant_gave_reasonable_notice"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "hearsay_rule_does_not_apply",
+              "value": true
+            },
+            {
+              "input": "evidence_of_married_person",
+              "value": true
+            },
+            {
+              "input": "evidence_of_cohabiting_married",
+              "value": true
+            },
+            {
+              "input": "evidence_of_age",
+              "value": true
+            },
+            {
+              "input": "evidence_of_family_relationship",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "criminal_proceeding",
+              "value": true
+            },
+            {
+              "input": "evidence_tends_to_contradict",
+              "value": true
+            },
+            {
+              "input": "defendant_gave_reasonable_notice",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "criminal_proceeding_not_applicable_for_defendant_without_notice",
+          "criminal_proceeding_not_applicable_for_prosecutor_without_contradiction"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "hearsay_rule_does_not_apply"
+              },
+              {
+                "var": "evidence_of_married_person"
+              },
+              {
+                "var": "evidence_of_cohabiting_married"
+              },
+              {
+                "var": "evidence_of_age"
+              },
+              {
+                "var": "evidence_of_family_relationship"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "criminal_proceeding"
+              },
+              {
+                "var": "evidence_tends_to_contradict"
+              },
+              {
+                "var": "defendant_gave_reasonable_notice"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 210,
+        "sha256": "3799bb36fe46aed787b7feb08b316198261163eb63b562d51311143cca717fac",
+        "truth_table_rows": 256,
+        "true_rows": 39,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_reputation_evidence_allowed (arg_hearsay_rule_does_not_apply arg_evidence_of_married_person arg_evidence_of_cohabiting_married arg_evidence_of_age arg_evidence_of_family_relationship arg_criminal_proceeding arg_evidence_tends_to_contradict arg_defendant_gave_reasonable_notice : Bool) : Bool :=\n  ((arg_hearsay_rule_does_not_apply && arg_evidence_of_married_person && arg_evidence_of_cohabiting_married && arg_evidence_of_age && arg_evidence_of_family_relationship) || (arg_criminal_proceeding && arg_evidence_tends_to_contradict && arg_defendant_gave_reasonable_notice))\ntheorem candidate_reputation_evidence_allowed_has_true_case : candidate_reputation_evidence_allowed false false false false false true true true = true := by decide\ntheorem candidate_reputation_evidence_allowed_has_false_case : candidate_reputation_evidence_allowed false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "74": {
+      "binding": {
+        "section": "74",
+        "provision_key": "v3:397d0a4294b8d2f037ee84f2786af92bb84f2e356db84e68fc5b872680e1beab",
+        "sha256": "5925bae11df3f6e77f6c1967d5ed3e06db78666746709f4af6c197cd2d596eb1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3914.74,
+            "prompt_sha256": "7ead4085695a6e4d22464f0dda175f0b9338cfc38848aa263f22c3c59ff3015b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 403,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 283,
+            "load_duration_ns": 129556394
+          }
+        }
+      ],
+      "candidate": {
+        "name": "reputation_evidence_allowed",
+        "meaning": "true means the evidence of reputation concerning the existence, nature or extent of a public or general right is admissible",
+        "inputs": [
+          "hearsay_rule_applies",
+          "evidence_of_reputation",
+          "criminal_proceeding",
+          "prosecutor_evidence",
+          "contradicts_admitted_evidence"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "hearsay_rule_applies",
+              "value": false
+            },
+            {
+              "input": "evidence_of_reputation",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "criminal_proceeding",
+              "value": true
+            },
+            {
+              "input": "prosecutor_evidence",
+              "value": true
+            },
+            {
+              "input": "contradicts_admitted_evidence",
+              "value": true
+            },
+            {
+              "input": "hearsay_rule_applies",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the specific type of public or general right",
+          "does not model the nature or extent of the right",
+          "does not model the context of the criminal proceeding",
+          "does not model the relationship between the evidence and the prosecution's case"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "hearsay_rule_applies"
+                }
+              },
+              {
+                "var": "evidence_of_reputation"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "criminal_proceeding"
+              },
+              {
+                "var": "prosecutor_evidence"
+              },
+              {
+                "var": "contradicts_admitted_evidence"
+              },
+              {
+                "not": {
+                  "var": "hearsay_rule_applies"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 388,
+        "sha256": "5925bae11df3f6e77f6c1967d5ed3e06db78666746709f4af6c197cd2d596eb1",
+        "truth_table_rows": 32,
+        "true_rows": 9,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_reputation_evidence_allowed (arg_hearsay_rule_applies arg_evidence_of_reputation arg_criminal_proceeding arg_prosecutor_evidence arg_contradicts_admitted_evidence : Bool) : Bool :=\n  (((!arg_hearsay_rule_applies) && arg_evidence_of_reputation) || (arg_criminal_proceeding && arg_prosecutor_evidence && arg_contradicts_admitted_evidence && (!arg_hearsay_rule_applies)))\ntheorem candidate_reputation_evidence_allowed_has_true_case : candidate_reputation_evidence_allowed false false true true true = true := by decide\ntheorem candidate_reputation_evidence_allowed_has_false_case : candidate_reputation_evidence_allowed false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "75": {
+      "binding": {
+        "section": "75",
+        "provision_key": "v3:1b9fe8a3840d771e29530ae0b0db7bdd276bc398e1ad7aa511f8675f69cd4bca",
+        "sha256": "c9416d1b606b5f9f3b4c3f29268191fbd1abad27ff628ba15bed006667660bf2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2985.33,
+            "prompt_sha256": "0463b1dbdb7425b1f002fb1ae706eaa40dc6d1043d5ce077241b66ebe26d4e80",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 349,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 181,
+            "load_duration_ns": 129670250
+          }
+        }
+      ],
+      "candidate": {
+        "name": "hearsay_rule_excluded_in_interlocutory",
+        "meaning": "true means the hearsay rule is excluded in interlocutory proceedings under section 75",
+        "inputs": [
+          "party_adduces_evidence_of_source",
+          "proceeding_is_interlocutory"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "party_adduces_evidence_of_source",
+              "value": true
+            },
+            {
+              "input": "proceeding_is_interlocutory",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "does not model the legal definition of 'interlocutory proceeding'",
+          "does not model the legal definition of 'evidence of source'",
+          "does not model the relationship between the party adducing evidence and the source"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "party_adduces_evidence_of_source"
+          },
+          {
+            "var": "proceeding_is_interlocutory"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 40,
+        "end": 180,
+        "sha256": "6ba440f0309f35d7bb71ec1fd651c29400f96d1cedf1f0928c421c74adb246c1",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_hearsay_rule_excluded_in_interlocutory (arg_party_adduces_evidence_of_source arg_proceeding_is_interlocutory : Bool) : Bool :=\n  (arg_party_adduces_evidence_of_source && arg_proceeding_is_interlocutory)\ntheorem candidate_hearsay_rule_excluded_in_interlocutory_has_true_case : candidate_hearsay_rule_excluded_in_interlocutory true true = true := by decide\ntheorem candidate_hearsay_rule_excluded_in_interlocutory_has_false_case : candidate_hearsay_rule_excluded_in_interlocutory false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

@@ -212651,6 +212651,232 @@
       "excerpt_sha256": "546dd5a6c2738c86ae15fa46eca89b5988f0f9af6c86e1e168b69a8214b26797",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2 — Terms and conditions of employment / Part 2 ‑ 3 — Modern awards / Division 6 — General provisions relating to modern award powers / section 168 Varied modern award must be published"
+    },
+    {
+      "id": "evidence_traditional_laws_hearsay_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 72 removes the hearsay rule for representations about the existence, non-existence or content of the traditional laws and customs of an Aboriginal or Torres Strait Islander group. The subject finding includes non-existence.",
+      "boolean_inputs": [
+        "representationAboutExistenceOrContent",
+        "aboriginalOrTorresStraitIslanderGroup"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "representationAboutExistenceOrContent"
+          },
+          {
+            "var": "aboriginalOrTorresStraitIslanderGroup"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "72",
+      "provision_key": "v3:038a35e03e291acdc6a072c493679746ea9e18abd57e65b6f652961f436552be",
+      "extractor_version": 5,
+      "excerpt_sha256": "70bdcfbb1102ba3927210f1aecda4ec16bbef17afbc2487d94c5d5e2884a94e8",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 72 Exception: Aboriginal and Torres Strait Islander traditional laws and customs"
+    },
+    {
+      "id": "evidence_relationship_reputation_subject",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) covers reputation of marriage, marriage of cohabitants at the relevant time, age, and family history or relationship. Subsections (2) and (3) restrict criminal use.",
+      "boolean_inputs": [
+        "reputationEvidence",
+        "maritalStatus",
+        "cohabitantsMarriedAtTime",
+        "age",
+        "familyHistoryOrRelationship"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reputationEvidence"
+          },
+          {
+            "or": [
+              {
+                "var": "maritalStatus"
+              },
+              {
+                "var": "cohabitantsMarriedAtTime"
+              },
+              {
+                "var": "age"
+              },
+              {
+                "var": "familyHistoryOrRelationship"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "73",
+      "provision_key": "v3:26fb73b12585544522fb12bb926381b95ef6cac190c463ca899b53afc9fdb93b",
+      "extractor_version": 5,
+      "excerpt_sha256": "f1c593c7efe2b83df3cc44cfb4c7482331df5448bb5b9e033e56984b5cf7fc3e",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 73 Exception: reputation as to relationships and age / subsection (1)"
+    },
+    {
+      "id": "evidence_relationship_defendant_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In criminal proceedings defendant evidence needs contradiction of admitted evidence of the specified kind or reasonable written notice to each other party. This is a limit on subsection (1).",
+      "boolean_inputs": [
+        "criminal",
+        "defendantAdduces",
+        "contradictsAdmittedKind",
+        "reasonableWrittenNoticeToEach"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "criminal"
+            }
+          },
+          {
+            "not": {
+              "var": "defendantAdduces"
+            }
+          },
+          {
+            "var": "contradictsAdmittedKind"
+          },
+          {
+            "var": "reasonableWrittenNoticeToEach"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "73",
+      "provision_key": "v3:26fb73b12585544522fb12bb926381b95ef6cac190c463ca899b53afc9fdb93b",
+      "extractor_version": 5,
+      "excerpt_sha256": "f1c593c7efe2b83df3cc44cfb4c7482331df5448bb5b9e033e56984b5cf7fc3e",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 73 Exception: reputation as to relationships and age / subsection (2)"
+    },
+    {
+      "id": "evidence_relationship_prosecutor_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In criminal proceedings the prosecutor must contradict admitted evidence of the specified kind. Notice alone does not satisfy subsection (3).",
+      "boolean_inputs": [
+        "criminal",
+        "prosecutorAdduces",
+        "contradictsAdmittedKind"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "criminal"
+            }
+          },
+          {
+            "not": {
+              "var": "prosecutorAdduces"
+            }
+          },
+          {
+            "var": "contradictsAdmittedKind"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "73",
+      "provision_key": "v3:26fb73b12585544522fb12bb926381b95ef6cac190c463ca899b53afc9fdb93b",
+      "extractor_version": 5,
+      "excerpt_sha256": "f1c593c7efe2b83df3cc44cfb4c7482331df5448bb5b9e033e56984b5cf7fc3e",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 73 Exception: reputation as to relationships and age / subsection (3)"
+    },
+    {
+      "id": "evidence_public_right_reputation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) concerns reputation about the existence, nature or extent of a public or general right.",
+      "boolean_inputs": [
+        "reputationEvidence",
+        "publicOrGeneralRightExistenceNatureExtent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reputationEvidence"
+          },
+          {
+            "var": "publicOrGeneralRightExistenceNatureExtent"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "74",
+      "provision_key": "v3:397d0a4294b8d2f037ee84f2786af92bb84f2e356db84e68fc5b872680e1beab",
+      "extractor_version": 5,
+      "excerpt_sha256": "5925bae11df3f6e77f6c1967d5ed3e06db78666746709f4af6c197cd2d596eb1",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 74 Exception: reputation of public or general rights / subsection (1)"
+    },
+    {
+      "id": "evidence_public_right_prosecutor_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) restricts criminal prosecution evidence to contradiction of admitted evidence of the specified kind.",
+      "boolean_inputs": [
+        "criminal",
+        "prosecutorAdduces",
+        "contradictsAdmittedKind"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "criminal"
+            }
+          },
+          {
+            "not": {
+              "var": "prosecutorAdduces"
+            }
+          },
+          {
+            "var": "contradictsAdmittedKind"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "74",
+      "provision_key": "v3:397d0a4294b8d2f037ee84f2786af92bb84f2e356db84e68fc5b872680e1beab",
+      "extractor_version": 5,
+      "excerpt_sha256": "5925bae11df3f6e77f6c1967d5ed3e06db78666746709f4af6c197cd2d596eb1",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 74 Exception: reputation of public or general rights / subsection (2)"
+    },
+    {
+      "id": "evidence_interlocutory_source_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 75 requires an interlocutory proceeding and evidence of the source adduced by the same party adducing the hearsay evidence.",
+      "boolean_inputs": [
+        "interlocutory",
+        "partyAdducesSourceEvidence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interlocutory"
+          },
+          {
+            "var": "partyAdducesSourceEvidence"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "75",
+      "provision_key": "v3:1b9fe8a3840d771e29530ae0b0db7bdd276bc398e1ad7aa511f8675f69cd4bca",
+      "extractor_version": 5,
+      "excerpt_sha256": "c9416d1b606b5f9f3b4c3f29268191fbd1abad27ff628ba15bed006667660bf2",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 75 Exception: interlocutory proceedings"
     }
   ]
 }

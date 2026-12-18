@@ -5602,6 +5602,153 @@ theorem ev_crim_document_bar_depends_on_leaveGiven :
 theorem ev_crim_document_bar_rejecting_assignment :
     ev_crim_document_bar false false false = false := rfl
 
+/- Reviewed on 2026-12-19. Section 72 removes the hearsay rule for representations about the existence, non-existence or content of the traditional laws and customs of an Aboriginal or Torres Strait Islander group. The subject finding includes non-existence.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 72 Exception: Aboriginal and Torres Strait Islander traditional laws and customs.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 70bdcfbb1102ba3927210f1aecda4ec16bbef17afbc2487d94c5d5e2884a94e8. -/
+def evidence_traditional_laws_hearsay_exception (representationAboutExistenceOrContent aboriginalOrTorresStraitIslanderGroup : Bool) : Bool :=
+  (representationAboutExistenceOrContent && aboriginalOrTorresStraitIslanderGroup)
+theorem evidence_traditional_laws_hearsay_exception_satisfying_assignment :
+    evidence_traditional_laws_hearsay_exception true true = true := rfl
+theorem evidence_traditional_laws_hearsay_exception_depends_on_representationAboutExistenceOrContent :
+    (evidence_traditional_laws_hearsay_exception false true = false) ∧
+      evidence_traditional_laws_hearsay_exception true true = true := by constructor <;> rfl
+theorem evidence_traditional_laws_hearsay_exception_depends_on_aboriginalOrTorresStraitIslanderGroup :
+    (evidence_traditional_laws_hearsay_exception true false = false) ∧
+      evidence_traditional_laws_hearsay_exception true true = true := by constructor <;> rfl
+theorem evidence_traditional_laws_hearsay_exception_rejecting_assignment :
+    evidence_traditional_laws_hearsay_exception false false = false := rfl
+
+/- Reviewed on 2026-12-19. Subsection (1) covers reputation of marriage, marriage of cohabitants at the relevant time, age, and family history or relationship. Subsections (2) and (3) restrict criminal use.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 73 Exception: reputation as to relationships and age / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: f1c593c7efe2b83df3cc44cfb4c7482331df5448bb5b9e033e56984b5cf7fc3e. -/
+def evidence_relationship_reputation_subject (reputationEvidence maritalStatus cohabitantsMarriedAtTime age familyHistoryOrRelationship : Bool) : Bool :=
+  (reputationEvidence && (maritalStatus || cohabitantsMarriedAtTime || age || familyHistoryOrRelationship))
+theorem evidence_relationship_reputation_subject_satisfying_assignment :
+    evidence_relationship_reputation_subject true false false false true = true := rfl
+theorem evidence_relationship_reputation_subject_depends_on_reputationEvidence :
+    (evidence_relationship_reputation_subject false false false false true = false) ∧
+      evidence_relationship_reputation_subject true false false false true = true := by constructor <;> rfl
+theorem evidence_relationship_reputation_subject_depends_on_maritalStatus :
+    (evidence_relationship_reputation_subject true false false false false = false) ∧
+      evidence_relationship_reputation_subject true true false false false = true := by constructor <;> rfl
+theorem evidence_relationship_reputation_subject_depends_on_cohabitantsMarriedAtTime :
+    (evidence_relationship_reputation_subject true false false false false = false) ∧
+      evidence_relationship_reputation_subject true false true false false = true := by constructor <;> rfl
+theorem evidence_relationship_reputation_subject_depends_on_age :
+    (evidence_relationship_reputation_subject true false false false false = false) ∧
+      evidence_relationship_reputation_subject true false false true false = true := by constructor <;> rfl
+theorem evidence_relationship_reputation_subject_depends_on_familyHistoryOrRelationship :
+    (evidence_relationship_reputation_subject true false false false false = false) ∧
+      evidence_relationship_reputation_subject true false false false true = true := by constructor <;> rfl
+theorem evidence_relationship_reputation_subject_rejecting_assignment :
+    evidence_relationship_reputation_subject false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. In criminal proceedings defendant evidence needs contradiction of admitted evidence of the specified kind or reasonable written notice to each other party. This is a limit on subsection (1).
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 73 Exception: reputation as to relationships and age / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: f1c593c7efe2b83df3cc44cfb4c7482331df5448bb5b9e033e56984b5cf7fc3e. -/
+def evidence_relationship_defendant_limit (criminal defendantAdduces contradictsAdmittedKind reasonableWrittenNoticeToEach : Bool) : Bool :=
+  ((!criminal) || (!defendantAdduces) || contradictsAdmittedKind || reasonableWrittenNoticeToEach)
+theorem evidence_relationship_defendant_limit_satisfying_assignment :
+    evidence_relationship_defendant_limit false false false false = true := rfl
+theorem evidence_relationship_defendant_limit_depends_on_criminal :
+    (evidence_relationship_defendant_limit false true false false = true) ∧
+      evidence_relationship_defendant_limit true true false false = false := by constructor <;> rfl
+theorem evidence_relationship_defendant_limit_depends_on_defendantAdduces :
+    (evidence_relationship_defendant_limit true false false false = true) ∧
+      evidence_relationship_defendant_limit true true false false = false := by constructor <;> rfl
+theorem evidence_relationship_defendant_limit_depends_on_contradictsAdmittedKind :
+    (evidence_relationship_defendant_limit true true false false = false) ∧
+      evidence_relationship_defendant_limit true true true false = true := by constructor <;> rfl
+theorem evidence_relationship_defendant_limit_depends_on_reasonableWrittenNoticeToEach :
+    (evidence_relationship_defendant_limit true true false false = false) ∧
+      evidence_relationship_defendant_limit true true false true = true := by constructor <;> rfl
+theorem evidence_relationship_defendant_limit_rejecting_assignment :
+    evidence_relationship_defendant_limit true true false false = false := rfl
+
+/- Reviewed on 2026-12-19. In criminal proceedings the prosecutor must contradict admitted evidence of the specified kind. Notice alone does not satisfy subsection (3).
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 73 Exception: reputation as to relationships and age / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: f1c593c7efe2b83df3cc44cfb4c7482331df5448bb5b9e033e56984b5cf7fc3e. -/
+def evidence_relationship_prosecutor_limit (criminal prosecutorAdduces contradictsAdmittedKind : Bool) : Bool :=
+  ((!criminal) || (!prosecutorAdduces) || contradictsAdmittedKind)
+theorem evidence_relationship_prosecutor_limit_satisfying_assignment :
+    evidence_relationship_prosecutor_limit false false false = true := rfl
+theorem evidence_relationship_prosecutor_limit_depends_on_criminal :
+    (evidence_relationship_prosecutor_limit false true false = true) ∧
+      evidence_relationship_prosecutor_limit true true false = false := by constructor <;> rfl
+theorem evidence_relationship_prosecutor_limit_depends_on_prosecutorAdduces :
+    (evidence_relationship_prosecutor_limit true false false = true) ∧
+      evidence_relationship_prosecutor_limit true true false = false := by constructor <;> rfl
+theorem evidence_relationship_prosecutor_limit_depends_on_contradictsAdmittedKind :
+    (evidence_relationship_prosecutor_limit true true false = false) ∧
+      evidence_relationship_prosecutor_limit true true true = true := by constructor <;> rfl
+theorem evidence_relationship_prosecutor_limit_rejecting_assignment :
+    evidence_relationship_prosecutor_limit true true false = false := rfl
+
+/- Reviewed on 2026-12-19. Subsection (1) concerns reputation about the existence, nature or extent of a public or general right.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 74 Exception: reputation of public or general rights / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 5925bae11df3f6e77f6c1967d5ed3e06db78666746709f4af6c197cd2d596eb1. -/
+def evidence_public_right_reputation (reputationEvidence publicOrGeneralRightExistenceNatureExtent : Bool) : Bool :=
+  (reputationEvidence && publicOrGeneralRightExistenceNatureExtent)
+theorem evidence_public_right_reputation_satisfying_assignment :
+    evidence_public_right_reputation true true = true := rfl
+theorem evidence_public_right_reputation_depends_on_reputationEvidence :
+    (evidence_public_right_reputation false true = false) ∧
+      evidence_public_right_reputation true true = true := by constructor <;> rfl
+theorem evidence_public_right_reputation_depends_on_publicOrGeneralRightExistenceNatureExtent :
+    (evidence_public_right_reputation true false = false) ∧
+      evidence_public_right_reputation true true = true := by constructor <;> rfl
+theorem evidence_public_right_reputation_rejecting_assignment :
+    evidence_public_right_reputation false false = false := rfl
+
+/- Reviewed on 2026-12-19. Subsection (2) restricts criminal prosecution evidence to contradiction of admitted evidence of the specified kind.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 74 Exception: reputation of public or general rights / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 5925bae11df3f6e77f6c1967d5ed3e06db78666746709f4af6c197cd2d596eb1. -/
+def evidence_public_right_prosecutor_limit (criminal prosecutorAdduces contradictsAdmittedKind : Bool) : Bool :=
+  ((!criminal) || (!prosecutorAdduces) || contradictsAdmittedKind)
+theorem evidence_public_right_prosecutor_limit_satisfying_assignment :
+    evidence_public_right_prosecutor_limit false false false = true := rfl
+theorem evidence_public_right_prosecutor_limit_depends_on_criminal :
+    (evidence_public_right_prosecutor_limit false true false = true) ∧
+      evidence_public_right_prosecutor_limit true true false = false := by constructor <;> rfl
+theorem evidence_public_right_prosecutor_limit_depends_on_prosecutorAdduces :
+    (evidence_public_right_prosecutor_limit true false false = true) ∧
+      evidence_public_right_prosecutor_limit true true false = false := by constructor <;> rfl
+theorem evidence_public_right_prosecutor_limit_depends_on_contradictsAdmittedKind :
+    (evidence_public_right_prosecutor_limit true true false = false) ∧
+      evidence_public_right_prosecutor_limit true true true = true := by constructor <;> rfl
+theorem evidence_public_right_prosecutor_limit_rejecting_assignment :
+    evidence_public_right_prosecutor_limit true true false = false := rfl
+
+/- Reviewed on 2026-12-19. Section 75 requires an interlocutory proceeding and evidence of the source adduced by the same party adducing the hearsay evidence.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.2 — Hearsay / Division 3 — Other exceptions to the hearsay rule / section 75 Exception: interlocutory proceedings.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: c9416d1b606b5f9f3b4c3f29268191fbd1abad27ff628ba15bed006667660bf2. -/
+def evidence_interlocutory_source_exception (interlocutory partyAdducesSourceEvidence : Bool) : Bool :=
+  (interlocutory && partyAdducesSourceEvidence)
+theorem evidence_interlocutory_source_exception_satisfying_assignment :
+    evidence_interlocutory_source_exception true true = true := rfl
+theorem evidence_interlocutory_source_exception_depends_on_interlocutory :
+    (evidence_interlocutory_source_exception false true = false) ∧
+      evidence_interlocutory_source_exception true true = true := by constructor <;> rfl
+theorem evidence_interlocutory_source_exception_depends_on_partyAdducesSourceEvidence :
+    (evidence_interlocutory_source_exception true false = false) ∧
+      evidence_interlocutory_source_exception true true = true := by constructor <;> rfl
+theorem evidence_interlocutory_source_exception_rejecting_assignment :
+    evidence_interlocutory_source_exception false false = false := rfl
+
 def evidence_act_1995_s135_discretionary_refusal_ground_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -8553,5 +8700,89 @@ theorem ev_crim_document_bar_input_assignments_are_distinct : (booleanAssignment
 theorem ev_crim_document_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem ev_crim_document_bar_truth_table_true_count : booleanTrueCount ev_crim_document_bar_truth_table = 1 := by decide
 theorem ev_crim_document_bar_truth_table_false_count : booleanFalseCount ev_crim_document_bar_truth_table = 7 := by decide
+
+def evidence_traditional_laws_hearsay_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [representationAboutExistenceOrContent, aboriginalOrTorresStraitIslanderGroup] =>
+        evidence_traditional_laws_hearsay_exception representationAboutExistenceOrContent aboriginalOrTorresStraitIslanderGroup
+    | _ => false)
+theorem evidence_traditional_laws_hearsay_exception_truth_table_row_count : evidence_traditional_laws_hearsay_exception_truth_table.length = 4 := by simp [evidence_traditional_laws_hearsay_exception_truth_table, booleanAssignments_length]
+theorem evidence_traditional_laws_hearsay_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_traditional_laws_hearsay_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_traditional_laws_hearsay_exception_truth_table_true_count : booleanTrueCount evidence_traditional_laws_hearsay_exception_truth_table = 1 := by decide
+theorem evidence_traditional_laws_hearsay_exception_truth_table_false_count : booleanFalseCount evidence_traditional_laws_hearsay_exception_truth_table = 3 := by decide
+
+def evidence_relationship_reputation_subject_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [reputationEvidence, maritalStatus, cohabitantsMarriedAtTime, age, familyHistoryOrRelationship] =>
+        evidence_relationship_reputation_subject reputationEvidence maritalStatus cohabitantsMarriedAtTime age familyHistoryOrRelationship
+    | _ => false)
+theorem evidence_relationship_reputation_subject_truth_table_row_count : evidence_relationship_reputation_subject_truth_table.length = 32 := by simp [evidence_relationship_reputation_subject_truth_table, booleanAssignments_length]
+theorem evidence_relationship_reputation_subject_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem evidence_relationship_reputation_subject_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem evidence_relationship_reputation_subject_truth_table_true_count : booleanTrueCount evidence_relationship_reputation_subject_truth_table = 15 := by decide
+theorem evidence_relationship_reputation_subject_truth_table_false_count : booleanFalseCount evidence_relationship_reputation_subject_truth_table = 17 := by decide
+
+def evidence_relationship_defendant_limit_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [criminal, defendantAdduces, contradictsAdmittedKind, reasonableWrittenNoticeToEach] =>
+        evidence_relationship_defendant_limit criminal defendantAdduces contradictsAdmittedKind reasonableWrittenNoticeToEach
+    | _ => false)
+theorem evidence_relationship_defendant_limit_truth_table_row_count : evidence_relationship_defendant_limit_truth_table.length = 16 := by simp [evidence_relationship_defendant_limit_truth_table, booleanAssignments_length]
+theorem evidence_relationship_defendant_limit_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem evidence_relationship_defendant_limit_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem evidence_relationship_defendant_limit_truth_table_true_count : booleanTrueCount evidence_relationship_defendant_limit_truth_table = 15 := by decide
+theorem evidence_relationship_defendant_limit_truth_table_false_count : booleanFalseCount evidence_relationship_defendant_limit_truth_table = 1 := by decide
+
+def evidence_relationship_prosecutor_limit_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [criminal, prosecutorAdduces, contradictsAdmittedKind] =>
+        evidence_relationship_prosecutor_limit criminal prosecutorAdduces contradictsAdmittedKind
+    | _ => false)
+theorem evidence_relationship_prosecutor_limit_truth_table_row_count : evidence_relationship_prosecutor_limit_truth_table.length = 8 := by simp [evidence_relationship_prosecutor_limit_truth_table, booleanAssignments_length]
+theorem evidence_relationship_prosecutor_limit_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_relationship_prosecutor_limit_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_relationship_prosecutor_limit_truth_table_true_count : booleanTrueCount evidence_relationship_prosecutor_limit_truth_table = 7 := by decide
+theorem evidence_relationship_prosecutor_limit_truth_table_false_count : booleanFalseCount evidence_relationship_prosecutor_limit_truth_table = 1 := by decide
+
+def evidence_public_right_reputation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reputationEvidence, publicOrGeneralRightExistenceNatureExtent] =>
+        evidence_public_right_reputation reputationEvidence publicOrGeneralRightExistenceNatureExtent
+    | _ => false)
+theorem evidence_public_right_reputation_truth_table_row_count : evidence_public_right_reputation_truth_table.length = 4 := by simp [evidence_public_right_reputation_truth_table, booleanAssignments_length]
+theorem evidence_public_right_reputation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_public_right_reputation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_public_right_reputation_truth_table_true_count : booleanTrueCount evidence_public_right_reputation_truth_table = 1 := by decide
+theorem evidence_public_right_reputation_truth_table_false_count : booleanFalseCount evidence_public_right_reputation_truth_table = 3 := by decide
+
+def evidence_public_right_prosecutor_limit_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [criminal, prosecutorAdduces, contradictsAdmittedKind] =>
+        evidence_public_right_prosecutor_limit criminal prosecutorAdduces contradictsAdmittedKind
+    | _ => false)
+theorem evidence_public_right_prosecutor_limit_truth_table_row_count : evidence_public_right_prosecutor_limit_truth_table.length = 8 := by simp [evidence_public_right_prosecutor_limit_truth_table, booleanAssignments_length]
+theorem evidence_public_right_prosecutor_limit_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_public_right_prosecutor_limit_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_public_right_prosecutor_limit_truth_table_true_count : booleanTrueCount evidence_public_right_prosecutor_limit_truth_table = 7 := by decide
+theorem evidence_public_right_prosecutor_limit_truth_table_false_count : booleanFalseCount evidence_public_right_prosecutor_limit_truth_table = 1 := by decide
+
+def evidence_interlocutory_source_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [interlocutory, partyAdducesSourceEvidence] =>
+        evidence_interlocutory_source_exception interlocutory partyAdducesSourceEvidence
+    | _ => false)
+theorem evidence_interlocutory_source_exception_truth_table_row_count : evidence_interlocutory_source_exception_truth_table.length = 4 := by simp [evidence_interlocutory_source_exception_truth_table, booleanAssignments_length]
+theorem evidence_interlocutory_source_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_interlocutory_source_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_interlocutory_source_exception_truth_table_true_count : booleanTrueCount evidence_interlocutory_source_exception_truth_table = 1 := by decide
+theorem evidence_interlocutory_source_exception_truth_table_false_count : booleanFalseCount evidence_interlocutory_source_exception_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

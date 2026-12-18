@@ -21,6 +21,10 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check Evidence Act reputation and interlocutory exceptions
+        run: |
+          python3 -m tools.check_evidence_reputation --check --verify-lean
+          python3 -m tools.compare_evidence_reputation_drafts --check --verify-lean
       - name: Check comparison review index
         run: |
           python3 tools/build_comparison_review_index.py --check

@@ -1,0 +1,30 @@
+{
+  "draft_sha256": "9f8d4ba3dab5dc626a9406b2f12e2c170cdd368f3c2a08e4ba9502a0c5cc4950",
+  "spec_sha256": "fe086da44f9eb4013dbc2141b49a6792b3641749cdac0499ddfa67d3b0dc7d9f",
+  "limits": "Finite comparisons under supplied assumptions do not establish legal fidelity.",
+  "comparisons": [
+    {
+      "section": "72",
+      "status": "unbound",
+      "reason": "Generic representation omits the traditional laws and group classification."
+    },
+    {
+      "section": "73",
+      "status": "unbound",
+      "reason": "Draft uses the exception itself as an input and does not distinguish prosecution from defence."
+    },
+    {
+      "section": "74",
+      "status": "unbound",
+      "reason": "Draft uses applicability of the hearsay rule as an input and omits the public-right subject."
+    },
+    {
+      "section": "75",
+      "status": "compared",
+      "assignments": 4,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "The party adducing evidence of the source is the same party adducing the hearsay evidence."
+    }
+  ]
+}

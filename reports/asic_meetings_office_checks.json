@@ -1,0 +1,91 @@
+{
+  "model_sha256": "b8a06669444035dd86098bf4245a83bfc6868d6fd4aad6022868fff11e5058b5",
+  "spec_sha256": {
+    "105": "6d0a5f95cbd24287981c10659e4deb64a5c0e9de96be5594ef9b6965163d41c3",
+    "106": "466c7893439780ed1c27d8c46aecb99e311cb3239b85e0e03d45240e5d99b37a",
+    "107": "bb3667c646fbd32df01cdb359c0f834c02fdc7ad5e4b1308e194ba3093b82580",
+    "108": "64013b7dfc5e7cca56839af3dc5efdf0e67564f0ea95dca3499f98ef7b583ea5",
+    "109": "d7d68f4b6565ecc89bf7c4414ba15e0226178136daeb650d1fcce88da6fd5f49",
+    "110": "d909b711bc55761447aff084c842025c90cf74754be4257e23541a46aa022940"
+  },
+  "draft_sha256": "6fe75151cead1176bd19fb07324e26da4618f5d11a5ebb37fbe06d6edc0dfd17",
+  "checks": [
+    {
+      "scenario": "quorum105",
+      "assignments": 45
+    },
+    {
+      "scenario": "nominate106",
+      "assignments": 18
+    },
+    {
+      "scenario": "sole106",
+      "assignments": 18
+    },
+    {
+      "scenario": "election106",
+      "assignments": 8
+    },
+    {
+      "scenario": "chair106",
+      "assignments": 8
+    },
+    {
+      "scenario": "majority107",
+      "assignments": 16
+    },
+    {
+      "scenario": "result107",
+      "assignments": 96
+    },
+    {
+      "scenario": "casting107",
+      "assignments": 4
+    },
+    {
+      "scenario": "term108",
+      "assignments": 20
+    },
+    {
+      "scenario": "office109",
+      "assignments": 24
+    },
+    {
+      "scenario": "resign110",
+      "assignments": 24
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "105",
+      "note": "The draft omits the actual thresholds: two for membership of three or four, otherwise three."
+    },
+    {
+      "provision": "106",
+      "note": "The draft omits nomination by the absent Chairperson when two deputies are available and the election rule."
+    },
+    {
+      "provision": "107",
+      "note": "The presiding person has a deliberative vote and a casting vote if necessary."
+    },
+    {
+      "provision": "108",
+      "note": "The maximum term is subject to the Act and specified in the appointment instrument. Reappointment is permitted."
+    },
+    {
+      "provision": "109",
+      "note": "The draft omits appointment of a Deputy Chairperson as Chairperson and the rule on prior appointment."
+    },
+    {
+      "provision": "110",
+      "note": "The source prescribes signed written delivery to the Governor-General. The draft's claim about the effective time is not specified here."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2318,
+    "generated_tokens": 1035,
+    "load_duration_ns": 810413240,
+    "total_duration_ns": 11401209179
+  },
+  "limits": "Membership, availability and legally counted terms are supplied. Voting examples concern binary questions. Finite checks do not establish legal correctness."
+}

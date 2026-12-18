@@ -5236,3 +5236,11 @@ sealing, written agreements, restricted functions, ministerial prohibitions,
 attribution and meeting requests. The overlap between ministerial approval and
 the separate prohibition is intentional. These checks cover configured
 interactions only.
+
+## ASIC meetings and office
+
+The [meetings model](../docs/ASIC_MEETINGS_AND_OFFICE.md) adds sections 105–110.
+The [interaction checks](rule_conflict_checks.json) screen presiding routes,
+casting votes, term limits, office-ending events and resignation form. Quorum
+thresholds and binary voting examples are checked in Lean. These checks cover
+configured interactions only.

@@ -1,0 +1,41 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "105",
+  "provision_key": "v3:afbf5d654ba513136cdba29d157382920e623ad6333c2371b31b169cb639f4fd",
+  "provision_sha256": "e40c5d6d6f02c8906ab5d997cdc6f4e7da85a7776bad8fb5d38ce1979038380c",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "105": {
+      "start": 0,
+      "end": 125,
+      "sha256": "e40c5d6d6f02c8906ab5d997cdc6f4e7da85a7776bad8fb5d38ce1979038380c"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_105_small_quorum",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 2,
+      "unit": "members",
+      "review_note": "If ASIC consists of 3 or 4 members, 2 members form a quorum.",
+      "passage_ids": [
+        "105"
+      ]
+    },
+    {
+      "id": "asic_105_other_quorum",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 3,
+      "unit": "members",
+      "review_note": "In any other case 3 members form a quorum.",
+      "passage_ids": [
+        "105"
+      ]
+    }
+  ]
+}

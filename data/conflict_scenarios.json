@@ -36886,6 +36886,238 @@
       },
       "expect": "disjoint",
       "interpretation": "A written request requires at least two members to compel convening."
+    },
+    {
+      "id": "asic-preside-chair",
+      "variables": [
+        "chair"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_106_chair",
+          "inputs": {
+            "chairPresent": {
+              "var": "chair"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "chair"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The Chairperson presides when present."
+    },
+    {
+      "id": "asic-preside-nomination",
+      "variables": [
+        "absent",
+        "two"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_106_nominate",
+          "inputs": {
+            "chairAbsent": {
+              "var": "absent"
+            },
+            "twoDeputiesAvailable": {
+              "var": "two"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "two"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Nomination requires two available deputies."
+    },
+    {
+      "id": "asic-preside-sole",
+      "variables": [
+        "absent",
+        "one"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_106_sole",
+          "inputs": {
+            "chairAbsent": {
+              "var": "absent"
+            },
+            "oneDeputyAvailable": {
+              "var": "one"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "one"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The sole available deputy presides when the Chairperson is absent."
+    },
+    {
+      "id": "asic-preside-election",
+      "variables": [
+        "chair",
+        "deputy"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_106_elect",
+          "inputs": {
+            "chairPresent": {
+              "var": "chair"
+            },
+            "deputyPresent": {
+              "var": "deputy"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "deputy"
+      },
+      "expect": "disjoint",
+      "interpretation": "Election is required when neither the Chairperson nor a deputy is present."
+    },
+    {
+      "id": "asic-casting-necessary",
+      "variables": [
+        "presiding",
+        "necessary"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_107_casting",
+          "inputs": {
+            "presiding": {
+              "var": "presiding"
+            },
+            "necessary": {
+              "var": "necessary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "necessary"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A casting vote is available if necessary."
+    },
+    {
+      "id": "asic-office-term-limit",
+      "variables": [
+        "subject",
+        "within",
+        "specified"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_108_term",
+          "inputs": {
+            "subjectToAct": {
+              "var": "subject"
+            },
+            "withinFiveYears": {
+              "var": "within"
+            },
+            "specifiedInInstrument": {
+              "var": "specified"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "within"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A specified member term is capped at five years."
+    },
+    {
+      "id": "asic-chair-office-end",
+      "variables": [
+        "term",
+        "ceased",
+        "appointed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_109_end",
+          "inputs": {
+            "memberTermEnded": {
+              "var": "term"
+            },
+            "ceasedMember": {
+              "var": "ceased"
+            },
+            "deputyAppointedChair": {
+              "var": "appointed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "or": [
+            {
+              "var": "term"
+            },
+            {
+              "var": "ceased"
+            },
+            {
+              "var": "appointed"
+            }
+          ]
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An applicable office-ending event is required."
+    },
+    {
+      "id": "asic-resignation-form",
+      "variables": [
+        "writing",
+        "signed",
+        "delivered"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_110_resign",
+          "inputs": {
+            "writing": {
+              "var": "writing"
+            },
+            "signed": {
+              "var": "signed"
+            },
+            "deliveredGovernorGeneral": {
+              "var": "delivered"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "delivered"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The signed writing must be delivered to the Governor-General."
     }
   ]
 }

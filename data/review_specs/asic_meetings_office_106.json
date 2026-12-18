@@ -1,0 +1,122 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "106",
+  "provision_key": "v3:276b6c514ae9adae3b08ef09a1a9fd26a988a7c451cbc83f5db5b964da7f8f81",
+  "provision_sha256": "2653d31d6976d86f05d3da3abe95d42ee7814df5947fa923edc9bf5e7fe263a8",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "106": {
+      "start": 0,
+      "end": 593,
+      "sha256": "2653d31d6976d86f05d3da3abe95d42ee7814df5947fa923edc9bf5e7fe263a8"
+    },
+    "106(1)": {
+      "start": 34,
+      "end": 113,
+      "sha256": "940a7c958604edd03009a4013bc7d6446aaab58e5899e5e598651af693a25540"
+    },
+    "106(2)": {
+      "start": 114,
+      "end": 447,
+      "sha256": "70521a2d75aff40e50d3a3f22ad76beddbd8211b3a427e919b3d665e9f6895da"
+    },
+    "106(3)": {
+      "start": 448,
+      "end": 593,
+      "sha256": "1656958e7530c1a5198cd0e01269c16a7ddcf7c3d2151e077d49cabb04c7fbdd"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_106_chair",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "chairPresent"
+      ],
+      "formula": {
+        "var": "chairPresent"
+      },
+      "review_note": "The Chairperson must preside when present.",
+      "passage_ids": [
+        "106(1)"
+      ]
+    },
+    {
+      "id": "asic_106_nominate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "chairAbsent",
+        "twoDeputiesAvailable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chairAbsent"
+          },
+          {
+            "var": "twoDeputiesAvailable"
+          }
+        ]
+      },
+      "review_note": "In the Chairperson’s absence, if two deputies are available, the Chairperson may nominate one.",
+      "passage_ids": [
+        "106(2)"
+      ]
+    },
+    {
+      "id": "asic_106_sole",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "chairAbsent",
+        "oneDeputyAvailable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chairAbsent"
+          },
+          {
+            "var": "oneDeputyAvailable"
+          }
+        ]
+      },
+      "review_note": "In the Chairperson’s absence, the sole available Deputy Chairperson is to preside.",
+      "passage_ids": [
+        "106(2)"
+      ]
+    },
+    {
+      "id": "asic_106_elect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "chairPresent",
+        "deputyPresent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "chairPresent"
+            }
+          },
+          {
+            "not": {
+              "var": "deputyPresent"
+            }
+          }
+        ]
+      },
+      "review_note": "If neither the Chairperson nor a Deputy Chairperson is present, members present must elect one of their number.",
+      "passage_ids": [
+        "106(3)"
+      ]
+    }
+  ]
+}

@@ -180229,6 +180229,336 @@
       "excerpt_sha256": "c458b07e62f3b097001c80d0043d46a332337f7374498765b68da1e819d17ef4",
       "reviewed_on": "2026-12-18",
       "locator": "Part 4 — ASIC’s business / Division 2 — Divisions of ASIC / section 99 ASIC may reconstitute Division"
+    },
+    {
+      "id": "asic_105_small_quorum",
+      "kind": "reviewed_natural_constant",
+      "review_note": "If ASIC consists of 3 or 4 members, 2 members form a quorum.",
+      "unit": "members",
+      "value": 2,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "105",
+      "provision_key": "v3:afbf5d654ba513136cdba29d157382920e623ad6333c2371b31b169cb639f4fd",
+      "extractor_version": 5,
+      "excerpt_sha256": "e40c5d6d6f02c8906ab5d997cdc6f4e7da85a7776bad8fb5d38ce1979038380c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 4 — Meetings of ASIC / section 105 Quorum"
+    },
+    {
+      "id": "asic_105_other_quorum",
+      "kind": "reviewed_natural_constant",
+      "review_note": "In any other case 3 members form a quorum.",
+      "unit": "members",
+      "value": 3,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "105",
+      "provision_key": "v3:afbf5d654ba513136cdba29d157382920e623ad6333c2371b31b169cb639f4fd",
+      "extractor_version": 5,
+      "excerpt_sha256": "e40c5d6d6f02c8906ab5d997cdc6f4e7da85a7776bad8fb5d38ce1979038380c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 4 — Meetings of ASIC / section 105 Quorum"
+    },
+    {
+      "id": "asic_106_chair",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Chairperson must preside when present.",
+      "boolean_inputs": [
+        "chairPresent"
+      ],
+      "formula": {
+        "var": "chairPresent"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "106",
+      "provision_key": "v3:276b6c514ae9adae3b08ef09a1a9fd26a988a7c451cbc83f5db5b964da7f8f81",
+      "extractor_version": 5,
+      "excerpt_sha256": "2653d31d6976d86f05d3da3abe95d42ee7814df5947fa923edc9bf5e7fe263a8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 4 — Meetings of ASIC / section 106 Who is to preside at meetings / subsection (1)"
+    },
+    {
+      "id": "asic_106_nominate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In the Chairperson’s absence, if two deputies are available, the Chairperson may nominate one.",
+      "boolean_inputs": [
+        "chairAbsent",
+        "twoDeputiesAvailable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chairAbsent"
+          },
+          {
+            "var": "twoDeputiesAvailable"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "106",
+      "provision_key": "v3:276b6c514ae9adae3b08ef09a1a9fd26a988a7c451cbc83f5db5b964da7f8f81",
+      "extractor_version": 5,
+      "excerpt_sha256": "2653d31d6976d86f05d3da3abe95d42ee7814df5947fa923edc9bf5e7fe263a8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 4 — Meetings of ASIC / section 106 Who is to preside at meetings / subsection (2)"
+    },
+    {
+      "id": "asic_106_sole",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "In the Chairperson’s absence, the sole available Deputy Chairperson is to preside.",
+      "boolean_inputs": [
+        "chairAbsent",
+        "oneDeputyAvailable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chairAbsent"
+          },
+          {
+            "var": "oneDeputyAvailable"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "106",
+      "provision_key": "v3:276b6c514ae9adae3b08ef09a1a9fd26a988a7c451cbc83f5db5b964da7f8f81",
+      "extractor_version": 5,
+      "excerpt_sha256": "2653d31d6976d86f05d3da3abe95d42ee7814df5947fa923edc9bf5e7fe263a8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 4 — Meetings of ASIC / section 106 Who is to preside at meetings / subsection (2)"
+    },
+    {
+      "id": "asic_106_elect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If neither the Chairperson nor a Deputy Chairperson is present, members present must elect one of their number.",
+      "boolean_inputs": [
+        "chairPresent",
+        "deputyPresent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "chairPresent"
+            }
+          },
+          {
+            "not": {
+              "var": "deputyPresent"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "106",
+      "provision_key": "v3:276b6c514ae9adae3b08ef09a1a9fd26a988a7c451cbc83f5db5b964da7f8f81",
+      "extractor_version": 5,
+      "excerpt_sha256": "2653d31d6976d86f05d3da3abe95d42ee7814df5947fa923edc9bf5e7fe263a8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 4 — Meetings of ASIC / section 106 Who is to preside at meetings / subsection (3)"
+    },
+    {
+      "id": "asic_107_majority",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A question is determined by a majority of votes of members present and voting.",
+      "boolean_inputs": [
+        "majorityOfVotes"
+      ],
+      "formula": {
+        "var": "majorityOfVotes"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "107",
+      "provision_key": "v3:5f35894ed464ec6da4aae4b20f70780a20125933347488452007cda4b9607337",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f800b6c3c9eede0dc3f456444c9e368ea91142f2e68f9b62d65c1f4cb2c2ecb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 4 — Meetings of ASIC / section 107 Voting at meetings / subsection (1)"
+    },
+    {
+      "id": "asic_107_deliberative",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The presiding person has a deliberative vote.",
+      "boolean_inputs": [
+        "presiding"
+      ],
+      "formula": {
+        "var": "presiding"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "107",
+      "provision_key": "v3:5f35894ed464ec6da4aae4b20f70780a20125933347488452007cda4b9607337",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f800b6c3c9eede0dc3f456444c9e368ea91142f2e68f9b62d65c1f4cb2c2ecb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 4 — Meetings of ASIC / section 107 Voting at meetings / subsection (2)"
+    },
+    {
+      "id": "asic_107_casting",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The presiding person also has a casting vote if necessary.",
+      "boolean_inputs": [
+        "presiding",
+        "necessary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "presiding"
+          },
+          {
+            "var": "necessary"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "107",
+      "provision_key": "v3:5f35894ed464ec6da4aae4b20f70780a20125933347488452007cda4b9607337",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f800b6c3c9eede0dc3f456444c9e368ea91142f2e68f9b62d65c1f4cb2c2ecb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 4 — Meetings of ASIC / section 107 Voting at meetings / subsection (2)"
+    },
+    {
+      "id": "asic_108_term",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to the Act, the instrument specifies a term of at most 5 years.",
+      "boolean_inputs": [
+        "subjectToAct",
+        "withinFiveYears",
+        "specifiedInInstrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subjectToAct"
+          },
+          {
+            "var": "withinFiveYears"
+          },
+          {
+            "var": "specifiedInInstrument"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "108",
+      "provision_key": "v3:2d8ddbbef93d835844dbc66bf795aa7664f26ffcb4a6c03ccae599c6631e6a6b",
+      "extractor_version": 5,
+      "excerpt_sha256": "39e7cfb769a288befbad52277f5fc02d08106ab0b005cfcb510af6db30b62247",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 108 Term of office as member / subsection (1)"
+    },
+    {
+      "id": "asic_108_reappoint",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A member is eligible for reappointment subject to the Act.",
+      "boolean_inputs": [
+        "subjectToAct"
+      ],
+      "formula": {
+        "var": "subjectToAct"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "108",
+      "provision_key": "v3:2d8ddbbef93d835844dbc66bf795aa7664f26ffcb4a6c03ccae599c6631e6a6b",
+      "extractor_version": 5,
+      "excerpt_sha256": "39e7cfb769a288befbad52277f5fc02d08106ab0b005cfcb510af6db30b62247",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 108 Term of office as member / subsection (1)"
+    },
+    {
+      "id": "asic_108_max_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The maximum term specified in the instrument is 5 years.",
+      "unit": "years",
+      "value": 5,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "108",
+      "provision_key": "v3:2d8ddbbef93d835844dbc66bf795aa7664f26ffcb4a6c03ccae599c6631e6a6b",
+      "extractor_version": 5,
+      "excerpt_sha256": "39e7cfb769a288befbad52277f5fc02d08106ab0b005cfcb510af6db30b62247",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 108 Term of office as member / subsection (1)"
+    },
+    {
+      "id": "asic_109_end",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The chair or deputy office ends on the first applicable event. Appointment as Chairperson applies to a Deputy Chairperson.",
+      "boolean_inputs": [
+        "memberTermEnded",
+        "ceasedMember",
+        "deputyAppointedChair"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "memberTermEnded"
+          },
+          {
+            "var": "ceasedMember"
+          },
+          {
+            "var": "deputyAppointedChair"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "109",
+      "provision_key": "v3:f74ae63e4447c6d53e15d601617902e807dffd79571833cea1bd0fd6ed276c24",
+      "extractor_version": 5,
+      "excerpt_sha256": "a8d326085a6bea0dbb4f6e2233a502cf8e9588a245b60170e9da9d0d850bd807",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 109 Term of office as Chairperson or Deputy Chairperson / subsection (1)"
+    },
+    {
+      "id": "asic_109_prior",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Prior appointment alone does not make a person ineligible for appointment under section 10.",
+      "boolean_inputs": [
+        "priorAppointment"
+      ],
+      "formula": {
+        "var": "priorAppointment"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "109",
+      "provision_key": "v3:f74ae63e4447c6d53e15d601617902e807dffd79571833cea1bd0fd6ed276c24",
+      "extractor_version": 5,
+      "excerpt_sha256": "a8d326085a6bea0dbb4f6e2233a502cf8e9588a245b60170e9da9d0d850bd807",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 109 Term of office as Chairperson or Deputy Chairperson / subsection (2)"
+    },
+    {
+      "id": "asic_110_resign",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A member, Chairperson or Deputy Chairperson may resign by signed writing delivered to the Governor-General.",
+      "boolean_inputs": [
+        "writing",
+        "signed",
+        "deliveredGovernorGeneral"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writing"
+          },
+          {
+            "var": "signed"
+          },
+          {
+            "var": "deliveredGovernorGeneral"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "110",
+      "provision_key": "v3:eb769fd3ef4ecb8b0f9d6dba3f653478aca99c0469854829085a9b0269f786cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "ce6d1baa8be3a636e46c74e37212fe440667d55f4d84bba869519e9d1c5f6074",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 110 Resignation"
     }
   ]
 }

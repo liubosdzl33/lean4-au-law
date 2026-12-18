@@ -535,3 +535,4 @@ import LeanAuLaw.Commonwealth.ASICAuthorityAndService
 import LeanAuLaw.Commonwealth.ASICExpensesAndEffect
 import LeanAuLaw.Commonwealth.ASICGovernance
 import LeanAuLaw.Commonwealth.ASICDelegation
+import LeanAuLaw.Commonwealth.ASICMeetingsAndOffice

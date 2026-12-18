@@ -1,0 +1,77 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "108",
+  "provision_key": "v3:2d8ddbbef93d835844dbc66bf795aa7664f26ffcb4a6c03ccae599c6631e6a6b",
+  "provision_sha256": "39e7cfb769a288befbad52277f5fc02d08106ab0b005cfcb510af6db30b62247",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "108": {
+      "start": 0,
+      "end": 218,
+      "sha256": "39e7cfb769a288befbad52277f5fc02d08106ab0b005cfcb510af6db30b62247"
+    },
+    "108(1)": {
+      "start": 29,
+      "end": 218,
+      "sha256": "7e9518365d093a18e10e3bcfd42b217b139eaa3fd12ae538077d5ee341c8f765"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_108_term",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "subjectToAct",
+        "withinFiveYears",
+        "specifiedInInstrument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subjectToAct"
+          },
+          {
+            "var": "withinFiveYears"
+          },
+          {
+            "var": "specifiedInInstrument"
+          }
+        ]
+      },
+      "review_note": "Subject to the Act, the instrument specifies a term of at most 5 years.",
+      "passage_ids": [
+        "108(1)"
+      ]
+    },
+    {
+      "id": "asic_108_reappoint",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "subjectToAct"
+      ],
+      "formula": {
+        "var": "subjectToAct"
+      },
+      "review_note": "A member is eligible for reappointment subject to the Act.",
+      "passage_ids": [
+        "108(1)"
+      ]
+    },
+    {
+      "id": "asic_108_max_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 5,
+      "unit": "years",
+      "review_note": "The maximum term specified in the instrument is 5 years.",
+      "passage_ids": [
+        "108(1)"
+      ]
+    }
+  ]
+}

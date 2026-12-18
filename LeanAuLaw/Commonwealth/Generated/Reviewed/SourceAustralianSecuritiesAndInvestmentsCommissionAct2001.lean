@@ -14482,6 +14482,243 @@ theorem asic_99_change_depends_on_directionInForce :
 theorem asic_99_change_rejecting_assignment :
     asic_99_change false = false := rfl
 
+/- Reviewed on 2026-12-18. If ASIC consists of 3 or 4 members, 2 members form a quorum.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 4 — Meetings of ASIC / section 105 Quorum.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e40c5d6d6f02c8906ab5d997cdc6f4e7da85a7776bad8fb5d38ce1979038380c. -/
+/-- The source amount is expressed in members. -/
+def asic_105_small_quorum : Nat := 2
+theorem asic_105_small_quorum_equals_2 : asic_105_small_quorum = 2 := rfl
+
+/- Reviewed on 2026-12-18. In any other case 3 members form a quorum.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 4 — Meetings of ASIC / section 105 Quorum.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e40c5d6d6f02c8906ab5d997cdc6f4e7da85a7776bad8fb5d38ce1979038380c. -/
+/-- The source amount is expressed in members. -/
+def asic_105_other_quorum : Nat := 3
+theorem asic_105_other_quorum_equals_3 : asic_105_other_quorum = 3 := rfl
+
+/- Reviewed on 2026-12-18. The Chairperson must preside when present.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 4 — Meetings of ASIC / section 106 Who is to preside at meetings / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2653d31d6976d86f05d3da3abe95d42ee7814df5947fa923edc9bf5e7fe263a8. -/
+def asic_106_chair (chairPresent : Bool) : Bool :=
+  chairPresent
+theorem asic_106_chair_satisfying_assignment :
+    asic_106_chair true = true := rfl
+theorem asic_106_chair_depends_on_chairPresent :
+    (asic_106_chair false = false) ∧
+      asic_106_chair true = true := by constructor <;> rfl
+theorem asic_106_chair_rejecting_assignment :
+    asic_106_chair false = false := rfl
+
+/- Reviewed on 2026-12-18. In the Chairperson’s absence, if two deputies are available, the Chairperson may nominate one.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 4 — Meetings of ASIC / section 106 Who is to preside at meetings / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2653d31d6976d86f05d3da3abe95d42ee7814df5947fa923edc9bf5e7fe263a8. -/
+def asic_106_nominate (chairAbsent twoDeputiesAvailable : Bool) : Bool :=
+  (chairAbsent && twoDeputiesAvailable)
+theorem asic_106_nominate_satisfying_assignment :
+    asic_106_nominate true true = true := rfl
+theorem asic_106_nominate_depends_on_chairAbsent :
+    (asic_106_nominate false true = false) ∧
+      asic_106_nominate true true = true := by constructor <;> rfl
+theorem asic_106_nominate_depends_on_twoDeputiesAvailable :
+    (asic_106_nominate true false = false) ∧
+      asic_106_nominate true true = true := by constructor <;> rfl
+theorem asic_106_nominate_rejecting_assignment :
+    asic_106_nominate false false = false := rfl
+
+/- Reviewed on 2026-12-18. In the Chairperson’s absence, the sole available Deputy Chairperson is to preside.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 4 — Meetings of ASIC / section 106 Who is to preside at meetings / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2653d31d6976d86f05d3da3abe95d42ee7814df5947fa923edc9bf5e7fe263a8. -/
+def asic_106_sole (chairAbsent oneDeputyAvailable : Bool) : Bool :=
+  (chairAbsent && oneDeputyAvailable)
+theorem asic_106_sole_satisfying_assignment :
+    asic_106_sole true true = true := rfl
+theorem asic_106_sole_depends_on_chairAbsent :
+    (asic_106_sole false true = false) ∧
+      asic_106_sole true true = true := by constructor <;> rfl
+theorem asic_106_sole_depends_on_oneDeputyAvailable :
+    (asic_106_sole true false = false) ∧
+      asic_106_sole true true = true := by constructor <;> rfl
+theorem asic_106_sole_rejecting_assignment :
+    asic_106_sole false false = false := rfl
+
+/- Reviewed on 2026-12-18. If neither the Chairperson nor a Deputy Chairperson is present, members present must elect one of their number.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 4 — Meetings of ASIC / section 106 Who is to preside at meetings / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2653d31d6976d86f05d3da3abe95d42ee7814df5947fa923edc9bf5e7fe263a8. -/
+def asic_106_elect (chairPresent deputyPresent : Bool) : Bool :=
+  ((!chairPresent) && (!deputyPresent))
+theorem asic_106_elect_satisfying_assignment :
+    asic_106_elect false false = true := rfl
+theorem asic_106_elect_depends_on_chairPresent :
+    (asic_106_elect false false = true) ∧
+      asic_106_elect true false = false := by constructor <;> rfl
+theorem asic_106_elect_depends_on_deputyPresent :
+    (asic_106_elect false false = true) ∧
+      asic_106_elect false true = false := by constructor <;> rfl
+theorem asic_106_elect_rejecting_assignment :
+    asic_106_elect false true = false := rfl
+
+/- Reviewed on 2026-12-18. A question is determined by a majority of votes of members present and voting.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 4 — Meetings of ASIC / section 107 Voting at meetings / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4f800b6c3c9eede0dc3f456444c9e368ea91142f2e68f9b62d65c1f4cb2c2ecb. -/
+def asic_107_majority (majorityOfVotes : Bool) : Bool :=
+  majorityOfVotes
+theorem asic_107_majority_satisfying_assignment :
+    asic_107_majority true = true := rfl
+theorem asic_107_majority_depends_on_majorityOfVotes :
+    (asic_107_majority false = false) ∧
+      asic_107_majority true = true := by constructor <;> rfl
+theorem asic_107_majority_rejecting_assignment :
+    asic_107_majority false = false := rfl
+
+/- Reviewed on 2026-12-18. The presiding person has a deliberative vote.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 4 — Meetings of ASIC / section 107 Voting at meetings / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4f800b6c3c9eede0dc3f456444c9e368ea91142f2e68f9b62d65c1f4cb2c2ecb. -/
+def asic_107_deliberative (presiding : Bool) : Bool :=
+  presiding
+theorem asic_107_deliberative_satisfying_assignment :
+    asic_107_deliberative true = true := rfl
+theorem asic_107_deliberative_depends_on_presiding :
+    (asic_107_deliberative false = false) ∧
+      asic_107_deliberative true = true := by constructor <;> rfl
+theorem asic_107_deliberative_rejecting_assignment :
+    asic_107_deliberative false = false := rfl
+
+/- Reviewed on 2026-12-18. The presiding person also has a casting vote if necessary.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 4 — Meetings of ASIC / section 107 Voting at meetings / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4f800b6c3c9eede0dc3f456444c9e368ea91142f2e68f9b62d65c1f4cb2c2ecb. -/
+def asic_107_casting (presiding necessary : Bool) : Bool :=
+  (presiding && necessary)
+theorem asic_107_casting_satisfying_assignment :
+    asic_107_casting true true = true := rfl
+theorem asic_107_casting_depends_on_presiding :
+    (asic_107_casting false true = false) ∧
+      asic_107_casting true true = true := by constructor <;> rfl
+theorem asic_107_casting_depends_on_necessary :
+    (asic_107_casting true false = false) ∧
+      asic_107_casting true true = true := by constructor <;> rfl
+theorem asic_107_casting_rejecting_assignment :
+    asic_107_casting false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subject to the Act, the instrument specifies a term of at most 5 years.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 108 Term of office as member / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 39e7cfb769a288befbad52277f5fc02d08106ab0b005cfcb510af6db30b62247. -/
+def asic_108_term (subjectToAct withinFiveYears specifiedInInstrument : Bool) : Bool :=
+  (subjectToAct && withinFiveYears && specifiedInInstrument)
+theorem asic_108_term_satisfying_assignment :
+    asic_108_term true true true = true := rfl
+theorem asic_108_term_depends_on_subjectToAct :
+    (asic_108_term false true true = false) ∧
+      asic_108_term true true true = true := by constructor <;> rfl
+theorem asic_108_term_depends_on_withinFiveYears :
+    (asic_108_term true false true = false) ∧
+      asic_108_term true true true = true := by constructor <;> rfl
+theorem asic_108_term_depends_on_specifiedInInstrument :
+    (asic_108_term true true false = false) ∧
+      asic_108_term true true true = true := by constructor <;> rfl
+theorem asic_108_term_rejecting_assignment :
+    asic_108_term false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A member is eligible for reappointment subject to the Act.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 108 Term of office as member / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 39e7cfb769a288befbad52277f5fc02d08106ab0b005cfcb510af6db30b62247. -/
+def asic_108_reappoint (subjectToAct : Bool) : Bool :=
+  subjectToAct
+theorem asic_108_reappoint_satisfying_assignment :
+    asic_108_reappoint true = true := rfl
+theorem asic_108_reappoint_depends_on_subjectToAct :
+    (asic_108_reappoint false = false) ∧
+      asic_108_reappoint true = true := by constructor <;> rfl
+theorem asic_108_reappoint_rejecting_assignment :
+    asic_108_reappoint false = false := rfl
+
+/- Reviewed on 2026-12-18. The maximum term specified in the instrument is 5 years.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 108 Term of office as member / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 39e7cfb769a288befbad52277f5fc02d08106ab0b005cfcb510af6db30b62247. -/
+/-- The source amount is expressed in years. -/
+def asic_108_max_years : Nat := 5
+theorem asic_108_max_years_equals_5 : asic_108_max_years = 5 := rfl
+
+/- Reviewed on 2026-12-18. The chair or deputy office ends on the first applicable event. Appointment as Chairperson applies to a Deputy Chairperson.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 109 Term of office as Chairperson or Deputy Chairperson / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a8d326085a6bea0dbb4f6e2233a502cf8e9588a245b60170e9da9d0d850bd807. -/
+def asic_109_end (memberTermEnded ceasedMember deputyAppointedChair : Bool) : Bool :=
+  (memberTermEnded || ceasedMember || deputyAppointedChair)
+theorem asic_109_end_satisfying_assignment :
+    asic_109_end false false true = true := rfl
+theorem asic_109_end_depends_on_memberTermEnded :
+    (asic_109_end false false false = false) ∧
+      asic_109_end true false false = true := by constructor <;> rfl
+theorem asic_109_end_depends_on_ceasedMember :
+    (asic_109_end false false false = false) ∧
+      asic_109_end false true false = true := by constructor <;> rfl
+theorem asic_109_end_depends_on_deputyAppointedChair :
+    (asic_109_end false false false = false) ∧
+      asic_109_end false false true = true := by constructor <;> rfl
+theorem asic_109_end_rejecting_assignment :
+    asic_109_end false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Prior appointment alone does not make a person ineligible for appointment under section 10.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 109 Term of office as Chairperson or Deputy Chairperson / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a8d326085a6bea0dbb4f6e2233a502cf8e9588a245b60170e9da9d0d850bd807. -/
+def asic_109_prior (priorAppointment : Bool) : Bool :=
+  priorAppointment
+theorem asic_109_prior_satisfying_assignment :
+    asic_109_prior true = true := rfl
+theorem asic_109_prior_depends_on_priorAppointment :
+    (asic_109_prior false = false) ∧
+      asic_109_prior true = true := by constructor <;> rfl
+theorem asic_109_prior_rejecting_assignment :
+    asic_109_prior false = false := rfl
+
+/- Reviewed on 2026-12-18. A member, Chairperson or Deputy Chairperson may resign by signed writing delivered to the Governor-General.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 110 Resignation.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ce6d1baa8be3a636e46c74e37212fe440667d55f4d84bba869519e9d1c5f6074. -/
+def asic_110_resign (writing signed deliveredGovernorGeneral : Bool) : Bool :=
+  (writing && signed && deliveredGovernorGeneral)
+theorem asic_110_resign_satisfying_assignment :
+    asic_110_resign true true true = true := rfl
+theorem asic_110_resign_depends_on_writing :
+    (asic_110_resign false true true = false) ∧
+      asic_110_resign true true true = true := by constructor <;> rfl
+theorem asic_110_resign_depends_on_signed :
+    (asic_110_resign true false true = false) ∧
+      asic_110_resign true true true = true := by constructor <;> rfl
+theorem asic_110_resign_depends_on_deliveredGovernorGeneral :
+    (asic_110_resign true true false = false) ∧
+      asic_110_resign true true true = true := by constructor <;> rfl
+theorem asic_110_resign_rejecting_assignment :
+    asic_110_resign false false false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -22665,5 +22902,149 @@ theorem asic_99_change_input_assignments_are_distinct : (booleanAssignments 1).N
 theorem asic_99_change_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem asic_99_change_truth_table_true_count : booleanTrueCount asic_99_change_truth_table = 1 := by decide
 theorem asic_99_change_truth_table_false_count : booleanFalseCount asic_99_change_truth_table = 1 := by decide
+
+def asic_106_chair_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [chairPresent] =>
+        asic_106_chair chairPresent
+    | _ => false)
+theorem asic_106_chair_truth_table_row_count : asic_106_chair_truth_table.length = 2 := by simp [asic_106_chair_truth_table, booleanAssignments_length]
+theorem asic_106_chair_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_106_chair_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_106_chair_truth_table_true_count : booleanTrueCount asic_106_chair_truth_table = 1 := by decide
+theorem asic_106_chair_truth_table_false_count : booleanFalseCount asic_106_chair_truth_table = 1 := by decide
+
+def asic_106_nominate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [chairAbsent, twoDeputiesAvailable] =>
+        asic_106_nominate chairAbsent twoDeputiesAvailable
+    | _ => false)
+theorem asic_106_nominate_truth_table_row_count : asic_106_nominate_truth_table.length = 4 := by simp [asic_106_nominate_truth_table, booleanAssignments_length]
+theorem asic_106_nominate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_106_nominate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_106_nominate_truth_table_true_count : booleanTrueCount asic_106_nominate_truth_table = 1 := by decide
+theorem asic_106_nominate_truth_table_false_count : booleanFalseCount asic_106_nominate_truth_table = 3 := by decide
+
+def asic_106_sole_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [chairAbsent, oneDeputyAvailable] =>
+        asic_106_sole chairAbsent oneDeputyAvailable
+    | _ => false)
+theorem asic_106_sole_truth_table_row_count : asic_106_sole_truth_table.length = 4 := by simp [asic_106_sole_truth_table, booleanAssignments_length]
+theorem asic_106_sole_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_106_sole_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_106_sole_truth_table_true_count : booleanTrueCount asic_106_sole_truth_table = 1 := by decide
+theorem asic_106_sole_truth_table_false_count : booleanFalseCount asic_106_sole_truth_table = 3 := by decide
+
+def asic_106_elect_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [chairPresent, deputyPresent] =>
+        asic_106_elect chairPresent deputyPresent
+    | _ => false)
+theorem asic_106_elect_truth_table_row_count : asic_106_elect_truth_table.length = 4 := by simp [asic_106_elect_truth_table, booleanAssignments_length]
+theorem asic_106_elect_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_106_elect_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_106_elect_truth_table_true_count : booleanTrueCount asic_106_elect_truth_table = 1 := by decide
+theorem asic_106_elect_truth_table_false_count : booleanFalseCount asic_106_elect_truth_table = 3 := by decide
+
+def asic_107_majority_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [majorityOfVotes] =>
+        asic_107_majority majorityOfVotes
+    | _ => false)
+theorem asic_107_majority_truth_table_row_count : asic_107_majority_truth_table.length = 2 := by simp [asic_107_majority_truth_table, booleanAssignments_length]
+theorem asic_107_majority_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_107_majority_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_107_majority_truth_table_true_count : booleanTrueCount asic_107_majority_truth_table = 1 := by decide
+theorem asic_107_majority_truth_table_false_count : booleanFalseCount asic_107_majority_truth_table = 1 := by decide
+
+def asic_107_deliberative_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [presiding] =>
+        asic_107_deliberative presiding
+    | _ => false)
+theorem asic_107_deliberative_truth_table_row_count : asic_107_deliberative_truth_table.length = 2 := by simp [asic_107_deliberative_truth_table, booleanAssignments_length]
+theorem asic_107_deliberative_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_107_deliberative_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_107_deliberative_truth_table_true_count : booleanTrueCount asic_107_deliberative_truth_table = 1 := by decide
+theorem asic_107_deliberative_truth_table_false_count : booleanFalseCount asic_107_deliberative_truth_table = 1 := by decide
+
+def asic_107_casting_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [presiding, necessary] =>
+        asic_107_casting presiding necessary
+    | _ => false)
+theorem asic_107_casting_truth_table_row_count : asic_107_casting_truth_table.length = 4 := by simp [asic_107_casting_truth_table, booleanAssignments_length]
+theorem asic_107_casting_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_107_casting_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_107_casting_truth_table_true_count : booleanTrueCount asic_107_casting_truth_table = 1 := by decide
+theorem asic_107_casting_truth_table_false_count : booleanFalseCount asic_107_casting_truth_table = 3 := by decide
+
+def asic_108_term_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [subjectToAct, withinFiveYears, specifiedInInstrument] =>
+        asic_108_term subjectToAct withinFiveYears specifiedInInstrument
+    | _ => false)
+theorem asic_108_term_truth_table_row_count : asic_108_term_truth_table.length = 8 := by simp [asic_108_term_truth_table, booleanAssignments_length]
+theorem asic_108_term_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_108_term_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_108_term_truth_table_true_count : booleanTrueCount asic_108_term_truth_table = 1 := by decide
+theorem asic_108_term_truth_table_false_count : booleanFalseCount asic_108_term_truth_table = 7 := by decide
+
+def asic_108_reappoint_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [subjectToAct] =>
+        asic_108_reappoint subjectToAct
+    | _ => false)
+theorem asic_108_reappoint_truth_table_row_count : asic_108_reappoint_truth_table.length = 2 := by simp [asic_108_reappoint_truth_table, booleanAssignments_length]
+theorem asic_108_reappoint_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_108_reappoint_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_108_reappoint_truth_table_true_count : booleanTrueCount asic_108_reappoint_truth_table = 1 := by decide
+theorem asic_108_reappoint_truth_table_false_count : booleanFalseCount asic_108_reappoint_truth_table = 1 := by decide
+
+def asic_109_end_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [memberTermEnded, ceasedMember, deputyAppointedChair] =>
+        asic_109_end memberTermEnded ceasedMember deputyAppointedChair
+    | _ => false)
+theorem asic_109_end_truth_table_row_count : asic_109_end_truth_table.length = 8 := by simp [asic_109_end_truth_table, booleanAssignments_length]
+theorem asic_109_end_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_109_end_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_109_end_truth_table_true_count : booleanTrueCount asic_109_end_truth_table = 7 := by decide
+theorem asic_109_end_truth_table_false_count : booleanFalseCount asic_109_end_truth_table = 1 := by decide
+
+def asic_109_prior_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [priorAppointment] =>
+        asic_109_prior priorAppointment
+    | _ => false)
+theorem asic_109_prior_truth_table_row_count : asic_109_prior_truth_table.length = 2 := by simp [asic_109_prior_truth_table, booleanAssignments_length]
+theorem asic_109_prior_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_109_prior_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_109_prior_truth_table_true_count : booleanTrueCount asic_109_prior_truth_table = 1 := by decide
+theorem asic_109_prior_truth_table_false_count : booleanFalseCount asic_109_prior_truth_table = 1 := by decide
+
+def asic_110_resign_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [writing, signed, deliveredGovernorGeneral] =>
+        asic_110_resign writing signed deliveredGovernorGeneral
+    | _ => false)
+theorem asic_110_resign_truth_table_row_count : asic_110_resign_truth_table.length = 8 := by simp [asic_110_resign_truth_table, booleanAssignments_length]
+theorem asic_110_resign_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_110_resign_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_110_resign_truth_table_true_count : booleanTrueCount asic_110_resign_truth_table = 1 := by decide
+theorem asic_110_resign_truth_table_false_count : booleanFalseCount asic_110_resign_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

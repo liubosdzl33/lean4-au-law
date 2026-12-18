@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "64cb4df4700e979a2933cc9de2d0070335790599eb5f32431ebcb8892be31a35",
+  "scenarios_sha256": "399bcfc85df9928b4ab206bd03c7a09727d7a4881c216720149b25244f8a1254",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -22051,6 +22051,158 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "103",
           "sha256": "d58b5b0b82ae0e2ee6e11cb5863f2a008d6ef851b4778ff83504d0acd8587f4f"
+        }
+      ]
+    },
+    {
+      "id": "asic-preside-chair",
+      "interpretation": "The Chairperson presides when present.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_106_chair",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "106",
+          "sha256": "7d35e1751d15daf2732fd6f4503c52eb5542d165d9d2feaeaaf468ef8e4376f9"
+        }
+      ]
+    },
+    {
+      "id": "asic-preside-nomination",
+      "interpretation": "Nomination requires two available deputies.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_106_nominate",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "106",
+          "sha256": "1dd588cc15a23b0ca264e0c1cbbd888da0a45c92b385eb294df01ef6232196ba"
+        }
+      ]
+    },
+    {
+      "id": "asic-preside-sole",
+      "interpretation": "The sole available deputy presides when the Chairperson is absent.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_106_sole",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "106",
+          "sha256": "188faa4ade4977c379180e9ca5fe34dc2db6cb46aa5703833860e62baae0c49c"
+        }
+      ]
+    },
+    {
+      "id": "asic-preside-election",
+      "interpretation": "Election is required when neither the Chairperson nor a deputy is present.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_106_elect",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "106",
+          "sha256": "35e01e9a9fa84ddbb9d52395c4e2e0b717540c894b6b3697520ec6ccd191d530"
+        }
+      ]
+    },
+    {
+      "id": "asic-casting-necessary",
+      "interpretation": "A casting vote is available if necessary.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_107_casting",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "107",
+          "sha256": "2c5643c5212c8a1923b1bc68749911271dfda60e2a3ef0694d4a3dfb971c26eb"
+        }
+      ]
+    },
+    {
+      "id": "asic-office-term-limit",
+      "interpretation": "A specified member term is capped at five years.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_108_term",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "108",
+          "sha256": "9212dea5d1fde20c3f0c45392ea29b599065ba083180e01656da21d01f25d591"
+        }
+      ]
+    },
+    {
+      "id": "asic-chair-office-end",
+      "interpretation": "An applicable office-ending event is required.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 7,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_109_end",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "109",
+          "sha256": "267c46d2c3291faa382fd937a8daeb4bc39bc436cf411e238f097e0c1379bac4"
+        }
+      ]
+    },
+    {
+      "id": "asic-resignation-form",
+      "interpretation": "The signed writing must be delivered to the Governor-General.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_110_resign",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "110",
+          "sha256": "ff15a2ca01ea267858bf54ab9966df03be79f7b3eaa9065658b595a4ebee1251"
         }
       ]
     }

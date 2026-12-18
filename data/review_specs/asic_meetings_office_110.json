@@ -1,0 +1,46 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "110",
+  "provision_key": "v3:eb769fd3ef4ecb8b0f9d6dba3f653478aca99c0469854829085a9b0269f786cf",
+  "provision_sha256": "ce6d1baa8be3a636e46c74e37212fe440667d55f4d84bba869519e9d1c5f6074",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "110": {
+      "start": 0,
+      "end": 151,
+      "sha256": "ce6d1baa8be3a636e46c74e37212fe440667d55f4d84bba869519e9d1c5f6074"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_110_resign",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "writing",
+        "signed",
+        "deliveredGovernorGeneral"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writing"
+          },
+          {
+            "var": "signed"
+          },
+          {
+            "var": "deliveredGovernorGeneral"
+          }
+        ]
+      },
+      "review_note": "A member, Chairperson or Deputy Chairperson may resign by signed writing delivered to the Governor-General.",
+      "passage_ids": [
+        "110"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "107",
+  "provision_key": "v3:5f35894ed464ec6da4aae4b20f70780a20125933347488452007cda4b9607337",
+  "provision_sha256": "4f800b6c3c9eede0dc3f456444c9e368ea91142f2e68f9b62d65c1f4cb2c2ecb",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "107": {
+      "start": 0,
+      "end": 251,
+      "sha256": "4f800b6c3c9eede0dc3f456444c9e368ea91142f2e68f9b62d65c1f4cb2c2ecb"
+    },
+    "107(1)": {
+      "start": 23,
+      "end": 140,
+      "sha256": "f3a46245ee21ef383ca0fec7b412ae4deebef37e6c1d20835642534aefa28b64"
+    },
+    "107(2)": {
+      "start": 141,
+      "end": 251,
+      "sha256": "5b16aaeb8f669bbcff8ca385c391e8b0dcd29c9eaf43fdb42145e5fa9d21cb0e"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_107_majority",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "majorityOfVotes"
+      ],
+      "formula": {
+        "var": "majorityOfVotes"
+      },
+      "review_note": "A question is determined by a majority of votes of members present and voting.",
+      "passage_ids": [
+        "107(1)"
+      ]
+    },
+    {
+      "id": "asic_107_deliberative",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "presiding"
+      ],
+      "formula": {
+        "var": "presiding"
+      },
+      "review_note": "The presiding person has a deliberative vote.",
+      "passage_ids": [
+        "107(2)"
+      ]
+    },
+    {
+      "id": "asic_107_casting",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "presiding",
+        "necessary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "presiding"
+          },
+          {
+            "var": "necessary"
+          }
+        ]
+      },
+      "review_note": "The presiding person also has a casting vote if necessary.",
+      "passage_ids": [
+        "107(2)"
+      ]
+    }
+  ]
+}

@@ -5170,3 +5170,10 @@ The [procedure model](../docs/ASIC_HEARING_PROCEDURE.md) adds sections 57–60,
 including 59A. The [interaction checks](rule_conflict_checks.json) screen
 submission timing, attendance, natural justice, CCIV representation, virtual
 hearings and the relevance of material. These checks cover configured interactions.
+
+## ASIC court references and protections
+
+The [protections model](../docs/ASIC_HEARING_PROTECTIONS.md) adds sections
+61–65. The [interaction checks](rule_conflict_checks.json) screen pending
+references, intent or recklessness, reasonable excuse, materiality and the
+false-information defence. These checks cover configured interactions only.

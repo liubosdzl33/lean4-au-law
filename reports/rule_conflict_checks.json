@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "dff77ee8f60acbb416beef1a820b97110de70cae3402bef2eb82119d9c287915",
+  "scenarios_sha256": "d21ddea91840edf00d7b41ee3b1b4d2bf1829f48a0116112de5cc49872be3007",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -20678,6 +20678,145 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "60",
           "sha256": "9bc779a75c187d11e5e5eb4cee56a7513f88014e2cf77f12942432e0323e4a14"
+        }
+      ]
+    },
+    {
+      "id": "asic-61-pending",
+      "interpretation": "The pending-reference bar concerns a relevant decision on the related matter.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_61_pending",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "61",
+          "sha256": "eb665fee6986aac3edf19df18fc7ac51945d5401912e2f254043e85ab7caff50"
+        }
+      ]
+    },
+    {
+      "id": "asic-63-intent",
+      "interpretation": "Subsection 63(1) requires intentional or reckless non-compliance.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_63_primary",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "63",
+          "sha256": "f7854437ea5ab12dbdc653f5ec7a715f9b9e65803ca3a024d60c1c0ea9724146"
+        }
+      ]
+    },
+    {
+      "id": "asic-63-excuse",
+      "interpretation": "A reasonable excuse excludes the specified subsections to that extent.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_63_excuse",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "63",
+          "sha256": "40176ad5f3d5df9ada1d754d8bac0e26a4c4ac0d5541aa8df7fe9ba2cba3167d"
+        }
+      ]
+    },
+    {
+      "id": "asic-63-explanation",
+      "interpretation": "The paragraph 1(d) exception applies to the specified explanation.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_63_explained",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "63",
+          "sha256": "1ff2031c292ca752f8fb3fe39d361f221ad2c812b8cacd18daacdb300053d10e"
+        }
+      ]
+    },
+    {
+      "id": "asic-64-material",
+      "interpretation": "The information or statement must be materially false or misleading.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_64_information",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "64",
+          "sha256": "549c426fb7085062ebc9e6fd8a0f6a625f67e0f2a90a50def756fa3b413ce943"
+        }
+      ]
+    },
+    {
+      "id": "asic-64-defence",
+      "interpretation": "The statutory defence requires proof of the specified belief.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_64_defence",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "64",
+          "sha256": "4df1c23eb6afc8b7cfdfa00d6da8929eb9232b5d10f297a392401ac429c6025a"
+        }
+      ]
+    },
+    {
+      "id": "asic-65-excuse",
+      "interpretation": "Reasonable excuse excludes subsection 65(1) to the relevant extent.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_65_excuse",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "65",
+          "sha256": "eab368034fce9abeab46aa9b91b2a678c04183c45de2c3e7b210d9a7a770ae2a"
+        },
+        {
+          "id": "asic_65_obstruction",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "65",
+          "sha256": "bf6d0de03237ab25c277439e2ac5b9d57a1e7406301bca978cf7bad87b6ae59e"
         }
       ]
     }

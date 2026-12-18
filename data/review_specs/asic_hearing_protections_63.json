@@ -1,0 +1,307 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "63",
+  "provision_key": "v3:0d9892878917760eb360a5bbd15733f6a5a773979b9ecda74c2284536e0ef8aa",
+  "provision_sha256": "98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "63": {
+      "start": 0,
+      "end": 1867,
+      "sha256": "98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196"
+    },
+    "63(1)": {
+      "start": 59,
+      "end": 337,
+      "sha256": "4f42468a419a2a31156f8390e5d0421e8e3aa6772ed2d05d5a058c6b80d5f34e"
+    },
+    "63(2)": {
+      "start": 338,
+      "end": 458,
+      "sha256": "df744a3aee9eabb45ffc00e7afd0e4102045ae02e26c2b10179d1d1ee034896d"
+    },
+    "63(3)": {
+      "start": 459,
+      "end": 645,
+      "sha256": "cfc4e5a854d91a3b1f37013b8ed8a4e4c05a180898d424ebd31d06906a607dee"
+    },
+    "63(4)": {
+      "start": 646,
+      "end": 754,
+      "sha256": "72f77bdb6eed5b5c0a3e331cfc479654875e5ed7550be37c9c0eb0dd87e09734"
+    },
+    "63(5)": {
+      "start": 755,
+      "end": 998,
+      "sha256": "739b936ef78310f8abe54afed9331e0c24fd14843a0347546e3cf3c6168e6782"
+    },
+    "63(6)": {
+      "start": 999,
+      "end": 1273,
+      "sha256": "0f5c00ab723a5f08e22232643018407ef3d479c33fade03e835b3bbbe0318046"
+    },
+    "63(7)": {
+      "start": 1274,
+      "end": 1545,
+      "sha256": "86e0065fc3040efe0b0acbc19da3de21b2ad253cad6d9fbc8f2ece8eb98b5d1b"
+    },
+    "63(8)": {
+      "start": 1546,
+      "end": 1867,
+      "sha256": "28c6821817a84ae6fd4f341f95277ca49f150bdaf938f4f6397a1d0c3a8e492b"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_63_primary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "listedRequirement",
+        "failed",
+        "intentional",
+        "reckless"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedRequirement"
+          },
+          {
+            "var": "failed"
+          },
+          {
+            "or": [
+              {
+                "var": "intentional"
+              },
+              {
+                "var": "reckless"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection 1 requires intentional or reckless failure concerning a listed requirement.",
+      "passage_ids": [
+        "63(1)"
+      ]
+    },
+    {
+      "id": "asic_63_two",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "listedRequirement",
+        "failed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedRequirement"
+          },
+          {
+            "var": "failed"
+          }
+        ]
+      },
+      "review_note": "Subsection 2 covers requirements under sections 41–44.",
+      "passage_ids": [
+        "63(2)"
+      ]
+    },
+    {
+      "id": "asic_63_three",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "listedRequirement",
+        "failed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedRequirement"
+          },
+          {
+            "var": "failed"
+          }
+        ]
+      },
+      "review_note": "Subsection 3 covers the specified requirements.",
+      "passage_ids": [
+        "63(3)"
+      ]
+    },
+    {
+      "id": "asic_63_four",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "listedRequirement",
+        "failed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedRequirement"
+          },
+          {
+            "var": "failed"
+          }
+        ]
+      },
+      "review_note": "Subsection 4 requires compliance with 23(2) or 48(2).",
+      "passage_ids": [
+        "63(4)"
+      ]
+    },
+    {
+      "id": "asic_63_excuse",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "subsectionListed",
+        "reasonableExcuse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsectionListed"
+          },
+          {
+            "not": {
+              "var": "reasonableExcuse"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsections 1, 1A, 2 and 3 do not apply to the extent of reasonable excuse.",
+      "passage_ids": [
+        "63(5)"
+      ]
+    },
+    {
+      "id": "asic_63_explained",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "paragraph1d",
+        "explainedBestKnowledgeBelief"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "paragraph1d"
+          },
+          {
+            "not": {
+              "var": "explainedBestKnowledgeBelief"
+            }
+          }
+        ]
+      },
+      "review_note": "Paragraph 1(d) does not apply to the extent of the specified explanation.",
+      "passage_ids": [
+        "63(6)"
+      ]
+    },
+    {
+      "id": "asic_63_stated",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "paragraph1e",
+        "statedBestKnowledgeBelief"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "paragraph1e"
+          },
+          {
+            "not": {
+              "var": "statedBestKnowledgeBelief"
+            }
+          }
+        ]
+      },
+      "review_note": "Paragraph 1(e) does not apply to the extent of the specified statement.",
+      "passage_ids": [
+        "63(7)"
+      ]
+    },
+    {
+      "id": "asic_63_performed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "paragraph1f",
+        "performedToExtentCapable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "paragraph1f"
+          },
+          {
+            "not": {
+              "var": "performedToExtentCapable"
+            }
+          }
+        ]
+      },
+      "review_note": "Paragraph 1(f) does not apply to the extent of performance of section 39(a) and (b).",
+      "passage_ids": [
+        "63(8)"
+      ]
+    },
+    {
+      "id": "asic_63_primary_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 2,
+      "unit": "years",
+      "review_note": "Statutory penalty stated for section 63(1).",
+      "passage_ids": [
+        "63(1)"
+      ]
+    },
+    {
+      "id": "asic_63_two_units",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 120,
+      "unit": "penalty_units",
+      "review_note": "Statutory penalty stated for section 63(2).",
+      "passage_ids": [
+        "63(2)"
+      ]
+    },
+    {
+      "id": "asic_63_three_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3",
+      "value": 3,
+      "unit": "months",
+      "review_note": "Statutory penalty stated for section 63(3).",
+      "passage_ids": [
+        "63(3)"
+      ]
+    },
+    {
+      "id": "asic_63_four_units",
+      "kind": "reviewed_natural_constant",
+      "subsection": "4",
+      "value": 20,
+      "unit": "penalty_units",
+      "review_note": "Statutory penalty stated for section 63(4).",
+      "passage_ids": [
+        "63(4)"
+      ]
+    }
+  ]
+}

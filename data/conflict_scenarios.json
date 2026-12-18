@@ -34601,6 +34601,247 @@
       },
       "expect": "disjoint",
       "interpretation": "The decision must relate to the evidence or submission."
+    },
+    {
+      "id": "asic-61-pending",
+      "variables": [
+        "referred",
+        "related",
+        "pending",
+        "relevant"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_61_pending",
+          "inputs": {
+            "referred": {
+              "var": "referred"
+            },
+            "relatedMatter": {
+              "var": "related"
+            },
+            "pending": {
+              "var": "pending"
+            },
+            "relevantDecision": {
+              "var": "relevant"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "relevant"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The pending-reference bar concerns a relevant decision on the related matter."
+    },
+    {
+      "id": "asic-63-intent",
+      "variables": [
+        "listed",
+        "failed",
+        "intentional",
+        "reckless"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_63_primary",
+          "inputs": {
+            "listedRequirement": {
+              "var": "listed"
+            },
+            "failed": {
+              "var": "failed"
+            },
+            "intentional": {
+              "var": "intentional"
+            },
+            "reckless": {
+              "var": "reckless"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "intentional"
+            }
+          },
+          {
+            "not": {
+              "var": "reckless"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Subsection 63(1) requires intentional or reckless non-compliance."
+    },
+    {
+      "id": "asic-63-excuse",
+      "variables": [
+        "listed",
+        "excuse"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_63_excuse",
+          "inputs": {
+            "subsectionListed": {
+              "var": "listed"
+            },
+            "reasonableExcuse": {
+              "var": "excuse"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "excuse"
+      },
+      "expect": "disjoint",
+      "interpretation": "A reasonable excuse excludes the specified subsections to that extent."
+    },
+    {
+      "id": "asic-63-explanation",
+      "variables": [
+        "paragraph",
+        "explained"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_63_explained",
+          "inputs": {
+            "paragraph1d": {
+              "var": "paragraph"
+            },
+            "explainedBestKnowledgeBelief": {
+              "var": "explained"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "explained"
+      },
+      "expect": "disjoint",
+      "interpretation": "The paragraph 1(d) exception applies to the specified explanation."
+    },
+    {
+      "id": "asic-64-material",
+      "variables": [
+        "purported",
+        "examination",
+        "false",
+        "material"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_64_information",
+          "inputs": {
+            "purportedCompliance": {
+              "var": "purported"
+            },
+            "examination": {
+              "var": "examination"
+            },
+            "falseOrMisleading": {
+              "var": "false"
+            },
+            "material": {
+              "var": "material"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "material"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The information or statement must be materially false or misleading."
+    },
+    {
+      "id": "asic-64-defence",
+      "variables": [
+        "subsection",
+        "proved",
+        "belief"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_64_defence",
+          "inputs": {
+            "subsection1Or2": {
+              "var": "subsection"
+            },
+            "proved": {
+              "var": "proved"
+            },
+            "contemporaneousReasonableBeliefTrueNotMisleading": {
+              "var": "belief"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "proved"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The statutory defence requires proof of the specified belief."
+    },
+    {
+      "id": "asic-65-excuse",
+      "variables": [
+        "conduct",
+        "result",
+        "power",
+        "excuse"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_65_obstruction",
+              "inputs": {
+                "conduct": {
+                  "var": "conduct"
+                },
+                "resultsInObstructionOrHindering": {
+                  "var": "result"
+                },
+                "personExercisingPartPower": {
+                  "var": "power"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "asic_65_excuse",
+                "inputs": {
+                  "reasonableExcuse": {
+                    "var": "excuse"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "var": "excuse"
+      },
+      "expect": "disjoint",
+      "interpretation": "Reasonable excuse excludes subsection 65(1) to the relevant extent."
     }
   ]
 }

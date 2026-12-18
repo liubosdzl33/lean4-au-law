@@ -1,0 +1,78 @@
+{
+  "model_sha256": "0a768591046d6c2f2d6f7e1380e2b8e32771051d2437e2955131cbc1df93e992",
+  "spec_sha256": {
+    "61": "8b8b011f8331615d031c6a5ba2601562598a40a957d29d615656277f8912adbb",
+    "62": "5b0777a1e5332493555f6fac9a5d0104ee3ca13e61fe2b2a588ec122e123a762",
+    "63": "dcff3b0cb823c1b357f035d850d6ab75067992dba93f367c70277b26256035a1",
+    "64": "4f9774b1f4101acc772655e757798122efe114624501fcfec9e037c456240b71",
+    "65": "687c5fb280bccadb96c352777026d1158b0e4d704c348bf701c01171288bd467"
+  },
+  "draft_sha256": "6bb72db4ccc4a623c1105ff7d45eb70e0b3832b728dd6828a142262557a38e98",
+  "checks": [
+    {
+      "scenario": "pending",
+      "assignments": 16
+    },
+    {
+      "scenario": "obstruction65",
+      "assignments": 16
+    },
+    {
+      "scenario": "defence64",
+      "assignments": 8
+    },
+    {
+      "scenario": "protection",
+      "assignments": 12
+    },
+    {
+      "scenario": "witness",
+      "assignments": 8
+    },
+    {
+      "scenario": "classification",
+      "assignments": 26
+    },
+    {
+      "scenario": "section63",
+      "assignments": 3328
+    },
+    {
+      "scenario": "false-information",
+      "assignments": 16
+    },
+    {
+      "scenario": "penalty63",
+      "assignments": 5
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "61",
+      "note": "The draft omits the pending relevant-decision bar and the related-matter limitation."
+    },
+    {
+      "provision": "62",
+      "note": "The draft overlooks the representative and witness alternatives. Witness protection is subject to the Act."
+    },
+    {
+      "provision": "63",
+      "note": "The draft conflates the requirement lists and omits some extent-specific exceptions. Subsection 5 does not list subsection 4."
+    },
+    {
+      "provision": "64",
+      "note": "The defence requires proof of a contemporaneous reasonable belief that the information was true and not misleading."
+    },
+    {
+      "provision": "65",
+      "note": "The defendant bears an evidential burden for reasonable excuse, not the legal burden of proving it."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2769,
+    "generated_tokens": 943,
+    "load_duration_ns": 670960622,
+    "total_duration_ns": 11501618425
+  },
+  "limits": "Legal findings and the relevant extent are supplied. Section 63(1A) is referenced in the source but its text is not present in the extracted provision; no offence is inferred for it."
+}

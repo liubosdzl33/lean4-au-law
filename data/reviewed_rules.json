@@ -175988,6 +175988,740 @@
       "excerpt_sha256": "177f23f6c8990e31e237e8a032ce91205a92fe2f5f436109e7c44ca97d1385d7",
       "reviewed_on": "2026-12-18",
       "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 60 ASIC to take account of evidence and submissions"
+    },
+    {
+      "id": "asic_61_refer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may refer a question of law arising at a hearing to the Court on its own motion or on request.",
+      "boolean_inputs": [
+        "questionOfLaw",
+        "arisingAtHearing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "questionOfLaw"
+          },
+          {
+            "var": "arisingAtHearing"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "61",
+      "provision_key": "v3:65dbabc59a3d4e36bfb65a88c9a26cc0379ef18965f0418b85545ad07cfaf808",
+      "extractor_version": 5,
+      "excerpt_sha256": "38043e060d1e83175f3ed823e9a4e1f141b438b547c638838378eb5e9f18271a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 61 Reference to Court of question of law arising at hearing / subsection (1)"
+    },
+    {
+      "id": "asic_61_pending",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A relevant decision on the related matter must not be given while the reference is pending.",
+      "boolean_inputs": [
+        "referred",
+        "relatedMatter",
+        "pending",
+        "relevantDecision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referred"
+          },
+          {
+            "var": "relatedMatter"
+          },
+          {
+            "var": "pending"
+          },
+          {
+            "var": "relevantDecision"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "61",
+      "provision_key": "v3:65dbabc59a3d4e36bfb65a88c9a26cc0379ef18965f0418b85545ad07cfaf808",
+      "extractor_version": 5,
+      "excerpt_sha256": "38043e060d1e83175f3ed823e9a4e1f141b438b547c638838378eb5e9f18271a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 61 Reference to Court of question of law arising at hearing / subsection (3)"
+    },
+    {
+      "id": "asic_61_inconsistent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must not proceed or decide inconsistently with the Court’s opinion.",
+      "boolean_inputs": [
+        "referred",
+        "relatedMatter",
+        "inconsistent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referred"
+          },
+          {
+            "var": "relatedMatter"
+          },
+          {
+            "var": "inconsistent"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "61",
+      "provision_key": "v3:65dbabc59a3d4e36bfb65a88c9a26cc0379ef18965f0418b85545ad07cfaf808",
+      "extractor_version": 5,
+      "excerpt_sha256": "38043e060d1e83175f3ed823e9a4e1f141b438b547c638838378eb5e9f18271a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 61 Reference to Court of question of law arising at hearing / subsection (3)"
+    },
+    {
+      "id": "asic_61_send",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must send all documents before it in connection with the hearing to the Court.",
+      "boolean_inputs": [
+        "referred",
+        "documentsBeforeAsic"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referred"
+          },
+          {
+            "var": "documentsBeforeAsic"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "61",
+      "provision_key": "v3:65dbabc59a3d4e36bfb65a88c9a26cc0379ef18965f0418b85545ad07cfaf808",
+      "extractor_version": 5,
+      "excerpt_sha256": "38043e060d1e83175f3ed823e9a4e1f141b438b547c638838378eb5e9f18271a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 61 Reference to Court of question of law arising at hearing / subsection (4)"
+    },
+    {
+      "id": "asic_61_return",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "At the end of the Court proceeding the Court must cause the documents to be returned.",
+      "boolean_inputs": [
+        "referred",
+        "proceedingEnded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referred"
+          },
+          {
+            "var": "proceedingEnded"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "61",
+      "provision_key": "v3:65dbabc59a3d4e36bfb65a88c9a26cc0379ef18965f0418b85545ad07cfaf808",
+      "extractor_version": 5,
+      "excerpt_sha256": "38043e060d1e83175f3ed823e9a4e1f141b438b547c638838378eb5e9f18271a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 61 Reference to Court of question of law arising at hearing / subsection (4)"
+    },
+    {
+      "id": "asic_62_member",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A member has the protection and immunity of a High Court Justice in the specified function.",
+      "boolean_inputs": [
+        "member",
+        "functionsAsMember",
+        "hearingConnection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "functionsAsMember"
+          },
+          {
+            "var": "hearingConnection"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "62",
+      "provision_key": "v3:fb32030bd7fc5eaee60633d6cee22933b0e711e3aded63436cbcdeac4564dc80",
+      "extractor_version": 5,
+      "excerpt_sha256": "846abdfab656366837792bacb4a5038b00320e844703f50a7f8ef7d897c05e12",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 62 Protection of members etc. / subsection (1)"
+    },
+    {
+      "id": "asic_62_delegate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A delegate has the same protection and immunity for a delegated function relating to a hearing.",
+      "boolean_inputs": [
+        "delegate",
+        "delegatedFunction",
+        "hearingConnection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "delegate"
+          },
+          {
+            "var": "delegatedFunction"
+          },
+          {
+            "var": "hearingConnection"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "62",
+      "provision_key": "v3:fb32030bd7fc5eaee60633d6cee22933b0e711e3aded63436cbcdeac4564dc80",
+      "extractor_version": 5,
+      "excerpt_sha256": "846abdfab656366837792bacb4a5038b00320e844703f50a7f8ef7d897c05e12",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 62 Protection of members etc. / subsection (1A)"
+    },
+    {
+      "id": "asic_62_representative",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person appearing on another’s behalf has the protection and immunity of a High Court barrister appearing for a party.",
+      "boolean_inputs": [
+        "appearingOnBehalf",
+        "hearing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appearingOnBehalf"
+          },
+          {
+            "var": "hearing"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "62",
+      "provision_key": "v3:fb32030bd7fc5eaee60633d6cee22933b0e711e3aded63436cbcdeac4564dc80",
+      "extractor_version": 5,
+      "excerpt_sha256": "846abdfab656366837792bacb4a5038b00320e844703f50a7f8ef7d897c05e12",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 62 Protection of members etc. / subsection (2)"
+    },
+    {
+      "id": "asic_62_witness",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to the Act, a summoned person or witness has the protection of a High Court witness.",
+      "boolean_inputs": [
+        "summoned58",
+        "orWitness",
+        "subjectToAct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "summoned58"
+              },
+              {
+                "var": "orWitness"
+              }
+            ]
+          },
+          {
+            "var": "subjectToAct"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "62",
+      "provision_key": "v3:fb32030bd7fc5eaee60633d6cee22933b0e711e3aded63436cbcdeac4564dc80",
+      "extractor_version": 5,
+      "excerpt_sha256": "846abdfab656366837792bacb4a5038b00320e844703f50a7f8ef7d897c05e12",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 62 Protection of members etc. / subsection (3)"
+    },
+    {
+      "id": "asic_63_primary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 1 requires intentional or reckless failure concerning a listed requirement.",
+      "boolean_inputs": [
+        "listedRequirement",
+        "failed",
+        "intentional",
+        "reckless"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedRequirement"
+          },
+          {
+            "var": "failed"
+          },
+          {
+            "or": [
+              {
+                "var": "intentional"
+              },
+              {
+                "var": "reckless"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "63",
+      "provision_key": "v3:0d9892878917760eb360a5bbd15733f6a5a773979b9ecda74c2284536e0ef8aa",
+      "extractor_version": 5,
+      "excerpt_sha256": "98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (1)"
+    },
+    {
+      "id": "asic_63_two",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 2 covers requirements under sections 41–44.",
+      "boolean_inputs": [
+        "listedRequirement",
+        "failed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedRequirement"
+          },
+          {
+            "var": "failed"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "63",
+      "provision_key": "v3:0d9892878917760eb360a5bbd15733f6a5a773979b9ecda74c2284536e0ef8aa",
+      "extractor_version": 5,
+      "excerpt_sha256": "98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (2)"
+    },
+    {
+      "id": "asic_63_three",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 3 covers the specified requirements.",
+      "boolean_inputs": [
+        "listedRequirement",
+        "failed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedRequirement"
+          },
+          {
+            "var": "failed"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "63",
+      "provision_key": "v3:0d9892878917760eb360a5bbd15733f6a5a773979b9ecda74c2284536e0ef8aa",
+      "extractor_version": 5,
+      "excerpt_sha256": "98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (3)"
+    },
+    {
+      "id": "asic_63_four",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 4 requires compliance with 23(2) or 48(2).",
+      "boolean_inputs": [
+        "listedRequirement",
+        "failed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedRequirement"
+          },
+          {
+            "var": "failed"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "63",
+      "provision_key": "v3:0d9892878917760eb360a5bbd15733f6a5a773979b9ecda74c2284536e0ef8aa",
+      "extractor_version": 5,
+      "excerpt_sha256": "98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (4)"
+    },
+    {
+      "id": "asic_63_excuse",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 1, 1A, 2 and 3 do not apply to the extent of reasonable excuse.",
+      "boolean_inputs": [
+        "subsectionListed",
+        "reasonableExcuse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsectionListed"
+          },
+          {
+            "not": {
+              "var": "reasonableExcuse"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "63",
+      "provision_key": "v3:0d9892878917760eb360a5bbd15733f6a5a773979b9ecda74c2284536e0ef8aa",
+      "extractor_version": 5,
+      "excerpt_sha256": "98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (5)"
+    },
+    {
+      "id": "asic_63_explained",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 1(d) does not apply to the extent of the specified explanation.",
+      "boolean_inputs": [
+        "paragraph1d",
+        "explainedBestKnowledgeBelief"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "paragraph1d"
+          },
+          {
+            "not": {
+              "var": "explainedBestKnowledgeBelief"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "63",
+      "provision_key": "v3:0d9892878917760eb360a5bbd15733f6a5a773979b9ecda74c2284536e0ef8aa",
+      "extractor_version": 5,
+      "excerpt_sha256": "98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (6)"
+    },
+    {
+      "id": "asic_63_stated",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 1(e) does not apply to the extent of the specified statement.",
+      "boolean_inputs": [
+        "paragraph1e",
+        "statedBestKnowledgeBelief"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "paragraph1e"
+          },
+          {
+            "not": {
+              "var": "statedBestKnowledgeBelief"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "63",
+      "provision_key": "v3:0d9892878917760eb360a5bbd15733f6a5a773979b9ecda74c2284536e0ef8aa",
+      "extractor_version": 5,
+      "excerpt_sha256": "98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (7)"
+    },
+    {
+      "id": "asic_63_performed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph 1(f) does not apply to the extent of performance of section 39(a) and (b).",
+      "boolean_inputs": [
+        "paragraph1f",
+        "performedToExtentCapable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "paragraph1f"
+          },
+          {
+            "not": {
+              "var": "performedToExtentCapable"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "63",
+      "provision_key": "v3:0d9892878917760eb360a5bbd15733f6a5a773979b9ecda74c2284536e0ef8aa",
+      "extractor_version": 5,
+      "excerpt_sha256": "98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (8)"
+    },
+    {
+      "id": "asic_64_information",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Information or statements in purported compliance or during an examination must not be materially false or misleading.",
+      "boolean_inputs": [
+        "purportedCompliance",
+        "examination",
+        "falseOrMisleading",
+        "material"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "purportedCompliance"
+              },
+              {
+                "var": "examination"
+              }
+            ]
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "material"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "64",
+      "provision_key": "v3:c4b4d0cbede88aefac559675b19a79c8a4e5367a83fd2ccf31dd427e47b9cd10",
+      "extractor_version": 5,
+      "excerpt_sha256": "dc30c546a04806db102d78ea60c48a7607e5cbc13e13f3070b4f7d1f812f8b2d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 64 False information / subsection (1)"
+    },
+    {
+      "id": "asic_64_evidence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Evidence at a hearing must not be materially false or misleading.",
+      "boolean_inputs": [
+        "hearingEvidence",
+        "falseOrMisleading",
+        "material"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hearingEvidence"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "material"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "64",
+      "provision_key": "v3:c4b4d0cbede88aefac559675b19a79c8a4e5367a83fd2ccf31dd427e47b9cd10",
+      "extractor_version": 5,
+      "excerpt_sha256": "dc30c546a04806db102d78ea60c48a7607e5cbc13e13f3070b4f7d1f812f8b2d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 64 False information / subsection (2)"
+    },
+    {
+      "id": "asic_64_defence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The defendant bears a legal burden to prove the specified reasonable belief at the time.",
+      "boolean_inputs": [
+        "subsection1Or2",
+        "proved",
+        "contemporaneousReasonableBeliefTrueNotMisleading"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsection1Or2"
+          },
+          {
+            "var": "proved"
+          },
+          {
+            "var": "contemporaneousReasonableBeliefTrueNotMisleading"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "64",
+      "provision_key": "v3:c4b4d0cbede88aefac559675b19a79c8a4e5367a83fd2ccf31dd427e47b9cd10",
+      "extractor_version": 5,
+      "excerpt_sha256": "dc30c546a04806db102d78ea60c48a7607e5cbc13e13f3070b4f7d1f812f8b2d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 64 False information / subsection (3)"
+    },
+    {
+      "id": "asic_65_obstruction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Conduct must result in obstruction or hindering of a person exercising a power under the Part.",
+      "boolean_inputs": [
+        "conduct",
+        "resultsInObstructionOrHindering",
+        "personExercisingPartPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "conduct"
+          },
+          {
+            "var": "resultsInObstructionOrHindering"
+          },
+          {
+            "var": "personExercisingPartPower"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "65",
+      "provision_key": "v3:169197955f2efd05d005c431955d932b9a887e3c7606ff61d8ce97c066be2fa4",
+      "extractor_version": 5,
+      "excerpt_sha256": "ad7591101507b9b86449ee68e3b11ef61db36da7d9d4b6487966a1a784d5af7e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 65 Obstructing person acting under this Part / subsection (1)"
+    },
+    {
+      "id": "asic_65_excuse",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 1 does not apply to the extent of reasonable excuse, with an evidential burden.",
+      "boolean_inputs": [
+        "reasonableExcuse"
+      ],
+      "formula": {
+        "var": "reasonableExcuse"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "65",
+      "provision_key": "v3:169197955f2efd05d005c431955d932b9a887e3c7606ff61d8ce97c066be2fa4",
+      "extractor_version": 5,
+      "excerpt_sha256": "ad7591101507b9b86449ee68e3b11ef61db36da7d9d4b6487966a1a784d5af7e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 65 Obstructing person acting under this Part / subsection (1A)"
+    },
+    {
+      "id": "asic_63_primary_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Statutory penalty stated for section 63(1).",
+      "unit": "years",
+      "value": 2,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "63",
+      "provision_key": "v3:0d9892878917760eb360a5bbd15733f6a5a773979b9ecda74c2284536e0ef8aa",
+      "extractor_version": 5,
+      "excerpt_sha256": "98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (1)"
+    },
+    {
+      "id": "asic_63_two_units",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Statutory penalty stated for section 63(2).",
+      "unit": "penalty_units",
+      "value": 120,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "63",
+      "provision_key": "v3:0d9892878917760eb360a5bbd15733f6a5a773979b9ecda74c2284536e0ef8aa",
+      "extractor_version": 5,
+      "excerpt_sha256": "98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (2)"
+    },
+    {
+      "id": "asic_63_three_months",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Statutory penalty stated for section 63(3).",
+      "unit": "months",
+      "value": 3,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "63",
+      "provision_key": "v3:0d9892878917760eb360a5bbd15733f6a5a773979b9ecda74c2284536e0ef8aa",
+      "extractor_version": 5,
+      "excerpt_sha256": "98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (3)"
+    },
+    {
+      "id": "asic_63_four_units",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Statutory penalty stated for section 63(4).",
+      "unit": "penalty_units",
+      "value": 20,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "63",
+      "provision_key": "v3:0d9892878917760eb360a5bbd15733f6a5a773979b9ecda74c2284536e0ef8aa",
+      "extractor_version": 5,
+      "excerpt_sha256": "98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (4)"
+    },
+    {
+      "id": "asic_64_information_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Statutory penalty stated for section 64(1).",
+      "unit": "years",
+      "value": 5,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "64",
+      "provision_key": "v3:c4b4d0cbede88aefac559675b19a79c8a4e5367a83fd2ccf31dd427e47b9cd10",
+      "extractor_version": 5,
+      "excerpt_sha256": "dc30c546a04806db102d78ea60c48a7607e5cbc13e13f3070b4f7d1f812f8b2d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 64 False information / subsection (1)"
+    },
+    {
+      "id": "asic_64_evidence_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Statutory penalty stated for section 64(2).",
+      "unit": "years",
+      "value": 2,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "64",
+      "provision_key": "v3:c4b4d0cbede88aefac559675b19a79c8a4e5367a83fd2ccf31dd427e47b9cd10",
+      "extractor_version": 5,
+      "excerpt_sha256": "dc30c546a04806db102d78ea60c48a7607e5cbc13e13f3070b4f7d1f812f8b2d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 64 False information / subsection (2)"
+    },
+    {
+      "id": "asic_65_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Statutory penalty stated for section 65(1).",
+      "unit": "years",
+      "value": 2,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "65",
+      "provision_key": "v3:169197955f2efd05d005c431955d932b9a887e3c7606ff61d8ce97c066be2fa4",
+      "extractor_version": 5,
+      "excerpt_sha256": "ad7591101507b9b86449ee68e3b11ef61db36da7d9d4b6487966a1a784d5af7e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 65 Obstructing person acting under this Part / subsection (1)"
     }
   ]
 }

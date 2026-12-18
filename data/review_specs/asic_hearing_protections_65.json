@@ -1,0 +1,82 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "65",
+  "provision_key": "v3:169197955f2efd05d005c431955d932b9a887e3c7606ff61d8ce97c066be2fa4",
+  "provision_sha256": "ad7591101507b9b86449ee68e3b11ef61db36da7d9d4b6487966a1a784d5af7e",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "65": {
+      "start": 0,
+      "end": 446,
+      "sha256": "ad7591101507b9b86449ee68e3b11ef61db36da7d9d4b6487966a1a784d5af7e"
+    },
+    "65(1)": {
+      "start": 45,
+      "end": 218,
+      "sha256": "0c88e079a3205035da00c89dca96b06a5144e4f8c942a0c3d8839c4308cd9969"
+    },
+    "65(1A)": {
+      "start": 219,
+      "end": 446,
+      "sha256": "88bb242730e8feaeba0c726179eb5610f264a782b65227e0695eba48b9e5fd87"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_65_obstruction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "conduct",
+        "resultsInObstructionOrHindering",
+        "personExercisingPartPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "conduct"
+          },
+          {
+            "var": "resultsInObstructionOrHindering"
+          },
+          {
+            "var": "personExercisingPartPower"
+          }
+        ]
+      },
+      "review_note": "Conduct must result in obstruction or hindering of a person exercising a power under the Part.",
+      "passage_ids": [
+        "65(1)"
+      ]
+    },
+    {
+      "id": "asic_65_excuse",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "reasonableExcuse"
+      ],
+      "formula": {
+        "var": "reasonableExcuse"
+      },
+      "review_note": "Subsection 1 does not apply to the extent of reasonable excuse, with an evidential burden.",
+      "passage_ids": [
+        "65(1A)"
+      ]
+    },
+    {
+      "id": "asic_65_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 2,
+      "unit": "years",
+      "review_note": "Statutory penalty stated for section 65(1).",
+      "passage_ids": [
+        "65(1)"
+      ]
+    }
+  ]
+}

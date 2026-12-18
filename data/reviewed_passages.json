@@ -42123,6 +42123,161 @@
               "sha256": "177f23f6c8990e31e237e8a032ce91205a92fe2f5f436109e7c44ca97d1385d7"
             }
           }
+        },
+        "61": {
+          "provision_key": "v3:65dbabc59a3d4e36bfb65a88c9a26cc0379ef18965f0418b85545ad07cfaf808",
+          "text_sha256": "38043e060d1e83175f3ed823e9a4e1f141b438b547c638838378eb5e9f18271a",
+          "passages": {
+            "61": {
+              "start": 0,
+              "end": 810,
+              "sha256": "38043e060d1e83175f3ed823e9a4e1f141b438b547c638838378eb5e9f18271a"
+            },
+            "61(1)": {
+              "start": 60,
+              "end": 189,
+              "sha256": "216fc1c0616639561f1f9c8f7ad959afe3705d56e99cee07d66fae9640121286"
+            },
+            "61(3)": {
+              "start": 190,
+              "end": 516,
+              "sha256": "fdf0d5a5f0ead245358ada69e9df1abfeb0edcc2c6fa962cbb9df6c2a6952e36"
+            },
+            "61(4)": {
+              "start": 517,
+              "end": 810,
+              "sha256": "042783647b37e873cd1ee26383f32d7f2c5570dc2c764d28df8ad93ff10ea615"
+            }
+          }
+        },
+        "62": {
+          "provision_key": "v3:fb32030bd7fc5eaee60633d6cee22933b0e711e3aded63436cbcdeac4564dc80",
+          "text_sha256": "846abdfab656366837792bacb4a5038b00320e844703f50a7f8ef7d897c05e12",
+          "passages": {
+            "62": {
+              "start": 0,
+              "end": 819,
+              "sha256": "846abdfab656366837792bacb4a5038b00320e844703f50a7f8ef7d897c05e12"
+            },
+            "62(1)": {
+              "start": 30,
+              "end": 223,
+              "sha256": "360bb4e901c994933e694ffaef57141e5a5f0f394458c5c8aee306ea474e300a"
+            },
+            "62(1A)": {
+              "start": 224,
+              "end": 413,
+              "sha256": "5724654594c1ad374608913233402b743903c06608d7698a5e962c521c0c6f1a"
+            },
+            "62(2)": {
+              "start": 414,
+              "end": 616,
+              "sha256": "985a178abc2a3402cdf9e92d6cb7374cb008a015a909aa6037fb149c73b47158"
+            },
+            "62(3)": {
+              "start": 617,
+              "end": 819,
+              "sha256": "c971f8b42a730ff96026315c1054e50e65b1d14f37716bc00115e80ddb11d524"
+            }
+          }
+        },
+        "63": {
+          "provision_key": "v3:0d9892878917760eb360a5bbd15733f6a5a773979b9ecda74c2284536e0ef8aa",
+          "text_sha256": "98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196",
+          "passages": {
+            "63": {
+              "start": 0,
+              "end": 1867,
+              "sha256": "98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196"
+            },
+            "63(1)": {
+              "start": 59,
+              "end": 337,
+              "sha256": "4f42468a419a2a31156f8390e5d0421e8e3aa6772ed2d05d5a058c6b80d5f34e"
+            },
+            "63(2)": {
+              "start": 338,
+              "end": 458,
+              "sha256": "df744a3aee9eabb45ffc00e7afd0e4102045ae02e26c2b10179d1d1ee034896d"
+            },
+            "63(3)": {
+              "start": 459,
+              "end": 645,
+              "sha256": "cfc4e5a854d91a3b1f37013b8ed8a4e4c05a180898d424ebd31d06906a607dee"
+            },
+            "63(4)": {
+              "start": 646,
+              "end": 754,
+              "sha256": "72f77bdb6eed5b5c0a3e331cfc479654875e5ed7550be37c9c0eb0dd87e09734"
+            },
+            "63(5)": {
+              "start": 755,
+              "end": 998,
+              "sha256": "739b936ef78310f8abe54afed9331e0c24fd14843a0347546e3cf3c6168e6782"
+            },
+            "63(6)": {
+              "start": 999,
+              "end": 1273,
+              "sha256": "0f5c00ab723a5f08e22232643018407ef3d479c33fade03e835b3bbbe0318046"
+            },
+            "63(7)": {
+              "start": 1274,
+              "end": 1545,
+              "sha256": "86e0065fc3040efe0b0acbc19da3de21b2ad253cad6d9fbc8f2ece8eb98b5d1b"
+            },
+            "63(8)": {
+              "start": 1546,
+              "end": 1867,
+              "sha256": "28c6821817a84ae6fd4f341f95277ca49f150bdaf938f4f6397a1d0c3a8e492b"
+            }
+          }
+        },
+        "64": {
+          "provision_key": "v3:c4b4d0cbede88aefac559675b19a79c8a4e5367a83fd2ccf31dd427e47b9cd10",
+          "text_sha256": "dc30c546a04806db102d78ea60c48a7607e5cbc13e13f3070b4f7d1f812f8b2d",
+          "passages": {
+            "64": {
+              "start": 0,
+              "end": 801,
+              "sha256": "dc30c546a04806db102d78ea60c48a7607e5cbc13e13f3070b4f7d1f812f8b2d"
+            },
+            "64(1)": {
+              "start": 21,
+              "end": 290,
+              "sha256": "653580fce27c5bf9717b7a8d0c1531a77a938c6df0eb9c14d1777252b7128cab"
+            },
+            "64(2)": {
+              "start": 291,
+              "end": 426,
+              "sha256": "987ccf5331744ba363191c08b20ddebd2076c27080778d6ad7beb67c56ac10b3"
+            },
+            "64(3)": {
+              "start": 427,
+              "end": 801,
+              "sha256": "b24552c82fbb321bdab1d9158399ace254329e68910446d5bf771b9930a310c8"
+            }
+          }
+        },
+        "65": {
+          "provision_key": "v3:169197955f2efd05d005c431955d932b9a887e3c7606ff61d8ce97c066be2fa4",
+          "text_sha256": "ad7591101507b9b86449ee68e3b11ef61db36da7d9d4b6487966a1a784d5af7e",
+          "passages": {
+            "65": {
+              "start": 0,
+              "end": 446,
+              "sha256": "ad7591101507b9b86449ee68e3b11ef61db36da7d9d4b6487966a1a784d5af7e"
+            },
+            "65(1)": {
+              "start": 45,
+              "end": 218,
+              "sha256": "0c88e079a3205035da00c89dca96b06a5144e4f8c942a0c3d8839c4308cd9969"
+            },
+            "65(1A)": {
+              "start": 219,
+              "end": 446,
+              "sha256": "88bb242730e8feaeba0c726179eb5610f264a782b65227e0695eba48b9e5fd87"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -43897,6 +44052,93 @@
         ],
         "asic_60_account": [
           "60"
+        ],
+        "asic_61_refer": [
+          "61(1)"
+        ],
+        "asic_61_pending": [
+          "61(3)"
+        ],
+        "asic_61_inconsistent": [
+          "61(3)"
+        ],
+        "asic_61_send": [
+          "61(4)"
+        ],
+        "asic_61_return": [
+          "61(4)"
+        ],
+        "asic_62_member": [
+          "62(1)"
+        ],
+        "asic_62_delegate": [
+          "62(1A)"
+        ],
+        "asic_62_representative": [
+          "62(2)"
+        ],
+        "asic_62_witness": [
+          "62(3)"
+        ],
+        "asic_63_primary": [
+          "63(1)"
+        ],
+        "asic_63_two": [
+          "63(2)"
+        ],
+        "asic_63_three": [
+          "63(3)"
+        ],
+        "asic_63_four": [
+          "63(4)"
+        ],
+        "asic_63_excuse": [
+          "63(5)"
+        ],
+        "asic_63_explained": [
+          "63(6)"
+        ],
+        "asic_63_stated": [
+          "63(7)"
+        ],
+        "asic_63_performed": [
+          "63(8)"
+        ],
+        "asic_64_information": [
+          "64(1)"
+        ],
+        "asic_64_evidence": [
+          "64(2)"
+        ],
+        "asic_64_defence": [
+          "64(3)"
+        ],
+        "asic_65_obstruction": [
+          "65(1)"
+        ],
+        "asic_65_excuse": [
+          "65(1A)"
+        ],
+        "asic_63_primary_years": [
+          "63(1)"
+        ],
+        "asic_63_two_units": [
+          "63(2)"
+        ],
+        "asic_63_three_months": [
+          "63(3)"
+        ],
+        "asic_63_four_units": [
+          "63(4)"
+        ],
+        "asic_64_information_years": [
+          "64(1)"
+        ],
+        "asic_64_evidence_years": [
+          "64(2)"
+        ],
+        "asic_65_years": [
+          "65(1)"
         ]
       }
     }

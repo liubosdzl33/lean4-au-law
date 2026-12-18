@@ -1,0 +1,161 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "61",
+  "provision_key": "v3:65dbabc59a3d4e36bfb65a88c9a26cc0379ef18965f0418b85545ad07cfaf808",
+  "provision_sha256": "38043e060d1e83175f3ed823e9a4e1f141b438b547c638838378eb5e9f18271a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "61": {
+      "start": 0,
+      "end": 810,
+      "sha256": "38043e060d1e83175f3ed823e9a4e1f141b438b547c638838378eb5e9f18271a"
+    },
+    "61(1)": {
+      "start": 60,
+      "end": 189,
+      "sha256": "216fc1c0616639561f1f9c8f7ad959afe3705d56e99cee07d66fae9640121286"
+    },
+    "61(3)": {
+      "start": 190,
+      "end": 516,
+      "sha256": "fdf0d5a5f0ead245358ada69e9df1abfeb0edcc2c6fa962cbb9df6c2a6952e36"
+    },
+    "61(4)": {
+      "start": 517,
+      "end": 810,
+      "sha256": "042783647b37e873cd1ee26383f32d7f2c5570dc2c764d28df8ad93ff10ea615"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_61_refer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "questionOfLaw",
+        "arisingAtHearing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "questionOfLaw"
+          },
+          {
+            "var": "arisingAtHearing"
+          }
+        ]
+      },
+      "review_note": "ASIC may refer a question of law arising at a hearing to the Court on its own motion or on request.",
+      "passage_ids": [
+        "61(1)"
+      ]
+    },
+    {
+      "id": "asic_61_pending",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "referred",
+        "relatedMatter",
+        "pending",
+        "relevantDecision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referred"
+          },
+          {
+            "var": "relatedMatter"
+          },
+          {
+            "var": "pending"
+          },
+          {
+            "var": "relevantDecision"
+          }
+        ]
+      },
+      "review_note": "A relevant decision on the related matter must not be given while the reference is pending.",
+      "passage_ids": [
+        "61(3)"
+      ]
+    },
+    {
+      "id": "asic_61_inconsistent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "referred",
+        "relatedMatter",
+        "inconsistent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referred"
+          },
+          {
+            "var": "relatedMatter"
+          },
+          {
+            "var": "inconsistent"
+          }
+        ]
+      },
+      "review_note": "ASIC must not proceed or decide inconsistently with the Court’s opinion.",
+      "passage_ids": [
+        "61(3)"
+      ]
+    },
+    {
+      "id": "asic_61_send",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "referred",
+        "documentsBeforeAsic"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referred"
+          },
+          {
+            "var": "documentsBeforeAsic"
+          }
+        ]
+      },
+      "review_note": "ASIC must send all documents before it in connection with the hearing to the Court.",
+      "passage_ids": [
+        "61(4)"
+      ]
+    },
+    {
+      "id": "asic_61_return",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "referred",
+        "proceedingEnded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "referred"
+          },
+          {
+            "var": "proceedingEnded"
+          }
+        ]
+      },
+      "review_note": "At the end of the Court proceeding the Court must cause the documents to be returned.",
+      "passage_ids": [
+        "61(4)"
+      ]
+    }
+  ]
+}

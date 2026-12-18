@@ -1,0 +1,145 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "64",
+  "provision_key": "v3:c4b4d0cbede88aefac559675b19a79c8a4e5367a83fd2ccf31dd427e47b9cd10",
+  "provision_sha256": "dc30c546a04806db102d78ea60c48a7607e5cbc13e13f3070b4f7d1f812f8b2d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "64": {
+      "start": 0,
+      "end": 801,
+      "sha256": "dc30c546a04806db102d78ea60c48a7607e5cbc13e13f3070b4f7d1f812f8b2d"
+    },
+    "64(1)": {
+      "start": 21,
+      "end": 290,
+      "sha256": "653580fce27c5bf9717b7a8d0c1531a77a938c6df0eb9c14d1777252b7128cab"
+    },
+    "64(2)": {
+      "start": 291,
+      "end": 426,
+      "sha256": "987ccf5331744ba363191c08b20ddebd2076c27080778d6ad7beb67c56ac10b3"
+    },
+    "64(3)": {
+      "start": 427,
+      "end": 801,
+      "sha256": "b24552c82fbb321bdab1d9158399ace254329e68910446d5bf771b9930a310c8"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_64_information",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "purportedCompliance",
+        "examination",
+        "falseOrMisleading",
+        "material"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "purportedCompliance"
+              },
+              {
+                "var": "examination"
+              }
+            ]
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "material"
+          }
+        ]
+      },
+      "review_note": "Information or statements in purported compliance or during an examination must not be materially false or misleading.",
+      "passage_ids": [
+        "64(1)"
+      ]
+    },
+    {
+      "id": "asic_64_evidence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "hearingEvidence",
+        "falseOrMisleading",
+        "material"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hearingEvidence"
+          },
+          {
+            "var": "falseOrMisleading"
+          },
+          {
+            "var": "material"
+          }
+        ]
+      },
+      "review_note": "Evidence at a hearing must not be materially false or misleading.",
+      "passage_ids": [
+        "64(2)"
+      ]
+    },
+    {
+      "id": "asic_64_defence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "subsection1Or2",
+        "proved",
+        "contemporaneousReasonableBeliefTrueNotMisleading"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subsection1Or2"
+          },
+          {
+            "var": "proved"
+          },
+          {
+            "var": "contemporaneousReasonableBeliefTrueNotMisleading"
+          }
+        ]
+      },
+      "review_note": "The defendant bears a legal burden to prove the specified reasonable belief at the time.",
+      "passage_ids": [
+        "64(3)"
+      ]
+    },
+    {
+      "id": "asic_64_information_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 5,
+      "unit": "years",
+      "review_note": "Statutory penalty stated for section 64(1).",
+      "passage_ids": [
+        "64(1)"
+      ]
+    },
+    {
+      "id": "asic_64_evidence_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 2,
+      "unit": "years",
+      "review_note": "Statutory penalty stated for section 64(2).",
+      "passage_ids": [
+        "64(2)"
+      ]
+    }
+  ]
+}

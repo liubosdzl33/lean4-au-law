@@ -11611,6 +11611,501 @@ theorem asic_60_account_depends_on_relatedDecision :
 theorem asic_60_account_rejecting_assignment :
     asic_60_account false false false = false := rfl
 
+/- Reviewed on 2026-12-18. ASIC may refer a question of law arising at a hearing to the Court on its own motion or on request.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 61 Reference to Court of question of law arising at hearing / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 38043e060d1e83175f3ed823e9a4e1f141b438b547c638838378eb5e9f18271a. -/
+def asic_61_refer (questionOfLaw arisingAtHearing : Bool) : Bool :=
+  (questionOfLaw && arisingAtHearing)
+theorem asic_61_refer_satisfying_assignment :
+    asic_61_refer true true = true := rfl
+theorem asic_61_refer_depends_on_questionOfLaw :
+    (asic_61_refer false true = false) ∧
+      asic_61_refer true true = true := by constructor <;> rfl
+theorem asic_61_refer_depends_on_arisingAtHearing :
+    (asic_61_refer true false = false) ∧
+      asic_61_refer true true = true := by constructor <;> rfl
+theorem asic_61_refer_rejecting_assignment :
+    asic_61_refer false false = false := rfl
+
+/- Reviewed on 2026-12-18. A relevant decision on the related matter must not be given while the reference is pending.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 61 Reference to Court of question of law arising at hearing / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 38043e060d1e83175f3ed823e9a4e1f141b438b547c638838378eb5e9f18271a. -/
+def asic_61_pending (referred relatedMatter pending relevantDecision : Bool) : Bool :=
+  (referred && relatedMatter && pending && relevantDecision)
+theorem asic_61_pending_satisfying_assignment :
+    asic_61_pending true true true true = true := rfl
+theorem asic_61_pending_depends_on_referred :
+    (asic_61_pending false true true true = false) ∧
+      asic_61_pending true true true true = true := by constructor <;> rfl
+theorem asic_61_pending_depends_on_relatedMatter :
+    (asic_61_pending true false true true = false) ∧
+      asic_61_pending true true true true = true := by constructor <;> rfl
+theorem asic_61_pending_depends_on_pending :
+    (asic_61_pending true true false true = false) ∧
+      asic_61_pending true true true true = true := by constructor <;> rfl
+theorem asic_61_pending_depends_on_relevantDecision :
+    (asic_61_pending true true true false = false) ∧
+      asic_61_pending true true true true = true := by constructor <;> rfl
+theorem asic_61_pending_rejecting_assignment :
+    asic_61_pending false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC must not proceed or decide inconsistently with the Court’s opinion.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 61 Reference to Court of question of law arising at hearing / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 38043e060d1e83175f3ed823e9a4e1f141b438b547c638838378eb5e9f18271a. -/
+def asic_61_inconsistent (referred relatedMatter inconsistent : Bool) : Bool :=
+  (referred && relatedMatter && inconsistent)
+theorem asic_61_inconsistent_satisfying_assignment :
+    asic_61_inconsistent true true true = true := rfl
+theorem asic_61_inconsistent_depends_on_referred :
+    (asic_61_inconsistent false true true = false) ∧
+      asic_61_inconsistent true true true = true := by constructor <;> rfl
+theorem asic_61_inconsistent_depends_on_relatedMatter :
+    (asic_61_inconsistent true false true = false) ∧
+      asic_61_inconsistent true true true = true := by constructor <;> rfl
+theorem asic_61_inconsistent_depends_on_inconsistent :
+    (asic_61_inconsistent true true false = false) ∧
+      asic_61_inconsistent true true true = true := by constructor <;> rfl
+theorem asic_61_inconsistent_rejecting_assignment :
+    asic_61_inconsistent false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC must send all documents before it in connection with the hearing to the Court.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 61 Reference to Court of question of law arising at hearing / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 38043e060d1e83175f3ed823e9a4e1f141b438b547c638838378eb5e9f18271a. -/
+def asic_61_send (referred documentsBeforeAsic : Bool) : Bool :=
+  (referred && documentsBeforeAsic)
+theorem asic_61_send_satisfying_assignment :
+    asic_61_send true true = true := rfl
+theorem asic_61_send_depends_on_referred :
+    (asic_61_send false true = false) ∧
+      asic_61_send true true = true := by constructor <;> rfl
+theorem asic_61_send_depends_on_documentsBeforeAsic :
+    (asic_61_send true false = false) ∧
+      asic_61_send true true = true := by constructor <;> rfl
+theorem asic_61_send_rejecting_assignment :
+    asic_61_send false false = false := rfl
+
+/- Reviewed on 2026-12-18. At the end of the Court proceeding the Court must cause the documents to be returned.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 61 Reference to Court of question of law arising at hearing / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 38043e060d1e83175f3ed823e9a4e1f141b438b547c638838378eb5e9f18271a. -/
+def asic_61_return (referred proceedingEnded : Bool) : Bool :=
+  (referred && proceedingEnded)
+theorem asic_61_return_satisfying_assignment :
+    asic_61_return true true = true := rfl
+theorem asic_61_return_depends_on_referred :
+    (asic_61_return false true = false) ∧
+      asic_61_return true true = true := by constructor <;> rfl
+theorem asic_61_return_depends_on_proceedingEnded :
+    (asic_61_return true false = false) ∧
+      asic_61_return true true = true := by constructor <;> rfl
+theorem asic_61_return_rejecting_assignment :
+    asic_61_return false false = false := rfl
+
+/- Reviewed on 2026-12-18. A member has the protection and immunity of a High Court Justice in the specified function.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 62 Protection of members etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 846abdfab656366837792bacb4a5038b00320e844703f50a7f8ef7d897c05e12. -/
+def asic_62_member (member functionsAsMember hearingConnection : Bool) : Bool :=
+  (member && functionsAsMember && hearingConnection)
+theorem asic_62_member_satisfying_assignment :
+    asic_62_member true true true = true := rfl
+theorem asic_62_member_depends_on_member :
+    (asic_62_member false true true = false) ∧
+      asic_62_member true true true = true := by constructor <;> rfl
+theorem asic_62_member_depends_on_functionsAsMember :
+    (asic_62_member true false true = false) ∧
+      asic_62_member true true true = true := by constructor <;> rfl
+theorem asic_62_member_depends_on_hearingConnection :
+    (asic_62_member true true false = false) ∧
+      asic_62_member true true true = true := by constructor <;> rfl
+theorem asic_62_member_rejecting_assignment :
+    asic_62_member false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A delegate has the same protection and immunity for a delegated function relating to a hearing.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 62 Protection of members etc. / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 846abdfab656366837792bacb4a5038b00320e844703f50a7f8ef7d897c05e12. -/
+def asic_62_delegate (delegate delegatedFunction hearingConnection : Bool) : Bool :=
+  (delegate && delegatedFunction && hearingConnection)
+theorem asic_62_delegate_satisfying_assignment :
+    asic_62_delegate true true true = true := rfl
+theorem asic_62_delegate_depends_on_delegate :
+    (asic_62_delegate false true true = false) ∧
+      asic_62_delegate true true true = true := by constructor <;> rfl
+theorem asic_62_delegate_depends_on_delegatedFunction :
+    (asic_62_delegate true false true = false) ∧
+      asic_62_delegate true true true = true := by constructor <;> rfl
+theorem asic_62_delegate_depends_on_hearingConnection :
+    (asic_62_delegate true true false = false) ∧
+      asic_62_delegate true true true = true := by constructor <;> rfl
+theorem asic_62_delegate_rejecting_assignment :
+    asic_62_delegate false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A person appearing on another’s behalf has the protection and immunity of a High Court barrister appearing for a party.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 62 Protection of members etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 846abdfab656366837792bacb4a5038b00320e844703f50a7f8ef7d897c05e12. -/
+def asic_62_representative (appearingOnBehalf hearing : Bool) : Bool :=
+  (appearingOnBehalf && hearing)
+theorem asic_62_representative_satisfying_assignment :
+    asic_62_representative true true = true := rfl
+theorem asic_62_representative_depends_on_appearingOnBehalf :
+    (asic_62_representative false true = false) ∧
+      asic_62_representative true true = true := by constructor <;> rfl
+theorem asic_62_representative_depends_on_hearing :
+    (asic_62_representative true false = false) ∧
+      asic_62_representative true true = true := by constructor <;> rfl
+theorem asic_62_representative_rejecting_assignment :
+    asic_62_representative false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subject to the Act, a summoned person or witness has the protection of a High Court witness.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 62 Protection of members etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 846abdfab656366837792bacb4a5038b00320e844703f50a7f8ef7d897c05e12. -/
+def asic_62_witness (summoned58 orWitness subjectToAct : Bool) : Bool :=
+  ((summoned58 || orWitness) && subjectToAct)
+theorem asic_62_witness_satisfying_assignment :
+    asic_62_witness false true true = true := rfl
+theorem asic_62_witness_depends_on_summoned58 :
+    (asic_62_witness false false true = false) ∧
+      asic_62_witness true false true = true := by constructor <;> rfl
+theorem asic_62_witness_depends_on_orWitness :
+    (asic_62_witness false false true = false) ∧
+      asic_62_witness false true true = true := by constructor <;> rfl
+theorem asic_62_witness_depends_on_subjectToAct :
+    (asic_62_witness false true false = false) ∧
+      asic_62_witness false true true = true := by constructor <;> rfl
+theorem asic_62_witness_rejecting_assignment :
+    asic_62_witness false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 1 requires intentional or reckless failure concerning a listed requirement.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196. -/
+def asic_63_primary (listedRequirement failed intentional reckless : Bool) : Bool :=
+  (listedRequirement && failed && (intentional || reckless))
+theorem asic_63_primary_satisfying_assignment :
+    asic_63_primary true true false true = true := rfl
+theorem asic_63_primary_depends_on_listedRequirement :
+    (asic_63_primary false true false true = false) ∧
+      asic_63_primary true true false true = true := by constructor <;> rfl
+theorem asic_63_primary_depends_on_failed :
+    (asic_63_primary true false false true = false) ∧
+      asic_63_primary true true false true = true := by constructor <;> rfl
+theorem asic_63_primary_depends_on_intentional :
+    (asic_63_primary true true false false = false) ∧
+      asic_63_primary true true true false = true := by constructor <;> rfl
+theorem asic_63_primary_depends_on_reckless :
+    (asic_63_primary true true false false = false) ∧
+      asic_63_primary true true false true = true := by constructor <;> rfl
+theorem asic_63_primary_rejecting_assignment :
+    asic_63_primary false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 2 covers requirements under sections 41–44.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196. -/
+def asic_63_two (listedRequirement failed : Bool) : Bool :=
+  (listedRequirement && failed)
+theorem asic_63_two_satisfying_assignment :
+    asic_63_two true true = true := rfl
+theorem asic_63_two_depends_on_listedRequirement :
+    (asic_63_two false true = false) ∧
+      asic_63_two true true = true := by constructor <;> rfl
+theorem asic_63_two_depends_on_failed :
+    (asic_63_two true false = false) ∧
+      asic_63_two true true = true := by constructor <;> rfl
+theorem asic_63_two_rejecting_assignment :
+    asic_63_two false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 3 covers the specified requirements.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196. -/
+def asic_63_three (listedRequirement failed : Bool) : Bool :=
+  (listedRequirement && failed)
+theorem asic_63_three_satisfying_assignment :
+    asic_63_three true true = true := rfl
+theorem asic_63_three_depends_on_listedRequirement :
+    (asic_63_three false true = false) ∧
+      asic_63_three true true = true := by constructor <;> rfl
+theorem asic_63_three_depends_on_failed :
+    (asic_63_three true false = false) ∧
+      asic_63_three true true = true := by constructor <;> rfl
+theorem asic_63_three_rejecting_assignment :
+    asic_63_three false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 4 requires compliance with 23(2) or 48(2).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196. -/
+def asic_63_four (listedRequirement failed : Bool) : Bool :=
+  (listedRequirement && failed)
+theorem asic_63_four_satisfying_assignment :
+    asic_63_four true true = true := rfl
+theorem asic_63_four_depends_on_listedRequirement :
+    (asic_63_four false true = false) ∧
+      asic_63_four true true = true := by constructor <;> rfl
+theorem asic_63_four_depends_on_failed :
+    (asic_63_four true false = false) ∧
+      asic_63_four true true = true := by constructor <;> rfl
+theorem asic_63_four_rejecting_assignment :
+    asic_63_four false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 1, 1A, 2 and 3 do not apply to the extent of reasonable excuse.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196. -/
+def asic_63_excuse (subsectionListed reasonableExcuse : Bool) : Bool :=
+  (subsectionListed && (!reasonableExcuse))
+theorem asic_63_excuse_satisfying_assignment :
+    asic_63_excuse true false = true := rfl
+theorem asic_63_excuse_depends_on_subsectionListed :
+    (asic_63_excuse false false = false) ∧
+      asic_63_excuse true false = true := by constructor <;> rfl
+theorem asic_63_excuse_depends_on_reasonableExcuse :
+    (asic_63_excuse true false = true) ∧
+      asic_63_excuse true true = false := by constructor <;> rfl
+theorem asic_63_excuse_rejecting_assignment :
+    asic_63_excuse false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 1(d) does not apply to the extent of the specified explanation.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196. -/
+def asic_63_explained (paragraph1d explainedBestKnowledgeBelief : Bool) : Bool :=
+  (paragraph1d && (!explainedBestKnowledgeBelief))
+theorem asic_63_explained_satisfying_assignment :
+    asic_63_explained true false = true := rfl
+theorem asic_63_explained_depends_on_paragraph1d :
+    (asic_63_explained false false = false) ∧
+      asic_63_explained true false = true := by constructor <;> rfl
+theorem asic_63_explained_depends_on_explainedBestKnowledgeBelief :
+    (asic_63_explained true false = true) ∧
+      asic_63_explained true true = false := by constructor <;> rfl
+theorem asic_63_explained_rejecting_assignment :
+    asic_63_explained false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 1(e) does not apply to the extent of the specified statement.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196. -/
+def asic_63_stated (paragraph1e statedBestKnowledgeBelief : Bool) : Bool :=
+  (paragraph1e && (!statedBestKnowledgeBelief))
+theorem asic_63_stated_satisfying_assignment :
+    asic_63_stated true false = true := rfl
+theorem asic_63_stated_depends_on_paragraph1e :
+    (asic_63_stated false false = false) ∧
+      asic_63_stated true false = true := by constructor <;> rfl
+theorem asic_63_stated_depends_on_statedBestKnowledgeBelief :
+    (asic_63_stated true false = true) ∧
+      asic_63_stated true true = false := by constructor <;> rfl
+theorem asic_63_stated_rejecting_assignment :
+    asic_63_stated false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph 1(f) does not apply to the extent of performance of section 39(a) and (b).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196. -/
+def asic_63_performed (paragraph1f performedToExtentCapable : Bool) : Bool :=
+  (paragraph1f && (!performedToExtentCapable))
+theorem asic_63_performed_satisfying_assignment :
+    asic_63_performed true false = true := rfl
+theorem asic_63_performed_depends_on_paragraph1f :
+    (asic_63_performed false false = false) ∧
+      asic_63_performed true false = true := by constructor <;> rfl
+theorem asic_63_performed_depends_on_performedToExtentCapable :
+    (asic_63_performed true false = true) ∧
+      asic_63_performed true true = false := by constructor <;> rfl
+theorem asic_63_performed_rejecting_assignment :
+    asic_63_performed false false = false := rfl
+
+/- Reviewed on 2026-12-18. Information or statements in purported compliance or during an examination must not be materially false or misleading.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 64 False information / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: dc30c546a04806db102d78ea60c48a7607e5cbc13e13f3070b4f7d1f812f8b2d. -/
+def asic_64_information (purportedCompliance examination falseOrMisleading material : Bool) : Bool :=
+  ((purportedCompliance || examination) && falseOrMisleading && material)
+theorem asic_64_information_satisfying_assignment :
+    asic_64_information false true true true = true := rfl
+theorem asic_64_information_depends_on_purportedCompliance :
+    (asic_64_information false false true true = false) ∧
+      asic_64_information true false true true = true := by constructor <;> rfl
+theorem asic_64_information_depends_on_examination :
+    (asic_64_information false false true true = false) ∧
+      asic_64_information false true true true = true := by constructor <;> rfl
+theorem asic_64_information_depends_on_falseOrMisleading :
+    (asic_64_information false true false true = false) ∧
+      asic_64_information false true true true = true := by constructor <;> rfl
+theorem asic_64_information_depends_on_material :
+    (asic_64_information false true true false = false) ∧
+      asic_64_information false true true true = true := by constructor <;> rfl
+theorem asic_64_information_rejecting_assignment :
+    asic_64_information false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Evidence at a hearing must not be materially false or misleading.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 64 False information / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: dc30c546a04806db102d78ea60c48a7607e5cbc13e13f3070b4f7d1f812f8b2d. -/
+def asic_64_evidence (hearingEvidence falseOrMisleading material : Bool) : Bool :=
+  (hearingEvidence && falseOrMisleading && material)
+theorem asic_64_evidence_satisfying_assignment :
+    asic_64_evidence true true true = true := rfl
+theorem asic_64_evidence_depends_on_hearingEvidence :
+    (asic_64_evidence false true true = false) ∧
+      asic_64_evidence true true true = true := by constructor <;> rfl
+theorem asic_64_evidence_depends_on_falseOrMisleading :
+    (asic_64_evidence true false true = false) ∧
+      asic_64_evidence true true true = true := by constructor <;> rfl
+theorem asic_64_evidence_depends_on_material :
+    (asic_64_evidence true true false = false) ∧
+      asic_64_evidence true true true = true := by constructor <;> rfl
+theorem asic_64_evidence_rejecting_assignment :
+    asic_64_evidence false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The defendant bears a legal burden to prove the specified reasonable belief at the time.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 64 False information / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: dc30c546a04806db102d78ea60c48a7607e5cbc13e13f3070b4f7d1f812f8b2d. -/
+def asic_64_defence (subsection1Or2 proved contemporaneousReasonableBeliefTrueNotMisleading : Bool) : Bool :=
+  (subsection1Or2 && proved && contemporaneousReasonableBeliefTrueNotMisleading)
+theorem asic_64_defence_satisfying_assignment :
+    asic_64_defence true true true = true := rfl
+theorem asic_64_defence_depends_on_subsection1Or2 :
+    (asic_64_defence false true true = false) ∧
+      asic_64_defence true true true = true := by constructor <;> rfl
+theorem asic_64_defence_depends_on_proved :
+    (asic_64_defence true false true = false) ∧
+      asic_64_defence true true true = true := by constructor <;> rfl
+theorem asic_64_defence_depends_on_contemporaneousReasonableBeliefTrueNotMisleading :
+    (asic_64_defence true true false = false) ∧
+      asic_64_defence true true true = true := by constructor <;> rfl
+theorem asic_64_defence_rejecting_assignment :
+    asic_64_defence false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Conduct must result in obstruction or hindering of a person exercising a power under the Part.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 65 Obstructing person acting under this Part / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ad7591101507b9b86449ee68e3b11ef61db36da7d9d4b6487966a1a784d5af7e. -/
+def asic_65_obstruction (conduct resultsInObstructionOrHindering personExercisingPartPower : Bool) : Bool :=
+  (conduct && resultsInObstructionOrHindering && personExercisingPartPower)
+theorem asic_65_obstruction_satisfying_assignment :
+    asic_65_obstruction true true true = true := rfl
+theorem asic_65_obstruction_depends_on_conduct :
+    (asic_65_obstruction false true true = false) ∧
+      asic_65_obstruction true true true = true := by constructor <;> rfl
+theorem asic_65_obstruction_depends_on_resultsInObstructionOrHindering :
+    (asic_65_obstruction true false true = false) ∧
+      asic_65_obstruction true true true = true := by constructor <;> rfl
+theorem asic_65_obstruction_depends_on_personExercisingPartPower :
+    (asic_65_obstruction true true false = false) ∧
+      asic_65_obstruction true true true = true := by constructor <;> rfl
+theorem asic_65_obstruction_rejecting_assignment :
+    asic_65_obstruction false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 1 does not apply to the extent of reasonable excuse, with an evidential burden.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 65 Obstructing person acting under this Part / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ad7591101507b9b86449ee68e3b11ef61db36da7d9d4b6487966a1a784d5af7e. -/
+def asic_65_excuse (reasonableExcuse : Bool) : Bool :=
+  reasonableExcuse
+theorem asic_65_excuse_satisfying_assignment :
+    asic_65_excuse true = true := rfl
+theorem asic_65_excuse_depends_on_reasonableExcuse :
+    (asic_65_excuse false = false) ∧
+      asic_65_excuse true = true := by constructor <;> rfl
+theorem asic_65_excuse_rejecting_assignment :
+    asic_65_excuse false = false := rfl
+
+/- Reviewed on 2026-12-18. Statutory penalty stated for section 63(1).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196. -/
+/-- The source amount is expressed in years. -/
+def asic_63_primary_years : Nat := 2
+theorem asic_63_primary_years_equals_2 : asic_63_primary_years = 2 := rfl
+
+/- Reviewed on 2026-12-18. Statutory penalty stated for section 63(2).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196. -/
+/-- The source amount is expressed in penalty_units. -/
+def asic_63_two_units : Nat := 120
+theorem asic_63_two_units_equals_120 : asic_63_two_units = 120 := rfl
+
+/- Reviewed on 2026-12-18. Statutory penalty stated for section 63(3).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196. -/
+/-- The source amount is expressed in months. -/
+def asic_63_three_months : Nat := 3
+theorem asic_63_three_months_equals_3 : asic_63_three_months = 3 := rfl
+
+/- Reviewed on 2026-12-18. Statutory penalty stated for section 63(4).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 63 Non ‑ compliance with requirements made under this Part / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 98504648ed52543cee3f326d2bb16a51e7e5bc20017a5ada7589a8c3303c4196. -/
+/-- The source amount is expressed in penalty_units. -/
+def asic_63_four_units : Nat := 20
+theorem asic_63_four_units_equals_20 : asic_63_four_units = 20 := rfl
+
+/- Reviewed on 2026-12-18. Statutory penalty stated for section 64(1).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 64 False information / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: dc30c546a04806db102d78ea60c48a7607e5cbc13e13f3070b4f7d1f812f8b2d. -/
+/-- The source amount is expressed in years. -/
+def asic_64_information_years : Nat := 5
+theorem asic_64_information_years_equals_5 : asic_64_information_years = 5 := rfl
+
+/- Reviewed on 2026-12-18. Statutory penalty stated for section 64(2).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 64 False information / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: dc30c546a04806db102d78ea60c48a7607e5cbc13e13f3070b4f7d1f812f8b2d. -/
+/-- The source amount is expressed in years. -/
+def asic_64_evidence_years : Nat := 2
+theorem asic_64_evidence_years_equals_2 : asic_64_evidence_years = 2 := rfl
+
+/- Reviewed on 2026-12-18. Statutory penalty stated for section 65(1).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 7 — Offences / section 65 Obstructing person acting under this Part / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ad7591101507b9b86449ee68e3b11ef61db36da7d9d4b6487966a1a784d5af7e. -/
+/-- The source amount is expressed in years. -/
+def asic_65_years : Nat := 2
+theorem asic_65_years_equals_2 : asic_65_years = 2 := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -18174,5 +18669,269 @@ theorem asic_60_account_input_assignments_are_distinct : (booleanAssignments 3).
 theorem asic_60_account_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem asic_60_account_truth_table_true_count : booleanTrueCount asic_60_account_truth_table = 3 := by decide
 theorem asic_60_account_truth_table_false_count : booleanFalseCount asic_60_account_truth_table = 5 := by decide
+
+def asic_61_refer_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [questionOfLaw, arisingAtHearing] =>
+        asic_61_refer questionOfLaw arisingAtHearing
+    | _ => false)
+theorem asic_61_refer_truth_table_row_count : asic_61_refer_truth_table.length = 4 := by simp [asic_61_refer_truth_table, booleanAssignments_length]
+theorem asic_61_refer_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_61_refer_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_61_refer_truth_table_true_count : booleanTrueCount asic_61_refer_truth_table = 1 := by decide
+theorem asic_61_refer_truth_table_false_count : booleanFalseCount asic_61_refer_truth_table = 3 := by decide
+
+def asic_61_pending_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [referred, relatedMatter, pending, relevantDecision] =>
+        asic_61_pending referred relatedMatter pending relevantDecision
+    | _ => false)
+theorem asic_61_pending_truth_table_row_count : asic_61_pending_truth_table.length = 16 := by simp [asic_61_pending_truth_table, booleanAssignments_length]
+theorem asic_61_pending_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_61_pending_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_61_pending_truth_table_true_count : booleanTrueCount asic_61_pending_truth_table = 1 := by decide
+theorem asic_61_pending_truth_table_false_count : booleanFalseCount asic_61_pending_truth_table = 15 := by decide
+
+def asic_61_inconsistent_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [referred, relatedMatter, inconsistent] =>
+        asic_61_inconsistent referred relatedMatter inconsistent
+    | _ => false)
+theorem asic_61_inconsistent_truth_table_row_count : asic_61_inconsistent_truth_table.length = 8 := by simp [asic_61_inconsistent_truth_table, booleanAssignments_length]
+theorem asic_61_inconsistent_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_61_inconsistent_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_61_inconsistent_truth_table_true_count : booleanTrueCount asic_61_inconsistent_truth_table = 1 := by decide
+theorem asic_61_inconsistent_truth_table_false_count : booleanFalseCount asic_61_inconsistent_truth_table = 7 := by decide
+
+def asic_61_send_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [referred, documentsBeforeAsic] =>
+        asic_61_send referred documentsBeforeAsic
+    | _ => false)
+theorem asic_61_send_truth_table_row_count : asic_61_send_truth_table.length = 4 := by simp [asic_61_send_truth_table, booleanAssignments_length]
+theorem asic_61_send_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_61_send_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_61_send_truth_table_true_count : booleanTrueCount asic_61_send_truth_table = 1 := by decide
+theorem asic_61_send_truth_table_false_count : booleanFalseCount asic_61_send_truth_table = 3 := by decide
+
+def asic_61_return_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [referred, proceedingEnded] =>
+        asic_61_return referred proceedingEnded
+    | _ => false)
+theorem asic_61_return_truth_table_row_count : asic_61_return_truth_table.length = 4 := by simp [asic_61_return_truth_table, booleanAssignments_length]
+theorem asic_61_return_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_61_return_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_61_return_truth_table_true_count : booleanTrueCount asic_61_return_truth_table = 1 := by decide
+theorem asic_61_return_truth_table_false_count : booleanFalseCount asic_61_return_truth_table = 3 := by decide
+
+def asic_62_member_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [member, functionsAsMember, hearingConnection] =>
+        asic_62_member member functionsAsMember hearingConnection
+    | _ => false)
+theorem asic_62_member_truth_table_row_count : asic_62_member_truth_table.length = 8 := by simp [asic_62_member_truth_table, booleanAssignments_length]
+theorem asic_62_member_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_62_member_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_62_member_truth_table_true_count : booleanTrueCount asic_62_member_truth_table = 1 := by decide
+theorem asic_62_member_truth_table_false_count : booleanFalseCount asic_62_member_truth_table = 7 := by decide
+
+def asic_62_delegate_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [delegate, delegatedFunction, hearingConnection] =>
+        asic_62_delegate delegate delegatedFunction hearingConnection
+    | _ => false)
+theorem asic_62_delegate_truth_table_row_count : asic_62_delegate_truth_table.length = 8 := by simp [asic_62_delegate_truth_table, booleanAssignments_length]
+theorem asic_62_delegate_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_62_delegate_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_62_delegate_truth_table_true_count : booleanTrueCount asic_62_delegate_truth_table = 1 := by decide
+theorem asic_62_delegate_truth_table_false_count : booleanFalseCount asic_62_delegate_truth_table = 7 := by decide
+
+def asic_62_representative_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appearingOnBehalf, hearing] =>
+        asic_62_representative appearingOnBehalf hearing
+    | _ => false)
+theorem asic_62_representative_truth_table_row_count : asic_62_representative_truth_table.length = 4 := by simp [asic_62_representative_truth_table, booleanAssignments_length]
+theorem asic_62_representative_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_62_representative_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_62_representative_truth_table_true_count : booleanTrueCount asic_62_representative_truth_table = 1 := by decide
+theorem asic_62_representative_truth_table_false_count : booleanFalseCount asic_62_representative_truth_table = 3 := by decide
+
+def asic_62_witness_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [summoned58, orWitness, subjectToAct] =>
+        asic_62_witness summoned58 orWitness subjectToAct
+    | _ => false)
+theorem asic_62_witness_truth_table_row_count : asic_62_witness_truth_table.length = 8 := by simp [asic_62_witness_truth_table, booleanAssignments_length]
+theorem asic_62_witness_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_62_witness_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_62_witness_truth_table_true_count : booleanTrueCount asic_62_witness_truth_table = 3 := by decide
+theorem asic_62_witness_truth_table_false_count : booleanFalseCount asic_62_witness_truth_table = 5 := by decide
+
+def asic_63_primary_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [listedRequirement, failed, intentional, reckless] =>
+        asic_63_primary listedRequirement failed intentional reckless
+    | _ => false)
+theorem asic_63_primary_truth_table_row_count : asic_63_primary_truth_table.length = 16 := by simp [asic_63_primary_truth_table, booleanAssignments_length]
+theorem asic_63_primary_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_63_primary_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_63_primary_truth_table_true_count : booleanTrueCount asic_63_primary_truth_table = 3 := by decide
+theorem asic_63_primary_truth_table_false_count : booleanFalseCount asic_63_primary_truth_table = 13 := by decide
+
+def asic_63_two_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [listedRequirement, failed] =>
+        asic_63_two listedRequirement failed
+    | _ => false)
+theorem asic_63_two_truth_table_row_count : asic_63_two_truth_table.length = 4 := by simp [asic_63_two_truth_table, booleanAssignments_length]
+theorem asic_63_two_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_63_two_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_63_two_truth_table_true_count : booleanTrueCount asic_63_two_truth_table = 1 := by decide
+theorem asic_63_two_truth_table_false_count : booleanFalseCount asic_63_two_truth_table = 3 := by decide
+
+def asic_63_three_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [listedRequirement, failed] =>
+        asic_63_three listedRequirement failed
+    | _ => false)
+theorem asic_63_three_truth_table_row_count : asic_63_three_truth_table.length = 4 := by simp [asic_63_three_truth_table, booleanAssignments_length]
+theorem asic_63_three_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_63_three_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_63_three_truth_table_true_count : booleanTrueCount asic_63_three_truth_table = 1 := by decide
+theorem asic_63_three_truth_table_false_count : booleanFalseCount asic_63_three_truth_table = 3 := by decide
+
+def asic_63_four_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [listedRequirement, failed] =>
+        asic_63_four listedRequirement failed
+    | _ => false)
+theorem asic_63_four_truth_table_row_count : asic_63_four_truth_table.length = 4 := by simp [asic_63_four_truth_table, booleanAssignments_length]
+theorem asic_63_four_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_63_four_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_63_four_truth_table_true_count : booleanTrueCount asic_63_four_truth_table = 1 := by decide
+theorem asic_63_four_truth_table_false_count : booleanFalseCount asic_63_four_truth_table = 3 := by decide
+
+def asic_63_excuse_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [subsectionListed, reasonableExcuse] =>
+        asic_63_excuse subsectionListed reasonableExcuse
+    | _ => false)
+theorem asic_63_excuse_truth_table_row_count : asic_63_excuse_truth_table.length = 4 := by simp [asic_63_excuse_truth_table, booleanAssignments_length]
+theorem asic_63_excuse_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_63_excuse_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_63_excuse_truth_table_true_count : booleanTrueCount asic_63_excuse_truth_table = 1 := by decide
+theorem asic_63_excuse_truth_table_false_count : booleanFalseCount asic_63_excuse_truth_table = 3 := by decide
+
+def asic_63_explained_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [paragraph1d, explainedBestKnowledgeBelief] =>
+        asic_63_explained paragraph1d explainedBestKnowledgeBelief
+    | _ => false)
+theorem asic_63_explained_truth_table_row_count : asic_63_explained_truth_table.length = 4 := by simp [asic_63_explained_truth_table, booleanAssignments_length]
+theorem asic_63_explained_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_63_explained_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_63_explained_truth_table_true_count : booleanTrueCount asic_63_explained_truth_table = 1 := by decide
+theorem asic_63_explained_truth_table_false_count : booleanFalseCount asic_63_explained_truth_table = 3 := by decide
+
+def asic_63_stated_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [paragraph1e, statedBestKnowledgeBelief] =>
+        asic_63_stated paragraph1e statedBestKnowledgeBelief
+    | _ => false)
+theorem asic_63_stated_truth_table_row_count : asic_63_stated_truth_table.length = 4 := by simp [asic_63_stated_truth_table, booleanAssignments_length]
+theorem asic_63_stated_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_63_stated_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_63_stated_truth_table_true_count : booleanTrueCount asic_63_stated_truth_table = 1 := by decide
+theorem asic_63_stated_truth_table_false_count : booleanFalseCount asic_63_stated_truth_table = 3 := by decide
+
+def asic_63_performed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [paragraph1f, performedToExtentCapable] =>
+        asic_63_performed paragraph1f performedToExtentCapable
+    | _ => false)
+theorem asic_63_performed_truth_table_row_count : asic_63_performed_truth_table.length = 4 := by simp [asic_63_performed_truth_table, booleanAssignments_length]
+theorem asic_63_performed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_63_performed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_63_performed_truth_table_true_count : booleanTrueCount asic_63_performed_truth_table = 1 := by decide
+theorem asic_63_performed_truth_table_false_count : booleanFalseCount asic_63_performed_truth_table = 3 := by decide
+
+def asic_64_information_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [purportedCompliance, examination, falseOrMisleading, material] =>
+        asic_64_information purportedCompliance examination falseOrMisleading material
+    | _ => false)
+theorem asic_64_information_truth_table_row_count : asic_64_information_truth_table.length = 16 := by simp [asic_64_information_truth_table, booleanAssignments_length]
+theorem asic_64_information_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_64_information_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_64_information_truth_table_true_count : booleanTrueCount asic_64_information_truth_table = 3 := by decide
+theorem asic_64_information_truth_table_false_count : booleanFalseCount asic_64_information_truth_table = 13 := by decide
+
+def asic_64_evidence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [hearingEvidence, falseOrMisleading, material] =>
+        asic_64_evidence hearingEvidence falseOrMisleading material
+    | _ => false)
+theorem asic_64_evidence_truth_table_row_count : asic_64_evidence_truth_table.length = 8 := by simp [asic_64_evidence_truth_table, booleanAssignments_length]
+theorem asic_64_evidence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_64_evidence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_64_evidence_truth_table_true_count : booleanTrueCount asic_64_evidence_truth_table = 1 := by decide
+theorem asic_64_evidence_truth_table_false_count : booleanFalseCount asic_64_evidence_truth_table = 7 := by decide
+
+def asic_64_defence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [subsection1Or2, proved, contemporaneousReasonableBeliefTrueNotMisleading] =>
+        asic_64_defence subsection1Or2 proved contemporaneousReasonableBeliefTrueNotMisleading
+    | _ => false)
+theorem asic_64_defence_truth_table_row_count : asic_64_defence_truth_table.length = 8 := by simp [asic_64_defence_truth_table, booleanAssignments_length]
+theorem asic_64_defence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_64_defence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_64_defence_truth_table_true_count : booleanTrueCount asic_64_defence_truth_table = 1 := by decide
+theorem asic_64_defence_truth_table_false_count : booleanFalseCount asic_64_defence_truth_table = 7 := by decide
+
+def asic_65_obstruction_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [conduct, resultsInObstructionOrHindering, personExercisingPartPower] =>
+        asic_65_obstruction conduct resultsInObstructionOrHindering personExercisingPartPower
+    | _ => false)
+theorem asic_65_obstruction_truth_table_row_count : asic_65_obstruction_truth_table.length = 8 := by simp [asic_65_obstruction_truth_table, booleanAssignments_length]
+theorem asic_65_obstruction_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_65_obstruction_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_65_obstruction_truth_table_true_count : booleanTrueCount asic_65_obstruction_truth_table = 1 := by decide
+theorem asic_65_obstruction_truth_table_false_count : booleanFalseCount asic_65_obstruction_truth_table = 7 := by decide
+
+def asic_65_excuse_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [reasonableExcuse] =>
+        asic_65_excuse reasonableExcuse
+    | _ => false)
+theorem asic_65_excuse_truth_table_row_count : asic_65_excuse_truth_table.length = 2 := by simp [asic_65_excuse_truth_table, booleanAssignments_length]
+theorem asic_65_excuse_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_65_excuse_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_65_excuse_truth_table_true_count : booleanTrueCount asic_65_excuse_truth_table = 1 := by decide
+theorem asic_65_excuse_truth_table_false_count : booleanFalseCount asic_65_excuse_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

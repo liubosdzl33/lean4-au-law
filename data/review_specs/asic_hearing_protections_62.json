@@ -1,0 +1,147 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "62",
+  "provision_key": "v3:fb32030bd7fc5eaee60633d6cee22933b0e711e3aded63436cbcdeac4564dc80",
+  "provision_sha256": "846abdfab656366837792bacb4a5038b00320e844703f50a7f8ef7d897c05e12",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "62": {
+      "start": 0,
+      "end": 819,
+      "sha256": "846abdfab656366837792bacb4a5038b00320e844703f50a7f8ef7d897c05e12"
+    },
+    "62(1)": {
+      "start": 30,
+      "end": 223,
+      "sha256": "360bb4e901c994933e694ffaef57141e5a5f0f394458c5c8aee306ea474e300a"
+    },
+    "62(1A)": {
+      "start": 224,
+      "end": 413,
+      "sha256": "5724654594c1ad374608913233402b743903c06608d7698a5e962c521c0c6f1a"
+    },
+    "62(2)": {
+      "start": 414,
+      "end": 616,
+      "sha256": "985a178abc2a3402cdf9e92d6cb7374cb008a015a909aa6037fb149c73b47158"
+    },
+    "62(3)": {
+      "start": 617,
+      "end": 819,
+      "sha256": "c971f8b42a730ff96026315c1054e50e65b1d14f37716bc00115e80ddb11d524"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_62_member",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "member",
+        "functionsAsMember",
+        "hearingConnection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "functionsAsMember"
+          },
+          {
+            "var": "hearingConnection"
+          }
+        ]
+      },
+      "review_note": "A member has the protection and immunity of a High Court Justice in the specified function.",
+      "passage_ids": [
+        "62(1)"
+      ]
+    },
+    {
+      "id": "asic_62_delegate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "delegate",
+        "delegatedFunction",
+        "hearingConnection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "delegate"
+          },
+          {
+            "var": "delegatedFunction"
+          },
+          {
+            "var": "hearingConnection"
+          }
+        ]
+      },
+      "review_note": "A delegate has the same protection and immunity for a delegated function relating to a hearing.",
+      "passage_ids": [
+        "62(1A)"
+      ]
+    },
+    {
+      "id": "asic_62_representative",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "appearingOnBehalf",
+        "hearing"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appearingOnBehalf"
+          },
+          {
+            "var": "hearing"
+          }
+        ]
+      },
+      "review_note": "A person appearing on another’s behalf has the protection and immunity of a High Court barrister appearing for a party.",
+      "passage_ids": [
+        "62(2)"
+      ]
+    },
+    {
+      "id": "asic_62_witness",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "summoned58",
+        "orWitness",
+        "subjectToAct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "summoned58"
+              },
+              {
+                "var": "orWitness"
+              }
+            ]
+          },
+          {
+            "var": "subjectToAct"
+          }
+        ]
+      },
+      "review_note": "Subject to the Act, a summoned person or witness has the protection of a High Court witness.",
+      "passage_ids": [
+        "62(3)"
+      ]
+    }
+  ]
+}

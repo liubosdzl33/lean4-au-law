@@ -1,0 +1,60 @@
+{
+  "source_key": "ombudsman-act-1976",
+  "version_id": "C2026C00475",
+  "source_sha256": "63036cacf9f4ad331ab0312f9fd1821cceb21815def95a2a1b4a60e2b764514a",
+  "source_url": "https://www.legislation.gov.au/C2004A01611/2026-10-17/2026-10-17/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/OmbudsmanComplaints.lean",
+  "extractor": "commonwealth-provisions-v5",
+  "sections": {
+    "5": {
+      "locator": "Part II \u2014 Establishment, functions, powers and duties of the Ombudsman / Division 1 \u2014 Establishment and functions / section 5 Functions of Ombudsman",
+      "provision_key": "v3:2dd6ccb3ebd52b9ce4cf41ce569f56baa638a696bde84de396754b3c3cd3be8c",
+      "text_sha256": "ba13b6773f848b6052fbd7c6214c0d0e2ec5b7b46ea9b3d7b5c67bd2e9745a7c"
+    },
+    "6": {
+      "locator": "Part II \u2014 Establishment, functions, powers and duties of the Ombudsman / Division 1 \u2014 Establishment and functions / section 6 Discretion not to investigate certain complaints",
+      "provision_key": "v3:80737bddaa01df269c8bcdc33b02c2ef3a4bbcd1e74ea5379e1ae05b1d85b3b3",
+      "text_sha256": "44125f664be1b603e7f42688b035a5cdac4adaa300e2993b8095784babe69331"
+    },
+    "7": {
+      "locator": "Part II \u2014 Establishment, functions, powers and duties of the Ombudsman / Division 1 \u2014 Establishment and functions / section 7 Complaints",
+      "provision_key": "v3:d64ebf1252cfa80ac88d955691defa1732081f5734da59ec1c3c36823e55d1a6",
+      "text_sha256": "9fff1b482c68dae742cad08ed96b0f4b7dc1f96f3665748df3b1d7fbed297c48"
+    },
+    "7A": {
+      "locator": "Part II \u2014 Establishment, functions, powers and duties of the Ombudsman / Division 1 \u2014 Establishment and functions / section 7A Preliminary inquiries",
+      "provision_key": "v3:3e35862f38618c0fae3e4d61a0015dad29ee2e62ef2c949d520118773da9602f",
+      "text_sha256": "1a53bc6872b2a7f86ea8eb1983c05087fb4d9bbcfb4577f312828b5b3d617ec1"
+    },
+    "8": {
+      "locator": "Part II \u2014 Establishment, functions, powers and duties of the Ombudsman / Division 1 \u2014 Establishment and functions / section 8 Investigations",
+      "provision_key": "v3:5f77f77cf332c7920b814891e38802bcbbe41d1f1e985dea541dee505765e636",
+      "text_sha256": "0ef9ef3d0af50493620c88b11557dc0eaebde34fa93f1935d0ba2ac620ba0a80"
+    },
+    "12": {
+      "locator": "Part II \u2014 Establishment, functions, powers and duties of the Ombudsman / Division 1 \u2014 Establishment and functions / section 12 Complainant and Department etc. to be informed",
+      "provision_key": "v3:5427da531acb3ea5d864da790da69912b7a394a38ebb2aa9f2c17662ef4e1998",
+      "text_sha256": "ea657fdbb5182a586ebc6c097156b10b1e37eed4fe7bb3abfd3b071b5cd3b9e0"
+    },
+    "15": {
+      "locator": "Part II \u2014 Establishment, functions, powers and duties of the Ombudsman / Division 2 \u2014 Reports / section 15 Reports by Ombudsman",
+      "provision_key": "v3:95bbab2b4410ceddf6eee1ba09e58d11eaf69b6bad22dd8185b65d53ca464a0b",
+      "text_sha256": "9eee23542940fe4844f77329354a2c6dd8021b59f6cf35731e76210fd7e5830c"
+    },
+    "16": {
+      "locator": "Part II \u2014 Establishment, functions, powers and duties of the Ombudsman / Division 2 \u2014 Reports / section 16 Reports where appropriate action not taken on Ombudsman\u2019s report",
+      "provision_key": "v3:42f3076368f66f957b8816cf8137166a5e75f822b9d1589dcfdde87a6eb51ad8",
+      "text_sha256": "dbe423251e6def85189dd754fde4cf6f7986f57e5b222f7bbc39c6ac4e7ce53e"
+    },
+    "17": {
+      "locator": "Part II \u2014 Establishment, functions, powers and duties of the Ombudsman / Division 2 \u2014 Reports / section 17 Special reports to Parliament",
+      "provision_key": "v3:221887f58f1e1538bcf1eae370c7c79579d6463f600110d3114189024c42a45a",
+      "text_sha256": "ef53c15f967d986c8da5eab9cbd48c0521e4c0b7bd6cae3d4b254feee9972629"
+    },
+    "19": {
+      "locator": "Part II \u2014 Establishment, functions, powers and duties of the Ombudsman / Division 2 \u2014 Reports / section 19 Reports to Parliament",
+      "provision_key": "v3:1ffffb0060f2f0b6e7d39448331171c0e2ca9375a8d8478e59aafc454251d54c",
+      "text_sha256": "c291697e9d36411b474d5e24378edbc581d7fe80d073a1ef2dcd6cc2beacefb2"
+    }
+  }
+}

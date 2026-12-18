@@ -1,0 +1,26 @@
+{
+  "jurisdiction": "Commonwealth of Australia",
+  "publisher": "Federal Register of Legislation; Office of Parliamentary Counsel",
+  "checked_at": "2026-12-19",
+  "reuse": {
+    "license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.legislation.gov.au/terms-of-use",
+    "attribution_template": "Sourced from the Federal Register of Legislation at 2026-12-19. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au."
+  },
+  "sources": [
+    {
+      "key": "ombudsman-act-1976",
+      "title": "Ombudsman Act 1976",
+      "series_id": "C2004A01611",
+      "version_id": "C2026C00475",
+      "version_date": "2026-10-17",
+      "status": "inForce",
+      "status_as_at": "2026-12-19",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2004A01611/2026-10-17/2026-10-17/text/original/epub",
+      "sha256": "63036cacf9f4ad331ab0312f9fd1821cceb21815def95a2a1b4a60e2b764514a"
+    }
+  ],
+  "purpose": "Pin the official compilation for structural extraction and gradual source-bound formalisation."
+}

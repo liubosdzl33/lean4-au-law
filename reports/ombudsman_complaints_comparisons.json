@@ -1,0 +1,119 @@
+{
+  "source_sha256": "63036cacf9f4ad331ab0312f9fd1821cceb21815def95a2a1b4a60e2b764514a",
+  "drafts_sha256": "0637ef5cba359c71afddd2b14f00a9e7040738b3bb20a1f26a13c55aa26f0db2",
+  "model_sha256": "aff21fdc495170597cae42907b80d5c0fa7295727d571f83077a64b1eabab412",
+  "checks_sha256": "ca7eebe12e30aa152ddbe05f978472abed793c17c6f8acd0e7f38b03c9e6c6f5",
+  "usage": {
+    "attempts": 8,
+    "prompt_tokens": 3561,
+    "generated_tokens": 1473,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "6(3)",
+      "status": "compared",
+      "assumptions": "The right is the court or statutory tribunal review right in subsection 6(3).",
+      "cases": 8,
+      "disagreements": 0,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "6(4)",
+      "status": "compared",
+      "assumptions": "The supplied practice and review findings concern the same action.",
+      "cases": 16,
+      "disagreements": 2,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "adequate_practice": false,
+            "reviewed_or_planned": false,
+            "entitled_to_review": true,
+            "reasonable_to_seek": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "adequate_practice": false,
+            "reviewed_or_planned": true,
+            "entitled_to_review": true,
+            "reasonable_to_seek": true
+          },
+          "draft": true,
+          "model": false
+        }
+      ]
+    },
+    {
+      "section": "8(5)",
+      "status": "compared",
+      "assumptions": "Each opportunity includes appearing and making submissions before completion. Body and person findings may overlap.",
+      "cases": 24,
+      "disagreements": 4,
+      "excluded_cases": 8,
+      "unrestricted_disagreements": 12,
+      "witnesses": [
+        {
+          "inputs": {
+            "critical_body": true,
+            "body_principal_opportunity": false,
+            "concerned_officer_opportunity": false,
+            "critical_person": true,
+            "person_opportunity": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "critical_body": true,
+            "body_principal_opportunity": false,
+            "concerned_officer_opportunity": true,
+            "critical_person": true,
+            "person_opportunity": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "critical_body": true,
+            "body_principal_opportunity": true,
+            "concerned_officer_opportunity": false,
+            "critical_person": true,
+            "person_opportunity": true
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "critical_body": true,
+            "body_principal_opportunity": true,
+            "concerned_officer_opportunity": true,
+            "critical_person": true,
+            "person_opportunity": false
+          },
+          "draft": true,
+          "model": false
+        }
+      ]
+    },
+    {
+      "section": "12(1)",
+      "status": "no valid draft",
+      "assumptions": "The complaint concerns a covered body; an excusing arrangement applies to the relevant class.",
+      "cases": 0,
+      "disagreements": null,
+      "witnesses": []
+    }
+  ],
+  "limits": "Disagreements concern candidate encodings under supplied findings."
+}

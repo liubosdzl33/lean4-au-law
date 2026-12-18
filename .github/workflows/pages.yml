@@ -18,6 +18,7 @@ on:
       - 'data/electoral_roll_routes_source.json'
       - 'data/national_health_administration_source.json'
       - 'data/administrative_review_tribunal_source.json'
+      - 'data/ombudsman_complaints_source.json'
       - 'reports/corporations_version_bridge.json'
       - 'data/reviewed_rules.json'
       - 'data/reviewed_passages.json'

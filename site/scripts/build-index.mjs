@@ -7,6 +7,8 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/OMBUDSMAN_COMPLAINTS.md': ['Legal models', 'Ombudsman complaint procedures', 'Discretion, redress, investigation safeguards and reporting.'],
+  'reports/ombudsman_complaints_conflicts.md': ['Methods & evidence', 'Ombudsman interaction checks', 'Selected review barriers and local draft disagreements.'],
   'docs/ADMINISTRATIVE_REVIEW_TRIBUNAL.md': ['Legal models', 'Administrative Review Tribunal procedures', 'Review access, document deadlines, decision changes and stays.'],
   'reports/administrative_review_tribunal_conflicts.md': ['Methods & evidence', 'Tribunal interaction checks', 'Selected cross-law checks and local draft disagreements.'],
   'docs/NATIONAL_HEALTH_ADMINISTRATION.md': ['Legal models', 'National Health Act administration', 'Claims, debt notices, review and recommendation procedures.'],

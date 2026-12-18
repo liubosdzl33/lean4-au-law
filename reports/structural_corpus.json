@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "9004f7efdcc532457f2c2dc7e67748f0f85e373a55cb080bdaecaff76a4d2e87",
+  "manifest_sha256": "ad2a54914a3bad0d7c43b08dec137746005a5ea24cbda925270b299c74b11fc8",
   "extractor_version": 5,
   "sources": [
     {
@@ -353,10 +353,21 @@
       "reference_candidates": 969,
       "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceNationalHealthAct1953.lean",
       "lean_sha256": "5d69e32ae9e01bd3bcc472bc870675932aecc0ce9f273706e1e07dd8fdc97b85"
+    },
+    {
+      "source_key": "ombudsman-act-1976",
+      "version_id": "C2026C00475",
+      "source_sha256": "63036cacf9f4ad331ab0312f9fd1821cceb21815def95a2a1b4a60e2b764514a",
+      "extractor_version": 5,
+      "heading_candidates": 208,
+      "local_label_candidates": 286,
+      "reference_candidates": 558,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceOmbudsmanAct1976.lean",
+      "lean_sha256": "91fe6f939a42cf448fc288083552ff091dd3551976d77c1fa2fb05fee1169640"
     }
   ],
-  "heading_candidates": 33439,
-  "local_label_candidates": 24855,
-  "reference_candidates": 77534,
+  "heading_candidates": 33647,
+  "local_label_candidates": 25141,
+  "reference_candidates": 78092,
   "limits": "Heading and reference candidates are parser output, not a complete legal inventory or resolved references."
 }

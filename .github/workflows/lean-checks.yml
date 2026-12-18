@@ -35,6 +35,11 @@ jobs:
           python3 tools/verify_administrative_review_tribunal.py --check --verify-lean
           python3 tools/compare_administrative_review_tribunal_drafts.py --check --verify-lean
           lake env lean examples/TribunalHealthInteraction.lean
+      - name: Check Ombudsman complaint procedures
+        run: |
+          python3 tools/verify_ombudsman_complaints.py --check --verify-lean
+          python3 tools/compare_ombudsman_complaints_drafts.py --check --verify-lean
+          lake env lean examples/OmbudsmanTribunalInteraction.lean
       - name: Check Electoral Act roll routes
         run: |
           python3 tools/verify_electoral_roll_routes.py --check --verify-lean

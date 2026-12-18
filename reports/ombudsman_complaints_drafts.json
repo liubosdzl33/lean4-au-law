@@ -1,0 +1,718 @@
+{
+  "config": {
+    "source_key": "ombudsman-act-1976",
+    "version_id": "C2026C00475",
+    "source_sha256": "63036cacf9f4ad331ab0312f9fd1821cceb21815def95a2a1b4a60e2b764514a",
+    "model": "qwen3:8b",
+    "jobs": {
+      "6(3)": [
+        "W",
+        "h",
+        "e",
+        "n",
+        " ",
+        "m",
+        "a",
+        "y",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "O",
+        "m",
+        "b",
+        "u",
+        "d",
+        "s",
+        "m",
+        "a",
+        "n",
+        " ",
+        "d",
+        "e",
+        "c",
+        "l",
+        "i",
+        "n",
+        "e",
+        " ",
+        "b",
+        "e",
+        "c",
+        "a",
+        "u",
+        "s",
+        "e",
+        " ",
+        "a",
+        "n",
+        " ",
+        "a",
+        "v",
+        "a",
+        "i",
+        "l",
+        "a",
+        "b",
+        "l",
+        "e",
+        " ",
+        "r",
+        "e",
+        "v",
+        "i",
+        "e",
+        "w",
+        " ",
+        "r",
+        "i",
+        "g",
+        "h",
+        "t",
+        " ",
+        "w",
+        "a",
+        "s",
+        " ",
+        "n",
+        "o",
+        "t",
+        " ",
+        "e",
+        "x",
+        "e",
+        "r",
+        "c",
+        "i",
+        "s",
+        "e",
+        "d",
+        "?"
+      ],
+      "6(4)": [
+        "W",
+        "h",
+        "e",
+        "n",
+        " ",
+        "i",
+        "s",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "a",
+        "d",
+        "m",
+        "i",
+        "n",
+        "i",
+        "s",
+        "t",
+        "r",
+        "a",
+        "t",
+        "i",
+        "v",
+        "e",
+        " ",
+        "r",
+        "e",
+        "v",
+        "i",
+        "e",
+        "w",
+        " ",
+        "p",
+        "r",
+        "a",
+        "c",
+        "t",
+        "i",
+        "c",
+        "e",
+        " ",
+        "g",
+        "r",
+        "o",
+        "u",
+        "n",
+        "d",
+        " ",
+        "f",
+        "o",
+        "r",
+        " ",
+        "d",
+        "e",
+        "c",
+        "l",
+        "i",
+        "n",
+        "i",
+        "n",
+        "g",
+        " ",
+        "a",
+        "v",
+        "a",
+        "i",
+        "l",
+        "a",
+        "b",
+        "l",
+        "e",
+        "?"
+      ],
+      "8(5)": [
+        "W",
+        "h",
+        "e",
+        "n",
+        " ",
+        "a",
+        "r",
+        "e",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "o",
+        "p",
+        "p",
+        "o",
+        "r",
+        "t",
+        "u",
+        "n",
+        "i",
+        "t",
+        "i",
+        "e",
+        "s",
+        " ",
+        "r",
+        "e",
+        "q",
+        "u",
+        "i",
+        "r",
+        "e",
+        "d",
+        " ",
+        "f",
+        "o",
+        "r",
+        " ",
+        "a",
+        " ",
+        "c",
+        "r",
+        "i",
+        "t",
+        "i",
+        "c",
+        "a",
+        "l",
+        " ",
+        "r",
+        "e",
+        "p",
+        "o",
+        "r",
+        "t",
+        " ",
+        "s",
+        "a",
+        "t",
+        "i",
+        "s",
+        "f",
+        "i",
+        "e",
+        "d",
+        "?"
+      ],
+      "12(1)": [
+        "W",
+        "h",
+        "e",
+        "n",
+        " ",
+        "m",
+        "u",
+        "s",
+        "t",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "D",
+        "e",
+        "p",
+        "a",
+        "r",
+        "t",
+        "m",
+        "e",
+        "n",
+        "t",
+        " ",
+        "o",
+        "r",
+        " ",
+        "a",
+        "u",
+        "t",
+        "h",
+        "o",
+        "r",
+        "i",
+        "t",
+        "y",
+        " ",
+        "b",
+        "e",
+        " ",
+        "i",
+        "n",
+        "f",
+        "o",
+        "r",
+        "m",
+        "e",
+        "d",
+        " ",
+        "o",
+        "f",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "d",
+        "e",
+        "c",
+        "i",
+        "s",
+        "i",
+        "o",
+        "n",
+        "?"
+      ]
+    }
+  },
+  "drafts": {
+    "6(3)": {
+      "binding": {
+        "section": "6",
+        "focus": "3",
+        "start": 2879,
+        "end": 3441,
+        "text_sha256": "5e08441dde4a69f44353af9159722a9b65312c2a7884adf260ab2bc1dd18d26d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2254.12,
+            "prompt_sha256": "171b360de64ee22974d548bc8605a494633bf16f88716addc1bd7063d3c2bf99",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 419,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 168,
+            "load_duration_ns": 133082513,
+            "input_vocabulary": [
+              "right_exists_or_existed",
+              "right_exercised",
+              "reasonable_to_exercise"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2642.2,
+            "prompt_sha256": "8491844fd2df5a3c546ae199a6d75330acf08eccd8b0968897cd7811963bfb3d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 439,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 216,
+            "load_duration_ns": 132963602,
+            "input_vocabulary": [
+              "right_exists_or_existed",
+              "right_exercised",
+              "reasonable_to_exercise"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "ombudsman_decline_right_not_exercised",
+        "meaning": "the ombudsman may decline to investigate because the complainant did not exercise an available review right",
+        "inputs": [
+          "right_exists_or_existed",
+          "right_exercised",
+          "reasonable_to_exercise"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "right_exists_or_existed",
+              "value": true
+            },
+            {
+              "input": "right_exercised",
+              "value": false
+            },
+            {
+              "input": "reasonable_to_exercise",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the ombudsman's opinion on reasonableness",
+          "does not model the ombudsman's discretion in the context of the entire complaint",
+          "does not model the specific nature of the review right"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "right_exists_or_existed"
+          },
+          {
+            "not": {
+              "var": "right_exercised"
+            }
+          },
+          {
+            "var": "reasonable_to_exercise"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 561,
+        "sha256": "c22c6e6004d920778f57b720ab737390dcedca7870ccbaf5fa4ae23577b92da8",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_ombudsman_decline_right_not_exercised (arg_right_exists_or_existed arg_right_exercised arg_reasonable_to_exercise : Bool) : Bool :=\n  (arg_right_exists_or_existed && (!arg_right_exercised) && arg_reasonable_to_exercise)\ntheorem candidate_ombudsman_decline_right_not_exercised_has_true_case : candidate_ombudsman_decline_right_not_exercised true false true = true := by decide\ntheorem candidate_ombudsman_decline_right_not_exercised_has_false_case : candidate_ombudsman_decline_right_not_exercised false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "6(4)": {
+      "binding": {
+        "section": "6",
+        "focus": "4",
+        "start": 3441,
+        "end": 4275,
+        "text_sha256": "4e3790f2fcfed7afb9fefc1b4da333340088b214d46249aa8f052344fcdeb80a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3392.97,
+            "prompt_sha256": "f960f4af67e1a3d5f385908844fb7e5d63fdd0581d248f8178852b1525b51643",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 479,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 244,
+            "load_duration_ns": 133574671,
+            "input_vocabulary": [
+              "adequate_practice",
+              "reviewed_or_planned",
+              "entitled_to_review",
+              "reasonable_to_seek"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "administrative_review_ground_for_declining",
+        "meaning": "true means the Ombudsman may decide not to investigate the action or not to investigate it further",
+        "inputs": [
+          "adequate_practice",
+          "reviewed_or_planned",
+          "entitled_to_review",
+          "reasonable_to_seek"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "adequate_practice",
+              "value": true
+            },
+            {
+              "input": "reviewed_or_planned",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "entitled_to_review",
+              "value": true
+            },
+            {
+              "input": "reasonable_to_seek",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the Ombudsman's opinion on the adequacy of the practice",
+          "Does not model the specific nature of the action being reviewed",
+          "Does not model the complainant's intent or involvement"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "adequate_practice"
+              },
+              {
+                "var": "reviewed_or_planned"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "entitled_to_review"
+              },
+              {
+                "var": "reasonable_to_seek"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 833,
+        "sha256": "c83a948cb4458acc3c15b3b83481f4f0752be11eb112d9d121d265ea9ea27a74",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_administrative_review_ground_for_declining (arg_adequate_practice arg_reviewed_or_planned arg_entitled_to_review arg_reasonable_to_seek : Bool) : Bool :=\n  ((arg_adequate_practice && arg_reviewed_or_planned) || (arg_entitled_to_review && arg_reasonable_to_seek))\ntheorem candidate_administrative_review_ground_for_declining_has_true_case : candidate_administrative_review_ground_for_declining false false true true = true := by decide\ntheorem candidate_administrative_review_ground_for_declining_has_false_case : candidate_administrative_review_ground_for_declining false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "8(5)": {
+      "binding": {
+        "section": "8",
+        "focus": "5",
+        "start": 4650,
+        "end": 5614,
+        "text_sha256": "a240939fa0d44d82628ff4236e9874f736e493907bf71f490dc23bbf21b4943d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3015.26,
+            "prompt_sha256": "257a46d358e625bd9010a9ce1d4acfe0497be1fb880bff70475b5bb5b483e4f7",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 491,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 245,
+            "load_duration_ns": 132344102,
+            "input_vocabulary": [
+              "critical_body",
+              "body_principal_opportunity",
+              "concerned_officer_opportunity",
+              "critical_person",
+              "person_opportunity"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "opportunities_required_for_critical_report",
+        "meaning": "true means the opportunities are afforded as required by the Act for the report to be valid",
+        "inputs": [
+          "critical_body",
+          "body_principal_opportunity",
+          "concerned_officer_opportunity",
+          "critical_person",
+          "person_opportunity"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "critical_body",
+              "value": true
+            },
+            {
+              "input": "body_principal_opportunity",
+              "value": true
+            },
+            {
+              "input": "concerned_officer_opportunity",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "critical_person",
+              "value": true
+            },
+            {
+              "input": "person_opportunity",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "Does not model the nature or content of the opinions",
+          "Does not model the definition of 'Department', 'prescribed authority', or 'person'",
+          "Does not model the definition of 'authorized person'",
+          "Does not model the process of making submissions"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "critical_body"
+              },
+              {
+                "var": "body_principal_opportunity"
+              },
+              {
+                "var": "concerned_officer_opportunity"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "critical_person"
+              },
+              {
+                "var": "person_opportunity"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 963,
+        "sha256": "878c5e8b21d853b83ca06632f14ca6d2414fa6b9a0136bc5ed140fc426209ed1",
+        "truth_table_rows": 32,
+        "true_rows": 11,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_opportunities_required_for_critical_report (arg_critical_body arg_body_principal_opportunity arg_concerned_officer_opportunity arg_critical_person arg_person_opportunity : Bool) : Bool :=\n  ((arg_critical_body && arg_body_principal_opportunity && arg_concerned_officer_opportunity) || (arg_critical_person && arg_person_opportunity))\ntheorem candidate_opportunities_required_for_critical_report_has_true_case : candidate_opportunities_required_for_critical_report false false false true true = true := by decide\ntheorem candidate_opportunities_required_for_critical_report_has_false_case : candidate_opportunities_required_for_critical_report false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "12(1)": {
+      "binding": {
+        "section": "12",
+        "focus": "1",
+        "start": 50,
+        "end": 635,
+        "text_sha256": "459e8e69555b655e7bf718305f548ee9c6af052038bc34c31f7d125251a2fb44"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2235.25,
+            "prompt_sha256": "d0ce58815d05afbff335465039f48330f47829de8e02176fd6e05ae0b78b06c7",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 424,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 176,
+            "load_duration_ns": 127401917,
+            "input_vocabulary": [
+              "complaint_made",
+              "not_investigating",
+              "excusing_arrangement"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2345.8,
+            "prompt_sha256": "5a17d885c9edbbcd5583b38ea19806351f23eb6ce29fb1cad55b3aa9e44e5c56",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 439,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 166,
+            "load_duration_ns": 129775183,
+            "input_vocabulary": [
+              "complaint_made",
+              "not_investigating",
+              "excusing_arrangement"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1510.22,
+            "prompt_sha256": "528cf456f5af902967fa76935f8c7025971719359568802ae990924dc6b352a2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 435,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 129,
+            "load_duration_ns": 132613976,
+            "input_vocabulary": [
+              "not_investigating",
+              "excusing_arrangement"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1481.42,
+            "prompt_sha256": "528cf456f5af902967fa76935f8c7025971719359568802ae990924dc6b352a2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 435,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 129,
+            "load_duration_ns": 134482305,
+            "input_vocabulary": [
+              "not_investigating",
+              "excusing_arrangement"
+            ]
+          },
+          "error": "declare all supplied input names"
+        }
+      ]
+    }
+  }
+}

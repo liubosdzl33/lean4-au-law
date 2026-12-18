@@ -18,6 +18,7 @@
     "data/campaign_manifests/freedom-of-information-act-1982-C2026C00433.json": "1445de2044f645fe78100d8f2dbf551733a977465d6a7ca697115b59eb18ac9e",
     "data/campaign_manifests/judiciary-act-1903-C2024C00864.json": "a3e3eac86c00f082925c4a3accf8e90b4fd2469c84b1308ada9f59af0bdb22cd",
     "data/campaign_manifests/national-health-act-1953-C2026C00540.json": "c8a70d9990f65a606d1b5006cfaef72bf8087098fe8859cf3089eca345e935df",
+    "data/campaign_manifests/ombudsman-act-1976-C2026C00475.json": "feef4154cd6e946f4d7c68dc4b16fe2a988d071fc00e6733965f89eda08b8703",
     "data/campaign_manifests/privacy-act-1988-C2026C00555.json": "1657b7db6ff2efedefc03656d675e6f76f52e52cf49cf0b18f46fd02cabdb293",
     "data/campaign_manifests/social-security-act-1991-C2026C00519.json": "f27af53503a9d9b379d94da5c5619c7e6c69f3cbbd4478d7841dfa844938eae7",
     "data/campaign_manifests/taxation-administration-act-1953-C2026C00516.json": "74700d2f1b5e0aba9ffcde1234847965571990a3991fb864ec16efcc92abfd51"
@@ -470,6 +471,20 @@
       "sha256": "9912cce972aaa09bc52205d2697da499eb31ced677d1203b2e40344bcd6c1bc4",
       "origin_manifest": "data/campaign_manifests/national-health-act-1953-C2026C00540.json",
       "module_name": "SourceNationalHealthAct1953"
+    },
+    {
+      "key": "ombudsman-act-1976",
+      "title": "Ombudsman Act 1976",
+      "series_id": "C2004A01611",
+      "version_id": "C2026C00475",
+      "version_date": "2026-10-17",
+      "status": "inForce",
+      "status_as_at": "2026-12-19",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2004A01611/2026-10-17/2026-10-17/text/original/epub",
+      "sha256": "63036cacf9f4ad331ab0312f9fd1821cceb21815def95a2a1b4a60e2b764514a",
+      "origin_manifest": "data/campaign_manifests/ombudsman-act-1976-C2026C00475.json",
+      "module_name": "SourceOmbudsmanAct1976"
     }
   ],
   "limits": "Pinned versions from reviewed and campaign manifests. Presence does not imply substantive formalisation."

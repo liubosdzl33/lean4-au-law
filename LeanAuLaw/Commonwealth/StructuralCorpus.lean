@@ -31,6 +31,7 @@ import LeanAuLaw.Commonwealth.Generated.Structure.SourceCorporationsAct2001VC202
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceCriminalCodeAct1995VC2026C00538
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceDefenceAct1903
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceNationalHealthAct1953
+import LeanAuLaw.Commonwealth.Generated.Structure.SourceOmbudsmanAct1976
 
 namespace LeanAuLaw.Commonwealth.StructuralCorpus
 def instruments : Array LeanAuLaw.InstrumentStructure := #[
@@ -65,7 +66,8 @@ def instruments : Array LeanAuLaw.InstrumentStructure := #[
   LeanAuLaw.Commonwealth.Structure.SourceCorporationsAct2001VC2026C00553.instrument,
   LeanAuLaw.Commonwealth.Structure.SourceCriminalCodeAct1995VC2026C00538.instrument,
   LeanAuLaw.Commonwealth.Structure.SourceDefenceAct1903.instrument,
-  LeanAuLaw.Commonwealth.Structure.SourceNationalHealthAct1953.instrument
+  LeanAuLaw.Commonwealth.Structure.SourceNationalHealthAct1953.instrument,
+  LeanAuLaw.Commonwealth.Structure.SourceOmbudsmanAct1976.instrument
 ]
 def withCandidates : Array (LeanAuLaw.InstrumentStructure × Array LeanAuLaw.LocalReferenceCandidate) := #[
   (LeanAuLaw.Commonwealth.Structure.SourceActsInterpretationAct1901.instrument, LeanAuLaw.Commonwealth.Structure.SourceActsInterpretationAct1901.localCandidates),
@@ -99,6 +101,7 @@ def withCandidates : Array (LeanAuLaw.InstrumentStructure × Array LeanAuLaw.Loc
   (LeanAuLaw.Commonwealth.Structure.SourceCorporationsAct2001VC2026C00553.instrument, LeanAuLaw.Commonwealth.Structure.SourceCorporationsAct2001VC2026C00553.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourceCriminalCodeAct1995VC2026C00538.instrument, LeanAuLaw.Commonwealth.Structure.SourceCriminalCodeAct1995VC2026C00538.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourceDefenceAct1903.instrument, LeanAuLaw.Commonwealth.Structure.SourceDefenceAct1903.localCandidates),
-  (LeanAuLaw.Commonwealth.Structure.SourceNationalHealthAct1953.instrument, LeanAuLaw.Commonwealth.Structure.SourceNationalHealthAct1953.localCandidates)
+  (LeanAuLaw.Commonwealth.Structure.SourceNationalHealthAct1953.instrument, LeanAuLaw.Commonwealth.Structure.SourceNationalHealthAct1953.localCandidates),
+  (LeanAuLaw.Commonwealth.Structure.SourceOmbudsmanAct1976.instrument, LeanAuLaw.Commonwealth.Structure.SourceOmbudsmanAct1976.localCandidates)
 ]
 end LeanAuLaw.Commonwealth.StructuralCorpus

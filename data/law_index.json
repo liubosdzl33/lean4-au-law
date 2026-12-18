@@ -390,6 +390,19 @@
     "manifest": "data/campaign_manifests/national-health-act-1953-C2026C00540.json"
   },
   {
+    "key": "ombudsman-act-1976",
+    "title": "Ombudsman Act 1976",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00475",
+    "date": "2026-10-17",
+    "official_url": "https://www.legislation.gov.au/C2004A01611/2026-10-17/2026-10-17/text/original/epub",
+    "register_url": "https://www.legislation.gov.au/C2004A01611/2026-10-17/2026-10-17/text/original/epub",
+    "model_path": "LeanAuLaw/Commonwealth/OmbudsmanComplaints.lean",
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceOmbudsmanAct1976.lean",
+    "status": "Selected Lean model",
+    "manifest": "data/campaign_manifests/ombudsman-act-1976-C2026C00475.json"
+  },
+  {
     "key": "privacy-act-1988",
     "title": "Privacy Act 1988",
     "jurisdiction": "Commonwealth",

@@ -1,0 +1,215 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "16",
+  "provision_key": "v3:a10f2ca236d85dd3e6da5bc17096fa1de5d607c62b14e5ea1dec713d6eb58648",
+  "provision_sha256": "c97ac9c32a77b654aac5e41eb96019a0fa39d4a9a9db0fd4e62b9b509bbdc3ec",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "16": {
+      "start": 0,
+      "end": 1312,
+      "sha256": "c97ac9c32a77b654aac5e41eb96019a0fa39d4a9a9db0fd4e62b9b509bbdc3ec"
+    },
+    "16(1)": {
+      "start": 35,
+      "end": 1033,
+      "sha256": "3b87f0ec6bfe4bae86dce6f605ca8491e02308880bac23eaa4a08f9749301f55"
+    },
+    "16(2)": {
+      "start": 1034,
+      "end": 1158,
+      "sha256": "3717f96b9ed30a61194c85b5485c357277218d0478075f2fc6f2564ac8e8b939"
+    },
+    "16(3)": {
+      "start": 1159,
+      "end": 1312,
+      "sha256": "3813e82e7fb9f0b674d6222b545d57b9bb9003ca57573a340fa73fc7688c75b9"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_16_mandatory",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "divisionInvestigation",
+        "seriousContravention",
+        "propertyProtection",
+        "urgentAmendment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divisionInvestigation"
+          },
+          {
+            "or": [
+              {
+                "var": "seriousContravention"
+              },
+              {
+                "var": "propertyProtection"
+              },
+              {
+                "var": "urgentAmendment"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An interim report is mandatory if ASIC forms any specified opinion about serious contravention, property protection or urgent amendment.",
+      "passage_ids": [
+        "16(1)"
+      ]
+    },
+    {
+      "id": "asic_16_serious_content",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "seriousContravention",
+        "findings",
+        "evidence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "seriousContravention"
+          },
+          {
+            "var": "findings"
+          },
+          {
+            "var": "evidence"
+          }
+        ]
+      },
+      "review_note": "For serious contravention the report sets out findings and supporting evidence and material.",
+      "passage_ids": [
+        "16(1)"
+      ]
+    },
+    {
+      "id": "asic_16_property_content",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "propertyProtection",
+        "mattersAssisting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "propertyProtection"
+          },
+          {
+            "var": "mattersAssisting"
+          }
+        ]
+      },
+      "review_note": "For property protection the report sets out matters that in ASIC’s opinion assist protection, preservation or prompt recovery.",
+      "passage_ids": [
+        "16(1)"
+      ]
+    },
+    {
+      "id": "asic_16_amendment_content",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "urgentAmendment",
+        "opinion",
+        "reasons"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "urgentAmendment"
+          },
+          {
+            "var": "opinion"
+          },
+          {
+            "var": "reasons"
+          }
+        ]
+      },
+      "review_note": "For urgent amendment the report sets out ASIC’s opinion and reasons.",
+      "passage_ids": [
+        "16(1)"
+      ]
+    },
+    {
+      "id": "asic_16_optional",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "divisionInvestigation"
+      ],
+      "formula": {
+        "var": "divisionInvestigation"
+      },
+      "review_note": "ASIC may prepare an interim report for a Division investigation and must if the Minister directs.",
+      "passage_ids": [
+        "16(2)"
+      ]
+    },
+    {
+      "id": "asic_16_directed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "divisionInvestigation",
+        "ministerDirected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divisionInvestigation"
+          },
+          {
+            "var": "ministerDirected"
+          }
+        ]
+      },
+      "review_note": "A ministerial direction requires an interim report.",
+      "passage_ids": [
+        "16(2)"
+      ]
+    },
+    {
+      "id": "asic_16_other_content",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "reportUnder2",
+        "asicThinksFit",
+        "ministerDirected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reportUnder2"
+          },
+          {
+            "or": [
+              {
+                "var": "asicThinksFit"
+              },
+              {
+                "var": "ministerDirected"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A subsection (2) report sets out matters ASIC thinks fit or the Minister directs.",
+      "passage_ids": [
+        "16(3)"
+      ]
+    }
+  ]
+}

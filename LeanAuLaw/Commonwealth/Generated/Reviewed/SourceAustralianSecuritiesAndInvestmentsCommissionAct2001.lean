@@ -6427,6 +6427,597 @@ theorem asic_12hd_cross_depends_on_crossProceeding :
 theorem asic_12hd_cross_rejecting_assignment :
     asic_12hd_cross false = false := rfl
 
+/- Reviewed on 2026-12-18. ASIC may investigate suspected contraventions of corporations legislation, excluding excluded provisions, as it thinks expedient for due administration.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 13 General powers of investigation / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0c652eb0a3b1e2553c23fcf61f706e7fc0b1307097075d88f7073d38f28d49f6. -/
+def asic_13_corporations (reasonSuspect corporationsContravention excluded expedientForAdministration : Bool) : Bool :=
+  (reasonSuspect && corporationsContravention && (!excluded) && expedientForAdministration)
+theorem asic_13_corporations_satisfying_assignment :
+    asic_13_corporations true true false true = true := rfl
+theorem asic_13_corporations_depends_on_reasonSuspect :
+    (asic_13_corporations false true false true = false) ∧
+      asic_13_corporations true true false true = true := by constructor <;> rfl
+theorem asic_13_corporations_depends_on_corporationsContravention :
+    (asic_13_corporations true false false true = false) ∧
+      asic_13_corporations true true false true = true := by constructor <;> rfl
+theorem asic_13_corporations_depends_on_excluded :
+    (asic_13_corporations true true false true = true) ∧
+      asic_13_corporations true true true true = false := by constructor <;> rfl
+theorem asic_13_corporations_depends_on_expedientForAdministration :
+    (asic_13_corporations true true false false = false) ∧
+      asic_13_corporations true true false true = true := by constructor <;> rfl
+theorem asic_13_corporations_rejecting_assignment :
+    asic_13_corporations false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Other law contraventions must concern management or affairs of a body corporate or managed scheme, or involve fraud or dishonesty related to a body corporate, scheme or financial products.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 13 General powers of investigation / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0c652eb0a3b1e2553c23fcf61f706e7fc0b1307097075d88f7073d38f28d49f6. -/
+def asic_13_other_law (reasonSuspect relevantJurisdictionLaw managementOrAffairs fraudDishonesty relatedEntityOrProducts expedientForAdministration : Bool) : Bool :=
+  (reasonSuspect && relevantJurisdictionLaw && (managementOrAffairs || (fraudDishonesty && relatedEntityOrProducts)) && expedientForAdministration)
+theorem asic_13_other_law_satisfying_assignment :
+    asic_13_other_law true true false true true true = true := rfl
+theorem asic_13_other_law_depends_on_reasonSuspect :
+    (asic_13_other_law false true false true true true = false) ∧
+      asic_13_other_law true true false true true true = true := by constructor <;> rfl
+theorem asic_13_other_law_depends_on_relevantJurisdictionLaw :
+    (asic_13_other_law true false false true true true = false) ∧
+      asic_13_other_law true true false true true true = true := by constructor <;> rfl
+theorem asic_13_other_law_depends_on_managementOrAffairs :
+    (asic_13_other_law true true false false false true = false) ∧
+      asic_13_other_law true true true false false true = true := by constructor <;> rfl
+theorem asic_13_other_law_depends_on_fraudDishonesty :
+    (asic_13_other_law true true false false true true = false) ∧
+      asic_13_other_law true true false true true true = true := by constructor <;> rfl
+theorem asic_13_other_law_depends_on_relatedEntityOrProducts :
+    (asic_13_other_law true true false true false true = false) ∧
+      asic_13_other_law true true false true true true = true := by constructor <;> rfl
+theorem asic_13_other_law_depends_on_expedientForAdministration :
+    (asic_13_other_law true true false true true false = false) ∧
+      asic_13_other_law true true false true true true = true := by constructor <;> rfl
+theorem asic_13_other_law_rejecting_assignment :
+    asic_13_other_law false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Suspected actual or possible unacceptable circumstances support investigation for a 657C application or other due administration.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 13 General powers of investigation / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0c652eb0a3b1e2553c23fcf61f706e7fc0b1307097075d88f7073d38f28d49f6. -/
+def asic_13_unacceptable (reasonSuspectUnacceptable purpose657C dueAdministration expedient : Bool) : Bool :=
+  (reasonSuspectUnacceptable && (purpose657C || dueAdministration) && expedient)
+theorem asic_13_unacceptable_satisfying_assignment :
+    asic_13_unacceptable true false true true = true := rfl
+theorem asic_13_unacceptable_depends_on_reasonSuspectUnacceptable :
+    (asic_13_unacceptable false false true true = false) ∧
+      asic_13_unacceptable true false true true = true := by constructor <;> rfl
+theorem asic_13_unacceptable_depends_on_purpose657C :
+    (asic_13_unacceptable true false false true = false) ∧
+      asic_13_unacceptable true true false true = true := by constructor <;> rfl
+theorem asic_13_unacceptable_depends_on_dueAdministration :
+    (asic_13_unacceptable true false false true = false) ∧
+      asic_13_unacceptable true false true true = true := by constructor <;> rfl
+theorem asic_13_unacceptable_depends_on_expedient :
+    (asic_13_unacceptable true false true false = false) ∧
+      asic_13_unacceptable true false true true = true := by constructor <;> rfl
+theorem asic_13_unacceptable_rejecting_assignment :
+    asic_13_unacceptable false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may investigate suspected past or present failure by a registered liquidator faithfully to perform duties.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 13 General powers of investigation / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0c652eb0a3b1e2553c23fcf61f706e7fc0b1307097075d88f7073d38f28d49f6. -/
+def asic_13_liquidator (reasonSuspectUnfaithfulPastOrPresent registeredLiquidator expedientForAdministration : Bool) : Bool :=
+  (reasonSuspectUnfaithfulPastOrPresent && registeredLiquidator && expedientForAdministration)
+theorem asic_13_liquidator_satisfying_assignment :
+    asic_13_liquidator true true true = true := rfl
+theorem asic_13_liquidator_depends_on_reasonSuspectUnfaithfulPastOrPresent :
+    (asic_13_liquidator false true true = false) ∧
+      asic_13_liquidator true true true = true := by constructor <;> rfl
+theorem asic_13_liquidator_depends_on_registeredLiquidator :
+    (asic_13_liquidator true false true = false) ∧
+      asic_13_liquidator true true true = true := by constructor <;> rfl
+theorem asic_13_liquidator_depends_on_expedientForAdministration :
+    (asic_13_liquidator true true false = false) ∧
+      asic_13_liquidator true true true = true := by constructor <;> rfl
+theorem asic_13_liquidator_rejecting_assignment :
+    asic_13_liquidator false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may investigate suspected Division 2 of Part 2 contraventions as it thinks appropriate.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 13 General powers of investigation / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0c652eb0a3b1e2553c23fcf61f706e7fc0b1307097075d88f7073d38f28d49f6. -/
+def asic_13_consumer (reasonSuspectDivision2Part2 appropriate : Bool) : Bool :=
+  (reasonSuspectDivision2Part2 && appropriate)
+theorem asic_13_consumer_satisfying_assignment :
+    asic_13_consumer true true = true := rfl
+theorem asic_13_consumer_depends_on_reasonSuspectDivision2Part2 :
+    (asic_13_consumer false true = false) ∧
+      asic_13_consumer true true = true := by constructor <;> rfl
+theorem asic_13_consumer_depends_on_appropriate :
+    (asic_13_consumer true false = false) ∧
+      asic_13_consumer true true = true := by constructor <;> rfl
+theorem asic_13_consumer_rejecting_assignment :
+    asic_13_consumer false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may investigate qualifying contract terms to decide whether to apply under 12GND.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 13 General powers of investigation / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0c652eb0a3b1e2553c23fcf61f706e7fc0b1307097075d88f7073d38f28d49f6. -/
+def asic_13_contract (consumerOrSmallBusiness financialProductOrServices purpose12GND expedient : Bool) : Bool :=
+  (consumerOrSmallBusiness && financialProductOrServices && purpose12GND && expedient)
+theorem asic_13_contract_satisfying_assignment :
+    asic_13_contract true true true true = true := rfl
+theorem asic_13_contract_depends_on_consumerOrSmallBusiness :
+    (asic_13_contract false true true true = false) ∧
+      asic_13_contract true true true true = true := by constructor <;> rfl
+theorem asic_13_contract_depends_on_financialProductOrServices :
+    (asic_13_contract true false true true = false) ∧
+      asic_13_contract true true true true = true := by constructor <;> rfl
+theorem asic_13_contract_depends_on_purpose12GND :
+    (asic_13_contract true true false true = false) ∧
+      asic_13_contract true true true true = true := by constructor <;> rfl
+theorem asic_13_contract_depends_on_expedient :
+    (asic_13_contract true true true false = false) ∧
+      asic_13_contract true true true true = true := by constructor <;> rfl
+theorem asic_13_contract_rejecting_assignment :
+    asic_13_contract false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Expressions defined in Division 2 of Part 2 have the same meaning in subsection (7).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 13 General powers of investigation / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 0c652eb0a3b1e2553c23fcf61f706e7fc0b1307097075d88f7073d38f28d49f6. -/
+def asic_13_definitions (definedInDivision2Part2 : Bool) : Bool :=
+  definedInDivision2Part2
+theorem asic_13_definitions_satisfying_assignment :
+    asic_13_definitions true = true := rfl
+theorem asic_13_definitions_depends_on_definedInDivision2Part2 :
+    (asic_13_definitions false = false) ∧
+      asic_13_definitions true = true := by constructor <;> rfl
+theorem asic_13_definitions_rejecting_assignment :
+    asic_13_definitions false = false := rfl
+
+/- Reviewed on 2026-12-18. The Minister may direct ASIC in writing if investigation of an eligible matter is in the public interest in this jurisdiction in the Minister’s opinion.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 14 Minister may direct investigations / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 6db26ef5d6bbc0b48f805c448f63053b586dcbe6cd01bb9603e456821abe4158. -/
+def asic_14_direction (ministerPublicInterestJurisdiction eligibleMatter writtenDirection : Bool) : Bool :=
+  (ministerPublicInterestJurisdiction && eligibleMatter && writtenDirection)
+theorem asic_14_direction_satisfying_assignment :
+    asic_14_direction true true true = true := rfl
+theorem asic_14_direction_depends_on_ministerPublicInterestJurisdiction :
+    (asic_14_direction false true true = false) ∧
+      asic_14_direction true true true = true := by constructor <;> rfl
+theorem asic_14_direction_depends_on_eligibleMatter :
+    (asic_14_direction true false true = false) ∧
+      asic_14_direction true true true = true := by constructor <;> rfl
+theorem asic_14_direction_depends_on_writtenDirection :
+    (asic_14_direction true true false = false) ∧
+      asic_14_direction true true true = true := by constructor <;> rfl
+theorem asic_14_direction_rejecting_assignment :
+    asic_14_direction false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A matter may concern an alleged or suspected corporations legislation contravention, excluding excluded provisions.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 14 Minister may direct investigations / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 6db26ef5d6bbc0b48f805c448f63053b586dcbe6cd01bb9603e456821abe4158. -/
+def asic_14_corporations (allegedOrSuspected corporationsContravention excluded : Bool) : Bool :=
+  (allegedOrSuspected && corporationsContravention && (!excluded))
+theorem asic_14_corporations_satisfying_assignment :
+    asic_14_corporations true true false = true := rfl
+theorem asic_14_corporations_depends_on_allegedOrSuspected :
+    (asic_14_corporations false true false = false) ∧
+      asic_14_corporations true true false = true := by constructor <;> rfl
+theorem asic_14_corporations_depends_on_corporationsContravention :
+    (asic_14_corporations true false false = false) ∧
+      asic_14_corporations true true false = true := by constructor <;> rfl
+theorem asic_14_corporations_depends_on_excluded :
+    (asic_14_corporations true true false = true) ∧
+      asic_14_corporations true true true = false := by constructor <;> rfl
+theorem asic_14_corporations_rejecting_assignment :
+    asic_14_corporations false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Other law matters must concern corporate management or affairs, or involve fraud or dishonesty relating to a body corporate or financial products.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 14 Minister may direct investigations / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 6db26ef5d6bbc0b48f805c448f63053b586dcbe6cd01bb9603e456821abe4158. -/
+def asic_14_other_law (allegedOrSuspected relevantJurisdictionLaw corporateManagementOrAffairs fraudDishonesty relatesCorporateOrProducts : Bool) : Bool :=
+  (allegedOrSuspected && relevantJurisdictionLaw && (corporateManagementOrAffairs || (fraudDishonesty && relatesCorporateOrProducts)))
+theorem asic_14_other_law_satisfying_assignment :
+    asic_14_other_law true true false true true = true := rfl
+theorem asic_14_other_law_depends_on_allegedOrSuspected :
+    (asic_14_other_law false true false true true = false) ∧
+      asic_14_other_law true true false true true = true := by constructor <;> rfl
+theorem asic_14_other_law_depends_on_relevantJurisdictionLaw :
+    (asic_14_other_law true false false true true = false) ∧
+      asic_14_other_law true true false true true = true := by constructor <;> rfl
+theorem asic_14_other_law_depends_on_corporateManagementOrAffairs :
+    (asic_14_other_law true true false false false = false) ∧
+      asic_14_other_law true true true false false = true := by constructor <;> rfl
+theorem asic_14_other_law_depends_on_fraudDishonesty :
+    (asic_14_other_law true true false false true = false) ∧
+      asic_14_other_law true true false true true = true := by constructor <;> rfl
+theorem asic_14_other_law_depends_on_relatesCorporateOrProducts :
+    (asic_14_other_law true true false true false = false) ∧
+      asic_14_other_law true true false true true = true := by constructor <;> rfl
+theorem asic_14_other_law_rejecting_assignment :
+    asic_14_other_law false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraphs (c)–(k) include corporate affairs, financial product dealings, markets, facilities, repositories, advice and compensation arrangements.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 14 Minister may direct investigations / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 6db26ef5d6bbc0b48f805c448f63053b586dcbe6cd01bb9603e456821abe4158. -/
+def asic_14_matters (corporationAffairs financialProductsDealings financialMarket clearingSettlement derivativeTradeRepository financialProductAdviceReports marketCompensation : Bool) : Bool :=
+  (corporationAffairs || financialProductsDealings || financialMarket || clearingSettlement || derivativeTradeRepository || financialProductAdviceReports || marketCompensation)
+theorem asic_14_matters_satisfying_assignment :
+    asic_14_matters false false false false false false true = true := rfl
+theorem asic_14_matters_depends_on_corporationAffairs :
+    (asic_14_matters false false false false false false false = false) ∧
+      asic_14_matters true false false false false false false = true := by constructor <;> rfl
+theorem asic_14_matters_depends_on_financialProductsDealings :
+    (asic_14_matters false false false false false false false = false) ∧
+      asic_14_matters false true false false false false false = true := by constructor <;> rfl
+theorem asic_14_matters_depends_on_financialMarket :
+    (asic_14_matters false false false false false false false = false) ∧
+      asic_14_matters false false true false false false false = true := by constructor <;> rfl
+theorem asic_14_matters_depends_on_clearingSettlement :
+    (asic_14_matters false false false false false false false = false) ∧
+      asic_14_matters false false false true false false false = true := by constructor <;> rfl
+theorem asic_14_matters_depends_on_derivativeTradeRepository :
+    (asic_14_matters false false false false false false false = false) ∧
+      asic_14_matters false false false false true false false = true := by constructor <;> rfl
+theorem asic_14_matters_depends_on_financialProductAdviceReports :
+    (asic_14_matters false false false false false false false = false) ∧
+      asic_14_matters false false false false false true false = true := by constructor <;> rfl
+theorem asic_14_matters_depends_on_marketCompensation :
+    (asic_14_matters false false false false false false false = false) ∧
+      asic_14_matters false false false false false false true = true := by constructor <;> rfl
+theorem asic_14_matters_rejecting_assignment :
+    asic_14_matters false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC must comply with a direction under subsection (1).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 14 Minister may direct investigations / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 6db26ef5d6bbc0b48f805c448f63053b586dcbe6cd01bb9603e456821abe4158. -/
+def asic_14_comply (directionUnder1 : Bool) : Bool :=
+  directionUnder1
+theorem asic_14_comply_satisfying_assignment :
+    asic_14_comply true = true := rfl
+theorem asic_14_comply_depends_on_directionUnder1 :
+    (asic_14_comply false = false) ∧
+      asic_14_comply true = true := by constructor <;> rfl
+theorem asic_14_comply_rejecting_assignment :
+    asic_14_comply false = false := rfl
+
+/- Reviewed on 2026-12-18. A direction does not prevent ASIC delegating a function or power.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 14 Minister may direct investigations / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 6db26ef5d6bbc0b48f805c448f63053b586dcbe6cd01bb9603e456821abe4158. -/
+def asic_14_delegate (directionUnder1 : Bool) : Bool :=
+  directionUnder1
+theorem asic_14_delegate_satisfying_assignment :
+    asic_14_delegate true = true := rfl
+theorem asic_14_delegate_depends_on_directionUnder1 :
+    (asic_14_delegate false = false) ∧
+      asic_14_delegate true = true := by constructor <;> rfl
+theorem asic_14_delegate_rejecting_assignment :
+    asic_14_delegate false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may investigate a matter related to a report or return lodged under Corporations Act 422, 422A, 422B or 533 or regulation 5.5.05 to determine whether prosecution for a non-excluded corporations offence is warranted.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 15 Investigation after report of receiver or liquidator.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: df9945a7a8840d2df8aaa73144bb0b91f7d85e814650905f0117ac3ef1569a36. -/
+def asic_15_investigate (qualifyingReportOrReturn matterRelated purposeDetermineProsecution coveredOffence : Bool) : Bool :=
+  (qualifyingReportOrReturn && matterRelated && purposeDetermineProsecution && coveredOffence)
+theorem asic_15_investigate_satisfying_assignment :
+    asic_15_investigate true true true true = true := rfl
+theorem asic_15_investigate_depends_on_qualifyingReportOrReturn :
+    (asic_15_investigate false true true true = false) ∧
+      asic_15_investigate true true true true = true := by constructor <;> rfl
+theorem asic_15_investigate_depends_on_matterRelated :
+    (asic_15_investigate true false true true = false) ∧
+      asic_15_investigate true true true true = true := by constructor <;> rfl
+theorem asic_15_investigate_depends_on_purposeDetermineProsecution :
+    (asic_15_investigate true true false true = false) ∧
+      asic_15_investigate true true true true = true := by constructor <;> rfl
+theorem asic_15_investigate_depends_on_coveredOffence :
+    (asic_15_investigate true true true false = false) ∧
+      asic_15_investigate true true true true = true := by constructor <;> rfl
+theorem asic_15_investigate_rejecting_assignment :
+    asic_15_investigate false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An interim report is mandatory if ASIC forms any specified opinion about serious contravention, property protection or urgent amendment.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 16 Interim report on investigation / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c97ac9c32a77b654aac5e41eb96019a0fa39d4a9a9db0fd4e62b9b509bbdc3ec. -/
+def asic_16_mandatory (divisionInvestigation seriousContravention propertyProtection urgentAmendment : Bool) : Bool :=
+  (divisionInvestigation && (seriousContravention || propertyProtection || urgentAmendment))
+theorem asic_16_mandatory_satisfying_assignment :
+    asic_16_mandatory true false false true = true := rfl
+theorem asic_16_mandatory_depends_on_divisionInvestigation :
+    (asic_16_mandatory false false false true = false) ∧
+      asic_16_mandatory true false false true = true := by constructor <;> rfl
+theorem asic_16_mandatory_depends_on_seriousContravention :
+    (asic_16_mandatory true false false false = false) ∧
+      asic_16_mandatory true true false false = true := by constructor <;> rfl
+theorem asic_16_mandatory_depends_on_propertyProtection :
+    (asic_16_mandatory true false false false = false) ∧
+      asic_16_mandatory true false true false = true := by constructor <;> rfl
+theorem asic_16_mandatory_depends_on_urgentAmendment :
+    (asic_16_mandatory true false false false = false) ∧
+      asic_16_mandatory true false false true = true := by constructor <;> rfl
+theorem asic_16_mandatory_rejecting_assignment :
+    asic_16_mandatory false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For serious contravention the report sets out findings and supporting evidence and material.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 16 Interim report on investigation / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c97ac9c32a77b654aac5e41eb96019a0fa39d4a9a9db0fd4e62b9b509bbdc3ec. -/
+def asic_16_serious_content (seriousContravention findings evidence : Bool) : Bool :=
+  (seriousContravention && findings && evidence)
+theorem asic_16_serious_content_satisfying_assignment :
+    asic_16_serious_content true true true = true := rfl
+theorem asic_16_serious_content_depends_on_seriousContravention :
+    (asic_16_serious_content false true true = false) ∧
+      asic_16_serious_content true true true = true := by constructor <;> rfl
+theorem asic_16_serious_content_depends_on_findings :
+    (asic_16_serious_content true false true = false) ∧
+      asic_16_serious_content true true true = true := by constructor <;> rfl
+theorem asic_16_serious_content_depends_on_evidence :
+    (asic_16_serious_content true true false = false) ∧
+      asic_16_serious_content true true true = true := by constructor <;> rfl
+theorem asic_16_serious_content_rejecting_assignment :
+    asic_16_serious_content false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For property protection the report sets out matters that in ASIC’s opinion assist protection, preservation or prompt recovery.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 16 Interim report on investigation / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c97ac9c32a77b654aac5e41eb96019a0fa39d4a9a9db0fd4e62b9b509bbdc3ec. -/
+def asic_16_property_content (propertyProtection mattersAssisting : Bool) : Bool :=
+  (propertyProtection && mattersAssisting)
+theorem asic_16_property_content_satisfying_assignment :
+    asic_16_property_content true true = true := rfl
+theorem asic_16_property_content_depends_on_propertyProtection :
+    (asic_16_property_content false true = false) ∧
+      asic_16_property_content true true = true := by constructor <;> rfl
+theorem asic_16_property_content_depends_on_mattersAssisting :
+    (asic_16_property_content true false = false) ∧
+      asic_16_property_content true true = true := by constructor <;> rfl
+theorem asic_16_property_content_rejecting_assignment :
+    asic_16_property_content false false = false := rfl
+
+/- Reviewed on 2026-12-18. For urgent amendment the report sets out ASIC’s opinion and reasons.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 16 Interim report on investigation / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c97ac9c32a77b654aac5e41eb96019a0fa39d4a9a9db0fd4e62b9b509bbdc3ec. -/
+def asic_16_amendment_content (urgentAmendment opinion reasons : Bool) : Bool :=
+  (urgentAmendment && opinion && reasons)
+theorem asic_16_amendment_content_satisfying_assignment :
+    asic_16_amendment_content true true true = true := rfl
+theorem asic_16_amendment_content_depends_on_urgentAmendment :
+    (asic_16_amendment_content false true true = false) ∧
+      asic_16_amendment_content true true true = true := by constructor <;> rfl
+theorem asic_16_amendment_content_depends_on_opinion :
+    (asic_16_amendment_content true false true = false) ∧
+      asic_16_amendment_content true true true = true := by constructor <;> rfl
+theorem asic_16_amendment_content_depends_on_reasons :
+    (asic_16_amendment_content true true false = false) ∧
+      asic_16_amendment_content true true true = true := by constructor <;> rfl
+theorem asic_16_amendment_content_rejecting_assignment :
+    asic_16_amendment_content false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may prepare an interim report for a Division investigation and must if the Minister directs.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 16 Interim report on investigation / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c97ac9c32a77b654aac5e41eb96019a0fa39d4a9a9db0fd4e62b9b509bbdc3ec. -/
+def asic_16_optional (divisionInvestigation : Bool) : Bool :=
+  divisionInvestigation
+theorem asic_16_optional_satisfying_assignment :
+    asic_16_optional true = true := rfl
+theorem asic_16_optional_depends_on_divisionInvestigation :
+    (asic_16_optional false = false) ∧
+      asic_16_optional true = true := by constructor <;> rfl
+theorem asic_16_optional_rejecting_assignment :
+    asic_16_optional false = false := rfl
+
+/- Reviewed on 2026-12-18. A ministerial direction requires an interim report.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 16 Interim report on investigation / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c97ac9c32a77b654aac5e41eb96019a0fa39d4a9a9db0fd4e62b9b509bbdc3ec. -/
+def asic_16_directed (divisionInvestigation ministerDirected : Bool) : Bool :=
+  (divisionInvestigation && ministerDirected)
+theorem asic_16_directed_satisfying_assignment :
+    asic_16_directed true true = true := rfl
+theorem asic_16_directed_depends_on_divisionInvestigation :
+    (asic_16_directed false true = false) ∧
+      asic_16_directed true true = true := by constructor <;> rfl
+theorem asic_16_directed_depends_on_ministerDirected :
+    (asic_16_directed true false = false) ∧
+      asic_16_directed true true = true := by constructor <;> rfl
+theorem asic_16_directed_rejecting_assignment :
+    asic_16_directed false false = false := rfl
+
+/- Reviewed on 2026-12-18. A subsection (2) report sets out matters ASIC thinks fit or the Minister directs.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 16 Interim report on investigation / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c97ac9c32a77b654aac5e41eb96019a0fa39d4a9a9db0fd4e62b9b509bbdc3ec. -/
+def asic_16_other_content (reportUnder2 asicThinksFit ministerDirected : Bool) : Bool :=
+  (reportUnder2 && (asicThinksFit || ministerDirected))
+theorem asic_16_other_content_satisfying_assignment :
+    asic_16_other_content true false true = true := rfl
+theorem asic_16_other_content_depends_on_reportUnder2 :
+    (asic_16_other_content false false true = false) ∧
+      asic_16_other_content true false true = true := by constructor <;> rfl
+theorem asic_16_other_content_depends_on_asicThinksFit :
+    (asic_16_other_content true false false = false) ∧
+      asic_16_other_content true true false = true := by constructor <;> rfl
+theorem asic_16_other_content_depends_on_ministerDirected :
+    (asic_16_other_content true false false = false) ∧
+      asic_16_other_content true false true = true := by constructor <;> rfl
+theorem asic_16_other_content_rejecting_assignment :
+    asic_16_other_content false false false = false := rfl
+
+/- Reviewed on 2026-12-18. At the end of a section 13 or 15 investigation ASIC may prepare a final report.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 17 Final report on investigation / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: dd663115f656c9eb24a69da54fe8e56a86dfeff572dc7ba433eb55311006c88d. -/
+def asic_17_may (end13Or15 : Bool) : Bool :=
+  end13Or15
+theorem asic_17_may_satisfying_assignment :
+    asic_17_may true = true := rfl
+theorem asic_17_may_depends_on_end13Or15 :
+    (asic_17_may false = false) ∧
+      asic_17_may true = true := by constructor <;> rfl
+theorem asic_17_may_rejecting_assignment :
+    asic_17_may false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC must prepare a report if the Minister directs after a section 13 or 15 investigation.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 17 Final report on investigation / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: dd663115f656c9eb24a69da54fe8e56a86dfeff572dc7ba433eb55311006c88d. -/
+def asic_17_must_directed (end13Or15 ministerDirected : Bool) : Bool :=
+  (end13Or15 && ministerDirected)
+theorem asic_17_must_directed_satisfying_assignment :
+    asic_17_must_directed true true = true := rfl
+theorem asic_17_must_directed_depends_on_end13Or15 :
+    (asic_17_must_directed false true = false) ∧
+      asic_17_must_directed true true = true := by constructor <;> rfl
+theorem asic_17_must_directed_depends_on_ministerDirected :
+    (asic_17_must_directed true false = false) ∧
+      asic_17_must_directed true true = true := by constructor <;> rfl
+theorem asic_17_must_directed_rejecting_assignment :
+    asic_17_must_directed false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC must report at the end of a section 14 investigation.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 17 Final report on investigation / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: dd663115f656c9eb24a69da54fe8e56a86dfeff572dc7ba433eb55311006c88d. -/
+def asic_17_must_14 (end14 : Bool) : Bool :=
+  end14
+theorem asic_17_must_14_satisfying_assignment :
+    asic_17_must_14 true = true := rfl
+theorem asic_17_must_14_depends_on_end14 :
+    (asic_17_must_14 false = false) ∧
+      asic_17_must_14 true = true := by constructor <;> rfl
+theorem asic_17_must_14_rejecting_assignment :
+    asic_17_must_14 false = false := rfl
+
+/- Reviewed on 2026-12-18. A final report sets out findings, supporting evidence and material, and other matters ASIC thinks fit or the Minister directs.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 17 Final report on investigation / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: dd663115f656c9eb24a69da54fe8e56a86dfeff572dc7ba433eb55311006c88d. -/
+def asic_17_content (findings evidence otherMattersAsicOrMinister : Bool) : Bool :=
+  (findings && evidence && otherMattersAsicOrMinister)
+theorem asic_17_content_satisfying_assignment :
+    asic_17_content true true true = true := rfl
+theorem asic_17_content_depends_on_findings :
+    (asic_17_content false true true = false) ∧
+      asic_17_content true true true = true := by constructor <;> rfl
+theorem asic_17_content_depends_on_evidence :
+    (asic_17_content true false true = false) ∧
+      asic_17_content true true true = true := by constructor <;> rfl
+theorem asic_17_content_depends_on_otherMattersAsicOrMinister :
+    (asic_17_content true true false = false) ∧
+      asic_17_content true true true = true := by constructor <;> rfl
+theorem asic_17_content_rejecting_assignment :
+    asic_17_content false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC must give a copy to the Minister as soon as practicable after preparing a Division report.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 18 Distribution of report / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 9b594ef06f96cba0166bb4571c17a7e6bcc0a06a6385cff0919710e63a6152b6. -/
+def asic_18_minister (reportUnderDivision asSoonAsPracticable : Bool) : Bool :=
+  (reportUnderDivision && asSoonAsPracticable)
+theorem asic_18_minister_satisfying_assignment :
+    asic_18_minister true true = true := rfl
+theorem asic_18_minister_depends_on_reportUnderDivision :
+    (asic_18_minister false true = false) ∧
+      asic_18_minister true true = true := by constructor <;> rfl
+theorem asic_18_minister_depends_on_asSoonAsPracticable :
+    (asic_18_minister true false = false) ∧
+      asic_18_minister true true = true := by constructor <;> rfl
+theorem asic_18_minister_rejecting_assignment :
+    asic_18_minister false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may give all or part of a report relating to a serious contravention to the AFP, ACC CEO or staff, DPP or a prescribed agency.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 18 Distribution of report / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 9b594ef06f96cba0166bb4571c17a7e6bcc0a06a6385cff0919710e63a6152b6. -/
+def asic_18_agency (seriousContravention recipientSpecified : Bool) : Bool :=
+  (seriousContravention && recipientSpecified)
+theorem asic_18_agency_satisfying_assignment :
+    asic_18_agency true true = true := rfl
+theorem asic_18_agency_depends_on_seriousContravention :
+    (asic_18_agency false true = false) ∧
+      asic_18_agency true true = true := by constructor <;> rfl
+theorem asic_18_agency_depends_on_recipientSpecified :
+    (asic_18_agency true false = false) ∧
+      asic_18_agency true true = true := by constructor <;> rfl
+theorem asic_18_agency_rejecting_assignment :
+    asic_18_agency false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may give a person all or part of a report materially relating to their affairs on request or its own motion.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 18 Distribution of report / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 9b594ef06f96cba0166bb4571c17a7e6bcc0a06a6385cff0919710e63a6152b6. -/
+def asic_18_person (materiallyRelatesToAffairs request ownMotion : Bool) : Bool :=
+  (materiallyRelatesToAffairs && (request || ownMotion))
+theorem asic_18_person_satisfying_assignment :
+    asic_18_person true false true = true := rfl
+theorem asic_18_person_depends_on_materiallyRelatesToAffairs :
+    (asic_18_person false false true = false) ∧
+      asic_18_person true false true = true := by constructor <;> rfl
+theorem asic_18_person_depends_on_request :
+    (asic_18_person true false false = false) ∧
+      asic_18_person true true false = true := by constructor <;> rfl
+theorem asic_18_person_depends_on_ownMotion :
+    (asic_18_person true false false = false) ∧
+      asic_18_person true false true = true := by constructor <;> rfl
+theorem asic_18_person_rejecting_assignment :
+    asic_18_person false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Minister may cause all or part of a Division report to be printed and published.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 18 Distribution of report / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 9b594ef06f96cba0166bb4571c17a7e6bcc0a06a6385cff0919710e63a6152b6. -/
+def asic_18_publish (reportUnderDivision : Bool) : Bool :=
+  reportUnderDivision
+theorem asic_18_publish_satisfying_assignment :
+    asic_18_publish true = true := rfl
+theorem asic_18_publish_depends_on_reportUnderDivision :
+    (asic_18_publish false = false) ∧
+      asic_18_publish true = true := by constructor <;> rfl
+theorem asic_18_publish_rejecting_assignment :
+    asic_18_publish false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -10026,5 +10617,353 @@ theorem asic_12hd_cross_input_assignments_are_distinct : (booleanAssignments 1).
 theorem asic_12hd_cross_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem asic_12hd_cross_truth_table_true_count : booleanTrueCount asic_12hd_cross_truth_table = 1 := by decide
 theorem asic_12hd_cross_truth_table_false_count : booleanFalseCount asic_12hd_cross_truth_table = 1 := by decide
+
+def asic_13_corporations_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [reasonSuspect, corporationsContravention, excluded, expedientForAdministration] =>
+        asic_13_corporations reasonSuspect corporationsContravention excluded expedientForAdministration
+    | _ => false)
+theorem asic_13_corporations_truth_table_row_count : asic_13_corporations_truth_table.length = 16 := by simp [asic_13_corporations_truth_table, booleanAssignments_length]
+theorem asic_13_corporations_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_13_corporations_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_13_corporations_truth_table_true_count : booleanTrueCount asic_13_corporations_truth_table = 1 := by decide
+theorem asic_13_corporations_truth_table_false_count : booleanFalseCount asic_13_corporations_truth_table = 15 := by decide
+
+def asic_13_other_law_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [reasonSuspect, relevantJurisdictionLaw, managementOrAffairs, fraudDishonesty, relatedEntityOrProducts, expedientForAdministration] =>
+        asic_13_other_law reasonSuspect relevantJurisdictionLaw managementOrAffairs fraudDishonesty relatedEntityOrProducts expedientForAdministration
+    | _ => false)
+theorem asic_13_other_law_truth_table_row_count : asic_13_other_law_truth_table.length = 64 := by simp [asic_13_other_law_truth_table, booleanAssignments_length]
+theorem asic_13_other_law_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_13_other_law_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_13_other_law_truth_table_true_count : booleanTrueCount asic_13_other_law_truth_table = 5 := by decide
+theorem asic_13_other_law_truth_table_false_count : booleanFalseCount asic_13_other_law_truth_table = 59 := by decide
+
+def asic_13_unacceptable_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [reasonSuspectUnacceptable, purpose657C, dueAdministration, expedient] =>
+        asic_13_unacceptable reasonSuspectUnacceptable purpose657C dueAdministration expedient
+    | _ => false)
+theorem asic_13_unacceptable_truth_table_row_count : asic_13_unacceptable_truth_table.length = 16 := by simp [asic_13_unacceptable_truth_table, booleanAssignments_length]
+theorem asic_13_unacceptable_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_13_unacceptable_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_13_unacceptable_truth_table_true_count : booleanTrueCount asic_13_unacceptable_truth_table = 3 := by decide
+theorem asic_13_unacceptable_truth_table_false_count : booleanFalseCount asic_13_unacceptable_truth_table = 13 := by decide
+
+def asic_13_liquidator_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [reasonSuspectUnfaithfulPastOrPresent, registeredLiquidator, expedientForAdministration] =>
+        asic_13_liquidator reasonSuspectUnfaithfulPastOrPresent registeredLiquidator expedientForAdministration
+    | _ => false)
+theorem asic_13_liquidator_truth_table_row_count : asic_13_liquidator_truth_table.length = 8 := by simp [asic_13_liquidator_truth_table, booleanAssignments_length]
+theorem asic_13_liquidator_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_13_liquidator_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_13_liquidator_truth_table_true_count : booleanTrueCount asic_13_liquidator_truth_table = 1 := by decide
+theorem asic_13_liquidator_truth_table_false_count : booleanFalseCount asic_13_liquidator_truth_table = 7 := by decide
+
+def asic_13_consumer_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reasonSuspectDivision2Part2, appropriate] =>
+        asic_13_consumer reasonSuspectDivision2Part2 appropriate
+    | _ => false)
+theorem asic_13_consumer_truth_table_row_count : asic_13_consumer_truth_table.length = 4 := by simp [asic_13_consumer_truth_table, booleanAssignments_length]
+theorem asic_13_consumer_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_13_consumer_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_13_consumer_truth_table_true_count : booleanTrueCount asic_13_consumer_truth_table = 1 := by decide
+theorem asic_13_consumer_truth_table_false_count : booleanFalseCount asic_13_consumer_truth_table = 3 := by decide
+
+def asic_13_contract_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [consumerOrSmallBusiness, financialProductOrServices, purpose12GND, expedient] =>
+        asic_13_contract consumerOrSmallBusiness financialProductOrServices purpose12GND expedient
+    | _ => false)
+theorem asic_13_contract_truth_table_row_count : asic_13_contract_truth_table.length = 16 := by simp [asic_13_contract_truth_table, booleanAssignments_length]
+theorem asic_13_contract_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_13_contract_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_13_contract_truth_table_true_count : booleanTrueCount asic_13_contract_truth_table = 1 := by decide
+theorem asic_13_contract_truth_table_false_count : booleanFalseCount asic_13_contract_truth_table = 15 := by decide
+
+def asic_13_definitions_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [definedInDivision2Part2] =>
+        asic_13_definitions definedInDivision2Part2
+    | _ => false)
+theorem asic_13_definitions_truth_table_row_count : asic_13_definitions_truth_table.length = 2 := by simp [asic_13_definitions_truth_table, booleanAssignments_length]
+theorem asic_13_definitions_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_13_definitions_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_13_definitions_truth_table_true_count : booleanTrueCount asic_13_definitions_truth_table = 1 := by decide
+theorem asic_13_definitions_truth_table_false_count : booleanFalseCount asic_13_definitions_truth_table = 1 := by decide
+
+def asic_14_direction_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [ministerPublicInterestJurisdiction, eligibleMatter, writtenDirection] =>
+        asic_14_direction ministerPublicInterestJurisdiction eligibleMatter writtenDirection
+    | _ => false)
+theorem asic_14_direction_truth_table_row_count : asic_14_direction_truth_table.length = 8 := by simp [asic_14_direction_truth_table, booleanAssignments_length]
+theorem asic_14_direction_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_14_direction_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_14_direction_truth_table_true_count : booleanTrueCount asic_14_direction_truth_table = 1 := by decide
+theorem asic_14_direction_truth_table_false_count : booleanFalseCount asic_14_direction_truth_table = 7 := by decide
+
+def asic_14_corporations_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [allegedOrSuspected, corporationsContravention, excluded] =>
+        asic_14_corporations allegedOrSuspected corporationsContravention excluded
+    | _ => false)
+theorem asic_14_corporations_truth_table_row_count : asic_14_corporations_truth_table.length = 8 := by simp [asic_14_corporations_truth_table, booleanAssignments_length]
+theorem asic_14_corporations_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_14_corporations_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_14_corporations_truth_table_true_count : booleanTrueCount asic_14_corporations_truth_table = 1 := by decide
+theorem asic_14_corporations_truth_table_false_count : booleanFalseCount asic_14_corporations_truth_table = 7 := by decide
+
+def asic_14_other_law_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [allegedOrSuspected, relevantJurisdictionLaw, corporateManagementOrAffairs, fraudDishonesty, relatesCorporateOrProducts] =>
+        asic_14_other_law allegedOrSuspected relevantJurisdictionLaw corporateManagementOrAffairs fraudDishonesty relatesCorporateOrProducts
+    | _ => false)
+theorem asic_14_other_law_truth_table_row_count : asic_14_other_law_truth_table.length = 32 := by simp [asic_14_other_law_truth_table, booleanAssignments_length]
+theorem asic_14_other_law_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_14_other_law_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_14_other_law_truth_table_true_count : booleanTrueCount asic_14_other_law_truth_table = 5 := by decide
+theorem asic_14_other_law_truth_table_false_count : booleanFalseCount asic_14_other_law_truth_table = 27 := by decide
+
+def asic_14_matters_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [corporationAffairs, financialProductsDealings, financialMarket, clearingSettlement, derivativeTradeRepository, financialProductAdviceReports, marketCompensation] =>
+        asic_14_matters corporationAffairs financialProductsDealings financialMarket clearingSettlement derivativeTradeRepository financialProductAdviceReports marketCompensation
+    | _ => false)
+theorem asic_14_matters_truth_table_row_count : asic_14_matters_truth_table.length = 128 := by simp [asic_14_matters_truth_table, booleanAssignments_length]
+theorem asic_14_matters_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem asic_14_matters_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem asic_14_matters_truth_table_true_count : booleanTrueCount asic_14_matters_truth_table = 127 := by decide
+theorem asic_14_matters_truth_table_false_count : booleanFalseCount asic_14_matters_truth_table = 1 := by decide
+
+def asic_14_comply_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [directionUnder1] =>
+        asic_14_comply directionUnder1
+    | _ => false)
+theorem asic_14_comply_truth_table_row_count : asic_14_comply_truth_table.length = 2 := by simp [asic_14_comply_truth_table, booleanAssignments_length]
+theorem asic_14_comply_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_14_comply_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_14_comply_truth_table_true_count : booleanTrueCount asic_14_comply_truth_table = 1 := by decide
+theorem asic_14_comply_truth_table_false_count : booleanFalseCount asic_14_comply_truth_table = 1 := by decide
+
+def asic_14_delegate_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [directionUnder1] =>
+        asic_14_delegate directionUnder1
+    | _ => false)
+theorem asic_14_delegate_truth_table_row_count : asic_14_delegate_truth_table.length = 2 := by simp [asic_14_delegate_truth_table, booleanAssignments_length]
+theorem asic_14_delegate_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_14_delegate_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_14_delegate_truth_table_true_count : booleanTrueCount asic_14_delegate_truth_table = 1 := by decide
+theorem asic_14_delegate_truth_table_false_count : booleanFalseCount asic_14_delegate_truth_table = 1 := by decide
+
+def asic_15_investigate_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [qualifyingReportOrReturn, matterRelated, purposeDetermineProsecution, coveredOffence] =>
+        asic_15_investigate qualifyingReportOrReturn matterRelated purposeDetermineProsecution coveredOffence
+    | _ => false)
+theorem asic_15_investigate_truth_table_row_count : asic_15_investigate_truth_table.length = 16 := by simp [asic_15_investigate_truth_table, booleanAssignments_length]
+theorem asic_15_investigate_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_15_investigate_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_15_investigate_truth_table_true_count : booleanTrueCount asic_15_investigate_truth_table = 1 := by decide
+theorem asic_15_investigate_truth_table_false_count : booleanFalseCount asic_15_investigate_truth_table = 15 := by decide
+
+def asic_16_mandatory_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [divisionInvestigation, seriousContravention, propertyProtection, urgentAmendment] =>
+        asic_16_mandatory divisionInvestigation seriousContravention propertyProtection urgentAmendment
+    | _ => false)
+theorem asic_16_mandatory_truth_table_row_count : asic_16_mandatory_truth_table.length = 16 := by simp [asic_16_mandatory_truth_table, booleanAssignments_length]
+theorem asic_16_mandatory_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_16_mandatory_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_16_mandatory_truth_table_true_count : booleanTrueCount asic_16_mandatory_truth_table = 7 := by decide
+theorem asic_16_mandatory_truth_table_false_count : booleanFalseCount asic_16_mandatory_truth_table = 9 := by decide
+
+def asic_16_serious_content_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [seriousContravention, findings, evidence] =>
+        asic_16_serious_content seriousContravention findings evidence
+    | _ => false)
+theorem asic_16_serious_content_truth_table_row_count : asic_16_serious_content_truth_table.length = 8 := by simp [asic_16_serious_content_truth_table, booleanAssignments_length]
+theorem asic_16_serious_content_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_16_serious_content_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_16_serious_content_truth_table_true_count : booleanTrueCount asic_16_serious_content_truth_table = 1 := by decide
+theorem asic_16_serious_content_truth_table_false_count : booleanFalseCount asic_16_serious_content_truth_table = 7 := by decide
+
+def asic_16_property_content_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [propertyProtection, mattersAssisting] =>
+        asic_16_property_content propertyProtection mattersAssisting
+    | _ => false)
+theorem asic_16_property_content_truth_table_row_count : asic_16_property_content_truth_table.length = 4 := by simp [asic_16_property_content_truth_table, booleanAssignments_length]
+theorem asic_16_property_content_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_16_property_content_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_16_property_content_truth_table_true_count : booleanTrueCount asic_16_property_content_truth_table = 1 := by decide
+theorem asic_16_property_content_truth_table_false_count : booleanFalseCount asic_16_property_content_truth_table = 3 := by decide
+
+def asic_16_amendment_content_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [urgentAmendment, opinion, reasons] =>
+        asic_16_amendment_content urgentAmendment opinion reasons
+    | _ => false)
+theorem asic_16_amendment_content_truth_table_row_count : asic_16_amendment_content_truth_table.length = 8 := by simp [asic_16_amendment_content_truth_table, booleanAssignments_length]
+theorem asic_16_amendment_content_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_16_amendment_content_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_16_amendment_content_truth_table_true_count : booleanTrueCount asic_16_amendment_content_truth_table = 1 := by decide
+theorem asic_16_amendment_content_truth_table_false_count : booleanFalseCount asic_16_amendment_content_truth_table = 7 := by decide
+
+def asic_16_optional_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [divisionInvestigation] =>
+        asic_16_optional divisionInvestigation
+    | _ => false)
+theorem asic_16_optional_truth_table_row_count : asic_16_optional_truth_table.length = 2 := by simp [asic_16_optional_truth_table, booleanAssignments_length]
+theorem asic_16_optional_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_16_optional_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_16_optional_truth_table_true_count : booleanTrueCount asic_16_optional_truth_table = 1 := by decide
+theorem asic_16_optional_truth_table_false_count : booleanFalseCount asic_16_optional_truth_table = 1 := by decide
+
+def asic_16_directed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [divisionInvestigation, ministerDirected] =>
+        asic_16_directed divisionInvestigation ministerDirected
+    | _ => false)
+theorem asic_16_directed_truth_table_row_count : asic_16_directed_truth_table.length = 4 := by simp [asic_16_directed_truth_table, booleanAssignments_length]
+theorem asic_16_directed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_16_directed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_16_directed_truth_table_true_count : booleanTrueCount asic_16_directed_truth_table = 1 := by decide
+theorem asic_16_directed_truth_table_false_count : booleanFalseCount asic_16_directed_truth_table = 3 := by decide
+
+def asic_16_other_content_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [reportUnder2, asicThinksFit, ministerDirected] =>
+        asic_16_other_content reportUnder2 asicThinksFit ministerDirected
+    | _ => false)
+theorem asic_16_other_content_truth_table_row_count : asic_16_other_content_truth_table.length = 8 := by simp [asic_16_other_content_truth_table, booleanAssignments_length]
+theorem asic_16_other_content_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_16_other_content_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_16_other_content_truth_table_true_count : booleanTrueCount asic_16_other_content_truth_table = 3 := by decide
+theorem asic_16_other_content_truth_table_false_count : booleanFalseCount asic_16_other_content_truth_table = 5 := by decide
+
+def asic_17_may_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [end13Or15] =>
+        asic_17_may end13Or15
+    | _ => false)
+theorem asic_17_may_truth_table_row_count : asic_17_may_truth_table.length = 2 := by simp [asic_17_may_truth_table, booleanAssignments_length]
+theorem asic_17_may_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_17_may_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_17_may_truth_table_true_count : booleanTrueCount asic_17_may_truth_table = 1 := by decide
+theorem asic_17_may_truth_table_false_count : booleanFalseCount asic_17_may_truth_table = 1 := by decide
+
+def asic_17_must_directed_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [end13Or15, ministerDirected] =>
+        asic_17_must_directed end13Or15 ministerDirected
+    | _ => false)
+theorem asic_17_must_directed_truth_table_row_count : asic_17_must_directed_truth_table.length = 4 := by simp [asic_17_must_directed_truth_table, booleanAssignments_length]
+theorem asic_17_must_directed_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_17_must_directed_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_17_must_directed_truth_table_true_count : booleanTrueCount asic_17_must_directed_truth_table = 1 := by decide
+theorem asic_17_must_directed_truth_table_false_count : booleanFalseCount asic_17_must_directed_truth_table = 3 := by decide
+
+def asic_17_must_14_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [end14] =>
+        asic_17_must_14 end14
+    | _ => false)
+theorem asic_17_must_14_truth_table_row_count : asic_17_must_14_truth_table.length = 2 := by simp [asic_17_must_14_truth_table, booleanAssignments_length]
+theorem asic_17_must_14_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_17_must_14_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_17_must_14_truth_table_true_count : booleanTrueCount asic_17_must_14_truth_table = 1 := by decide
+theorem asic_17_must_14_truth_table_false_count : booleanFalseCount asic_17_must_14_truth_table = 1 := by decide
+
+def asic_17_content_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [findings, evidence, otherMattersAsicOrMinister] =>
+        asic_17_content findings evidence otherMattersAsicOrMinister
+    | _ => false)
+theorem asic_17_content_truth_table_row_count : asic_17_content_truth_table.length = 8 := by simp [asic_17_content_truth_table, booleanAssignments_length]
+theorem asic_17_content_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_17_content_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_17_content_truth_table_true_count : booleanTrueCount asic_17_content_truth_table = 1 := by decide
+theorem asic_17_content_truth_table_false_count : booleanFalseCount asic_17_content_truth_table = 7 := by decide
+
+def asic_18_minister_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [reportUnderDivision, asSoonAsPracticable] =>
+        asic_18_minister reportUnderDivision asSoonAsPracticable
+    | _ => false)
+theorem asic_18_minister_truth_table_row_count : asic_18_minister_truth_table.length = 4 := by simp [asic_18_minister_truth_table, booleanAssignments_length]
+theorem asic_18_minister_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_18_minister_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_18_minister_truth_table_true_count : booleanTrueCount asic_18_minister_truth_table = 1 := by decide
+theorem asic_18_minister_truth_table_false_count : booleanFalseCount asic_18_minister_truth_table = 3 := by decide
+
+def asic_18_agency_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [seriousContravention, recipientSpecified] =>
+        asic_18_agency seriousContravention recipientSpecified
+    | _ => false)
+theorem asic_18_agency_truth_table_row_count : asic_18_agency_truth_table.length = 4 := by simp [asic_18_agency_truth_table, booleanAssignments_length]
+theorem asic_18_agency_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_18_agency_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_18_agency_truth_table_true_count : booleanTrueCount asic_18_agency_truth_table = 1 := by decide
+theorem asic_18_agency_truth_table_false_count : booleanFalseCount asic_18_agency_truth_table = 3 := by decide
+
+def asic_18_person_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [materiallyRelatesToAffairs, request, ownMotion] =>
+        asic_18_person materiallyRelatesToAffairs request ownMotion
+    | _ => false)
+theorem asic_18_person_truth_table_row_count : asic_18_person_truth_table.length = 8 := by simp [asic_18_person_truth_table, booleanAssignments_length]
+theorem asic_18_person_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_18_person_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_18_person_truth_table_true_count : booleanTrueCount asic_18_person_truth_table = 3 := by decide
+theorem asic_18_person_truth_table_false_count : booleanFalseCount asic_18_person_truth_table = 5 := by decide
+
+def asic_18_publish_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [reportUnderDivision] =>
+        asic_18_publish reportUnderDivision
+    | _ => false)
+theorem asic_18_publish_truth_table_row_count : asic_18_publish_truth_table.length = 2 := by simp [asic_18_publish_truth_table, booleanAssignments_length]
+theorem asic_18_publish_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_18_publish_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_18_publish_truth_table_true_count : booleanTrueCount asic_18_publish_truth_table = 1 := by decide
+theorem asic_18_publish_truth_table_false_count : booleanFalseCount asic_18_publish_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1,0 +1,260 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "13",
+  "provision_key": "v3:cddd36815ce2d54a4b349a046daf4a65d1af3ec7e2d62214e9594c9240952a69",
+  "provision_sha256": "0c652eb0a3b1e2553c23fcf61f706e7fc0b1307097075d88f7073d38f28d49f6",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "13": {
+      "start": 0,
+      "end": 2183,
+      "sha256": "0c652eb0a3b1e2553c23fcf61f706e7fc0b1307097075d88f7073d38f28d49f6"
+    },
+    "13(1)": {
+      "start": 35,
+      "end": 690,
+      "sha256": "1290a25d1ac2e43a6570795534890f5a21809f6222f24293dd2c6815321f3560"
+    },
+    "13(2)": {
+      "start": 691,
+      "end": 1152,
+      "sha256": "cfec863e765eb717bbe08e16da7792497466eddd04fa796e0fdcce82c40c4a27"
+    },
+    "13(3)": {
+      "start": 1153,
+      "end": 1510,
+      "sha256": "e6fb1092032fe8afd4105cf6dcebd8c7413ae48dbcc9de7df5822bc6fe4d6e46"
+    },
+    "13(6)": {
+      "start": 1511,
+      "end": 1688,
+      "sha256": "0078e35d13115bbf368abbedba0f0b8c539cb00acdcdae06cdb1fdf8f3474ec7"
+    },
+    "13(7)": {
+      "start": 1689,
+      "end": 2060,
+      "sha256": "e2cc336dfeaeec9126bf46f71fee6797cfa2d733db99add33ba0510c4de1df08"
+    },
+    "13(8)": {
+      "start": 2061,
+      "end": 2183,
+      "sha256": "5bd910c1dcb771bca99d7f02664448620ed74c6050a8a53dea9c3eb2269eb834"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_13_corporations",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "reasonSuspect",
+        "corporationsContravention",
+        "excluded",
+        "expedientForAdministration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonSuspect"
+          },
+          {
+            "var": "corporationsContravention"
+          },
+          {
+            "not": {
+              "var": "excluded"
+            }
+          },
+          {
+            "var": "expedientForAdministration"
+          }
+        ]
+      },
+      "review_note": "ASIC may investigate suspected contraventions of corporations legislation, excluding excluded provisions, as it thinks expedient for due administration.",
+      "passage_ids": [
+        "13(1)"
+      ]
+    },
+    {
+      "id": "asic_13_other_law",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "reasonSuspect",
+        "relevantJurisdictionLaw",
+        "managementOrAffairs",
+        "fraudDishonesty",
+        "relatedEntityOrProducts",
+        "expedientForAdministration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonSuspect"
+          },
+          {
+            "var": "relevantJurisdictionLaw"
+          },
+          {
+            "or": [
+              {
+                "var": "managementOrAffairs"
+              },
+              {
+                "and": [
+                  {
+                    "var": "fraudDishonesty"
+                  },
+                  {
+                    "var": "relatedEntityOrProducts"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "var": "expedientForAdministration"
+          }
+        ]
+      },
+      "review_note": "Other law contraventions must concern management or affairs of a body corporate or managed scheme, or involve fraud or dishonesty related to a body corporate, scheme or financial products.",
+      "passage_ids": [
+        "13(1)"
+      ]
+    },
+    {
+      "id": "asic_13_unacceptable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "reasonSuspectUnacceptable",
+        "purpose657C",
+        "dueAdministration",
+        "expedient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonSuspectUnacceptable"
+          },
+          {
+            "or": [
+              {
+                "var": "purpose657C"
+              },
+              {
+                "var": "dueAdministration"
+              }
+            ]
+          },
+          {
+            "var": "expedient"
+          }
+        ]
+      },
+      "review_note": "Suspected actual or possible unacceptable circumstances support investigation for a 657C application or other due administration.",
+      "passage_ids": [
+        "13(2)"
+      ]
+    },
+    {
+      "id": "asic_13_liquidator",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "reasonSuspectUnfaithfulPastOrPresent",
+        "registeredLiquidator",
+        "expedientForAdministration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonSuspectUnfaithfulPastOrPresent"
+          },
+          {
+            "var": "registeredLiquidator"
+          },
+          {
+            "var": "expedientForAdministration"
+          }
+        ]
+      },
+      "review_note": "ASIC may investigate suspected past or present failure by a registered liquidator faithfully to perform duties.",
+      "passage_ids": [
+        "13(3)"
+      ]
+    },
+    {
+      "id": "asic_13_consumer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "reasonSuspectDivision2Part2",
+        "appropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonSuspectDivision2Part2"
+          },
+          {
+            "var": "appropriate"
+          }
+        ]
+      },
+      "review_note": "ASIC may investigate suspected Division 2 of Part 2 contraventions as it thinks appropriate.",
+      "passage_ids": [
+        "13(6)"
+      ]
+    },
+    {
+      "id": "asic_13_contract",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "consumerOrSmallBusiness",
+        "financialProductOrServices",
+        "purpose12GND",
+        "expedient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerOrSmallBusiness"
+          },
+          {
+            "var": "financialProductOrServices"
+          },
+          {
+            "var": "purpose12GND"
+          },
+          {
+            "var": "expedient"
+          }
+        ]
+      },
+      "review_note": "ASIC may investigate qualifying contract terms to decide whether to apply under 12GND.",
+      "passage_ids": [
+        "13(7)"
+      ]
+    },
+    {
+      "id": "asic_13_definitions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "definedInDivision2Part2"
+      ],
+      "formula": {
+        "var": "definedInDivision2Part2"
+      },
+      "review_note": "Expressions defined in Division 2 of Part 2 have the same meaning in subsection (7).",
+      "passage_ids": [
+        "13(8)"
+      ]
+    }
+  ]
+}

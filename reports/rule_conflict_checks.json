@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "40a41430316fd17060217a37c8775190bae781a8e0bbcf8f3c882cfaf3376c6f",
+  "scenarios_sha256": "148fd2a367079b8d17b98a261f786f47becfdb541e420fac021539757bed8c94",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -19250,6 +19250,161 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "12HD",
           "sha256": "13d57ae6d1eb2bcaf6cc56c3ef3d099d8c58178f2f8370a4e4f5b436b4a9268e"
+        }
+      ]
+    },
+    {
+      "id": "asic-13-excluded",
+      "interpretation": "The corporations-legislation investigation route excludes the excluded provisions.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_13_corporations",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "13",
+          "sha256": "6e3ae909871eec594a9d56db3faccfb389497a9a48a7a8c82e66d233bfe91ba2"
+        }
+      ]
+    },
+    {
+      "id": "asic-14-direction-compliance",
+      "interpretation": "A valid direction requires compliance and preserves delegation.",
+      "expect": "overlap",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "direction": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_14_comply",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "14",
+          "sha256": "b8213cd055a01bc7ffedb6bbcea3959a3f3adf0fd5a93ad30d0635d89d25b2b2"
+        },
+        {
+          "id": "asic_14_delegate",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "14",
+          "sha256": "c1be8d050f772060cb8d942836c69fe3967fcde4d09e41ed1ff383b850e4ae3a"
+        }
+      ]
+    },
+    {
+      "id": "asic-16-directed-interim",
+      "interpretation": "A directed interim report falls within the report preparation power.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 2,
+      "barred": 1,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "investigation": true,
+          "directed": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_16_directed",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "16",
+          "sha256": "30500201e9d3bdcb70a2e5cb254658291f0c354a896ec3b7350c7770647a8744"
+        },
+        {
+          "id": "asic_16_optional",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "16",
+          "sha256": "e4f2ca1873fec26701bca63caa8ec0183eb24fadb242473edeb21481f3721546"
+        }
+      ]
+    },
+    {
+      "id": "asic-17-directed-final",
+      "interpretation": "A ministerial direction makes the otherwise discretionary final report mandatory.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 2,
+      "barred": 1,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "ended": true,
+          "directed": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_17_may",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "17",
+          "sha256": "784ac87646d8a95f9856e0919a49c23d62678b36a2b9e3e5a826bfc46223859a"
+        },
+        {
+          "id": "asic_17_must_directed",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "17",
+          "sha256": "c9f11f57c7d9411c59fa04f43373bbbcb811e6093452bacfc5ef9e77c95a483d"
+        }
+      ]
+    },
+    {
+      "id": "asic-18-person-agency",
+      "interpretation": "Agency and person disclosure permissions can coincide on supplied findings.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 8,
+      "barred": 12,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "serious": true,
+          "recipient": true,
+          "material": true,
+          "request": false,
+          "own": true
+        },
+        {
+          "serious": true,
+          "recipient": true,
+          "material": true,
+          "request": true,
+          "own": false
+        },
+        {
+          "serious": true,
+          "recipient": true,
+          "material": true,
+          "request": true,
+          "own": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_18_agency",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "18",
+          "sha256": "90ef01794c1969df1b1e66584e98af0d1171b0dc4799a6b63a11fb8cd7eefa6b"
+        },
+        {
+          "id": "asic_18_person",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "18",
+          "sha256": "83db91ecc105e014d96948d6b0fc4f820b947bfc70a446e6cf9f413ef75620bf"
         }
       ]
     }

@@ -5087,3 +5087,11 @@ require an investigation for the Subdivision power, exclude documents
 obtained from the person, and distinguish the mandatory compliance order
 from the Court's document-specific refusal power. They also screen
 written consent and the separate Part 3 declaration route.
+## ASIC investigations
+
+The [investigations model](../docs/ASIC_INVESTIGATIONS.md) adds sections
+13–18. The [interaction checks](rule_conflict_checks.json) exclude the
+specified corporations provisions from the section 13 route, preserve
+delegation alongside a direction to comply, and distinguish discretionary
+from directed reporting. Agency and person disclosures can coincide on
+supplied findings. These interactions do not establish statutory conflict.

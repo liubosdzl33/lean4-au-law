@@ -1,0 +1,95 @@
+{
+  "model_sha256": "6eba0311b004a3237c3896119f6244a3f0016ce6476f461eb532d4b676850de7",
+  "spec_sha256": {
+    "13": "dd6809c08f8a35645fdbab7444d6f8e8cc5a1267594579d746da84b9ab680220",
+    "14": "4033e034b1a214585aa5372fa6fcf94dab8ef36ac601c204a7d531d33a7be5de",
+    "15": "f366f893bee7c47ef53dbc1a9dd8d91b41d8f1a18055d0c05ed0950d775f7eb8",
+    "16": "9675a85d066c732e8758c5bf91977e7cff076e199584bf6dbb9c1d60fb29ac8f",
+    "17": "0c7123a5b8ec72aafd9b1cb883d94b2c8e500536649ca79257c02d056b1d0426",
+    "18": "60c9e6f702cc5da94ad8bd2b87c949d561d45fb7fa9b499ef910d0b3711e0bca"
+  },
+  "draft_sha256": "56f5cb1f4052cca65e884e324714c2c0163a49ae92f72f9c45a6d7b1f3921a01",
+  "checks": [
+    {
+      "scenario": "corporations",
+      "assignments": 16
+    },
+    {
+      "scenario": "contract",
+      "assignments": 16
+    },
+    {
+      "scenario": "unacceptable",
+      "assignments": 16
+    },
+    {
+      "scenario": "other-law-investigation",
+      "assignments": 128
+    },
+    {
+      "scenario": "other-law-direction",
+      "assignments": 128
+    },
+    {
+      "scenario": "direction",
+      "assignments": 21
+    },
+    {
+      "scenario": "lodgement",
+      "assignments": 6
+    },
+    {
+      "scenario": "interim-required",
+      "assignments": 16
+    },
+    {
+      "scenario": "interim-content",
+      "assignments": 256
+    },
+    {
+      "scenario": "final-report",
+      "assignments": 8
+    },
+    {
+      "scenario": "person-disclosure",
+      "assignments": 16
+    },
+    {
+      "scenario": "agency",
+      "assignments": 10
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "13",
+      "note": "The draft omits the liquidator, consumer and contract routes and overgeneralises the due-administration purpose."
+    },
+    {
+      "provision": "14",
+      "note": "The draft omits the writing requirement and specific matter categories."
+    },
+    {
+      "provision": "15",
+      "note": "The draft needs the precise lodgements and prosecution purpose."
+    },
+    {
+      "provision": "16",
+      "note": "The draft omits discretionary and Minister-directed interim reports under subsection (2)."
+    },
+    {
+      "provision": "17",
+      "note": "The draft incorrectly treats all reports as mandatory. Sections 13 and 15 are discretionary absent direction."
+    },
+    {
+      "provision": "18",
+      "note": "The draft needs to distinguish mandatory ministerial delivery from discretionary disclosures."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3335,
+    "generated_tokens": 1078,
+    "load_duration_ns": 787962409,
+    "total_duration_ns": 11972714012
+  },
+  "limits": "Suspicion, public interest, statutory classification and report contents are supplied findings."
+}

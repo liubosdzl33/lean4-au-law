@@ -1,0 +1,114 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "17",
+  "provision_key": "v3:25085cc328e17186bc0b5ece9a77072ff529d2b0f79d804815771f17b9ff7ebb",
+  "provision_sha256": "dd663115f656c9eb24a69da54fe8e56a86dfeff572dc7ba433eb55311006c88d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "17": {
+      "start": 0,
+      "end": 583,
+      "sha256": "dd663115f656c9eb24a69da54fe8e56a86dfeff572dc7ba433eb55311006c88d"
+    },
+    "17(1)": {
+      "start": 33,
+      "end": 184,
+      "sha256": "a9484ea292f808c9bce4e86943b042da6332130a826d90239594153deaa36bf1"
+    },
+    "17(2)": {
+      "start": 185,
+      "end": 289,
+      "sha256": "4e391e80bdd4d21cb13a88b004598f1c30a534abf5ec2e3fadd892440ad586d3"
+    },
+    "17(3)": {
+      "start": 290,
+      "end": 583,
+      "sha256": "99417c5dd17f584c9cd5c87d0e8775d0f242fd692afb0703da5873f1ba878a33"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_17_may",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "end13Or15"
+      ],
+      "formula": {
+        "var": "end13Or15"
+      },
+      "review_note": "At the end of a section 13 or 15 investigation ASIC may prepare a final report.",
+      "passage_ids": [
+        "17(1)"
+      ]
+    },
+    {
+      "id": "asic_17_must_directed",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "end13Or15",
+        "ministerDirected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "end13Or15"
+          },
+          {
+            "var": "ministerDirected"
+          }
+        ]
+      },
+      "review_note": "ASIC must prepare a report if the Minister directs after a section 13 or 15 investigation.",
+      "passage_ids": [
+        "17(1)"
+      ]
+    },
+    {
+      "id": "asic_17_must_14",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "end14"
+      ],
+      "formula": {
+        "var": "end14"
+      },
+      "review_note": "ASIC must report at the end of a section 14 investigation.",
+      "passage_ids": [
+        "17(2)"
+      ]
+    },
+    {
+      "id": "asic_17_content",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "findings",
+        "evidence",
+        "otherMattersAsicOrMinister"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "findings"
+          },
+          {
+            "var": "evidence"
+          },
+          {
+            "var": "otherMattersAsicOrMinister"
+          }
+        ]
+      },
+      "review_note": "A final report sets out findings, supporting evidence and material, and other matters ASIC thinks fit or the Minister directs.",
+      "passage_ids": [
+        "17(3)"
+      ]
+    }
+  ]
+}

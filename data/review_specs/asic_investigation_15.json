@@ -1,0 +1,50 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "15",
+  "provision_key": "v3:e434ffcbdd7feac055715dcbeebeac6614045ee14dfc284f2bdc1bcf833d6d2b",
+  "provision_sha256": "df9945a7a8840d2df8aaa73144bb0b91f7d85e814650905f0117ac3ef1569a36",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "15": {
+      "start": 0,
+      "end": 450,
+      "sha256": "df9945a7a8840d2df8aaa73144bb0b91f7d85e814650905f0117ac3ef1569a36"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_15_investigate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "qualifyingReportOrReturn",
+        "matterRelated",
+        "purposeDetermineProsecution",
+        "coveredOffence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingReportOrReturn"
+          },
+          {
+            "var": "matterRelated"
+          },
+          {
+            "var": "purposeDetermineProsecution"
+          },
+          {
+            "var": "coveredOffence"
+          }
+        ]
+      },
+      "review_note": "ASIC may investigate a matter related to a report or return lodged under Corporations Act 422, 422A, 422B or 533 or regulation 5.5.05 to determine whether prosecution for a non-excluded corporations offence is warranted.",
+      "passage_ids": [
+        "15"
+      ]
+    }
+  ]
+}

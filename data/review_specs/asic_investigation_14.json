@@ -1,0 +1,211 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "14",
+  "provision_key": "v3:7a04a645bea7c3f106dfed2c082d9fcfe6d7f2c919c7bd556e8b911d3da9fccf",
+  "provision_sha256": "6db26ef5d6bbc0b48f805c448f63053b586dcbe6cd01bb9603e456821abe4158",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "14": {
+      "start": 0,
+      "end": 1330,
+      "sha256": "6db26ef5d6bbc0b48f805c448f63053b586dcbe6cd01bb9603e456821abe4158"
+    },
+    "14(1)": {
+      "start": 38,
+      "end": 282,
+      "sha256": "bb9f5d1c3ea4ca4acf4d20107987d2a97b2d4dbb5832f7ec3f4b10913890daac"
+    },
+    "14(2)": {
+      "start": 283,
+      "end": 1174,
+      "sha256": "f08b3b3586a865a1a4a7d1fdb84985dbee7372879f86f82df8b11d265d274c7e"
+    },
+    "14(3)": {
+      "start": 1175,
+      "end": 1234,
+      "sha256": "12242f48be5c6fb30264ac26c08a848f6f1c6d0e0835d684bee6f01f83cfec73"
+    },
+    "14(4)": {
+      "start": 1235,
+      "end": 1330,
+      "sha256": "14d0f0f88c3f032067f8ce362e077ffd3b8a5c64a418d6c53bebdae19bc25256"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_14_direction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "ministerPublicInterestJurisdiction",
+        "eligibleMatter",
+        "writtenDirection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ministerPublicInterestJurisdiction"
+          },
+          {
+            "var": "eligibleMatter"
+          },
+          {
+            "var": "writtenDirection"
+          }
+        ]
+      },
+      "review_note": "The Minister may direct ASIC in writing if investigation of an eligible matter is in the public interest in this jurisdiction in the Minister’s opinion.",
+      "passage_ids": [
+        "14(1)"
+      ]
+    },
+    {
+      "id": "asic_14_corporations",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "allegedOrSuspected",
+        "corporationsContravention",
+        "excluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allegedOrSuspected"
+          },
+          {
+            "var": "corporationsContravention"
+          },
+          {
+            "not": {
+              "var": "excluded"
+            }
+          }
+        ]
+      },
+      "review_note": "A matter may concern an alleged or suspected corporations legislation contravention, excluding excluded provisions.",
+      "passage_ids": [
+        "14(2)"
+      ]
+    },
+    {
+      "id": "asic_14_other_law",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "allegedOrSuspected",
+        "relevantJurisdictionLaw",
+        "corporateManagementOrAffairs",
+        "fraudDishonesty",
+        "relatesCorporateOrProducts"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allegedOrSuspected"
+          },
+          {
+            "var": "relevantJurisdictionLaw"
+          },
+          {
+            "or": [
+              {
+                "var": "corporateManagementOrAffairs"
+              },
+              {
+                "and": [
+                  {
+                    "var": "fraudDishonesty"
+                  },
+                  {
+                    "var": "relatesCorporateOrProducts"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Other law matters must concern corporate management or affairs, or involve fraud or dishonesty relating to a body corporate or financial products.",
+      "passage_ids": [
+        "14(2)"
+      ]
+    },
+    {
+      "id": "asic_14_matters",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "corporationAffairs",
+        "financialProductsDealings",
+        "financialMarket",
+        "clearingSettlement",
+        "derivativeTradeRepository",
+        "financialProductAdviceReports",
+        "marketCompensation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "corporationAffairs"
+          },
+          {
+            "var": "financialProductsDealings"
+          },
+          {
+            "var": "financialMarket"
+          },
+          {
+            "var": "clearingSettlement"
+          },
+          {
+            "var": "derivativeTradeRepository"
+          },
+          {
+            "var": "financialProductAdviceReports"
+          },
+          {
+            "var": "marketCompensation"
+          }
+        ]
+      },
+      "review_note": "Paragraphs (c)–(k) include corporate affairs, financial product dealings, markets, facilities, repositories, advice and compensation arrangements.",
+      "passage_ids": [
+        "14(2)"
+      ]
+    },
+    {
+      "id": "asic_14_comply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "directionUnder1"
+      ],
+      "formula": {
+        "var": "directionUnder1"
+      },
+      "review_note": "ASIC must comply with a direction under subsection (1).",
+      "passage_ids": [
+        "14(3)"
+      ]
+    },
+    {
+      "id": "asic_14_delegate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "directionUnder1"
+      ],
+      "formula": {
+        "var": "directionUnder1"
+      },
+      "review_note": "A direction does not prevent ASIC delegating a function or power.",
+      "passage_ids": [
+        "14(4)"
+      ]
+    }
+  ]
+}

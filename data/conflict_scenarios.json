@@ -32161,6 +32161,172 @@
       },
       "expect": "overlap",
       "interpretation": "An applicable Part 3 provision can support an operation declaration independently of the Division route."
+    },
+    {
+      "id": "asic-13-excluded",
+      "variables": [
+        "suspect",
+        "contravention",
+        "excluded",
+        "expedient"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_13_corporations",
+          "inputs": {
+            "reasonSuspect": {
+              "var": "suspect"
+            },
+            "corporationsContravention": {
+              "var": "contravention"
+            },
+            "excluded": {
+              "var": "excluded"
+            },
+            "expedientForAdministration": {
+              "var": "expedient"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "excluded"
+      },
+      "expect": "disjoint",
+      "interpretation": "The corporations-legislation investigation route excludes the excluded provisions."
+    },
+    {
+      "id": "asic-14-direction-compliance",
+      "variables": [
+        "direction"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_14_comply",
+          "inputs": {
+            "directionUnder1": {
+              "var": "direction"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_14_delegate",
+          "inputs": {
+            "directionUnder1": {
+              "var": "direction"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A valid direction requires compliance and preserves delegation."
+    },
+    {
+      "id": "asic-16-directed-interim",
+      "variables": [
+        "investigation",
+        "directed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_16_optional",
+          "inputs": {
+            "divisionInvestigation": {
+              "var": "investigation"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_16_directed",
+          "inputs": {
+            "divisionInvestigation": {
+              "var": "investigation"
+            },
+            "ministerDirected": {
+              "var": "directed"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A directed interim report falls within the report preparation power."
+    },
+    {
+      "id": "asic-17-directed-final",
+      "variables": [
+        "ended",
+        "directed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_17_may",
+          "inputs": {
+            "end13Or15": {
+              "var": "ended"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_17_must_directed",
+          "inputs": {
+            "end13Or15": {
+              "var": "ended"
+            },
+            "ministerDirected": {
+              "var": "directed"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A ministerial direction makes the otherwise discretionary final report mandatory."
+    },
+    {
+      "id": "asic-18-person-agency",
+      "variables": [
+        "serious",
+        "recipient",
+        "material",
+        "request",
+        "own"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_18_agency",
+          "inputs": {
+            "seriousContravention": {
+              "var": "serious"
+            },
+            "recipientSpecified": {
+              "var": "recipient"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_18_person",
+          "inputs": {
+            "materiallyRelatesToAffairs": {
+              "var": "material"
+            },
+            "request": {
+              "var": "request"
+            },
+            "ownMotion": {
+              "var": "own"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Agency and person disclosure permissions can coincide on supplied findings."
     }
   ]
 }

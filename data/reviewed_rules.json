@@ -168490,6 +168490,860 @@
       "excerpt_sha256": "f5965cc595d872a968b6419f90259d555327b484d3cffe05c819d366d852277b",
       "reviewed_on": "2026-12-18",
       "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision H — Miscellaneous / section 12HD Jurisdiction of Court to make declarations and orders / subsection (3)"
+    },
+    {
+      "id": "asic_13_corporations",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may investigate suspected contraventions of corporations legislation, excluding excluded provisions, as it thinks expedient for due administration.",
+      "boolean_inputs": [
+        "reasonSuspect",
+        "corporationsContravention",
+        "excluded",
+        "expedientForAdministration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonSuspect"
+          },
+          {
+            "var": "corporationsContravention"
+          },
+          {
+            "not": {
+              "var": "excluded"
+            }
+          },
+          {
+            "var": "expedientForAdministration"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "13",
+      "provision_key": "v3:cddd36815ce2d54a4b349a046daf4a65d1af3ec7e2d62214e9594c9240952a69",
+      "extractor_version": 5,
+      "excerpt_sha256": "0c652eb0a3b1e2553c23fcf61f706e7fc0b1307097075d88f7073d38f28d49f6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 13 General powers of investigation / subsection (1)"
+    },
+    {
+      "id": "asic_13_other_law",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other law contraventions must concern management or affairs of a body corporate or managed scheme, or involve fraud or dishonesty related to a body corporate, scheme or financial products.",
+      "boolean_inputs": [
+        "reasonSuspect",
+        "relevantJurisdictionLaw",
+        "managementOrAffairs",
+        "fraudDishonesty",
+        "relatedEntityOrProducts",
+        "expedientForAdministration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonSuspect"
+          },
+          {
+            "var": "relevantJurisdictionLaw"
+          },
+          {
+            "or": [
+              {
+                "var": "managementOrAffairs"
+              },
+              {
+                "and": [
+                  {
+                    "var": "fraudDishonesty"
+                  },
+                  {
+                    "var": "relatedEntityOrProducts"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "var": "expedientForAdministration"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "13",
+      "provision_key": "v3:cddd36815ce2d54a4b349a046daf4a65d1af3ec7e2d62214e9594c9240952a69",
+      "extractor_version": 5,
+      "excerpt_sha256": "0c652eb0a3b1e2553c23fcf61f706e7fc0b1307097075d88f7073d38f28d49f6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 13 General powers of investigation / subsection (1)"
+    },
+    {
+      "id": "asic_13_unacceptable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Suspected actual or possible unacceptable circumstances support investigation for a 657C application or other due administration.",
+      "boolean_inputs": [
+        "reasonSuspectUnacceptable",
+        "purpose657C",
+        "dueAdministration",
+        "expedient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonSuspectUnacceptable"
+          },
+          {
+            "or": [
+              {
+                "var": "purpose657C"
+              },
+              {
+                "var": "dueAdministration"
+              }
+            ]
+          },
+          {
+            "var": "expedient"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "13",
+      "provision_key": "v3:cddd36815ce2d54a4b349a046daf4a65d1af3ec7e2d62214e9594c9240952a69",
+      "extractor_version": 5,
+      "excerpt_sha256": "0c652eb0a3b1e2553c23fcf61f706e7fc0b1307097075d88f7073d38f28d49f6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 13 General powers of investigation / subsection (2)"
+    },
+    {
+      "id": "asic_13_liquidator",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may investigate suspected past or present failure by a registered liquidator faithfully to perform duties.",
+      "boolean_inputs": [
+        "reasonSuspectUnfaithfulPastOrPresent",
+        "registeredLiquidator",
+        "expedientForAdministration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonSuspectUnfaithfulPastOrPresent"
+          },
+          {
+            "var": "registeredLiquidator"
+          },
+          {
+            "var": "expedientForAdministration"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "13",
+      "provision_key": "v3:cddd36815ce2d54a4b349a046daf4a65d1af3ec7e2d62214e9594c9240952a69",
+      "extractor_version": 5,
+      "excerpt_sha256": "0c652eb0a3b1e2553c23fcf61f706e7fc0b1307097075d88f7073d38f28d49f6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 13 General powers of investigation / subsection (3)"
+    },
+    {
+      "id": "asic_13_consumer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may investigate suspected Division 2 of Part 2 contraventions as it thinks appropriate.",
+      "boolean_inputs": [
+        "reasonSuspectDivision2Part2",
+        "appropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonSuspectDivision2Part2"
+          },
+          {
+            "var": "appropriate"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "13",
+      "provision_key": "v3:cddd36815ce2d54a4b349a046daf4a65d1af3ec7e2d62214e9594c9240952a69",
+      "extractor_version": 5,
+      "excerpt_sha256": "0c652eb0a3b1e2553c23fcf61f706e7fc0b1307097075d88f7073d38f28d49f6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 13 General powers of investigation / subsection (6)"
+    },
+    {
+      "id": "asic_13_contract",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may investigate qualifying contract terms to decide whether to apply under 12GND.",
+      "boolean_inputs": [
+        "consumerOrSmallBusiness",
+        "financialProductOrServices",
+        "purpose12GND",
+        "expedient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "consumerOrSmallBusiness"
+          },
+          {
+            "var": "financialProductOrServices"
+          },
+          {
+            "var": "purpose12GND"
+          },
+          {
+            "var": "expedient"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "13",
+      "provision_key": "v3:cddd36815ce2d54a4b349a046daf4a65d1af3ec7e2d62214e9594c9240952a69",
+      "extractor_version": 5,
+      "excerpt_sha256": "0c652eb0a3b1e2553c23fcf61f706e7fc0b1307097075d88f7073d38f28d49f6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 13 General powers of investigation / subsection (7)"
+    },
+    {
+      "id": "asic_13_definitions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Expressions defined in Division 2 of Part 2 have the same meaning in subsection (7).",
+      "boolean_inputs": [
+        "definedInDivision2Part2"
+      ],
+      "formula": {
+        "var": "definedInDivision2Part2"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "13",
+      "provision_key": "v3:cddd36815ce2d54a4b349a046daf4a65d1af3ec7e2d62214e9594c9240952a69",
+      "extractor_version": 5,
+      "excerpt_sha256": "0c652eb0a3b1e2553c23fcf61f706e7fc0b1307097075d88f7073d38f28d49f6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 13 General powers of investigation / subsection (8)"
+    },
+    {
+      "id": "asic_14_direction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may direct ASIC in writing if investigation of an eligible matter is in the public interest in this jurisdiction in the Minister’s opinion.",
+      "boolean_inputs": [
+        "ministerPublicInterestJurisdiction",
+        "eligibleMatter",
+        "writtenDirection"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ministerPublicInterestJurisdiction"
+          },
+          {
+            "var": "eligibleMatter"
+          },
+          {
+            "var": "writtenDirection"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "14",
+      "provision_key": "v3:7a04a645bea7c3f106dfed2c082d9fcfe6d7f2c919c7bd556e8b911d3da9fccf",
+      "extractor_version": 5,
+      "excerpt_sha256": "6db26ef5d6bbc0b48f805c448f63053b586dcbe6cd01bb9603e456821abe4158",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 14 Minister may direct investigations / subsection (1)"
+    },
+    {
+      "id": "asic_14_corporations",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A matter may concern an alleged or suspected corporations legislation contravention, excluding excluded provisions.",
+      "boolean_inputs": [
+        "allegedOrSuspected",
+        "corporationsContravention",
+        "excluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allegedOrSuspected"
+          },
+          {
+            "var": "corporationsContravention"
+          },
+          {
+            "not": {
+              "var": "excluded"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "14",
+      "provision_key": "v3:7a04a645bea7c3f106dfed2c082d9fcfe6d7f2c919c7bd556e8b911d3da9fccf",
+      "extractor_version": 5,
+      "excerpt_sha256": "6db26ef5d6bbc0b48f805c448f63053b586dcbe6cd01bb9603e456821abe4158",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 14 Minister may direct investigations / subsection (2)"
+    },
+    {
+      "id": "asic_14_other_law",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other law matters must concern corporate management or affairs, or involve fraud or dishonesty relating to a body corporate or financial products.",
+      "boolean_inputs": [
+        "allegedOrSuspected",
+        "relevantJurisdictionLaw",
+        "corporateManagementOrAffairs",
+        "fraudDishonesty",
+        "relatesCorporateOrProducts"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allegedOrSuspected"
+          },
+          {
+            "var": "relevantJurisdictionLaw"
+          },
+          {
+            "or": [
+              {
+                "var": "corporateManagementOrAffairs"
+              },
+              {
+                "and": [
+                  {
+                    "var": "fraudDishonesty"
+                  },
+                  {
+                    "var": "relatesCorporateOrProducts"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "14",
+      "provision_key": "v3:7a04a645bea7c3f106dfed2c082d9fcfe6d7f2c919c7bd556e8b911d3da9fccf",
+      "extractor_version": 5,
+      "excerpt_sha256": "6db26ef5d6bbc0b48f805c448f63053b586dcbe6cd01bb9603e456821abe4158",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 14 Minister may direct investigations / subsection (2)"
+    },
+    {
+      "id": "asic_14_matters",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraphs (c)–(k) include corporate affairs, financial product dealings, markets, facilities, repositories, advice and compensation arrangements.",
+      "boolean_inputs": [
+        "corporationAffairs",
+        "financialProductsDealings",
+        "financialMarket",
+        "clearingSettlement",
+        "derivativeTradeRepository",
+        "financialProductAdviceReports",
+        "marketCompensation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "corporationAffairs"
+          },
+          {
+            "var": "financialProductsDealings"
+          },
+          {
+            "var": "financialMarket"
+          },
+          {
+            "var": "clearingSettlement"
+          },
+          {
+            "var": "derivativeTradeRepository"
+          },
+          {
+            "var": "financialProductAdviceReports"
+          },
+          {
+            "var": "marketCompensation"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "14",
+      "provision_key": "v3:7a04a645bea7c3f106dfed2c082d9fcfe6d7f2c919c7bd556e8b911d3da9fccf",
+      "extractor_version": 5,
+      "excerpt_sha256": "6db26ef5d6bbc0b48f805c448f63053b586dcbe6cd01bb9603e456821abe4158",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 14 Minister may direct investigations / subsection (2)"
+    },
+    {
+      "id": "asic_14_comply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must comply with a direction under subsection (1).",
+      "boolean_inputs": [
+        "directionUnder1"
+      ],
+      "formula": {
+        "var": "directionUnder1"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "14",
+      "provision_key": "v3:7a04a645bea7c3f106dfed2c082d9fcfe6d7f2c919c7bd556e8b911d3da9fccf",
+      "extractor_version": 5,
+      "excerpt_sha256": "6db26ef5d6bbc0b48f805c448f63053b586dcbe6cd01bb9603e456821abe4158",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 14 Minister may direct investigations / subsection (3)"
+    },
+    {
+      "id": "asic_14_delegate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A direction does not prevent ASIC delegating a function or power.",
+      "boolean_inputs": [
+        "directionUnder1"
+      ],
+      "formula": {
+        "var": "directionUnder1"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "14",
+      "provision_key": "v3:7a04a645bea7c3f106dfed2c082d9fcfe6d7f2c919c7bd556e8b911d3da9fccf",
+      "extractor_version": 5,
+      "excerpt_sha256": "6db26ef5d6bbc0b48f805c448f63053b586dcbe6cd01bb9603e456821abe4158",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 14 Minister may direct investigations / subsection (4)"
+    },
+    {
+      "id": "asic_15_investigate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may investigate a matter related to a report or return lodged under Corporations Act 422, 422A, 422B or 533 or regulation 5.5.05 to determine whether prosecution for a non-excluded corporations offence is warranted.",
+      "boolean_inputs": [
+        "qualifyingReportOrReturn",
+        "matterRelated",
+        "purposeDetermineProsecution",
+        "coveredOffence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingReportOrReturn"
+          },
+          {
+            "var": "matterRelated"
+          },
+          {
+            "var": "purposeDetermineProsecution"
+          },
+          {
+            "var": "coveredOffence"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "15",
+      "provision_key": "v3:e434ffcbdd7feac055715dcbeebeac6614045ee14dfc284f2bdc1bcf833d6d2b",
+      "extractor_version": 5,
+      "excerpt_sha256": "df9945a7a8840d2df8aaa73144bb0b91f7d85e814650905f0117ac3ef1569a36",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 15 Investigation after report of receiver or liquidator"
+    },
+    {
+      "id": "asic_16_mandatory",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An interim report is mandatory if ASIC forms any specified opinion about serious contravention, property protection or urgent amendment.",
+      "boolean_inputs": [
+        "divisionInvestigation",
+        "seriousContravention",
+        "propertyProtection",
+        "urgentAmendment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divisionInvestigation"
+          },
+          {
+            "or": [
+              {
+                "var": "seriousContravention"
+              },
+              {
+                "var": "propertyProtection"
+              },
+              {
+                "var": "urgentAmendment"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "16",
+      "provision_key": "v3:a10f2ca236d85dd3e6da5bc17096fa1de5d607c62b14e5ea1dec713d6eb58648",
+      "extractor_version": 5,
+      "excerpt_sha256": "c97ac9c32a77b654aac5e41eb96019a0fa39d4a9a9db0fd4e62b9b509bbdc3ec",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 16 Interim report on investigation / subsection (1)"
+    },
+    {
+      "id": "asic_16_serious_content",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For serious contravention the report sets out findings and supporting evidence and material.",
+      "boolean_inputs": [
+        "seriousContravention",
+        "findings",
+        "evidence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "seriousContravention"
+          },
+          {
+            "var": "findings"
+          },
+          {
+            "var": "evidence"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "16",
+      "provision_key": "v3:a10f2ca236d85dd3e6da5bc17096fa1de5d607c62b14e5ea1dec713d6eb58648",
+      "extractor_version": 5,
+      "excerpt_sha256": "c97ac9c32a77b654aac5e41eb96019a0fa39d4a9a9db0fd4e62b9b509bbdc3ec",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 16 Interim report on investigation / subsection (1)"
+    },
+    {
+      "id": "asic_16_property_content",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For property protection the report sets out matters that in ASIC’s opinion assist protection, preservation or prompt recovery.",
+      "boolean_inputs": [
+        "propertyProtection",
+        "mattersAssisting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "propertyProtection"
+          },
+          {
+            "var": "mattersAssisting"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "16",
+      "provision_key": "v3:a10f2ca236d85dd3e6da5bc17096fa1de5d607c62b14e5ea1dec713d6eb58648",
+      "extractor_version": 5,
+      "excerpt_sha256": "c97ac9c32a77b654aac5e41eb96019a0fa39d4a9a9db0fd4e62b9b509bbdc3ec",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 16 Interim report on investigation / subsection (1)"
+    },
+    {
+      "id": "asic_16_amendment_content",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For urgent amendment the report sets out ASIC’s opinion and reasons.",
+      "boolean_inputs": [
+        "urgentAmendment",
+        "opinion",
+        "reasons"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "urgentAmendment"
+          },
+          {
+            "var": "opinion"
+          },
+          {
+            "var": "reasons"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "16",
+      "provision_key": "v3:a10f2ca236d85dd3e6da5bc17096fa1de5d607c62b14e5ea1dec713d6eb58648",
+      "extractor_version": 5,
+      "excerpt_sha256": "c97ac9c32a77b654aac5e41eb96019a0fa39d4a9a9db0fd4e62b9b509bbdc3ec",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 16 Interim report on investigation / subsection (1)"
+    },
+    {
+      "id": "asic_16_optional",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may prepare an interim report for a Division investigation and must if the Minister directs.",
+      "boolean_inputs": [
+        "divisionInvestigation"
+      ],
+      "formula": {
+        "var": "divisionInvestigation"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "16",
+      "provision_key": "v3:a10f2ca236d85dd3e6da5bc17096fa1de5d607c62b14e5ea1dec713d6eb58648",
+      "extractor_version": 5,
+      "excerpt_sha256": "c97ac9c32a77b654aac5e41eb96019a0fa39d4a9a9db0fd4e62b9b509bbdc3ec",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 16 Interim report on investigation / subsection (2)"
+    },
+    {
+      "id": "asic_16_directed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A ministerial direction requires an interim report.",
+      "boolean_inputs": [
+        "divisionInvestigation",
+        "ministerDirected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divisionInvestigation"
+          },
+          {
+            "var": "ministerDirected"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "16",
+      "provision_key": "v3:a10f2ca236d85dd3e6da5bc17096fa1de5d607c62b14e5ea1dec713d6eb58648",
+      "extractor_version": 5,
+      "excerpt_sha256": "c97ac9c32a77b654aac5e41eb96019a0fa39d4a9a9db0fd4e62b9b509bbdc3ec",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 16 Interim report on investigation / subsection (2)"
+    },
+    {
+      "id": "asic_16_other_content",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A subsection (2) report sets out matters ASIC thinks fit or the Minister directs.",
+      "boolean_inputs": [
+        "reportUnder2",
+        "asicThinksFit",
+        "ministerDirected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reportUnder2"
+          },
+          {
+            "or": [
+              {
+                "var": "asicThinksFit"
+              },
+              {
+                "var": "ministerDirected"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "16",
+      "provision_key": "v3:a10f2ca236d85dd3e6da5bc17096fa1de5d607c62b14e5ea1dec713d6eb58648",
+      "extractor_version": 5,
+      "excerpt_sha256": "c97ac9c32a77b654aac5e41eb96019a0fa39d4a9a9db0fd4e62b9b509bbdc3ec",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 16 Interim report on investigation / subsection (3)"
+    },
+    {
+      "id": "asic_17_may",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "At the end of a section 13 or 15 investigation ASIC may prepare a final report.",
+      "boolean_inputs": [
+        "end13Or15"
+      ],
+      "formula": {
+        "var": "end13Or15"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "17",
+      "provision_key": "v3:25085cc328e17186bc0b5ece9a77072ff529d2b0f79d804815771f17b9ff7ebb",
+      "extractor_version": 5,
+      "excerpt_sha256": "dd663115f656c9eb24a69da54fe8e56a86dfeff572dc7ba433eb55311006c88d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 17 Final report on investigation / subsection (1)"
+    },
+    {
+      "id": "asic_17_must_directed",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must prepare a report if the Minister directs after a section 13 or 15 investigation.",
+      "boolean_inputs": [
+        "end13Or15",
+        "ministerDirected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "end13Or15"
+          },
+          {
+            "var": "ministerDirected"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "17",
+      "provision_key": "v3:25085cc328e17186bc0b5ece9a77072ff529d2b0f79d804815771f17b9ff7ebb",
+      "extractor_version": 5,
+      "excerpt_sha256": "dd663115f656c9eb24a69da54fe8e56a86dfeff572dc7ba433eb55311006c88d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 17 Final report on investigation / subsection (1)"
+    },
+    {
+      "id": "asic_17_must_14",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must report at the end of a section 14 investigation.",
+      "boolean_inputs": [
+        "end14"
+      ],
+      "formula": {
+        "var": "end14"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "17",
+      "provision_key": "v3:25085cc328e17186bc0b5ece9a77072ff529d2b0f79d804815771f17b9ff7ebb",
+      "extractor_version": 5,
+      "excerpt_sha256": "dd663115f656c9eb24a69da54fe8e56a86dfeff572dc7ba433eb55311006c88d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 17 Final report on investigation / subsection (2)"
+    },
+    {
+      "id": "asic_17_content",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A final report sets out findings, supporting evidence and material, and other matters ASIC thinks fit or the Minister directs.",
+      "boolean_inputs": [
+        "findings",
+        "evidence",
+        "otherMattersAsicOrMinister"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "findings"
+          },
+          {
+            "var": "evidence"
+          },
+          {
+            "var": "otherMattersAsicOrMinister"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "17",
+      "provision_key": "v3:25085cc328e17186bc0b5ece9a77072ff529d2b0f79d804815771f17b9ff7ebb",
+      "extractor_version": 5,
+      "excerpt_sha256": "dd663115f656c9eb24a69da54fe8e56a86dfeff572dc7ba433eb55311006c88d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 17 Final report on investigation / subsection (3)"
+    },
+    {
+      "id": "asic_18_minister",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must give a copy to the Minister as soon as practicable after preparing a Division report.",
+      "boolean_inputs": [
+        "reportUnderDivision",
+        "asSoonAsPracticable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reportUnderDivision"
+          },
+          {
+            "var": "asSoonAsPracticable"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "18",
+      "provision_key": "v3:5e70bd2efe967961576386684f9761896190eafec4838805b0940d1b67c31cc4",
+      "extractor_version": 5,
+      "excerpt_sha256": "9b594ef06f96cba0166bb4571c17a7e6bcc0a06a6385cff0919710e63a6152b6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 18 Distribution of report / subsection (1)"
+    },
+    {
+      "id": "asic_18_agency",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may give all or part of a report relating to a serious contravention to the AFP, ACC CEO or staff, DPP or a prescribed agency.",
+      "boolean_inputs": [
+        "seriousContravention",
+        "recipientSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "seriousContravention"
+          },
+          {
+            "var": "recipientSpecified"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "18",
+      "provision_key": "v3:5e70bd2efe967961576386684f9761896190eafec4838805b0940d1b67c31cc4",
+      "extractor_version": 5,
+      "excerpt_sha256": "9b594ef06f96cba0166bb4571c17a7e6bcc0a06a6385cff0919710e63a6152b6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 18 Distribution of report / subsection (2)"
+    },
+    {
+      "id": "asic_18_person",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may give a person all or part of a report materially relating to their affairs on request or its own motion.",
+      "boolean_inputs": [
+        "materiallyRelatesToAffairs",
+        "request",
+        "ownMotion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "materiallyRelatesToAffairs"
+          },
+          {
+            "or": [
+              {
+                "var": "request"
+              },
+              {
+                "var": "ownMotion"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "18",
+      "provision_key": "v3:5e70bd2efe967961576386684f9761896190eafec4838805b0940d1b67c31cc4",
+      "extractor_version": 5,
+      "excerpt_sha256": "9b594ef06f96cba0166bb4571c17a7e6bcc0a06a6385cff0919710e63a6152b6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 18 Distribution of report / subsection (3)"
+    },
+    {
+      "id": "asic_18_publish",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may cause all or part of a Division report to be printed and published.",
+      "boolean_inputs": [
+        "reportUnderDivision"
+      ],
+      "formula": {
+        "var": "reportUnderDivision"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "18",
+      "provision_key": "v3:5e70bd2efe967961576386684f9761896190eafec4838805b0940d1b67c31cc4",
+      "extractor_version": 5,
+      "excerpt_sha256": "9b594ef06f96cba0166bb4571c17a7e6bcc0a06a6385cff0919710e63a6152b6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 1 — Investigations / section 18 Distribution of report / subsection (4)"
     }
   ]
 }

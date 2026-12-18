@@ -1,0 +1,131 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "18",
+  "provision_key": "v3:5e70bd2efe967961576386684f9761896190eafec4838805b0940d1b67c31cc4",
+  "provision_sha256": "9b594ef06f96cba0166bb4571c17a7e6bcc0a06a6385cff0919710e63a6152b6",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "18": {
+      "start": 0,
+      "end": 1011,
+      "sha256": "9b594ef06f96cba0166bb4571c17a7e6bcc0a06a6385cff0919710e63a6152b6"
+    },
+    "18(1)": {
+      "start": 26,
+      "end": 151,
+      "sha256": "7061168ca2302b6730e927645d2da7e5dcb3a5573181d965730fb08caf02d635"
+    },
+    "18(2)": {
+      "start": 152,
+      "end": 668,
+      "sha256": "ae84f197ffdf8b9d473d307ba56445511c2026ccf1154bfc99c5071b067cef7e"
+    },
+    "18(3)": {
+      "start": 669,
+      "end": 903,
+      "sha256": "eee9380dbe06962b75b478955c359d71d559b85ebab9245b38b087231f92addc"
+    },
+    "18(4)": {
+      "start": 904,
+      "end": 1011,
+      "sha256": "de154e146817557730b5e8d79167409b945cc29e94b6ef2495c3efe0b2d448cd"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_18_minister",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "reportUnderDivision",
+        "asSoonAsPracticable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reportUnderDivision"
+          },
+          {
+            "var": "asSoonAsPracticable"
+          }
+        ]
+      },
+      "review_note": "ASIC must give a copy to the Minister as soon as practicable after preparing a Division report.",
+      "passage_ids": [
+        "18(1)"
+      ]
+    },
+    {
+      "id": "asic_18_agency",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "seriousContravention",
+        "recipientSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "seriousContravention"
+          },
+          {
+            "var": "recipientSpecified"
+          }
+        ]
+      },
+      "review_note": "ASIC may give all or part of a report relating to a serious contravention to the AFP, ACC CEO or staff, DPP or a prescribed agency.",
+      "passage_ids": [
+        "18(2)"
+      ]
+    },
+    {
+      "id": "asic_18_person",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "materiallyRelatesToAffairs",
+        "request",
+        "ownMotion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "materiallyRelatesToAffairs"
+          },
+          {
+            "or": [
+              {
+                "var": "request"
+              },
+              {
+                "var": "ownMotion"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "ASIC may give a person all or part of a report materially relating to their affairs on request or its own motion.",
+      "passage_ids": [
+        "18(3)"
+      ]
+    },
+    {
+      "id": "asic_18_publish",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "reportUnderDivision"
+      ],
+      "formula": {
+        "var": "reportUnderDivision"
+      },
+      "review_note": "The Minister may cause all or part of a Division report to be printed and published.",
+      "passage_ids": [
+        "18(4)"
+      ]
+    }
+  ]
+}

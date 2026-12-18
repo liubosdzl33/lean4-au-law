@@ -7,6 +7,8 @@ The [source pins](../data/gst_periods_attribution_source.json) identify the
 represented sections. The [supply and credit model](GST_SUPPLIES_AND_CREDITS.md)
 covers selected rules for amounts and entitlement.
 
+See also [returns, payments and refunds](GST_RETURNS_PAYMENTS.md).
+
 ## Tax periods
 
 Section 27-5 provides the ordinary quarterly periods. Sections 27-10 and

@@ -642,3 +642,5 @@ import LeanAuLaw.Commonwealth.GstSuppliesAndCredits
 import LeanAuLaw.Commonwealth.GstRegistration
 
 import LeanAuLaw.Commonwealth.GstPeriodsAttribution
+
+import LeanAuLaw.Commonwealth.GstReturnsPayments

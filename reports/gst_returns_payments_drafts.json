@@ -1,0 +1,371 @@
+{
+  "config": {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+    "model": "qwen3:8b",
+    "jobs": {
+      "31-5": {
+        "section": "31-5",
+        "focus": "",
+        "task": "Determine whether a GST return is required for the tax period.",
+        "inputs": [
+          "registered",
+          "required"
+        ]
+      },
+      "31-15(2)": {
+        "section": "31-15",
+        "focus": "2",
+        "task": "Determine whether the alternative return manner is available.",
+        "inputs": [
+          "liable_taxable_supplies",
+          "made_otherwise_taxable",
+          "liable_ordinary_import_gst",
+          "entitled_acquisition_or_import_credits"
+        ]
+      },
+      "31-25(2)": {
+        "section": "31-25",
+        "focus": "2",
+        "task": "Determine whether electronic lodgment is required.",
+        "inputs": [
+          "turnover_meets",
+          "otherwise_approved"
+        ]
+      },
+      "33-10(2)": {
+        "section": "33-10",
+        "focus": "2",
+        "task": "Determine whether electronic payment is required.",
+        "inputs": [
+          "turnover_meets"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "31-5": {
+      "binding": {
+        "section": "31-5",
+        "focus": "",
+        "start": 0,
+        "end": 358,
+        "text_sha256": "98fab65e19631f201b7e01e1f75a4ff2941ea2267a48fbdcce8aa81a57592183"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1744.19,
+            "prompt_sha256": "1b91a8dc0d76eeac971813c341acc4cb6b23ba1c94149efd1f47bb3f1745a5d7",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 400,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 132,
+            "load_duration_ns": 136426884,
+            "input_vocabulary": [
+              "registered",
+              "required"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "return_required",
+        "meaning": "true means a GST return is required for the tax period",
+        "inputs": [
+          "registered",
+          "required"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "registered",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "required",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L2",
+        "limitations": [
+          "net_amount_zero",
+          "taxable_supplies_attributable",
+          "liability_for_gst"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "var": "registered"
+          },
+          {
+            "var": "required"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 33,
+        "end": 162,
+        "sha256": "d2d650d65acf9321823fed4b8be9095dfdb2e1fc6cd40daeb446bc0ff837e429",
+        "truth_table_rows": 4,
+        "true_rows": 3
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_return_required (arg_registered arg_required : Bool) : Bool :=\n  (arg_registered || arg_required)\ntheorem candidate_return_required_has_true_case : candidate_return_required false true = true := by decide\ntheorem candidate_return_required_has_false_case : candidate_return_required false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "31-15(2)": {
+      "binding": {
+        "section": "31-15",
+        "focus": "2",
+        "start": 116,
+        "end": 720,
+        "text_sha256": "467943d01572451be924022e6699f4699bc9e49fbb42b2ae25118e74603e0d73"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2693.68,
+            "prompt_sha256": "d047b9487e38742770f9b813a8118f77e8b2363a1867b82a100eeba779295931",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 468,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 205,
+            "load_duration_ns": 135233904,
+            "input_vocabulary": [
+              "liable_taxable_supplies",
+              "made_otherwise_taxable",
+              "liable_ordinary_import_gst",
+              "entitled_acquisition_or_import_credits"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "alternative_return_manner_available",
+        "meaning": "true means the alternative return manner is available",
+        "inputs": [
+          "liable_taxable_supplies",
+          "made_otherwise_taxable",
+          "liable_ordinary_import_gst",
+          "entitled_acquisition_or_import_credits"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "liable_taxable_supplies",
+              "value": false
+            },
+            {
+              "input": "made_otherwise_taxable",
+              "value": false
+            },
+            {
+              "input": "liable_ordinary_import_gst",
+              "value": false
+            },
+            {
+              "input": "entitled_acquisition_or_import_credits",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the conditions are not exhaustive",
+          "the text does not specify what the Commissioner requires",
+          "the text does not define 'manner the Commissioner requires'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "liable_taxable_supplies"
+            }
+          },
+          {
+            "not": {
+              "var": "made_otherwise_taxable"
+            }
+          },
+          {
+            "not": {
+              "var": "liable_ordinary_import_gst"
+            }
+          },
+          {
+            "not": {
+              "var": "entitled_acquisition_or_import_credits"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 384,
+        "sha256": "ac0ba6811c4baf30efb90864ab020fcebf57318ce0e4be6f010b32a8c459dc4b",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_alternative_return_manner_available (arg_liable_taxable_supplies arg_made_otherwise_taxable arg_liable_ordinary_import_gst arg_entitled_acquisition_or_import_credits : Bool) : Bool :=\n  ((!arg_liable_taxable_supplies) && (!arg_made_otherwise_taxable) && (!arg_liable_ordinary_import_gst) && (!arg_entitled_acquisition_or_import_credits))\ntheorem candidate_alternative_return_manner_available_has_true_case : candidate_alternative_return_manner_available false false false false = true := by decide\ntheorem candidate_alternative_return_manner_available_has_false_case : candidate_alternative_return_manner_available false false false true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "31-25(2)": {
+      "binding": {
+        "section": "31-25",
+        "focus": "2",
+        "start": 238,
+        "end": 790,
+        "text_sha256": "1623857c7f6b9829e7e346c103c569eba3b38e16524df4c448afd83510ef3a03"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1891.11,
+            "prompt_sha256": "e14dad88330d8a8b012290150a96158b0594bced43224ac32ffadad26fd5102c",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 429,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 162,
+            "load_duration_ns": 136214607,
+            "input_vocabulary": [
+              "turnover_meets",
+              "otherwise_approved"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "electronic_lodgment_required",
+        "meaning": "true means that electronic lodgment is required by law",
+        "inputs": [
+          "turnover_meets",
+          "otherwise_approved"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "turnover_meets",
+              "value": true
+            },
+            {
+              "input": "otherwise_approved",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the requirement to lodge electronically does not apply if the Commissioner otherwise approves",
+          "the penalty for non-compliance is referenced but not modeled",
+          "the requirement to electronically notify other BAS amounts is referenced but not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "turnover_meets"
+          },
+          {
+            "not": {
+              "var": "otherwise_approved"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 218,
+        "sha256": "65ded425ec2550c2a8f2839d2bc773ebf3327cf2f49125b581df7cc7ee7803b1",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_electronic_lodgment_required (arg_turnover_meets arg_otherwise_approved : Bool) : Bool :=\n  (arg_turnover_meets && (!arg_otherwise_approved))\ntheorem candidate_electronic_lodgment_required_has_true_case : candidate_electronic_lodgment_required true false = true := by decide\ntheorem candidate_electronic_lodgment_required_has_false_case : candidate_electronic_lodgment_required false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "33-10(2)": {
+      "binding": {
+        "section": "33-10",
+        "focus": "2",
+        "start": 286,
+        "end": 691,
+        "text_sha256": "17fb898c3288a7c2fafcbbd14138e853514c32b2d23339b9fe74d9f7c4417f84"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2528.04,
+            "prompt_sha256": "f83aeb9ce901bf36843b479d686f7f8bbfa01b030d1e5ca370381e5ea39bbd74",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 404,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 139,
+            "load_duration_ns": 134147516,
+            "input_vocabulary": [
+              "turnover_meets"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "electronic_payment_required",
+        "meaning": "true means that the taxpayer is required to make electronic payment of assessed net amounts",
+        "inputs": [
+          "turnover_meets"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "turnover_meets",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "does not model the definition of 'electronic lodgment turnover threshold'",
+          "does not model the consequences of failing to pay electronically",
+          "does not model the requirement to pay other tax debts electronically"
+        ]
+      },
+      "formula": {
+        "var": "turnover_meets"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 167,
+        "sha256": "b4154dfbec3e26d174af29e8381c450bdfe34194e9bf6320160a9e5c9fd49536",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_electronic_payment_required (arg_turnover_meets : Bool) : Bool :=\n  arg_turnover_meets\ntheorem candidate_electronic_payment_required_has_true_case : candidate_electronic_payment_required true = true := by decide\ntheorem candidate_electronic_payment_required_has_false_case : candidate_electronic_payment_required false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

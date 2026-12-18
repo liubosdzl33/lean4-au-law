@@ -1,0 +1,32 @@
+{
+  "source_key": "goods-and-services-tax-act-1999",
+  "version_id": "C2026C00081",
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "source_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+  "provisions": {
+    "31-5": {
+      "label": "31-5",
+      "locator": "Chapter 2 — The basic rules / Part 2 ‑ 7 — Returns, payments and refunds / Division 31 — GST returns / section 31-5 Who must give GST returns",
+      "provision_key": "v3:cdf0b1fd36d63d0372295b361c61ab57c9dcbc259bab1309e3452e7087dc4e0c",
+      "text": "31 ‑ 5 Who must give GST returns\n(1) If you are * registered or * required to be registered, you must give to the Commissioner a * GST return for each tax period.\n(2) You must give the return whether or not:\n(a) your * net amount for the tax period is zero; or\n(b) you are liable for the GST on any * taxable supplies that are attributable to the tax period."
+    },
+    "31-15": {
+      "label": "31-15",
+      "locator": "Chapter 2 — The basic rules / Part 2 ‑ 7 — Returns, payments and refunds / Division 31 — GST returns / section 31-15 The form and contents of GST returns",
+      "provision_key": "v3:b43a5f111f5385143ff6525c7afcb4e47232770d1f6c451d7e5e63b0f7a83c5f",
+      "text": "31 ‑ 15 The form and contents of GST returns\n(1) Your * GST return for a tax period must be in the * approved form.\n(2) However, if during the tax period:\n(a) you are not liable for the GST on any * taxable supplies, and you did not make any supplies that would have been taxable supplies had they not been * GST ‑ free or * input taxed; and\n(b) you are not liable for the GST on any * taxable importations the GST on which is payable at the time when GST on taxable supplies is normally payable; and\n(c) you are not entitled to the input tax credits on any * creditable acquisitions or * creditable importations;\nyou may give your * GST return for the period to the Commissioner in the manner the Commissioner requires."
+    },
+    "31-25": {
+      "label": "31-25",
+      "locator": "Chapter 2 — The basic rules / Part 2 ‑ 7 — Returns, payments and refunds / Division 31 — GST returns / section 31-25 Electronic lodgment of GST returns",
+      "provision_key": "v3:5f3225c3d749e5e36f3afcce1cfb2dfcf77c968274ac0fe1dc4602fdd8e1fc84",
+      "text": "31 ‑ 25 Electronic lodgment of GST returns\n(1) You may give your * GST returns to the Commissioner by * lodging them electronically.\nNote: Section 388 ‑ 75 in Schedule 1 to the Taxation Administration Act 1953 deals with signing returns.\n(2) However, if your * GST turnover meets the * electronic lodgment turnover threshold, you must give your * GST returns to the Commissioner by * lodging them electronically, unless the Commissioner otherwise approves.\nNote 1: A penalty applies if you fail to lodge your GST return electronically as required—see section 288 ‑ 10 in Schedule 1 to the Taxation Administration Act 1953 .\nNote 2: If you lodge your GST return electronically, you must also electronically notify the Commissioner of other BAS amounts—see section 388 ‑ 80 in that Schedule.\n(3) A * GST return is lodged electronically if it is transmitted to the Commissioner in an electronic format approved by the Commissioner.\n(4) The electronic lodgment turnover threshold is:\n(a) $20 million; or\n(b) such higher amount as the regulations specify."
+    },
+    "33-10": {
+      "label": "33-10",
+      "locator": "Chapter 2 — The basic rules / Part 2 ‑ 7 — Returns, payments and refunds / Division 33 — Payments of GST / section 33-10 How payment of assessed net amounts are made",
+      "provision_key": "v3:309bded874de7bd6bfe5964d35bb90599762fe93abba41a33b7822ee3ded60f4",
+      "text": "33 ‑ 10 How payment of assessed net amounts are made\n(1) You may pay by * electronic payment any * assessed net amounts payable by you. Any amounts of an assessed net amount that you do not pay by electronic payment must be paid in the manner determined in writing by the Commissioner.\n(2) However, if your * GST turnover meets the * electronic lodgment turnover threshold, you must pay by * electronic payment any * assessed net amounts payable by you.\nNote 1: A penalty applies if you fail to pay electronically as required—see section 288 ‑ 20 in Schedule 1 to the Taxation Administration Act 1953 .\nNote 2: You must also pay other tax debts electronically—see section 8AAZMA in that Act."
+    }
+  }
+}

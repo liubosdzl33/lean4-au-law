@@ -1,0 +1,99 @@
+{
+  "source_key": "goods-and-services-tax-act-1999",
+  "version_id": "C2026C00081",
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "source_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/GstReturnsPayments.lean",
+  "formula_17_5": {
+    "path": "OEBPS/document_1/image.009.png",
+    "alt": "Start formula GST minus Input tax credits end formula",
+    "sha256": "847b0fdafc7adce963e2103e520654e2b49cc9cdd8082faf822c4996a62b53cf"
+  },
+  "sections": {
+    "7-1": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 1 \u2014 The central provisions / Division 7 \u2014 The central provisions / section 7-1 GST and input tax credits",
+      "provision_key": "v3:ea24053e8e0d02e310969678b938cfa0961ab8051b321b7672813622afdd586d",
+      "text_sha256": "d6b7a56f35912bae4f6c622f5e3a048311ecfd7727aee4ef3ac4c88e144bacdc"
+    },
+    "7-5": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 1 \u2014 The central provisions / Division 7 \u2014 The central provisions / section 7-5 Net amounts",
+      "provision_key": "v3:7b121729228dd9d203dee4e360630c6b74af9b04bdffe5df39046ea3cebe285d",
+      "text_sha256": "457ea301a28308c5dbefe760e70bc9153b7e47ee5d961f9d1df4c43c8d3971b8"
+    },
+    "7-10": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 1 \u2014 The central provisions / Division 7 \u2014 The central provisions / section 7-10 Tax periods",
+      "provision_key": "v3:186697130d010171f54c2a7a6c639ed2951d4f055bd35d4bc19192a7dc44c0b7",
+      "text_sha256": "05ca0454a24d1a7ec562c98423928caf6455e8519aaab018cafb68ff70b6178c"
+    },
+    "7-15": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 1 \u2014 The central provisions / Division 7 \u2014 The central provisions / section 7-15 Payments and refunds",
+      "provision_key": "v3:c4ebb852302b96cda0f840f56f76f18a58e882fda8bed9684495970088049978",
+      "text_sha256": "cda796ec7ebe68748721ca1a521d68fd28f92d32a3ab3335c1120a24fca72ad8"
+    },
+    "17-5": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 4 \u2014 Net amounts and adjustments / Division 17 \u2014 Net amounts and adjustments / section 17-5 Net amounts",
+      "provision_key": "v3:4b08716855d683eed69a491b0ef2232a606c1abaeb74204c2d7a78c2401b4758",
+      "text_sha256": "c919d0e8f31ea05569bff7a84a38cf298a7249130a6f20d4dbfb322064c59906"
+    },
+    "31-5": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 7 \u2014 Returns, payments and refunds / Division 31 \u2014 GST returns / section 31-5 Who must give GST returns",
+      "provision_key": "v3:cdf0b1fd36d63d0372295b361c61ab57c9dcbc259bab1309e3452e7087dc4e0c",
+      "text_sha256": "98fab65e19631f201b7e01e1f75a4ff2941ea2267a48fbdcce8aa81a57592183"
+    },
+    "31-8": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 7 \u2014 Returns, payments and refunds / Division 31 \u2014 GST returns / section 31-8 When GST returns must be given\u2014quarterly tax periods",
+      "provision_key": "v3:407e036e81e52be8785e9c3f97094365f2b244d638cec1fbb5cc42e8f45b6c86",
+      "text_sha256": "bf61919a98b5461c0e241b70b4c0d325daae6751a30a9d291b315fde445029df"
+    },
+    "31-10": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 7 \u2014 Returns, payments and refunds / Division 31 \u2014 GST returns / section 31-10 When GST returns must be given\u2014other tax periods",
+      "provision_key": "v3:aa01d28b0cc96a9f2218f48f9d03c5442150e02b6d5f60accf012e1bd9bb1776",
+      "text_sha256": "d8d62d76f442d4073fea450f7de338d4df12b2b10be19afa27f720ef799481c6"
+    },
+    "31-15": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 7 \u2014 Returns, payments and refunds / Division 31 \u2014 GST returns / section 31-15 The form and contents of GST returns",
+      "provision_key": "v3:b43a5f111f5385143ff6525c7afcb4e47232770d1f6c451d7e5e63b0f7a83c5f",
+      "text_sha256": "22866024677939fa3dd2b729ad4f64241484f4299379275e68a66fc860e9471a"
+    },
+    "31-20": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 7 \u2014 Returns, payments and refunds / Division 31 \u2014 GST returns / section 31-20 Additional GST returns",
+      "provision_key": "v3:058a5f058a9298f28e568a6c5398c71badb40f8f0f8329e8c7896fb3451f5b12",
+      "text_sha256": "f12eb4464cdc1803088723952f1ff31e83c1c074a3c857f1378b756261361405"
+    },
+    "31-25": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 7 \u2014 Returns, payments and refunds / Division 31 \u2014 GST returns / section 31-25 Electronic lodgment of GST returns",
+      "provision_key": "v3:5f3225c3d749e5e36f3afcce1cfb2dfcf77c968274ac0fe1dc4602fdd8e1fc84",
+      "text_sha256": "e71bc54f72aea31943788494e4cad2ba1d54d8e91efc3f516d1624cf9beecf89"
+    },
+    "33-3": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 7 \u2014 Returns, payments and refunds / Division 33 \u2014 Payments of GST / section 33-3 When payments of assessed net amounts must be made\u2014quarterly tax periods",
+      "provision_key": "v3:8e1ce9ff3dfcc5f8529f34f1104d0138c49f636925b7153f920fc63e4b1e1ff6",
+      "text_sha256": "0cabafab154872c5901142051f27c531c67ae74e07f8cb9b857fbcc00b7285da"
+    },
+    "33-5": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 7 \u2014 Returns, payments and refunds / Division 33 \u2014 Payments of GST / section 33-5 When payments of assessed net amounts must be made\u2014other tax periods",
+      "provision_key": "v3:774e6690ffcfe77d3ee40a4e74fe01fefd24e1c10d66ca7827a30ce65dee54ab",
+      "text_sha256": "27fe107e25dd2a3e9f9544f1263088efe3c0a0cf3d92e157182b62d244479dfd"
+    },
+    "33-10": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 7 \u2014 Returns, payments and refunds / Division 33 \u2014 Payments of GST / section 33-10 How payment of assessed net amounts are made",
+      "provision_key": "v3:309bded874de7bd6bfe5964d35bb90599762fe93abba41a33b7822ee3ded60f4",
+      "text_sha256": "3fedf76d30d8ac0c78c4ae064215af217af30d69eea7bc87ee136f9812afaecd"
+    },
+    "33-15": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 7 \u2014 Returns, payments and refunds / Division 33 \u2014 Payments of GST / section 33-15 Payments of assessed GST on importations",
+      "provision_key": "v3:23229b1315297c6424ea6b2c358262a728bc9a8c395a936ed0b976c7cb9bff16",
+      "text_sha256": "98e25bb6dbccf4600bcfc5d85f34dd7282814db07aa870fda779eaa22ab777b1"
+    },
+    "35-5": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 7 \u2014 Returns, payments and refunds / Division 35 \u2014 Refunds / section 35-5 Entitlement to refund",
+      "provision_key": "v3:4dd99dd70354ce85d579fa5c7393d49b816de8749f3a5bbdcb5343938c251119",
+      "text_sha256": "23a681b3ac68e9750a895d7c619f7c12bd0e3f4ef3994b013b8658d279b9d290"
+    },
+    "35-10": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 7 \u2014 Returns, payments and refunds / Division 35 \u2014 Refunds / section 35-10 When entitlement arises",
+      "provision_key": "v3:97b601229bb0f5018737545ed8a1ca47a41ac8cc104e634d879795396de5bfac",
+      "text_sha256": "324e5d0cbdd5122a76a054a836539c58b939b9450da5fe055298a7615f4b7483"
+    }
+  }
+}

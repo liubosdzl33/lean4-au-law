@@ -7,6 +7,8 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/GST_RETURNS_PAYMENTS.md': ['Legal models', 'GST returns, payments and refunds', 'Net amounts, return deadlines, payments and refund routes.'],
+  'reports/gst_returns_payments_conflicts.md': ['Methods & evidence', 'GST return and payment interactions', 'Review deadlines, refunds and local draft comparisons.'],
   'docs/GST_PERIODS_ATTRIBUTION.md': ['Legal models', 'GST periods and attribution', 'Tax periods, cash accounting and attribution gates.'],
   'reports/gst_periods_attribution_conflicts.md': ['Methods & evidence', 'GST attribution interactions', 'Review timing checks and local draft differences.'],
   'docs/GST_REGISTRATION.md': ['Legal models', 'GST registration and cancellation', 'Selected registration, cancellation and backdating rules.'],

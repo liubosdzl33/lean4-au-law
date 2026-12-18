@@ -32,16 +32,20 @@ try {
   await page.goto(base);
   await page.getByRole('heading', { name: 'Australian law, in Lean 4.' }).waitFor();
   await page.getByRole('heading', { name: 'Why formalise legislation?' }).waitFor();
+  const heroActions = page.locator('.hero-actions');
+  assert.equal(await heroActions.getByRole('link', { name: 'Laws', exact: true }).getAttribute('href'), '#/laws');
+  assert.equal(await heroActions.getByRole('link', { name: 'Docs', exact: true }).getAttribute('href'), '#/docs');
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Home', exact: true }).waitFor();
   const spotlight = page.locator('.record-spotlight');
   await spotlight.getByRole('heading', { name: 'Open a law record' }).waitFor();
   await spotlight.getByRole('button', { name: 'Biosecurity' }).click();
   await spotlight.getByText('Source structure only', { exact: true }).waitFor();
-  assert.match(await spotlight.getByRole('link', { name: /Read structure/ }).getAttribute('href'), /file=structure/);
+  assert.match(await spotlight.getByRole('link', { name: /Structure/ }).getAttribute('href'), /file=structure/);
   await spotlight.getByRole('button', { name: 'GST' }).click();
   await spotlight.getByRole('heading', { name: /Goods and Services Tax/ }).waitFor();
   assert.match(await spotlight.getByRole('link', { name: 'Official text' }).getAttribute('href'), /legislation\.gov\.au/);
   await spotlight.getByRole('button', { name: 'Evidence' }).click();
-  await spotlight.getByRole('link', { name: /Read model/ }).waitFor();
+  await spotlight.getByRole('link', { name: /Model/ }).waitFor();
   await spotlight.getByRole('link', { name: 'All laws' }).waitFor();
   await page.getByText('Legal interpretation still requires review.', { exact: false }).waitFor();
   await page.getByRole('heading', { name: 'Follow one provision' }).waitFor();
@@ -91,7 +95,7 @@ try {
     mkdirSync(process.env.PORTAL_SCREENSHOT, { recursive: true });
     await page.screenshot({ path: process.env.PORTAL_SCREENSHOT + '/home.png', fullPage: true });
   }
-  await page.locator('.hero-actions').getByRole('link', { name: 'Browse laws', exact: true }).click();
+  await page.locator('.hero-actions').getByRole('link', { name: 'Laws', exact: true }).click();
   await page.getByRole('heading', { name: 'Law index', exact: true }).waitFor();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Constitution');
   assert.ok(await page.locator('.law-table tbody tr').count() > 0);
@@ -154,7 +158,7 @@ try {
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Commonwealth Electoral Act 1918');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Commonwealth Electoral Act 1918' }).click();
   assert.match(await page.getByRole('link', { name: 'GitHub model' }).getAttribute('href'), /ElectoralEnrolment\.lean/);
-  await page.getByRole('link', { name: 'Read model' }).click();
+  await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('heading', { name: 'Inspect Lean source' }).waitFor();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def overseasApplicant94');
   await page.getByRole('button', { name: 'Next match' }).click();
@@ -169,7 +173,7 @@ try {
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('National Health Act 1953');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'National Health Act 1953', exact: true }).click();
   assert.match(await page.getByRole('link', { name: 'GitHub model' }).getAttribute('href'), /NationalHealthAdministration\.lean/);
-  await page.getByRole('link', { name: 'Read model' }).click();
+  await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def tribunalReview99ABD');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/def tribunalReview99ABD/).waitFor();
@@ -177,7 +181,7 @@ try {
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Administrative Review Tribunal Act 2024');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Administrative Review Tribunal Act 2024', exact: true }).click();
   assert.match(await page.getByRole('link', { name: 'GitHub model' }).getAttribute('href'), /AdministrativeReviewTribunal\.lean/);
-  await page.getByRole('link', { name: 'Read model' }).click();
+  await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def stayOrderConditions32');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/def stayOrderConditions32/).waitFor();
@@ -185,7 +189,7 @@ try {
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Ombudsman Act 1976');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Ombudsman Act 1976', exact: true }).click();
   assert.match(await page.getByRole('link', { name: 'GitHub model' }).getAttribute('href'), /OmbudsmanComplaints\.lean/);
-  await page.getByRole('link', { name: 'Read model' }).click();
+  await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def criticalReportPermitted8');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/def criticalReportPermitted8/).waitFor();
@@ -193,7 +197,7 @@ try {
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Administrative Decisions (Judicial Review) Act 1977');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Administrative Decisions (Judicial Review) Act 1977' }).click();
   assert.match(await page.getByRole('link', { name: 'GitHub model' }).getAttribute('href'), /AdministrativeJudicialReview\.lean/);
-  await page.getByRole('link', { name: 'Read model' }).click();
+  await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def mayRefuseLate13');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/def mayRefuseLate13/).waitFor();
@@ -206,7 +210,7 @@ try {
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('A New Tax System (Goods and Services Tax) Act 1999');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'A New Tax System (Goods and Services Tax) Act 1999', exact: true }).click();
   assert.match(await page.getByRole('link', { name: 'GitHub model' }).getAttribute('href'), /GstSuppliesAndCredits\.lean/);
-  await page.getByRole('link', { name: 'Read model' }).click();
+  await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def mixedGst970');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/def mixedGst970/).waitFor();
@@ -216,7 +220,7 @@ try {
     await page.locator('.law-table tbody tr').getByRole('link', { name: title, exact: true }).click();
     assert.match(await page.getByRole('link', { name: 'GitHub model' }).getAttribute('href'), /PublicGovernanceReporting\.lean/);
   }
-  await page.getByRole('link', { name: 'Read model' }).click();
+  await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def relatedDecisionDisclosure17BE');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/def relatedDecisionDisclosure17BE/).waitFor();
@@ -224,7 +228,7 @@ try {
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Legislation Act 2003');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Legislation Act 2003', exact: true }).click();
   assert.match(await page.getByRole('link', { name: /Official version/ }).getAttribute('href'), /C2019|2019-02-24/);
-  await page.getByRole('link', { name: 'Read model' }).click();
+  await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def retrospectiveBar12');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/def retrospectiveBar12/).waitFor();
@@ -276,7 +280,7 @@ try {
   await page.getByRole('heading', { name: 'Portal template and design provenance', exact: true }).waitFor();
   await page.getByRole('heading', { name: 'Verify the retained files' }).waitFor();
   await page.goto(base + '#/guide/reference');
-  await page.getByRole('link', { name: 'Browse laws' }).click();
+  await page.locator('a.text-link[href="#/laws"]').click();
   await page.getByRole('heading', { name: 'Law index', exact: true }).waitFor();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Competition and Consumer Act 2010');
   await page.locator('.law-table tbody').getByRole('link', { name: 'Competition and Consumer Act 2010', exact: true }).click();
@@ -293,7 +297,7 @@ try {
   await page.locator('.law-table tbody tr').filter({ hasText: 'C2026C00558' })
     .getByRole('link', { name: 'Income Tax Assessment Act 1997', exact: true }).click();
   assert.match(await page.getByRole('link', { name: 'GitHub model' }).getAttribute('href'), /AffordableHousingDiscount\.lean/);
-  await page.getByRole('link', { name: 'Read model' }).click();
+  await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def eligibleReformed');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/def eligibleReformed/).waitFor();
@@ -387,7 +391,7 @@ try {
   await page.goto(base + '#/laws/vic-residential-tenancies-rooming-house-standards-regulations-2023%3A002');
   await page.getByRole('heading', { name: 'Residential Tenancies (Rooming House Standards) Regulations 2023' }).waitFor();
   assert.match(await page.getByRole('link', { name: /Official version/ }).getAttribute('href'), /legislation.vic.gov.au/);
-  await page.getByRole('link', { name: 'Read model' }).click();
+  await page.getByRole('link', { name: /^Model(?: |$)/ }).click();
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem windowTransition');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem windowTransition/).waitFor();

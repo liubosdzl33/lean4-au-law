@@ -40,8 +40,8 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
         <section className="data-card"><span className="overline">02 · FORMAL MODEL</span><h2>Lean representation</h2>
           <p>{law.status === 'Source structure only' ? 'This file records extracted source headings. Some instruments also include provisional local citation candidates.' : law.model_path ? 'Inspect the definitions and proofs for the selected provisions in this file.' : 'This version has no indexed Lean model yet.'}</p>
           <div className="walk-links">
-            {law.model_path && <a className="text-link" href={sourceHref(law.key, law.version, 'model')}>Read model →</a>}
-            {law.structure_path && <a className="text-link" href={sourceHref(law.key, law.version, 'structure')}>Read structure →</a>}
+            {law.model_path && <a className="text-link" href={sourceHref(law.key, law.version, 'model')}>Model →</a>}
+            {law.structure_path && <a className="text-link" href={sourceHref(law.key, law.version, 'structure')}>Structure →</a>}
             {law.model_path && <a className="text-link" href={repo + '/blob/main/' + law.model_path} target="_blank" rel="noreferrer">GitHub model ↗</a>}
             {law.structure_path && law.structure_path !== law.model_path && <a className="text-link" href={repo + '/blob/main/' + law.structure_path} target="_blank" rel="noreferrer">GitHub structure ↗</a>}
           </div>
@@ -69,7 +69,7 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
       <label>Model status<select value={status} onChange={e => setStatus(e.target.value)}>
         <option value="">All statuses</option>{statuses.map(s => <option key={s}>{s}</option>)}
       </select></label>
-      {(query || jurisdiction || status) && <button className="filter-reset" onClick={() => { setQuery(''); setJurisdiction(''); setStatus(''); }}>Reset filters</button>}
+      {(query || jurisdiction || status) && <button className="filter-reset" aria-label="Reset filters" onClick={() => { setQuery(''); setJurisdiction(''); setStatus(''); }}>Reset</button>}
     </div>
     <p className="results-count" role="status">{filtered.length} of {laws.length} indexed versions</p>
     {filtered.length ? <div className="table-scroll law-table"><table>

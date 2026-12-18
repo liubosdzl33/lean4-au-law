@@ -41,7 +41,7 @@ function Mark() {
   </svg>;
 }
 const nav = [
-  ['Overview', '#/'], ['Laws', '#/laws'], ['Docs', '#/docs'], ['Benchmarks', '#/benchmarks'], ['Coverage', '#/coverage'],
+  ['Home', '#/'], ['Laws', '#/laws'], ['Docs', '#/docs'], ['Benchmarks', '#/benchmarks'], ['Coverage', '#/coverage'],
 ] as const;
 function getRoute() {
   const hash = window.location.hash.slice(1) || '/';
@@ -127,7 +127,7 @@ function SourceTrail() {
     <div className="section-heading"><div>
       <div className="eyebrow"><span className="pixel-dot"/> SOURCE TO LEAN</div>
       <h2 id="source-trail-heading">Follow one provision</h2>
-    </div><a className="text-link" href="#/learn">Try example <Icon name="arrow" size={17}/></a></div>
+    </div><a className="text-link" href="#/learn">Try it <Icon name="arrow" size={17}/></a></div>
     <p className="trail-intro">Lean 4 is a proof assistant that checks mathematical statements about a formal model. Follow these links to see how one selected legal provision is represented.</p>
     <ol className="trail-stages">{stages.map((stage, i) => <li key={stage.label}>
       <span className="trail-number" aria-hidden="true">0{i + 1}</span>
@@ -146,9 +146,9 @@ function Home({ section }: { section: string | null }) {
   }, [section]);
   const s = gap.summary;
   const cards: { icon: IconName; label: string; text: string; href: string }[] = [
-    { icon: 'layers', label: 'Browse laws', text: 'Find official compilations alongside the available Lean files and see where models are still missing.', href: '#/laws' },
-    { icon: 'book', label: 'Read docs', text: 'Follow the methods, worked examples and contribution guide, with links to the source files.', href: '#/docs' },
-    { icon: 'chart', label: 'View coverage', text: 'Review the pinned-source audit and understand which headings have source-linked rules.', href: '#/coverage' },
+    { icon: 'layers', label: 'Laws', text: 'Find official compilations alongside the available Lean files and see where models are still missing.', href: '#/laws' },
+    { icon: 'book', label: 'Docs', text: 'Follow the methods, worked examples and contribution guide, with links to the source files.', href: '#/docs' },
+    { icon: 'chart', label: 'Coverage', text: 'Review the pinned-source audit and understand which headings have source-linked rules.', href: '#/coverage' },
   ];
   return <div className="portal-template">
     <section className="main-gallery beans-gallery atlas-hero" aria-label="Project introduction">
@@ -160,8 +160,8 @@ function Home({ section }: { section: string | null }) {
             <h1>Australian law,<br/>in <span>Lean 4.</span></h1>
             <p className="hero-description">Lean4 AU Law is an open research project mapping selected Australian legislation into Lean 4. Explore official texts, inspect formal models and follow the evidence behind checked proofs.</p>
             <div className="hero-actions">
-              <a className="button primary" href="#/laws">Browse laws <Icon name="arrow" size={19}/></a>
-              <a className="button secondary" href="#/docs"><Icon name="book" size={18}/> Read docs</a>
+              <a className="button primary" href="#/laws">Laws <Icon name="arrow" size={19}/></a>
+              <a className="button secondary" href="#/docs"><Icon name="book" size={18}/> Docs</a>
             </div>
             <a className="text-link hero-tutorial-link" href="#/learn">Tutorial <Icon name="arrow" size={17}/></a>
           </div>
@@ -205,7 +205,7 @@ function Home({ section }: { section: string | null }) {
       <div><p>Legislation combines conditions, exceptions and cross-references. This research project represents selected Australian provisions in Lean 4 so readers can inspect assumptions, test examples and study how rules interact.</p>
         <p>Start with a law record to compare the published text and available model. Some records contain only the structure of an Act, and many provisions remain unmodeled. A checked proof establishes a property of the encoded definition. Legal interpretation still requires review.</p>
         <div className="walk-links">
-          <a className="text-link" href="#/laws">Browse laws <Icon name="arrow" size={17}/></a>
+          <a className="text-link" href="#/laws">Laws <Icon name="arrow" size={17}/></a>
           <a className="text-link" href={docHref('reproduce')}>Checks guide <Icon name="arrow" size={17}/></a>
         </div>
         <p className="purpose-disclaimer">The models are experimental and do not provide legal advice.</p>
@@ -231,7 +231,7 @@ function Home({ section }: { section: string | null }) {
         <div><div className="eyebrow"><span className="pixel-dot"/> THE METHOD</div><h2>From legislation<br/>to a checked model</h2>
           <p>Lean checks claims about an encoded model. Reviewing the official text, its context and the model’s assumptions remains essential.</p>
           <div className="walk-links">
-            <a className="text-link" href="#/learn">Try example <Icon name="arrow" size={17}/></a>
+            <a className="text-link" href="#/learn">Try it <Icon name="arrow" size={17}/></a>
             <a className="text-link" href={docHref('conflict_checks')}>Conflict guide <Icon name="arrow" size={17}/></a>
           </div>
         </div>
@@ -420,7 +420,7 @@ function DocsIntro({ section }: { section: string | null }) {
       </ol>
       <p>Some records contain only source structure. A checked theorem describes the encoded model and does not establish that the model captures every legal condition.</p>
       <div className="docs-detail-links">
-        <a className="text-link" href="#/laws">Browse laws <Icon name="arrow" size={16}/></a>
+        <a className="text-link" href="#/laws">Laws <Icon name="arrow" size={16}/></a>
         <a className="text-link" href={docHref('portal_explanation')}>Explanation <Icon name="arrow" size={16}/></a>
       </div>
     </section>

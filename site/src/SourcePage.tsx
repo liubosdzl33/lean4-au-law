@@ -64,7 +64,7 @@ export default function SourcePage({ lawKey, file, line }: { lawKey: string; fil
       !lines ? <p role="status">Loading source…</p> : <>
       <form className="reader-search" onSubmit={event => { event.preventDefault(); const n = nextMatch(); if (n) window.location.hash = href(n).slice(1); }}>
         <label>Find in this file<input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Definition or theorem name"/></label>
-        <button className="filter-reset" disabled={!matches.length}>Next match</button>
+        <button className="filter-reset" aria-label="Next match" disabled={!matches.length}>Next</button>
         <span role="status">{query.trim() ? matches.length + ' matching lines' : lines.length.toLocaleString() + ' lines'}</span>
       </form>
       <div className="reader-pagination">

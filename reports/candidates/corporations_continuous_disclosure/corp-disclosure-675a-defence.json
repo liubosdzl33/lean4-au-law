@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:54:50.384578+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "675A",
+  "provision_key": "v3:f86a69f16310459acf10e7b71a6d1550ba83236ef6c795209f146fd142304a92",
+  "locator": "Chapter 6CA — Continuous disclosure / section 675A Continuous disclosure—other disclosing entities—knowledge, recklessness or negligence",
+  "extractor_version": 5,
+  "provision_sha256": "34b4fc392c7f9394e7d56a4228c18b75824a63edfcfbad08622ba8113eccaf95",
+  "focus": "4",
+  "focus_span": {
+    "start": 2708,
+    "end": 3093,
+    "sha256": "6e5fd2e775b1b343f5cb2b2b75cdd783a749b4125f1939dda2df083fdbc034e7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is the defence in 675A(4) proved?",
+  "usage": {
+    "elapsed_ms": 2069.77,
+    "prompt_sha256": "f0c8e951c5a82febf3287fad663bb48c36314b71704a56d75a82f45e6b74e3d7",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 376,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 199,
+    "load_duration_ns": 132412810
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2069.77,
+        "prompt_sha256": "f0c8e951c5a82febf3287fad663bb48c36314b71704a56d75a82f45e6b74e3d7",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 376,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 199,
+        "load_duration_ns": 132412810
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "defence_proved",
+    "meaning": "true means the defence in 675A(4) is proved",
+    "inputs": [
+      "steps_taken",
+      "belief_formed",
+      "reasonableness_steps",
+      "reasonableness_belief"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "steps_taken",
+          "value": true
+        },
+        {
+          "input": "belief_formed",
+          "value": true
+        },
+        {
+          "input": "reasonableness_steps",
+          "value": true
+        },
+        {
+          "input": "reasonableness_belief",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the specific obligations under subsection (2)",
+      "does not model the definition of 'disclosing entity'",
+      "does not model the context of 'reasonable in the circumstances'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "steps_taken"
+      },
+      {
+        "var": "belief_formed"
+      },
+      {
+        "var": "reasonableness_steps"
+      },
+      {
+        "var": "reasonableness_belief"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2708,
+    "end": 3092,
+    "sha256": "541c70fc31f18b570c199b79fdc567bf8290aee4e3f8f2ed47c5791116689824"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

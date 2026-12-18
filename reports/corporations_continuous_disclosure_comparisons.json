@@ -1,0 +1,287 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-674-notice.json",
+      "candidate_sha256": "a26f9cec04e00d2db0b2a701bff037ec37856a614406197bb9fe177ad5e79b08",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:a2d97d5d3c412d502d657226a722801e6b536b66ed11dd1d540a7d50c3b798e5",
+      "reviewed_rule": "corp_disclosure_listed_objective_notify",
+      "reviewed_formula_sha256": "7bcd90caccf419713e5ec4f84b82c26c874f0208673d0f9cb1c944a8107f9783",
+      "assumptions": "The draft’s subsection-applies flag denotes a listed disclosing entity with qualifying listing rules.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-674a-notice.json",
+      "candidate_sha256": "de2a58e92a5567057c5d6e8827d3b155332646c51b8c0e478e3290f82a8b800e",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:8d87886b1427b42ae24133ecdad574ff4fd9a79e4560b804fa8f80f5aa37c652",
+      "reviewed_rule": "corp_disclosure_listed_civil_notify",
+      "reviewed_formula_sha256": "4fab128af99238d7bef58ea3beaf88a31d09dcb7f540f68439e52c47755c4758",
+      "assumptions": "Assume scope is satisfied. The combined mental-state flag is represented by knowledge for this restricted comparison.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-674a-defence.json",
+      "candidate_sha256": "a3189f338212bab2f11378e721cb1c2badebde398cb7ae3e20a9abfadd9fc889",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:8d87886b1427b42ae24133ecdad574ff4fd9a79e4560b804fa8f80f5aa37c652",
+      "reviewed_rule": "corp_disclosure_listed_civil_defence",
+      "reviewed_formula_sha256": "bce263287e5d7d538fe66d3e1be776cdcc72f6408b4ba99df9f19d8a33fdf2e9",
+      "assumptions": "Belief follows the steps and concerns compliance. Each reasonableness finding is supplied separately.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-674a-involvement.json",
+      "candidate_sha256": "3cf8c90bd1c5e114b2ff127356d0e5bd12e10614e9973fde6d0d017a38380158",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:8d87886b1427b42ae24133ecdad574ff4fd9a79e4560b804fa8f80f5aa37c652",
+      "reviewed_rule": "corp_disclosure_listed_civil_involvement_after_defence",
+      "reviewed_formula_sha256": "7d99a93cf20d6bf4856490a3417c0bbaf4fa6c52e381219a4d69c5abdf02c354",
+      "assumptions": "The defence flag denotes proof of both subsection (4) elements.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-675-scheme.json",
+      "candidate_sha256": "22e867d10471744246245d3fda50ed7f27be04982592f86e93467ff634736cdd",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:5c397f5ebd030363e2c5280c4745e9484c941143ce6da433c57f7b53dd294870",
+      "reviewed_rule": "corp_disclosure_other_objective_responsible_entity",
+      "reviewed_formula_sha256": "0d8bfe022f91d637274c626131b8326ddc704cf7322d76b25182be2cafb9ba74",
+      "assumptions": "Assume a registered-scheme undertaking. Compare the awareness route only; the separate obligation is attributed to the responsible entity.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-675-passport.json",
+      "candidate_sha256": "2787e8529e1b6a922c1725dc7843f42a87f16e9c62a41623543fd06babc3dabb",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:5c397f5ebd030363e2c5280c4745e9484c941143ce6da433c57f7b53dd294870",
+      "reviewed_rule": "corp_disclosure_other_objective_passport_operator",
+      "reviewed_formula_sha256": "58ec882b97bc027a65b5d63bce2108d7717dc5fa88b7179eed888ac9d73fdf93",
+      "assumptions": "Assume a notified foreign passport fund undertaking. Compare the operator awareness route only.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-675a-defence.json",
+      "candidate_sha256": "e6d1effe9ad898cb90994ae059f911a3ac4c0eb65f60b5491d39aa06ddafa3a4",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:f86a69f16310459acf10e7b71a6d1550ba83236ef6c795209f146fd142304a92",
+      "reviewed_rule": "corp_disclosure_other_civil_defence",
+      "reviewed_formula_sha256": "bce263287e5d7d538fe66d3e1be776cdcc72f6408b4ba99df9f19d8a33fdf2e9",
+      "assumptions": "Belief follows the steps and concerns compliance. Each reasonableness finding is supplied separately.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-676-inference.json",
+      "candidate_sha256": "dbe927b0967387c780ac9159bc2f0428febcb23eafa5476582aa1ad80f828a6f",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:91732f56548f00620b18daa38314f3ac2d90c4011ca4913f6583e06fd1f3c338",
+      "reviewed_rule": "corp_disclosure_availability_inference",
+      "reviewed_formula_sha256": "4af88e65553dbca6287e2c20020f84b431b462428ea51b1f34fec585d2e7e54c",
+      "assumptions": "The flags denote inferences from observable matter or information made known under paragraph (2)(b)(i). Either route is sufficient.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "known": false,
+            "observable": true
+          },
+          "candidate_inputs": {
+            "information_from_2a": true,
+            "information_from_2b_i": false
+          },
+          "reviewed_inputs": {
+            "inferenceFromObservable": true,
+            "inferenceFromMadeKnown": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "known": true,
+            "observable": false
+          },
+          "candidate_inputs": {
+            "information_from_2a": false,
+            "information_from_2b_i": true
+          },
+          "reviewed_inputs": {
+            "inferenceFromObservable": false,
+            "inferenceFromMadeKnown": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-676-observable.json",
+      "candidate_sha256": "ed9ebee2d83d648cc8d1aabdbcfd89d62b51fdddd5476f75f856abd167ae9812",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:91732f56548f00620b18daa38314f3ac2d90c4011ca4913f6583e06fd1f3c338",
+      "reviewed_rule": "corp_disclosure_availability_readily_observable",
+      "reviewed_formula_sha256": "2a53e20d570b359e69f8297aea83aa26859747b13102b0079095eab0a13c0c37",
+      "assumptions": "Compare the readily observable route. The draft also requires a separate publication and elapsed-time route.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "elapsed": false,
+            "known": false,
+            "observable": true
+          },
+          "candidate_inputs": {
+            "readily_observable_matter": true,
+            "made_known_in_manner": false,
+            "reasonable_period_elapsed": false
+          },
+          "reviewed_inputs": {
+            "readilyObservable": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "elapsed": false,
+            "known": true,
+            "observable": true
+          },
+          "candidate_inputs": {
+            "readily_observable_matter": true,
+            "made_known_in_manner": true,
+            "reasonable_period_elapsed": false
+          },
+          "reviewed_inputs": {
+            "readilyObservable": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "elapsed": true,
+            "known": false,
+            "observable": true
+          },
+          "candidate_inputs": {
+            "readily_observable_matter": true,
+            "made_known_in_manner": false,
+            "reasonable_period_elapsed": true
+          },
+          "reviewed_inputs": {
+            "readilyObservable": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-676-dissemination.json",
+      "candidate_sha256": "183cc48ee27f9033dc4a00b5bf194636c057340af92b75ad1eb5c8c2103220fa",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:91732f56548f00620b18daa38314f3ac2d90c4011ca4913f6583e06fd1f3c338",
+      "reviewed_rule": "corp_disclosure_availability_disseminated",
+      "reviewed_formula_sha256": "a33b529cfdb1da80ffc61366cb1b7508fae5236a27d4ce3f85def2d42f779924",
+      "assumptions": "Assume the manner of publication reaches relevant common investors. The draft additionally combines observability and dissemination.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-677-objective.json",
+      "candidate_sha256": "af1415b752f163461611bd5691df2ca5ae930ef54c1f5aa9a452f69090570855",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:0f6c298e13a26a54b4b7e168a4d5b972c5271e88d3962e289f924676bbc047bd",
+      "reviewed_rule": "corp_disclosure_materiality_objective",
+      "reviewed_formula_sha256": "0d6a4cf84d8a013b3690675a66f30c09a7161e492f88c2da2ff523d9b943780a",
+      "assumptions": "Influence includes likely influence on common investors’ acquisition or disposal decisions.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-677-knowledge.json",
+      "candidate_sha256": "a5df1b3c3d24748507ea442e48ca24e6559dd8bc777ac8eaff3164ddfe11fcca",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:0f6c298e13a26a54b4b7e168a4d5b972c5271e88d3962e289f924676bbc047bd",
+      "reviewed_rule": "corp_disclosure_materiality_knowledge",
+      "reviewed_formula_sha256": "129be9053cd911cc84fc3d81d0e1519bec8d72235ffca94dbd4cd80aff71be7c",
+      "assumptions": "Knowledge concerns whether information would or would likely influence the relevant investors.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure_retry/corp-disclosure-675-lodgement.json",
+      "candidate_sha256": "fdba7df1602a46366636bb6aad43160354159c869719d190fdfd63861bb2c3c8",
+      "source_key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "provision_key": "v3:5c397f5ebd030363e2c5280c4745e9484c941143ce6da433c57f7b53dd294870",
+      "reviewed_rule": "corp_disclosure_other_objective_lodge",
+      "reviewed_formula_sha256": "4193d46f4f788881ec1bdcc67a2b1eba2cab51b975578a68c961f735ce9810f5",
+      "assumptions": "Assume scope and awareness, non-availability, ordinary securities and the product-only draft flag. The paragraph-focused draft may add conditions beyond awareness.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "52e8769f42a79d8b1da9ce8d016f3f1dd25044bba39a4802fe66a985afed51d2"
+}

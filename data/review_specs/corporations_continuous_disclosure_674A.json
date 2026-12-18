@@ -1,0 +1,236 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "674A",
+  "provision_key": "v3:8d87886b1427b42ae24133ecdad574ff4fd9a79e4560b804fa8f80f5aa37c652",
+  "provision_sha256": "d4823aa030ed504f13f752dc80613b3bef7c5455ca3175aa2ce66bd86fb79da0",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "674A": {
+      "start": 0,
+      "end": 2886,
+      "sha256": "d4823aa030ed504f13f752dc80613b3bef7c5455ca3175aa2ce66bd86fb79da0"
+    },
+    "674A(1)": {
+      "start": 148,
+      "end": 496,
+      "sha256": "c5ac649a7d5311409b7276de89ab9c6a3cbf6e6b893369f59a96a5c586536897"
+    },
+    "674A(2)": {
+      "start": 496,
+      "end": 1473,
+      "sha256": "062e85de52280551c0e678e9d2b6357b11edb53dcc26aad78e15b3466fb7f1e3"
+    },
+    "674A(3)": {
+      "start": 1473,
+      "end": 1907,
+      "sha256": "5ac61658c4a2817e0b2e2954654b054d5d949378ef352a018545ddb9b28d0573"
+    },
+    "674A(4)": {
+      "start": 1907,
+      "end": 2306,
+      "sha256": "f582874a5ae6445021e48190d7e6f28df4eef79c27b8abaa964bc9c70d3f40d4"
+    },
+    "674A(5)": {
+      "start": 2306,
+      "end": 2505,
+      "sha256": "5a6df93dbb0cf8a0aff6ac1c6c75b533526ebf0947bbf34160e1483f5548c2ca"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_disclosure_listed_civil_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "listedDisclosingEntity",
+        "listingRuleRequiresNotification"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedDisclosingEntity"
+          },
+          {
+            "var": "listingRuleRequiresNotification"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) applies to a listed disclosing entity where the relevant listing rules require notification of specified events or matters for market participants.",
+      "passage_ids": [
+        "674A",
+        "674A(1)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_listed_civil_notify",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "listedDisclosingEntity",
+        "listingRuleRequiresNotification",
+        "hasRequiredInformation",
+        "generallyAvailable",
+        "knowsMaterial",
+        "recklessMaterial",
+        "negligentMaterial"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "listedDisclosingEntity"
+              },
+              {
+                "var": "listingRuleRequiresNotification"
+              },
+              {
+                "var": "hasRequiredInformation"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "generallyAvailable"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "knowsMaterial"
+              },
+              {
+                "var": "recklessMaterial"
+              },
+              {
+                "var": "negligentMaterial"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The entity must notify the market operator in accordance with the listing rules when the scope, required information, availability and materiality conditions hold. Paragraph (2)(d) uses knowledge, recklessness or negligence as to material effect.",
+      "passage_ids": [
+        "674A",
+        "674A(2)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_listed_civil_involvement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "entityContravention",
+        "involved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entityContravention"
+          },
+          {
+            "var": "involved"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) concerns involvement in a listed disclosing entity’s contravention. The subsection (4) defence is assessed separately.",
+      "passage_ids": [
+        "674A",
+        "674A(3)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_listed_civil_defence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "allReasonableSteps",
+        "reasonableBeliefAfterSteps"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allReasonableSteps"
+          },
+          {
+            "var": "reasonableBeliefAfterSteps"
+          }
+        ]
+      },
+      "review_note": "A person must prove all reasonable steps in the circumstances and a subsequent reasonable belief in compliance. This defence applies to subsection (3).",
+      "passage_ids": [
+        "674A",
+        "674A(4)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_listed_civil_involvement_after_defence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "entityContravention",
+        "involved",
+        "defenceProved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "entityContravention"
+              },
+              {
+                "var": "involved"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "defenceProved"
+            }
+          }
+        ]
+      },
+      "review_note": "Combine subsections (3) and (4). The defence flag denotes proof of both statutory elements.",
+      "passage_ids": [
+        "674A",
+        "674A(3)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_listed_civil_responsible_entity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "registeredSchemeUndertaking"
+      ],
+      "formula": {
+        "var": "registeredSchemeUndertaking"
+      },
+      "review_note": "Subsection (5) applies subsection 674(3): for a registered scheme undertaking the responsible entity bears the notification obligation.",
+      "passage_ids": [
+        "674A",
+        "674A(5)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_listed_civil_passport_operator",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "passportFundUndertaking"
+      ],
+      "formula": {
+        "var": "passportFundUndertaking"
+      },
+      "review_note": "Subsection (5) applies subsection 674(3A): for a notified foreign passport fund undertaking the operator bears the notification obligation.",
+      "passage_ids": [
+        "674A",
+        "674A(5)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:55:57.000148+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "677",
+  "provision_key": "v3:0f6c298e13a26a54b4b7e168a4d5b972c5271e88d3962e289f924676bbc047bd",
+  "locator": "Chapter 6CA — Continuous disclosure / section 677 Material effect on price or value",
+  "extractor_version": 5,
+  "provision_sha256": "24ab7a3578c5e2cc2ce746554403d5bc80f0dfa506f1940ed2b95799c15bdccc",
+  "focus": "2",
+  "focus_span": {
+    "start": 394,
+    "end": 1123,
+    "sha256": "69011bb7cb98dbd232d4006390a6e5d218e3f341a6a4bab8ebe27fdcd1c2052d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is an entity reckless or negligent about materiality under 677(2)(b)?",
+  "usage": {
+    "elapsed_ms": 2599.19,
+    "prompt_sha256": "8e96ded0a7d63076c06726b8918ea516baff5f0b94a2fd9603119bf7f6079e33",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 441,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 204,
+    "load_duration_ns": 127030427
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2599.19,
+        "prompt_sha256": "8e96ded0a7d63076c06726b8918ea516baff5f0b94a2fd9603119bf7f6079e33",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 441,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 204,
+        "load_duration_ns": 127030427
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_reckless_or_negligent",
+    "meaning": "true means the entity is reckless or negligent in its assessment of whether information would influence investors",
+    "inputs": [
+      "knows_information_would_influence_investors",
+      "is_reckless_about_influence",
+      "is_negligent_about_influence"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "knows_information_would_influence_investors",
+          "value": true
+        },
+        {
+          "input": "is_reckless_about_influence",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "is_negligent_about_influence",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "does_not_model_the_definition_of_material_effect",
+      "does_not_model_the_definition_of_ED_securities",
+      "does_not_model_the_definition_of_investors"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "knows_information_would_influence_investors"
+          },
+          {
+            "var": "is_reckless_about_influence"
+          }
+        ]
+      },
+      {
+        "var": "is_negligent_about_influence"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 742,
+    "end": 1123,
+    "sha256": "45b4b60a268d1d9886c2f4cd9380720db7959791c895c9654a29db69eb390857"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

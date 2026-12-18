@@ -1,0 +1,109 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:53:35.926851+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "675",
+  "provision_key": "v3:5c397f5ebd030363e2c5280c4745e9484c941143ce6da433c57f7b53dd294870",
+  "locator": "Chapter 6CA — Continuous disclosure / section 675 Continuous disclosure—other disclosing entities—reasonable person’s expectations",
+  "extractor_version": 5,
+  "provision_sha256": "28c1c0468dce080679dba6bfd4a8ce103813d444f535e700111798fc5539117a",
+  "focus": "1",
+  "focus_span": {
+    "start": 85,
+    "end": 542,
+    "sha256": "5ea4094570af219c5605bcb6f3fe779383f053483ea05ef7d0388460918d5504"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does section 675 apply to an unlisted or listed disclosing entity?",
+  "usage": {
+    "elapsed_ms": 2318.66,
+    "prompt_sha256": "13779ec03b28b1fb4f6f3c3d8d9fa2665210711aa54fa954fcc237b330a959e0",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 410,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 206,
+    "load_duration_ns": 131854629
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2318.66,
+        "prompt_sha256": "13779ec03b28b1fb4f6f3c3d8d9fa2665210711aa54fa954fcc237b330a959e0",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 410,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 206,
+        "load_duration_ns": 131854629
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "section_675_applies",
+    "meaning": "true means the section applies when the entity meets the conditions in subsection (1) of section 675",
+    "inputs": [
+      "listing_market_count",
+      "listing_rules_exclude_provisions",
+      "entity_type"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "listing_market_count",
+          "value": true
+        },
+        {
+          "input": "listing_rules_exclude_provisions",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "entity_type",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "does not model the exact content of subsection 674(1)",
+      "does not model the definition of 'listing market' or 'listing rules'",
+      "does not model the definition of 'disclosing entity'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "listing_market_count"
+          },
+          {
+            "var": "listing_rules_exclude_provisions"
+          }
+        ]
+      },
+      {
+        "var": "entity_type"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 85,
+    "end": 541,
+    "sha256": "5aa74e4ab627c2431a48def6937643c8ca67a671417645856862355e8945d205"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

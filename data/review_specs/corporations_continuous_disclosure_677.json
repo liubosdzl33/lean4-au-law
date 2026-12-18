@@ -1,0 +1,93 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "677",
+  "provision_key": "v3:0f6c298e13a26a54b4b7e168a4d5b972c5271e88d3962e289f924676bbc047bd",
+  "provision_sha256": "24ab7a3578c5e2cc2ce746554403d5bc80f0dfa506f1940ed2b95799c15bdccc",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "677": {
+      "start": 0,
+      "end": 1123,
+      "sha256": "24ab7a3578c5e2cc2ce746554403d5bc80f0dfa506f1940ed2b95799c15bdccc"
+    },
+    "677(1)": {
+      "start": 38,
+      "end": 394,
+      "sha256": "6abe881d826a64b7bd2e2cecbafc1316cda9aec8e798a05d2ffe60ca0f9c4322"
+    },
+    "677(2)": {
+      "start": 394,
+      "end": 1123,
+      "sha256": "69011bb7cb98dbd232d4006390a6e5d218e3f341a6a4bab8ebe27fdcd1c2052d"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_disclosure_materiality_objective",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "wouldOrLikelyInfluenceInvestors"
+      ],
+      "formula": {
+        "var": "wouldOrLikelyInfluenceInvestors"
+      },
+      "review_note": "For sections 674 and 675, influence or likely influence on common investors’ acquisition or disposal decisions supplies the reasonable-person materiality test.",
+      "passage_ids": [
+        "677",
+        "677(1)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_materiality_knowledge",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "knowsWouldOrLikelyInfluenceInvestors"
+      ],
+      "formula": {
+        "var": "knowsWouldOrLikelyInfluenceInvestors"
+      },
+      "review_note": "Paragraph (2)(a) maps knowledge of the influence or likely influence to knowledge of material effect for sections 674A and 675A.",
+      "passage_ids": [
+        "677",
+        "677(2)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_materiality_recklessness",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "recklessAboutInfluence"
+      ],
+      "formula": {
+        "var": "recklessAboutInfluence"
+      },
+      "review_note": "Paragraph (2)(b) maps recklessness about influence or likely influence to recklessness about material effect.",
+      "passage_ids": [
+        "677",
+        "677(2)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_materiality_negligence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "negligentAboutInfluence"
+      ],
+      "formula": {
+        "var": "negligentAboutInfluence"
+      },
+      "review_note": "Paragraph (2)(b) maps negligence about influence or likely influence to negligence about material effect.",
+      "passage_ids": [
+        "677",
+        "677(2)"
+      ]
+    }
+  ]
+}

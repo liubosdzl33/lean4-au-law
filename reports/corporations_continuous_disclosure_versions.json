@@ -1,0 +1,53 @@
+{
+  "older": {
+    "key": "corporations-act-2001",
+    "version_id": "C2026C00545",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub"
+  },
+  "newer": {
+    "key": "corporations-act-2001",
+    "version_id": "C2026C00553",
+    "sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-04/2026-12-04/text/original/epub"
+  },
+  "provisions": [
+    {
+      "provision": "674",
+      "older_text_sha256": "6e56cd126e1ce036e328616eb8f3c40d91db1b6148553a47b94b4c54a6876653",
+      "newer_text_sha256": "6e56cd126e1ce036e328616eb8f3c40d91db1b6148553a47b94b4c54a6876653",
+      "identical_extracted_text": true
+    },
+    {
+      "provision": "674A",
+      "older_text_sha256": "d4823aa030ed504f13f752dc80613b3bef7c5455ca3175aa2ce66bd86fb79da0",
+      "newer_text_sha256": "d4823aa030ed504f13f752dc80613b3bef7c5455ca3175aa2ce66bd86fb79da0",
+      "identical_extracted_text": true
+    },
+    {
+      "provision": "675",
+      "older_text_sha256": "28c1c0468dce080679dba6bfd4a8ce103813d444f535e700111798fc5539117a",
+      "newer_text_sha256": "28c1c0468dce080679dba6bfd4a8ce103813d444f535e700111798fc5539117a",
+      "identical_extracted_text": true
+    },
+    {
+      "provision": "675A",
+      "older_text_sha256": "34b4fc392c7f9394e7d56a4228c18b75824a63edfcfbad08622ba8113eccaf95",
+      "newer_text_sha256": "34b4fc392c7f9394e7d56a4228c18b75824a63edfcfbad08622ba8113eccaf95",
+      "identical_extracted_text": true
+    },
+    {
+      "provision": "676",
+      "older_text_sha256": "7fa0ca4842eccdb6a775f8e1fe8d52f6227678be786c725268de1c768a470a05",
+      "newer_text_sha256": "7fa0ca4842eccdb6a775f8e1fe8d52f6227678be786c725268de1c768a470a05",
+      "identical_extracted_text": true
+    },
+    {
+      "provision": "677",
+      "older_text_sha256": "24ab7a3578c5e2cc2ce746554403d5bc80f0dfa506f1940ed2b95799c15bdccc",
+      "newer_text_sha256": "24ab7a3578c5e2cc2ce746554403d5bc80f0dfa506f1940ed2b95799c15bdccc",
+      "identical_extracted_text": true
+    }
+  ],
+  "limits": "Exact normalized extraction comparison only. Unchanged text does not establish unchanged definitions, commencement or legal effect."
+}

@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:55:27.725028+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "676",
+  "provision_key": "v3:91732f56548f00620b18daa38314f3ac2d90c4011ca4913f6583e06fd1f3c338",
+  "locator": "Chapter 6CA — Continuous disclosure / section 676 Meaning of generally available",
+  "extractor_version": 5,
+  "provision_sha256": "7fa0ca4842eccdb6a775f8e1fe8d52f6227678be786c725268de1c768a470a05",
+  "focus": "3",
+  "focus_span": {
+    "start": 635,
+    "end": 902,
+    "sha256": "e0e936294a6f5549df4fa74f2971ca700250cf14172e5cca18a0840ec07fd397"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When are deductions, conclusions or inferences generally available under 676(3)?",
+  "usage": {
+    "elapsed_ms": 2002.61,
+    "prompt_sha256": "5583ac4c746c078e1094569f106c64e14142c4566b87eda395e8352df58adf61",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 348,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 191,
+    "load_duration_ns": 132088116
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2002.61,
+        "prompt_sha256": "5583ac4c746c078e1094569f106c64e14142c4566b87eda395e8352df58adf61",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 348,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 191,
+        "load_duration_ns": 132088116
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "deductions_conclusions_inferences_available",
+    "meaning": "true means the information is considered generally available under subsection 3",
+    "inputs": [
+      "information_from_2a",
+      "information_from_2b_i"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "information_from_2a",
+          "value": true
+        },
+        {
+          "input": "information_from_2b_i",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the nature of the information (deductions, conclusions, inferences)",
+      "does not model the requirement that the information must be made known in a manner that is generally available",
+      "does not model the legal context of 'generally available' under the Corporations Act 2001"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "information_from_2a"
+      },
+      {
+        "var": "information_from_2b_i"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 635,
+    "end": 902,
+    "sha256": "e0e936294a6f5549df4fa74f2971ca700250cf14172e5cca18a0840ec07fd397"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

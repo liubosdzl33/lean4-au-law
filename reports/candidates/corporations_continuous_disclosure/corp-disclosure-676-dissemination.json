@@ -1,0 +1,146 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:55:21.411757+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "676",
+  "provision_key": "v3:91732f56548f00620b18daa38314f3ac2d90c4011ca4913f6583e06fd1f3c338",
+  "locator": "Chapter 6CA — Continuous disclosure / section 676 Meaning of generally available",
+  "extractor_version": 5,
+  "provision_sha256": "7fa0ca4842eccdb6a775f8e1fe8d52f6227678be786c725268de1c768a470a05",
+  "focus": "2",
+  "focus_span": {
+    "start": 117,
+    "end": 635,
+    "sha256": "1480b58fcbf0eadf30b355bc0cfde17bba7eceee6ebf161b511890fa118e2f29"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is information generally available under 676(2)(b)?",
+  "usage": {
+    "elapsed_ms": 2341.12,
+    "prompt_sha256": "7a86a353477b7a329055c7561c2e68516c2e6e41706263e1de45bffdedc0e224",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 649,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 222,
+    "load_duration_ns": 129966303
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2998.36,
+        "prompt_sha256": "ed076c0833149601f2c8d00faf32f247dc88d24b11abdc0d25796c0c18302555",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 407,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 251,
+        "load_duration_ns": 127420272
+      },
+      "validation_error": "input does not affect the predicate: readily_observable_matter"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2341.12,
+        "prompt_sha256": "7a86a353477b7a329055c7561c2e68516c2e6e41706263e1de45bffdedc0e224",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 649,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 222,
+        "load_duration_ns": 129966303
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "information_generally_available",
+    "meaning": "true means the information meets the criteria in subsection 676(2)(b) of the Corporations Act 2001",
+    "inputs": [
+      "readily_observable_matter",
+      "made_known_in_manner",
+      "reasonable_period_elapsed",
+      "persons_commonly_invest"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "readily_observable_matter",
+          "value": true
+        },
+        {
+          "input": "made_known_in_manner",
+          "value": true
+        },
+        {
+          "input": "reasonable_period_elapsed",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "made_known_in_manner",
+          "value": true
+        },
+        {
+          "input": "reasonable_period_elapsed",
+          "value": true
+        },
+        {
+          "input": "persons_commonly_invest",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "does not model the 'without limiting the generality of paragraph (a)' phrase",
+      "does not model the exact definition of 'readily observable matter'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "readily_observable_matter"
+          },
+          {
+            "var": "made_known_in_manner"
+          },
+          {
+            "var": "reasonable_period_elapsed"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "made_known_in_manner"
+          },
+          {
+            "var": "reasonable_period_elapsed"
+          },
+          {
+            "var": "persons_commonly_invest"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 117,
+    "end": 634,
+    "sha256": "499b95b814da7ed8d49c4fb8ab279cb729fff8de66f2b106dca2cf0a4024b7f4"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

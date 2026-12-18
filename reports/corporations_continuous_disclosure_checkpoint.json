@@ -1,0 +1,134 @@
+{
+  "updated_at_utc": "2026-12-18T09:55:57.016661+00:00",
+  "jobs_sha256": "8f6e04a139a9d182964de5bd1935906a21070c3fab362c464d67b499f115159d",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "corp-disclosure-674-scope",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "51deb90a6faa1791f88f450ea02d0b1ab38988fe3ae5e87a637356911aa9c2fe"
+    },
+    {
+      "name": "corp-disclosure-674-notice",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a26f9cec04e00d2db0b2a701bff037ec37856a614406197bb9fe177ad5e79b08"
+    },
+    {
+      "name": "corp-disclosure-674-scheme",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a345873403d71a3b1a7f46b367f18c03046606f5f8fe88bc8973355d10265d9e"
+    },
+    {
+      "name": "corp-disclosure-674-passport",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "04b37197286071a457457988cb83d485a8b3f1779653914d5f07d3b68342f577"
+    },
+    {
+      "name": "corp-disclosure-674-availability",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "696d624b1f32f859ccb552f3e82a417855b2d3659bb9ef404f2ecd2649f436f5"
+    },
+    {
+      "name": "corp-disclosure-674a-scope",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "15136fc563c7aa36668748bc313bd7b1146135abaf16f53a7fe7f55c85b7bad4"
+    },
+    {
+      "name": "corp-disclosure-674a-notice",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "de2a58e92a5567057c5d6e8827d3b155332646c51b8c0e478e3290f82a8b800e"
+    },
+    {
+      "name": "corp-disclosure-674a-involvement",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3cf8c90bd1c5e114b2ff127356d0e5bd12e10614e9973fde6d0d017a38380158"
+    },
+    {
+      "name": "corp-disclosure-674a-defence",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a3189f338212bab2f11378e721cb1c2badebde398cb7ae3e20a9abfadd9fc889"
+    },
+    {
+      "name": "corp-disclosure-674a-scheme",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "165d9503ac6c0c34ad569f68f3f05bc90b87eaa881679d58d0f141ffaae24b0d"
+    },
+    {
+      "name": "corp-disclosure-675-scope",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ae274f1d69d275d05e0972c1eec4db12e74554dc9616d82fda77481a32a27398"
+    },
+    {
+      "name": "corp-disclosure-675-lodgement",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: unknown or repeated input, or non-Boolean literal\n",
+      "failure_report": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-675-lodgement.corporations_continuous_disclosure_checkpoint.8f6e04a139a9.failure.json",
+      "failure_report_sha256": "bf9e77485079a560bea32e5103a1c96dfe5cb5000a7ec44c9712336d83fd9cf0"
+    },
+    {
+      "name": "corp-disclosure-675-scheme",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "22e867d10471744246245d3fda50ed7f27be04982592f86e93467ff634736cdd"
+    },
+    {
+      "name": "corp-disclosure-675-passport",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2787e8529e1b6a922c1725dc7843f42a87f16e9c62a41623543fd06babc3dabb"
+    },
+    {
+      "name": "corp-disclosure-675a-scope",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8d6f0d038c88f36e436293c0564e009fb92b515f5d46984595432126f1909228"
+    },
+    {
+      "name": "corp-disclosure-675a-lodgement",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a7120f9ec0be0974299f075bd81996e51059163cd6155c5706253457929b989b"
+    },
+    {
+      "name": "corp-disclosure-675a-involvement",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fc1fb1c9368da639b1dd0c96454cb90ff92cfd291fa2fc33a6151ec761573490"
+    },
+    {
+      "name": "corp-disclosure-675a-defence",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e6d1effe9ad898cb90994ae059f911a3ac4c0eb65f60b5491d39aa06ddafa3a4"
+    },
+    {
+      "name": "corp-disclosure-675a-attribution",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f3b458374763cf70021574e7d8470caa3e7baa2c608317a9614388c3d4ec118d"
+    },
+    {
+      "name": "corp-disclosure-676-observable",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ed9ebee2d83d648cc8d1aabdbcfd89d62b51fdddd5476f75f856abd167ae9812"
+    },
+    {
+      "name": "corp-disclosure-676-dissemination",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "183cc48ee27f9033dc4a00b5bf194636c057340af92b75ad1eb5c8c2103220fa"
+    },
+    {
+      "name": "corp-disclosure-676-inference",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "dbe927b0967387c780ac9159bc2f0428febcb23eafa5476582aa1ad80f828a6f"
+    },
+    {
+      "name": "corp-disclosure-677-objective",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "af1415b752f163461611bd5691df2ca5ae930ef54c1f5aa9a452f69090570855"
+    },
+    {
+      "name": "corp-disclosure-677-knowledge",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a5df1b3c3d24748507ea442e48ca24e6559dd8bc777ac8eaff3164ddfe11fcca"
+    },
+    {
+      "name": "corp-disclosure-677-fault",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d708e6e46a52cb737493a3d5b83d8bf19d2ca3fc18ea73d80a15b392ec4372f5"
+    }
+  ]
+}

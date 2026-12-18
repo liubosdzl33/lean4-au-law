@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "b8c2888862fbc3bf59be7348ecd57c80baf70d3e303a8b64601906af9f332fd1",
+  "scenarios_sha256": "e44b8cc07afe96126ddfd80b01a4bb44c5728cfa5f55f3e0063b794bd467b195",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -28045,6 +28045,492 @@
           "source_key": "family-law-act-1975",
           "provision": "81",
           "sha256": "485c699fa4f242fe99126bd8168b4020474ebdf9ea86744f1f22f1553945e0ac"
+        }
+      ]
+    },
+    {
+      "id": "corp-disclosure-availability",
+      "interpretation": "Generally available information fails the section 674(2)(c) condition.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_disclosure_listed_objective_notify",
+          "source_key": "corporations-act-2001",
+          "provision": "674",
+          "sha256": "281f4112630faba861184ae1841b7ba282d8ff71c4260da352e5f7aa51347064"
+        }
+      ]
+    },
+    {
+      "id": "corp-disclosure-listing-scope",
+      "interpretation": "The listed-entity route requires qualifying listing rules.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_disclosure_listed_objective_notify",
+          "source_key": "corporations-act-2001",
+          "provision": "674",
+          "sha256": "281f4112630faba861184ae1841b7ba282d8ff71c4260da352e5f7aa51347064"
+        }
+      ]
+    },
+    {
+      "id": "corp-disclosure-objective-civil",
+      "interpretation": "The objective and civil notification screens can both apply, with distinct materiality findings.",
+      "expect": "overlap",
+      "assignments": 256,
+      "enabled": 8,
+      "barred": 14,
+      "overlap": 7,
+      "witnesses": [
+        {
+          "listed": true,
+          "listing": true,
+          "info": true,
+          "available": false,
+          "material": true,
+          "know": false,
+          "reck": false,
+          "neg": true
+        },
+        {
+          "listed": true,
+          "listing": true,
+          "info": true,
+          "available": false,
+          "material": true,
+          "know": false,
+          "reck": true,
+          "neg": false
+        },
+        {
+          "listed": true,
+          "listing": true,
+          "info": true,
+          "available": false,
+          "material": true,
+          "know": false,
+          "reck": true,
+          "neg": true
+        },
+        {
+          "listed": true,
+          "listing": true,
+          "info": true,
+          "available": false,
+          "material": true,
+          "know": true,
+          "reck": false,
+          "neg": false
+        },
+        {
+          "listed": true,
+          "listing": true,
+          "info": true,
+          "available": false,
+          "material": true,
+          "know": true,
+          "reck": false,
+          "neg": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_disclosure_listed_civil_notify",
+          "source_key": "corporations-act-2001",
+          "provision": "674A",
+          "sha256": "bcf779ecc48ca56bcd2edd9dcaa5a3511c5200c3724e228fdf2eee88d3db1088"
+        },
+        {
+          "id": "corp_disclosure_listed_objective_notify",
+          "source_key": "corporations-act-2001",
+          "provision": "674",
+          "sha256": "281f4112630faba861184ae1841b7ba282d8ff71c4260da352e5f7aa51347064"
+        }
+      ]
+    },
+    {
+      "id": "corp-disclosure-civil-state",
+      "interpretation": "The civil route requires knowledge, recklessness or negligence as to material effect.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 7,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_disclosure_listed_civil_notify",
+          "source_key": "corporations-act-2001",
+          "provision": "674A",
+          "sha256": "bcf779ecc48ca56bcd2edd9dcaa5a3511c5200c3724e228fdf2eee88d3db1088"
+        }
+      ]
+    },
+    {
+      "id": "corp-disclosure-listing-other",
+      "interpretation": "For a listed entity, qualifying listing rules and no qualifying listing rules are complementary.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_disclosure_listed_objective_scope",
+          "source_key": "corporations-act-2001",
+          "provision": "674",
+          "sha256": "c82cfc63d7c6653f0293d3051a3bfd5e8a70510e87b273e61a1fd2d8f8b8ad3a"
+        },
+        {
+          "id": "corp_disclosure_other_objective_scope",
+          "source_key": "corporations-act-2001",
+          "provision": "675",
+          "sha256": "ba6c29cc21d93aa1a344218c2da517994208ac48175cb0d31f4fcda5c2907d3d"
+        }
+      ]
+    },
+    {
+      "id": "corp-disclosure-other-available",
+      "interpretation": "Generally available information fails the section 675(2)(a) condition.",
+      "expect": "disjoint",
+      "assignments": 1024,
+      "enabled": 20,
+      "barred": 512,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_disclosure_other_objective_document_condition",
+          "source_key": "corporations-act-2001",
+          "provision": "675",
+          "sha256": "b6b42fb144eac991cf98d594cdee6812a1f1d6b1cbb1573ca64d96bbe0357afc"
+        },
+        {
+          "id": "corp_disclosure_other_objective_lodge",
+          "source_key": "corporations-act-2001",
+          "provision": "675",
+          "sha256": "a3ac2f7807e87c51374d1284383558ee34f4488c9b6b52430b6c1013dbcb5515"
+        },
+        {
+          "id": "corp_disclosure_other_objective_scope",
+          "source_key": "corporations-act-2001",
+          "provision": "675",
+          "sha256": "ba6c29cc21d93aa1a344218c2da517994208ac48175cb0d31f4fcda5c2907d3d"
+        }
+      ]
+    },
+    {
+      "id": "corp-disclosure-regulation",
+      "interpretation": "A regulation excluding disclosure prevents this lodgement requirement.",
+      "expect": "disjoint",
+      "assignments": 1024,
+      "enabled": 20,
+      "barred": 512,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_disclosure_other_objective_document_condition",
+          "source_key": "corporations-act-2001",
+          "provision": "675",
+          "sha256": "b6b42fb144eac991cf98d594cdee6812a1f1d6b1cbb1573ca64d96bbe0357afc"
+        },
+        {
+          "id": "corp_disclosure_other_objective_lodge",
+          "source_key": "corporations-act-2001",
+          "provision": "675",
+          "sha256": "a3ac2f7807e87c51374d1284383558ee34f4488c9b6b52430b6c1013dbcb5515"
+        },
+        {
+          "id": "corp_disclosure_other_objective_scope",
+          "source_key": "corporations-act-2001",
+          "provision": "675",
+          "sha256": "ba6c29cc21d93aa1a344218c2da517994208ac48175cb0d31f4fcda5c2907d3d"
+        }
+      ]
+    },
+    {
+      "id": "corp-disclosure-document-condition",
+      "interpretation": "The relevant document branch must be satisfied for the product type.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_disclosure_other_objective_document_condition",
+          "source_key": "corporations-act-2001",
+          "provision": "675",
+          "sha256": "b6b42fb144eac991cf98d594cdee6812a1f1d6b1cbb1573ca64d96bbe0357afc"
+        }
+      ]
+    },
+    {
+      "id": "corp-disclosure-other-civil-state",
+      "interpretation": "Section 675A requires a materiality state of mind.",
+      "expect": "disjoint",
+      "assignments": 4096,
+      "enabled": 140,
+      "barred": 512,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_disclosure_other_civil_document_condition",
+          "source_key": "corporations-act-2001",
+          "provision": "675A",
+          "sha256": "efcbd3593bc8f182ef2ad8fa108e1c7361edd08d043ba9618a017728dc88f16f"
+        },
+        {
+          "id": "corp_disclosure_other_civil_lodge",
+          "source_key": "corporations-act-2001",
+          "provision": "675A",
+          "sha256": "6ab628cd3302f3f6d51b8e8218136cf2074acdad6380464a5c17d1da3a2ebb83"
+        },
+        {
+          "id": "corp_disclosure_other_civil_scope",
+          "source_key": "corporations-act-2001",
+          "provision": "675A",
+          "sha256": "5af55f6b04acec6b5a63828b40cf22354e711d95e706869689959af484c89e23"
+        }
+      ]
+    },
+    {
+      "id": "corp-disclosure-listed_civil-defence",
+      "interpretation": "The proved reasonable-steps and subsequent-belief defence defeats the selected involvement screen.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_disclosure_listed_civil_defence",
+          "source_key": "corporations-act-2001",
+          "provision": "674A",
+          "sha256": "e4dbc9576a4c3c51913371be85940e06f6eefbd7300c9089ff781a0a5438a768"
+        },
+        {
+          "id": "corp_disclosure_listed_civil_involvement_after_defence",
+          "source_key": "corporations-act-2001",
+          "provision": "674A",
+          "sha256": "fdbfc61dc95be7a7c2cd09a2e805551db91cfc2e596d5498ee2b7832cc759dea"
+        }
+      ]
+    },
+    {
+      "id": "corp-disclosure-listed_civil-raw",
+      "interpretation": "Raw involvement and proof of a defence can coexist. The combined screen applies the defence.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 4,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "contravention": true,
+          "involved": true,
+          "steps": true,
+          "belief": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_disclosure_listed_civil_defence",
+          "source_key": "corporations-act-2001",
+          "provision": "674A",
+          "sha256": "e4dbc9576a4c3c51913371be85940e06f6eefbd7300c9089ff781a0a5438a768"
+        },
+        {
+          "id": "corp_disclosure_listed_civil_involvement",
+          "source_key": "corporations-act-2001",
+          "provision": "674A",
+          "sha256": "c3fa19ef0fc68420a7aae4a28aa98c7b2a8eba767e52f9e58d60ecb6872aad8b"
+        }
+      ]
+    },
+    {
+      "id": "corp-disclosure-other_civil-defence",
+      "interpretation": "The proved reasonable-steps and subsequent-belief defence defeats the selected involvement screen.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_disclosure_other_civil_defence",
+          "source_key": "corporations-act-2001",
+          "provision": "675A",
+          "sha256": "4a61f0f399c903c003c098fd55aea9ce3a5af3d2fd080cffe6892c2003f14401"
+        },
+        {
+          "id": "corp_disclosure_other_civil_involvement_after_defence",
+          "source_key": "corporations-act-2001",
+          "provision": "675A",
+          "sha256": "6626012edf7aac55884ae690ec1f8af025fad65ee861113b861187b9a4ddc626"
+        }
+      ]
+    },
+    {
+      "id": "corp-disclosure-other_civil-raw",
+      "interpretation": "Raw involvement and proof of a defence can coexist. The combined screen applies the defence.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 4,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "contravention": true,
+          "involved": true,
+          "steps": true,
+          "belief": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_disclosure_other_civil_defence",
+          "source_key": "corporations-act-2001",
+          "provision": "675A",
+          "sha256": "4a61f0f399c903c003c098fd55aea9ce3a5af3d2fd080cffe6892c2003f14401"
+        },
+        {
+          "id": "corp_disclosure_other_civil_involvement",
+          "source_key": "corporations-act-2001",
+          "provision": "675A",
+          "sha256": "a8dab438e94c74d360327c19695643dc0733dbb51ddcb097b9b1bb7c3674579c"
+        }
+      ]
+    },
+    {
+      "id": "corp-disclosure-availability-routes",
+      "interpretation": "The selected availability routes cannot both hold and fail under the same supplied findings.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 13,
+      "barred": 3,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_disclosure_availability_disseminated",
+          "source_key": "corporations-act-2001",
+          "provision": "676",
+          "sha256": "60f5728dbd59013f8877f455d8982137861ba2c34a9cc51d59a4116d0c6590fc"
+        },
+        {
+          "id": "corp_disclosure_availability_inference",
+          "source_key": "corporations-act-2001",
+          "provision": "676",
+          "sha256": "a64c63d1853eda176e6a3510ffa1fb468194b463d34368baa64d421ced33eeb9"
+        },
+        {
+          "id": "corp_disclosure_availability_readily_observable",
+          "source_key": "corporations-act-2001",
+          "provision": "676",
+          "sha256": "5e221f826e4db5df435f23223a248da1affc5d6041efd97dd90947a18364e218"
+        }
+      ]
+    },
+    {
+      "id": "corp-disclosure-inference-time",
+      "interpretation": "An inference from information made known under paragraph 676(2)(b)(i) does not require the separate elapsed-time finding.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "inference": true,
+          "elapsed": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_disclosure_availability_inference",
+          "source_key": "corporations-act-2001",
+          "provision": "676",
+          "sha256": "a64c63d1853eda176e6a3510ffa1fb468194b463d34368baa64d421ced33eeb9"
+        }
+      ]
+    },
+    {
+      "id": "corp-disclosure-material-states",
+      "interpretation": "The supplied mental-state findings are not assumed mutually exclusive.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 6,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "know": true,
+          "reck": false,
+          "neg": true
+        },
+        {
+          "know": true,
+          "reck": true,
+          "neg": false
+        },
+        {
+          "know": true,
+          "reck": true,
+          "neg": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "corp_disclosure_materiality_knowledge",
+          "source_key": "corporations-act-2001",
+          "provision": "677",
+          "sha256": "b487645774b6383d393da7dc254bbed93c5879ddd91803d6dc35b80edd481562"
+        },
+        {
+          "id": "corp_disclosure_materiality_negligence",
+          "source_key": "corporations-act-2001",
+          "provision": "677",
+          "sha256": "c644e7e61d72a4a9c6ad53536ea8d714d19ebb611f32d582d5b65348dfd2321c"
+        },
+        {
+          "id": "corp_disclosure_materiality_recklessness",
+          "source_key": "corporations-act-2001",
+          "provision": "677",
+          "sha256": "13c3088e4481513e05e9ebc201dbd715b21d67d8ebffbb2a4f071ac43195fc7d"
         }
       ]
     }

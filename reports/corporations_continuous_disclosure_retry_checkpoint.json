@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-12-18T09:57:09.623151+00:00",
+  "jobs_sha256": "f345944bf9e7dce1e2908bfa1253db2542debb1ae38092d850ff57b5d68cb516",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "corp-disclosure-675-lodgement",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fdba7df1602a46366636bb6aad43160354159c869719d190fdfd63861bb2c3c8"
+    }
+  ]
+}

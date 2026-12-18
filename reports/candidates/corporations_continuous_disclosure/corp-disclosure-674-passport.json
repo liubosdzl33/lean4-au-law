@@ -1,0 +1,127 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:52:19.768396+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "674",
+  "provision_key": "v3:a2d97d5d3c412d502d657226a722801e6b536b66ed11dd1d540a7d50c3b798e5",
+  "locator": "Chapter 6CA — Continuous disclosure / section 674 Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—reasonable person’s expectations",
+  "extractor_version": 5,
+  "provision_sha256": "6e56cd126e1ce036e328616eb8f3c40d91db1b6148553a47b94b4c54a6876653",
+  "focus": "3A",
+  "focus_span": {
+    "start": 1526,
+    "end": 1821,
+    "sha256": "71171aa589e73e25c08034ff811383df5ab51bccee827cfc9ddebd20539a367d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Who bears the obligation under 674(3A)?",
+  "usage": {
+    "elapsed_ms": 3188.49,
+    "prompt_sha256": "8a1b6b513aee1db54497a531d1efd3c4bedb5b955ad64eca2f5e6a261c8d968a",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 352,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 286,
+    "load_duration_ns": 132652359
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3188.49,
+        "prompt_sha256": "8a1b6b513aee1db54497a531d1efd3c4bedb5b955ad64eca2f5e6a261c8d968a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 352,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 286,
+        "load_duration_ns": 132652359
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "obligation_bearer",
+    "meaning": "true means the obligation to notify the market operator of information is on the operator of the fund",
+    "inputs": [
+      "listed_disclosing_entity",
+      "undertaking",
+      "interests_in_notified_foreign_passport_fund",
+      "application_of_subsection_2",
+      "obligation_to_notify_market_operator",
+      "operator_of_fund"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "listed_disclosing_entity",
+          "value": true
+        },
+        {
+          "input": "undertaking",
+          "value": true
+        },
+        {
+          "input": "interests_in_notified_foreign_passport_fund",
+          "value": true
+        },
+        {
+          "input": "application_of_subsection_2",
+          "value": true
+        },
+        {
+          "input": "obligation_to_notify_market_operator",
+          "value": true
+        },
+        {
+          "input": "operator_of_fund",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the legal interpretation of 'undertaking' and 'interests in a notified foreign passport fund' is not modeled",
+      "the application of subsection (2) is not explicitly modeled",
+      "the relationship between the listed disclosing entity and the operator of the fund is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "listed_disclosing_entity"
+      },
+      {
+        "var": "undertaking"
+      },
+      {
+        "var": "interests_in_notified_foreign_passport_fund"
+      },
+      {
+        "var": "application_of_subsection_2"
+      },
+      {
+        "var": "obligation_to_notify_market_operator"
+      },
+      {
+        "var": "operator_of_fund"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1526,
+    "end": 1820,
+    "sha256": "70773b7ee370db2e697e039821ef068a2da1fedd72d0dc08c1ac7e1dfe03fd45"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:54:13.402185+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "675",
+  "provision_key": "v3:5c397f5ebd030363e2c5280c4745e9484c941143ce6da433c57f7b53dd294870",
+  "locator": "Chapter 6CA — Continuous disclosure / section 675 Continuous disclosure—other disclosing entities—reasonable person’s expectations",
+  "extractor_version": 5,
+  "provision_sha256": "28c1c0468dce080679dba6bfd4a8ce103813d444f535e700111798fc5539117a",
+  "focus": "4",
+  "focus_span": {
+    "start": 2482,
+    "end": 2880,
+    "sha256": "3bafa80378701ae2d0eab4dad863f0d96b650b0611db9e78364ca71836b021f1"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "How does 675(4) attribute awareness and the lodgement obligation?",
+  "usage": {
+    "elapsed_ms": 1648.9,
+    "prompt_sha256": "05e3df3a117ec778ed6ca74e64301b2b50ff0d1a27c31bce5133c58cb77267b5",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 381,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 142,
+    "load_duration_ns": 130789723
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1648.9,
+        "prompt_sha256": "05e3df3a117ec778ed6ca74e64301b2b50ff0d1a27c31bce5133c58cb77267b5",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 381,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 142,
+        "load_duration_ns": 130789723
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "awareness_lodgement",
+    "meaning": "true means the entity is aware of information if the operator of the fund is aware of the information",
+    "inputs": [
+      "fund_operator_aware"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "fund_operator_aware",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the definition of 'notified foreign passport fund'",
+      "does not model the definition of 'undertaking'",
+      "does not model the definition of 'document' under subsection (2)"
+    ]
+  },
+  "formula": {
+    "var": "fund_operator_aware"
+  },
+  "evidence_span": {
+    "start": 2647,
+    "end": 2760,
+    "sha256": "2d5d9fd285f30184480a0bd62164d374abe33dfb2cae5fd7f6a6b15c8bd4b463"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

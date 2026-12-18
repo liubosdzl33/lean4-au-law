@@ -1,0 +1,112 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:52:04.017464+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "674",
+  "provision_key": "v3:a2d97d5d3c412d502d657226a722801e6b536b66ed11dd1d540a7d50c3b798e5",
+  "locator": "Chapter 6CA — Continuous disclosure / section 674 Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—reasonable person’s expectations",
+  "extractor_version": 5,
+  "provision_sha256": "6e56cd126e1ce036e328616eb8f3c40d91db1b6148553a47b94b4c54a6876653",
+  "focus": "2",
+  "focus_span": {
+    "start": 546,
+    "end": 1247,
+    "sha256": "35c04b8bbfcbb5718034602653b36c4d20a4abb0b15d38604deed75ca8cd016b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must the listed entity notify the market operator under 674(2)?",
+  "usage": {
+    "elapsed_ms": 2874.84,
+    "prompt_sha256": "03bc7514f2ed1c55a086d16d1ddfc7e718f586bafe932e11b4df5e48d7e1bc59",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 475,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 234,
+    "load_duration_ns": 130777628
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2874.84,
+        "prompt_sha256": "03bc7514f2ed1c55a086d16d1ddfc7e718f586bafe932e11b4df5e48d7e1bc59",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 475,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 234,
+        "load_duration_ns": 130777628
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "must_notify_market_operator",
+    "meaning": "true means the entity is required to notify the market operator under the conditions stated",
+    "inputs": [
+      "subsection_applies",
+      "information_required_to_notify",
+      "information_not_generally_available",
+      "reasonable_person_expectation_material_effect"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "subsection_applies",
+          "value": true
+        },
+        {
+          "input": "information_required_to_notify",
+          "value": true
+        },
+        {
+          "input": "information_not_generally_available",
+          "value": true
+        },
+        {
+          "input": "reasonable_person_expectation_material_effect",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6",
+    "limitations": [
+      "the definition of 'reasonable person' is not modeled",
+      "the interpretation of 'material effect' is not modeled",
+      "the exact nature of 'those provisions' is not modeled",
+      "the process of 'notifying in accordance with those provisions' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "subsection_applies"
+      },
+      {
+        "var": "information_required_to_notify"
+      },
+      {
+        "var": "information_not_generally_available"
+      },
+      {
+        "var": "reasonable_person_expectation_material_effect"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 546,
+    "end": 1044,
+    "sha256": "75eade6da39317999d4ff39609361af875effe1640bff492bf6a91498026c4ee"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

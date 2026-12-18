@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:55:45.654773+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "677",
+  "provision_key": "v3:0f6c298e13a26a54b4b7e168a4d5b972c5271e88d3962e289f924676bbc047bd",
+  "locator": "Chapter 6CA — Continuous disclosure / section 677 Material effect on price or value",
+  "extractor_version": 5,
+  "provision_sha256": "24ab7a3578c5e2cc2ce746554403d5bc80f0dfa506f1940ed2b95799c15bdccc",
+  "focus": "2",
+  "focus_span": {
+    "start": 394,
+    "end": 1123,
+    "sha256": "69011bb7cb98dbd232d4006390a6e5d218e3f341a6a4bab8ebe27fdcd1c2052d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does an entity know information is material under 677(2)(a)?",
+  "usage": {
+    "elapsed_ms": 1853.01,
+    "prompt_sha256": "d60c712b0594d38c1702aaa88b2107e8b51a9ac62d3aea0eccea527f553a0202",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 439,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 145,
+    "load_duration_ns": 131961304
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1853.01,
+        "prompt_sha256": "d60c712b0594d38c1702aaa88b2107e8b51a9ac62d3aea0eccea527f553a0202",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 439,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 145,
+        "load_duration_ns": 131961304
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "knows_material",
+    "meaning": "true means the entity knows the information would, or would be likely to, influence persons who commonly invest in securities in deciding whether to acquire or dispose of the ED securities",
+    "inputs": [
+      "knows_influence"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "knows_influence",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the influence is on persons who commonly invest in securities",
+      "the information relates to ED securities",
+      "the knowledge must be specific to the effect on price or value"
+    ]
+  },
+  "formula": {
+    "var": "knows_influence"
+  },
+  "evidence_span": {
+    "start": 442,
+    "end": 741,
+    "sha256": "4f8f5deac14f3ff6c90bdd58c33c2dd0afca2971c614ef7be8009ff340dd92ee"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,303 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "675A",
+  "provision_key": "v3:f86a69f16310459acf10e7b71a6d1550ba83236ef6c795209f146fd142304a92",
+  "provision_sha256": "34b4fc392c7f9394e7d56a4228c18b75824a63edfcfbad08622ba8113eccaf95",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "675A": {
+      "start": 0,
+      "end": 3486,
+      "sha256": "34b4fc392c7f9394e7d56a4228c18b75824a63edfcfbad08622ba8113eccaf95"
+    },
+    "675A(1)": {
+      "start": 91,
+      "end": 550,
+      "sha256": "8a2c0dcab082615cd7552e64516a5731131338af9bedbc21401c7c280af972b1"
+    },
+    "675A(2)": {
+      "start": 550,
+      "end": 2281,
+      "sha256": "d957e4481e3d7c477fba78677fa4e46846610714d8b1915cc94179485df41d9c"
+    },
+    "675A(3)": {
+      "start": 2281,
+      "end": 2708,
+      "sha256": "64cb280d1c00c74d763e69853ebc57cb5fa4a55e97ba5db8a25d57c9443da5b1"
+    },
+    "675A(4)": {
+      "start": 2708,
+      "end": 3093,
+      "sha256": "6e5fd2e775b1b343f5cb2b2b75cdd783a749b4125f1939dda2df083fdbc034e7"
+    },
+    "675A(5)": {
+      "start": 3093,
+      "end": 3291,
+      "sha256": "38e54d84c9e0338942a24a203efb81e38e4be3177a0316627dc78842584972ea"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_disclosure_other_civil_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "unlistedDisclosingEntity",
+        "listedDisclosingEntity",
+        "noQualifyingListingRules"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unlistedDisclosingEntity"
+          },
+          {
+            "and": [
+              {
+                "var": "listedDisclosingEntity"
+              },
+              {
+                "var": "noQualifyingListingRules"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The section applies to an unlisted disclosing entity or a listed disclosing entity with no qualifying listing rules across its listing markets.",
+      "passage_ids": [
+        "675A",
+        "675A(1)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_other_civil_document_condition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "managedOrPassportProduct",
+        "ordinaryDocumentNotRequired",
+        "productStatementNotLodgedWithInformation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "managedOrPassportProduct"
+                }
+              },
+              {
+                "var": "ordinaryDocumentNotRequired"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "managedOrPassportProduct"
+              },
+              {
+                "var": "productStatementNotLodgedWithInformation"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraph (2)(c) distinguishes ordinary securities from managed investment or foreign passport fund products. The latter flag means the information has not been included in a qualifying statement a copy of which was lodged with ASIC.",
+      "passage_ids": [
+        "675A",
+        "675A(2)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_other_civil_lodge",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "scopeApplies",
+        "aware",
+        "generallyAvailable",
+        "knowsMaterial",
+        "recklessMaterial",
+        "negligentMaterial",
+        "documentConditionMet",
+        "regulationExcludes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scopeApplies"
+          },
+          {
+            "var": "aware"
+          },
+          {
+            "not": {
+              "var": "generallyAvailable"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "knowsMaterial"
+              },
+              {
+                "var": "recklessMaterial"
+              },
+              {
+                "var": "negligentMaterial"
+              }
+            ]
+          },
+          {
+            "var": "documentConditionMet"
+          },
+          {
+            "not": {
+              "var": "regulationExcludes"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (2) requires lodgement with ASIC as soon as practicable when scope, awareness, materiality and the document and regulation conditions hold. Scope and the paragraph (c) document condition are supplied by their separate screens. Materiality uses the entity’s knowledge, recklessness or negligence.",
+      "passage_ids": [
+        "675A",
+        "675A(2)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_other_civil_responsible_entity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "registeredSchemeUndertaking",
+        "responsibleEntityAware"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "registeredSchemeUndertaking"
+          },
+          {
+            "var": "responsibleEntityAware"
+          }
+        ]
+      },
+      "review_note": "For a registered scheme undertaking, awareness is that of the responsible entity and the lodgement obligation belongs to it. The screen identifies awareness in that setting.",
+      "passage_ids": [
+        "675A",
+        "675A(5)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_other_civil_passport_operator",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "passportFundUndertaking",
+        "operatorAware"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "passportFundUndertaking"
+          },
+          {
+            "var": "operatorAware"
+          }
+        ]
+      },
+      "review_note": "For a notified foreign passport fund undertaking, awareness is that of the operator and the lodgement obligation belongs to it.",
+      "passage_ids": [
+        "675A",
+        "675A(5)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_other_civil_involvement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "entityContravention",
+        "involved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entityContravention"
+          },
+          {
+            "var": "involved"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) concerns involvement in the disclosing entity’s contravention. The subsection (4) defence is assessed separately.",
+      "passage_ids": [
+        "675A",
+        "675A(3)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_other_civil_defence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "allReasonableSteps",
+        "reasonableBeliefAfterSteps"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allReasonableSteps"
+          },
+          {
+            "var": "reasonableBeliefAfterSteps"
+          }
+        ]
+      },
+      "review_note": "The person must prove all reasonable steps in the circumstances and a subsequent reasonable belief in compliance. This defence applies to subsection (3).",
+      "passage_ids": [
+        "675A",
+        "675A(4)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_other_civil_involvement_after_defence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "entityContravention",
+        "involved",
+        "defenceProved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "entityContravention"
+              },
+              {
+                "var": "involved"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "defenceProved"
+            }
+          }
+        ]
+      },
+      "review_note": "Combine subsections (3) and (4). The defence flag denotes proof of both statutory elements.",
+      "passage_ids": [
+        "675A",
+        "675A(3)"
+      ]
+    }
+  ]
+}

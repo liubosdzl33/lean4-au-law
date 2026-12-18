@@ -6,8 +6,8 @@ hashes and matches section text hashes and labels. For version 5 rules it also
 requires the provision key.
 
 The current manifest contains 25 Commonwealth sources and 25,386 extracted
-heading candidates. **1,689** have at least one matching rule and **23,697**
-have none. All **6,360** ledger rules match a heading. These counts describe
+heading candidates. **1,695** have at least one matching rule and **23,691**
+have none. All **6,392** ledger rules match a heading. These counts describe
 the parser and the ledger. A heading with a rule can still contain many
 unmodeled conditions. The figures do not measure the proportion of Australian
 law verified in Lean.
@@ -181,3 +181,10 @@ The [property increment](FAMILY_PROPERTY.md) adds 69 rules across nine
 headings. Its 2,424 finite cases and 20 configured interactions cover selected
 property, variation and general-power screens. Findings and judicial
 discretion remain external to the model.
+
+## Corporations continuous disclosure
+
+The [continuous-disclosure increment](CORPORATIONS_CONTINUOUS_DISCLOSURE.md)
+adds 32 rules across six headings. Its version comparison checks the selected
+text against the later registered compilation. The 16 configured interactions
+cover notification, lodgement, materiality and defences.

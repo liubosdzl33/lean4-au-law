@@ -11559,6 +11559,630 @@ theorem corp_insolvent_steps_considerations_depends_on_actionResults :
 theorem corp_insolvent_steps_considerations_rejecting_assignment :
     corp_insolvent_steps_considerations false false false false = false := rfl
 
+/- Reviewed on 2026-12-18. Subsection (1) applies to a listed disclosing entity where the relevant listing rules require notification of specified events or matters for market participants.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 674 Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—reasonable person’s expectations / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6e56cd126e1ce036e328616eb8f3c40d91db1b6148553a47b94b4c54a6876653. -/
+def corp_disclosure_listed_objective_scope (listedDisclosingEntity listingRuleRequiresNotification : Bool) : Bool :=
+  (listedDisclosingEntity && listingRuleRequiresNotification)
+theorem corp_disclosure_listed_objective_scope_satisfying_assignment :
+    corp_disclosure_listed_objective_scope true true = true := rfl
+theorem corp_disclosure_listed_objective_scope_depends_on_listedDisclosingEntity :
+    (corp_disclosure_listed_objective_scope false true = false) ∧
+      corp_disclosure_listed_objective_scope true true = true := by constructor <;> rfl
+theorem corp_disclosure_listed_objective_scope_depends_on_listingRuleRequiresNotification :
+    (corp_disclosure_listed_objective_scope true false = false) ∧
+      corp_disclosure_listed_objective_scope true true = true := by constructor <;> rfl
+theorem corp_disclosure_listed_objective_scope_rejecting_assignment :
+    corp_disclosure_listed_objective_scope false false = false := rfl
+
+/- Reviewed on 2026-12-18. The entity must notify the market operator in accordance with the listing rules when the scope, required information, availability and materiality conditions hold. Paragraph (2)(d) uses the reasonable-person expectation.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 674 Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—reasonable person’s expectations / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6e56cd126e1ce036e328616eb8f3c40d91db1b6148553a47b94b4c54a6876653. -/
+def corp_disclosure_listed_objective_notify (listedDisclosingEntity listingRuleRequiresNotification hasRequiredInformation generallyAvailable reasonablePersonMaterial : Bool) : Bool :=
+  ((listedDisclosingEntity && listingRuleRequiresNotification && hasRequiredInformation) && (!generallyAvailable) && reasonablePersonMaterial)
+theorem corp_disclosure_listed_objective_notify_satisfying_assignment :
+    corp_disclosure_listed_objective_notify true true true false true = true := rfl
+theorem corp_disclosure_listed_objective_notify_depends_on_listedDisclosingEntity :
+    (corp_disclosure_listed_objective_notify false true true false true = false) ∧
+      corp_disclosure_listed_objective_notify true true true false true = true := by constructor <;> rfl
+theorem corp_disclosure_listed_objective_notify_depends_on_listingRuleRequiresNotification :
+    (corp_disclosure_listed_objective_notify true false true false true = false) ∧
+      corp_disclosure_listed_objective_notify true true true false true = true := by constructor <;> rfl
+theorem corp_disclosure_listed_objective_notify_depends_on_hasRequiredInformation :
+    (corp_disclosure_listed_objective_notify true true false false true = false) ∧
+      corp_disclosure_listed_objective_notify true true true false true = true := by constructor <;> rfl
+theorem corp_disclosure_listed_objective_notify_depends_on_generallyAvailable :
+    (corp_disclosure_listed_objective_notify true true true false true = true) ∧
+      corp_disclosure_listed_objective_notify true true true true true = false := by constructor <;> rfl
+theorem corp_disclosure_listed_objective_notify_depends_on_reasonablePersonMaterial :
+    (corp_disclosure_listed_objective_notify true true true false false = false) ∧
+      corp_disclosure_listed_objective_notify true true true false true = true := by constructor <;> rfl
+theorem corp_disclosure_listed_objective_notify_rejecting_assignment :
+    corp_disclosure_listed_objective_notify false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For an undertaking to which registered scheme interests relate, the responsible entity bears the subsection (2) notification obligation.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 674 Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—reasonable person’s expectations / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6e56cd126e1ce036e328616eb8f3c40d91db1b6148553a47b94b4c54a6876653. -/
+def corp_disclosure_listed_objective_responsible_entity (registeredSchemeUndertaking : Bool) : Bool :=
+  registeredSchemeUndertaking
+theorem corp_disclosure_listed_objective_responsible_entity_satisfying_assignment :
+    corp_disclosure_listed_objective_responsible_entity true = true := rfl
+theorem corp_disclosure_listed_objective_responsible_entity_depends_on_registeredSchemeUndertaking :
+    (corp_disclosure_listed_objective_responsible_entity false = false) ∧
+      corp_disclosure_listed_objective_responsible_entity true = true := by constructor <;> rfl
+theorem corp_disclosure_listed_objective_responsible_entity_rejecting_assignment :
+    corp_disclosure_listed_objective_responsible_entity false = false := rfl
+
+/- Reviewed on 2026-12-18. For a notified foreign passport fund undertaking, the fund operator bears the subsection (2) notification obligation.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 674 Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—reasonable person’s expectations / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6e56cd126e1ce036e328616eb8f3c40d91db1b6148553a47b94b4c54a6876653. -/
+def corp_disclosure_listed_objective_passport_operator (passportFundUndertaking : Bool) : Bool :=
+  passportFundUndertaking
+theorem corp_disclosure_listed_objective_passport_operator_satisfying_assignment :
+    corp_disclosure_listed_objective_passport_operator true = true := rfl
+theorem corp_disclosure_listed_objective_passport_operator_depends_on_passportFundUndertaking :
+    (corp_disclosure_listed_objective_passport_operator false = false) ∧
+      corp_disclosure_listed_objective_passport_operator true = true := by constructor <;> rfl
+theorem corp_disclosure_listed_objective_passport_operator_rejecting_assignment :
+    corp_disclosure_listed_objective_passport_operator false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (5) requires the market operator to make qualifying listing provisions available on reasonable terms to the entity or relevant responsible entity or operator. This screen identifies failure to make them available.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 674 Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—reasonable person’s expectations / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 6e56cd126e1ce036e328616eb8f3c40d91db1b6148553a47b94b4c54a6876653. -/
+def corp_disclosure_listed_objective_market_availability (listedDisclosingEntity listingRuleRequiresNotification availableOnReasonableTerms : Bool) : Bool :=
+  ((listedDisclosingEntity && listingRuleRequiresNotification) && (!availableOnReasonableTerms))
+theorem corp_disclosure_listed_objective_market_availability_satisfying_assignment :
+    corp_disclosure_listed_objective_market_availability true true false = true := rfl
+theorem corp_disclosure_listed_objective_market_availability_depends_on_listedDisclosingEntity :
+    (corp_disclosure_listed_objective_market_availability false true false = false) ∧
+      corp_disclosure_listed_objective_market_availability true true false = true := by constructor <;> rfl
+theorem corp_disclosure_listed_objective_market_availability_depends_on_listingRuleRequiresNotification :
+    (corp_disclosure_listed_objective_market_availability true false false = false) ∧
+      corp_disclosure_listed_objective_market_availability true true false = true := by constructor <;> rfl
+theorem corp_disclosure_listed_objective_market_availability_depends_on_availableOnReasonableTerms :
+    (corp_disclosure_listed_objective_market_availability true true false = true) ∧
+      corp_disclosure_listed_objective_market_availability true true true = false := by constructor <;> rfl
+theorem corp_disclosure_listed_objective_market_availability_rejecting_assignment :
+    corp_disclosure_listed_objective_market_availability false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) applies to a listed disclosing entity where the relevant listing rules require notification of specified events or matters for market participants.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 674A Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—knowledge, recklessness or negligence / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d4823aa030ed504f13f752dc80613b3bef7c5455ca3175aa2ce66bd86fb79da0. -/
+def corp_disclosure_listed_civil_scope (listedDisclosingEntity listingRuleRequiresNotification : Bool) : Bool :=
+  (listedDisclosingEntity && listingRuleRequiresNotification)
+theorem corp_disclosure_listed_civil_scope_satisfying_assignment :
+    corp_disclosure_listed_civil_scope true true = true := rfl
+theorem corp_disclosure_listed_civil_scope_depends_on_listedDisclosingEntity :
+    (corp_disclosure_listed_civil_scope false true = false) ∧
+      corp_disclosure_listed_civil_scope true true = true := by constructor <;> rfl
+theorem corp_disclosure_listed_civil_scope_depends_on_listingRuleRequiresNotification :
+    (corp_disclosure_listed_civil_scope true false = false) ∧
+      corp_disclosure_listed_civil_scope true true = true := by constructor <;> rfl
+theorem corp_disclosure_listed_civil_scope_rejecting_assignment :
+    corp_disclosure_listed_civil_scope false false = false := rfl
+
+/- Reviewed on 2026-12-18. The entity must notify the market operator in accordance with the listing rules when the scope, required information, availability and materiality conditions hold. Paragraph (2)(d) uses knowledge, recklessness or negligence as to material effect.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 674A Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—knowledge, recklessness or negligence / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d4823aa030ed504f13f752dc80613b3bef7c5455ca3175aa2ce66bd86fb79da0. -/
+def corp_disclosure_listed_civil_notify (listedDisclosingEntity listingRuleRequiresNotification hasRequiredInformation generallyAvailable knowsMaterial recklessMaterial negligentMaterial : Bool) : Bool :=
+  ((listedDisclosingEntity && listingRuleRequiresNotification && hasRequiredInformation) && (!generallyAvailable) && (knowsMaterial || recklessMaterial || negligentMaterial))
+theorem corp_disclosure_listed_civil_notify_satisfying_assignment :
+    corp_disclosure_listed_civil_notify true true true false false false true = true := rfl
+theorem corp_disclosure_listed_civil_notify_depends_on_listedDisclosingEntity :
+    (corp_disclosure_listed_civil_notify false true true false false false true = false) ∧
+      corp_disclosure_listed_civil_notify true true true false false false true = true := by constructor <;> rfl
+theorem corp_disclosure_listed_civil_notify_depends_on_listingRuleRequiresNotification :
+    (corp_disclosure_listed_civil_notify true false true false false false true = false) ∧
+      corp_disclosure_listed_civil_notify true true true false false false true = true := by constructor <;> rfl
+theorem corp_disclosure_listed_civil_notify_depends_on_hasRequiredInformation :
+    (corp_disclosure_listed_civil_notify true true false false false false true = false) ∧
+      corp_disclosure_listed_civil_notify true true true false false false true = true := by constructor <;> rfl
+theorem corp_disclosure_listed_civil_notify_depends_on_generallyAvailable :
+    (corp_disclosure_listed_civil_notify true true true false false false true = true) ∧
+      corp_disclosure_listed_civil_notify true true true true false false true = false := by constructor <;> rfl
+theorem corp_disclosure_listed_civil_notify_depends_on_knowsMaterial :
+    (corp_disclosure_listed_civil_notify true true true false false false false = false) ∧
+      corp_disclosure_listed_civil_notify true true true false true false false = true := by constructor <;> rfl
+theorem corp_disclosure_listed_civil_notify_depends_on_recklessMaterial :
+    (corp_disclosure_listed_civil_notify true true true false false false false = false) ∧
+      corp_disclosure_listed_civil_notify true true true false false true false = true := by constructor <;> rfl
+theorem corp_disclosure_listed_civil_notify_depends_on_negligentMaterial :
+    (corp_disclosure_listed_civil_notify true true true false false false false = false) ∧
+      corp_disclosure_listed_civil_notify true true true false false false true = true := by constructor <;> rfl
+theorem corp_disclosure_listed_civil_notify_rejecting_assignment :
+    corp_disclosure_listed_civil_notify false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (3) concerns involvement in a listed disclosing entity’s contravention. The subsection (4) defence is assessed separately.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 674A Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—knowledge, recklessness or negligence / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d4823aa030ed504f13f752dc80613b3bef7c5455ca3175aa2ce66bd86fb79da0. -/
+def corp_disclosure_listed_civil_involvement (entityContravention involved : Bool) : Bool :=
+  (entityContravention && involved)
+theorem corp_disclosure_listed_civil_involvement_satisfying_assignment :
+    corp_disclosure_listed_civil_involvement true true = true := rfl
+theorem corp_disclosure_listed_civil_involvement_depends_on_entityContravention :
+    (corp_disclosure_listed_civil_involvement false true = false) ∧
+      corp_disclosure_listed_civil_involvement true true = true := by constructor <;> rfl
+theorem corp_disclosure_listed_civil_involvement_depends_on_involved :
+    (corp_disclosure_listed_civil_involvement true false = false) ∧
+      corp_disclosure_listed_civil_involvement true true = true := by constructor <;> rfl
+theorem corp_disclosure_listed_civil_involvement_rejecting_assignment :
+    corp_disclosure_listed_civil_involvement false false = false := rfl
+
+/- Reviewed on 2026-12-18. A person must prove all reasonable steps in the circumstances and a subsequent reasonable belief in compliance. This defence applies to subsection (3).
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 674A Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—knowledge, recklessness or negligence / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d4823aa030ed504f13f752dc80613b3bef7c5455ca3175aa2ce66bd86fb79da0. -/
+def corp_disclosure_listed_civil_defence (allReasonableSteps reasonableBeliefAfterSteps : Bool) : Bool :=
+  (allReasonableSteps && reasonableBeliefAfterSteps)
+theorem corp_disclosure_listed_civil_defence_satisfying_assignment :
+    corp_disclosure_listed_civil_defence true true = true := rfl
+theorem corp_disclosure_listed_civil_defence_depends_on_allReasonableSteps :
+    (corp_disclosure_listed_civil_defence false true = false) ∧
+      corp_disclosure_listed_civil_defence true true = true := by constructor <;> rfl
+theorem corp_disclosure_listed_civil_defence_depends_on_reasonableBeliefAfterSteps :
+    (corp_disclosure_listed_civil_defence true false = false) ∧
+      corp_disclosure_listed_civil_defence true true = true := by constructor <;> rfl
+theorem corp_disclosure_listed_civil_defence_rejecting_assignment :
+    corp_disclosure_listed_civil_defence false false = false := rfl
+
+/- Reviewed on 2026-12-18. Combine subsections (3) and (4). The defence flag denotes proof of both statutory elements.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 674A Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—knowledge, recklessness or negligence / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d4823aa030ed504f13f752dc80613b3bef7c5455ca3175aa2ce66bd86fb79da0. -/
+def corp_disclosure_listed_civil_involvement_after_defence (entityContravention involved defenceProved : Bool) : Bool :=
+  ((entityContravention && involved) && (!defenceProved))
+theorem corp_disclosure_listed_civil_involvement_after_defence_satisfying_assignment :
+    corp_disclosure_listed_civil_involvement_after_defence true true false = true := rfl
+theorem corp_disclosure_listed_civil_involvement_after_defence_depends_on_entityContravention :
+    (corp_disclosure_listed_civil_involvement_after_defence false true false = false) ∧
+      corp_disclosure_listed_civil_involvement_after_defence true true false = true := by constructor <;> rfl
+theorem corp_disclosure_listed_civil_involvement_after_defence_depends_on_involved :
+    (corp_disclosure_listed_civil_involvement_after_defence true false false = false) ∧
+      corp_disclosure_listed_civil_involvement_after_defence true true false = true := by constructor <;> rfl
+theorem corp_disclosure_listed_civil_involvement_after_defence_depends_on_defenceProved :
+    (corp_disclosure_listed_civil_involvement_after_defence true true false = true) ∧
+      corp_disclosure_listed_civil_involvement_after_defence true true true = false := by constructor <;> rfl
+theorem corp_disclosure_listed_civil_involvement_after_defence_rejecting_assignment :
+    corp_disclosure_listed_civil_involvement_after_defence false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (5) applies subsection 674(3): for a registered scheme undertaking the responsible entity bears the notification obligation.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 674A Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—knowledge, recklessness or negligence / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d4823aa030ed504f13f752dc80613b3bef7c5455ca3175aa2ce66bd86fb79da0. -/
+def corp_disclosure_listed_civil_responsible_entity (registeredSchemeUndertaking : Bool) : Bool :=
+  registeredSchemeUndertaking
+theorem corp_disclosure_listed_civil_responsible_entity_satisfying_assignment :
+    corp_disclosure_listed_civil_responsible_entity true = true := rfl
+theorem corp_disclosure_listed_civil_responsible_entity_depends_on_registeredSchemeUndertaking :
+    (corp_disclosure_listed_civil_responsible_entity false = false) ∧
+      corp_disclosure_listed_civil_responsible_entity true = true := by constructor <;> rfl
+theorem corp_disclosure_listed_civil_responsible_entity_rejecting_assignment :
+    corp_disclosure_listed_civil_responsible_entity false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (5) applies subsection 674(3A): for a notified foreign passport fund undertaking the operator bears the notification obligation.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 674A Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—knowledge, recklessness or negligence / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: d4823aa030ed504f13f752dc80613b3bef7c5455ca3175aa2ce66bd86fb79da0. -/
+def corp_disclosure_listed_civil_passport_operator (passportFundUndertaking : Bool) : Bool :=
+  passportFundUndertaking
+theorem corp_disclosure_listed_civil_passport_operator_satisfying_assignment :
+    corp_disclosure_listed_civil_passport_operator true = true := rfl
+theorem corp_disclosure_listed_civil_passport_operator_depends_on_passportFundUndertaking :
+    (corp_disclosure_listed_civil_passport_operator false = false) ∧
+      corp_disclosure_listed_civil_passport_operator true = true := by constructor <;> rfl
+theorem corp_disclosure_listed_civil_passport_operator_rejecting_assignment :
+    corp_disclosure_listed_civil_passport_operator false = false := rfl
+
+/- Reviewed on 2026-12-18. The section applies to an unlisted disclosing entity or a listed disclosing entity with no qualifying listing rules across its listing markets.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 675 Continuous disclosure—other disclosing entities—reasonable person’s expectations / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 28c1c0468dce080679dba6bfd4a8ce103813d444f535e700111798fc5539117a. -/
+def corp_disclosure_other_objective_scope (unlistedDisclosingEntity listedDisclosingEntity noQualifyingListingRules : Bool) : Bool :=
+  (unlistedDisclosingEntity || (listedDisclosingEntity && noQualifyingListingRules))
+theorem corp_disclosure_other_objective_scope_satisfying_assignment :
+    corp_disclosure_other_objective_scope false true true = true := rfl
+theorem corp_disclosure_other_objective_scope_depends_on_unlistedDisclosingEntity :
+    (corp_disclosure_other_objective_scope false false false = false) ∧
+      corp_disclosure_other_objective_scope true false false = true := by constructor <;> rfl
+theorem corp_disclosure_other_objective_scope_depends_on_listedDisclosingEntity :
+    (corp_disclosure_other_objective_scope false false true = false) ∧
+      corp_disclosure_other_objective_scope false true true = true := by constructor <;> rfl
+theorem corp_disclosure_other_objective_scope_depends_on_noQualifyingListingRules :
+    (corp_disclosure_other_objective_scope false true false = false) ∧
+      corp_disclosure_other_objective_scope false true true = true := by constructor <;> rfl
+theorem corp_disclosure_other_objective_scope_rejecting_assignment :
+    corp_disclosure_other_objective_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (2)(c) distinguishes ordinary securities from managed investment or foreign passport fund products. The latter flag means the information has not been included in a qualifying statement a copy of which was lodged with ASIC.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 675 Continuous disclosure—other disclosing entities—reasonable person’s expectations / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 28c1c0468dce080679dba6bfd4a8ce103813d444f535e700111798fc5539117a. -/
+def corp_disclosure_other_objective_document_condition (managedOrPassportProduct ordinaryDocumentNotRequired productStatementNotLodgedWithInformation : Bool) : Bool :=
+  (((!managedOrPassportProduct) && ordinaryDocumentNotRequired) || (managedOrPassportProduct && productStatementNotLodgedWithInformation))
+theorem corp_disclosure_other_objective_document_condition_satisfying_assignment :
+    corp_disclosure_other_objective_document_condition false true false = true := rfl
+theorem corp_disclosure_other_objective_document_condition_depends_on_managedOrPassportProduct :
+    (corp_disclosure_other_objective_document_condition false false true = false) ∧
+      corp_disclosure_other_objective_document_condition true false true = true := by constructor <;> rfl
+theorem corp_disclosure_other_objective_document_condition_depends_on_ordinaryDocumentNotRequired :
+    (corp_disclosure_other_objective_document_condition false false false = false) ∧
+      corp_disclosure_other_objective_document_condition false true false = true := by constructor <;> rfl
+theorem corp_disclosure_other_objective_document_condition_depends_on_productStatementNotLodgedWithInformation :
+    (corp_disclosure_other_objective_document_condition true false false = false) ∧
+      corp_disclosure_other_objective_document_condition true false true = true := by constructor <;> rfl
+theorem corp_disclosure_other_objective_document_condition_rejecting_assignment :
+    corp_disclosure_other_objective_document_condition false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2) requires lodgement with ASIC as soon as practicable when scope, awareness, materiality and the document and regulation conditions hold. Scope and the paragraph (c) document condition are supplied by their separate screens. Materiality uses a reasonable-person expectation.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 675 Continuous disclosure—other disclosing entities—reasonable person’s expectations / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 28c1c0468dce080679dba6bfd4a8ce103813d444f535e700111798fc5539117a. -/
+def corp_disclosure_other_objective_lodge (scopeApplies aware generallyAvailable reasonablePersonMaterial documentConditionMet regulationExcludes : Bool) : Bool :=
+  (scopeApplies && aware && (!generallyAvailable) && reasonablePersonMaterial && documentConditionMet && (!regulationExcludes))
+theorem corp_disclosure_other_objective_lodge_satisfying_assignment :
+    corp_disclosure_other_objective_lodge true true false true true false = true := rfl
+theorem corp_disclosure_other_objective_lodge_depends_on_scopeApplies :
+    (corp_disclosure_other_objective_lodge false true false true true false = false) ∧
+      corp_disclosure_other_objective_lodge true true false true true false = true := by constructor <;> rfl
+theorem corp_disclosure_other_objective_lodge_depends_on_aware :
+    (corp_disclosure_other_objective_lodge true false false true true false = false) ∧
+      corp_disclosure_other_objective_lodge true true false true true false = true := by constructor <;> rfl
+theorem corp_disclosure_other_objective_lodge_depends_on_generallyAvailable :
+    (corp_disclosure_other_objective_lodge true true false true true false = true) ∧
+      corp_disclosure_other_objective_lodge true true true true true false = false := by constructor <;> rfl
+theorem corp_disclosure_other_objective_lodge_depends_on_reasonablePersonMaterial :
+    (corp_disclosure_other_objective_lodge true true false false true false = false) ∧
+      corp_disclosure_other_objective_lodge true true false true true false = true := by constructor <;> rfl
+theorem corp_disclosure_other_objective_lodge_depends_on_documentConditionMet :
+    (corp_disclosure_other_objective_lodge true true false true false false = false) ∧
+      corp_disclosure_other_objective_lodge true true false true true false = true := by constructor <;> rfl
+theorem corp_disclosure_other_objective_lodge_depends_on_regulationExcludes :
+    (corp_disclosure_other_objective_lodge true true false true true false = true) ∧
+      corp_disclosure_other_objective_lodge true true false true true true = false := by constructor <;> rfl
+theorem corp_disclosure_other_objective_lodge_rejecting_assignment :
+    corp_disclosure_other_objective_lodge false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For a registered scheme undertaking, awareness is that of the responsible entity and the lodgement obligation belongs to it. The screen identifies awareness in that setting.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 675 Continuous disclosure—other disclosing entities—reasonable person’s expectations / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 28c1c0468dce080679dba6bfd4a8ce103813d444f535e700111798fc5539117a. -/
+def corp_disclosure_other_objective_responsible_entity (registeredSchemeUndertaking responsibleEntityAware : Bool) : Bool :=
+  (registeredSchemeUndertaking && responsibleEntityAware)
+theorem corp_disclosure_other_objective_responsible_entity_satisfying_assignment :
+    corp_disclosure_other_objective_responsible_entity true true = true := rfl
+theorem corp_disclosure_other_objective_responsible_entity_depends_on_registeredSchemeUndertaking :
+    (corp_disclosure_other_objective_responsible_entity false true = false) ∧
+      corp_disclosure_other_objective_responsible_entity true true = true := by constructor <;> rfl
+theorem corp_disclosure_other_objective_responsible_entity_depends_on_responsibleEntityAware :
+    (corp_disclosure_other_objective_responsible_entity true false = false) ∧
+      corp_disclosure_other_objective_responsible_entity true true = true := by constructor <;> rfl
+theorem corp_disclosure_other_objective_responsible_entity_rejecting_assignment :
+    corp_disclosure_other_objective_responsible_entity false false = false := rfl
+
+/- Reviewed on 2026-12-18. For a notified foreign passport fund undertaking, awareness is that of the operator and the lodgement obligation belongs to it.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 675 Continuous disclosure—other disclosing entities—reasonable person’s expectations / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 28c1c0468dce080679dba6bfd4a8ce103813d444f535e700111798fc5539117a. -/
+def corp_disclosure_other_objective_passport_operator (passportFundUndertaking operatorAware : Bool) : Bool :=
+  (passportFundUndertaking && operatorAware)
+theorem corp_disclosure_other_objective_passport_operator_satisfying_assignment :
+    corp_disclosure_other_objective_passport_operator true true = true := rfl
+theorem corp_disclosure_other_objective_passport_operator_depends_on_passportFundUndertaking :
+    (corp_disclosure_other_objective_passport_operator false true = false) ∧
+      corp_disclosure_other_objective_passport_operator true true = true := by constructor <;> rfl
+theorem corp_disclosure_other_objective_passport_operator_depends_on_operatorAware :
+    (corp_disclosure_other_objective_passport_operator true false = false) ∧
+      corp_disclosure_other_objective_passport_operator true true = true := by constructor <;> rfl
+theorem corp_disclosure_other_objective_passport_operator_rejecting_assignment :
+    corp_disclosure_other_objective_passport_operator false false = false := rfl
+
+/- Reviewed on 2026-12-18. The section applies to an unlisted disclosing entity or a listed disclosing entity with no qualifying listing rules across its listing markets.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 675A Continuous disclosure—other disclosing entities—knowledge, recklessness or negligence / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 34b4fc392c7f9394e7d56a4228c18b75824a63edfcfbad08622ba8113eccaf95. -/
+def corp_disclosure_other_civil_scope (unlistedDisclosingEntity listedDisclosingEntity noQualifyingListingRules : Bool) : Bool :=
+  (unlistedDisclosingEntity || (listedDisclosingEntity && noQualifyingListingRules))
+theorem corp_disclosure_other_civil_scope_satisfying_assignment :
+    corp_disclosure_other_civil_scope false true true = true := rfl
+theorem corp_disclosure_other_civil_scope_depends_on_unlistedDisclosingEntity :
+    (corp_disclosure_other_civil_scope false false false = false) ∧
+      corp_disclosure_other_civil_scope true false false = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_scope_depends_on_listedDisclosingEntity :
+    (corp_disclosure_other_civil_scope false false true = false) ∧
+      corp_disclosure_other_civil_scope false true true = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_scope_depends_on_noQualifyingListingRules :
+    (corp_disclosure_other_civil_scope false true false = false) ∧
+      corp_disclosure_other_civil_scope false true true = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_scope_rejecting_assignment :
+    corp_disclosure_other_civil_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (2)(c) distinguishes ordinary securities from managed investment or foreign passport fund products. The latter flag means the information has not been included in a qualifying statement a copy of which was lodged with ASIC.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 675A Continuous disclosure—other disclosing entities—knowledge, recklessness or negligence / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 34b4fc392c7f9394e7d56a4228c18b75824a63edfcfbad08622ba8113eccaf95. -/
+def corp_disclosure_other_civil_document_condition (managedOrPassportProduct ordinaryDocumentNotRequired productStatementNotLodgedWithInformation : Bool) : Bool :=
+  (((!managedOrPassportProduct) && ordinaryDocumentNotRequired) || (managedOrPassportProduct && productStatementNotLodgedWithInformation))
+theorem corp_disclosure_other_civil_document_condition_satisfying_assignment :
+    corp_disclosure_other_civil_document_condition false true false = true := rfl
+theorem corp_disclosure_other_civil_document_condition_depends_on_managedOrPassportProduct :
+    (corp_disclosure_other_civil_document_condition false false true = false) ∧
+      corp_disclosure_other_civil_document_condition true false true = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_document_condition_depends_on_ordinaryDocumentNotRequired :
+    (corp_disclosure_other_civil_document_condition false false false = false) ∧
+      corp_disclosure_other_civil_document_condition false true false = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_document_condition_depends_on_productStatementNotLodgedWithInformation :
+    (corp_disclosure_other_civil_document_condition true false false = false) ∧
+      corp_disclosure_other_civil_document_condition true false true = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_document_condition_rejecting_assignment :
+    corp_disclosure_other_civil_document_condition false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2) requires lodgement with ASIC as soon as practicable when scope, awareness, materiality and the document and regulation conditions hold. Scope and the paragraph (c) document condition are supplied by their separate screens. Materiality uses the entity’s knowledge, recklessness or negligence.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 675A Continuous disclosure—other disclosing entities—knowledge, recklessness or negligence / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 34b4fc392c7f9394e7d56a4228c18b75824a63edfcfbad08622ba8113eccaf95. -/
+def corp_disclosure_other_civil_lodge (scopeApplies aware generallyAvailable knowsMaterial recklessMaterial negligentMaterial documentConditionMet regulationExcludes : Bool) : Bool :=
+  (scopeApplies && aware && (!generallyAvailable) && (knowsMaterial || recklessMaterial || negligentMaterial) && documentConditionMet && (!regulationExcludes))
+theorem corp_disclosure_other_civil_lodge_satisfying_assignment :
+    corp_disclosure_other_civil_lodge true true false false false true true false = true := rfl
+theorem corp_disclosure_other_civil_lodge_depends_on_scopeApplies :
+    (corp_disclosure_other_civil_lodge false true false false false true true false = false) ∧
+      corp_disclosure_other_civil_lodge true true false false false true true false = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_lodge_depends_on_aware :
+    (corp_disclosure_other_civil_lodge true false false false false true true false = false) ∧
+      corp_disclosure_other_civil_lodge true true false false false true true false = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_lodge_depends_on_generallyAvailable :
+    (corp_disclosure_other_civil_lodge true true false false false true true false = true) ∧
+      corp_disclosure_other_civil_lodge true true true false false true true false = false := by constructor <;> rfl
+theorem corp_disclosure_other_civil_lodge_depends_on_knowsMaterial :
+    (corp_disclosure_other_civil_lodge true true false false false false true false = false) ∧
+      corp_disclosure_other_civil_lodge true true false true false false true false = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_lodge_depends_on_recklessMaterial :
+    (corp_disclosure_other_civil_lodge true true false false false false true false = false) ∧
+      corp_disclosure_other_civil_lodge true true false false true false true false = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_lodge_depends_on_negligentMaterial :
+    (corp_disclosure_other_civil_lodge true true false false false false true false = false) ∧
+      corp_disclosure_other_civil_lodge true true false false false true true false = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_lodge_depends_on_documentConditionMet :
+    (corp_disclosure_other_civil_lodge true true false false false true false false = false) ∧
+      corp_disclosure_other_civil_lodge true true false false false true true false = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_lodge_depends_on_regulationExcludes :
+    (corp_disclosure_other_civil_lodge true true false false false true true false = true) ∧
+      corp_disclosure_other_civil_lodge true true false false false true true true = false := by constructor <;> rfl
+theorem corp_disclosure_other_civil_lodge_rejecting_assignment :
+    corp_disclosure_other_civil_lodge false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For a registered scheme undertaking, awareness is that of the responsible entity and the lodgement obligation belongs to it. The screen identifies awareness in that setting.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 675A Continuous disclosure—other disclosing entities—knowledge, recklessness or negligence / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 34b4fc392c7f9394e7d56a4228c18b75824a63edfcfbad08622ba8113eccaf95. -/
+def corp_disclosure_other_civil_responsible_entity (registeredSchemeUndertaking responsibleEntityAware : Bool) : Bool :=
+  (registeredSchemeUndertaking && responsibleEntityAware)
+theorem corp_disclosure_other_civil_responsible_entity_satisfying_assignment :
+    corp_disclosure_other_civil_responsible_entity true true = true := rfl
+theorem corp_disclosure_other_civil_responsible_entity_depends_on_registeredSchemeUndertaking :
+    (corp_disclosure_other_civil_responsible_entity false true = false) ∧
+      corp_disclosure_other_civil_responsible_entity true true = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_responsible_entity_depends_on_responsibleEntityAware :
+    (corp_disclosure_other_civil_responsible_entity true false = false) ∧
+      corp_disclosure_other_civil_responsible_entity true true = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_responsible_entity_rejecting_assignment :
+    corp_disclosure_other_civil_responsible_entity false false = false := rfl
+
+/- Reviewed on 2026-12-18. For a notified foreign passport fund undertaking, awareness is that of the operator and the lodgement obligation belongs to it.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 675A Continuous disclosure—other disclosing entities—knowledge, recklessness or negligence / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 34b4fc392c7f9394e7d56a4228c18b75824a63edfcfbad08622ba8113eccaf95. -/
+def corp_disclosure_other_civil_passport_operator (passportFundUndertaking operatorAware : Bool) : Bool :=
+  (passportFundUndertaking && operatorAware)
+theorem corp_disclosure_other_civil_passport_operator_satisfying_assignment :
+    corp_disclosure_other_civil_passport_operator true true = true := rfl
+theorem corp_disclosure_other_civil_passport_operator_depends_on_passportFundUndertaking :
+    (corp_disclosure_other_civil_passport_operator false true = false) ∧
+      corp_disclosure_other_civil_passport_operator true true = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_passport_operator_depends_on_operatorAware :
+    (corp_disclosure_other_civil_passport_operator true false = false) ∧
+      corp_disclosure_other_civil_passport_operator true true = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_passport_operator_rejecting_assignment :
+    corp_disclosure_other_civil_passport_operator false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (3) concerns involvement in the disclosing entity’s contravention. The subsection (4) defence is assessed separately.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 675A Continuous disclosure—other disclosing entities—knowledge, recklessness or negligence / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 34b4fc392c7f9394e7d56a4228c18b75824a63edfcfbad08622ba8113eccaf95. -/
+def corp_disclosure_other_civil_involvement (entityContravention involved : Bool) : Bool :=
+  (entityContravention && involved)
+theorem corp_disclosure_other_civil_involvement_satisfying_assignment :
+    corp_disclosure_other_civil_involvement true true = true := rfl
+theorem corp_disclosure_other_civil_involvement_depends_on_entityContravention :
+    (corp_disclosure_other_civil_involvement false true = false) ∧
+      corp_disclosure_other_civil_involvement true true = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_involvement_depends_on_involved :
+    (corp_disclosure_other_civil_involvement true false = false) ∧
+      corp_disclosure_other_civil_involvement true true = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_involvement_rejecting_assignment :
+    corp_disclosure_other_civil_involvement false false = false := rfl
+
+/- Reviewed on 2026-12-18. The person must prove all reasonable steps in the circumstances and a subsequent reasonable belief in compliance. This defence applies to subsection (3).
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 675A Continuous disclosure—other disclosing entities—knowledge, recklessness or negligence / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 34b4fc392c7f9394e7d56a4228c18b75824a63edfcfbad08622ba8113eccaf95. -/
+def corp_disclosure_other_civil_defence (allReasonableSteps reasonableBeliefAfterSteps : Bool) : Bool :=
+  (allReasonableSteps && reasonableBeliefAfterSteps)
+theorem corp_disclosure_other_civil_defence_satisfying_assignment :
+    corp_disclosure_other_civil_defence true true = true := rfl
+theorem corp_disclosure_other_civil_defence_depends_on_allReasonableSteps :
+    (corp_disclosure_other_civil_defence false true = false) ∧
+      corp_disclosure_other_civil_defence true true = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_defence_depends_on_reasonableBeliefAfterSteps :
+    (corp_disclosure_other_civil_defence true false = false) ∧
+      corp_disclosure_other_civil_defence true true = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_defence_rejecting_assignment :
+    corp_disclosure_other_civil_defence false false = false := rfl
+
+/- Reviewed on 2026-12-18. Combine subsections (3) and (4). The defence flag denotes proof of both statutory elements.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 675A Continuous disclosure—other disclosing entities—knowledge, recklessness or negligence / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 34b4fc392c7f9394e7d56a4228c18b75824a63edfcfbad08622ba8113eccaf95. -/
+def corp_disclosure_other_civil_involvement_after_defence (entityContravention involved defenceProved : Bool) : Bool :=
+  ((entityContravention && involved) && (!defenceProved))
+theorem corp_disclosure_other_civil_involvement_after_defence_satisfying_assignment :
+    corp_disclosure_other_civil_involvement_after_defence true true false = true := rfl
+theorem corp_disclosure_other_civil_involvement_after_defence_depends_on_entityContravention :
+    (corp_disclosure_other_civil_involvement_after_defence false true false = false) ∧
+      corp_disclosure_other_civil_involvement_after_defence true true false = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_involvement_after_defence_depends_on_involved :
+    (corp_disclosure_other_civil_involvement_after_defence true false false = false) ∧
+      corp_disclosure_other_civil_involvement_after_defence true true false = true := by constructor <;> rfl
+theorem corp_disclosure_other_civil_involvement_after_defence_depends_on_defenceProved :
+    (corp_disclosure_other_civil_involvement_after_defence true true false = true) ∧
+      corp_disclosure_other_civil_involvement_after_defence true true true = false := by constructor <;> rfl
+theorem corp_disclosure_other_civil_involvement_after_defence_rejecting_assignment :
+    corp_disclosure_other_civil_involvement_after_defence false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (2)(a) identifies readily observable matter as generally available.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 676 Meaning of generally available / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7fa0ca4842eccdb6a775f8e1fe8d52f6227678be786c725268de1c768a470a05. -/
+def corp_disclosure_availability_readily_observable (readilyObservable : Bool) : Bool :=
+  readilyObservable
+theorem corp_disclosure_availability_readily_observable_satisfying_assignment :
+    corp_disclosure_availability_readily_observable true = true := rfl
+theorem corp_disclosure_availability_readily_observable_depends_on_readilyObservable :
+    (corp_disclosure_availability_readily_observable false = false) ∧
+      corp_disclosure_availability_readily_observable true = true := by constructor <;> rfl
+theorem corp_disclosure_availability_readily_observable_rejecting_assignment :
+    corp_disclosure_availability_readily_observable false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (2)(b) identifies information made known in the specified manner after a reasonable dissemination period. This is a sufficient route.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 676 Meaning of generally available / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7fa0ca4842eccdb6a775f8e1fe8d52f6227678be786c725268de1c768a470a05. -/
+def corp_disclosure_availability_disseminated (madeKnownToRelevantInvestors reasonableDisseminationTime : Bool) : Bool :=
+  (madeKnownToRelevantInvestors && reasonableDisseminationTime)
+theorem corp_disclosure_availability_disseminated_satisfying_assignment :
+    corp_disclosure_availability_disseminated true true = true := rfl
+theorem corp_disclosure_availability_disseminated_depends_on_madeKnownToRelevantInvestors :
+    (corp_disclosure_availability_disseminated false true = false) ∧
+      corp_disclosure_availability_disseminated true true = true := by constructor <;> rfl
+theorem corp_disclosure_availability_disseminated_depends_on_reasonableDisseminationTime :
+    (corp_disclosure_availability_disseminated true false = false) ∧
+      corp_disclosure_availability_disseminated true true = true := by constructor <;> rfl
+theorem corp_disclosure_availability_disseminated_rejecting_assignment :
+    corp_disclosure_availability_disseminated false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (3) includes deductions, conclusions and inferences from readily observable matter or information made known under (2)(b)(i). It does not require the separate elapsed-time finding.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 676 Meaning of generally available / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 7fa0ca4842eccdb6a775f8e1fe8d52f6227678be786c725268de1c768a470a05. -/
+def corp_disclosure_availability_inference (inferenceFromObservable inferenceFromMadeKnown : Bool) : Bool :=
+  (inferenceFromObservable || inferenceFromMadeKnown)
+theorem corp_disclosure_availability_inference_satisfying_assignment :
+    corp_disclosure_availability_inference false true = true := rfl
+theorem corp_disclosure_availability_inference_depends_on_inferenceFromObservable :
+    (corp_disclosure_availability_inference false false = false) ∧
+      corp_disclosure_availability_inference true false = true := by constructor <;> rfl
+theorem corp_disclosure_availability_inference_depends_on_inferenceFromMadeKnown :
+    (corp_disclosure_availability_inference false false = false) ∧
+      corp_disclosure_availability_inference false true = true := by constructor <;> rfl
+theorem corp_disclosure_availability_inference_rejecting_assignment :
+    corp_disclosure_availability_inference false false = false := rfl
+
+/- Reviewed on 2026-12-18. For sections 674 and 675, influence or likely influence on common investors’ acquisition or disposal decisions supplies the reasonable-person materiality test.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 677 Material effect on price or value / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 24ab7a3578c5e2cc2ce746554403d5bc80f0dfa506f1940ed2b95799c15bdccc. -/
+def corp_disclosure_materiality_objective (wouldOrLikelyInfluenceInvestors : Bool) : Bool :=
+  wouldOrLikelyInfluenceInvestors
+theorem corp_disclosure_materiality_objective_satisfying_assignment :
+    corp_disclosure_materiality_objective true = true := rfl
+theorem corp_disclosure_materiality_objective_depends_on_wouldOrLikelyInfluenceInvestors :
+    (corp_disclosure_materiality_objective false = false) ∧
+      corp_disclosure_materiality_objective true = true := by constructor <;> rfl
+theorem corp_disclosure_materiality_objective_rejecting_assignment :
+    corp_disclosure_materiality_objective false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (2)(a) maps knowledge of the influence or likely influence to knowledge of material effect for sections 674A and 675A.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 677 Material effect on price or value / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 24ab7a3578c5e2cc2ce746554403d5bc80f0dfa506f1940ed2b95799c15bdccc. -/
+def corp_disclosure_materiality_knowledge (knowsWouldOrLikelyInfluenceInvestors : Bool) : Bool :=
+  knowsWouldOrLikelyInfluenceInvestors
+theorem corp_disclosure_materiality_knowledge_satisfying_assignment :
+    corp_disclosure_materiality_knowledge true = true := rfl
+theorem corp_disclosure_materiality_knowledge_depends_on_knowsWouldOrLikelyInfluenceInvestors :
+    (corp_disclosure_materiality_knowledge false = false) ∧
+      corp_disclosure_materiality_knowledge true = true := by constructor <;> rfl
+theorem corp_disclosure_materiality_knowledge_rejecting_assignment :
+    corp_disclosure_materiality_knowledge false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (2)(b) maps recklessness about influence or likely influence to recklessness about material effect.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 677 Material effect on price or value / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 24ab7a3578c5e2cc2ce746554403d5bc80f0dfa506f1940ed2b95799c15bdccc. -/
+def corp_disclosure_materiality_recklessness (recklessAboutInfluence : Bool) : Bool :=
+  recklessAboutInfluence
+theorem corp_disclosure_materiality_recklessness_satisfying_assignment :
+    corp_disclosure_materiality_recklessness true = true := rfl
+theorem corp_disclosure_materiality_recklessness_depends_on_recklessAboutInfluence :
+    (corp_disclosure_materiality_recklessness false = false) ∧
+      corp_disclosure_materiality_recklessness true = true := by constructor <;> rfl
+theorem corp_disclosure_materiality_recklessness_rejecting_assignment :
+    corp_disclosure_materiality_recklessness false = false := rfl
+
+/- Reviewed on 2026-12-18. Paragraph (2)(b) maps negligence about influence or likely influence to negligence about material effect.
+   Source: Corporations Act 2001, C2026C00545, Chapter 6CA — Continuous disclosure / section 677 Material effect on price or value / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10
+   Extracted provision SHA-256: 24ab7a3578c5e2cc2ce746554403d5bc80f0dfa506f1940ed2b95799c15bdccc. -/
+def corp_disclosure_materiality_negligence (negligentAboutInfluence : Bool) : Bool :=
+  negligentAboutInfluence
+theorem corp_disclosure_materiality_negligence_satisfying_assignment :
+    corp_disclosure_materiality_negligence true = true := rfl
+theorem corp_disclosure_materiality_negligence_depends_on_negligentAboutInfluence :
+    (corp_disclosure_materiality_negligence false = false) ∧
+      corp_disclosure_materiality_negligence true = true := by constructor <;> rfl
+theorem corp_disclosure_materiality_negligence_rejecting_assignment :
+    corp_disclosure_materiality_negligence false = false := rfl
+
 def corporations_act_2001_section_1041h_scope_truth_table : List Bool :=
   (booleanAssignments 5).map (fun inputs =>
     match inputs with
@@ -18782,5 +19406,389 @@ theorem corp_insolvent_steps_considerations_input_assignments_are_distinct : (bo
 theorem corp_insolvent_steps_considerations_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem corp_insolvent_steps_considerations_truth_table_true_count : booleanTrueCount corp_insolvent_steps_considerations_truth_table = 7 := by decide
 theorem corp_insolvent_steps_considerations_truth_table_false_count : booleanFalseCount corp_insolvent_steps_considerations_truth_table = 9 := by decide
+
+def corp_disclosure_listed_objective_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [listedDisclosingEntity, listingRuleRequiresNotification] =>
+        corp_disclosure_listed_objective_scope listedDisclosingEntity listingRuleRequiresNotification
+    | _ => false)
+theorem corp_disclosure_listed_objective_scope_truth_table_row_count : corp_disclosure_listed_objective_scope_truth_table.length = 4 := by simp [corp_disclosure_listed_objective_scope_truth_table, booleanAssignments_length]
+theorem corp_disclosure_listed_objective_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_disclosure_listed_objective_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_disclosure_listed_objective_scope_truth_table_true_count : booleanTrueCount corp_disclosure_listed_objective_scope_truth_table = 1 := by decide
+theorem corp_disclosure_listed_objective_scope_truth_table_false_count : booleanFalseCount corp_disclosure_listed_objective_scope_truth_table = 3 := by decide
+
+def corp_disclosure_listed_objective_notify_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [listedDisclosingEntity, listingRuleRequiresNotification, hasRequiredInformation, generallyAvailable, reasonablePersonMaterial] =>
+        corp_disclosure_listed_objective_notify listedDisclosingEntity listingRuleRequiresNotification hasRequiredInformation generallyAvailable reasonablePersonMaterial
+    | _ => false)
+theorem corp_disclosure_listed_objective_notify_truth_table_row_count : corp_disclosure_listed_objective_notify_truth_table.length = 32 := by simp [corp_disclosure_listed_objective_notify_truth_table, booleanAssignments_length]
+theorem corp_disclosure_listed_objective_notify_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem corp_disclosure_listed_objective_notify_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem corp_disclosure_listed_objective_notify_truth_table_true_count : booleanTrueCount corp_disclosure_listed_objective_notify_truth_table = 1 := by decide
+theorem corp_disclosure_listed_objective_notify_truth_table_false_count : booleanFalseCount corp_disclosure_listed_objective_notify_truth_table = 31 := by decide
+
+def corp_disclosure_listed_objective_responsible_entity_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [registeredSchemeUndertaking] =>
+        corp_disclosure_listed_objective_responsible_entity registeredSchemeUndertaking
+    | _ => false)
+theorem corp_disclosure_listed_objective_responsible_entity_truth_table_row_count : corp_disclosure_listed_objective_responsible_entity_truth_table.length = 2 := by simp [corp_disclosure_listed_objective_responsible_entity_truth_table, booleanAssignments_length]
+theorem corp_disclosure_listed_objective_responsible_entity_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_disclosure_listed_objective_responsible_entity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_disclosure_listed_objective_responsible_entity_truth_table_true_count : booleanTrueCount corp_disclosure_listed_objective_responsible_entity_truth_table = 1 := by decide
+theorem corp_disclosure_listed_objective_responsible_entity_truth_table_false_count : booleanFalseCount corp_disclosure_listed_objective_responsible_entity_truth_table = 1 := by decide
+
+def corp_disclosure_listed_objective_passport_operator_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [passportFundUndertaking] =>
+        corp_disclosure_listed_objective_passport_operator passportFundUndertaking
+    | _ => false)
+theorem corp_disclosure_listed_objective_passport_operator_truth_table_row_count : corp_disclosure_listed_objective_passport_operator_truth_table.length = 2 := by simp [corp_disclosure_listed_objective_passport_operator_truth_table, booleanAssignments_length]
+theorem corp_disclosure_listed_objective_passport_operator_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_disclosure_listed_objective_passport_operator_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_disclosure_listed_objective_passport_operator_truth_table_true_count : booleanTrueCount corp_disclosure_listed_objective_passport_operator_truth_table = 1 := by decide
+theorem corp_disclosure_listed_objective_passport_operator_truth_table_false_count : booleanFalseCount corp_disclosure_listed_objective_passport_operator_truth_table = 1 := by decide
+
+def corp_disclosure_listed_objective_market_availability_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [listedDisclosingEntity, listingRuleRequiresNotification, availableOnReasonableTerms] =>
+        corp_disclosure_listed_objective_market_availability listedDisclosingEntity listingRuleRequiresNotification availableOnReasonableTerms
+    | _ => false)
+theorem corp_disclosure_listed_objective_market_availability_truth_table_row_count : corp_disclosure_listed_objective_market_availability_truth_table.length = 8 := by simp [corp_disclosure_listed_objective_market_availability_truth_table, booleanAssignments_length]
+theorem corp_disclosure_listed_objective_market_availability_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_disclosure_listed_objective_market_availability_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_disclosure_listed_objective_market_availability_truth_table_true_count : booleanTrueCount corp_disclosure_listed_objective_market_availability_truth_table = 1 := by decide
+theorem corp_disclosure_listed_objective_market_availability_truth_table_false_count : booleanFalseCount corp_disclosure_listed_objective_market_availability_truth_table = 7 := by decide
+
+def corp_disclosure_listed_civil_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [listedDisclosingEntity, listingRuleRequiresNotification] =>
+        corp_disclosure_listed_civil_scope listedDisclosingEntity listingRuleRequiresNotification
+    | _ => false)
+theorem corp_disclosure_listed_civil_scope_truth_table_row_count : corp_disclosure_listed_civil_scope_truth_table.length = 4 := by simp [corp_disclosure_listed_civil_scope_truth_table, booleanAssignments_length]
+theorem corp_disclosure_listed_civil_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_disclosure_listed_civil_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_disclosure_listed_civil_scope_truth_table_true_count : booleanTrueCount corp_disclosure_listed_civil_scope_truth_table = 1 := by decide
+theorem corp_disclosure_listed_civil_scope_truth_table_false_count : booleanFalseCount corp_disclosure_listed_civil_scope_truth_table = 3 := by decide
+
+def corp_disclosure_listed_civil_notify_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [listedDisclosingEntity, listingRuleRequiresNotification, hasRequiredInformation, generallyAvailable, knowsMaterial, recklessMaterial, negligentMaterial] =>
+        corp_disclosure_listed_civil_notify listedDisclosingEntity listingRuleRequiresNotification hasRequiredInformation generallyAvailable knowsMaterial recklessMaterial negligentMaterial
+    | _ => false)
+theorem corp_disclosure_listed_civil_notify_truth_table_row_count : corp_disclosure_listed_civil_notify_truth_table.length = 128 := by simp [corp_disclosure_listed_civil_notify_truth_table, booleanAssignments_length]
+theorem corp_disclosure_listed_civil_notify_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem corp_disclosure_listed_civil_notify_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem corp_disclosure_listed_civil_notify_truth_table_true_count : booleanTrueCount corp_disclosure_listed_civil_notify_truth_table = 7 := by decide
+theorem corp_disclosure_listed_civil_notify_truth_table_false_count : booleanFalseCount corp_disclosure_listed_civil_notify_truth_table = 121 := by decide
+
+def corp_disclosure_listed_civil_involvement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [entityContravention, involved] =>
+        corp_disclosure_listed_civil_involvement entityContravention involved
+    | _ => false)
+theorem corp_disclosure_listed_civil_involvement_truth_table_row_count : corp_disclosure_listed_civil_involvement_truth_table.length = 4 := by simp [corp_disclosure_listed_civil_involvement_truth_table, booleanAssignments_length]
+theorem corp_disclosure_listed_civil_involvement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_disclosure_listed_civil_involvement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_disclosure_listed_civil_involvement_truth_table_true_count : booleanTrueCount corp_disclosure_listed_civil_involvement_truth_table = 1 := by decide
+theorem corp_disclosure_listed_civil_involvement_truth_table_false_count : booleanFalseCount corp_disclosure_listed_civil_involvement_truth_table = 3 := by decide
+
+def corp_disclosure_listed_civil_defence_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [allReasonableSteps, reasonableBeliefAfterSteps] =>
+        corp_disclosure_listed_civil_defence allReasonableSteps reasonableBeliefAfterSteps
+    | _ => false)
+theorem corp_disclosure_listed_civil_defence_truth_table_row_count : corp_disclosure_listed_civil_defence_truth_table.length = 4 := by simp [corp_disclosure_listed_civil_defence_truth_table, booleanAssignments_length]
+theorem corp_disclosure_listed_civil_defence_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_disclosure_listed_civil_defence_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_disclosure_listed_civil_defence_truth_table_true_count : booleanTrueCount corp_disclosure_listed_civil_defence_truth_table = 1 := by decide
+theorem corp_disclosure_listed_civil_defence_truth_table_false_count : booleanFalseCount corp_disclosure_listed_civil_defence_truth_table = 3 := by decide
+
+def corp_disclosure_listed_civil_involvement_after_defence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [entityContravention, involved, defenceProved] =>
+        corp_disclosure_listed_civil_involvement_after_defence entityContravention involved defenceProved
+    | _ => false)
+theorem corp_disclosure_listed_civil_involvement_after_defence_truth_table_row_count : corp_disclosure_listed_civil_involvement_after_defence_truth_table.length = 8 := by simp [corp_disclosure_listed_civil_involvement_after_defence_truth_table, booleanAssignments_length]
+theorem corp_disclosure_listed_civil_involvement_after_defence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_disclosure_listed_civil_involvement_after_defence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_disclosure_listed_civil_involvement_after_defence_truth_table_true_count : booleanTrueCount corp_disclosure_listed_civil_involvement_after_defence_truth_table = 1 := by decide
+theorem corp_disclosure_listed_civil_involvement_after_defence_truth_table_false_count : booleanFalseCount corp_disclosure_listed_civil_involvement_after_defence_truth_table = 7 := by decide
+
+def corp_disclosure_listed_civil_responsible_entity_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [registeredSchemeUndertaking] =>
+        corp_disclosure_listed_civil_responsible_entity registeredSchemeUndertaking
+    | _ => false)
+theorem corp_disclosure_listed_civil_responsible_entity_truth_table_row_count : corp_disclosure_listed_civil_responsible_entity_truth_table.length = 2 := by simp [corp_disclosure_listed_civil_responsible_entity_truth_table, booleanAssignments_length]
+theorem corp_disclosure_listed_civil_responsible_entity_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_disclosure_listed_civil_responsible_entity_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_disclosure_listed_civil_responsible_entity_truth_table_true_count : booleanTrueCount corp_disclosure_listed_civil_responsible_entity_truth_table = 1 := by decide
+theorem corp_disclosure_listed_civil_responsible_entity_truth_table_false_count : booleanFalseCount corp_disclosure_listed_civil_responsible_entity_truth_table = 1 := by decide
+
+def corp_disclosure_listed_civil_passport_operator_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [passportFundUndertaking] =>
+        corp_disclosure_listed_civil_passport_operator passportFundUndertaking
+    | _ => false)
+theorem corp_disclosure_listed_civil_passport_operator_truth_table_row_count : corp_disclosure_listed_civil_passport_operator_truth_table.length = 2 := by simp [corp_disclosure_listed_civil_passport_operator_truth_table, booleanAssignments_length]
+theorem corp_disclosure_listed_civil_passport_operator_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_disclosure_listed_civil_passport_operator_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_disclosure_listed_civil_passport_operator_truth_table_true_count : booleanTrueCount corp_disclosure_listed_civil_passport_operator_truth_table = 1 := by decide
+theorem corp_disclosure_listed_civil_passport_operator_truth_table_false_count : booleanFalseCount corp_disclosure_listed_civil_passport_operator_truth_table = 1 := by decide
+
+def corp_disclosure_other_objective_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [unlistedDisclosingEntity, listedDisclosingEntity, noQualifyingListingRules] =>
+        corp_disclosure_other_objective_scope unlistedDisclosingEntity listedDisclosingEntity noQualifyingListingRules
+    | _ => false)
+theorem corp_disclosure_other_objective_scope_truth_table_row_count : corp_disclosure_other_objective_scope_truth_table.length = 8 := by simp [corp_disclosure_other_objective_scope_truth_table, booleanAssignments_length]
+theorem corp_disclosure_other_objective_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_disclosure_other_objective_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_disclosure_other_objective_scope_truth_table_true_count : booleanTrueCount corp_disclosure_other_objective_scope_truth_table = 5 := by decide
+theorem corp_disclosure_other_objective_scope_truth_table_false_count : booleanFalseCount corp_disclosure_other_objective_scope_truth_table = 3 := by decide
+
+def corp_disclosure_other_objective_document_condition_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [managedOrPassportProduct, ordinaryDocumentNotRequired, productStatementNotLodgedWithInformation] =>
+        corp_disclosure_other_objective_document_condition managedOrPassportProduct ordinaryDocumentNotRequired productStatementNotLodgedWithInformation
+    | _ => false)
+theorem corp_disclosure_other_objective_document_condition_truth_table_row_count : corp_disclosure_other_objective_document_condition_truth_table.length = 8 := by simp [corp_disclosure_other_objective_document_condition_truth_table, booleanAssignments_length]
+theorem corp_disclosure_other_objective_document_condition_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_disclosure_other_objective_document_condition_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_disclosure_other_objective_document_condition_truth_table_true_count : booleanTrueCount corp_disclosure_other_objective_document_condition_truth_table = 4 := by decide
+theorem corp_disclosure_other_objective_document_condition_truth_table_false_count : booleanFalseCount corp_disclosure_other_objective_document_condition_truth_table = 4 := by decide
+
+def corp_disclosure_other_objective_lodge_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [scopeApplies, aware, generallyAvailable, reasonablePersonMaterial, documentConditionMet, regulationExcludes] =>
+        corp_disclosure_other_objective_lodge scopeApplies aware generallyAvailable reasonablePersonMaterial documentConditionMet regulationExcludes
+    | _ => false)
+theorem corp_disclosure_other_objective_lodge_truth_table_row_count : corp_disclosure_other_objective_lodge_truth_table.length = 64 := by simp [corp_disclosure_other_objective_lodge_truth_table, booleanAssignments_length]
+theorem corp_disclosure_other_objective_lodge_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem corp_disclosure_other_objective_lodge_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem corp_disclosure_other_objective_lodge_truth_table_true_count : booleanTrueCount corp_disclosure_other_objective_lodge_truth_table = 1 := by decide
+theorem corp_disclosure_other_objective_lodge_truth_table_false_count : booleanFalseCount corp_disclosure_other_objective_lodge_truth_table = 63 := by decide
+
+def corp_disclosure_other_objective_responsible_entity_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [registeredSchemeUndertaking, responsibleEntityAware] =>
+        corp_disclosure_other_objective_responsible_entity registeredSchemeUndertaking responsibleEntityAware
+    | _ => false)
+theorem corp_disclosure_other_objective_responsible_entity_truth_table_row_count : corp_disclosure_other_objective_responsible_entity_truth_table.length = 4 := by simp [corp_disclosure_other_objective_responsible_entity_truth_table, booleanAssignments_length]
+theorem corp_disclosure_other_objective_responsible_entity_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_disclosure_other_objective_responsible_entity_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_disclosure_other_objective_responsible_entity_truth_table_true_count : booleanTrueCount corp_disclosure_other_objective_responsible_entity_truth_table = 1 := by decide
+theorem corp_disclosure_other_objective_responsible_entity_truth_table_false_count : booleanFalseCount corp_disclosure_other_objective_responsible_entity_truth_table = 3 := by decide
+
+def corp_disclosure_other_objective_passport_operator_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [passportFundUndertaking, operatorAware] =>
+        corp_disclosure_other_objective_passport_operator passportFundUndertaking operatorAware
+    | _ => false)
+theorem corp_disclosure_other_objective_passport_operator_truth_table_row_count : corp_disclosure_other_objective_passport_operator_truth_table.length = 4 := by simp [corp_disclosure_other_objective_passport_operator_truth_table, booleanAssignments_length]
+theorem corp_disclosure_other_objective_passport_operator_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_disclosure_other_objective_passport_operator_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_disclosure_other_objective_passport_operator_truth_table_true_count : booleanTrueCount corp_disclosure_other_objective_passport_operator_truth_table = 1 := by decide
+theorem corp_disclosure_other_objective_passport_operator_truth_table_false_count : booleanFalseCount corp_disclosure_other_objective_passport_operator_truth_table = 3 := by decide
+
+def corp_disclosure_other_civil_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [unlistedDisclosingEntity, listedDisclosingEntity, noQualifyingListingRules] =>
+        corp_disclosure_other_civil_scope unlistedDisclosingEntity listedDisclosingEntity noQualifyingListingRules
+    | _ => false)
+theorem corp_disclosure_other_civil_scope_truth_table_row_count : corp_disclosure_other_civil_scope_truth_table.length = 8 := by simp [corp_disclosure_other_civil_scope_truth_table, booleanAssignments_length]
+theorem corp_disclosure_other_civil_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_disclosure_other_civil_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_disclosure_other_civil_scope_truth_table_true_count : booleanTrueCount corp_disclosure_other_civil_scope_truth_table = 5 := by decide
+theorem corp_disclosure_other_civil_scope_truth_table_false_count : booleanFalseCount corp_disclosure_other_civil_scope_truth_table = 3 := by decide
+
+def corp_disclosure_other_civil_document_condition_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [managedOrPassportProduct, ordinaryDocumentNotRequired, productStatementNotLodgedWithInformation] =>
+        corp_disclosure_other_civil_document_condition managedOrPassportProduct ordinaryDocumentNotRequired productStatementNotLodgedWithInformation
+    | _ => false)
+theorem corp_disclosure_other_civil_document_condition_truth_table_row_count : corp_disclosure_other_civil_document_condition_truth_table.length = 8 := by simp [corp_disclosure_other_civil_document_condition_truth_table, booleanAssignments_length]
+theorem corp_disclosure_other_civil_document_condition_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_disclosure_other_civil_document_condition_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_disclosure_other_civil_document_condition_truth_table_true_count : booleanTrueCount corp_disclosure_other_civil_document_condition_truth_table = 4 := by decide
+theorem corp_disclosure_other_civil_document_condition_truth_table_false_count : booleanFalseCount corp_disclosure_other_civil_document_condition_truth_table = 4 := by decide
+
+def corp_disclosure_other_civil_lodge_truth_table : List Bool :=
+  (booleanAssignments 8).map (fun inputs =>
+    match inputs with
+    | [scopeApplies, aware, generallyAvailable, knowsMaterial, recklessMaterial, negligentMaterial, documentConditionMet, regulationExcludes] =>
+        corp_disclosure_other_civil_lodge scopeApplies aware generallyAvailable knowsMaterial recklessMaterial negligentMaterial documentConditionMet regulationExcludes
+    | _ => false)
+theorem corp_disclosure_other_civil_lodge_truth_table_row_count : corp_disclosure_other_civil_lodge_truth_table.length = 256 := by simp [corp_disclosure_other_civil_lodge_truth_table, booleanAssignments_length]
+theorem corp_disclosure_other_civil_lodge_input_assignments_are_distinct : (booleanAssignments 8).Nodup := booleanAssignments_nodup 8
+theorem corp_disclosure_other_civil_lodge_input_rows_have_expected_width : (booleanAssignments 8).all (fun row => row.length == 8) = true := booleanAssignments_width_all 8
+theorem corp_disclosure_other_civil_lodge_truth_table_true_count : booleanTrueCount corp_disclosure_other_civil_lodge_truth_table = 7 := by decide
+theorem corp_disclosure_other_civil_lodge_truth_table_false_count : booleanFalseCount corp_disclosure_other_civil_lodge_truth_table = 249 := by decide
+
+def corp_disclosure_other_civil_responsible_entity_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [registeredSchemeUndertaking, responsibleEntityAware] =>
+        corp_disclosure_other_civil_responsible_entity registeredSchemeUndertaking responsibleEntityAware
+    | _ => false)
+theorem corp_disclosure_other_civil_responsible_entity_truth_table_row_count : corp_disclosure_other_civil_responsible_entity_truth_table.length = 4 := by simp [corp_disclosure_other_civil_responsible_entity_truth_table, booleanAssignments_length]
+theorem corp_disclosure_other_civil_responsible_entity_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_disclosure_other_civil_responsible_entity_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_disclosure_other_civil_responsible_entity_truth_table_true_count : booleanTrueCount corp_disclosure_other_civil_responsible_entity_truth_table = 1 := by decide
+theorem corp_disclosure_other_civil_responsible_entity_truth_table_false_count : booleanFalseCount corp_disclosure_other_civil_responsible_entity_truth_table = 3 := by decide
+
+def corp_disclosure_other_civil_passport_operator_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [passportFundUndertaking, operatorAware] =>
+        corp_disclosure_other_civil_passport_operator passportFundUndertaking operatorAware
+    | _ => false)
+theorem corp_disclosure_other_civil_passport_operator_truth_table_row_count : corp_disclosure_other_civil_passport_operator_truth_table.length = 4 := by simp [corp_disclosure_other_civil_passport_operator_truth_table, booleanAssignments_length]
+theorem corp_disclosure_other_civil_passport_operator_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_disclosure_other_civil_passport_operator_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_disclosure_other_civil_passport_operator_truth_table_true_count : booleanTrueCount corp_disclosure_other_civil_passport_operator_truth_table = 1 := by decide
+theorem corp_disclosure_other_civil_passport_operator_truth_table_false_count : booleanFalseCount corp_disclosure_other_civil_passport_operator_truth_table = 3 := by decide
+
+def corp_disclosure_other_civil_involvement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [entityContravention, involved] =>
+        corp_disclosure_other_civil_involvement entityContravention involved
+    | _ => false)
+theorem corp_disclosure_other_civil_involvement_truth_table_row_count : corp_disclosure_other_civil_involvement_truth_table.length = 4 := by simp [corp_disclosure_other_civil_involvement_truth_table, booleanAssignments_length]
+theorem corp_disclosure_other_civil_involvement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_disclosure_other_civil_involvement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_disclosure_other_civil_involvement_truth_table_true_count : booleanTrueCount corp_disclosure_other_civil_involvement_truth_table = 1 := by decide
+theorem corp_disclosure_other_civil_involvement_truth_table_false_count : booleanFalseCount corp_disclosure_other_civil_involvement_truth_table = 3 := by decide
+
+def corp_disclosure_other_civil_defence_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [allReasonableSteps, reasonableBeliefAfterSteps] =>
+        corp_disclosure_other_civil_defence allReasonableSteps reasonableBeliefAfterSteps
+    | _ => false)
+theorem corp_disclosure_other_civil_defence_truth_table_row_count : corp_disclosure_other_civil_defence_truth_table.length = 4 := by simp [corp_disclosure_other_civil_defence_truth_table, booleanAssignments_length]
+theorem corp_disclosure_other_civil_defence_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_disclosure_other_civil_defence_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_disclosure_other_civil_defence_truth_table_true_count : booleanTrueCount corp_disclosure_other_civil_defence_truth_table = 1 := by decide
+theorem corp_disclosure_other_civil_defence_truth_table_false_count : booleanFalseCount corp_disclosure_other_civil_defence_truth_table = 3 := by decide
+
+def corp_disclosure_other_civil_involvement_after_defence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [entityContravention, involved, defenceProved] =>
+        corp_disclosure_other_civil_involvement_after_defence entityContravention involved defenceProved
+    | _ => false)
+theorem corp_disclosure_other_civil_involvement_after_defence_truth_table_row_count : corp_disclosure_other_civil_involvement_after_defence_truth_table.length = 8 := by simp [corp_disclosure_other_civil_involvement_after_defence_truth_table, booleanAssignments_length]
+theorem corp_disclosure_other_civil_involvement_after_defence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem corp_disclosure_other_civil_involvement_after_defence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem corp_disclosure_other_civil_involvement_after_defence_truth_table_true_count : booleanTrueCount corp_disclosure_other_civil_involvement_after_defence_truth_table = 1 := by decide
+theorem corp_disclosure_other_civil_involvement_after_defence_truth_table_false_count : booleanFalseCount corp_disclosure_other_civil_involvement_after_defence_truth_table = 7 := by decide
+
+def corp_disclosure_availability_readily_observable_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [readilyObservable] =>
+        corp_disclosure_availability_readily_observable readilyObservable
+    | _ => false)
+theorem corp_disclosure_availability_readily_observable_truth_table_row_count : corp_disclosure_availability_readily_observable_truth_table.length = 2 := by simp [corp_disclosure_availability_readily_observable_truth_table, booleanAssignments_length]
+theorem corp_disclosure_availability_readily_observable_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_disclosure_availability_readily_observable_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_disclosure_availability_readily_observable_truth_table_true_count : booleanTrueCount corp_disclosure_availability_readily_observable_truth_table = 1 := by decide
+theorem corp_disclosure_availability_readily_observable_truth_table_false_count : booleanFalseCount corp_disclosure_availability_readily_observable_truth_table = 1 := by decide
+
+def corp_disclosure_availability_disseminated_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [madeKnownToRelevantInvestors, reasonableDisseminationTime] =>
+        corp_disclosure_availability_disseminated madeKnownToRelevantInvestors reasonableDisseminationTime
+    | _ => false)
+theorem corp_disclosure_availability_disseminated_truth_table_row_count : corp_disclosure_availability_disseminated_truth_table.length = 4 := by simp [corp_disclosure_availability_disseminated_truth_table, booleanAssignments_length]
+theorem corp_disclosure_availability_disseminated_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_disclosure_availability_disseminated_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_disclosure_availability_disseminated_truth_table_true_count : booleanTrueCount corp_disclosure_availability_disseminated_truth_table = 1 := by decide
+theorem corp_disclosure_availability_disseminated_truth_table_false_count : booleanFalseCount corp_disclosure_availability_disseminated_truth_table = 3 := by decide
+
+def corp_disclosure_availability_inference_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inferenceFromObservable, inferenceFromMadeKnown] =>
+        corp_disclosure_availability_inference inferenceFromObservable inferenceFromMadeKnown
+    | _ => false)
+theorem corp_disclosure_availability_inference_truth_table_row_count : corp_disclosure_availability_inference_truth_table.length = 4 := by simp [corp_disclosure_availability_inference_truth_table, booleanAssignments_length]
+theorem corp_disclosure_availability_inference_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem corp_disclosure_availability_inference_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem corp_disclosure_availability_inference_truth_table_true_count : booleanTrueCount corp_disclosure_availability_inference_truth_table = 3 := by decide
+theorem corp_disclosure_availability_inference_truth_table_false_count : booleanFalseCount corp_disclosure_availability_inference_truth_table = 1 := by decide
+
+def corp_disclosure_materiality_objective_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [wouldOrLikelyInfluenceInvestors] =>
+        corp_disclosure_materiality_objective wouldOrLikelyInfluenceInvestors
+    | _ => false)
+theorem corp_disclosure_materiality_objective_truth_table_row_count : corp_disclosure_materiality_objective_truth_table.length = 2 := by simp [corp_disclosure_materiality_objective_truth_table, booleanAssignments_length]
+theorem corp_disclosure_materiality_objective_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_disclosure_materiality_objective_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_disclosure_materiality_objective_truth_table_true_count : booleanTrueCount corp_disclosure_materiality_objective_truth_table = 1 := by decide
+theorem corp_disclosure_materiality_objective_truth_table_false_count : booleanFalseCount corp_disclosure_materiality_objective_truth_table = 1 := by decide
+
+def corp_disclosure_materiality_knowledge_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [knowsWouldOrLikelyInfluenceInvestors] =>
+        corp_disclosure_materiality_knowledge knowsWouldOrLikelyInfluenceInvestors
+    | _ => false)
+theorem corp_disclosure_materiality_knowledge_truth_table_row_count : corp_disclosure_materiality_knowledge_truth_table.length = 2 := by simp [corp_disclosure_materiality_knowledge_truth_table, booleanAssignments_length]
+theorem corp_disclosure_materiality_knowledge_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_disclosure_materiality_knowledge_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_disclosure_materiality_knowledge_truth_table_true_count : booleanTrueCount corp_disclosure_materiality_knowledge_truth_table = 1 := by decide
+theorem corp_disclosure_materiality_knowledge_truth_table_false_count : booleanFalseCount corp_disclosure_materiality_knowledge_truth_table = 1 := by decide
+
+def corp_disclosure_materiality_recklessness_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [recklessAboutInfluence] =>
+        corp_disclosure_materiality_recklessness recklessAboutInfluence
+    | _ => false)
+theorem corp_disclosure_materiality_recklessness_truth_table_row_count : corp_disclosure_materiality_recklessness_truth_table.length = 2 := by simp [corp_disclosure_materiality_recklessness_truth_table, booleanAssignments_length]
+theorem corp_disclosure_materiality_recklessness_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_disclosure_materiality_recklessness_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_disclosure_materiality_recklessness_truth_table_true_count : booleanTrueCount corp_disclosure_materiality_recklessness_truth_table = 1 := by decide
+theorem corp_disclosure_materiality_recklessness_truth_table_false_count : booleanFalseCount corp_disclosure_materiality_recklessness_truth_table = 1 := by decide
+
+def corp_disclosure_materiality_negligence_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [negligentAboutInfluence] =>
+        corp_disclosure_materiality_negligence negligentAboutInfluence
+    | _ => false)
+theorem corp_disclosure_materiality_negligence_truth_table_row_count : corp_disclosure_materiality_negligence_truth_table.length = 2 := by simp [corp_disclosure_materiality_negligence_truth_table, booleanAssignments_length]
+theorem corp_disclosure_materiality_negligence_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem corp_disclosure_materiality_negligence_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem corp_disclosure_materiality_negligence_truth_table_true_count : booleanTrueCount corp_disclosure_materiality_negligence_truth_table = 1 := by decide
+theorem corp_disclosure_materiality_negligence_truth_table_false_count : booleanFalseCount corp_disclosure_materiality_negligence_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

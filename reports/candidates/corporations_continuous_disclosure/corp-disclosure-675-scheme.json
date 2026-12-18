@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:54:06.001496+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "675",
+  "provision_key": "v3:5c397f5ebd030363e2c5280c4745e9484c941143ce6da433c57f7b53dd294870",
+  "locator": "Chapter 6CA — Continuous disclosure / section 675 Continuous disclosure—other disclosing entities—reasonable person’s expectations",
+  "extractor_version": 5,
+  "provision_sha256": "28c1c0468dce080679dba6bfd4a8ce103813d444f535e700111798fc5539117a",
+  "focus": "3",
+  "focus_span": {
+    "start": 2100,
+    "end": 2482,
+    "sha256": "767109458cb45fb23c5f25fea698fa3cdb103371c8cb09ac8889b238057e5735"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "How does 675(3) attribute awareness and the lodgement obligation?",
+  "usage": {
+    "elapsed_ms": 1596.81,
+    "prompt_sha256": "f7f3e8d98021cee10000ea58ac42525817ee8f24116db598bc04c5f1f84937dd",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 375,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 139,
+    "load_duration_ns": 133683378
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1596.81,
+        "prompt_sha256": "f7f3e8d98021cee10000ea58ac42525817ee8f24116db598bc04c5f1f84937dd",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 375,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 139,
+        "load_duration_ns": 133683378
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "awareness_entity",
+    "meaning": "true means the entity is aware of the information as defined in 675(3)(a)",
+    "inputs": [
+      "responsible_entity_aware"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "responsible_entity_aware",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the definition of 'responsible entity'",
+      "does not model the definition of 'information'",
+      "does not model the lodgement obligation beyond the reference to responsible entity"
+    ]
+  },
+  "formula": {
+    "var": "responsible_entity_aware"
+  },
+  "evidence_span": {
+    "start": 2252,
+    "end": 2363,
+    "sha256": "99c633e7de5662063315953d7756692cdae58647d68dd26a7ee2f41fd24f001d"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

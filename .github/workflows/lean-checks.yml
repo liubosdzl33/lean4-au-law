@@ -21,6 +21,13 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check corporate continuous disclosure
+        run: |
+          python3 tools/check_review_spec_links.py data/review_specs/corporations_continuous_disclosure_*.json
+          python3 tools/check_corporations_continuous_disclosure.py --check --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/corporations_continuous_disclosure.json --output reports/corporations_continuous_disclosure_comparisons.json --check
+          python3 tools/audit_draft_usage.py --batch reports/corporations_continuous_disclosure_checkpoint.json,reports/candidates/corporations_continuous_disclosure --batch reports/corporations_continuous_disclosure_retry_checkpoint.json,reports/candidates/corporations_continuous_disclosure_retry --output reports/corporations_continuous_disclosure_usage.json --check
+          for candidate in reports/candidates/corporations_continuous_disclosure/*.lean reports/candidates/corporations_continuous_disclosure_retry/*.lean; do lake env lean "$candidate"; done
       - name: Check family maintenance and property
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/family_property_*.json

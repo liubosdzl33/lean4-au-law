@@ -1,0 +1,176 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "674",
+  "provision_key": "v3:a2d97d5d3c412d502d657226a722801e6b536b66ed11dd1d540a7d50c3b798e5",
+  "provision_sha256": "6e56cd126e1ce036e328616eb8f3c40d91db1b6148553a47b94b4c54a6876653",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "674": {
+      "start": 0,
+      "end": 2855,
+      "sha256": "6e56cd126e1ce036e328616eb8f3c40d91db1b6148553a47b94b4c54a6876653"
+    },
+    "674(1)": {
+      "start": 198,
+      "end": 546,
+      "sha256": "c5ac649a7d5311409b7276de89ab9c6a3cbf6e6b893369f59a96a5c586536897"
+    },
+    "674(2)": {
+      "start": 546,
+      "end": 1247,
+      "sha256": "35c04b8bbfcbb5718034602653b36c4d20a4abb0b15d38604deed75ca8cd016b"
+    },
+    "674(3)": {
+      "start": 1247,
+      "end": 1526,
+      "sha256": "1a674192ee1f2149021ccbc39213c9d5028a185bd14e233b0a236108c1bffda1"
+    },
+    "674(3A)": {
+      "start": 1526,
+      "end": 1821,
+      "sha256": "71171aa589e73e25c08034ff811383df5ab51bccee827cfc9ddebd20539a367d"
+    },
+    "674(5)": {
+      "start": 2144,
+      "end": 2855,
+      "sha256": "d76d15e5262d7469630fdc45f5349561108d5c96bbd153d3b0a43e78b484759e"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_disclosure_listed_objective_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "listedDisclosingEntity",
+        "listingRuleRequiresNotification"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedDisclosingEntity"
+          },
+          {
+            "var": "listingRuleRequiresNotification"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) applies to a listed disclosing entity where the relevant listing rules require notification of specified events or matters for market participants.",
+      "passage_ids": [
+        "674",
+        "674(1)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_listed_objective_notify",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "listedDisclosingEntity",
+        "listingRuleRequiresNotification",
+        "hasRequiredInformation",
+        "generallyAvailable",
+        "reasonablePersonMaterial"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "listedDisclosingEntity"
+              },
+              {
+                "var": "listingRuleRequiresNotification"
+              },
+              {
+                "var": "hasRequiredInformation"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "generallyAvailable"
+            }
+          },
+          {
+            "var": "reasonablePersonMaterial"
+          }
+        ]
+      },
+      "review_note": "The entity must notify the market operator in accordance with the listing rules when the scope, required information, availability and materiality conditions hold. Paragraph (2)(d) uses the reasonable-person expectation.",
+      "passage_ids": [
+        "674",
+        "674(2)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_listed_objective_responsible_entity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "registeredSchemeUndertaking"
+      ],
+      "formula": {
+        "var": "registeredSchemeUndertaking"
+      },
+      "review_note": "For an undertaking to which registered scheme interests relate, the responsible entity bears the subsection (2) notification obligation.",
+      "passage_ids": [
+        "674",
+        "674(3)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_listed_objective_passport_operator",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3A",
+      "boolean_inputs": [
+        "passportFundUndertaking"
+      ],
+      "formula": {
+        "var": "passportFundUndertaking"
+      },
+      "review_note": "For a notified foreign passport fund undertaking, the fund operator bears the subsection (2) notification obligation.",
+      "passage_ids": [
+        "674",
+        "674(3A)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_listed_objective_market_availability",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "listedDisclosingEntity",
+        "listingRuleRequiresNotification",
+        "availableOnReasonableTerms"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "listedDisclosingEntity"
+              },
+              {
+                "var": "listingRuleRequiresNotification"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "availableOnReasonableTerms"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (5) requires the market operator to make qualifying listing provisions available on reasonable terms to the entity or relevant responsible entity or operator. This screen identifies failure to make them available.",
+      "passage_ids": [
+        "674",
+        "674(5)"
+      ]
+    }
+  ]
+}

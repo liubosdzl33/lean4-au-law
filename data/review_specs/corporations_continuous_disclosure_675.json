@@ -1,0 +1,204 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "675",
+  "provision_key": "v3:5c397f5ebd030363e2c5280c4745e9484c941143ce6da433c57f7b53dd294870",
+  "provision_sha256": "28c1c0468dce080679dba6bfd4a8ce103813d444f535e700111798fc5539117a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "675": {
+      "start": 0,
+      "end": 2880,
+      "sha256": "28c1c0468dce080679dba6bfd4a8ce103813d444f535e700111798fc5539117a"
+    },
+    "675(1)": {
+      "start": 85,
+      "end": 542,
+      "sha256": "5ea4094570af219c5605bcb6f3fe779383f053483ea05ef7d0388460918d5504"
+    },
+    "675(2)": {
+      "start": 542,
+      "end": 2100,
+      "sha256": "031512048ef00650e9ac5a4acfabfef8f27e1adcbf98d5e1f3bae920edc53bc3"
+    },
+    "675(3)": {
+      "start": 2100,
+      "end": 2482,
+      "sha256": "767109458cb45fb23c5f25fea698fa3cdb103371c8cb09ac8889b238057e5735"
+    },
+    "675(4)": {
+      "start": 2482,
+      "end": 2880,
+      "sha256": "3bafa80378701ae2d0eab4dad863f0d96b650b0611db9e78364ca71836b021f1"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_disclosure_other_objective_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "unlistedDisclosingEntity",
+        "listedDisclosingEntity",
+        "noQualifyingListingRules"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unlistedDisclosingEntity"
+          },
+          {
+            "and": [
+              {
+                "var": "listedDisclosingEntity"
+              },
+              {
+                "var": "noQualifyingListingRules"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The section applies to an unlisted disclosing entity or a listed disclosing entity with no qualifying listing rules across its listing markets.",
+      "passage_ids": [
+        "675",
+        "675(1)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_other_objective_document_condition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "managedOrPassportProduct",
+        "ordinaryDocumentNotRequired",
+        "productStatementNotLodgedWithInformation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "managedOrPassportProduct"
+                }
+              },
+              {
+                "var": "ordinaryDocumentNotRequired"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "managedOrPassportProduct"
+              },
+              {
+                "var": "productStatementNotLodgedWithInformation"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraph (2)(c) distinguishes ordinary securities from managed investment or foreign passport fund products. The latter flag means the information has not been included in a qualifying statement a copy of which was lodged with ASIC.",
+      "passage_ids": [
+        "675",
+        "675(2)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_other_objective_lodge",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "scopeApplies",
+        "aware",
+        "generallyAvailable",
+        "reasonablePersonMaterial",
+        "documentConditionMet",
+        "regulationExcludes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scopeApplies"
+          },
+          {
+            "var": "aware"
+          },
+          {
+            "not": {
+              "var": "generallyAvailable"
+            }
+          },
+          {
+            "var": "reasonablePersonMaterial"
+          },
+          {
+            "var": "documentConditionMet"
+          },
+          {
+            "not": {
+              "var": "regulationExcludes"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (2) requires lodgement with ASIC as soon as practicable when scope, awareness, materiality and the document and regulation conditions hold. Scope and the paragraph (c) document condition are supplied by their separate screens. Materiality uses a reasonable-person expectation.",
+      "passage_ids": [
+        "675",
+        "675(2)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_other_objective_responsible_entity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "registeredSchemeUndertaking",
+        "responsibleEntityAware"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "registeredSchemeUndertaking"
+          },
+          {
+            "var": "responsibleEntityAware"
+          }
+        ]
+      },
+      "review_note": "For a registered scheme undertaking, awareness is that of the responsible entity and the lodgement obligation belongs to it. The screen identifies awareness in that setting.",
+      "passage_ids": [
+        "675",
+        "675(3)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_other_objective_passport_operator",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "passportFundUndertaking",
+        "operatorAware"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "passportFundUndertaking"
+          },
+          {
+            "var": "operatorAware"
+          }
+        ]
+      },
+      "review_note": "For a notified foreign passport fund undertaking, awareness is that of the operator and the lodgement obligation belongs to it.",
+      "passage_ids": [
+        "675",
+        "675(4)"
+      ]
+    }
+  ]
+}

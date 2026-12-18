@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:52:10.604678+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "674",
+  "provision_key": "v3:a2d97d5d3c412d502d657226a722801e6b536b66ed11dd1d540a7d50c3b798e5",
+  "locator": "Chapter 6CA — Continuous disclosure / section 674 Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—reasonable person’s expectations",
+  "extractor_version": 5,
+  "provision_sha256": "6e56cd126e1ce036e328616eb8f3c40d91db1b6148553a47b94b4c54a6876653",
+  "focus": "3",
+  "focus_span": {
+    "start": 1247,
+    "end": 1526,
+    "sha256": "1a674192ee1f2149021ccbc39213c9d5028a185bd14e233b0a236108c1bffda1"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Who bears the obligation for a registered scheme under 674(3)?",
+  "usage": {
+    "elapsed_ms": 2194.1,
+    "prompt_sha256": "5b287cdf5c057fb2ef6f9012ead5941d3ed49845f2565c714d1dc5ac6fe9d766",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 349,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 197,
+    "load_duration_ns": 127448227
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2194.1,
+        "prompt_sha256": "5b287cdf5c057fb2ef6f9012ead5941d3ed49845f2565c714d1dc5ac6fe9d766",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 349,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 197,
+        "load_duration_ns": 127448227
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "responsible_entity_obligation",
+    "meaning": "true means the responsible entity must notify the market operator of information",
+    "inputs": [
+      "listed_disclosing_entity",
+      "undertaking",
+      "interests_in_registered_scheme",
+      "obligation_to_notify"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "listed_disclosing_entity",
+          "value": true
+        },
+        {
+          "input": "undertaking",
+          "value": true
+        },
+        {
+          "input": "interests_in_registered_scheme",
+          "value": true
+        },
+        {
+          "input": "obligation_to_notify",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'responsible entity'",
+      "does not model the conditions under which the obligation arises",
+      "does not model the specific information that must be notified"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "listed_disclosing_entity"
+      },
+      {
+        "var": "undertaking"
+      },
+      {
+        "var": "interests_in_registered_scheme"
+      },
+      {
+        "var": "obligation_to_notify"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1247,
+    "end": 1525,
+    "sha256": "e1f10b0335b645c67762a2bd0498f3388ca24ebc97d4467f04a8f417a6d7cdee"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

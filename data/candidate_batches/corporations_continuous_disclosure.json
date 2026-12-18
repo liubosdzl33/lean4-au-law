@@ -1,0 +1,179 @@
+{
+  "jobs": [
+    {
+      "name": "corp-disclosure-674-scope",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:a2d97d5d3c412d502d657226a722801e6b536b66ed11dd1d540a7d50c3b798e5",
+      "focus": "1",
+      "task": "When does section 674(1) apply to a listed disclosing entity?"
+    },
+    {
+      "name": "corp-disclosure-674-notice",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:a2d97d5d3c412d502d657226a722801e6b536b66ed11dd1d540a7d50c3b798e5",
+      "focus": "2",
+      "task": "When must the listed entity notify the market operator under 674(2)?"
+    },
+    {
+      "name": "corp-disclosure-674-scheme",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:a2d97d5d3c412d502d657226a722801e6b536b66ed11dd1d540a7d50c3b798e5",
+      "focus": "3",
+      "task": "Who bears the obligation for a registered scheme under 674(3)?"
+    },
+    {
+      "name": "corp-disclosure-674-passport",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:a2d97d5d3c412d502d657226a722801e6b536b66ed11dd1d540a7d50c3b798e5",
+      "focus": "3A",
+      "task": "Who bears the obligation under 674(3A)?"
+    },
+    {
+      "name": "corp-disclosure-674-availability",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:a2d97d5d3c412d502d657226a722801e6b536b66ed11dd1d540a7d50c3b798e5",
+      "focus": "5",
+      "task": "When does the market operator fail the availability requirement in 674(5)?"
+    },
+    {
+      "name": "corp-disclosure-674a-scope",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:8d87886b1427b42ae24133ecdad574ff4fd9a79e4560b804fa8f80f5aa37c652",
+      "focus": "1",
+      "task": "When does 674A apply to a listed disclosing entity?"
+    },
+    {
+      "name": "corp-disclosure-674a-notice",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:8d87886b1427b42ae24133ecdad574ff4fd9a79e4560b804fa8f80f5aa37c652",
+      "focus": "2",
+      "task": "When does 674A(2) require notification?"
+    },
+    {
+      "name": "corp-disclosure-674a-involvement",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:8d87886b1427b42ae24133ecdad574ff4fd9a79e4560b804fa8f80f5aa37c652",
+      "focus": "3",
+      "task": "When does a person contravene 674A(3) after the subsection (4) defence?"
+    },
+    {
+      "name": "corp-disclosure-674a-defence",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:8d87886b1427b42ae24133ecdad574ff4fd9a79e4560b804fa8f80f5aa37c652",
+      "focus": "4",
+      "task": "When is the defence in 674A(4) proved?"
+    },
+    {
+      "name": "corp-disclosure-674a-scheme",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:8d87886b1427b42ae24133ecdad574ff4fd9a79e4560b804fa8f80f5aa37c652",
+      "focus": "5",
+      "task": "Who bears the notification obligation for a registered scheme under 674A(5)?"
+    },
+    {
+      "name": "corp-disclosure-675-scope",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:5c397f5ebd030363e2c5280c4745e9484c941143ce6da433c57f7b53dd294870",
+      "focus": "1",
+      "task": "When does section 675 apply to an unlisted or listed disclosing entity?"
+    },
+    {
+      "name": "corp-disclosure-675-lodgement",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:5c397f5ebd030363e2c5280c4745e9484c941143ce6da433c57f7b53dd294870",
+      "focus": "2",
+      "task": "When must a disclosing entity lodge information under 675(2)?"
+    },
+    {
+      "name": "corp-disclosure-675-scheme",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:5c397f5ebd030363e2c5280c4745e9484c941143ce6da433c57f7b53dd294870",
+      "focus": "3",
+      "task": "How does 675(3) attribute awareness and the lodgement obligation?"
+    },
+    {
+      "name": "corp-disclosure-675-passport",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:5c397f5ebd030363e2c5280c4745e9484c941143ce6da433c57f7b53dd294870",
+      "focus": "4",
+      "task": "How does 675(4) attribute awareness and the lodgement obligation?"
+    },
+    {
+      "name": "corp-disclosure-675a-scope",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:f86a69f16310459acf10e7b71a6d1550ba83236ef6c795209f146fd142304a92",
+      "focus": "1",
+      "task": "When does section 675A apply to a disclosing entity?"
+    },
+    {
+      "name": "corp-disclosure-675a-lodgement",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:f86a69f16310459acf10e7b71a6d1550ba83236ef6c795209f146fd142304a92",
+      "focus": "2",
+      "task": "When does 675A(2) require lodgement with ASIC?"
+    },
+    {
+      "name": "corp-disclosure-675a-involvement",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:f86a69f16310459acf10e7b71a6d1550ba83236ef6c795209f146fd142304a92",
+      "focus": "3",
+      "task": "When does 675A(3) apply after considering the defence?"
+    },
+    {
+      "name": "corp-disclosure-675a-defence",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:f86a69f16310459acf10e7b71a6d1550ba83236ef6c795209f146fd142304a92",
+      "focus": "4",
+      "task": "When is the defence in 675A(4) proved?"
+    },
+    {
+      "name": "corp-disclosure-675a-attribution",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:f86a69f16310459acf10e7b71a6d1550ba83236ef6c795209f146fd142304a92",
+      "focus": "5",
+      "task": "How does 675A(5) apply the attribution provisions?"
+    },
+    {
+      "name": "corp-disclosure-676-observable",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:91732f56548f00620b18daa38314f3ac2d90c4011ca4913f6583e06fd1f3c338",
+      "focus": "2",
+      "task": "When is information generally available under 676(2)(a)?"
+    },
+    {
+      "name": "corp-disclosure-676-dissemination",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:91732f56548f00620b18daa38314f3ac2d90c4011ca4913f6583e06fd1f3c338",
+      "focus": "2",
+      "task": "When is information generally available under 676(2)(b)?"
+    },
+    {
+      "name": "corp-disclosure-676-inference",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:91732f56548f00620b18daa38314f3ac2d90c4011ca4913f6583e06fd1f3c338",
+      "focus": "3",
+      "task": "When are deductions, conclusions or inferences generally available under 676(3)?"
+    },
+    {
+      "name": "corp-disclosure-677-objective",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:0f6c298e13a26a54b4b7e168a4d5b972c5271e88d3962e289f924676bbc047bd",
+      "focus": "1",
+      "task": "When is information material under 677(1)?"
+    },
+    {
+      "name": "corp-disclosure-677-knowledge",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:0f6c298e13a26a54b4b7e168a4d5b972c5271e88d3962e289f924676bbc047bd",
+      "focus": "2",
+      "task": "When does an entity know information is material under 677(2)(a)?"
+    },
+    {
+      "name": "corp-disclosure-677-fault",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:0f6c298e13a26a54b4b7e168a4d5b972c5271e88d3962e289f924676bbc047bd",
+      "focus": "2",
+      "task": "When is an entity reckless or negligent about materiality under 677(2)(b)?"
+    }
+  ]
+}

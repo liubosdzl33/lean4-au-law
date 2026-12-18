@@ -46388,6 +46388,898 @@
       },
       "expect": "disjoint",
       "interpretation": "Section 81 excludes section 78 proceedings and maintenance during marriage."
+    },
+    {
+      "id": "corp-disclosure-availability",
+      "variables": [
+        "listed",
+        "listing",
+        "info",
+        "available",
+        "material"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_disclosure_listed_objective_notify",
+          "inputs": {
+            "listedDisclosingEntity": {
+              "var": "listed"
+            },
+            "listingRuleRequiresNotification": {
+              "var": "listing"
+            },
+            "hasRequiredInformation": {
+              "var": "info"
+            },
+            "generallyAvailable": {
+              "var": "available"
+            },
+            "reasonablePersonMaterial": {
+              "var": "material"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "available"
+      },
+      "expect": "disjoint",
+      "interpretation": "Generally available information fails the section 674(2)(c) condition."
+    },
+    {
+      "id": "corp-disclosure-listing-scope",
+      "variables": [
+        "listed",
+        "listing",
+        "info",
+        "available",
+        "material"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_disclosure_listed_objective_notify",
+          "inputs": {
+            "listedDisclosingEntity": {
+              "var": "listed"
+            },
+            "listingRuleRequiresNotification": {
+              "var": "listing"
+            },
+            "hasRequiredInformation": {
+              "var": "info"
+            },
+            "generallyAvailable": {
+              "var": "available"
+            },
+            "reasonablePersonMaterial": {
+              "var": "material"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "listing"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The listed-entity route requires qualifying listing rules."
+    },
+    {
+      "id": "corp-disclosure-objective-civil",
+      "variables": [
+        "listed",
+        "listing",
+        "info",
+        "available",
+        "material",
+        "know",
+        "reck",
+        "neg"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_disclosure_listed_objective_notify",
+          "inputs": {
+            "listedDisclosingEntity": {
+              "var": "listed"
+            },
+            "listingRuleRequiresNotification": {
+              "var": "listing"
+            },
+            "hasRequiredInformation": {
+              "var": "info"
+            },
+            "generallyAvailable": {
+              "var": "available"
+            },
+            "reasonablePersonMaterial": {
+              "var": "material"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_disclosure_listed_civil_notify",
+          "inputs": {
+            "listedDisclosingEntity": {
+              "var": "listed"
+            },
+            "listingRuleRequiresNotification": {
+              "var": "listing"
+            },
+            "hasRequiredInformation": {
+              "var": "info"
+            },
+            "generallyAvailable": {
+              "var": "available"
+            },
+            "knowsMaterial": {
+              "var": "know"
+            },
+            "recklessMaterial": {
+              "var": "reck"
+            },
+            "negligentMaterial": {
+              "var": "neg"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The objective and civil notification screens can both apply, with distinct materiality findings."
+    },
+    {
+      "id": "corp-disclosure-civil-state",
+      "variables": [
+        "listed",
+        "listing",
+        "info",
+        "available",
+        "know",
+        "reck",
+        "neg"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_disclosure_listed_civil_notify",
+          "inputs": {
+            "listedDisclosingEntity": {
+              "var": "listed"
+            },
+            "listingRuleRequiresNotification": {
+              "var": "listing"
+            },
+            "hasRequiredInformation": {
+              "var": "info"
+            },
+            "generallyAvailable": {
+              "var": "available"
+            },
+            "knowsMaterial": {
+              "var": "know"
+            },
+            "recklessMaterial": {
+              "var": "reck"
+            },
+            "negligentMaterial": {
+              "var": "neg"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "know"
+            }
+          },
+          {
+            "not": {
+              "var": "reck"
+            }
+          },
+          {
+            "not": {
+              "var": "neg"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The civil route requires knowledge, recklessness or negligence as to material effect."
+    },
+    {
+      "id": "corp-disclosure-listing-other",
+      "variables": [
+        "listed",
+        "listing",
+        "noRules"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_disclosure_listed_objective_scope",
+          "inputs": {
+            "listedDisclosingEntity": {
+              "var": "listed"
+            },
+            "listingRuleRequiresNotification": {
+              "var": "listing"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_disclosure_other_objective_scope",
+          "inputs": {
+            "unlistedDisclosingEntity": false,
+            "listedDisclosingEntity": {
+              "var": "listed"
+            },
+            "noQualifyingListingRules": {
+              "var": "noRules"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "For a listed entity, qualifying listing rules and no qualifying listing rules are complementary.",
+      "domain": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "listing"
+              },
+              {
+                "not": {
+                  "var": "noRules"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "listing"
+                }
+              },
+              {
+                "var": "noRules"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "corp-disclosure-other-available",
+      "variables": [
+        "unlisted",
+        "listed",
+        "noRules",
+        "aware",
+        "available",
+        "material",
+        "product",
+        "ordinary",
+        "notLodged",
+        "exclusion"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_disclosure_other_objective_lodge",
+          "inputs": {
+            "scopeApplies": {
+              "rule": {
+                "id": "corp_disclosure_other_objective_scope",
+                "inputs": {
+                  "unlistedDisclosingEntity": {
+                    "var": "unlisted"
+                  },
+                  "listedDisclosingEntity": {
+                    "var": "listed"
+                  },
+                  "noQualifyingListingRules": {
+                    "var": "noRules"
+                  }
+                }
+              }
+            },
+            "aware": {
+              "var": "aware"
+            },
+            "generallyAvailable": {
+              "var": "available"
+            },
+            "reasonablePersonMaterial": {
+              "var": "material"
+            },
+            "documentConditionMet": {
+              "rule": {
+                "id": "corp_disclosure_other_objective_document_condition",
+                "inputs": {
+                  "managedOrPassportProduct": {
+                    "var": "product"
+                  },
+                  "ordinaryDocumentNotRequired": {
+                    "var": "ordinary"
+                  },
+                  "productStatementNotLodgedWithInformation": {
+                    "var": "notLodged"
+                  }
+                }
+              }
+            },
+            "regulationExcludes": {
+              "var": "exclusion"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "available"
+      },
+      "expect": "disjoint",
+      "interpretation": "Generally available information fails the section 675(2)(a) condition."
+    },
+    {
+      "id": "corp-disclosure-regulation",
+      "variables": [
+        "unlisted",
+        "listed",
+        "noRules",
+        "aware",
+        "available",
+        "material",
+        "product",
+        "ordinary",
+        "notLodged",
+        "exclusion"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_disclosure_other_objective_lodge",
+          "inputs": {
+            "scopeApplies": {
+              "rule": {
+                "id": "corp_disclosure_other_objective_scope",
+                "inputs": {
+                  "unlistedDisclosingEntity": {
+                    "var": "unlisted"
+                  },
+                  "listedDisclosingEntity": {
+                    "var": "listed"
+                  },
+                  "noQualifyingListingRules": {
+                    "var": "noRules"
+                  }
+                }
+              }
+            },
+            "aware": {
+              "var": "aware"
+            },
+            "generallyAvailable": {
+              "var": "available"
+            },
+            "reasonablePersonMaterial": {
+              "var": "material"
+            },
+            "documentConditionMet": {
+              "rule": {
+                "id": "corp_disclosure_other_objective_document_condition",
+                "inputs": {
+                  "managedOrPassportProduct": {
+                    "var": "product"
+                  },
+                  "ordinaryDocumentNotRequired": {
+                    "var": "ordinary"
+                  },
+                  "productStatementNotLodgedWithInformation": {
+                    "var": "notLodged"
+                  }
+                }
+              }
+            },
+            "regulationExcludes": {
+              "var": "exclusion"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "exclusion"
+      },
+      "expect": "disjoint",
+      "interpretation": "A regulation excluding disclosure prevents this lodgement requirement."
+    },
+    {
+      "id": "corp-disclosure-document-condition",
+      "variables": [
+        "product",
+        "ordinary",
+        "notLodged"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_disclosure_other_objective_document_condition",
+          "inputs": {
+            "managedOrPassportProduct": {
+              "var": "product"
+            },
+            "ordinaryDocumentNotRequired": {
+              "var": "ordinary"
+            },
+            "productStatementNotLodgedWithInformation": {
+              "var": "notLodged"
+            }
+          }
+        }
+      },
+      "barred": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "product"
+              },
+              {
+                "not": {
+                  "var": "notLodged"
+                }
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "product"
+                }
+              },
+              {
+                "not": {
+                  "var": "ordinary"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The relevant document branch must be satisfied for the product type."
+    },
+    {
+      "id": "corp-disclosure-other-civil-state",
+      "variables": [
+        "unlisted",
+        "listed",
+        "noRules",
+        "aware",
+        "available",
+        "know",
+        "reck",
+        "neg",
+        "product",
+        "ordinary",
+        "notLodged",
+        "exclusion"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_disclosure_other_civil_lodge",
+          "inputs": {
+            "scopeApplies": {
+              "rule": {
+                "id": "corp_disclosure_other_civil_scope",
+                "inputs": {
+                  "unlistedDisclosingEntity": {
+                    "var": "unlisted"
+                  },
+                  "listedDisclosingEntity": {
+                    "var": "listed"
+                  },
+                  "noQualifyingListingRules": {
+                    "var": "noRules"
+                  }
+                }
+              }
+            },
+            "aware": {
+              "var": "aware"
+            },
+            "generallyAvailable": {
+              "var": "available"
+            },
+            "knowsMaterial": {
+              "var": "know"
+            },
+            "recklessMaterial": {
+              "var": "reck"
+            },
+            "negligentMaterial": {
+              "var": "neg"
+            },
+            "documentConditionMet": {
+              "rule": {
+                "id": "corp_disclosure_other_civil_document_condition",
+                "inputs": {
+                  "managedOrPassportProduct": {
+                    "var": "product"
+                  },
+                  "ordinaryDocumentNotRequired": {
+                    "var": "ordinary"
+                  },
+                  "productStatementNotLodgedWithInformation": {
+                    "var": "notLodged"
+                  }
+                }
+              }
+            },
+            "regulationExcludes": {
+              "var": "exclusion"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "know"
+            }
+          },
+          {
+            "not": {
+              "var": "reck"
+            }
+          },
+          {
+            "not": {
+              "var": "neg"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 675A requires a materiality state of mind."
+    },
+    {
+      "id": "corp-disclosure-listed_civil-defence",
+      "variables": [
+        "contravention",
+        "involved",
+        "steps",
+        "belief"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_disclosure_listed_civil_involvement_after_defence",
+          "inputs": {
+            "entityContravention": {
+              "var": "contravention"
+            },
+            "involved": {
+              "var": "involved"
+            },
+            "defenceProved": {
+              "rule": {
+                "id": "corp_disclosure_listed_civil_defence",
+                "inputs": {
+                  "allReasonableSteps": {
+                    "var": "steps"
+                  },
+                  "reasonableBeliefAfterSteps": {
+                    "var": "belief"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_disclosure_listed_civil_defence",
+          "inputs": {
+            "allReasonableSteps": {
+              "var": "steps"
+            },
+            "reasonableBeliefAfterSteps": {
+              "var": "belief"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The proved reasonable-steps and subsequent-belief defence defeats the selected involvement screen."
+    },
+    {
+      "id": "corp-disclosure-listed_civil-raw",
+      "variables": [
+        "contravention",
+        "involved",
+        "steps",
+        "belief"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_disclosure_listed_civil_involvement",
+          "inputs": {
+            "entityContravention": {
+              "var": "contravention"
+            },
+            "involved": {
+              "var": "involved"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_disclosure_listed_civil_defence",
+          "inputs": {
+            "allReasonableSteps": {
+              "var": "steps"
+            },
+            "reasonableBeliefAfterSteps": {
+              "var": "belief"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Raw involvement and proof of a defence can coexist. The combined screen applies the defence."
+    },
+    {
+      "id": "corp-disclosure-other_civil-defence",
+      "variables": [
+        "contravention",
+        "involved",
+        "steps",
+        "belief"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_disclosure_other_civil_involvement_after_defence",
+          "inputs": {
+            "entityContravention": {
+              "var": "contravention"
+            },
+            "involved": {
+              "var": "involved"
+            },
+            "defenceProved": {
+              "rule": {
+                "id": "corp_disclosure_other_civil_defence",
+                "inputs": {
+                  "allReasonableSteps": {
+                    "var": "steps"
+                  },
+                  "reasonableBeliefAfterSteps": {
+                    "var": "belief"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_disclosure_other_civil_defence",
+          "inputs": {
+            "allReasonableSteps": {
+              "var": "steps"
+            },
+            "reasonableBeliefAfterSteps": {
+              "var": "belief"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The proved reasonable-steps and subsequent-belief defence defeats the selected involvement screen."
+    },
+    {
+      "id": "corp-disclosure-other_civil-raw",
+      "variables": [
+        "contravention",
+        "involved",
+        "steps",
+        "belief"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_disclosure_other_civil_involvement",
+          "inputs": {
+            "entityContravention": {
+              "var": "contravention"
+            },
+            "involved": {
+              "var": "involved"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "corp_disclosure_other_civil_defence",
+          "inputs": {
+            "allReasonableSteps": {
+              "var": "steps"
+            },
+            "reasonableBeliefAfterSteps": {
+              "var": "belief"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Raw involvement and proof of a defence can coexist. The combined screen applies the defence."
+    },
+    {
+      "id": "corp-disclosure-availability-routes",
+      "variables": [
+        "observable",
+        "known",
+        "elapsed",
+        "inference"
+      ],
+      "enabled": {
+        "or": [
+          {
+            "rule": {
+              "id": "corp_disclosure_availability_readily_observable",
+              "inputs": {
+                "readilyObservable": {
+                  "var": "observable"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "corp_disclosure_availability_disseminated",
+              "inputs": {
+                "madeKnownToRelevantInvestors": {
+                  "var": "known"
+                },
+                "reasonableDisseminationTime": {
+                  "var": "elapsed"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "corp_disclosure_availability_inference",
+              "inputs": {
+                "inferenceFromObservable": false,
+                "inferenceFromMadeKnown": {
+                  "var": "inference"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "not": {
+          "or": [
+            {
+              "rule": {
+                "id": "corp_disclosure_availability_readily_observable",
+                "inputs": {
+                  "readilyObservable": {
+                    "var": "observable"
+                  }
+                }
+              }
+            },
+            {
+              "rule": {
+                "id": "corp_disclosure_availability_disseminated",
+                "inputs": {
+                  "madeKnownToRelevantInvestors": {
+                    "var": "known"
+                  },
+                  "reasonableDisseminationTime": {
+                    "var": "elapsed"
+                  }
+                }
+              }
+            },
+            {
+              "rule": {
+                "id": "corp_disclosure_availability_inference",
+                "inputs": {
+                  "inferenceFromObservable": false,
+                  "inferenceFromMadeKnown": {
+                    "var": "inference"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The selected availability routes cannot both hold and fail under the same supplied findings."
+    },
+    {
+      "id": "corp-disclosure-inference-time",
+      "variables": [
+        "inference",
+        "elapsed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_disclosure_availability_inference",
+          "inputs": {
+            "inferenceFromObservable": false,
+            "inferenceFromMadeKnown": {
+              "var": "inference"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "elapsed"
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "An inference from information made known under paragraph 676(2)(b)(i) does not require the separate elapsed-time finding."
+    },
+    {
+      "id": "corp-disclosure-material-states",
+      "variables": [
+        "know",
+        "reck",
+        "neg"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "corp_disclosure_materiality_knowledge",
+          "inputs": {
+            "knowsWouldOrLikelyInfluenceInvestors": {
+              "var": "know"
+            }
+          }
+        }
+      },
+      "barred": {
+        "or": [
+          {
+            "rule": {
+              "id": "corp_disclosure_materiality_recklessness",
+              "inputs": {
+                "recklessAboutInfluence": {
+                  "var": "reck"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "corp_disclosure_materiality_negligence",
+              "inputs": {
+                "negligentAboutInfluence": {
+                  "var": "neg"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "expect": "overlap",
+      "interpretation": "The supplied mental-state findings are not assumed mutually exclusive."
     }
   ]
 }

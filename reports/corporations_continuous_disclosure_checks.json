@@ -1,0 +1,186 @@
+{
+  "specs_sha256": {
+    "674": "cfc24b90203b821935a3ff00b65862dfcac83a4325dc0351492e83fa7673dd53",
+    "674A": "93b496a8f217a8110715624da7524e38d59c74ae2b9e4790b7d38727a3b5bd9e",
+    "675": "e2fd8e9f83d3d49ad1b2a70398cfd4baa9801b2b537ed264fb879c6de86788ae",
+    "675A": "6b1ef3c124113a4328d68b397d0317c93615175a4775e9d40abafdbb08d132b9",
+    "676": "11312d3ed228426968ec900f1ffde26e7d4c67b43317b011adbb686b6cc95740",
+    "677": "2fc8d721400989268338a0fd0e389ad0eff31392dd35282ccb10648b8929ab8a"
+  },
+  "cases": {
+    "corp_disclosure_availability_disseminated": {
+      "python_exhaustive": 4,
+      "lean_cases": 4
+    },
+    "corp_disclosure_availability_inference": {
+      "python_exhaustive": 4,
+      "lean_cases": 4
+    },
+    "corp_disclosure_availability_readily_observable": {
+      "python_exhaustive": 2,
+      "lean_cases": 2
+    },
+    "corp_disclosure_listed_civil_defence": {
+      "python_exhaustive": 4,
+      "lean_cases": 4
+    },
+    "corp_disclosure_listed_civil_involvement": {
+      "python_exhaustive": 4,
+      "lean_cases": 4
+    },
+    "corp_disclosure_listed_civil_involvement_after_defence": {
+      "python_exhaustive": 8,
+      "lean_cases": 8
+    },
+    "corp_disclosure_listed_civil_notify": {
+      "python_exhaustive": 128,
+      "lean_cases": 128
+    },
+    "corp_disclosure_listed_civil_passport_operator": {
+      "python_exhaustive": 2,
+      "lean_cases": 2
+    },
+    "corp_disclosure_listed_civil_responsible_entity": {
+      "python_exhaustive": 2,
+      "lean_cases": 2
+    },
+    "corp_disclosure_listed_civil_scope": {
+      "python_exhaustive": 4,
+      "lean_cases": 4
+    },
+    "corp_disclosure_listed_objective_market_availability": {
+      "python_exhaustive": 8,
+      "lean_cases": 8
+    },
+    "corp_disclosure_listed_objective_notify": {
+      "python_exhaustive": 32,
+      "lean_cases": 32
+    },
+    "corp_disclosure_listed_objective_passport_operator": {
+      "python_exhaustive": 2,
+      "lean_cases": 2
+    },
+    "corp_disclosure_listed_objective_responsible_entity": {
+      "python_exhaustive": 2,
+      "lean_cases": 2
+    },
+    "corp_disclosure_listed_objective_scope": {
+      "python_exhaustive": 4,
+      "lean_cases": 4
+    },
+    "corp_disclosure_materiality_knowledge": {
+      "python_exhaustive": 2,
+      "lean_cases": 2
+    },
+    "corp_disclosure_materiality_negligence": {
+      "python_exhaustive": 2,
+      "lean_cases": 2
+    },
+    "corp_disclosure_materiality_objective": {
+      "python_exhaustive": 2,
+      "lean_cases": 2
+    },
+    "corp_disclosure_materiality_recklessness": {
+      "python_exhaustive": 2,
+      "lean_cases": 2
+    },
+    "corp_disclosure_other_civil_defence": {
+      "python_exhaustive": 4,
+      "lean_cases": 4
+    },
+    "corp_disclosure_other_civil_document_condition": {
+      "python_exhaustive": 8,
+      "lean_cases": 8
+    },
+    "corp_disclosure_other_civil_involvement": {
+      "python_exhaustive": 4,
+      "lean_cases": 4
+    },
+    "corp_disclosure_other_civil_involvement_after_defence": {
+      "python_exhaustive": 8,
+      "lean_cases": 8
+    },
+    "corp_disclosure_other_civil_lodge": {
+      "python_exhaustive": 256,
+      "lean_cases": 256
+    },
+    "corp_disclosure_other_civil_passport_operator": {
+      "python_exhaustive": 4,
+      "lean_cases": 4
+    },
+    "corp_disclosure_other_civil_responsible_entity": {
+      "python_exhaustive": 4,
+      "lean_cases": 4
+    },
+    "corp_disclosure_other_civil_scope": {
+      "python_exhaustive": 8,
+      "lean_cases": 8
+    },
+    "corp_disclosure_other_objective_document_condition": {
+      "python_exhaustive": 8,
+      "lean_cases": 8
+    },
+    "corp_disclosure_other_objective_lodge": {
+      "python_exhaustive": 64,
+      "lean_cases": 64
+    },
+    "corp_disclosure_other_objective_passport_operator": {
+      "python_exhaustive": 4,
+      "lean_cases": 4
+    },
+    "corp_disclosure_other_objective_responsible_entity": {
+      "python_exhaustive": 4,
+      "lean_cases": 4
+    },
+    "corp_disclosure_other_objective_scope": {
+      "python_exhaustive": 8,
+      "lean_cases": 8
+    }
+  },
+  "composed": {
+    "other_objective": {
+      "python_exhaustive": 1024,
+      "lean_cases": 129
+    },
+    "other_civil": {
+      "python_exhaustive": 4096,
+      "lean_cases": 139
+    }
+  },
+  "drafts": {
+    "checked": {
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-674-scope.json": "51deb90a6faa1791f88f450ea02d0b1ab38988fe3ae5e87a637356911aa9c2fe",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-674-notice.json": "a26f9cec04e00d2db0b2a701bff037ec37856a614406197bb9fe177ad5e79b08",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-674-scheme.json": "a345873403d71a3b1a7f46b367f18c03046606f5f8fe88bc8973355d10265d9e",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-674-passport.json": "04b37197286071a457457988cb83d485a8b3f1779653914d5f07d3b68342f577",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-674-availability.json": "696d624b1f32f859ccb552f3e82a417855b2d3659bb9ef404f2ecd2649f436f5",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-674a-scope.json": "15136fc563c7aa36668748bc313bd7b1146135abaf16f53a7fe7f55c85b7bad4",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-674a-notice.json": "de2a58e92a5567057c5d6e8827d3b155332646c51b8c0e478e3290f82a8b800e",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-674a-involvement.json": "3cf8c90bd1c5e114b2ff127356d0e5bd12e10614e9973fde6d0d017a38380158",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-674a-defence.json": "a3189f338212bab2f11378e721cb1c2badebde398cb7ae3e20a9abfadd9fc889",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-674a-scheme.json": "165d9503ac6c0c34ad569f68f3f05bc90b87eaa881679d58d0f141ffaae24b0d",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-675-scope.json": "ae274f1d69d275d05e0972c1eec4db12e74554dc9616d82fda77481a32a27398",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-675-scheme.json": "22e867d10471744246245d3fda50ed7f27be04982592f86e93467ff634736cdd",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-675-passport.json": "2787e8529e1b6a922c1725dc7843f42a87f16e9c62a41623543fd06babc3dabb",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-675a-scope.json": "8d6f0d038c88f36e436293c0564e009fb92b515f5d46984595432126f1909228",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-675a-lodgement.json": "a7120f9ec0be0974299f075bd81996e51059163cd6155c5706253457929b989b",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-675a-involvement.json": "fc1fb1c9368da639b1dd0c96454cb90ff92cfd291fa2fc33a6151ec761573490",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-675a-defence.json": "e6d1effe9ad898cb90994ae059f911a3ac4c0eb65f60b5491d39aa06ddafa3a4",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-675a-attribution.json": "f3b458374763cf70021574e7d8470caa3e7baa2c608317a9614388c3d4ec118d",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-676-observable.json": "ed9ebee2d83d648cc8d1aabdbcfd89d62b51fdddd5476f75f856abd167ae9812",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-676-dissemination.json": "183cc48ee27f9033dc4a00b5bf194636c057340af92b75ad1eb5c8c2103220fa",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-676-inference.json": "dbe927b0967387c780ac9159bc2f0428febcb23eafa5476582aa1ad80f828a6f",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-677-objective.json": "af1415b752f163461611bd5691df2ca5ae930ef54c1f5aa9a452f69090570855",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-677-knowledge.json": "a5df1b3c3d24748507ea442e48ca24e6559dd8bc777ac8eaff3164ddfe11fcca",
+      "reports/candidates/corporations_continuous_disclosure/corp-disclosure-677-fault.json": "d708e6e46a52cb737493a3d5b83d8bf19d2ca3fc18ea73d80a15b392ec4372f5",
+      "reports/candidates/corporations_continuous_disclosure_retry/corp-disclosure-675-lodgement.json": "fdba7df1602a46366636bb6aad43160354159c869719d190fdfd63861bb2c3c8"
+    },
+    "failed_jobs": 1
+  },
+  "comparisons_sha256": "9200e5c9a7f46d889f6b3ef061241fcb7156c72ad831a291032f4152542b40de",
+  "usage_sha256": "1f94077143a35d8ebbfb993bcd0735ba8e50a87c6f2c1940758e6a63057617d4",
+  "generated_sha256": "ff57ddfd60003715ef7c9693613d297d4221d709ea1b389522719739dcb02c56",
+  "composition_sha256": "5143d805c813a8a143f04201420573a491e38e47d3183d36e1a17b01e658e6b4",
+  "version_comparison_sha256": "1cc9fcf5544c329e01dd0b06865ce5ec12b609e405786673ca716b427ae7e47a",
+  "limits": "Python exhausts each supplied Boolean formula. Lean checks all cases up to eight inputs and deterministic samples for wider rules. Legal findings and scope remain external."
+}

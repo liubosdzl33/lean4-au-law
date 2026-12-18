@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "corp-disclosure-675-lodgement",
+      "source_key": "corporations-act-2001",
+      "provision_key": "v3:5c397f5ebd030363e2c5280c4745e9484c941143ce6da433c57f7b53dd294870",
+      "focus": "2",
+      "task": "Under paragraph 675(2)(a), what conditions establish that the disclosing entity becomes aware of information not generally available?"
+    }
+  ]
+}

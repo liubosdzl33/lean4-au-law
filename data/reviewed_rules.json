@@ -202187,6 +202187,946 @@
       "excerpt_sha256": "5c160de221e2968a17e27e177ecd7c49fc8e10e53601d3aafc8f4243d5f09d5d",
       "reviewed_on": "2026-12-18",
       "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision E — Court powers / section 90ST Duty of court to end financial relations"
+    },
+    {
+      "id": "corp_disclosure_listed_objective_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) applies to a listed disclosing entity where the relevant listing rules require notification of specified events or matters for market participants.",
+      "boolean_inputs": [
+        "listedDisclosingEntity",
+        "listingRuleRequiresNotification"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedDisclosingEntity"
+          },
+          {
+            "var": "listingRuleRequiresNotification"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "674",
+      "provision_key": "v3:a2d97d5d3c412d502d657226a722801e6b536b66ed11dd1d540a7d50c3b798e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "6e56cd126e1ce036e328616eb8f3c40d91db1b6148553a47b94b4c54a6876653",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 674 Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—reasonable person’s expectations / subsection (1)"
+    },
+    {
+      "id": "corp_disclosure_listed_objective_notify",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The entity must notify the market operator in accordance with the listing rules when the scope, required information, availability and materiality conditions hold. Paragraph (2)(d) uses the reasonable-person expectation.",
+      "boolean_inputs": [
+        "listedDisclosingEntity",
+        "listingRuleRequiresNotification",
+        "hasRequiredInformation",
+        "generallyAvailable",
+        "reasonablePersonMaterial"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "listedDisclosingEntity"
+              },
+              {
+                "var": "listingRuleRequiresNotification"
+              },
+              {
+                "var": "hasRequiredInformation"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "generallyAvailable"
+            }
+          },
+          {
+            "var": "reasonablePersonMaterial"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "674",
+      "provision_key": "v3:a2d97d5d3c412d502d657226a722801e6b536b66ed11dd1d540a7d50c3b798e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "6e56cd126e1ce036e328616eb8f3c40d91db1b6148553a47b94b4c54a6876653",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 674 Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—reasonable person’s expectations / subsection (2)"
+    },
+    {
+      "id": "corp_disclosure_listed_objective_responsible_entity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For an undertaking to which registered scheme interests relate, the responsible entity bears the subsection (2) notification obligation.",
+      "boolean_inputs": [
+        "registeredSchemeUndertaking"
+      ],
+      "formula": {
+        "var": "registeredSchemeUndertaking"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "674",
+      "provision_key": "v3:a2d97d5d3c412d502d657226a722801e6b536b66ed11dd1d540a7d50c3b798e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "6e56cd126e1ce036e328616eb8f3c40d91db1b6148553a47b94b4c54a6876653",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 674 Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—reasonable person’s expectations / subsection (3)"
+    },
+    {
+      "id": "corp_disclosure_listed_objective_passport_operator",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a notified foreign passport fund undertaking, the fund operator bears the subsection (2) notification obligation.",
+      "boolean_inputs": [
+        "passportFundUndertaking"
+      ],
+      "formula": {
+        "var": "passportFundUndertaking"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "674",
+      "provision_key": "v3:a2d97d5d3c412d502d657226a722801e6b536b66ed11dd1d540a7d50c3b798e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "6e56cd126e1ce036e328616eb8f3c40d91db1b6148553a47b94b4c54a6876653",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 674 Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—reasonable person’s expectations / subsection (3A)"
+    },
+    {
+      "id": "corp_disclosure_listed_objective_market_availability",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) requires the market operator to make qualifying listing provisions available on reasonable terms to the entity or relevant responsible entity or operator. This screen identifies failure to make them available.",
+      "boolean_inputs": [
+        "listedDisclosingEntity",
+        "listingRuleRequiresNotification",
+        "availableOnReasonableTerms"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "listedDisclosingEntity"
+              },
+              {
+                "var": "listingRuleRequiresNotification"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "availableOnReasonableTerms"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "674",
+      "provision_key": "v3:a2d97d5d3c412d502d657226a722801e6b536b66ed11dd1d540a7d50c3b798e5",
+      "extractor_version": 5,
+      "excerpt_sha256": "6e56cd126e1ce036e328616eb8f3c40d91db1b6148553a47b94b4c54a6876653",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 674 Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—reasonable person’s expectations / subsection (5)"
+    },
+    {
+      "id": "corp_disclosure_listed_civil_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) applies to a listed disclosing entity where the relevant listing rules require notification of specified events or matters for market participants.",
+      "boolean_inputs": [
+        "listedDisclosingEntity",
+        "listingRuleRequiresNotification"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedDisclosingEntity"
+          },
+          {
+            "var": "listingRuleRequiresNotification"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "674A",
+      "provision_key": "v3:8d87886b1427b42ae24133ecdad574ff4fd9a79e4560b804fa8f80f5aa37c652",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4823aa030ed504f13f752dc80613b3bef7c5455ca3175aa2ce66bd86fb79da0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 674A Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—knowledge, recklessness or negligence / subsection (1)"
+    },
+    {
+      "id": "corp_disclosure_listed_civil_notify",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The entity must notify the market operator in accordance with the listing rules when the scope, required information, availability and materiality conditions hold. Paragraph (2)(d) uses knowledge, recklessness or negligence as to material effect.",
+      "boolean_inputs": [
+        "listedDisclosingEntity",
+        "listingRuleRequiresNotification",
+        "hasRequiredInformation",
+        "generallyAvailable",
+        "knowsMaterial",
+        "recklessMaterial",
+        "negligentMaterial"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "listedDisclosingEntity"
+              },
+              {
+                "var": "listingRuleRequiresNotification"
+              },
+              {
+                "var": "hasRequiredInformation"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "generallyAvailable"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "knowsMaterial"
+              },
+              {
+                "var": "recklessMaterial"
+              },
+              {
+                "var": "negligentMaterial"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "674A",
+      "provision_key": "v3:8d87886b1427b42ae24133ecdad574ff4fd9a79e4560b804fa8f80f5aa37c652",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4823aa030ed504f13f752dc80613b3bef7c5455ca3175aa2ce66bd86fb79da0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 674A Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—knowledge, recklessness or negligence / subsection (2)"
+    },
+    {
+      "id": "corp_disclosure_listed_civil_involvement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) concerns involvement in a listed disclosing entity’s contravention. The subsection (4) defence is assessed separately.",
+      "boolean_inputs": [
+        "entityContravention",
+        "involved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entityContravention"
+          },
+          {
+            "var": "involved"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "674A",
+      "provision_key": "v3:8d87886b1427b42ae24133ecdad574ff4fd9a79e4560b804fa8f80f5aa37c652",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4823aa030ed504f13f752dc80613b3bef7c5455ca3175aa2ce66bd86fb79da0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 674A Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—knowledge, recklessness or negligence / subsection (3)"
+    },
+    {
+      "id": "corp_disclosure_listed_civil_defence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person must prove all reasonable steps in the circumstances and a subsequent reasonable belief in compliance. This defence applies to subsection (3).",
+      "boolean_inputs": [
+        "allReasonableSteps",
+        "reasonableBeliefAfterSteps"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allReasonableSteps"
+          },
+          {
+            "var": "reasonableBeliefAfterSteps"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "674A",
+      "provision_key": "v3:8d87886b1427b42ae24133ecdad574ff4fd9a79e4560b804fa8f80f5aa37c652",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4823aa030ed504f13f752dc80613b3bef7c5455ca3175aa2ce66bd86fb79da0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 674A Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—knowledge, recklessness or negligence / subsection (4)"
+    },
+    {
+      "id": "corp_disclosure_listed_civil_involvement_after_defence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Combine subsections (3) and (4). The defence flag denotes proof of both statutory elements.",
+      "boolean_inputs": [
+        "entityContravention",
+        "involved",
+        "defenceProved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "entityContravention"
+              },
+              {
+                "var": "involved"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "defenceProved"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "674A",
+      "provision_key": "v3:8d87886b1427b42ae24133ecdad574ff4fd9a79e4560b804fa8f80f5aa37c652",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4823aa030ed504f13f752dc80613b3bef7c5455ca3175aa2ce66bd86fb79da0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 674A Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—knowledge, recklessness or negligence / subsection (3)"
+    },
+    {
+      "id": "corp_disclosure_listed_civil_responsible_entity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) applies subsection 674(3): for a registered scheme undertaking the responsible entity bears the notification obligation.",
+      "boolean_inputs": [
+        "registeredSchemeUndertaking"
+      ],
+      "formula": {
+        "var": "registeredSchemeUndertaking"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "674A",
+      "provision_key": "v3:8d87886b1427b42ae24133ecdad574ff4fd9a79e4560b804fa8f80f5aa37c652",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4823aa030ed504f13f752dc80613b3bef7c5455ca3175aa2ce66bd86fb79da0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 674A Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—knowledge, recklessness or negligence / subsection (5)"
+    },
+    {
+      "id": "corp_disclosure_listed_civil_passport_operator",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) applies subsection 674(3A): for a notified foreign passport fund undertaking the operator bears the notification obligation.",
+      "boolean_inputs": [
+        "passportFundUndertaking"
+      ],
+      "formula": {
+        "var": "passportFundUndertaking"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "674A",
+      "provision_key": "v3:8d87886b1427b42ae24133ecdad574ff4fd9a79e4560b804fa8f80f5aa37c652",
+      "extractor_version": 5,
+      "excerpt_sha256": "d4823aa030ed504f13f752dc80613b3bef7c5455ca3175aa2ce66bd86fb79da0",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 674A Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—knowledge, recklessness or negligence / subsection (5)"
+    },
+    {
+      "id": "corp_disclosure_other_objective_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section applies to an unlisted disclosing entity or a listed disclosing entity with no qualifying listing rules across its listing markets.",
+      "boolean_inputs": [
+        "unlistedDisclosingEntity",
+        "listedDisclosingEntity",
+        "noQualifyingListingRules"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unlistedDisclosingEntity"
+          },
+          {
+            "and": [
+              {
+                "var": "listedDisclosingEntity"
+              },
+              {
+                "var": "noQualifyingListingRules"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "675",
+      "provision_key": "v3:5c397f5ebd030363e2c5280c4745e9484c941143ce6da433c57f7b53dd294870",
+      "extractor_version": 5,
+      "excerpt_sha256": "28c1c0468dce080679dba6bfd4a8ce103813d444f535e700111798fc5539117a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 675 Continuous disclosure—other disclosing entities—reasonable person’s expectations / subsection (1)"
+    },
+    {
+      "id": "corp_disclosure_other_objective_document_condition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(c) distinguishes ordinary securities from managed investment or foreign passport fund products. The latter flag means the information has not been included in a qualifying statement a copy of which was lodged with ASIC.",
+      "boolean_inputs": [
+        "managedOrPassportProduct",
+        "ordinaryDocumentNotRequired",
+        "productStatementNotLodgedWithInformation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "managedOrPassportProduct"
+                }
+              },
+              {
+                "var": "ordinaryDocumentNotRequired"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "managedOrPassportProduct"
+              },
+              {
+                "var": "productStatementNotLodgedWithInformation"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "675",
+      "provision_key": "v3:5c397f5ebd030363e2c5280c4745e9484c941143ce6da433c57f7b53dd294870",
+      "extractor_version": 5,
+      "excerpt_sha256": "28c1c0468dce080679dba6bfd4a8ce103813d444f535e700111798fc5539117a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 675 Continuous disclosure—other disclosing entities—reasonable person’s expectations / subsection (2)"
+    },
+    {
+      "id": "corp_disclosure_other_objective_lodge",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) requires lodgement with ASIC as soon as practicable when scope, awareness, materiality and the document and regulation conditions hold. Scope and the paragraph (c) document condition are supplied by their separate screens. Materiality uses a reasonable-person expectation.",
+      "boolean_inputs": [
+        "scopeApplies",
+        "aware",
+        "generallyAvailable",
+        "reasonablePersonMaterial",
+        "documentConditionMet",
+        "regulationExcludes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scopeApplies"
+          },
+          {
+            "var": "aware"
+          },
+          {
+            "not": {
+              "var": "generallyAvailable"
+            }
+          },
+          {
+            "var": "reasonablePersonMaterial"
+          },
+          {
+            "var": "documentConditionMet"
+          },
+          {
+            "not": {
+              "var": "regulationExcludes"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "675",
+      "provision_key": "v3:5c397f5ebd030363e2c5280c4745e9484c941143ce6da433c57f7b53dd294870",
+      "extractor_version": 5,
+      "excerpt_sha256": "28c1c0468dce080679dba6bfd4a8ce103813d444f535e700111798fc5539117a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 675 Continuous disclosure—other disclosing entities—reasonable person’s expectations / subsection (2)"
+    },
+    {
+      "id": "corp_disclosure_other_objective_responsible_entity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a registered scheme undertaking, awareness is that of the responsible entity and the lodgement obligation belongs to it. The screen identifies awareness in that setting.",
+      "boolean_inputs": [
+        "registeredSchemeUndertaking",
+        "responsibleEntityAware"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "registeredSchemeUndertaking"
+          },
+          {
+            "var": "responsibleEntityAware"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "675",
+      "provision_key": "v3:5c397f5ebd030363e2c5280c4745e9484c941143ce6da433c57f7b53dd294870",
+      "extractor_version": 5,
+      "excerpt_sha256": "28c1c0468dce080679dba6bfd4a8ce103813d444f535e700111798fc5539117a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 675 Continuous disclosure—other disclosing entities—reasonable person’s expectations / subsection (3)"
+    },
+    {
+      "id": "corp_disclosure_other_objective_passport_operator",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a notified foreign passport fund undertaking, awareness is that of the operator and the lodgement obligation belongs to it.",
+      "boolean_inputs": [
+        "passportFundUndertaking",
+        "operatorAware"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "passportFundUndertaking"
+          },
+          {
+            "var": "operatorAware"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "675",
+      "provision_key": "v3:5c397f5ebd030363e2c5280c4745e9484c941143ce6da433c57f7b53dd294870",
+      "extractor_version": 5,
+      "excerpt_sha256": "28c1c0468dce080679dba6bfd4a8ce103813d444f535e700111798fc5539117a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 675 Continuous disclosure—other disclosing entities—reasonable person’s expectations / subsection (4)"
+    },
+    {
+      "id": "corp_disclosure_other_civil_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section applies to an unlisted disclosing entity or a listed disclosing entity with no qualifying listing rules across its listing markets.",
+      "boolean_inputs": [
+        "unlistedDisclosingEntity",
+        "listedDisclosingEntity",
+        "noQualifyingListingRules"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "unlistedDisclosingEntity"
+          },
+          {
+            "and": [
+              {
+                "var": "listedDisclosingEntity"
+              },
+              {
+                "var": "noQualifyingListingRules"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "675A",
+      "provision_key": "v3:f86a69f16310459acf10e7b71a6d1550ba83236ef6c795209f146fd142304a92",
+      "extractor_version": 5,
+      "excerpt_sha256": "34b4fc392c7f9394e7d56a4228c18b75824a63edfcfbad08622ba8113eccaf95",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 675A Continuous disclosure—other disclosing entities—knowledge, recklessness or negligence / subsection (1)"
+    },
+    {
+      "id": "corp_disclosure_other_civil_document_condition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(c) distinguishes ordinary securities from managed investment or foreign passport fund products. The latter flag means the information has not been included in a qualifying statement a copy of which was lodged with ASIC.",
+      "boolean_inputs": [
+        "managedOrPassportProduct",
+        "ordinaryDocumentNotRequired",
+        "productStatementNotLodgedWithInformation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "managedOrPassportProduct"
+                }
+              },
+              {
+                "var": "ordinaryDocumentNotRequired"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "managedOrPassportProduct"
+              },
+              {
+                "var": "productStatementNotLodgedWithInformation"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "675A",
+      "provision_key": "v3:f86a69f16310459acf10e7b71a6d1550ba83236ef6c795209f146fd142304a92",
+      "extractor_version": 5,
+      "excerpt_sha256": "34b4fc392c7f9394e7d56a4228c18b75824a63edfcfbad08622ba8113eccaf95",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 675A Continuous disclosure—other disclosing entities—knowledge, recklessness or negligence / subsection (2)"
+    },
+    {
+      "id": "corp_disclosure_other_civil_lodge",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) requires lodgement with ASIC as soon as practicable when scope, awareness, materiality and the document and regulation conditions hold. Scope and the paragraph (c) document condition are supplied by their separate screens. Materiality uses the entity’s knowledge, recklessness or negligence.",
+      "boolean_inputs": [
+        "scopeApplies",
+        "aware",
+        "generallyAvailable",
+        "knowsMaterial",
+        "recklessMaterial",
+        "negligentMaterial",
+        "documentConditionMet",
+        "regulationExcludes"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scopeApplies"
+          },
+          {
+            "var": "aware"
+          },
+          {
+            "not": {
+              "var": "generallyAvailable"
+            }
+          },
+          {
+            "or": [
+              {
+                "var": "knowsMaterial"
+              },
+              {
+                "var": "recklessMaterial"
+              },
+              {
+                "var": "negligentMaterial"
+              }
+            ]
+          },
+          {
+            "var": "documentConditionMet"
+          },
+          {
+            "not": {
+              "var": "regulationExcludes"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "675A",
+      "provision_key": "v3:f86a69f16310459acf10e7b71a6d1550ba83236ef6c795209f146fd142304a92",
+      "extractor_version": 5,
+      "excerpt_sha256": "34b4fc392c7f9394e7d56a4228c18b75824a63edfcfbad08622ba8113eccaf95",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 675A Continuous disclosure—other disclosing entities—knowledge, recklessness or negligence / subsection (2)"
+    },
+    {
+      "id": "corp_disclosure_other_civil_responsible_entity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a registered scheme undertaking, awareness is that of the responsible entity and the lodgement obligation belongs to it. The screen identifies awareness in that setting.",
+      "boolean_inputs": [
+        "registeredSchemeUndertaking",
+        "responsibleEntityAware"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "registeredSchemeUndertaking"
+          },
+          {
+            "var": "responsibleEntityAware"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "675A",
+      "provision_key": "v3:f86a69f16310459acf10e7b71a6d1550ba83236ef6c795209f146fd142304a92",
+      "extractor_version": 5,
+      "excerpt_sha256": "34b4fc392c7f9394e7d56a4228c18b75824a63edfcfbad08622ba8113eccaf95",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 675A Continuous disclosure—other disclosing entities—knowledge, recklessness or negligence / subsection (5)"
+    },
+    {
+      "id": "corp_disclosure_other_civil_passport_operator",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a notified foreign passport fund undertaking, awareness is that of the operator and the lodgement obligation belongs to it.",
+      "boolean_inputs": [
+        "passportFundUndertaking",
+        "operatorAware"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "passportFundUndertaking"
+          },
+          {
+            "var": "operatorAware"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "675A",
+      "provision_key": "v3:f86a69f16310459acf10e7b71a6d1550ba83236ef6c795209f146fd142304a92",
+      "extractor_version": 5,
+      "excerpt_sha256": "34b4fc392c7f9394e7d56a4228c18b75824a63edfcfbad08622ba8113eccaf95",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 675A Continuous disclosure—other disclosing entities—knowledge, recklessness or negligence / subsection (5)"
+    },
+    {
+      "id": "corp_disclosure_other_civil_involvement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) concerns involvement in the disclosing entity’s contravention. The subsection (4) defence is assessed separately.",
+      "boolean_inputs": [
+        "entityContravention",
+        "involved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "entityContravention"
+          },
+          {
+            "var": "involved"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "675A",
+      "provision_key": "v3:f86a69f16310459acf10e7b71a6d1550ba83236ef6c795209f146fd142304a92",
+      "extractor_version": 5,
+      "excerpt_sha256": "34b4fc392c7f9394e7d56a4228c18b75824a63edfcfbad08622ba8113eccaf95",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 675A Continuous disclosure—other disclosing entities—knowledge, recklessness or negligence / subsection (3)"
+    },
+    {
+      "id": "corp_disclosure_other_civil_defence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The person must prove all reasonable steps in the circumstances and a subsequent reasonable belief in compliance. This defence applies to subsection (3).",
+      "boolean_inputs": [
+        "allReasonableSteps",
+        "reasonableBeliefAfterSteps"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "allReasonableSteps"
+          },
+          {
+            "var": "reasonableBeliefAfterSteps"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "675A",
+      "provision_key": "v3:f86a69f16310459acf10e7b71a6d1550ba83236ef6c795209f146fd142304a92",
+      "extractor_version": 5,
+      "excerpt_sha256": "34b4fc392c7f9394e7d56a4228c18b75824a63edfcfbad08622ba8113eccaf95",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 675A Continuous disclosure—other disclosing entities—knowledge, recklessness or negligence / subsection (4)"
+    },
+    {
+      "id": "corp_disclosure_other_civil_involvement_after_defence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Combine subsections (3) and (4). The defence flag denotes proof of both statutory elements.",
+      "boolean_inputs": [
+        "entityContravention",
+        "involved",
+        "defenceProved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "entityContravention"
+              },
+              {
+                "var": "involved"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "defenceProved"
+            }
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "675A",
+      "provision_key": "v3:f86a69f16310459acf10e7b71a6d1550ba83236ef6c795209f146fd142304a92",
+      "extractor_version": 5,
+      "excerpt_sha256": "34b4fc392c7f9394e7d56a4228c18b75824a63edfcfbad08622ba8113eccaf95",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 675A Continuous disclosure—other disclosing entities—knowledge, recklessness or negligence / subsection (3)"
+    },
+    {
+      "id": "corp_disclosure_availability_readily_observable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(a) identifies readily observable matter as generally available.",
+      "boolean_inputs": [
+        "readilyObservable"
+      ],
+      "formula": {
+        "var": "readilyObservable"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "676",
+      "provision_key": "v3:91732f56548f00620b18daa38314f3ac2d90c4011ca4913f6583e06fd1f3c338",
+      "extractor_version": 5,
+      "excerpt_sha256": "7fa0ca4842eccdb6a775f8e1fe8d52f6227678be786c725268de1c768a470a05",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 676 Meaning of generally available / subsection (2)"
+    },
+    {
+      "id": "corp_disclosure_availability_disseminated",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(b) identifies information made known in the specified manner after a reasonable dissemination period. This is a sufficient route.",
+      "boolean_inputs": [
+        "madeKnownToRelevantInvestors",
+        "reasonableDisseminationTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "madeKnownToRelevantInvestors"
+          },
+          {
+            "var": "reasonableDisseminationTime"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "676",
+      "provision_key": "v3:91732f56548f00620b18daa38314f3ac2d90c4011ca4913f6583e06fd1f3c338",
+      "extractor_version": 5,
+      "excerpt_sha256": "7fa0ca4842eccdb6a775f8e1fe8d52f6227678be786c725268de1c768a470a05",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 676 Meaning of generally available / subsection (2)"
+    },
+    {
+      "id": "corp_disclosure_availability_inference",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3) includes deductions, conclusions and inferences from readily observable matter or information made known under (2)(b)(i). It does not require the separate elapsed-time finding.",
+      "boolean_inputs": [
+        "inferenceFromObservable",
+        "inferenceFromMadeKnown"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "inferenceFromObservable"
+          },
+          {
+            "var": "inferenceFromMadeKnown"
+          }
+        ]
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "676",
+      "provision_key": "v3:91732f56548f00620b18daa38314f3ac2d90c4011ca4913f6583e06fd1f3c338",
+      "extractor_version": 5,
+      "excerpt_sha256": "7fa0ca4842eccdb6a775f8e1fe8d52f6227678be786c725268de1c768a470a05",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 676 Meaning of generally available / subsection (3)"
+    },
+    {
+      "id": "corp_disclosure_materiality_objective",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For sections 674 and 675, influence or likely influence on common investors’ acquisition or disposal decisions supplies the reasonable-person materiality test.",
+      "boolean_inputs": [
+        "wouldOrLikelyInfluenceInvestors"
+      ],
+      "formula": {
+        "var": "wouldOrLikelyInfluenceInvestors"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "677",
+      "provision_key": "v3:0f6c298e13a26a54b4b7e168a4d5b972c5271e88d3962e289f924676bbc047bd",
+      "extractor_version": 5,
+      "excerpt_sha256": "24ab7a3578c5e2cc2ce746554403d5bc80f0dfa506f1940ed2b95799c15bdccc",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 677 Material effect on price or value / subsection (1)"
+    },
+    {
+      "id": "corp_disclosure_materiality_knowledge",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(a) maps knowledge of the influence or likely influence to knowledge of material effect for sections 674A and 675A.",
+      "boolean_inputs": [
+        "knowsWouldOrLikelyInfluenceInvestors"
+      ],
+      "formula": {
+        "var": "knowsWouldOrLikelyInfluenceInvestors"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "677",
+      "provision_key": "v3:0f6c298e13a26a54b4b7e168a4d5b972c5271e88d3962e289f924676bbc047bd",
+      "extractor_version": 5,
+      "excerpt_sha256": "24ab7a3578c5e2cc2ce746554403d5bc80f0dfa506f1940ed2b95799c15bdccc",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 677 Material effect on price or value / subsection (2)"
+    },
+    {
+      "id": "corp_disclosure_materiality_recklessness",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(b) maps recklessness about influence or likely influence to recklessness about material effect.",
+      "boolean_inputs": [
+        "recklessAboutInfluence"
+      ],
+      "formula": {
+        "var": "recklessAboutInfluence"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "677",
+      "provision_key": "v3:0f6c298e13a26a54b4b7e168a4d5b972c5271e88d3962e289f924676bbc047bd",
+      "extractor_version": 5,
+      "excerpt_sha256": "24ab7a3578c5e2cc2ce746554403d5bc80f0dfa506f1940ed2b95799c15bdccc",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 677 Material effect on price or value / subsection (2)"
+    },
+    {
+      "id": "corp_disclosure_materiality_negligence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(b) maps negligence about influence or likely influence to negligence about material effect.",
+      "boolean_inputs": [
+        "negligentAboutInfluence"
+      ],
+      "formula": {
+        "var": "negligentAboutInfluence"
+      },
+      "source_key": "corporations-act-2001",
+      "provision": "677",
+      "provision_key": "v3:0f6c298e13a26a54b4b7e168a4d5b972c5271e88d3962e289f924676bbc047bd",
+      "extractor_version": 5,
+      "excerpt_sha256": "24ab7a3578c5e2cc2ce746554403d5bc80f0dfa506f1940ed2b95799c15bdccc",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 6CA — Continuous disclosure / section 677 Material effect on price or value / subsection (2)"
     }
   ]
 }

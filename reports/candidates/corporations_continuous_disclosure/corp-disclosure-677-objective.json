@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:55:35.567092+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "677",
+  "provision_key": "v3:0f6c298e13a26a54b4b7e168a4d5b972c5271e88d3962e289f924676bbc047bd",
+  "locator": "Chapter 6CA — Continuous disclosure / section 677 Material effect on price or value",
+  "extractor_version": 5,
+  "provision_sha256": "24ab7a3578c5e2cc2ce746554403d5bc80f0dfa506f1940ed2b95799c15bdccc",
+  "focus": "1",
+  "focus_span": {
+    "start": 38,
+    "end": 394,
+    "sha256": "6abe881d826a64b7bd2e2cecbafc1316cda9aec8e798a05d2ffe60ca0f9c4322"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is information material under 677(1)?",
+  "usage": {
+    "elapsed_ms": 1409.08,
+    "prompt_sha256": "4cb7056b7a40903e11a56a690c334f45aabb9f8345bd0387d60317820f9f7c18",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 353,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 98,
+    "load_duration_ns": 127971131
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1409.08,
+        "prompt_sha256": "4cb7056b7a40903e11a56a690c334f45aabb9f8345bd0387d60317820f9f7c18",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 353,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 98,
+        "load_duration_ns": 127971131
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "is_information_material",
+    "meaning": "true means the information would influence investors' decisions about acquiring or disposing of ED securities",
+    "inputs": [
+      "information_influences_investor_decisions"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "information_influences_investor_decisions",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "reasonable_person_standard_not_modeled",
+      "context_of_investors_not_modeled"
+    ]
+  },
+  "formula": {
+    "var": "information_influences_investor_decisions"
+  },
+  "evidence_span": {
+    "start": 38,
+    "end": 393,
+    "sha256": "a155c6a4802f09654298b5600f9557c0f2dff01d7448352882464d1ffcddc79b"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

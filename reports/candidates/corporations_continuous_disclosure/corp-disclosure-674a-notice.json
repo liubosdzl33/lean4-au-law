@@ -1,0 +1,110 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:53:05.424058+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "674A",
+  "provision_key": "v3:8d87886b1427b42ae24133ecdad574ff4fd9a79e4560b804fa8f80f5aa37c652",
+  "locator": "Chapter 6CA — Continuous disclosure / section 674A Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—knowledge, recklessness or negligence",
+  "extractor_version": 5,
+  "provision_sha256": "d4823aa030ed504f13f752dc80613b3bef7c5455ca3175aa2ce66bd86fb79da0",
+  "focus": "2",
+  "focus_span": {
+    "start": 496,
+    "end": 1473,
+    "sha256": "062e85de52280551c0e678e9d2b6357b11edb53dcc26aad78e15b3466fb7f1e3"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does 674A(2) require notification?",
+  "usage": {
+    "elapsed_ms": 1825.31,
+    "prompt_sha256": "d2dda4e2275078c70684bb65133dd10dd07754a847207c250cd6869ceb412830",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 546,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 162,
+    "load_duration_ns": 139534099
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1825.31,
+        "prompt_sha256": "d2dda4e2275078c70684bb65133dd10dd07754a847207c250cd6869ceb412830",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 546,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 162,
+        "load_duration_ns": 139534099
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "notify_required",
+    "meaning": "the entity must notify the market operator of the information",
+    "inputs": [
+      "subsection_applies",
+      "info_required",
+      "info_not_available",
+      "knowledge_or_recklessness_or_negligence"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "subsection_applies",
+          "value": true
+        },
+        {
+          "input": "info_required",
+          "value": true
+        },
+        {
+          "input": "info_not_available",
+          "value": true
+        },
+        {
+          "input": "knowledge_or_recklessness_or_negligence",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "the entity must also comply with the provisions requiring notification",
+      "the entity must notify in accordance with the market listing rules"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "subsection_applies"
+      },
+      {
+        "var": "info_required"
+      },
+      {
+        "var": "info_not_available"
+      },
+      {
+        "var": "knowledge_or_recklessness_or_negligence"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 496,
+    "end": 935,
+    "sha256": "7acdf33647ee6bbdbee22ccbb640e3dd316807f489c450a6fd2965d4a1811237"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -11,7 +11,7 @@ Australian legislation.
 
 
 The [configured interaction audit](rule_conflict_checks.json) passes all
-1,146 checks. Of these, 184 have expected overlapping routes or effects.
+1,162 checks. Of these, 189 have expected overlapping routes or effects.
 Overlap may indicate a statutory override or distinct effects. It does not
 establish a contradiction. This audit does not cover every Australian law.
 
@@ -1125,6 +1125,14 @@ hash-checked ledger contains 937 records across 275 title-section pairs. The
 38-job build passed and the axiom audit checked 10,351 public declarations.
 These checks do not establish consistency of all NDIS sections or all
 Australian legislation.
+
+## Corporate continuous disclosure
+
+Sixteen new scenarios cover listing and lodgement scope, availability,
+materiality, document conditions, regulation exclusions and civil defences.
+Expected overlaps include objective and civil notification routes and raw
+involvement alongside a proved defence. The [disclosure guide](../docs/CORPORATIONS_CONTINUOUS_DISCLOSURE.md)
+records the source versions and limitations.
 
 Sections 60, 62–64, and 66 add 12 predicates over 240 assignments for
 protected-information safe harbours, unauthorized handling and solicitation,

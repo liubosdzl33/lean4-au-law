@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "corporations-act-2001",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "extractor_version": 5,
+  "provision_key": "v3:5c397f5ebd030363e2c5280c4745e9484c941143ce6da433c57f7b53dd294870",
+  "focus": "2",
+  "focus_sha256": "031512048ef00650e9ac5a4acfabfef8f27e1adcbf98d5e1f3bae920edc53bc3",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 6415.85,
+        "prompt_sha256": "accba5ca8c18294622bb2fa9f69c392ebc2b632356cbc2c622cbfc982c177787",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 650,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 460,
+        "load_duration_ns": 131662046
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 5630.18,
+        "prompt_sha256": "7089f67d00c9a870b0dfd14778c142a411094c676d18831fe4920dae07aaee26",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1081,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 407,
+        "load_duration_ns": 137158252
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 7060.93,
+        "prompt_sha256": "2d38d1af588cc45f881e55647a7c7ec99a8d7b19f487819aaee72735345fb767",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1080,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 528,
+        "load_duration_ns": 137768572
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    }
+  ]
+}

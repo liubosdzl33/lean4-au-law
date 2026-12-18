@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:52:56.876664+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "674A",
+  "provision_key": "v3:8d87886b1427b42ae24133ecdad574ff4fd9a79e4560b804fa8f80f5aa37c652",
+  "locator": "Chapter 6CA — Continuous disclosure / section 674A Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—knowledge, recklessness or negligence",
+  "extractor_version": 5,
+  "provision_sha256": "d4823aa030ed504f13f752dc80613b3bef7c5455ca3175aa2ce66bd86fb79da0",
+  "focus": "1",
+  "focus_span": {
+    "start": 148,
+    "end": 496,
+    "sha256": "c5ac649a7d5311409b7276de89ab9c6a3cbf6e6b893369f59a96a5c586536897"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does 674A apply to a listed disclosing entity?",
+  "usage": {
+    "elapsed_ms": 1410.14,
+    "prompt_sha256": "844956b5fc8e3bbd5a78cfe388e2561a0df8fccd4e2cc3c1d7fb2378975b5e3b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 362,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 120,
+    "load_duration_ns": 128883201
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1410.14,
+        "prompt_sha256": "844956b5fc8e3bbd5a78cfe388e2561a0df8fccd4e2cc3c1d7fb2378975b5e3b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 362,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 120,
+        "load_duration_ns": 128883201
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "applies_to_listed_disclosing_entity",
+    "meaning": "true means subsection (2) applies when the listing rules require the entity to notify the market operator of information about specified events or matters as they arise",
+    "inputs": [
+      "provisions_of_listing_rules_require_notification"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "provisions_of_listing_rules_require_notification",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific content of the listing rules is not modeled",
+      "the definition of 'listed disclosing entity' is not fully modeled"
+    ]
+  },
+  "formula": {
+    "var": "provisions_of_listing_rules_require_notification"
+  },
+  "evidence_span": {
+    "start": 148,
+    "end": 495,
+    "sha256": "1f69829e865c4aa79b91fe5936b85c7ca1c2ea5fd5f1b517acdfb8585f417061"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

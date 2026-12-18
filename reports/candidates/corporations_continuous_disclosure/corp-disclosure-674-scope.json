@@ -1,0 +1,112 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:51:56.085765+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "674",
+  "provision_key": "v3:a2d97d5d3c412d502d657226a722801e6b536b66ed11dd1d540a7d50c3b798e5",
+  "locator": "Chapter 6CA — Continuous disclosure / section 674 Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—reasonable person’s expectations",
+  "extractor_version": 5,
+  "provision_sha256": "6e56cd126e1ce036e328616eb8f3c40d91db1b6148553a47b94b4c54a6876653",
+  "focus": "1",
+  "focus_span": {
+    "start": 198,
+    "end": 546,
+    "sha256": "c5ac649a7d5311409b7276de89ab9c6a3cbf6e6b893369f59a96a5c586536897"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does section 674(1) apply to a listed disclosing entity?",
+  "usage": {
+    "elapsed_ms": 2494.1,
+    "prompt_sha256": "721b72f8307ebe2b57c4f216f1af030118d271f469a4312dcd6511ccbb96ce42",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 361,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 233,
+    "load_duration_ns": 128306100
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2494.1,
+        "prompt_sha256": "721b72f8307ebe2b57c4f216f1af030118d271f469a4312dcd6511ccbb96ce42",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 361,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 233,
+        "load_duration_ns": 128306100
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "apply_section_674_1",
+    "meaning": "true means the listed disclosing entity is bound by a disclosure requirement in market listing rules under subsection (1) of section 674",
+    "inputs": [
+      "listing_rules_require_notify",
+      "information_about_specified_events",
+      "purpose_of_making_available",
+      "market_operator_involved"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "listing_rules_require_notify",
+          "value": true
+        },
+        {
+          "input": "information_about_specified_events",
+          "value": true
+        },
+        {
+          "input": "purpose_of_making_available",
+          "value": true
+        },
+        {
+          "input": "market_operator_involved",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'listed disclosing entity'",
+      "does not model the definition of 'specified events or matters'",
+      "does not model the definition of 'market operator'",
+      "does not model the legal status of the entity under the Act"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "listing_rules_require_notify"
+      },
+      {
+        "var": "information_about_specified_events"
+      },
+      {
+        "var": "purpose_of_making_available"
+      },
+      {
+        "var": "market_operator_involved"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 198,
+    "end": 545,
+    "sha256": "1f69829e865c4aa79b91fe5936b85c7ca1c2ea5fd5f1b517acdfb8585f417061"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

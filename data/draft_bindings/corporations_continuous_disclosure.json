@@ -1,0 +1,409 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-674-notice.json",
+      "reviewed_rule": "corp_disclosure_listed_objective_notify",
+      "variables": [
+        "available",
+        "info",
+        "material",
+        "scope"
+      ],
+      "candidate_bindings": {
+        "subsection_applies": {
+          "var": "scope"
+        },
+        "information_required_to_notify": {
+          "var": "info"
+        },
+        "information_not_generally_available": {
+          "not": {
+            "var": "available"
+          }
+        },
+        "reasonable_person_expectation_material_effect": {
+          "var": "material"
+        }
+      },
+      "reviewed_bindings": {
+        "listedDisclosingEntity": true,
+        "listingRuleRequiresNotification": {
+          "var": "scope"
+        },
+        "hasRequiredInformation": {
+          "var": "info"
+        },
+        "generallyAvailable": {
+          "var": "available"
+        },
+        "reasonablePersonMaterial": {
+          "var": "material"
+        }
+      },
+      "assumptions": "The draft’s subsection-applies flag denotes a listed disclosing entity with qualifying listing rules."
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-674a-notice.json",
+      "reviewed_rule": "corp_disclosure_listed_civil_notify",
+      "variables": [
+        "available",
+        "info",
+        "mental",
+        "scope"
+      ],
+      "candidate_bindings": {
+        "subsection_applies": {
+          "var": "scope"
+        },
+        "info_required": {
+          "var": "info"
+        },
+        "info_not_available": {
+          "not": {
+            "var": "available"
+          }
+        },
+        "knowledge_or_recklessness_or_negligence": {
+          "var": "mental"
+        }
+      },
+      "reviewed_bindings": {
+        "listedDisclosingEntity": true,
+        "listingRuleRequiresNotification": {
+          "var": "scope"
+        },
+        "hasRequiredInformation": {
+          "var": "info"
+        },
+        "generallyAvailable": {
+          "var": "available"
+        },
+        "knowsMaterial": {
+          "var": "mental"
+        },
+        "recklessMaterial": false,
+        "negligentMaterial": false
+      },
+      "assumptions": "Assume scope is satisfied. The combined mental-state flag is represented by knowledge for this restricted comparison."
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-674a-defence.json",
+      "reviewed_rule": "corp_disclosure_listed_civil_defence",
+      "variables": [
+        "belief",
+        "reasonableBelief",
+        "reasonableSteps",
+        "steps"
+      ],
+      "candidate_bindings": {
+        "steps_taken": {
+          "var": "steps"
+        },
+        "belief_formed": {
+          "var": "belief"
+        },
+        "reasonableness_steps": {
+          "var": "reasonableSteps"
+        },
+        "reasonableness_belief": {
+          "var": "reasonableBelief"
+        }
+      },
+      "reviewed_bindings": {
+        "allReasonableSteps": {
+          "and": [
+            {
+              "var": "steps"
+            },
+            {
+              "var": "reasonableSteps"
+            }
+          ]
+        },
+        "reasonableBeliefAfterSteps": {
+          "and": [
+            {
+              "var": "belief"
+            },
+            {
+              "var": "reasonableBelief"
+            }
+          ]
+        }
+      },
+      "assumptions": "Belief follows the steps and concerns compliance. Each reasonableness finding is supplied separately."
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-674a-involvement.json",
+      "reviewed_rule": "corp_disclosure_listed_civil_involvement_after_defence",
+      "variables": [
+        "contravention",
+        "defence",
+        "involved"
+      ],
+      "candidate_bindings": {
+        "defence_available": {
+          "var": "defence"
+        },
+        "person_involved_in_contribution": {
+          "var": "involved"
+        },
+        "contravention_of_674a2": {
+          "var": "contravention"
+        }
+      },
+      "reviewed_bindings": {
+        "entityContravention": {
+          "var": "contravention"
+        },
+        "involved": {
+          "var": "involved"
+        },
+        "defenceProved": {
+          "var": "defence"
+        }
+      },
+      "assumptions": "The defence flag denotes proof of both subsection (4) elements."
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-675-scheme.json",
+      "reviewed_rule": "corp_disclosure_other_objective_responsible_entity",
+      "variables": [
+        "aware"
+      ],
+      "candidate_bindings": {
+        "responsible_entity_aware": {
+          "var": "aware"
+        }
+      },
+      "reviewed_bindings": {
+        "registeredSchemeUndertaking": true,
+        "responsibleEntityAware": {
+          "var": "aware"
+        }
+      },
+      "assumptions": "Assume a registered-scheme undertaking. Compare the awareness route only; the separate obligation is attributed to the responsible entity."
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-675-passport.json",
+      "reviewed_rule": "corp_disclosure_other_objective_passport_operator",
+      "variables": [
+        "aware"
+      ],
+      "candidate_bindings": {
+        "fund_operator_aware": {
+          "var": "aware"
+        }
+      },
+      "reviewed_bindings": {
+        "passportFundUndertaking": true,
+        "operatorAware": {
+          "var": "aware"
+        }
+      },
+      "assumptions": "Assume a notified foreign passport fund undertaking. Compare the operator awareness route only."
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-675a-defence.json",
+      "reviewed_rule": "corp_disclosure_other_civil_defence",
+      "variables": [
+        "belief",
+        "reasonableBelief",
+        "reasonableSteps",
+        "steps"
+      ],
+      "candidate_bindings": {
+        "steps_taken": {
+          "var": "steps"
+        },
+        "belief_formed": {
+          "var": "belief"
+        },
+        "reasonableness_steps": {
+          "var": "reasonableSteps"
+        },
+        "reasonableness_belief": {
+          "var": "reasonableBelief"
+        }
+      },
+      "reviewed_bindings": {
+        "allReasonableSteps": {
+          "and": [
+            {
+              "var": "steps"
+            },
+            {
+              "var": "reasonableSteps"
+            }
+          ]
+        },
+        "reasonableBeliefAfterSteps": {
+          "and": [
+            {
+              "var": "belief"
+            },
+            {
+              "var": "reasonableBelief"
+            }
+          ]
+        }
+      },
+      "assumptions": "Belief follows the steps and concerns compliance. Each reasonableness finding is supplied separately."
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-676-inference.json",
+      "reviewed_rule": "corp_disclosure_availability_inference",
+      "variables": [
+        "known",
+        "observable"
+      ],
+      "candidate_bindings": {
+        "information_from_2a": {
+          "var": "observable"
+        },
+        "information_from_2b_i": {
+          "var": "known"
+        }
+      },
+      "reviewed_bindings": {
+        "inferenceFromObservable": {
+          "var": "observable"
+        },
+        "inferenceFromMadeKnown": {
+          "var": "known"
+        }
+      },
+      "assumptions": "The flags denote inferences from observable matter or information made known under paragraph (2)(b)(i). Either route is sufficient."
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-676-observable.json",
+      "reviewed_rule": "corp_disclosure_availability_readily_observable",
+      "variables": [
+        "elapsed",
+        "known",
+        "observable"
+      ],
+      "candidate_bindings": {
+        "readily_observable_matter": {
+          "var": "observable"
+        },
+        "made_known_in_manner": {
+          "var": "known"
+        },
+        "reasonable_period_elapsed": {
+          "var": "elapsed"
+        }
+      },
+      "reviewed_bindings": {
+        "readilyObservable": {
+          "var": "observable"
+        }
+      },
+      "assumptions": "Compare the readily observable route. The draft also requires a separate publication and elapsed-time route."
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-676-dissemination.json",
+      "reviewed_rule": "corp_disclosure_availability_disseminated",
+      "variables": [
+        "elapsed",
+        "known",
+        "observable"
+      ],
+      "candidate_bindings": {
+        "readily_observable_matter": {
+          "var": "observable"
+        },
+        "made_known_in_manner": {
+          "var": "known"
+        },
+        "reasonable_period_elapsed": {
+          "var": "elapsed"
+        },
+        "persons_commonly_invest": true
+      },
+      "reviewed_bindings": {
+        "madeKnownToRelevantInvestors": {
+          "var": "known"
+        },
+        "reasonableDisseminationTime": {
+          "var": "elapsed"
+        }
+      },
+      "assumptions": "Assume the manner of publication reaches relevant common investors. The draft additionally combines observability and dissemination."
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-677-objective.json",
+      "reviewed_rule": "corp_disclosure_materiality_objective",
+      "variables": [
+        "influence"
+      ],
+      "candidate_bindings": {
+        "information_influences_investor_decisions": {
+          "var": "influence"
+        }
+      },
+      "reviewed_bindings": {
+        "wouldOrLikelyInfluenceInvestors": {
+          "var": "influence"
+        }
+      },
+      "assumptions": "Influence includes likely influence on common investors’ acquisition or disposal decisions."
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure/corp-disclosure-677-knowledge.json",
+      "reviewed_rule": "corp_disclosure_materiality_knowledge",
+      "variables": [
+        "knowledge"
+      ],
+      "candidate_bindings": {
+        "knows_influence": {
+          "var": "knowledge"
+        }
+      },
+      "reviewed_bindings": {
+        "knowsWouldOrLikelyInfluenceInvestors": {
+          "var": "knowledge"
+        }
+      },
+      "assumptions": "Knowledge concerns whether information would or would likely influence the relevant investors."
+    },
+    {
+      "candidate": "reports/candidates/corporations_continuous_disclosure_retry/corp-disclosure-675-lodgement.json",
+      "reviewed_rule": "corp_disclosure_other_objective_lodge",
+      "variables": [
+        "material",
+        "notExcluded",
+        "ordinary"
+      ],
+      "candidate_bindings": {
+        "reasonably_expected_material_effect": {
+          "var": "material"
+        },
+        "exempt_from_disclosure_document": {
+          "var": "ordinary"
+        },
+        "not_in_product_disclosure": true,
+        "regulations_do_not_exempt": {
+          "var": "notExcluded"
+        }
+      },
+      "reviewed_bindings": {
+        "scopeApplies": true,
+        "aware": true,
+        "generallyAvailable": false,
+        "reasonablePersonMaterial": {
+          "var": "material"
+        },
+        "documentConditionMet": {
+          "var": "ordinary"
+        },
+        "regulationExcludes": {
+          "not": {
+            "var": "notExcluded"
+          }
+        }
+      },
+      "assumptions": "Assume scope and awareness, non-availability, ordinary securities and the product-only draft flag. The paragraph-focused draft may add conditions beyond awareness."
+    }
+  ]
+}

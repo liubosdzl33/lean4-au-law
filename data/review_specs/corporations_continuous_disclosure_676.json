@@ -1,0 +1,93 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00545",
+  "source_sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+  "provision": "676",
+  "provision_key": "v3:91732f56548f00620b18daa38314f3ac2d90c4011ca4913f6583e06fd1f3c338",
+  "provision_sha256": "7fa0ca4842eccdb6a775f8e1fe8d52f6227678be786c725268de1c768a470a05",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "676": {
+      "start": 0,
+      "end": 902,
+      "sha256": "7fa0ca4842eccdb6a775f8e1fe8d52f6227678be786c725268de1c768a470a05"
+    },
+    "676(2)": {
+      "start": 117,
+      "end": 635,
+      "sha256": "1480b58fcbf0eadf30b355bc0cfde17bba7eceee6ebf161b511890fa118e2f29"
+    },
+    "676(3)": {
+      "start": 635,
+      "end": 902,
+      "sha256": "e0e936294a6f5549df4fa74f2971ca700250cf14172e5cca18a0840ec07fd397"
+    }
+  },
+  "rules": [
+    {
+      "id": "corp_disclosure_availability_readily_observable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "readilyObservable"
+      ],
+      "formula": {
+        "var": "readilyObservable"
+      },
+      "review_note": "Paragraph (2)(a) identifies readily observable matter as generally available.",
+      "passage_ids": [
+        "676",
+        "676(2)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_availability_disseminated",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "madeKnownToRelevantInvestors",
+        "reasonableDisseminationTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "madeKnownToRelevantInvestors"
+          },
+          {
+            "var": "reasonableDisseminationTime"
+          }
+        ]
+      },
+      "review_note": "Paragraph (2)(b) identifies information made known in the specified manner after a reasonable dissemination period. This is a sufficient route.",
+      "passage_ids": [
+        "676",
+        "676(2)"
+      ]
+    },
+    {
+      "id": "corp_disclosure_availability_inference",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "inferenceFromObservable",
+        "inferenceFromMadeKnown"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "inferenceFromObservable"
+          },
+          {
+            "var": "inferenceFromMadeKnown"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) includes deductions, conclusions and inferences from readily observable matter or information made known under (2)(b)(i). It does not require the separate elapsed-time finding.",
+      "passage_ids": [
+        "676",
+        "676(3)"
+      ]
+    }
+  ]
+}

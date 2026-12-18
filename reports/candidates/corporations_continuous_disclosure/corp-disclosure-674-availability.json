@@ -1,0 +1,181 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:52:29.520372+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "674",
+  "provision_key": "v3:a2d97d5d3c412d502d657226a722801e6b536b66ed11dd1d540a7d50c3b798e5",
+  "locator": "Chapter 6CA — Continuous disclosure / section 674 Continuous disclosure—listed disclosing entity bound by a disclosure requirement in market listing rules—reasonable person’s expectations",
+  "extractor_version": 5,
+  "provision_sha256": "6e56cd126e1ce036e328616eb8f3c40d91db1b6148553a47b94b4c54a6876653",
+  "focus": "5",
+  "focus_span": {
+    "start": 2144,
+    "end": 2855,
+    "sha256": "d76d15e5262d7469630fdc45f5349561108d5c96bbd153d3b0a43e78b484759e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does the market operator fail the availability requirement in 674(5)?",
+  "usage": {
+    "elapsed_ms": 4302.96,
+    "prompt_sha256": "e6e57c963ea3c051c9e328692ca6a01193710e38008a48c382ae7354a68f2c40",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 474,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 337,
+    "load_duration_ns": 131864846
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4302.96,
+        "prompt_sha256": "e6e57c963ea3c051c9e328692ca6a01193710e38008a48c382ae7354a68f2c40",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 474,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 337,
+        "load_duration_ns": 131864846
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "market_operator_fails_availability_requirement",
+    "meaning": "true means the market operator does not ensure the provisions are available, on reasonable terms, to the entity, the undertaking’s responsible entity, or the fund’s operator as required by subsection (5) of section 674",
+    "inputs": [
+      "provisions_available",
+      "reasonable_terms",
+      "entity_access",
+      "undertaking_responsible_entity_access",
+      "fund_operator_access"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "provisions_available",
+          "value": false
+        },
+        {
+          "input": "reasonable_terms",
+          "value": false
+        },
+        {
+          "input": "entity_access",
+          "value": false
+        }
+      ],
+      [
+        {
+          "input": "provisions_available",
+          "value": false
+        },
+        {
+          "input": "reasonable_terms",
+          "value": false
+        },
+        {
+          "input": "undertaking_responsible_entity_access",
+          "value": false
+        }
+      ],
+      [
+        {
+          "input": "provisions_available",
+          "value": false
+        },
+        {
+          "input": "reasonable_terms",
+          "value": false
+        },
+        {
+          "input": "fund_operator_access",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "does not model the specific content of the 'provisions of a kind referred to in subsection (1)'",
+      "does not model the exact nature of 'reasonable terms'",
+      "does not model the exact nature of 'listed disclosing entity' or 'listing market'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "not": {
+              "var": "provisions_available"
+            }
+          },
+          {
+            "not": {
+              "var": "reasonable_terms"
+            }
+          },
+          {
+            "not": {
+              "var": "entity_access"
+            }
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "not": {
+              "var": "provisions_available"
+            }
+          },
+          {
+            "not": {
+              "var": "reasonable_terms"
+            }
+          },
+          {
+            "not": {
+              "var": "undertaking_responsible_entity_access"
+            }
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "not": {
+              "var": "provisions_available"
+            }
+          },
+          {
+            "not": {
+              "var": "reasonable_terms"
+            }
+          },
+          {
+            "not": {
+              "var": "fund_operator_access"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2144,
+    "end": 2740,
+    "sha256": "1ff67f6a139f8535b33a4361b676dd72e61052bfdc62095196a909177f026965"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

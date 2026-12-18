@@ -1,0 +1,112 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:57:09.607641+00:00",
+  "source": {
+    "key": "corporations-act-2001",
+    "title": "Corporations Act 2001",
+    "version_id": "C2026C00545",
+    "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub",
+    "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10"
+  },
+  "provision": "675",
+  "provision_key": "v3:5c397f5ebd030363e2c5280c4745e9484c941143ce6da433c57f7b53dd294870",
+  "locator": "Chapter 6CA — Continuous disclosure / section 675 Continuous disclosure—other disclosing entities—reasonable person’s expectations",
+  "extractor_version": 5,
+  "provision_sha256": "28c1c0468dce080679dba6bfd4a8ce103813d444f535e700111798fc5539117a",
+  "focus": "2",
+  "focus_span": {
+    "start": 542,
+    "end": 2100,
+    "sha256": "031512048ef00650e9ac5a4acfabfef8f27e1adcbf98d5e1f3bae920edc53bc3"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Under paragraph 675(2)(a), what conditions establish that the disclosing entity becomes aware of information not generally available?",
+  "usage": {
+    "elapsed_ms": 2440.88,
+    "prompt_sha256": "ef4a671d97f8649080f7884e6165d43035d4822fb952362a32b5220729bad4ed",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 661,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 226,
+    "load_duration_ns": 136420896
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2440.88,
+        "prompt_sha256": "ef4a671d97f8649080f7884e6165d43035d4822fb952362a32b5220729bad4ed",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 661,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 226,
+        "load_duration_ns": 136420896
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "aware_of_non_general_info",
+    "meaning": "true means the disclosing entity has actual knowledge of information that is not generally available",
+    "inputs": [
+      "reasonably_expected_material_effect",
+      "exempt_from_disclosure_document",
+      "not_in_product_disclosure",
+      "regulations_do_not_exempt"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reasonably_expected_material_effect",
+          "value": true
+        },
+        {
+          "input": "exempt_from_disclosure_document",
+          "value": true
+        },
+        {
+          "input": "not_in_product_disclosure",
+          "value": true
+        },
+        {
+          "input": "regulations_do_not_exempt",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L4, L5, L6, L7",
+    "limitations": [
+      "does not model the nature of the information",
+      "does not model the source of the information",
+      "does not model the timing of awareness",
+      "does not model the legal definition of 'generally available'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "reasonably_expected_material_effect"
+      },
+      {
+        "var": "exempt_from_disclosure_document"
+      },
+      {
+        "var": "not_in_product_disclosure"
+      },
+      {
+        "var": "regulations_do_not_exempt"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 550,
+    "end": 1518,
+    "sha256": "f3508005d36796c7bc4bf2e7fe852b8c29666fc4d58aa19a42c30f08c13feb34"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

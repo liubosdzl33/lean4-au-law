@@ -65,3 +65,20 @@ unreviewed even when Lean compiles it.
 If the source versions change, select a comparable baseline with
 `--baseline`. The tool refuses to compare different source versions. The
 reported finish time applies only to the first drafting pass of that queue.
+
+## 19 December progress snapshot
+
+The [dated estimate](../reports/segment_campaign_estimate_20261219_045232_aedt.json)
+was captured at 17:52 UTC on 18 December. Across 40 pinned source versions,
+41,736 segments were expected. There were 28,300 unreviewed drafts,
+3,495 failed segments and 9,941 pending segments.
+
+The observed baseline-cohort rate was approximately 481 segments per hour.
+At that rate, the remaining first pass was estimated at 20.7 hours.
+The snapshot records 55,862 attempts, 40,253,203 prompt tokens and
+13,160,927 generated tokens from the local Qwen3 8B worker.
+
+This is a drafting estimate for the pinned queue. It excludes failed-segment
+retries, legal review, formalization and legislation outside that queue.
+The estimate includes historical source versions and cannot establish when
+all Australian law will be formally verified.

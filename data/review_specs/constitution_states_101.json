@@ -1,0 +1,54 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "101",
+  "provision_key": "v3:8ce4b784a4b1f7d14aad85faf233d851d3ad190f107b532b48356d3d509ca141",
+  "provision_sha256": "4fb1c66999b3f7edac8f1c4962a87525230686e2b0a6488d21c1ce2c0dba27f6",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "101": {
+      "start": 0,
+      "end": 320,
+      "sha256": "4fb1c66999b3f7edac8f1c4962a87525230686e2b0a6488d21c1ce2c0dba27f6"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_101_commission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "interStateCommission",
+        "powersDeemedNecessaryByParliament",
+        "withinCommonwealth",
+        "constitutionalTradeCommerceOrLawUnderIt",
+        "adjudicationOrAdministration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interStateCommission"
+          },
+          {
+            "var": "powersDeemedNecessaryByParliament"
+          },
+          {
+            "var": "withinCommonwealth"
+          },
+          {
+            "var": "constitutionalTradeCommerceOrLawUnderIt"
+          },
+          {
+            "var": "adjudicationOrAdministration"
+          }
+        ]
+      },
+      "review_note": "The Commission has the adjudication and administration powers Parliament deems necessary to execute and maintain the specified constitutional trade provisions and laws.",
+      "passage_ids": [
+        "101"
+      ]
+    }
+  ]
+}

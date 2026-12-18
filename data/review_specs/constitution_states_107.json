@@ -1,0 +1,56 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "107",
+  "provision_key": "v3:a1b337d3993459b7aae83713ef6dc98704a2660fc26d68221a1546e7139cd2b9",
+  "provision_sha256": "85ec5b21b8f4f1fa395d903060df0b86e1d4d55b9afa776a6c331a6c7a3bda03",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "107": {
+      "start": 0,
+      "end": 394,
+      "sha256": "85ec5b21b8f4f1fa395d903060df0b86e1d4d55b9afa776a6c331a6c7a3bda03"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_107_continue",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "colonialParliamentPower",
+        "colonyBecameState",
+        "exclusivelyVestedInCommonwealth",
+        "withdrawnFromState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "colonialParliamentPower"
+          },
+          {
+            "var": "colonyBecameState"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "exclusivelyVestedInCommonwealth"
+                },
+                {
+                  "var": "withdrawnFromState"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Colonial parliamentary powers continue at establishment or admission except those exclusively vested in the Commonwealth or withdrawn from the State.",
+      "passage_ids": [
+        "107"
+      ]
+    }
+  ]
+}

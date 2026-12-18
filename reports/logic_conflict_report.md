@@ -8,6 +8,15 @@ Australian legislation.
 
 
 
+
+## Constitution State powers and debt agreements
+
+The [sections 101–110 model](../docs/CONSTITUTION_STATES.md) checks railway
+adjudication, debt agreements and State continuity. The configured overlap
+between section 105A binding effect and section 109 inconsistency concerns
+different legal effects. It does not establish a contradiction. Validity,
+inconsistency and historical adjudications are supplied assessments.
+
 ## Constitution trade and water
 
 The [sections 91–100 model](../docs/CONSTITUTION_TRADE.md) checks the separate

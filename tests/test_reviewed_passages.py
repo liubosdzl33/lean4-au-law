@@ -49,6 +49,15 @@ class ReviewedPassageTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_passage("51(i)", span, "51", text)
 
+    def test_dotted_numeric_subsections(self):
+        text = "105A Agreements.\n(1.) The Commonwealth may agree.\n(2.) Parliament may validate."
+        start = text.index("(2.)")
+        span = self.span(text, start, len(text))
+        validate_passage("105A(2)", span, "105A", text)
+        for label in ("105A(1)", "105A(20)", "105A(2A)"):
+            with self.subTest(label=label), self.assertRaises(ValueError):
+                validate_passage(label, span, "105A", text)
+
 
 class AppPassageTests(unittest.TestCase):
     def test_only_explicit_app_clauses_accept_dotted_labels(self):

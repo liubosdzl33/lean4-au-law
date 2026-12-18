@@ -1,0 +1,50 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "104",
+  "provision_key": "v3:cc4dcf350f925e12cbae56a56d51fd25eecb3ee9cf2bdc7dc5e6f8d70ab0ea53",
+  "provision_sha256": "c25dc21573ada5f1e4de631ae5c44768fa067660807c8e8cc36280c01655ff99",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "104": {
+      "start": 0,
+      "end": 388,
+      "sha256": "c25dc21573ada5f1e4de631ae5c44768fa067660807c8e8cc36280c01655ff99"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_104_rate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "stateOwnedRailway",
+        "carriageOfGoods",
+        "commissionDeemsNecessaryForStateDevelopment",
+        "equalWithinAndIncoming"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateOwnedRailway"
+          },
+          {
+            "var": "carriageOfGoods"
+          },
+          {
+            "var": "commissionDeemsNecessaryForStateDevelopment"
+          },
+          {
+            "var": "equalWithinAndIncoming"
+          }
+        ]
+      },
+      "review_note": "The Constitution does not render unlawful the specified State railway rate deemed necessary by the Commission and applying equally to within-State and incoming goods.",
+      "passage_ids": [
+        "104"
+      ]
+    }
+  ]
+}

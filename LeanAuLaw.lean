@@ -558,3 +558,4 @@ import LeanAuLaw.Commonwealth.ConstitutionExecutive
 import LeanAuLaw.Commonwealth.ConstitutionJudicature
 import LeanAuLaw.Commonwealth.ConstitutionFinance
 import LeanAuLaw.Commonwealth.ConstitutionTrade
+import LeanAuLaw.Commonwealth.ConstitutionStates

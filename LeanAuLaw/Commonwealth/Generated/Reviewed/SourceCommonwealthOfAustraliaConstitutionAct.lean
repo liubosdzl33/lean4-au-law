@@ -6142,6 +6142,606 @@ theorem constitution_100_water_depends_on_conservationOrIrrigation :
 theorem constitution_100_water_rejecting_assignment :
     constitution_100_water false false false false false false = false := rfl
 
+/- Reviewed on 2026-12-18. The Commission has the adjudication and administration powers Parliament deems necessary to execute and maintain the specified constitutional trade provisions and laws.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 101 Inter-State Commission..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 4fb1c66999b3f7edac8f1c4962a87525230686e2b0a6488d21c1ce2c0dba27f6. -/
+def constitution_101_commission (interStateCommission powersDeemedNecessaryByParliament withinCommonwealth constitutionalTradeCommerceOrLawUnderIt adjudicationOrAdministration : Bool) : Bool :=
+  (interStateCommission && powersDeemedNecessaryByParliament && withinCommonwealth && constitutionalTradeCommerceOrLawUnderIt && adjudicationOrAdministration)
+theorem constitution_101_commission_satisfying_assignment :
+    constitution_101_commission true true true true true = true := rfl
+theorem constitution_101_commission_depends_on_interStateCommission :
+    (constitution_101_commission false true true true true = false) ∧
+      constitution_101_commission true true true true true = true := by constructor <;> rfl
+theorem constitution_101_commission_depends_on_powersDeemedNecessaryByParliament :
+    (constitution_101_commission true false true true true = false) ∧
+      constitution_101_commission true true true true true = true := by constructor <;> rfl
+theorem constitution_101_commission_depends_on_withinCommonwealth :
+    (constitution_101_commission true true false true true = false) ∧
+      constitution_101_commission true true true true true = true := by constructor <;> rfl
+theorem constitution_101_commission_depends_on_constitutionalTradeCommerceOrLawUnderIt :
+    (constitution_101_commission true true true false true = false) ∧
+      constitution_101_commission true true true true true = true := by constructor <;> rfl
+theorem constitution_101_commission_depends_on_adjudicationOrAdministration :
+    (constitution_101_commission true true true true false = false) ∧
+      constitution_101_commission true true true true true = true := by constructor <;> rfl
+theorem constitution_101_commission_rejecting_assignment :
+    constitution_101_commission false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Parliament may forbid railway preferences or discrimination by a State or its authority when adjudged undue and unreasonable or unjust to a State by the Commission, with due regard to State railway financial responsibilities.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 102 Parliament may forbid preferences by State..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 4cd065d96aedbde658adaf017734e5e5d81eaed3474d7f942943bbc4395f5249. -/
+def constitution_102_forbid (tradeCommerceLaw railwayPreferenceOrDiscrimination stateOrStateAuthority commissionAdjudged undueUnreasonable unjustToState dueRegardFinancialResponsibilities : Bool) : Bool :=
+  (tradeCommerceLaw && railwayPreferenceOrDiscrimination && stateOrStateAuthority && commissionAdjudged && dueRegardFinancialResponsibilities && (undueUnreasonable || unjustToState))
+theorem constitution_102_forbid_satisfying_assignment :
+    constitution_102_forbid true true true true false true true = true := rfl
+theorem constitution_102_forbid_depends_on_tradeCommerceLaw :
+    (constitution_102_forbid false true true true false true true = false) ∧
+      constitution_102_forbid true true true true false true true = true := by constructor <;> rfl
+theorem constitution_102_forbid_depends_on_railwayPreferenceOrDiscrimination :
+    (constitution_102_forbid true false true true false true true = false) ∧
+      constitution_102_forbid true true true true false true true = true := by constructor <;> rfl
+theorem constitution_102_forbid_depends_on_stateOrStateAuthority :
+    (constitution_102_forbid true true false true false true true = false) ∧
+      constitution_102_forbid true true true true false true true = true := by constructor <;> rfl
+theorem constitution_102_forbid_depends_on_commissionAdjudged :
+    (constitution_102_forbid true true true false false true true = false) ∧
+      constitution_102_forbid true true true true false true true = true := by constructor <;> rfl
+theorem constitution_102_forbid_depends_on_undueUnreasonable :
+    (constitution_102_forbid true true true true false false true = false) ∧
+      constitution_102_forbid true true true true true false true = true := by constructor <;> rfl
+theorem constitution_102_forbid_depends_on_unjustToState :
+    (constitution_102_forbid true true true true false false true = false) ∧
+      constitution_102_forbid true true true true false true true = true := by constructor <;> rfl
+theorem constitution_102_forbid_depends_on_dueRegardFinancialResponsibilities :
+    (constitution_102_forbid true true true true false true false = false) ∧
+      constitution_102_forbid true true true true false true true = true := by constructor <;> rfl
+theorem constitution_102_forbid_rejecting_assignment :
+    constitution_102_forbid false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Commission members are appointed by the Governor-General in Council.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 103 Commissioners’ appointment, tenure, and remuneration..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 05c40800cec434bbf9cbeaf00fe2db2070f9f441b71384c361953a4f4ec7c406. -/
+def constitution_103_appointment (commissionMember governorGeneralInCouncil : Bool) : Bool :=
+  (commissionMember && governorGeneralInCouncil)
+theorem constitution_103_appointment_satisfying_assignment :
+    constitution_103_appointment true true = true := rfl
+theorem constitution_103_appointment_depends_on_commissionMember :
+    (constitution_103_appointment false true = false) ∧
+      constitution_103_appointment true true = true := by constructor <;> rfl
+theorem constitution_103_appointment_depends_on_governorGeneralInCouncil :
+    (constitution_103_appointment true false = false) ∧
+      constitution_103_appointment true true = true := by constructor <;> rfl
+theorem constitution_103_appointment_rejecting_assignment :
+    constitution_103_appointment false false = false := rfl
+
+/- Reviewed on 2026-12-18. Early removal requires the specified same-session address of both Houses on proved misbehaviour or incapacity.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 103 Commissioners’ appointment, tenure, and remuneration..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 05c40800cec434bbf9cbeaf00fe2db2070f9f441b71384c361953a4f4ec7c406. -/
+def constitution_103_removal (governorGeneralInCouncil bothHousesAddress sameSession provedMisbehaviourOrIncapacity : Bool) : Bool :=
+  (governorGeneralInCouncil && bothHousesAddress && sameSession && provedMisbehaviourOrIncapacity)
+theorem constitution_103_removal_satisfying_assignment :
+    constitution_103_removal true true true true = true := rfl
+theorem constitution_103_removal_depends_on_governorGeneralInCouncil :
+    (constitution_103_removal false true true true = false) ∧
+      constitution_103_removal true true true true = true := by constructor <;> rfl
+theorem constitution_103_removal_depends_on_bothHousesAddress :
+    (constitution_103_removal true false true true = false) ∧
+      constitution_103_removal true true true true = true := by constructor <;> rfl
+theorem constitution_103_removal_depends_on_sameSession :
+    (constitution_103_removal true true false true = false) ∧
+      constitution_103_removal true true true true = true := by constructor <;> rfl
+theorem constitution_103_removal_depends_on_provedMisbehaviourOrIncapacity :
+    (constitution_103_removal true true true false = false) ∧
+      constitution_103_removal true true true true = true := by constructor <;> rfl
+theorem constitution_103_removal_rejecting_assignment :
+    constitution_103_removal false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The ordinary term is seven years.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 103 Commissioners’ appointment, tenure, and remuneration..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 05c40800cec434bbf9cbeaf00fe2db2070f9f441b71384c361953a4f4ec7c406. -/
+/-- The source amount is expressed in years. -/
+def constitution_103_years : Nat := 7
+theorem constitution_103_years_equals_7 : constitution_103_years = 7 := rfl
+
+/- Reviewed on 2026-12-18. Parliament may fix remuneration, which cannot be diminished during continuance in office.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 103 Commissioners’ appointment, tenure, and remuneration..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 05c40800cec434bbf9cbeaf00fe2db2070f9f441b71384c361953a4f4ec7c406. -/
+def constitution_103_remuneration (duringContinuance diminished : Bool) : Bool :=
+  (duringContinuance && (!diminished))
+theorem constitution_103_remuneration_satisfying_assignment :
+    constitution_103_remuneration true false = true := rfl
+theorem constitution_103_remuneration_depends_on_duringContinuance :
+    (constitution_103_remuneration false false = false) ∧
+      constitution_103_remuneration true false = true := by constructor <;> rfl
+theorem constitution_103_remuneration_depends_on_diminished :
+    (constitution_103_remuneration true false = true) ∧
+      constitution_103_remuneration true true = false := by constructor <;> rfl
+theorem constitution_103_remuneration_rejecting_assignment :
+    constitution_103_remuneration false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Constitution does not render unlawful the specified State railway rate deemed necessary by the Commission and applying equally to within-State and incoming goods.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 104 Saving of certain rates..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: c25dc21573ada5f1e4de631ae5c44768fa067660807c8e8cc36280c01655ff99. -/
+def constitution_104_rate (stateOwnedRailway carriageOfGoods commissionDeemsNecessaryForStateDevelopment equalWithinAndIncoming : Bool) : Bool :=
+  (stateOwnedRailway && carriageOfGoods && commissionDeemsNecessaryForStateDevelopment && equalWithinAndIncoming)
+theorem constitution_104_rate_satisfying_assignment :
+    constitution_104_rate true true true true = true := rfl
+theorem constitution_104_rate_depends_on_stateOwnedRailway :
+    (constitution_104_rate false true true true = false) ∧
+      constitution_104_rate true true true true = true := by constructor <;> rfl
+theorem constitution_104_rate_depends_on_carriageOfGoods :
+    (constitution_104_rate true false true true = false) ∧
+      constitution_104_rate true true true true = true := by constructor <;> rfl
+theorem constitution_104_rate_depends_on_commissionDeemsNecessaryForStateDevelopment :
+    (constitution_104_rate true true false true = false) ∧
+      constitution_104_rate true true true true = true := by constructor <;> rfl
+theorem constitution_104_rate_depends_on_equalWithinAndIncoming :
+    (constitution_104_rate true true true false = false) ∧
+      constitution_104_rate true true true true = true := by constructor <;> rfl
+theorem constitution_104_rate_rejecting_assignment :
+    constitution_104_rate false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Parliament may take over State public debts or a proportion according to population in the latest Commonwealth statistics.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 105 Taking over public debts of States..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 13bf5211adda96b585d3daf827dfaedbe6d8bab34c9a59b18439df213f268047. -/
+def constitution_105_takeover (parliament publicStateDebt wholeDebt proportionByPopulationLatestStatistics : Bool) : Bool :=
+  (parliament && publicStateDebt && (wholeDebt || proportionByPopulationLatestStatistics))
+theorem constitution_105_takeover_satisfying_assignment :
+    constitution_105_takeover true true false true = true := rfl
+theorem constitution_105_takeover_depends_on_parliament :
+    (constitution_105_takeover false true false true = false) ∧
+      constitution_105_takeover true true false true = true := by constructor <;> rfl
+theorem constitution_105_takeover_depends_on_publicStateDebt :
+    (constitution_105_takeover true false false true = false) ∧
+      constitution_105_takeover true true false true = true := by constructor <;> rfl
+theorem constitution_105_takeover_depends_on_wholeDebt :
+    (constitution_105_takeover true true false false = false) ∧
+      constitution_105_takeover true true true false = true := by constructor <;> rfl
+theorem constitution_105_takeover_depends_on_proportionByPopulationLatestStatistics :
+    (constitution_105_takeover true true false false = false) ∧
+      constitution_105_takeover true true false true = true := by constructor <;> rfl
+theorem constitution_105_takeover_rejecting_assignment :
+    constitution_105_takeover false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Taken-over debts or parts may be converted, renewed or consolidated.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 105 Taking over public debts of States..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 13bf5211adda96b585d3daf827dfaedbe6d8bab34c9a59b18439df213f268047. -/
+def constitution_105_restructure (debtTakenOver conversionRenewalOrConsolidation : Bool) : Bool :=
+  (debtTakenOver && conversionRenewalOrConsolidation)
+theorem constitution_105_restructure_satisfying_assignment :
+    constitution_105_restructure true true = true := rfl
+theorem constitution_105_restructure_depends_on_debtTakenOver :
+    (constitution_105_restructure false true = false) ∧
+      constitution_105_restructure true true = true := by constructor <;> rfl
+theorem constitution_105_restructure_depends_on_conversionRenewalOrConsolidation :
+    (constitution_105_restructure true false = false) ∧
+      constitution_105_restructure true true = true := by constructor <;> rfl
+theorem constitution_105_restructure_rejecting_assignment :
+    constitution_105_restructure false false = false := rfl
+
+/- Reviewed on 2026-12-18. States indemnify the Commonwealth for debts taken over.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 105 Taking over public debts of States..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 13bf5211adda96b585d3daf827dfaedbe6d8bab34c9a59b18439df213f268047. -/
+def constitution_105_indemnity (state debtTakenOver : Bool) : Bool :=
+  (state && debtTakenOver)
+theorem constitution_105_indemnity_satisfying_assignment :
+    constitution_105_indemnity true true = true := rfl
+theorem constitution_105_indemnity_depends_on_state :
+    (constitution_105_indemnity false true = false) ∧
+      constitution_105_indemnity true true = true := by constructor <;> rfl
+theorem constitution_105_indemnity_depends_on_debtTakenOver :
+    (constitution_105_indemnity true false = false) ∧
+      constitution_105_indemnity true true = true := by constructor <;> rfl
+theorem constitution_105_indemnity_rejecting_assignment :
+    constitution_105_indemnity false false = false := rfl
+
+/- Reviewed on 2026-12-18. Interest is deducted and retained from surplus revenue payable to States.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 105 Taking over public debts of States..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 13bf5211adda96b585d3daf827dfaedbe6d8bab34c9a59b18439df213f268047. -/
+def constitution_105_interest (interestOnTakenOverDebt surplusPayableToState : Bool) : Bool :=
+  (interestOnTakenOverDebt && surplusPayableToState)
+theorem constitution_105_interest_satisfying_assignment :
+    constitution_105_interest true true = true := rfl
+theorem constitution_105_interest_depends_on_interestOnTakenOverDebt :
+    (constitution_105_interest false true = false) ∧
+      constitution_105_interest true true = true := by constructor <;> rfl
+theorem constitution_105_interest_depends_on_surplusPayableToState :
+    (constitution_105_interest true false = false) ∧
+      constitution_105_interest true true = true := by constructor <;> rfl
+theorem constitution_105_interest_rejecting_assignment :
+    constitution_105_interest false false = false := rfl
+
+/- Reviewed on 2026-12-18. The States pay the deficiency or the whole interest when surplus is insufficient or absent.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 105 Taking over public debts of States..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 13bf5211adda96b585d3daf827dfaedbe6d8bab34c9a59b18439df213f268047. -/
+def constitution_105_deficiency (interestOnTakenOverDebt surplusInsufficientOrAbsent : Bool) : Bool :=
+  (interestOnTakenOverDebt && surplusInsufficientOrAbsent)
+theorem constitution_105_deficiency_satisfying_assignment :
+    constitution_105_deficiency true true = true := rfl
+theorem constitution_105_deficiency_depends_on_interestOnTakenOverDebt :
+    (constitution_105_deficiency false true = false) ∧
+      constitution_105_deficiency true true = true := by constructor <;> rfl
+theorem constitution_105_deficiency_depends_on_surplusInsufficientOrAbsent :
+    (constitution_105_deficiency true false = false) ∧
+      constitution_105_deficiency true true = true := by constructor <;> rfl
+theorem constitution_105_deficiency_rejecting_assignment :
+    constitution_105_deficiency false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Commonwealth may make agreements with States respecting their public debts. The following subjects are illustrative.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e. -/
+def constitution_105a_agreement (commonwealthAndStates publicStateDebts : Bool) : Bool :=
+  (commonwealthAndStates && publicStateDebts)
+theorem constitution_105a_agreement_satisfying_assignment :
+    constitution_105a_agreement true true = true := rfl
+theorem constitution_105a_agreement_depends_on_commonwealthAndStates :
+    (constitution_105a_agreement false true = false) ∧
+      constitution_105a_agreement true true = true := by constructor <;> rfl
+theorem constitution_105a_agreement_depends_on_publicStateDebts :
+    (constitution_105a_agreement true false = false) ∧
+      constitution_105a_agreement true true = true := by constructor <;> rfl
+theorem constitution_105a_agreement_rejecting_assignment :
+    constitution_105a_agreement false false = false := rfl
+
+/- Reviewed on 2026-12-18. Agreements may cover taking over State debts by the Commonwealth.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e. -/
+def constitution_105a_takeover (agreementPublicStateDebt takingOver : Bool) : Bool :=
+  (agreementPublicStateDebt && takingOver)
+theorem constitution_105a_takeover_satisfying_assignment :
+    constitution_105a_takeover true true = true := rfl
+theorem constitution_105a_takeover_depends_on_agreementPublicStateDebt :
+    (constitution_105a_takeover false true = false) ∧
+      constitution_105a_takeover true true = true := by constructor <;> rfl
+theorem constitution_105a_takeover_depends_on_takingOver :
+    (constitution_105a_takeover true false = false) ∧
+      constitution_105a_takeover true true = true := by constructor <;> rfl
+theorem constitution_105a_takeover_rejecting_assignment :
+    constitution_105a_takeover false false = false := rfl
+
+/- Reviewed on 2026-12-18. Agreements may cover management of debts.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e. -/
+def constitution_105a_management (agreementPublicStateDebt management : Bool) : Bool :=
+  (agreementPublicStateDebt && management)
+theorem constitution_105a_management_satisfying_assignment :
+    constitution_105a_management true true = true := rfl
+theorem constitution_105a_management_depends_on_agreementPublicStateDebt :
+    (constitution_105a_management false true = false) ∧
+      constitution_105a_management true true = true := by constructor <;> rfl
+theorem constitution_105a_management_depends_on_management :
+    (constitution_105a_management true false = false) ∧
+      constitution_105a_management true true = true := by constructor <;> rfl
+theorem constitution_105a_management_rejecting_assignment :
+    constitution_105a_management false false = false := rfl
+
+/- Reviewed on 2026-12-18. Agreements may cover interest and provision and management of sinking funds.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e. -/
+def constitution_105a_interest (agreementPublicStateDebt interestOrSinkingFunds : Bool) : Bool :=
+  (agreementPublicStateDebt && interestOrSinkingFunds)
+theorem constitution_105a_interest_satisfying_assignment :
+    constitution_105a_interest true true = true := rfl
+theorem constitution_105a_interest_depends_on_agreementPublicStateDebt :
+    (constitution_105a_interest false true = false) ∧
+      constitution_105a_interest true true = true := by constructor <;> rfl
+theorem constitution_105a_interest_depends_on_interestOrSinkingFunds :
+    (constitution_105a_interest true false = false) ∧
+      constitution_105a_interest true true = true := by constructor <;> rfl
+theorem constitution_105a_interest_rejecting_assignment :
+    constitution_105a_interest false false = false := rfl
+
+/- Reviewed on 2026-12-18. Agreements may cover consolidation, renewal, conversion and redemption.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e. -/
+def constitution_105a_redemption (agreementPublicStateDebt consolidationRenewalConversionRedemption : Bool) : Bool :=
+  (agreementPublicStateDebt && consolidationRenewalConversionRedemption)
+theorem constitution_105a_redemption_satisfying_assignment :
+    constitution_105a_redemption true true = true := rfl
+theorem constitution_105a_redemption_depends_on_agreementPublicStateDebt :
+    (constitution_105a_redemption false true = false) ∧
+      constitution_105a_redemption true true = true := by constructor <;> rfl
+theorem constitution_105a_redemption_depends_on_consolidationRenewalConversionRedemption :
+    (constitution_105a_redemption true false = false) ∧
+      constitution_105a_redemption true true = true := by constructor <;> rfl
+theorem constitution_105a_redemption_rejecting_assignment :
+    constitution_105a_redemption false false = false := rfl
+
+/- Reviewed on 2026-12-18. Agreements may cover indemnification of the Commonwealth by the States.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e. -/
+def constitution_105a_indemnity (agreementPublicStateDebt indemnification : Bool) : Bool :=
+  (agreementPublicStateDebt && indemnification)
+theorem constitution_105a_indemnity_satisfying_assignment :
+    constitution_105a_indemnity true true = true := rfl
+theorem constitution_105a_indemnity_depends_on_agreementPublicStateDebt :
+    (constitution_105a_indemnity false true = false) ∧
+      constitution_105a_indemnity true true = true := by constructor <;> rfl
+theorem constitution_105a_indemnity_depends_on_indemnification :
+    (constitution_105a_indemnity true false = false) ∧
+      constitution_105a_indemnity true true = true := by constructor <;> rfl
+theorem constitution_105a_indemnity_rejecting_assignment :
+    constitution_105a_indemnity false false = false := rfl
+
+/- Reviewed on 2026-12-18. Agreements may cover borrowing by States or the Commonwealth or by the Commonwealth for States.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e. -/
+def constitution_105a_borrowing (agreementPublicStateDebt borrowingByOrForStatesOrCommonwealth : Bool) : Bool :=
+  (agreementPublicStateDebt && borrowingByOrForStatesOrCommonwealth)
+theorem constitution_105a_borrowing_satisfying_assignment :
+    constitution_105a_borrowing true true = true := rfl
+theorem constitution_105a_borrowing_depends_on_agreementPublicStateDebt :
+    (constitution_105a_borrowing false true = false) ∧
+      constitution_105a_borrowing true true = true := by constructor <;> rfl
+theorem constitution_105a_borrowing_depends_on_borrowingByOrForStatesOrCommonwealth :
+    (constitution_105a_borrowing true false = false) ∧
+      constitution_105a_borrowing true true = true := by constructor <;> rfl
+theorem constitution_105a_borrowing_rejecting_assignment :
+    constitution_105a_borrowing false false = false := rfl
+
+/- Reviewed on 2026-12-18. Parliament may validate agreements made before commencement of the section.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e. -/
+def constitution_105a_validate (parliamentLaw agreementUnderSection madeBeforeCommencement : Bool) : Bool :=
+  (parliamentLaw && agreementUnderSection && madeBeforeCommencement)
+theorem constitution_105a_validate_satisfying_assignment :
+    constitution_105a_validate true true true = true := rfl
+theorem constitution_105a_validate_depends_on_parliamentLaw :
+    (constitution_105a_validate false true true = false) ∧
+      constitution_105a_validate true true true = true := by constructor <;> rfl
+theorem constitution_105a_validate_depends_on_agreementUnderSection :
+    (constitution_105a_validate true false true = false) ∧
+      constitution_105a_validate true true true = true := by constructor <;> rfl
+theorem constitution_105a_validate_depends_on_madeBeforeCommencement :
+    (constitution_105a_validate true true false = false) ∧
+      constitution_105a_validate true true true = true := by constructor <;> rfl
+theorem constitution_105a_validate_rejecting_assignment :
+    constitution_105a_validate false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Parliament may make laws carrying out agreements by the parties.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e. -/
+def constitution_105a_carry_out (parliamentLaw agreementUnderSection carriesOutByParties : Bool) : Bool :=
+  (parliamentLaw && agreementUnderSection && carriesOutByParties)
+theorem constitution_105a_carry_out_satisfying_assignment :
+    constitution_105a_carry_out true true true = true := rfl
+theorem constitution_105a_carry_out_depends_on_parliamentLaw :
+    (constitution_105a_carry_out false true true = false) ∧
+      constitution_105a_carry_out true true true = true := by constructor <;> rfl
+theorem constitution_105a_carry_out_depends_on_agreementUnderSection :
+    (constitution_105a_carry_out true false true = false) ∧
+      constitution_105a_carry_out true true true = true := by constructor <;> rfl
+theorem constitution_105a_carry_out_depends_on_carriesOutByParties :
+    (constitution_105a_carry_out true true false = false) ∧
+      constitution_105a_carry_out true true true = true := by constructor <;> rfl
+theorem constitution_105a_carry_out_rejecting_assignment :
+    constitution_105a_carry_out false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The parties may vary or rescind an agreement.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e. -/
+def constitution_105a_vary (agreementUnderSection byParties variationOrRescission : Bool) : Bool :=
+  (agreementUnderSection && byParties && variationOrRescission)
+theorem constitution_105a_vary_satisfying_assignment :
+    constitution_105a_vary true true true = true := rfl
+theorem constitution_105a_vary_depends_on_agreementUnderSection :
+    (constitution_105a_vary false true true = false) ∧
+      constitution_105a_vary true true true = true := by constructor <;> rfl
+theorem constitution_105a_vary_depends_on_byParties :
+    (constitution_105a_vary true false true = false) ∧
+      constitution_105a_vary true true true = true := by constructor <;> rfl
+theorem constitution_105a_vary_depends_on_variationOrRescission :
+    (constitution_105a_vary true true false = false) ∧
+      constitution_105a_vary true true true = true := by constructor <;> rfl
+theorem constitution_105a_vary_rejecting_assignment :
+    constitution_105a_vary false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Agreements and variations bind the Commonwealth and States parties notwithstanding contrary constitutional or legislative provisions.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e. -/
+def constitution_105a_binding (agreementOrVariation commonwealthOrStateParty : Bool) : Bool :=
+  (agreementOrVariation && commonwealthOrStateParty)
+theorem constitution_105a_binding_satisfying_assignment :
+    constitution_105a_binding true true = true := rfl
+theorem constitution_105a_binding_depends_on_agreementOrVariation :
+    (constitution_105a_binding false true = false) ∧
+      constitution_105a_binding true true = true := by constructor <;> rfl
+theorem constitution_105a_binding_depends_on_commonwealthOrStateParty :
+    (constitution_105a_binding true false = false) ∧
+      constitution_105a_binding true true = true := by constructor <;> rfl
+theorem constitution_105a_binding_rejecting_assignment :
+    constitution_105a_binding false false = false := rfl
+
+/- Reviewed on 2026-12-18. The binding effect operates notwithstanding contrary Commonwealth or State constitutional or legislative provisions.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e. -/
+def constitution_105a_override (bindingAgreementOrVariation contraryConstitutionOrLaw : Bool) : Bool :=
+  (bindingAgreementOrVariation && contraryConstitutionOrLaw)
+theorem constitution_105a_override_satisfying_assignment :
+    constitution_105a_override true true = true := rfl
+theorem constitution_105a_override_depends_on_bindingAgreementOrVariation :
+    (constitution_105a_override false true = false) ∧
+      constitution_105a_override true true = true := by constructor <;> rfl
+theorem constitution_105a_override_depends_on_contraryConstitutionOrLaw :
+    (constitution_105a_override true false = false) ∧
+      constitution_105a_override true true = true := by constructor <;> rfl
+theorem constitution_105a_override_rejecting_assignment :
+    constitution_105a_override false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 105 does not limit the powers conferred by section 105A.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e. -/
+def constitution_105a_independent (powerUnder105A : Bool) : Bool :=
+  powerUnder105A
+theorem constitution_105a_independent_satisfying_assignment :
+    constitution_105a_independent true = true := rfl
+theorem constitution_105a_independent_depends_on_powerUnder105A :
+    (constitution_105a_independent false = false) ∧
+      constitution_105a_independent true = true := by constructor <;> rfl
+theorem constitution_105a_independent_rejecting_assignment :
+    constitution_105a_independent false = false := rfl
+
+/- Reviewed on 2026-12-18. A State constitution continues as at establishment or admission, subject to the Commonwealth Constitution, until altered according to the State constitution.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 106 Saving of Constitutions..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 8f0f9e4180c382907554d5e6baa343d4a1097b582b8c3ec30b9392527faf3f95. -/
+def constitution_106_continue (stateConstitution subjectToCommonwealthConstitution atEstablishmentOrAdmission notAlteredAccordingToStateConstitution : Bool) : Bool :=
+  (stateConstitution && subjectToCommonwealthConstitution && atEstablishmentOrAdmission && notAlteredAccordingToStateConstitution)
+theorem constitution_106_continue_satisfying_assignment :
+    constitution_106_continue true true true true = true := rfl
+theorem constitution_106_continue_depends_on_stateConstitution :
+    (constitution_106_continue false true true true = false) ∧
+      constitution_106_continue true true true true = true := by constructor <;> rfl
+theorem constitution_106_continue_depends_on_subjectToCommonwealthConstitution :
+    (constitution_106_continue true false true true = false) ∧
+      constitution_106_continue true true true true = true := by constructor <;> rfl
+theorem constitution_106_continue_depends_on_atEstablishmentOrAdmission :
+    (constitution_106_continue true true false true = false) ∧
+      constitution_106_continue true true true true = true := by constructor <;> rfl
+theorem constitution_106_continue_depends_on_notAlteredAccordingToStateConstitution :
+    (constitution_106_continue true true true false = false) ∧
+      constitution_106_continue true true true true = true := by constructor <;> rfl
+theorem constitution_106_continue_rejecting_assignment :
+    constitution_106_continue false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Colonial parliamentary powers continue at establishment or admission except those exclusively vested in the Commonwealth or withdrawn from the State.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 107 Saving of Power of State Parliaments..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 85ec5b21b8f4f1fa395d903060df0b86e1d4d55b9afa776a6c331a6c7a3bda03. -/
+def constitution_107_continue (colonialParliamentPower colonyBecameState exclusivelyVestedInCommonwealth withdrawnFromState : Bool) : Bool :=
+  (colonialParliamentPower && colonyBecameState && (!(exclusivelyVestedInCommonwealth || withdrawnFromState)))
+theorem constitution_107_continue_satisfying_assignment :
+    constitution_107_continue true true false false = true := rfl
+theorem constitution_107_continue_depends_on_colonialParliamentPower :
+    (constitution_107_continue false true false false = false) ∧
+      constitution_107_continue true true false false = true := by constructor <;> rfl
+theorem constitution_107_continue_depends_on_colonyBecameState :
+    (constitution_107_continue true false false false = false) ∧
+      constitution_107_continue true true false false = true := by constructor <;> rfl
+theorem constitution_107_continue_depends_on_exclusivelyVestedInCommonwealth :
+    (constitution_107_continue true true false false = true) ∧
+      constitution_107_continue true true true false = false := by constructor <;> rfl
+theorem constitution_107_continue_depends_on_withdrawnFromState :
+    (constitution_107_continue true true false false = true) ∧
+      constitution_107_continue true true false true = false := by constructor <;> rfl
+theorem constitution_107_continue_rejecting_assignment :
+    constitution_107_continue false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Colonial laws on matters within Commonwealth powers continue in the State subject to the Constitution.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 108 Saving of State laws..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: e98948f1ef13f46ebe85fa8587473a8de3b350fb69db780cde97e447730b92b8. -/
+def constitution_108_continue (lawInForceInColony colonyBecameState withinCommonwealthPowers subjectToConstitution : Bool) : Bool :=
+  (lawInForceInColony && colonyBecameState && withinCommonwealthPowers && subjectToConstitution)
+theorem constitution_108_continue_satisfying_assignment :
+    constitution_108_continue true true true true = true := rfl
+theorem constitution_108_continue_depends_on_lawInForceInColony :
+    (constitution_108_continue false true true true = false) ∧
+      constitution_108_continue true true true true = true := by constructor <;> rfl
+theorem constitution_108_continue_depends_on_colonyBecameState :
+    (constitution_108_continue true false true true = false) ∧
+      constitution_108_continue true true true true = true := by constructor <;> rfl
+theorem constitution_108_continue_depends_on_withinCommonwealthPowers :
+    (constitution_108_continue true true false true = false) ∧
+      constitution_108_continue true true true true = true := by constructor <;> rfl
+theorem constitution_108_continue_depends_on_subjectToConstitution :
+    (constitution_108_continue true true true false = false) ∧
+      constitution_108_continue true true true true = true := by constructor <;> rfl
+theorem constitution_108_continue_rejecting_assignment :
+    constitution_108_continue false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Until Commonwealth provision is made, the State Parliament has the former colonial powers of alteration and repeal.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 108 Saving of State laws..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: e98948f1ef13f46ebe85fa8587473a8de3b350fb69db780cde97e447730b92b8. -/
+def constitution_108_alter (continuedLaw noCommonwealthProvisionYet formerColonialAlterOrRepealPower : Bool) : Bool :=
+  (continuedLaw && noCommonwealthProvisionYet && formerColonialAlterOrRepealPower)
+theorem constitution_108_alter_satisfying_assignment :
+    constitution_108_alter true true true = true := rfl
+theorem constitution_108_alter_depends_on_continuedLaw :
+    (constitution_108_alter false true true = false) ∧
+      constitution_108_alter true true true = true := by constructor <;> rfl
+theorem constitution_108_alter_depends_on_noCommonwealthProvisionYet :
+    (constitution_108_alter true false true = false) ∧
+      constitution_108_alter true true true = true := by constructor <;> rfl
+theorem constitution_108_alter_depends_on_formerColonialAlterOrRepealPower :
+    (constitution_108_alter true true false = false) ∧
+      constitution_108_alter true true true = true := by constructor <;> rfl
+theorem constitution_108_alter_rejecting_assignment :
+    constitution_108_alter false false false = false := rfl
+
+/- Reviewed on 2026-12-18. References to a State Governor extend to the current Governor or other chief executive officer or administrator of its government.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 110 Provisions referring to Governor..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 9e3f02b8473bac6a4ace3581a1243505f788f8bdcb7a584b760948fb69e0831e. -/
+def constitution_110_governor (provisionRefersStateGovernor governorForTimeBeingOrChiefExecutiveOrAdministrator : Bool) : Bool :=
+  (provisionRefersStateGovernor && governorForTimeBeingOrChiefExecutiveOrAdministrator)
+theorem constitution_110_governor_satisfying_assignment :
+    constitution_110_governor true true = true := rfl
+theorem constitution_110_governor_depends_on_provisionRefersStateGovernor :
+    (constitution_110_governor false true = false) ∧
+      constitution_110_governor true true = true := by constructor <;> rfl
+theorem constitution_110_governor_depends_on_governorForTimeBeingOrChiefExecutiveOrAdministrator :
+    (constitution_110_governor true false = false) ∧
+      constitution_110_governor true true = true := by constructor <;> rfl
+theorem constitution_110_governor_rejecting_assignment :
+    constitution_110_governor false false = false := rfl
+
 def constitution_legislative_power_truth_table : List Bool :=
   (booleanAssignments 1).map (fun inputs =>
     match inputs with
@@ -9645,5 +10245,353 @@ theorem constitution_100_water_input_assignments_are_distinct : (booleanAssignme
 theorem constitution_100_water_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
 theorem constitution_100_water_truth_table_true_count : booleanTrueCount constitution_100_water_truth_table = 1 := by decide
 theorem constitution_100_water_truth_table_false_count : booleanFalseCount constitution_100_water_truth_table = 63 := by decide
+
+def constitution_101_commission_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [interStateCommission, powersDeemedNecessaryByParliament, withinCommonwealth, constitutionalTradeCommerceOrLawUnderIt, adjudicationOrAdministration] =>
+        constitution_101_commission interStateCommission powersDeemedNecessaryByParliament withinCommonwealth constitutionalTradeCommerceOrLawUnderIt adjudicationOrAdministration
+    | _ => false)
+theorem constitution_101_commission_truth_table_row_count : constitution_101_commission_truth_table.length = 32 := by simp [constitution_101_commission_truth_table, booleanAssignments_length]
+theorem constitution_101_commission_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem constitution_101_commission_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem constitution_101_commission_truth_table_true_count : booleanTrueCount constitution_101_commission_truth_table = 1 := by decide
+theorem constitution_101_commission_truth_table_false_count : booleanFalseCount constitution_101_commission_truth_table = 31 := by decide
+
+def constitution_102_forbid_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [tradeCommerceLaw, railwayPreferenceOrDiscrimination, stateOrStateAuthority, commissionAdjudged, undueUnreasonable, unjustToState, dueRegardFinancialResponsibilities] =>
+        constitution_102_forbid tradeCommerceLaw railwayPreferenceOrDiscrimination stateOrStateAuthority commissionAdjudged undueUnreasonable unjustToState dueRegardFinancialResponsibilities
+    | _ => false)
+theorem constitution_102_forbid_truth_table_row_count : constitution_102_forbid_truth_table.length = 128 := by simp [constitution_102_forbid_truth_table, booleanAssignments_length]
+theorem constitution_102_forbid_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem constitution_102_forbid_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem constitution_102_forbid_truth_table_true_count : booleanTrueCount constitution_102_forbid_truth_table = 3 := by decide
+theorem constitution_102_forbid_truth_table_false_count : booleanFalseCount constitution_102_forbid_truth_table = 125 := by decide
+
+def constitution_103_appointment_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [commissionMember, governorGeneralInCouncil] =>
+        constitution_103_appointment commissionMember governorGeneralInCouncil
+    | _ => false)
+theorem constitution_103_appointment_truth_table_row_count : constitution_103_appointment_truth_table.length = 4 := by simp [constitution_103_appointment_truth_table, booleanAssignments_length]
+theorem constitution_103_appointment_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_103_appointment_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_103_appointment_truth_table_true_count : booleanTrueCount constitution_103_appointment_truth_table = 1 := by decide
+theorem constitution_103_appointment_truth_table_false_count : booleanFalseCount constitution_103_appointment_truth_table = 3 := by decide
+
+def constitution_103_removal_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [governorGeneralInCouncil, bothHousesAddress, sameSession, provedMisbehaviourOrIncapacity] =>
+        constitution_103_removal governorGeneralInCouncil bothHousesAddress sameSession provedMisbehaviourOrIncapacity
+    | _ => false)
+theorem constitution_103_removal_truth_table_row_count : constitution_103_removal_truth_table.length = 16 := by simp [constitution_103_removal_truth_table, booleanAssignments_length]
+theorem constitution_103_removal_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_103_removal_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_103_removal_truth_table_true_count : booleanTrueCount constitution_103_removal_truth_table = 1 := by decide
+theorem constitution_103_removal_truth_table_false_count : booleanFalseCount constitution_103_removal_truth_table = 15 := by decide
+
+def constitution_103_remuneration_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [duringContinuance, diminished] =>
+        constitution_103_remuneration duringContinuance diminished
+    | _ => false)
+theorem constitution_103_remuneration_truth_table_row_count : constitution_103_remuneration_truth_table.length = 4 := by simp [constitution_103_remuneration_truth_table, booleanAssignments_length]
+theorem constitution_103_remuneration_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_103_remuneration_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_103_remuneration_truth_table_true_count : booleanTrueCount constitution_103_remuneration_truth_table = 1 := by decide
+theorem constitution_103_remuneration_truth_table_false_count : booleanFalseCount constitution_103_remuneration_truth_table = 3 := by decide
+
+def constitution_104_rate_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [stateOwnedRailway, carriageOfGoods, commissionDeemsNecessaryForStateDevelopment, equalWithinAndIncoming] =>
+        constitution_104_rate stateOwnedRailway carriageOfGoods commissionDeemsNecessaryForStateDevelopment equalWithinAndIncoming
+    | _ => false)
+theorem constitution_104_rate_truth_table_row_count : constitution_104_rate_truth_table.length = 16 := by simp [constitution_104_rate_truth_table, booleanAssignments_length]
+theorem constitution_104_rate_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_104_rate_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_104_rate_truth_table_true_count : booleanTrueCount constitution_104_rate_truth_table = 1 := by decide
+theorem constitution_104_rate_truth_table_false_count : booleanFalseCount constitution_104_rate_truth_table = 15 := by decide
+
+def constitution_105_takeover_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [parliament, publicStateDebt, wholeDebt, proportionByPopulationLatestStatistics] =>
+        constitution_105_takeover parliament publicStateDebt wholeDebt proportionByPopulationLatestStatistics
+    | _ => false)
+theorem constitution_105_takeover_truth_table_row_count : constitution_105_takeover_truth_table.length = 16 := by simp [constitution_105_takeover_truth_table, booleanAssignments_length]
+theorem constitution_105_takeover_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_105_takeover_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_105_takeover_truth_table_true_count : booleanTrueCount constitution_105_takeover_truth_table = 3 := by decide
+theorem constitution_105_takeover_truth_table_false_count : booleanFalseCount constitution_105_takeover_truth_table = 13 := by decide
+
+def constitution_105_restructure_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [debtTakenOver, conversionRenewalOrConsolidation] =>
+        constitution_105_restructure debtTakenOver conversionRenewalOrConsolidation
+    | _ => false)
+theorem constitution_105_restructure_truth_table_row_count : constitution_105_restructure_truth_table.length = 4 := by simp [constitution_105_restructure_truth_table, booleanAssignments_length]
+theorem constitution_105_restructure_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_105_restructure_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_105_restructure_truth_table_true_count : booleanTrueCount constitution_105_restructure_truth_table = 1 := by decide
+theorem constitution_105_restructure_truth_table_false_count : booleanFalseCount constitution_105_restructure_truth_table = 3 := by decide
+
+def constitution_105_indemnity_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [state, debtTakenOver] =>
+        constitution_105_indemnity state debtTakenOver
+    | _ => false)
+theorem constitution_105_indemnity_truth_table_row_count : constitution_105_indemnity_truth_table.length = 4 := by simp [constitution_105_indemnity_truth_table, booleanAssignments_length]
+theorem constitution_105_indemnity_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_105_indemnity_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_105_indemnity_truth_table_true_count : booleanTrueCount constitution_105_indemnity_truth_table = 1 := by decide
+theorem constitution_105_indemnity_truth_table_false_count : booleanFalseCount constitution_105_indemnity_truth_table = 3 := by decide
+
+def constitution_105_interest_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [interestOnTakenOverDebt, surplusPayableToState] =>
+        constitution_105_interest interestOnTakenOverDebt surplusPayableToState
+    | _ => false)
+theorem constitution_105_interest_truth_table_row_count : constitution_105_interest_truth_table.length = 4 := by simp [constitution_105_interest_truth_table, booleanAssignments_length]
+theorem constitution_105_interest_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_105_interest_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_105_interest_truth_table_true_count : booleanTrueCount constitution_105_interest_truth_table = 1 := by decide
+theorem constitution_105_interest_truth_table_false_count : booleanFalseCount constitution_105_interest_truth_table = 3 := by decide
+
+def constitution_105_deficiency_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [interestOnTakenOverDebt, surplusInsufficientOrAbsent] =>
+        constitution_105_deficiency interestOnTakenOverDebt surplusInsufficientOrAbsent
+    | _ => false)
+theorem constitution_105_deficiency_truth_table_row_count : constitution_105_deficiency_truth_table.length = 4 := by simp [constitution_105_deficiency_truth_table, booleanAssignments_length]
+theorem constitution_105_deficiency_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_105_deficiency_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_105_deficiency_truth_table_true_count : booleanTrueCount constitution_105_deficiency_truth_table = 1 := by decide
+theorem constitution_105_deficiency_truth_table_false_count : booleanFalseCount constitution_105_deficiency_truth_table = 3 := by decide
+
+def constitution_105a_agreement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [commonwealthAndStates, publicStateDebts] =>
+        constitution_105a_agreement commonwealthAndStates publicStateDebts
+    | _ => false)
+theorem constitution_105a_agreement_truth_table_row_count : constitution_105a_agreement_truth_table.length = 4 := by simp [constitution_105a_agreement_truth_table, booleanAssignments_length]
+theorem constitution_105a_agreement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_105a_agreement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_105a_agreement_truth_table_true_count : booleanTrueCount constitution_105a_agreement_truth_table = 1 := by decide
+theorem constitution_105a_agreement_truth_table_false_count : booleanFalseCount constitution_105a_agreement_truth_table = 3 := by decide
+
+def constitution_105a_takeover_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [agreementPublicStateDebt, takingOver] =>
+        constitution_105a_takeover agreementPublicStateDebt takingOver
+    | _ => false)
+theorem constitution_105a_takeover_truth_table_row_count : constitution_105a_takeover_truth_table.length = 4 := by simp [constitution_105a_takeover_truth_table, booleanAssignments_length]
+theorem constitution_105a_takeover_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_105a_takeover_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_105a_takeover_truth_table_true_count : booleanTrueCount constitution_105a_takeover_truth_table = 1 := by decide
+theorem constitution_105a_takeover_truth_table_false_count : booleanFalseCount constitution_105a_takeover_truth_table = 3 := by decide
+
+def constitution_105a_management_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [agreementPublicStateDebt, management] =>
+        constitution_105a_management agreementPublicStateDebt management
+    | _ => false)
+theorem constitution_105a_management_truth_table_row_count : constitution_105a_management_truth_table.length = 4 := by simp [constitution_105a_management_truth_table, booleanAssignments_length]
+theorem constitution_105a_management_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_105a_management_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_105a_management_truth_table_true_count : booleanTrueCount constitution_105a_management_truth_table = 1 := by decide
+theorem constitution_105a_management_truth_table_false_count : booleanFalseCount constitution_105a_management_truth_table = 3 := by decide
+
+def constitution_105a_interest_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [agreementPublicStateDebt, interestOrSinkingFunds] =>
+        constitution_105a_interest agreementPublicStateDebt interestOrSinkingFunds
+    | _ => false)
+theorem constitution_105a_interest_truth_table_row_count : constitution_105a_interest_truth_table.length = 4 := by simp [constitution_105a_interest_truth_table, booleanAssignments_length]
+theorem constitution_105a_interest_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_105a_interest_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_105a_interest_truth_table_true_count : booleanTrueCount constitution_105a_interest_truth_table = 1 := by decide
+theorem constitution_105a_interest_truth_table_false_count : booleanFalseCount constitution_105a_interest_truth_table = 3 := by decide
+
+def constitution_105a_redemption_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [agreementPublicStateDebt, consolidationRenewalConversionRedemption] =>
+        constitution_105a_redemption agreementPublicStateDebt consolidationRenewalConversionRedemption
+    | _ => false)
+theorem constitution_105a_redemption_truth_table_row_count : constitution_105a_redemption_truth_table.length = 4 := by simp [constitution_105a_redemption_truth_table, booleanAssignments_length]
+theorem constitution_105a_redemption_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_105a_redemption_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_105a_redemption_truth_table_true_count : booleanTrueCount constitution_105a_redemption_truth_table = 1 := by decide
+theorem constitution_105a_redemption_truth_table_false_count : booleanFalseCount constitution_105a_redemption_truth_table = 3 := by decide
+
+def constitution_105a_indemnity_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [agreementPublicStateDebt, indemnification] =>
+        constitution_105a_indemnity agreementPublicStateDebt indemnification
+    | _ => false)
+theorem constitution_105a_indemnity_truth_table_row_count : constitution_105a_indemnity_truth_table.length = 4 := by simp [constitution_105a_indemnity_truth_table, booleanAssignments_length]
+theorem constitution_105a_indemnity_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_105a_indemnity_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_105a_indemnity_truth_table_true_count : booleanTrueCount constitution_105a_indemnity_truth_table = 1 := by decide
+theorem constitution_105a_indemnity_truth_table_false_count : booleanFalseCount constitution_105a_indemnity_truth_table = 3 := by decide
+
+def constitution_105a_borrowing_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [agreementPublicStateDebt, borrowingByOrForStatesOrCommonwealth] =>
+        constitution_105a_borrowing agreementPublicStateDebt borrowingByOrForStatesOrCommonwealth
+    | _ => false)
+theorem constitution_105a_borrowing_truth_table_row_count : constitution_105a_borrowing_truth_table.length = 4 := by simp [constitution_105a_borrowing_truth_table, booleanAssignments_length]
+theorem constitution_105a_borrowing_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_105a_borrowing_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_105a_borrowing_truth_table_true_count : booleanTrueCount constitution_105a_borrowing_truth_table = 1 := by decide
+theorem constitution_105a_borrowing_truth_table_false_count : booleanFalseCount constitution_105a_borrowing_truth_table = 3 := by decide
+
+def constitution_105a_validate_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [parliamentLaw, agreementUnderSection, madeBeforeCommencement] =>
+        constitution_105a_validate parliamentLaw agreementUnderSection madeBeforeCommencement
+    | _ => false)
+theorem constitution_105a_validate_truth_table_row_count : constitution_105a_validate_truth_table.length = 8 := by simp [constitution_105a_validate_truth_table, booleanAssignments_length]
+theorem constitution_105a_validate_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_105a_validate_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_105a_validate_truth_table_true_count : booleanTrueCount constitution_105a_validate_truth_table = 1 := by decide
+theorem constitution_105a_validate_truth_table_false_count : booleanFalseCount constitution_105a_validate_truth_table = 7 := by decide
+
+def constitution_105a_carry_out_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [parliamentLaw, agreementUnderSection, carriesOutByParties] =>
+        constitution_105a_carry_out parliamentLaw agreementUnderSection carriesOutByParties
+    | _ => false)
+theorem constitution_105a_carry_out_truth_table_row_count : constitution_105a_carry_out_truth_table.length = 8 := by simp [constitution_105a_carry_out_truth_table, booleanAssignments_length]
+theorem constitution_105a_carry_out_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_105a_carry_out_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_105a_carry_out_truth_table_true_count : booleanTrueCount constitution_105a_carry_out_truth_table = 1 := by decide
+theorem constitution_105a_carry_out_truth_table_false_count : booleanFalseCount constitution_105a_carry_out_truth_table = 7 := by decide
+
+def constitution_105a_vary_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [agreementUnderSection, byParties, variationOrRescission] =>
+        constitution_105a_vary agreementUnderSection byParties variationOrRescission
+    | _ => false)
+theorem constitution_105a_vary_truth_table_row_count : constitution_105a_vary_truth_table.length = 8 := by simp [constitution_105a_vary_truth_table, booleanAssignments_length]
+theorem constitution_105a_vary_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_105a_vary_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_105a_vary_truth_table_true_count : booleanTrueCount constitution_105a_vary_truth_table = 1 := by decide
+theorem constitution_105a_vary_truth_table_false_count : booleanFalseCount constitution_105a_vary_truth_table = 7 := by decide
+
+def constitution_105a_binding_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [agreementOrVariation, commonwealthOrStateParty] =>
+        constitution_105a_binding agreementOrVariation commonwealthOrStateParty
+    | _ => false)
+theorem constitution_105a_binding_truth_table_row_count : constitution_105a_binding_truth_table.length = 4 := by simp [constitution_105a_binding_truth_table, booleanAssignments_length]
+theorem constitution_105a_binding_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_105a_binding_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_105a_binding_truth_table_true_count : booleanTrueCount constitution_105a_binding_truth_table = 1 := by decide
+theorem constitution_105a_binding_truth_table_false_count : booleanFalseCount constitution_105a_binding_truth_table = 3 := by decide
+
+def constitution_105a_override_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bindingAgreementOrVariation, contraryConstitutionOrLaw] =>
+        constitution_105a_override bindingAgreementOrVariation contraryConstitutionOrLaw
+    | _ => false)
+theorem constitution_105a_override_truth_table_row_count : constitution_105a_override_truth_table.length = 4 := by simp [constitution_105a_override_truth_table, booleanAssignments_length]
+theorem constitution_105a_override_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_105a_override_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_105a_override_truth_table_true_count : booleanTrueCount constitution_105a_override_truth_table = 1 := by decide
+theorem constitution_105a_override_truth_table_false_count : booleanFalseCount constitution_105a_override_truth_table = 3 := by decide
+
+def constitution_105a_independent_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [powerUnder105A] =>
+        constitution_105a_independent powerUnder105A
+    | _ => false)
+theorem constitution_105a_independent_truth_table_row_count : constitution_105a_independent_truth_table.length = 2 := by simp [constitution_105a_independent_truth_table, booleanAssignments_length]
+theorem constitution_105a_independent_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_105a_independent_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_105a_independent_truth_table_true_count : booleanTrueCount constitution_105a_independent_truth_table = 1 := by decide
+theorem constitution_105a_independent_truth_table_false_count : booleanFalseCount constitution_105a_independent_truth_table = 1 := by decide
+
+def constitution_106_continue_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [stateConstitution, subjectToCommonwealthConstitution, atEstablishmentOrAdmission, notAlteredAccordingToStateConstitution] =>
+        constitution_106_continue stateConstitution subjectToCommonwealthConstitution atEstablishmentOrAdmission notAlteredAccordingToStateConstitution
+    | _ => false)
+theorem constitution_106_continue_truth_table_row_count : constitution_106_continue_truth_table.length = 16 := by simp [constitution_106_continue_truth_table, booleanAssignments_length]
+theorem constitution_106_continue_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_106_continue_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_106_continue_truth_table_true_count : booleanTrueCount constitution_106_continue_truth_table = 1 := by decide
+theorem constitution_106_continue_truth_table_false_count : booleanFalseCount constitution_106_continue_truth_table = 15 := by decide
+
+def constitution_107_continue_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [colonialParliamentPower, colonyBecameState, exclusivelyVestedInCommonwealth, withdrawnFromState] =>
+        constitution_107_continue colonialParliamentPower colonyBecameState exclusivelyVestedInCommonwealth withdrawnFromState
+    | _ => false)
+theorem constitution_107_continue_truth_table_row_count : constitution_107_continue_truth_table.length = 16 := by simp [constitution_107_continue_truth_table, booleanAssignments_length]
+theorem constitution_107_continue_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_107_continue_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_107_continue_truth_table_true_count : booleanTrueCount constitution_107_continue_truth_table = 1 := by decide
+theorem constitution_107_continue_truth_table_false_count : booleanFalseCount constitution_107_continue_truth_table = 15 := by decide
+
+def constitution_108_continue_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [lawInForceInColony, colonyBecameState, withinCommonwealthPowers, subjectToConstitution] =>
+        constitution_108_continue lawInForceInColony colonyBecameState withinCommonwealthPowers subjectToConstitution
+    | _ => false)
+theorem constitution_108_continue_truth_table_row_count : constitution_108_continue_truth_table.length = 16 := by simp [constitution_108_continue_truth_table, booleanAssignments_length]
+theorem constitution_108_continue_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_108_continue_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_108_continue_truth_table_true_count : booleanTrueCount constitution_108_continue_truth_table = 1 := by decide
+theorem constitution_108_continue_truth_table_false_count : booleanFalseCount constitution_108_continue_truth_table = 15 := by decide
+
+def constitution_108_alter_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [continuedLaw, noCommonwealthProvisionYet, formerColonialAlterOrRepealPower] =>
+        constitution_108_alter continuedLaw noCommonwealthProvisionYet formerColonialAlterOrRepealPower
+    | _ => false)
+theorem constitution_108_alter_truth_table_row_count : constitution_108_alter_truth_table.length = 8 := by simp [constitution_108_alter_truth_table, booleanAssignments_length]
+theorem constitution_108_alter_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_108_alter_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_108_alter_truth_table_true_count : booleanTrueCount constitution_108_alter_truth_table = 1 := by decide
+theorem constitution_108_alter_truth_table_false_count : booleanFalseCount constitution_108_alter_truth_table = 7 := by decide
+
+def constitution_110_governor_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [provisionRefersStateGovernor, governorForTimeBeingOrChiefExecutiveOrAdministrator] =>
+        constitution_110_governor provisionRefersStateGovernor governorForTimeBeingOrChiefExecutiveOrAdministrator
+    | _ => false)
+theorem constitution_110_governor_truth_table_row_count : constitution_110_governor_truth_table.length = 4 := by simp [constitution_110_governor_truth_table, booleanAssignments_length]
+theorem constitution_110_governor_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_110_governor_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_110_governor_truth_table_true_count : booleanTrueCount constitution_110_governor_truth_table = 1 := by decide
+theorem constitution_110_governor_truth_table_false_count : booleanFalseCount constitution_110_governor_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

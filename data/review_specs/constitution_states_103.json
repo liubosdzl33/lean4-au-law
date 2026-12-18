@@ -1,0 +1,124 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "103",
+  "provision_key": "v3:64c59405e92ba7c9ad5c086cda1b03b35d69790c2a2d2e6836a34360633be0e8",
+  "provision_sha256": "05c40800cec434bbf9cbeaf00fe2db2070f9f441b71384c361953a4f4ec7c406",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "103": {
+      "start": 0,
+      "end": 568,
+      "sha256": "05c40800cec434bbf9cbeaf00fe2db2070f9f441b71384c361953a4f4ec7c406"
+    },
+    "103(i)": {
+      "start": 102,
+      "end": 161,
+      "sha256": "1baf91b08d69edd149287b89c311eb87cb665816577c4ced7354c75c4d2f2383"
+    },
+    "103(ii)": {
+      "start": 162,
+      "end": 420,
+      "sha256": "6c4980bc14cc582b710ede6e96d9a62e35f770bbdd973044822dfd76aa0a0dab"
+    },
+    "103(iii)": {
+      "start": 421,
+      "end": 568,
+      "sha256": "47f4111ad83401f73b73dd3ec818e13c25de79df026e5b1cbb33a5433ca79707"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_103_appointment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "commissionMember",
+        "governorGeneralInCouncil"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commissionMember"
+          },
+          {
+            "var": "governorGeneralInCouncil"
+          }
+        ]
+      },
+      "review_note": "Commission members are appointed by the Governor-General in Council.",
+      "passage_ids": [
+        "103(i)"
+      ]
+    },
+    {
+      "id": "constitution_103_removal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "governorGeneralInCouncil",
+        "bothHousesAddress",
+        "sameSession",
+        "provedMisbehaviourOrIncapacity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "governorGeneralInCouncil"
+          },
+          {
+            "var": "bothHousesAddress"
+          },
+          {
+            "var": "sameSession"
+          },
+          {
+            "var": "provedMisbehaviourOrIncapacity"
+          }
+        ]
+      },
+      "review_note": "Early removal requires the specified same-session address of both Houses on proved misbehaviour or incapacity.",
+      "passage_ids": [
+        "103(ii)"
+      ]
+    },
+    {
+      "id": "constitution_103_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 7,
+      "unit": "years",
+      "review_note": "The ordinary term is seven years.",
+      "passage_ids": [
+        "103(ii)"
+      ]
+    },
+    {
+      "id": "constitution_103_remuneration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "duringContinuance",
+        "diminished"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "duringContinuance"
+          },
+          {
+            "not": {
+              "var": "diminished"
+            }
+          }
+        ]
+      },
+      "review_note": "Parliament may fix remuneration, which cannot be diminished during continuance in office.",
+      "passage_ids": [
+        "103(iii)"
+      ]
+    }
+  ]
+}

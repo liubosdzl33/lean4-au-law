@@ -1,0 +1,42 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "110",
+  "provision_key": "v3:029de6ba89cc803c4ae3964e6865f9bcde704ce75ba9e89d0e1bb2e2c6708dfd",
+  "provision_sha256": "9e3f02b8473bac6a4ace3581a1243505f788f8bdcb7a584b760948fb69e0831e",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "110": {
+      "start": 0,
+      "end": 258,
+      "sha256": "9e3f02b8473bac6a4ace3581a1243505f788f8bdcb7a584b760948fb69e0831e"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_110_governor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "provisionRefersStateGovernor",
+        "governorForTimeBeingOrChiefExecutiveOrAdministrator"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "provisionRefersStateGovernor"
+          },
+          {
+            "var": "governorForTimeBeingOrChiefExecutiveOrAdministrator"
+          }
+        ]
+      },
+      "review_note": "References to a State Governor extend to the current Governor or other chief executive officer or administrator of its government.",
+      "passage_ids": [
+        "110"
+      ]
+    }
+  ]
+}

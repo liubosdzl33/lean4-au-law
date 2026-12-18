@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "44669a49fddaa980cb646ae490974a0de881514a7c8307a8ce58be29f2934abb",
+  "scenarios_sha256": "3198c53aaf610fc4251fe46e275060ad7a264da9bd5559be11cb83db9838f446",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -25178,6 +25178,172 @@
           "source_key": "commonwealth-of-australia-constitution-act",
           "provision": "100",
           "sha256": "fbd004e6dcd7726e698b666e4c5c8a4a51333271ab99b6382dafa5439ec687f7"
+        }
+      ]
+    },
+    {
+      "id": "constitution-states-preference-unadjudicated",
+      "interpretation": "Section 102 requires the Commission to adjudge the preference or discrimination.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 3,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_102_forbid",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "102",
+          "sha256": "f415f7d8e05275477417e5190c4e441fc4a12326a08ef651175c2e4ce3295a24"
+        }
+      ]
+    },
+    {
+      "id": "constitution-states-rate-unequal",
+      "interpretation": "The section 104 saving requires equal application to within-State and incoming goods.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_104_rate",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "104",
+          "sha256": "4248e712edaed63ed3c873d9576b34b2291d09f8daa9107f31554964b74c7840"
+        }
+      ]
+    },
+    {
+      "id": "constitution-states-validation-later",
+      "interpretation": "The validation power in subsection 105A(2) concerns earlier agreements.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_105a_validate",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "105A",
+          "sha256": "87731b89bb08e8863eabe7f65e42d77aeb41e530de6baa537f650f0ac1d19fad"
+        }
+      ]
+    },
+    {
+      "id": "constitution-states-unilateral-variation",
+      "interpretation": "Variation or rescission under subsection 105A(4) is by the parties.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_105a_vary",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "105A",
+          "sha256": "1500a1432fa259a56d93d5a28a584103ad86089d78d66c8bf7ef5db58edd450b"
+        }
+      ]
+    },
+    {
+      "id": "constitution-states-exclusive-state-power",
+      "interpretation": "Section 107 does not preserve powers exclusively vested in the Commonwealth.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_107_continue",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "107",
+          "sha256": "11b7bfbea3e9b3be3faeac2c45a8b4835d5a873470b34c0c28ed4ea94d297e1a"
+        }
+      ]
+    },
+    {
+      "id": "constitution-states-withdrawn-state-power",
+      "interpretation": "Section 107 does not preserve powers withdrawn from State Parliament.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_107_continue",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "107",
+          "sha256": "11b7bfbea3e9b3be3faeac2c45a8b4835d5a873470b34c0c28ed4ea94d297e1a"
+        }
+      ]
+    },
+    {
+      "id": "constitution-states-alter-after-commonwealth",
+      "interpretation": "The section 108 saving of alteration powers lasts until Commonwealth provision.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_108_alter",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "108",
+          "sha256": "2cac305d18ba00fb4ade250ca66a1a13e5aaa988386460166153b90c2981f763"
+        }
+      ]
+    },
+    {
+      "id": "constitution-states-agreement-and-inconsistency",
+      "interpretation": "Binding effect under section 105A and section 109 inconsistency can both be relevant to supplied facts. They concern different legal effects.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 8,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "agreement": true,
+          "contrary": true,
+          "stateLaw": true,
+          "commonwealthLaw": true,
+          "inconsistent": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_105a_override",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "105A",
+          "sha256": "5fea5286f0e27f685ab22b8b5e70e650c49d924821bfe36b615727282c0e3c64"
+        },
+        {
+          "id": "constitution_state_invalid_extent",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "109",
+          "sha256": "e4e80f2c5ce59cac0d4279df64ff4e07582909268e729aa9bd979892a8d98ddb"
         }
       ]
     }

@@ -1,0 +1,66 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "102",
+  "provision_key": "v3:f44765be0d27aa29c84cd4b95696a7e60fdf2ae968eb4a2c6cca8a897af9bd6d",
+  "provision_sha256": "4cd065d96aedbde658adaf017734e5e5d81eaed3474d7f942943bbc4395f5249",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "102": {
+      "start": 0,
+      "end": 655,
+      "sha256": "4cd065d96aedbde658adaf017734e5e5d81eaed3474d7f942943bbc4395f5249"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_102_forbid",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "tradeCommerceLaw",
+        "railwayPreferenceOrDiscrimination",
+        "stateOrStateAuthority",
+        "commissionAdjudged",
+        "undueUnreasonable",
+        "unjustToState",
+        "dueRegardFinancialResponsibilities"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerceLaw"
+          },
+          {
+            "var": "railwayPreferenceOrDiscrimination"
+          },
+          {
+            "var": "stateOrStateAuthority"
+          },
+          {
+            "var": "commissionAdjudged"
+          },
+          {
+            "var": "dueRegardFinancialResponsibilities"
+          },
+          {
+            "or": [
+              {
+                "var": "undueUnreasonable"
+              },
+              {
+                "var": "unjustToState"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Parliament may forbid railway preferences or discrimination by a State or its authority when adjudged undue and unreasonable or unjust to a State by the Commission, with due regard to State railway financial responsibilities.",
+      "passage_ids": [
+        "102"
+      ]
+    }
+  ]
+}

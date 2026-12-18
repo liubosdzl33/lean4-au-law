@@ -65,9 +65,10 @@ def validate_passage(label: str, span: dict, provision: str, text: str, *, app_c
     else:
         component = label.rsplit("(", 1)[1][:-1]
         marker = f"({component})"
-        roman_marker = f"({component}.)" if re.fullmatch(r"[ivx]+A?", component) else None
+        dotted_marker = (f"({component}.)" if re.fullmatch(r"(?:[ivx]+A?|[0-9]+[A-Z]?)", component)
+                         else None)
         if not (text[start:end].startswith(marker)
-                or (roman_marker and text[start:end].startswith(roman_marker))):
+                or (dotted_marker and text[start:end].startswith(dotted_marker))):
             raise ValueError(f"passage does not match source: {label}")
 
 

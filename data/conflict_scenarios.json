@@ -42201,6 +42201,288 @@
       },
       "expect": "disjoint",
       "interpretation": "Section 100 expressly concerns trade or commerce laws or regulations."
+    },
+    {
+      "id": "constitution-states-preference-unadjudicated",
+      "variables": [
+        "law",
+        "preference",
+        "authority",
+        "adjudged",
+        "undue",
+        "unjust",
+        "regard"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_102_forbid",
+          "inputs": {
+            "tradeCommerceLaw": {
+              "var": "law"
+            },
+            "railwayPreferenceOrDiscrimination": {
+              "var": "preference"
+            },
+            "stateOrStateAuthority": {
+              "var": "authority"
+            },
+            "commissionAdjudged": {
+              "var": "adjudged"
+            },
+            "undueUnreasonable": {
+              "var": "undue"
+            },
+            "unjustToState": {
+              "var": "unjust"
+            },
+            "dueRegardFinancialResponsibilities": {
+              "var": "regard"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "adjudged"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 102 requires the Commission to adjudge the preference or discrimination."
+    },
+    {
+      "id": "constitution-states-rate-unequal",
+      "variables": [
+        "railway",
+        "goods",
+        "necessary",
+        "equal"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_104_rate",
+          "inputs": {
+            "stateOwnedRailway": {
+              "var": "railway"
+            },
+            "carriageOfGoods": {
+              "var": "goods"
+            },
+            "commissionDeemsNecessaryForStateDevelopment": {
+              "var": "necessary"
+            },
+            "equalWithinAndIncoming": {
+              "var": "equal"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "equal"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 104 saving requires equal application to within-State and incoming goods."
+    },
+    {
+      "id": "constitution-states-validation-later",
+      "variables": [
+        "law",
+        "agreement",
+        "before"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_105a_validate",
+          "inputs": {
+            "parliamentLaw": {
+              "var": "law"
+            },
+            "agreementUnderSection": {
+              "var": "agreement"
+            },
+            "madeBeforeCommencement": {
+              "var": "before"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "before"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The validation power in subsection 105A(2) concerns earlier agreements."
+    },
+    {
+      "id": "constitution-states-unilateral-variation",
+      "variables": [
+        "agreement",
+        "parties",
+        "variation"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_105a_vary",
+          "inputs": {
+            "agreementUnderSection": {
+              "var": "agreement"
+            },
+            "byParties": {
+              "var": "parties"
+            },
+            "variationOrRescission": {
+              "var": "variation"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "parties"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Variation or rescission under subsection 105A(4) is by the parties."
+    },
+    {
+      "id": "constitution-states-exclusive-state-power",
+      "variables": [
+        "power",
+        "state",
+        "exclusive",
+        "withdrawn"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_107_continue",
+          "inputs": {
+            "colonialParliamentPower": {
+              "var": "power"
+            },
+            "colonyBecameState": {
+              "var": "state"
+            },
+            "exclusivelyVestedInCommonwealth": {
+              "var": "exclusive"
+            },
+            "withdrawnFromState": {
+              "var": "withdrawn"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "exclusive"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 107 does not preserve powers exclusively vested in the Commonwealth."
+    },
+    {
+      "id": "constitution-states-withdrawn-state-power",
+      "variables": [
+        "power",
+        "state",
+        "exclusive",
+        "withdrawn"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_107_continue",
+          "inputs": {
+            "colonialParliamentPower": {
+              "var": "power"
+            },
+            "colonyBecameState": {
+              "var": "state"
+            },
+            "exclusivelyVestedInCommonwealth": {
+              "var": "exclusive"
+            },
+            "withdrawnFromState": {
+              "var": "withdrawn"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "withdrawn"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 107 does not preserve powers withdrawn from State Parliament."
+    },
+    {
+      "id": "constitution-states-alter-after-commonwealth",
+      "variables": [
+        "law",
+        "noProvision",
+        "formerPower"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_108_alter",
+          "inputs": {
+            "continuedLaw": {
+              "var": "law"
+            },
+            "noCommonwealthProvisionYet": {
+              "var": "noProvision"
+            },
+            "formerColonialAlterOrRepealPower": {
+              "var": "formerPower"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "noProvision"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 108 saving of alteration powers lasts until Commonwealth provision."
+    },
+    {
+      "id": "constitution-states-agreement-and-inconsistency",
+      "variables": [
+        "agreement",
+        "contrary",
+        "stateLaw",
+        "commonwealthLaw",
+        "inconsistent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_105a_override",
+          "inputs": {
+            "bindingAgreementOrVariation": {
+              "var": "agreement"
+            },
+            "contraryConstitutionOrLaw": {
+              "var": "contrary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "constitution_state_invalid_extent",
+          "inputs": {
+            "state_law": {
+              "var": "stateLaw"
+            },
+            "commonwealth_law": {
+              "var": "commonwealthLaw"
+            },
+            "inconsistent": {
+              "var": "inconsistent"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Binding effect under section 105A and section 109 inconsistency can both be relevant to supplied facts. They concern different legal effects."
     }
   ]
 }

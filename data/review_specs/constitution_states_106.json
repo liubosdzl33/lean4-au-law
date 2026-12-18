@@ -1,0 +1,50 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "106",
+  "provision_key": "v3:bd0c6fe52b9ca099840c17ded4f8ab6cb90cff2363e4273d8016305ba0b97740",
+  "provision_sha256": "8f0f9e4180c382907554d5e6baa343d4a1097b582b8c3ec30b9392527faf3f95",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "106": {
+      "start": 0,
+      "end": 309,
+      "sha256": "8f0f9e4180c382907554d5e6baa343d4a1097b582b8c3ec30b9392527faf3f95"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_106_continue",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "stateConstitution",
+        "subjectToCommonwealthConstitution",
+        "atEstablishmentOrAdmission",
+        "notAlteredAccordingToStateConstitution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateConstitution"
+          },
+          {
+            "var": "subjectToCommonwealthConstitution"
+          },
+          {
+            "var": "atEstablishmentOrAdmission"
+          },
+          {
+            "var": "notAlteredAccordingToStateConstitution"
+          }
+        ]
+      },
+      "review_note": "A State constitution continues as at establishment or admission, subject to the Commonwealth Constitution, until altered according to the State constitution.",
+      "passage_ids": [
+        "106"
+      ]
+    }
+  ]
+}

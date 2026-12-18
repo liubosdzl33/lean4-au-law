@@ -1,0 +1,146 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "105",
+  "provision_key": "v3:4effdc7d405e63d8a3502e6bd9842f840508f54cf04e48c3926d6f61ae68b6de",
+  "provision_sha256": "13bf5211adda96b585d3daf827dfaedbe6d8bab34c9a59b18439df213f268047",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "105": {
+      "start": 0,
+      "end": 715,
+      "sha256": "13bf5211adda96b585d3daf827dfaedbe6d8bab34c9a59b18439df213f268047"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_105_takeover",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "parliament",
+        "publicStateDebt",
+        "wholeDebt",
+        "proportionByPopulationLatestStatistics"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parliament"
+          },
+          {
+            "var": "publicStateDebt"
+          },
+          {
+            "or": [
+              {
+                "var": "wholeDebt"
+              },
+              {
+                "var": "proportionByPopulationLatestStatistics"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Parliament may take over State public debts or a proportion according to population in the latest Commonwealth statistics.",
+      "passage_ids": [
+        "105"
+      ]
+    },
+    {
+      "id": "constitution_105_restructure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "debtTakenOver",
+        "conversionRenewalOrConsolidation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "debtTakenOver"
+          },
+          {
+            "var": "conversionRenewalOrConsolidation"
+          }
+        ]
+      },
+      "review_note": "Taken-over debts or parts may be converted, renewed or consolidated.",
+      "passage_ids": [
+        "105"
+      ]
+    },
+    {
+      "id": "constitution_105_indemnity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "state",
+        "debtTakenOver"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state"
+          },
+          {
+            "var": "debtTakenOver"
+          }
+        ]
+      },
+      "review_note": "States indemnify the Commonwealth for debts taken over.",
+      "passage_ids": [
+        "105"
+      ]
+    },
+    {
+      "id": "constitution_105_interest",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "interestOnTakenOverDebt",
+        "surplusPayableToState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interestOnTakenOverDebt"
+          },
+          {
+            "var": "surplusPayableToState"
+          }
+        ]
+      },
+      "review_note": "Interest is deducted and retained from surplus revenue payable to States.",
+      "passage_ids": [
+        "105"
+      ]
+    },
+    {
+      "id": "constitution_105_deficiency",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "interestOnTakenOverDebt",
+        "surplusInsufficientOrAbsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interestOnTakenOverDebt"
+          },
+          {
+            "var": "surplusInsufficientOrAbsent"
+          }
+        ]
+      },
+      "review_note": "The States pay the deficiency or the whole interest when surplus is insufficient or absent.",
+      "passage_ids": [
+        "105"
+      ]
+    }
+  ]
+}

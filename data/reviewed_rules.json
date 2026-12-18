@@ -191121,6 +191121,878 @@
       "excerpt_sha256": "b78da1cd6e4659004bacc3ea3eaec76588a9d8d365224c13ef4f9c2f1077447a",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter IV. — Finance and Trade. / section 100 Nor abridge right to use water."
+    },
+    {
+      "id": "constitution_101_commission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commission has the adjudication and administration powers Parliament deems necessary to execute and maintain the specified constitutional trade provisions and laws.",
+      "boolean_inputs": [
+        "interStateCommission",
+        "powersDeemedNecessaryByParliament",
+        "withinCommonwealth",
+        "constitutionalTradeCommerceOrLawUnderIt",
+        "adjudicationOrAdministration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interStateCommission"
+          },
+          {
+            "var": "powersDeemedNecessaryByParliament"
+          },
+          {
+            "var": "withinCommonwealth"
+          },
+          {
+            "var": "constitutionalTradeCommerceOrLawUnderIt"
+          },
+          {
+            "var": "adjudicationOrAdministration"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "101",
+      "provision_key": "v3:8ce4b784a4b1f7d14aad85faf233d851d3ad190f107b532b48356d3d509ca141",
+      "extractor_version": 5,
+      "excerpt_sha256": "4fb1c66999b3f7edac8f1c4962a87525230686e2b0a6488d21c1ce2c0dba27f6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 101 Inter-State Commission."
+    },
+    {
+      "id": "constitution_102_forbid",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Parliament may forbid railway preferences or discrimination by a State or its authority when adjudged undue and unreasonable or unjust to a State by the Commission, with due regard to State railway financial responsibilities.",
+      "boolean_inputs": [
+        "tradeCommerceLaw",
+        "railwayPreferenceOrDiscrimination",
+        "stateOrStateAuthority",
+        "commissionAdjudged",
+        "undueUnreasonable",
+        "unjustToState",
+        "dueRegardFinancialResponsibilities"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "tradeCommerceLaw"
+          },
+          {
+            "var": "railwayPreferenceOrDiscrimination"
+          },
+          {
+            "var": "stateOrStateAuthority"
+          },
+          {
+            "var": "commissionAdjudged"
+          },
+          {
+            "var": "dueRegardFinancialResponsibilities"
+          },
+          {
+            "or": [
+              {
+                "var": "undueUnreasonable"
+              },
+              {
+                "var": "unjustToState"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "102",
+      "provision_key": "v3:f44765be0d27aa29c84cd4b95696a7e60fdf2ae968eb4a2c6cca8a897af9bd6d",
+      "extractor_version": 5,
+      "excerpt_sha256": "4cd065d96aedbde658adaf017734e5e5d81eaed3474d7f942943bbc4395f5249",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 102 Parliament may forbid preferences by State."
+    },
+    {
+      "id": "constitution_103_appointment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Commission members are appointed by the Governor-General in Council.",
+      "boolean_inputs": [
+        "commissionMember",
+        "governorGeneralInCouncil"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commissionMember"
+          },
+          {
+            "var": "governorGeneralInCouncil"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "103",
+      "provision_key": "v3:64c59405e92ba7c9ad5c086cda1b03b35d69790c2a2d2e6836a34360633be0e8",
+      "extractor_version": 5,
+      "excerpt_sha256": "05c40800cec434bbf9cbeaf00fe2db2070f9f441b71384c361953a4f4ec7c406",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 103 Commissioners’ appointment, tenure, and remuneration."
+    },
+    {
+      "id": "constitution_103_removal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Early removal requires the specified same-session address of both Houses on proved misbehaviour or incapacity.",
+      "boolean_inputs": [
+        "governorGeneralInCouncil",
+        "bothHousesAddress",
+        "sameSession",
+        "provedMisbehaviourOrIncapacity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "governorGeneralInCouncil"
+          },
+          {
+            "var": "bothHousesAddress"
+          },
+          {
+            "var": "sameSession"
+          },
+          {
+            "var": "provedMisbehaviourOrIncapacity"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "103",
+      "provision_key": "v3:64c59405e92ba7c9ad5c086cda1b03b35d69790c2a2d2e6836a34360633be0e8",
+      "extractor_version": 5,
+      "excerpt_sha256": "05c40800cec434bbf9cbeaf00fe2db2070f9f441b71384c361953a4f4ec7c406",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 103 Commissioners’ appointment, tenure, and remuneration."
+    },
+    {
+      "id": "constitution_103_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The ordinary term is seven years.",
+      "unit": "years",
+      "value": 7,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "103",
+      "provision_key": "v3:64c59405e92ba7c9ad5c086cda1b03b35d69790c2a2d2e6836a34360633be0e8",
+      "extractor_version": 5,
+      "excerpt_sha256": "05c40800cec434bbf9cbeaf00fe2db2070f9f441b71384c361953a4f4ec7c406",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 103 Commissioners’ appointment, tenure, and remuneration."
+    },
+    {
+      "id": "constitution_103_remuneration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Parliament may fix remuneration, which cannot be diminished during continuance in office.",
+      "boolean_inputs": [
+        "duringContinuance",
+        "diminished"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "duringContinuance"
+          },
+          {
+            "not": {
+              "var": "diminished"
+            }
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "103",
+      "provision_key": "v3:64c59405e92ba7c9ad5c086cda1b03b35d69790c2a2d2e6836a34360633be0e8",
+      "extractor_version": 5,
+      "excerpt_sha256": "05c40800cec434bbf9cbeaf00fe2db2070f9f441b71384c361953a4f4ec7c406",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 103 Commissioners’ appointment, tenure, and remuneration."
+    },
+    {
+      "id": "constitution_104_rate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Constitution does not render unlawful the specified State railway rate deemed necessary by the Commission and applying equally to within-State and incoming goods.",
+      "boolean_inputs": [
+        "stateOwnedRailway",
+        "carriageOfGoods",
+        "commissionDeemsNecessaryForStateDevelopment",
+        "equalWithinAndIncoming"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateOwnedRailway"
+          },
+          {
+            "var": "carriageOfGoods"
+          },
+          {
+            "var": "commissionDeemsNecessaryForStateDevelopment"
+          },
+          {
+            "var": "equalWithinAndIncoming"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "104",
+      "provision_key": "v3:cc4dcf350f925e12cbae56a56d51fd25eecb3ee9cf2bdc7dc5e6f8d70ab0ea53",
+      "extractor_version": 5,
+      "excerpt_sha256": "c25dc21573ada5f1e4de631ae5c44768fa067660807c8e8cc36280c01655ff99",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 104 Saving of certain rates."
+    },
+    {
+      "id": "constitution_105_takeover",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Parliament may take over State public debts or a proportion according to population in the latest Commonwealth statistics.",
+      "boolean_inputs": [
+        "parliament",
+        "publicStateDebt",
+        "wholeDebt",
+        "proportionByPopulationLatestStatistics"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parliament"
+          },
+          {
+            "var": "publicStateDebt"
+          },
+          {
+            "or": [
+              {
+                "var": "wholeDebt"
+              },
+              {
+                "var": "proportionByPopulationLatestStatistics"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "105",
+      "provision_key": "v3:4effdc7d405e63d8a3502e6bd9842f840508f54cf04e48c3926d6f61ae68b6de",
+      "extractor_version": 5,
+      "excerpt_sha256": "13bf5211adda96b585d3daf827dfaedbe6d8bab34c9a59b18439df213f268047",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 105 Taking over public debts of States."
+    },
+    {
+      "id": "constitution_105_restructure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Taken-over debts or parts may be converted, renewed or consolidated.",
+      "boolean_inputs": [
+        "debtTakenOver",
+        "conversionRenewalOrConsolidation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "debtTakenOver"
+          },
+          {
+            "var": "conversionRenewalOrConsolidation"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "105",
+      "provision_key": "v3:4effdc7d405e63d8a3502e6bd9842f840508f54cf04e48c3926d6f61ae68b6de",
+      "extractor_version": 5,
+      "excerpt_sha256": "13bf5211adda96b585d3daf827dfaedbe6d8bab34c9a59b18439df213f268047",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 105 Taking over public debts of States."
+    },
+    {
+      "id": "constitution_105_indemnity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "States indemnify the Commonwealth for debts taken over.",
+      "boolean_inputs": [
+        "state",
+        "debtTakenOver"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state"
+          },
+          {
+            "var": "debtTakenOver"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "105",
+      "provision_key": "v3:4effdc7d405e63d8a3502e6bd9842f840508f54cf04e48c3926d6f61ae68b6de",
+      "extractor_version": 5,
+      "excerpt_sha256": "13bf5211adda96b585d3daf827dfaedbe6d8bab34c9a59b18439df213f268047",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 105 Taking over public debts of States."
+    },
+    {
+      "id": "constitution_105_interest",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Interest is deducted and retained from surplus revenue payable to States.",
+      "boolean_inputs": [
+        "interestOnTakenOverDebt",
+        "surplusPayableToState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interestOnTakenOverDebt"
+          },
+          {
+            "var": "surplusPayableToState"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "105",
+      "provision_key": "v3:4effdc7d405e63d8a3502e6bd9842f840508f54cf04e48c3926d6f61ae68b6de",
+      "extractor_version": 5,
+      "excerpt_sha256": "13bf5211adda96b585d3daf827dfaedbe6d8bab34c9a59b18439df213f268047",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 105 Taking over public debts of States."
+    },
+    {
+      "id": "constitution_105_deficiency",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The States pay the deficiency or the whole interest when surplus is insufficient or absent.",
+      "boolean_inputs": [
+        "interestOnTakenOverDebt",
+        "surplusInsufficientOrAbsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interestOnTakenOverDebt"
+          },
+          {
+            "var": "surplusInsufficientOrAbsent"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "105",
+      "provision_key": "v3:4effdc7d405e63d8a3502e6bd9842f840508f54cf04e48c3926d6f61ae68b6de",
+      "extractor_version": 5,
+      "excerpt_sha256": "13bf5211adda96b585d3daf827dfaedbe6d8bab34c9a59b18439df213f268047",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 105 Taking over public debts of States."
+    },
+    {
+      "id": "constitution_105a_agreement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commonwealth may make agreements with States respecting their public debts. The following subjects are illustrative.",
+      "boolean_inputs": [
+        "commonwealthAndStates",
+        "publicStateDebts"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthAndStates"
+          },
+          {
+            "var": "publicStateDebts"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "105A",
+      "provision_key": "v3:e325d7431f1e939214b3f355c715763740d565a98e6c18e6887bbcb5e87e7d62",
+      "extractor_version": 5,
+      "excerpt_sha256": "42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts."
+    },
+    {
+      "id": "constitution_105a_takeover",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Agreements may cover taking over State debts by the Commonwealth.",
+      "boolean_inputs": [
+        "agreementPublicStateDebt",
+        "takingOver"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementPublicStateDebt"
+          },
+          {
+            "var": "takingOver"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "105A",
+      "provision_key": "v3:e325d7431f1e939214b3f355c715763740d565a98e6c18e6887bbcb5e87e7d62",
+      "extractor_version": 5,
+      "excerpt_sha256": "42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts."
+    },
+    {
+      "id": "constitution_105a_management",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Agreements may cover management of debts.",
+      "boolean_inputs": [
+        "agreementPublicStateDebt",
+        "management"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementPublicStateDebt"
+          },
+          {
+            "var": "management"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "105A",
+      "provision_key": "v3:e325d7431f1e939214b3f355c715763740d565a98e6c18e6887bbcb5e87e7d62",
+      "extractor_version": 5,
+      "excerpt_sha256": "42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts."
+    },
+    {
+      "id": "constitution_105a_interest",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Agreements may cover interest and provision and management of sinking funds.",
+      "boolean_inputs": [
+        "agreementPublicStateDebt",
+        "interestOrSinkingFunds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementPublicStateDebt"
+          },
+          {
+            "var": "interestOrSinkingFunds"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "105A",
+      "provision_key": "v3:e325d7431f1e939214b3f355c715763740d565a98e6c18e6887bbcb5e87e7d62",
+      "extractor_version": 5,
+      "excerpt_sha256": "42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts."
+    },
+    {
+      "id": "constitution_105a_redemption",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Agreements may cover consolidation, renewal, conversion and redemption.",
+      "boolean_inputs": [
+        "agreementPublicStateDebt",
+        "consolidationRenewalConversionRedemption"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementPublicStateDebt"
+          },
+          {
+            "var": "consolidationRenewalConversionRedemption"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "105A",
+      "provision_key": "v3:e325d7431f1e939214b3f355c715763740d565a98e6c18e6887bbcb5e87e7d62",
+      "extractor_version": 5,
+      "excerpt_sha256": "42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts."
+    },
+    {
+      "id": "constitution_105a_indemnity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Agreements may cover indemnification of the Commonwealth by the States.",
+      "boolean_inputs": [
+        "agreementPublicStateDebt",
+        "indemnification"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementPublicStateDebt"
+          },
+          {
+            "var": "indemnification"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "105A",
+      "provision_key": "v3:e325d7431f1e939214b3f355c715763740d565a98e6c18e6887bbcb5e87e7d62",
+      "extractor_version": 5,
+      "excerpt_sha256": "42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts."
+    },
+    {
+      "id": "constitution_105a_borrowing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Agreements may cover borrowing by States or the Commonwealth or by the Commonwealth for States.",
+      "boolean_inputs": [
+        "agreementPublicStateDebt",
+        "borrowingByOrForStatesOrCommonwealth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementPublicStateDebt"
+          },
+          {
+            "var": "borrowingByOrForStatesOrCommonwealth"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "105A",
+      "provision_key": "v3:e325d7431f1e939214b3f355c715763740d565a98e6c18e6887bbcb5e87e7d62",
+      "extractor_version": 5,
+      "excerpt_sha256": "42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts."
+    },
+    {
+      "id": "constitution_105a_validate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Parliament may validate agreements made before commencement of the section.",
+      "boolean_inputs": [
+        "parliamentLaw",
+        "agreementUnderSection",
+        "madeBeforeCommencement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parliamentLaw"
+          },
+          {
+            "var": "agreementUnderSection"
+          },
+          {
+            "var": "madeBeforeCommencement"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "105A",
+      "provision_key": "v3:e325d7431f1e939214b3f355c715763740d565a98e6c18e6887bbcb5e87e7d62",
+      "extractor_version": 5,
+      "excerpt_sha256": "42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts."
+    },
+    {
+      "id": "constitution_105a_carry_out",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Parliament may make laws carrying out agreements by the parties.",
+      "boolean_inputs": [
+        "parliamentLaw",
+        "agreementUnderSection",
+        "carriesOutByParties"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parliamentLaw"
+          },
+          {
+            "var": "agreementUnderSection"
+          },
+          {
+            "var": "carriesOutByParties"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "105A",
+      "provision_key": "v3:e325d7431f1e939214b3f355c715763740d565a98e6c18e6887bbcb5e87e7d62",
+      "extractor_version": 5,
+      "excerpt_sha256": "42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts."
+    },
+    {
+      "id": "constitution_105a_vary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The parties may vary or rescind an agreement.",
+      "boolean_inputs": [
+        "agreementUnderSection",
+        "byParties",
+        "variationOrRescission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementUnderSection"
+          },
+          {
+            "var": "byParties"
+          },
+          {
+            "var": "variationOrRescission"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "105A",
+      "provision_key": "v3:e325d7431f1e939214b3f355c715763740d565a98e6c18e6887bbcb5e87e7d62",
+      "extractor_version": 5,
+      "excerpt_sha256": "42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts."
+    },
+    {
+      "id": "constitution_105a_binding",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Agreements and variations bind the Commonwealth and States parties notwithstanding contrary constitutional or legislative provisions.",
+      "boolean_inputs": [
+        "agreementOrVariation",
+        "commonwealthOrStateParty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementOrVariation"
+          },
+          {
+            "var": "commonwealthOrStateParty"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "105A",
+      "provision_key": "v3:e325d7431f1e939214b3f355c715763740d565a98e6c18e6887bbcb5e87e7d62",
+      "extractor_version": 5,
+      "excerpt_sha256": "42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts."
+    },
+    {
+      "id": "constitution_105a_override",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The binding effect operates notwithstanding contrary Commonwealth or State constitutional or legislative provisions.",
+      "boolean_inputs": [
+        "bindingAgreementOrVariation",
+        "contraryConstitutionOrLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bindingAgreementOrVariation"
+          },
+          {
+            "var": "contraryConstitutionOrLaw"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "105A",
+      "provision_key": "v3:e325d7431f1e939214b3f355c715763740d565a98e6c18e6887bbcb5e87e7d62",
+      "extractor_version": 5,
+      "excerpt_sha256": "42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts."
+    },
+    {
+      "id": "constitution_105a_independent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 105 does not limit the powers conferred by section 105A.",
+      "boolean_inputs": [
+        "powerUnder105A"
+      ],
+      "formula": {
+        "var": "powerUnder105A"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "105A",
+      "provision_key": "v3:e325d7431f1e939214b3f355c715763740d565a98e6c18e6887bbcb5e87e7d62",
+      "extractor_version": 5,
+      "excerpt_sha256": "42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter IV. — Finance and Trade. / section 105A Agreements with respect to State debts."
+    },
+    {
+      "id": "constitution_106_continue",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A State constitution continues as at establishment or admission, subject to the Commonwealth Constitution, until altered according to the State constitution.",
+      "boolean_inputs": [
+        "stateConstitution",
+        "subjectToCommonwealthConstitution",
+        "atEstablishmentOrAdmission",
+        "notAlteredAccordingToStateConstitution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateConstitution"
+          },
+          {
+            "var": "subjectToCommonwealthConstitution"
+          },
+          {
+            "var": "atEstablishmentOrAdmission"
+          },
+          {
+            "var": "notAlteredAccordingToStateConstitution"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "106",
+      "provision_key": "v3:bd0c6fe52b9ca099840c17ded4f8ab6cb90cff2363e4273d8016305ba0b97740",
+      "extractor_version": 5,
+      "excerpt_sha256": "8f0f9e4180c382907554d5e6baa343d4a1097b582b8c3ec30b9392527faf3f95",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 106 Saving of Constitutions."
+    },
+    {
+      "id": "constitution_107_continue",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Colonial parliamentary powers continue at establishment or admission except those exclusively vested in the Commonwealth or withdrawn from the State.",
+      "boolean_inputs": [
+        "colonialParliamentPower",
+        "colonyBecameState",
+        "exclusivelyVestedInCommonwealth",
+        "withdrawnFromState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "colonialParliamentPower"
+          },
+          {
+            "var": "colonyBecameState"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "exclusivelyVestedInCommonwealth"
+                },
+                {
+                  "var": "withdrawnFromState"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "107",
+      "provision_key": "v3:a1b337d3993459b7aae83713ef6dc98704a2660fc26d68221a1546e7139cd2b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "85ec5b21b8f4f1fa395d903060df0b86e1d4d55b9afa776a6c331a6c7a3bda03",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 107 Saving of Power of State Parliaments."
+    },
+    {
+      "id": "constitution_108_continue",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Colonial laws on matters within Commonwealth powers continue in the State subject to the Constitution.",
+      "boolean_inputs": [
+        "lawInForceInColony",
+        "colonyBecameState",
+        "withinCommonwealthPowers",
+        "subjectToConstitution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lawInForceInColony"
+          },
+          {
+            "var": "colonyBecameState"
+          },
+          {
+            "var": "withinCommonwealthPowers"
+          },
+          {
+            "var": "subjectToConstitution"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "108",
+      "provision_key": "v3:d0ba572a54b4f8c503bcec797a167f31898da4ecaac032916caeabc7dca680ed",
+      "extractor_version": 5,
+      "excerpt_sha256": "e98948f1ef13f46ebe85fa8587473a8de3b350fb69db780cde97e447730b92b8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 108 Saving of State laws."
+    },
+    {
+      "id": "constitution_108_alter",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Until Commonwealth provision is made, the State Parliament has the former colonial powers of alteration and repeal.",
+      "boolean_inputs": [
+        "continuedLaw",
+        "noCommonwealthProvisionYet",
+        "formerColonialAlterOrRepealPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "continuedLaw"
+          },
+          {
+            "var": "noCommonwealthProvisionYet"
+          },
+          {
+            "var": "formerColonialAlterOrRepealPower"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "108",
+      "provision_key": "v3:d0ba572a54b4f8c503bcec797a167f31898da4ecaac032916caeabc7dca680ed",
+      "extractor_version": 5,
+      "excerpt_sha256": "e98948f1ef13f46ebe85fa8587473a8de3b350fb69db780cde97e447730b92b8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 108 Saving of State laws."
+    },
+    {
+      "id": "constitution_110_governor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "References to a State Governor extend to the current Governor or other chief executive officer or administrator of its government.",
+      "boolean_inputs": [
+        "provisionRefersStateGovernor",
+        "governorForTimeBeingOrChiefExecutiveOrAdministrator"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "provisionRefersStateGovernor"
+          },
+          {
+            "var": "governorForTimeBeingOrChiefExecutiveOrAdministrator"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "110",
+      "provision_key": "v3:029de6ba89cc803c4ae3964e6865f9bcde704ce75ba9e89d0e1bb2e2c6708dfd",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e3f02b8473bac6a4ace3581a1243505f788f8bdcb7a584b760948fb69e0831e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 110 Provisions referring to Governor."
     }
   ]
 }

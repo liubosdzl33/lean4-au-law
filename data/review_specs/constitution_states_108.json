@@ -1,0 +1,77 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "108",
+  "provision_key": "v3:d0ba572a54b4f8c503bcec797a167f31898da4ecaac032916caeabc7dca680ed",
+  "provision_sha256": "e98948f1ef13f46ebe85fa8587473a8de3b350fb69db780cde97e447730b92b8",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "108": {
+      "start": 0,
+      "end": 505,
+      "sha256": "e98948f1ef13f46ebe85fa8587473a8de3b350fb69db780cde97e447730b92b8"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_108_continue",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "lawInForceInColony",
+        "colonyBecameState",
+        "withinCommonwealthPowers",
+        "subjectToConstitution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lawInForceInColony"
+          },
+          {
+            "var": "colonyBecameState"
+          },
+          {
+            "var": "withinCommonwealthPowers"
+          },
+          {
+            "var": "subjectToConstitution"
+          }
+        ]
+      },
+      "review_note": "Colonial laws on matters within Commonwealth powers continue in the State subject to the Constitution.",
+      "passage_ids": [
+        "108"
+      ]
+    },
+    {
+      "id": "constitution_108_alter",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "continuedLaw",
+        "noCommonwealthProvisionYet",
+        "formerColonialAlterOrRepealPower"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "continuedLaw"
+          },
+          {
+            "var": "noCommonwealthProvisionYet"
+          },
+          {
+            "var": "formerColonialAlterOrRepealPower"
+          }
+        ]
+      },
+      "review_note": "Until Commonwealth provision is made, the State Parliament has the former colonial powers of alteration and repeal.",
+      "passage_ids": [
+        "108"
+      ]
+    }
+  ]
+}

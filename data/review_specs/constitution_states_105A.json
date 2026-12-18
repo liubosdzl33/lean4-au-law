@@ -1,0 +1,382 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "105A",
+  "provision_key": "v3:e325d7431f1e939214b3f355c715763740d565a98e6c18e6887bbcb5e87e7d62",
+  "provision_sha256": "42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "105A": {
+      "start": 0,
+      "end": 1396,
+      "sha256": "42fbd0b582a345c12f960353c36dc9e50a65bea0fe64df132d550f687a57a85e"
+    },
+    "105A(1)": {
+      "start": 46,
+      "end": 647,
+      "sha256": "9f7d593489f40305f3eb025ff5561d55ff3acb2cf84cffb73e40740ade4046d5"
+    },
+    "105A(2)": {
+      "start": 648,
+      "end": 761,
+      "sha256": "b0875f29a05e01839930eb8d67386b8ea5c0ae8881d65f7c4e6d1c3b70d4db69"
+    },
+    "105A(3)": {
+      "start": 762,
+      "end": 862,
+      "sha256": "70d28a16fda026c0a995b98948ad9d2e7adbccc7cd666c2f01e2003753d1f733"
+    },
+    "105A(4)": {
+      "start": 863,
+      "end": 937,
+      "sha256": "619e826652d47ec7e2f86167b8235ecd549f2763652fa175231f6464baadcbc3"
+    },
+    "105A(5)": {
+      "start": 938,
+      "end": 1231,
+      "sha256": "bfe4f5d4dc33630a0f2e0e11ae11aec4c1a3d08e39e59c662c9852724514b235"
+    },
+    "105A(6)": {
+      "start": 1232,
+      "end": 1396,
+      "sha256": "32207a2b94fa174b4a22f327ce0a664a0338231917943b529a56cb1112b55a45"
+    },
+    "105A(1)(a)": {
+      "start": 163,
+      "end": 217,
+      "sha256": "a7168b873dda9b418fa11de41073900f52a825520f9bac5cb1e857c7bef4ce08"
+    },
+    "105A(1)(b)": {
+      "start": 218,
+      "end": 251,
+      "sha256": "a10e41cde054b326bfc224d0756027bd66f7ae02ff76ec294e81f2f7e00ea710"
+    },
+    "105A(1)(c)": {
+      "start": 252,
+      "end": 355,
+      "sha256": "2672df4a0f4bdbe41d6aa7d20965700d4ed436ae6e47e3d2e1f24186cb961830"
+    },
+    "105A(1)(d)": {
+      "start": 356,
+      "end": 429,
+      "sha256": "c43b11d10d300bf2dd7cfedc4fce0e9174b155973fb145ba385b3fb58b87f64f"
+    },
+    "105A(1)(e)": {
+      "start": 430,
+      "end": 543,
+      "sha256": "e2fa1e78604f8a5c00433c79f27fa32e537b2dc6a662a78ae224e0e5e3f93422"
+    },
+    "105A(1)(f)": {
+      "start": 544,
+      "end": 647,
+      "sha256": "82fad60f862e47b1cf692d93fd710f90a2ff8de22e4be661e7c14dab0b569933"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_105a_agreement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "commonwealthAndStates",
+        "publicStateDebts"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthAndStates"
+          },
+          {
+            "var": "publicStateDebts"
+          }
+        ]
+      },
+      "review_note": "The Commonwealth may make agreements with States respecting their public debts. The following subjects are illustrative.",
+      "passage_ids": [
+        "105A(1)"
+      ]
+    },
+    {
+      "id": "constitution_105a_takeover",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agreementPublicStateDebt",
+        "takingOver"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementPublicStateDebt"
+          },
+          {
+            "var": "takingOver"
+          }
+        ]
+      },
+      "review_note": "Agreements may cover taking over State debts by the Commonwealth.",
+      "passage_ids": [
+        "105A(1)(a)"
+      ]
+    },
+    {
+      "id": "constitution_105a_management",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agreementPublicStateDebt",
+        "management"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementPublicStateDebt"
+          },
+          {
+            "var": "management"
+          }
+        ]
+      },
+      "review_note": "Agreements may cover management of debts.",
+      "passage_ids": [
+        "105A(1)(b)"
+      ]
+    },
+    {
+      "id": "constitution_105a_interest",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agreementPublicStateDebt",
+        "interestOrSinkingFunds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementPublicStateDebt"
+          },
+          {
+            "var": "interestOrSinkingFunds"
+          }
+        ]
+      },
+      "review_note": "Agreements may cover interest and provision and management of sinking funds.",
+      "passage_ids": [
+        "105A(1)(c)"
+      ]
+    },
+    {
+      "id": "constitution_105a_redemption",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agreementPublicStateDebt",
+        "consolidationRenewalConversionRedemption"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementPublicStateDebt"
+          },
+          {
+            "var": "consolidationRenewalConversionRedemption"
+          }
+        ]
+      },
+      "review_note": "Agreements may cover consolidation, renewal, conversion and redemption.",
+      "passage_ids": [
+        "105A(1)(d)"
+      ]
+    },
+    {
+      "id": "constitution_105a_indemnity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agreementPublicStateDebt",
+        "indemnification"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementPublicStateDebt"
+          },
+          {
+            "var": "indemnification"
+          }
+        ]
+      },
+      "review_note": "Agreements may cover indemnification of the Commonwealth by the States.",
+      "passage_ids": [
+        "105A(1)(e)"
+      ]
+    },
+    {
+      "id": "constitution_105a_borrowing",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agreementPublicStateDebt",
+        "borrowingByOrForStatesOrCommonwealth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementPublicStateDebt"
+          },
+          {
+            "var": "borrowingByOrForStatesOrCommonwealth"
+          }
+        ]
+      },
+      "review_note": "Agreements may cover borrowing by States or the Commonwealth or by the Commonwealth for States.",
+      "passage_ids": [
+        "105A(1)(f)"
+      ]
+    },
+    {
+      "id": "constitution_105a_validate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "parliamentLaw",
+        "agreementUnderSection",
+        "madeBeforeCommencement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parliamentLaw"
+          },
+          {
+            "var": "agreementUnderSection"
+          },
+          {
+            "var": "madeBeforeCommencement"
+          }
+        ]
+      },
+      "review_note": "Parliament may validate agreements made before commencement of the section.",
+      "passage_ids": [
+        "105A(2)"
+      ]
+    },
+    {
+      "id": "constitution_105a_carry_out",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "parliamentLaw",
+        "agreementUnderSection",
+        "carriesOutByParties"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "parliamentLaw"
+          },
+          {
+            "var": "agreementUnderSection"
+          },
+          {
+            "var": "carriesOutByParties"
+          }
+        ]
+      },
+      "review_note": "Parliament may make laws carrying out agreements by the parties.",
+      "passage_ids": [
+        "105A(3)"
+      ]
+    },
+    {
+      "id": "constitution_105a_vary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agreementUnderSection",
+        "byParties",
+        "variationOrRescission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementUnderSection"
+          },
+          {
+            "var": "byParties"
+          },
+          {
+            "var": "variationOrRescission"
+          }
+        ]
+      },
+      "review_note": "The parties may vary or rescind an agreement.",
+      "passage_ids": [
+        "105A(4)"
+      ]
+    },
+    {
+      "id": "constitution_105a_binding",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "agreementOrVariation",
+        "commonwealthOrStateParty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementOrVariation"
+          },
+          {
+            "var": "commonwealthOrStateParty"
+          }
+        ]
+      },
+      "review_note": "Agreements and variations bind the Commonwealth and States parties notwithstanding contrary constitutional or legislative provisions.",
+      "passage_ids": [
+        "105A(5)"
+      ]
+    },
+    {
+      "id": "constitution_105a_override",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "bindingAgreementOrVariation",
+        "contraryConstitutionOrLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bindingAgreementOrVariation"
+          },
+          {
+            "var": "contraryConstitutionOrLaw"
+          }
+        ]
+      },
+      "review_note": "The binding effect operates notwithstanding contrary Commonwealth or State constitutional or legislative provisions.",
+      "passage_ids": [
+        "105A(5)"
+      ]
+    },
+    {
+      "id": "constitution_105a_independent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "powerUnder105A"
+      ],
+      "formula": {
+        "var": "powerUnder105A"
+      },
+      "review_note": "Section 105 does not limit the powers conferred by section 105A.",
+      "passage_ids": [
+        "105A(6)"
+      ]
+    }
+  ]
+}

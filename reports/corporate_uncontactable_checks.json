@@ -1,0 +1,7 @@
+{
+  "pins_sha256": "8f7a423918bed126fa97407647b3edf422c74568b611706c0edbce0415146a0f",
+  "model_sha256": "54e038880662f9aa3927e5b2c72aeed9dacee5b99d3ed1b04764c43a331ab36c",
+  "checks_sha256": "53236cfa2f8a51a24113560c419b7628e654edb077729eace2ce7ef0b3d7e370",
+  "cases": 1200,
+  "limits": "Selected supplied findings. Timing overlap is a prompt for interpretation, not a legal conflict finding."
+}

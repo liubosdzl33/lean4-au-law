@@ -5630,3 +5630,9 @@ checks the prospective section 92 table, report cutoffs and notice duties.
 The [document sending report](corporate_document_sending_conflicts.md)
 checks selected interactions between sending methods, elections and notice
 duties. It also records counterexamples to a local notice draft.
+
+## Uncontactable members
+
+The [uncontactable-member report](corporate_uncontactable_conflicts.md)
+flags differing deemed times under sections 110H and 110JA for further
+interpretation when both are assumed applicable.

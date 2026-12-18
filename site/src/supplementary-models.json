@@ -96,5 +96,12 @@
     "source_pins": "data/corporate_document_sending_source.json",
     "model_path": "LeanAuLaw/Commonwealth/CorporateDocumentSending.lean",
     "label": "Corporate document sending"
+  },
+  {
+    "source_key": "corporations-act-2001",
+    "version_id": "C2026C00553",
+    "source_pins": "data/corporate_uncontactable_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/CorporateUncontactable.lean",
+    "label": "Uncontactable corporate members"
   }
 ]

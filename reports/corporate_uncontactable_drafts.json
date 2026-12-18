@@ -1,0 +1,183 @@
+{
+  "config": {
+    "source_key": "corporations-act-2001",
+    "version_id": "C2026C00553",
+    "source_sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+    "model": "qwen3:8b",
+    "jobs": {
+      "110C(5)": {
+        "task": "Given the other scope conditions hold, determine whether the Division applies after subsection 110C(5).",
+        "inputs": [
+          "excluded_authority"
+        ]
+      },
+      "110JA(6)": {
+        "task": "Assume subsection 110JA(1) applies and the 18-month period has ended. Determine whether subsection (2) remains available under subsection (6).",
+        "inputs": [
+          "reasonable_notice_steps",
+          "notice_covers_both"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "110C(5)": {
+      "binding": {
+        "section": "110C",
+        "focus": "5",
+        "start": 958,
+        "end": 1155,
+        "sha256": "60a4083dabe91acdbfe42e5eed9cea3078e4ffe11f6b612a711ea6fbcf16984b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2108.05,
+            "prompt_sha256": "488091a10d67168b05addf6a3c73832deaec72f6595aa24bbd91b8370ff87c0d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 371,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 148,
+            "load_duration_ns": 134429094,
+            "input_vocabulary": [
+              "excluded_authority"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1645.14,
+            "prompt_sha256": "d5ec574506b2eb844278b9d6ce01062516571a6145dba6d4b3f61ba17a8645cb",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 520,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 129,
+            "load_duration_ns": 128684069,
+            "input_vocabulary": [
+              "excluded_authority"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "division_applies_after_110c5",
+        "meaning": "true means the Division applies after subsection 110C(5) when the other scope conditions hold.",
+        "inputs": [
+          "excluded_authority"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "excluded_authority",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "The text does not specify what constitutes 'excluded_authority' beyond references to ASIC, the Registrar, or the Takeovers Panel.",
+          "The condition 'excluded_authority' is not explicitly defined in the source text."
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "excluded_authority"
+        }
+      },
+      "evidence": {
+        "start": 0,
+        "end": 164,
+        "sha256": "08a264e094caf9ef489d63208901a240d7c8b49b6e53f1a9032751d00ade9e41",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_division_applies_after_110c5 (arg_excluded_authority : Bool) : Bool :=\n  (!arg_excluded_authority)\ntheorem candidate_division_applies_after_110c5_has_true_case : candidate_division_applies_after_110c5 false = true := by decide\ntheorem candidate_division_applies_after_110c5_has_false_case : candidate_division_applies_after_110c5 true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "110JA(6)": {
+      "binding": {
+        "section": "110JA",
+        "focus": "6",
+        "start": 3110,
+        "end": 3606,
+        "sha256": "8ab101b09b9f26967a062da5e845bf612b5c6bcd47219231ba3a3b927e2e1c2b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2429.45,
+            "prompt_sha256": "b4587400a75c69accfeaacbd5de954a5a4b524f20d31d064552d3b1105c95efd",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 464,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 186,
+            "load_duration_ns": 132017692,
+            "input_vocabulary": [
+              "reasonable_notice_steps",
+              "notice_covers_both"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "gate_subsection_6_available",
+        "meaning": "true means subsection (2) remains available under subsection (6) after the 18-month period has ended",
+        "inputs": [
+          "reasonable_notice_steps",
+          "notice_covers_both"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "reasonable_notice_steps",
+              "value": true
+            },
+            {
+              "input": "notice_covers_both",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the exact timing of the 18-month period",
+          "does not model the specific documents referenced in paragraph (1)(d)",
+          "does not model the definition of 'current address' or 'electronic address'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "reasonable_notice_steps"
+          },
+          {
+            "var": "notice_covers_both"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 496,
+        "sha256": "8ab101b09b9f26967a062da5e845bf612b5c6bcd47219231ba3a3b927e2e1c2b",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_gate_subsection_6_available (arg_reasonable_notice_steps arg_notice_covers_both : Bool) : Bool :=\n  (arg_reasonable_notice_steps && arg_notice_covers_both)\ntheorem candidate_gate_subsection_6_available_has_true_case : candidate_gate_subsection_6_available true true = true := by decide\ntheorem candidate_gate_subsection_6_available_has_false_case : candidate_gate_subsection_6_available false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

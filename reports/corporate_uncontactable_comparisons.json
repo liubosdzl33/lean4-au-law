@@ -1,0 +1,36 @@
+{
+  "drafts_sha256": "ceada5a23cf5b0243c965cf067f3ce5ee3fbac8dfe9cac6f78f27d31ea831cd2",
+  "model_sha256": "54e038880662f9aa3927e5b2c72aeed9dacee5b99d3ed1b04764c43a331ab36c",
+  "checks_sha256": "4e7b7106d66eec7a155fbe1fbcde2a7535729b94d4f27cc9ba1cdf46787739a2",
+  "comparisons": [
+    {
+      "section": "110C(5)",
+      "status": "compared",
+      "cases": 2,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 2,
+        "prompt_tokens": 891,
+        "generated_tokens": 277,
+        "elapsed_ms": 3753.1900000000005,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "110JA(6)",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 464,
+        "generated_tokens": 186,
+        "elapsed_ms": 2429.45,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "110C assumes other scope conditions hold. 110JA assumes subsection (1) applies and the 18-month period ended. Drafts remain unreviewed."
+}

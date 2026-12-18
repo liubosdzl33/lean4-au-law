@@ -21,6 +21,12 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check corporate uncontactable member relief
+        run: |
+          python3 tools/verify_corporate_uncontactable.py --check --verify-lean
+          python3 tools/draft_corporate_uncontactable.py --check --verify-lean
+          python3 tools/compare_corporate_uncontactable_drafts.py --check --verify-lean
+          lake env lean examples/CorporateUncontactable.lean
       - name: Check corporate document sending
         run: |
           python3 tools/verify_corporate_document_sending.py --check --verify-lean

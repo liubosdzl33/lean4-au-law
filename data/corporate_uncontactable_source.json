@@ -1,0 +1,22 @@
+{
+  "source_key": "corporations-act-2001",
+  "version_id": "C2026C00553",
+  "source_sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+  "sources": [
+    {
+      "key": "corporations-act-2001",
+      "version_id": "C2026C00545",
+      "sha256": "34bb7b7470a73c87ecaf3b8a2859f73791ee9365ab8b85e7946bc0230bd65e10",
+      "url": "https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub"
+    },
+    {
+      "key": "corporations-act-2001",
+      "version_id": "C2026C00553",
+      "sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942",
+      "url": "https://www.legislation.gov.au/C2004A00818/2026-12-04/2026-12-04/text/original/epub"
+    }
+  ],
+  "model_path": "LeanAuLaw/Commonwealth/CorporateUncontactable.lean",
+  "evidence_sha256": "5ed13bf0ef478e9d542835b6cfd3f4c62082cf140aa59ca270eac024cd37b69d",
+  "limits": "Matching extracted text does not establish unchanged legal effect elsewhere."
+}

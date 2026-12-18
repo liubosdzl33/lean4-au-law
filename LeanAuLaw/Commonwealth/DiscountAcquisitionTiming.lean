@@ -91,6 +91,34 @@ def companyAssetTime34 (applies : Bool) (route : Replacement34)
   | .trust124N => trustAssetTime
   | .other => none
 
+structure NestedRolloverFindings where
+  eventOccurs : Bool := false
+  companyShare : Bool := false
+  fixedTrustInterest : Bool := false
+  replacementRollover : Bool := false
+  rolloverCoveredBy34 : Bool := false
+  ownsOriginalMembership : Bool := false
+  membershipHeldUnderTwelveMonths : Bool := false
+  membershipIsOriginalAsset : Bool := false
+
+/-- Section 115-32(1) concerns the entity's original membership interest.
+The replacement asset's own acquisition time remains governed by section 115-30. -/
+def applies32 (f : NestedRolloverFindings) : Bool :=
+  f.eventOccurs && (f.companyShare || f.fixedTrustInterest) &&
+    f.replacementRollover && !f.rolloverCoveredBy34 && f.ownsOriginalMembership &&
+    f.membershipHeldUnderTwelveMonths && f.membershipIsOriginalAsset
+
+/-- Sections 115-32(2) and (3) deem a twelve-month holding of the original
+asset only when the corresponding condition fails for the original entity. -/
+def deemedOriginalHeldFor45 (applies originalEntityConditionMet : Bool) : Bool :=
+  applies && !originalEntityConditionMet
+
+theorem nestedRolloverDoesNotChangeAcquirerDate (affected : AffectedSection)
+    (dates : AcquisitionDates) (series : Bool) :
+    acquisition30 affected .replacementRollover series false false dates =
+      (if series then dates.firstOriginalAssetAcquired else dates.originalAssetAcquired) := by
+  simp [acquisition30]
+
 theorem replacementExceptionDoesNotApplyToResidence (affected : AffectedSection)
     (h : affected == .s115105 || affected == .s115110 || affected == .s115115) :
     acquisition30 affected .replacementRollover false false true

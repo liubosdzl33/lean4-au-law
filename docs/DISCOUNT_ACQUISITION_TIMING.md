@@ -1,7 +1,7 @@
 # Discount acquisition timing
 
 The [Lean model](../LeanAuLaw/Commonwealth/DiscountAcquisitionTiming.lean)
-represents selected rules of sections 115-30 and 115-34 of the Income Tax
+represents selected rules of sections 115-30, 115-32 and 115-34 of the Income Tax
 Assessment Act 1997. The [source pins](../data/discount_acquisition_timing_source.json)
 bind the [official compilation](https://www.legislation.gov.au/C2004A05138/2026-12-01/2026-12-01/text/original/epub)
 to the reviewed version bridge.
@@ -19,6 +19,16 @@ Subsection (1A) includes the replacement-asset exception for sections
 115-105, 115-110 and 115-115. The other affected sections retain the
 item 2 exclusion for paragraph 115-34(1)(c). The E8 rule in subsection
 (2) removes the trustee asset holding period from the two specified tests.
+
+## Nested rollovers
+
+Section 115-32 applies to specified replacement shares or fixed trust
+interests where the entity holds the original membership asset for less
+than 12 months. It can deem the original asset held for 12 months for
+section 115-45(4) or (6) when the corresponding test would fail for the
+original entity. The replacement asset's own acquisition time remains
+subject to section 115-30. The section 115-34 rollover exclusion is
+supplied as a finding.
 
 ## Replacement shares
 

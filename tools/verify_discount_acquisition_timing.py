@@ -12,7 +12,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.verify_affordable_housing import current_source, PINS as HOUSING_PINS
-from tools.verify_capital_gains_discount import SCOPES
+from tools.verify_capital_gains_discount import SCOPES, DIV, source as prior_source
 from tools.scoped_provisions import load_scoped
 
 PINS = ROOT / "data/discount_acquisition_timing_source.json"
@@ -32,15 +32,23 @@ def serialise(value):
 def extract():
     source = current_source()
     bridge = json.loads(HOUSING_PINS.read_text())["bridge"]
-    provisions = load_scoped(source, {k: SCOPES[k] for k in ("115-30", "115-34")})
+    provisions = load_scoped(source, {**{k: SCOPES[k] for k in ("115-30", "115-34")}, "115-32": DIV})
+    prior = prior_source()
+    previous = load_scoped(prior, {"115-32": DIV})["115-32"]
+    if (previous["text"] != provisions["115-32"]["text"] or
+            previous["locator"] != provisions["115-32"]["locator"]):
+        raise ValueError("Section 115-32 version bridge differs")
     evidence = {}
     for key, provision in provisions.items():
-        if digest(provision["text"].encode()) != bridge[key]["text_sha256"]:
+        if key in bridge and digest(provision["text"].encode()) != bridge[key]["text_sha256"]:
             raise ValueError(f"Source bridge differs: {key}")
         evidence[key] = {k: provision[k] for k in ("locator", "text")}
     pins = dict(source_key=source["key"], version_id=source["version_id"], source_sha256=source["sha256"],
                 source_url=source["url"], model_path=str(MODEL.relative_to(ROOT)),
-                bridge_sha256=digest(HOUSING_PINS.read_bytes()), evidence_sha256=digest(serialise(evidence)))
+                bridge_sha256=digest(HOUSING_PINS.read_bytes()),
+                section32_bridge=dict(version_id=prior["version_id"], source_sha256=prior["sha256"],
+                                      text_sha256=digest(previous["text"].encode())),
+                evidence_sha256=digest(serialise(evidence)))
     return pins, evidence
 
 
@@ -86,6 +94,15 @@ def checks():
         add(f"holdingAfter34 .other {args}", lit(actual or applies))
         add(f"holdingAfter34 .k9 {args}", lit(agreement))
         add(f"holdingAfter34 .d1 {args}", "false")
+    fields = ("eventOccurs", "companyShare", "fixedTrustInterest", "replacementRollover",
+              "rolloverCoveredBy34", "ownsOriginalMembership", "membershipHeldUnderTwelveMonths",
+              "membershipIsOriginalAsset")
+    for bits in product((False, True), repeat=len(fields)):
+        a, b, c, d, e, f, g, h = bits
+        record = "{ " + ", ".join(f"{name} := {lit(value)}" for name, value in zip(fields, bits)) + " }"
+        add(f"applies32 {record}", lit(a and (b or c) and d and not e and f and g and h))
+    for applies, original in product((False, True), repeat=2):
+        add(f"deemedOriginalHeldFor45 {lit(applies)} {lit(original)}", lit(applies and not original))
     return ("import LeanAuLaw.Commonwealth.DiscountAcquisitionTiming\n"
             "open LeanAuLaw.Commonwealth.DiscountAcquisitionTiming\nset_option autoImplicit false\n"
             + "\n".join(lines) + "\n"), len(lines)

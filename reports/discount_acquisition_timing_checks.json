@@ -1,8 +1,8 @@
 {
   "source_sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2",
-  "pins_sha256": "a57e76c2f819f12d6985b3a2bb58eea35634d667e852c036158b11f9796ff26f",
-  "model_sha256": "841f25bdc747612a5b966ef3b66e15f1e4697a821a04cd92aed84d1ebe09cb8a",
-  "checks_sha256": "6e0ff72d8f6e28ce194e20674d70f9cb3c91e7ebc84f91a20bd485280b7a8465",
-  "cases": 540,
+  "pins_sha256": "373e34756b4ff366d7d60affb1e04e3ef8e8790e198ee1ad446b58ccd4e1a10d",
+  "model_sha256": "a724e360505913c505394e8ee28eca45cfa74bdcab8034c2c1b6a31d98a10c69",
+  "checks_sha256": "a4ff57b59efb6c18b3a7caf3af272bfcaaa58432710f27a41b7b7bda27663fe6",
+  "cases": 800,
   "limits": "Statutory route and date findings are supplied. Table conditions are not independently established."
 }

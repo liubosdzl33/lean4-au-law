@@ -5,5 +5,10 @@
   "source_url": "https://www.legislation.gov.au/C2004A05138/2026-12-01/2026-12-01/text/original/epub",
   "model_path": "LeanAuLaw/Commonwealth/DiscountAcquisitionTiming.lean",
   "bridge_sha256": "14a8070cd848e6637098679e2da3560d7ac4eb23da2de7d2e2d10c8563d0f51d",
-  "evidence_sha256": "b2371298e85e3740e9699566d8e9589a1e389699c72526e38938fff93fa5ff17"
+  "section32_bridge": {
+    "version_id": "C2026C00471",
+    "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+    "text_sha256": "c39131796cd646310f1807b15ffaea1c02f1caa3ab93bd64a522890db62a7221"
+  },
+  "evidence_sha256": "c1010fd16281c4a3839ea7132d84ac931e851f3bff08a9acf8e493d5791c64f2"
 }

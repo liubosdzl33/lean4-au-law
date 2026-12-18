@@ -20,3 +20,13 @@ example : countTrustAssetHolding .s11525 true true = false := by decide
 example : countTrustAssetHolding .s11540 false true = true := by decide
 example : acquisition30 .s11525 .estateBeneficiary false true false
     { deceasedAcquired := some 10, deceasedDied := some 30 } = some 30 := by decide
+
+-- Section 115-32 changes the original membership asset's holding finding.
+def nestedRollover : NestedRolloverFindings :=
+  { eventOccurs := true, companyShare := true, replacementRollover := true,
+    ownsOriginalMembership := true, membershipHeldUnderTwelveMonths := true,
+    membershipIsOriginalAsset := true }
+example : applies32 nestedRollover = true := by decide
+example : deemedOriginalHeldFor45 (applies32 nestedRollover) false = true := by decide
+example : deemedOriginalHeldFor45 (applies32 nestedRollover) true = false := by decide
+example : applies32 { nestedRollover with rolloverCoveredBy34 := true } = false := by decide

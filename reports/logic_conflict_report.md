@@ -5163,3 +5163,10 @@ The [hearing model](../docs/ASIC_HEARINGS.md) adds sections 51–56. The
 [interaction checks](rule_conflict_checks.json) screen exclusions, public
 requests, mandatory privacy, consideration and attendance protection.
 These checks cover configured interactions only.
+
+## ASIC hearing procedure
+
+The [procedure model](../docs/ASIC_HEARING_PROCEDURE.md) adds sections 57–60,
+including 59A. The [interaction checks](rule_conflict_checks.json) screen
+submission timing, attendance, natural justice, CCIV representation, virtual
+hearings and the relevance of material. These checks cover configured interactions.

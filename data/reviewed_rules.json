@@ -175179,6 +175179,815 @@
       "excerpt_sha256": "404d74fd2306c33406f00c487abe12b9b57bffb8c3f7285232d6f81addf88850",
       "reviewed_on": "2026-12-18",
       "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 56 Who may be present when hearing takes place in private / subsection (4)"
+    },
+    {
+      "id": "asic_57_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 57 applies where the specified corporations legislation requires the opportunity to appear, submit and give evidence.",
+      "boolean_inputs": [
+        "legislationRequires",
+        "excludedProvision",
+        "opportunityAppearSubmissionsEvidence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "legislationRequires"
+          },
+          {
+            "not": {
+              "var": "excludedProvision"
+            }
+          },
+          {
+            "var": "opportunityAppearSubmissionsEvidence"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "57",
+      "provision_key": "v3:5bdf63dd77e148eadb8b14c04bb10c44150bb828d93d6495bfb029743b822b88",
+      "extractor_version": 5,
+      "excerpt_sha256": "96b29fb2fe1a1404735823f7d17a2a39d75e2c68e93198e9e01ac9094c8e0bf1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 57 Involvement of person entitled to appear at hearing / subsection (1)"
+    },
+    {
+      "id": "asic_57_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must appoint a place and time and cause written notice to be given.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "placeTimeAppointed",
+        "writtenNoticeGiven"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "placeTimeAppointed"
+          },
+          {
+            "var": "writtenNoticeGiven"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "57",
+      "provision_key": "v3:5bdf63dd77e148eadb8b14c04bb10c44150bb828d93d6495bfb029743b822b88",
+      "extractor_version": 5,
+      "excerpt_sha256": "96b29fb2fe1a1404735823f7d17a2a39d75e2c68e93198e9e01ac9094c8e0bf1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 57 Involvement of person entitled to appear at hearing / subsection (2)"
+    },
+    {
+      "id": "asic_57_submissions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person not wishing to appear may lodge written submissions before the hearing day.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "doesNotWishAppear",
+        "beforeHearingDay",
+        "written"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "doesNotWishAppear"
+          },
+          {
+            "var": "beforeHearingDay"
+          },
+          {
+            "var": "written"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "57",
+      "provision_key": "v3:5bdf63dd77e148eadb8b14c04bb10c44150bb828d93d6495bfb029743b822b88",
+      "extractor_version": 5,
+      "excerpt_sha256": "96b29fb2fe1a1404735823f7d17a2a39d75e2c68e93198e9e01ac9094c8e0bf1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 57 Involvement of person entitled to appear at hearing / subsection (3)"
+    },
+    {
+      "id": "asic_58_summons",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A member may give a prescribed written summons for evidence, specified documents, or both.",
+      "boolean_inputs": [
+        "member",
+        "written",
+        "prescribedForm",
+        "givenToPerson",
+        "evidence",
+        "documents"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "prescribedForm"
+          },
+          {
+            "var": "givenToPerson"
+          },
+          {
+            "or": [
+              {
+                "var": "evidence"
+              },
+              {
+                "var": "documents"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "58",
+      "provision_key": "v3:92341a4c3becb81237234a319484e320409657ae50f95e86a014904f68e97bf7",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d3a3a62473ed7b8b37bae1e3db58abb690df6aaa1626adb7b4dd3aea2931f3b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 58 Power to summon witnesses and take evidence / subsection (1)"
+    },
+    {
+      "id": "asic_58_attendance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Day-to-day attendance is required unless excused or released by a member.",
+      "boolean_inputs": [
+        "summons",
+        "attendanceRequired",
+        "excused",
+        "released"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "summons"
+          },
+          {
+            "var": "attendanceRequired"
+          },
+          {
+            "not": {
+              "var": "excused"
+            }
+          },
+          {
+            "not": {
+              "var": "released"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "58",
+      "provision_key": "v3:92341a4c3becb81237234a319484e320409657ae50f95e86a014904f68e97bf7",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d3a3a62473ed7b8b37bae1e3db58abb690df6aaa1626adb7b4dd3aea2931f3b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 58 Power to summon witnesses and take evidence / subsection (1)"
+    },
+    {
+      "id": "asic_58_oath",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may take evidence on oath or affirmation; a member may require and administer it at the hearing.",
+      "boolean_inputs": [
+        "hearing",
+        "member",
+        "witness"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hearing"
+          },
+          {
+            "var": "member"
+          },
+          {
+            "var": "witness"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "58",
+      "provision_key": "v3:92341a4c3becb81237234a319484e320409657ae50f95e86a014904f68e97bf7",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d3a3a62473ed7b8b37bae1e3db58abb690df6aaa1626adb7b4dd3aea2931f3b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 58 Power to summon witnesses and take evidence / subsection (2)"
+    },
+    {
+      "id": "asic_58_truth",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The oath or affirmation is that the evidence to be given will be true.",
+      "boolean_inputs": [
+        "oathOrAffirmation",
+        "evidenceTrue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "oathOrAffirmation"
+          },
+          {
+            "var": "evidenceTrue"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "58",
+      "provision_key": "v3:92341a4c3becb81237234a319484e320409657ae50f95e86a014904f68e97bf7",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d3a3a62473ed7b8b37bae1e3db58abb690df6aaa1626adb7b4dd3aea2931f3b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 58 Power to summon witnesses and take evidence / subsection (3)"
+    },
+    {
+      "id": "asic_58_question",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The presiding member may require a witness to answer a question put to the witness.",
+      "boolean_inputs": [
+        "presidingMember",
+        "witness",
+        "questionPut"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "presidingMember"
+          },
+          {
+            "var": "witness"
+          },
+          {
+            "var": "questionPut"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "58",
+      "provision_key": "v3:92341a4c3becb81237234a319484e320409657ae50f95e86a014904f68e97bf7",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d3a3a62473ed7b8b37bae1e3db58abb690df6aaa1626adb7b4dd3aea2931f3b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 58 Power to summon witnesses and take evidence / subsection (4)"
+    },
+    {
+      "id": "asic_58_document",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The presiding member may require production of a document specified in the summons.",
+      "boolean_inputs": [
+        "presidingMember",
+        "appearingUnderSummons",
+        "specifiedDocument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "presidingMember"
+          },
+          {
+            "var": "appearingUnderSummons"
+          },
+          {
+            "var": "specifiedDocument"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "58",
+      "provision_key": "v3:92341a4c3becb81237234a319484e320409657ae50f95e86a014904f68e97bf7",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d3a3a62473ed7b8b37bae1e3db58abb690df6aaa1626adb7b4dd3aea2931f3b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 58 Power to summon witnesses and take evidence / subsection (4)"
+    },
+    {
+      "id": "asic_58_strict",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified section 63(3) offence is strict liability.",
+      "boolean_inputs": [
+        "offence63_3",
+        "relatedTo1Or2Or4"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence63_3"
+          },
+          {
+            "var": "relatedTo1Or2Or4"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "58",
+      "provision_key": "v3:92341a4c3becb81237234a319484e320409657ae50f95e86a014904f68e97bf7",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d3a3a62473ed7b8b37bae1e3db58abb690df6aaa1626adb7b4dd3aea2931f3b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 58 Power to summon witnesses and take evidence / subsection (4A)"
+    },
+    {
+      "id": "asic_58_statement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may permit written evidence tendered and verified if ASIC requires.",
+      "boolean_inputs": [
+        "witness",
+        "hearing",
+        "tendered",
+        "verifiedIfRequired"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "witness"
+          },
+          {
+            "var": "hearing"
+          },
+          {
+            "var": "tendered"
+          },
+          {
+            "var": "verifiedIfRequired"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "58",
+      "provision_key": "v3:92341a4c3becb81237234a319484e320409657ae50f95e86a014904f68e97bf7",
+      "extractor_version": 5,
+      "excerpt_sha256": "9d3a3a62473ed7b8b37bae1e3db58abb690df6aaa1626adb7b4dd3aea2931f3b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 58 Power to summon witnesses and take evidence / subsection (5)"
+    },
+    {
+      "id": "asic_59_conduct",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The hearing must minimise formality and technicality and maximise expedition as far as legislation and proper consideration permit.",
+      "boolean_inputs": [
+        "formalityMinimised",
+        "technicalityMinimised",
+        "expeditionMaximised",
+        "requirementsAndProperConsideration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "formalityMinimised"
+          },
+          {
+            "var": "technicalityMinimised"
+          },
+          {
+            "var": "expeditionMaximised"
+          },
+          {
+            "var": "requirementsAndProperConsideration"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "59",
+      "provision_key": "v3:add299c7679d6f508d781960aab5b91cfa49a008dc9619213baf8ff3b64913a9",
+      "extractor_version": 5,
+      "excerpt_sha256": "e44470f8c3f18650c679ecf15295543f91f8483bfb902332a804d9b62a43af61",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 59 Proceedings at hearings / subsection (1)"
+    },
+    {
+      "id": "asic_59_justice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must observe natural justice.",
+      "boolean_inputs": [
+        "naturalJusticeObserved"
+      ],
+      "formula": {
+        "var": "naturalJusticeObserved"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "59",
+      "provision_key": "v3:add299c7679d6f508d781960aab5b91cfa49a008dc9619213baf8ff3b64913a9",
+      "extractor_version": 5,
+      "excerpt_sha256": "e44470f8c3f18650c679ecf15295543f91f8483bfb902332a804d9b62a43af61",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 59 Proceedings at hearings / subsection (2)"
+    },
+    {
+      "id": "asic_59_intervene",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may permit intervention on conditions it thinks fit.",
+      "boolean_inputs": [
+        "hearing",
+        "permission",
+        "conditionsFit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hearing"
+          },
+          {
+            "var": "permission"
+          },
+          {
+            "var": "conditionsFit"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "59",
+      "provision_key": "v3:add299c7679d6f508d781960aab5b91cfa49a008dc9619213baf8ff3b64913a9",
+      "extractor_version": 5,
+      "excerpt_sha256": "e44470f8c3f18650c679ecf15295543f91f8483bfb902332a804d9b62a43af61",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 59 Proceedings at hearings / subsection (2)"
+    },
+    {
+      "id": "asic_59_meeting",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Division 4 of Part 4 applies as if a hearing were a meeting, so far as practicable and subject to subsection 4.",
+      "boolean_inputs": [
+        "practicable",
+        "subjectToQuorum"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "practicable"
+          },
+          {
+            "var": "subjectToQuorum"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "59",
+      "provision_key": "v3:add299c7679d6f508d781960aab5b91cfa49a008dc9619213baf8ff3b64913a9",
+      "extractor_version": 5,
+      "excerpt_sha256": "e44470f8c3f18650c679ecf15295543f91f8483bfb902332a804d9b62a43af61",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 59 Proceedings at hearings / subsection (3)"
+    },
+    {
+      "id": "asic_59_natural",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A natural person may appear personally or by an ASIC-approved employee.",
+      "boolean_inputs": [
+        "naturalPerson",
+        "selfRepresentation",
+        "approvedEmployee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "naturalPerson"
+          },
+          {
+            "or": [
+              {
+                "var": "selfRepresentation"
+              },
+              {
+                "var": "approvedEmployee"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "59",
+      "provision_key": "v3:add299c7679d6f508d781960aab5b91cfa49a008dc9619213baf8ff3b64913a9",
+      "extractor_version": 5,
+      "excerpt_sha256": "e44470f8c3f18650c679ecf15295543f91f8483bfb902332a804d9b62a43af61",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 59 Proceedings at hearings / subsection (5)"
+    },
+    {
+      "id": "asic_59_corporate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Corporate representation depends on whether the body is a CCIV and on ASIC approval.",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "cciv",
+        "approvedOfficerOrEmployee",
+        "approvedCcivRepresentative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "cciv"
+                    }
+                  },
+                  {
+                    "var": "approvedOfficerOrEmployee"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "cciv"
+                  },
+                  {
+                    "var": "approvedCcivRepresentative"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "59",
+      "provision_key": "v3:add299c7679d6f508d781960aab5b91cfa49a008dc9619213baf8ff3b64913a9",
+      "extractor_version": 5,
+      "excerpt_sha256": "e44470f8c3f18650c679ecf15295543f91f8483bfb902332a804d9b62a43af61",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 59 Proceedings at hearings / subsection (6)"
+    },
+    {
+      "id": "asic_59_association",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An unincorporated association or member in that capacity may use an approved member, officer or employee.",
+      "boolean_inputs": [
+        "associationOrMember",
+        "approvedMemberOfficerEmployee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "associationOrMember"
+          },
+          {
+            "var": "approvedMemberOfficerEmployee"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "59",
+      "provision_key": "v3:add299c7679d6f508d781960aab5b91cfa49a008dc9619213baf8ff3b64913a9",
+      "extractor_version": 5,
+      "excerpt_sha256": "e44470f8c3f18650c679ecf15295543f91f8483bfb902332a804d9b62a43af61",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 59 Proceedings at hearings / subsection (7)"
+    },
+    {
+      "id": "asic_59_lawyer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Any person may be represented by a barrister or solicitor of a specified court.",
+      "boolean_inputs": [
+        "qualifiedBarristerOrSolicitor"
+      ],
+      "formula": {
+        "var": "qualifiedBarristerOrSolicitor"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "59",
+      "provision_key": "v3:add299c7679d6f508d781960aab5b91cfa49a008dc9619213baf8ff3b64913a9",
+      "extractor_version": 5,
+      "excerpt_sha256": "e44470f8c3f18650c679ecf15295543f91f8483bfb902332a804d9b62a43af61",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 59 Proceedings at hearings / subsection (8)"
+    },
+    {
+      "id": "asic_59_evidence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC is not bound by the rules of evidence at a hearing.",
+      "boolean_inputs": [
+        "hearing"
+      ],
+      "formula": {
+        "var": "hearing"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "59",
+      "provision_key": "v3:add299c7679d6f508d781960aab5b91cfa49a008dc9619213baf8ff3b64913a9",
+      "extractor_version": 5,
+      "excerpt_sha256": "e44470f8c3f18650c679ecf15295543f91f8483bfb902332a804d9b62a43af61",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 59 Proceedings at hearings / subsection (2)"
+    },
+    {
+      "id": "asic_59_quorum",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Two members of a Division form a quorum at its hearing.",
+      "unit": "members",
+      "value": 2,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "59",
+      "provision_key": "v3:add299c7679d6f508d781960aab5b91cfa49a008dc9619213baf8ff3b64913a9",
+      "extractor_version": 5,
+      "excerpt_sha256": "e44470f8c3f18650c679ecf15295543f91f8483bfb902332a804d9b62a43af61",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 59 Proceedings at hearings / subsection (4)"
+    },
+    {
+      "id": "asic_59a_virtual",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 3 and 4 apply when virtual enquiry technology is used.",
+      "boolean_inputs": [
+        "hybrid",
+        "virtualOnly"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "hybrid"
+          },
+          {
+            "var": "virtualOnly"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "59A",
+      "provision_key": "v3:2df5279c14815af0c82bd9ed0161c8f9a87d2bb314fb86e16b7ebdd31e23d030",
+      "extractor_version": 5,
+      "excerpt_sha256": "27493cd75edcc935bb7cccd1d77ce22b3d8f5ccb8193d356cf02f2fd846e3f8d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 59A Proceedings at hearings / subsection (2)"
+    },
+    {
+      "id": "asic_59a_reasonable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where virtual technology is used, ASIC must ensure its use is reasonable.",
+      "boolean_inputs": [
+        "virtualUse",
+        "reasonable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "virtualUse"
+            }
+          },
+          {
+            "var": "reasonable"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "59A",
+      "provision_key": "v3:2df5279c14815af0c82bd9ed0161c8f9a87d2bb314fb86e16b7ebdd31e23d030",
+      "extractor_version": 5,
+      "excerpt_sha256": "27493cd75edcc935bb7cccd1d77ce22b3d8f5ccb8193d356cf02f2fd846e3f8d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 59A Proceedings at hearings / subsection (3)"
+    },
+    {
+      "id": "asic_59a_public",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For public virtual hearings, reasonable observation and reasonably published information are required.",
+      "boolean_inputs": [
+        "virtualUse",
+        "publicHearing",
+        "reasonableOpportunity",
+        "informationPublic",
+        "reasonablePublication"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "virtualUse"
+                },
+                {
+                  "var": "publicHearing"
+                }
+              ]
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "reasonableOpportunity"
+              },
+              {
+                "var": "informationPublic"
+              },
+              {
+                "var": "reasonablePublication"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "59A",
+      "provision_key": "v3:2df5279c14815af0c82bd9ed0161c8f9a87d2bb314fb86e16b7ebdd31e23d030",
+      "extractor_version": 5,
+      "excerpt_sha256": "27493cd75edcc935bb7cccd1d77ce22b3d8f5ccb8193d356cf02f2fd846e3f8d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 59A Proceedings at hearings / subsection (4)"
+    },
+    {
+      "id": "asic_59a_place",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may appoint a single place and time for a multi-venue or virtual hearing.",
+      "boolean_inputs": [
+        "multiplePhysical",
+        "hybrid",
+        "virtualOnly"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "multiplePhysical"
+          },
+          {
+            "var": "hybrid"
+          },
+          {
+            "var": "virtualOnly"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "59A",
+      "provision_key": "v3:2df5279c14815af0c82bd9ed0161c8f9a87d2bb314fb86e16b7ebdd31e23d030",
+      "extractor_version": 5,
+      "excerpt_sha256": "27493cd75edcc935bb7cccd1d77ce22b3d8f5ccb8193d356cf02f2fd846e3f8d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 59A Proceedings at hearings / subsection (5)"
+    },
+    {
+      "id": "asic_59a_part",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section applies to part of a hearing as to the whole.",
+      "boolean_inputs": [
+        "partOfHearing"
+      ],
+      "formula": {
+        "var": "partOfHearing"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "59A",
+      "provision_key": "v3:2df5279c14815af0c82bd9ed0161c8f9a87d2bb314fb86e16b7ebdd31e23d030",
+      "extractor_version": 5,
+      "excerpt_sha256": "27493cd75edcc935bb7cccd1d77ce22b3d8f5ccb8193d356cf02f2fd846e3f8d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 59A Proceedings at hearings / subsection (6)"
+    },
+    {
+      "id": "asic_60_account",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must take account of hearing evidence or submissions and section 57 submissions in deciding a related matter.",
+      "boolean_inputs": [
+        "hearingEvidenceOrSubmission",
+        "section57Submission",
+        "relatedDecision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "hearingEvidenceOrSubmission"
+              },
+              {
+                "var": "section57Submission"
+              }
+            ]
+          },
+          {
+            "var": "relatedDecision"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "60",
+      "provision_key": "v3:4f331c0a08e32de2ce6d6f6375f05ca0079d723fe41c6b5b0a4100393a31dd7d",
+      "extractor_version": 5,
+      "excerpt_sha256": "177f23f6c8990e31e237e8a032ce91205a92fe2f5f436109e7c44ca97d1385d7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 6 — Hearings / section 60 ASIC to take account of evidence and submissions"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "f2876b5b1d2e116d3b9223f3a946942e19079d2bcf44a5ee075b162d08dca117",
+  "scenarios_sha256": "dff77ee8f60acbb416beef1a820b97110de70cae3402bef2eb82119d9c287915",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -20545,6 +20545,139 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "56",
           "sha256": "481517941ce39f498dd82af34d7c735ba98ac9aec945616a3d5602d72cb103a2"
+        }
+      ]
+    },
+    {
+      "id": "asic-57-submission-time",
+      "interpretation": "Written submissions under section 57 must be lodged before the hearing day.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_57_submissions",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "57",
+          "sha256": "bc03dcb9f1c208ad4016696ea50671d18aef950ff9dad83cafb6a0c3ab3a055a"
+        }
+      ]
+    },
+    {
+      "id": "asic-58-attendance-excused",
+      "interpretation": "Attendance is not required after excuse or release.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 12,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_58_attendance",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "58",
+          "sha256": "756c94b8a691eec78ba9241eacee3ec00a6f2cc98de3794c774401e9a9e67f6a"
+        }
+      ]
+    },
+    {
+      "id": "asic-59-justice",
+      "interpretation": "The section requires observance of natural justice.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_59_justice",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "59",
+          "sha256": "37aa4c5c8f43a8500ea7a6e94a67f2f08b550642c6561b3ea34c067ca0f136a8"
+        }
+      ]
+    },
+    {
+      "id": "asic-59-corporate",
+      "interpretation": "A CCIV requires its specified approved representative.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 4,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_59_corporate",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "59",
+          "sha256": "baa0826d3784de68bb9f05e320a86a964feca3201ea7fe204f2de6f0a1ffb419"
+        }
+      ]
+    },
+    {
+      "id": "asic-59a-reasonable",
+      "interpretation": "Virtual technology use must be reasonable.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_59a_reasonable",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "59A",
+          "sha256": "f147a22f157a51b5988769263dc90b9066e34dcde2a538f420eb2d20ba002e41"
+        }
+      ]
+    },
+    {
+      "id": "asic-59a-public",
+      "interpretation": "Public virtual hearings require a reasonable opportunity to observe.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 25,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_59a_public",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "59A",
+          "sha256": "d23884c6b14d0712c1eb3694d984ca70dc5d7129b11babf1caf3d214116a36ef"
+        }
+      ]
+    },
+    {
+      "id": "asic-60-related",
+      "interpretation": "The decision must relate to the evidence or submission.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_60_account",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "60",
+          "sha256": "9bc779a75c187d11e5e5eb4cee56a7513f88014e2cf77f12942432e0323e4a14"
         }
       ]
     }

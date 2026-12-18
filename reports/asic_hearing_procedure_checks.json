@@ -1,0 +1,106 @@
+{
+  "model_sha256": "a2af54c557e436e14e04be39bbddecaeb2f7fdd5db1b3ca4d9ff7459beb55a8a",
+  "spec_sha256": {
+    "57": "0117553ce61a5fd2ff42b2210c159c80873177e135d596d1555d473dc51d3fd2",
+    "58": "9e2dec41e1ce20f63aba736f874d585aafd58d06a042f35a3cf5549bfcb4f756",
+    "59": "c364738b864236a882e008fd8cdf3df79580b4878824712e0e03dda4ef10d954",
+    "59A": "f86bbf890e7e20bba47fd60d45c5b1fa2e6cde4d2bd04b3f6e7b80b8e0d3e559",
+    "60": "545f1d00c4f8fb12c03c89786c21039c35071af4e8e994e61117f86e47d27bea"
+  },
+  "draft_sha256": "ad1c146bddcd31842a2696da806ca61702235d9fb8514cb0cd1a6f4cb894e0bc",
+  "checks": [
+    {
+      "scenario": "scope57",
+      "assignments": 8
+    },
+    {
+      "scenario": "oath",
+      "assignments": 8
+    },
+    {
+      "scenario": "answer",
+      "assignments": 8
+    },
+    {
+      "scenario": "document",
+      "assignments": 8
+    },
+    {
+      "scenario": "intervene",
+      "assignments": 8
+    },
+    {
+      "scenario": "submissions57",
+      "assignments": 16
+    },
+    {
+      "scenario": "conduct59",
+      "assignments": 16
+    },
+    {
+      "scenario": "attendance58",
+      "assignments": 16
+    },
+    {
+      "scenario": "statement58",
+      "assignments": 16
+    },
+    {
+      "scenario": "summons58",
+      "assignments": 64
+    },
+    {
+      "scenario": "representation",
+      "assignments": 84
+    },
+    {
+      "scenario": "cciv",
+      "assignments": 24
+    },
+    {
+      "scenario": "single-place",
+      "assignments": 5
+    },
+    {
+      "scenario": "virtual",
+      "assignments": 160
+    },
+    {
+      "scenario": "account60",
+      "assignments": 8
+    },
+    {
+      "scenario": "quorum",
+      "assignments": 4
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "57",
+      "note": "The draft omits the submissions-and-evidence opportunity and the before-hearing-day limit."
+    },
+    {
+      "provision": "58",
+      "note": "The draft summarises the summons. The model separates attendance, oath, answers and specified documents."
+    },
+    {
+      "provision": "59",
+      "note": "The draft omits the CCIV and lawyer routes and the qualifications on representation and meeting rules."
+    },
+    {
+      "provision": "59A",
+      "note": "The draft overstates public access. The observation duties apply to public hearings using virtual technology."
+    },
+    {
+      "provision": "60",
+      "note": "The draft identifies the duty. The model requires the decision to relate to the material."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2768,
+    "generated_tokens": 851,
+    "load_duration_ns": 677643530,
+    "total_duration_ns": 9336678618
+  },
+  "limits": "Legal findings, procedural facts and approvals are supplied. These examples do not establish legal correctness."
+}

@@ -1,0 +1,285 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "58",
+  "provision_key": "v3:92341a4c3becb81237234a319484e320409657ae50f95e86a014904f68e97bf7",
+  "provision_sha256": "9d3a3a62473ed7b8b37bae1e3db58abb690df6aaa1626adb7b4dd3aea2931f3b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "58": {
+      "start": 0,
+      "end": 1722,
+      "sha256": "9d3a3a62473ed7b8b37bae1e3db58abb690df6aaa1626adb7b4dd3aea2931f3b"
+    },
+    "58(1)": {
+      "start": 47,
+      "end": 469,
+      "sha256": "46d9466a369a8f3b786e0ab24a4794868ebb7998497cf859f59b422f74a07ec3"
+    },
+    "58(2)": {
+      "start": 470,
+      "end": 826,
+      "sha256": "27b69f2f684a2fd50585efb5f4e334358257e527bd367d9e1475b375c4a620cf"
+    },
+    "58(3)": {
+      "start": 827,
+      "end": 998,
+      "sha256": "2a3fdd42dbf348a0159a7fadc7458b081fdce1e2257e46f3cc04262e6a281e0d"
+    },
+    "58(4)": {
+      "start": 999,
+      "end": 1371,
+      "sha256": "af4198b997cef84643b29c6fe440fbedd204e9362753b31f01acfb8627b2fbee"
+    },
+    "58(4A)": {
+      "start": 1372,
+      "end": 1568,
+      "sha256": "ec01db69c7ed27403c6174d1cc21e1f97b9685fdfb59a59eb9a2310675575487"
+    },
+    "58(5)": {
+      "start": 1569,
+      "end": 1722,
+      "sha256": "877d014901b04a9c1b46d6f0c918c4874bc3412f0a58c1bb5924e20008354088"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_58_summons",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "member",
+        "written",
+        "prescribedForm",
+        "givenToPerson",
+        "evidence",
+        "documents"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "prescribedForm"
+          },
+          {
+            "var": "givenToPerson"
+          },
+          {
+            "or": [
+              {
+                "var": "evidence"
+              },
+              {
+                "var": "documents"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A member may give a prescribed written summons for evidence, specified documents, or both.",
+      "passage_ids": [
+        "58(1)"
+      ]
+    },
+    {
+      "id": "asic_58_attendance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "summons",
+        "attendanceRequired",
+        "excused",
+        "released"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "summons"
+          },
+          {
+            "var": "attendanceRequired"
+          },
+          {
+            "not": {
+              "var": "excused"
+            }
+          },
+          {
+            "not": {
+              "var": "released"
+            }
+          }
+        ]
+      },
+      "review_note": "Day-to-day attendance is required unless excused or released by a member.",
+      "passage_ids": [
+        "58(1)"
+      ]
+    },
+    {
+      "id": "asic_58_oath",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "hearing",
+        "member",
+        "witness"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hearing"
+          },
+          {
+            "var": "member"
+          },
+          {
+            "var": "witness"
+          }
+        ]
+      },
+      "review_note": "ASIC may take evidence on oath or affirmation; a member may require and administer it at the hearing.",
+      "passage_ids": [
+        "58(2)"
+      ]
+    },
+    {
+      "id": "asic_58_truth",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "oathOrAffirmation",
+        "evidenceTrue"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "oathOrAffirmation"
+          },
+          {
+            "var": "evidenceTrue"
+          }
+        ]
+      },
+      "review_note": "The oath or affirmation is that the evidence to be given will be true.",
+      "passage_ids": [
+        "58(3)"
+      ]
+    },
+    {
+      "id": "asic_58_question",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "presidingMember",
+        "witness",
+        "questionPut"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "presidingMember"
+          },
+          {
+            "var": "witness"
+          },
+          {
+            "var": "questionPut"
+          }
+        ]
+      },
+      "review_note": "The presiding member may require a witness to answer a question put to the witness.",
+      "passage_ids": [
+        "58(4)"
+      ]
+    },
+    {
+      "id": "asic_58_document",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "presidingMember",
+        "appearingUnderSummons",
+        "specifiedDocument"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "presidingMember"
+          },
+          {
+            "var": "appearingUnderSummons"
+          },
+          {
+            "var": "specifiedDocument"
+          }
+        ]
+      },
+      "review_note": "The presiding member may require production of a document specified in the summons.",
+      "passage_ids": [
+        "58(4)"
+      ]
+    },
+    {
+      "id": "asic_58_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4A",
+      "boolean_inputs": [
+        "offence63_3",
+        "relatedTo1Or2Or4"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence63_3"
+          },
+          {
+            "var": "relatedTo1Or2Or4"
+          }
+        ]
+      },
+      "review_note": "The specified section 63(3) offence is strict liability.",
+      "passage_ids": [
+        "58(4A)"
+      ]
+    },
+    {
+      "id": "asic_58_statement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "witness",
+        "hearing",
+        "tendered",
+        "verifiedIfRequired"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "witness"
+          },
+          {
+            "var": "hearing"
+          },
+          {
+            "var": "tendered"
+          },
+          {
+            "var": "verifiedIfRequired"
+          }
+        ]
+      },
+      "review_note": "ASIC may permit written evidence tendered and verified if ASIC requires.",
+      "passage_ids": [
+        "58(5)"
+      ]
+    }
+  ]
+}

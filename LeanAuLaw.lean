@@ -525,3 +525,4 @@ import LeanAuLaw.Commonwealth.ASICDisclosurePowers
 import LeanAuLaw.Commonwealth.ASICDisclosureProceedings
 import LeanAuLaw.Commonwealth.ASICAuditDeficiencies
 import LeanAuLaw.Commonwealth.ASICHearings
+import LeanAuLaw.Commonwealth.ASICHearingProcedure

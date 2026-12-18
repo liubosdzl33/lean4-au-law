@@ -34347,6 +34347,260 @@
       },
       "expect": "disjoint",
       "interpretation": "Subsection 56(3) applies where ASIC directs a private hearing."
+    },
+    {
+      "id": "asic-57-submission-time",
+      "variables": [
+        "scope",
+        "noAppear",
+        "before",
+        "written"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_57_submissions",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "doesNotWishAppear": {
+              "var": "noAppear"
+            },
+            "beforeHearingDay": {
+              "var": "before"
+            },
+            "written": {
+              "var": "written"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "before"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Written submissions under section 57 must be lodged before the hearing day."
+    },
+    {
+      "id": "asic-58-attendance-excused",
+      "variables": [
+        "summons",
+        "required",
+        "excused",
+        "released"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_58_attendance",
+          "inputs": {
+            "summons": {
+              "var": "summons"
+            },
+            "attendanceRequired": {
+              "var": "required"
+            },
+            "excused": {
+              "var": "excused"
+            },
+            "released": {
+              "var": "released"
+            }
+          }
+        }
+      },
+      "barred": {
+        "or": [
+          {
+            "var": "excused"
+          },
+          {
+            "var": "released"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Attendance is not required after excuse or release."
+    },
+    {
+      "id": "asic-59-justice",
+      "variables": [
+        "observed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_59_justice",
+          "inputs": {
+            "naturalJusticeObserved": {
+              "var": "observed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "observed"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section requires observance of natural justice."
+    },
+    {
+      "id": "asic-59-corporate",
+      "variables": [
+        "body",
+        "cciv",
+        "officer",
+        "ccivRep"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_59_corporate",
+          "inputs": {
+            "bodyCorporate": {
+              "var": "body"
+            },
+            "cciv": {
+              "var": "cciv"
+            },
+            "approvedOfficerOrEmployee": {
+              "var": "officer"
+            },
+            "approvedCcivRepresentative": {
+              "var": "ccivRep"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "cciv"
+          },
+          {
+            "not": {
+              "var": "ccivRep"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A CCIV requires its specified approved representative."
+    },
+    {
+      "id": "asic-59a-reasonable",
+      "variables": [
+        "virtual",
+        "reasonable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_59a_reasonable",
+          "inputs": {
+            "virtualUse": {
+              "var": "virtual"
+            },
+            "reasonable": {
+              "var": "reasonable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "virtual"
+          },
+          {
+            "not": {
+              "var": "reasonable"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Virtual technology use must be reasonable."
+    },
+    {
+      "id": "asic-59a-public",
+      "variables": [
+        "virtual",
+        "public",
+        "opportunity",
+        "info",
+        "publication"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_59a_public",
+          "inputs": {
+            "virtualUse": {
+              "var": "virtual"
+            },
+            "publicHearing": {
+              "var": "public"
+            },
+            "reasonableOpportunity": {
+              "var": "opportunity"
+            },
+            "informationPublic": {
+              "var": "info"
+            },
+            "reasonablePublication": {
+              "var": "publication"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "virtual"
+          },
+          {
+            "var": "public"
+          },
+          {
+            "not": {
+              "var": "opportunity"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Public virtual hearings require a reasonable opportunity to observe."
+    },
+    {
+      "id": "asic-60-related",
+      "variables": [
+        "hearing",
+        "section57",
+        "related"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_60_account",
+          "inputs": {
+            "hearingEvidenceOrSubmission": {
+              "var": "hearing"
+            },
+            "section57Submission": {
+              "var": "section57"
+            },
+            "relatedDecision": {
+              "var": "related"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "related"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The decision must relate to the evidence or submission."
     }
   ]
 }

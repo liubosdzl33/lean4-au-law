@@ -1,0 +1,50 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "60",
+  "provision_key": "v3:4f331c0a08e32de2ce6d6f6375f05ca0079d723fe41c6b5b0a4100393a31dd7d",
+  "provision_sha256": "177f23f6c8990e31e237e8a032ce91205a92fe2f5f436109e7c44ca97d1385d7",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "60": {
+      "start": 0,
+      "end": 273,
+      "sha256": "177f23f6c8990e31e237e8a032ce91205a92fe2f5f436109e7c44ca97d1385d7"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_60_account",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "hearingEvidenceOrSubmission",
+        "section57Submission",
+        "relatedDecision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "hearingEvidenceOrSubmission"
+              },
+              {
+                "var": "section57Submission"
+              }
+            ]
+          },
+          {
+            "var": "relatedDecision"
+          }
+        ]
+      },
+      "review_note": "ASIC must take account of hearing evidence or submissions and section 57 submissions in deciding a related matter.",
+      "passage_ids": [
+        "60"
+      ]
+    }
+  ]
+}

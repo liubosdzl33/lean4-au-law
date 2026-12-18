@@ -1,0 +1,298 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "59",
+  "provision_key": "v3:add299c7679d6f508d781960aab5b91cfa49a008dc9619213baf8ff3b64913a9",
+  "provision_sha256": "e44470f8c3f18650c679ecf15295543f91f8483bfb902332a804d9b62a43af61",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "59": {
+      "start": 0,
+      "end": 1580,
+      "sha256": "e44470f8c3f18650c679ecf15295543f91f8483bfb902332a804d9b62a43af61"
+    },
+    "59(1)": {
+      "start": 27,
+      "end": 281,
+      "sha256": "09ce4a11005c059df6fbfd41beba47586206cd2c693013ba078059903722e3ee"
+    },
+    "59(2)": {
+      "start": 282,
+      "end": 479,
+      "sha256": "c7ae7045d15b0171afe1e8e7e428a0714881880053a23531d14b7de1ae2ceb98"
+    },
+    "59(3)": {
+      "start": 480,
+      "end": 630,
+      "sha256": "efcaeb1c4cbdad584c6a87c3423050cefd2a7c58b4e9049a3be8fdc91651cc18"
+    },
+    "59(4)": {
+      "start": 631,
+      "end": 715,
+      "sha256": "d09d8c22098f315f01792edc3d392339d922bccb257666307a070c9f73df8411"
+    },
+    "59(5)": {
+      "start": 716,
+      "end": 836,
+      "sha256": "fac8ce00f949075df45d9cdf72ab82693617c917fb00666fc879546ae4c1f099"
+    },
+    "59(6)": {
+      "start": 837,
+      "end": 1218,
+      "sha256": "5a51c85ac10ca4c94514a958abfbe11e8e73b3f9ddef3707614d0642fb269bbb"
+    },
+    "59(7)": {
+      "start": 1219,
+      "end": 1438,
+      "sha256": "6abacb63a966d23177ec4491214b5e85b9a36393b0702f2693c7622f01e7411e"
+    },
+    "59(8)": {
+      "start": 1439,
+      "end": 1580,
+      "sha256": "097e06ff43e3f459e7aceeae0546789949e6851cb8d186237bbc2dbcbcefc645"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_59_conduct",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "formalityMinimised",
+        "technicalityMinimised",
+        "expeditionMaximised",
+        "requirementsAndProperConsideration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "formalityMinimised"
+          },
+          {
+            "var": "technicalityMinimised"
+          },
+          {
+            "var": "expeditionMaximised"
+          },
+          {
+            "var": "requirementsAndProperConsideration"
+          }
+        ]
+      },
+      "review_note": "The hearing must minimise formality and technicality and maximise expedition as far as legislation and proper consideration permit.",
+      "passage_ids": [
+        "59(1)"
+      ]
+    },
+    {
+      "id": "asic_59_evidence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "hearing"
+      ],
+      "formula": {
+        "var": "hearing"
+      },
+      "review_note": "ASIC is not bound by the rules of evidence at a hearing.",
+      "passage_ids": [
+        "59(2)"
+      ]
+    },
+    {
+      "id": "asic_59_quorum",
+      "kind": "reviewed_natural_constant",
+      "subsection": "4",
+      "value": 2,
+      "unit": "members",
+      "review_note": "Two members of a Division form a quorum at its hearing.",
+      "passage_ids": [
+        "59(4)"
+      ]
+    },
+    {
+      "id": "asic_59_justice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "naturalJusticeObserved"
+      ],
+      "formula": {
+        "var": "naturalJusticeObserved"
+      },
+      "review_note": "ASIC must observe natural justice.",
+      "passage_ids": [
+        "59(2)"
+      ]
+    },
+    {
+      "id": "asic_59_intervene",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "hearing",
+        "permission",
+        "conditionsFit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "hearing"
+          },
+          {
+            "var": "permission"
+          },
+          {
+            "var": "conditionsFit"
+          }
+        ]
+      },
+      "review_note": "ASIC may permit intervention on conditions it thinks fit.",
+      "passage_ids": [
+        "59(2)"
+      ]
+    },
+    {
+      "id": "asic_59_meeting",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "practicable",
+        "subjectToQuorum"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "practicable"
+          },
+          {
+            "var": "subjectToQuorum"
+          }
+        ]
+      },
+      "review_note": "Division 4 of Part 4 applies as if a hearing were a meeting, so far as practicable and subject to subsection 4.",
+      "passage_ids": [
+        "59(3)"
+      ]
+    },
+    {
+      "id": "asic_59_natural",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "naturalPerson",
+        "selfRepresentation",
+        "approvedEmployee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "naturalPerson"
+          },
+          {
+            "or": [
+              {
+                "var": "selfRepresentation"
+              },
+              {
+                "var": "approvedEmployee"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A natural person may appear personally or by an ASIC-approved employee.",
+      "passage_ids": [
+        "59(5)"
+      ]
+    },
+    {
+      "id": "asic_59_corporate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "bodyCorporate",
+        "cciv",
+        "approvedOfficerOrEmployee",
+        "approvedCcivRepresentative"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bodyCorporate"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "cciv"
+                    }
+                  },
+                  {
+                    "var": "approvedOfficerOrEmployee"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "cciv"
+                  },
+                  {
+                    "var": "approvedCcivRepresentative"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Corporate representation depends on whether the body is a CCIV and on ASIC approval.",
+      "passage_ids": [
+        "59(6)"
+      ]
+    },
+    {
+      "id": "asic_59_association",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "associationOrMember",
+        "approvedMemberOfficerEmployee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "associationOrMember"
+          },
+          {
+            "var": "approvedMemberOfficerEmployee"
+          }
+        ]
+      },
+      "review_note": "An unincorporated association or member in that capacity may use an approved member, officer or employee.",
+      "passage_ids": [
+        "59(7)"
+      ]
+    },
+    {
+      "id": "asic_59_lawyer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "qualifiedBarristerOrSolicitor"
+      ],
+      "formula": {
+        "var": "qualifiedBarristerOrSolicitor"
+      },
+      "review_note": "Any person may be represented by a barrister or solicitor of a specified court.",
+      "passage_ids": [
+        "59(8)"
+      ]
+    }
+  ]
+}

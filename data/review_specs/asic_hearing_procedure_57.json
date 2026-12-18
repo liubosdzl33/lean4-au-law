@@ -1,0 +1,121 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "57",
+  "provision_key": "v3:5bdf63dd77e148eadb8b14c04bb10c44150bb828d93d6495bfb029743b822b88",
+  "provision_sha256": "96b29fb2fe1a1404735823f7d17a2a39d75e2c68e93198e9e01ac9094c8e0bf1",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "57": {
+      "start": 0,
+      "end": 630,
+      "sha256": "96b29fb2fe1a1404735823f7d17a2a39d75e2c68e93198e9e01ac9094c8e0bf1"
+    },
+    "57(1)": {
+      "start": 55,
+      "end": 269,
+      "sha256": "f8b1febe0799fd3914010f9a8965373b994581994a980b15fe6be739b160a013"
+    },
+    "57(2)": {
+      "start": 270,
+      "end": 399,
+      "sha256": "3881c42e554e1f83a55a12ce00ca13cc499caaa6bae3e0a93924bdcdc3e546cf"
+    },
+    "57(3)": {
+      "start": 400,
+      "end": 630,
+      "sha256": "8164ee9ac51933c914bcd3d301dddc91bf50a646d3f22338bafb321a53f7d53e"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_57_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "legislationRequires",
+        "excludedProvision",
+        "opportunityAppearSubmissionsEvidence"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "legislationRequires"
+          },
+          {
+            "not": {
+              "var": "excludedProvision"
+            }
+          },
+          {
+            "var": "opportunityAppearSubmissionsEvidence"
+          }
+        ]
+      },
+      "review_note": "Section 57 applies where the specified corporations legislation requires the opportunity to appear, submit and give evidence.",
+      "passage_ids": [
+        "57(1)"
+      ]
+    },
+    {
+      "id": "asic_57_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sectionApplies",
+        "placeTimeAppointed",
+        "writtenNoticeGiven"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "placeTimeAppointed"
+          },
+          {
+            "var": "writtenNoticeGiven"
+          }
+        ]
+      },
+      "review_note": "ASIC must appoint a place and time and cause written notice to be given.",
+      "passage_ids": [
+        "57(2)"
+      ]
+    },
+    {
+      "id": "asic_57_submissions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "sectionApplies",
+        "doesNotWishAppear",
+        "beforeHearingDay",
+        "written"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "doesNotWishAppear"
+          },
+          {
+            "var": "beforeHearingDay"
+          },
+          {
+            "var": "written"
+          }
+        ]
+      },
+      "review_note": "A person not wishing to appear may lodge written submissions before the hearing day.",
+      "passage_ids": [
+        "57(3)"
+      ]
+    }
+  ]
+}

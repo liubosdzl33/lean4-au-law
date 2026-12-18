@@ -1,0 +1,274 @@
+{
+  "draft_sha256": {
+    "act": "130bafe5ea5783f7cfd3e4935e35dc7c998b630f6ddd423ce72f2d6ac1247591",
+    "reg": "2a8ecf6c63ef7ed9922841fcdb9c8214da0942479b5d6e86aed0928af8205a6c"
+  },
+  "model_sha256": {
+    "act": "070d529c5eeeee126a0bf9d379fbf2baa2e701927d5e8329c238a6caed941213",
+    "reg": "4c85211e744211409ec0f303a8d8ca29f0aa47ee5d747647b79e92862b8a2822"
+  },
+  "scope_pins_sha256": {
+    "act": "f9097e1d284aee702dfd9ed9738ade46b4c26f4db4b5334bbd425b123e784538",
+    "reg": "e9ec3ea365de906e3db05f6a4e3d0bc2011c1600ef9db81c2116f08dc58f99c2"
+  },
+  "limits": "Finite comparisons use supplied findings. Drafts remain unreviewed and do not establish legal fidelity.",
+  "comparisons": [
+    {
+      "kind": "act",
+      "section": "142B",
+      "status": "compared",
+      "assignments": 2,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Assume a room is provided to a resident. Output means provision is prohibited."
+    },
+    {
+      "kind": "act",
+      "section": "142BAA",
+      "status": "compared",
+      "assignments": 16,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Assume provision is to a resident. Any covered provision triggers the record duty for an operator."
+    },
+    {
+      "kind": "act",
+      "section": "142BAB",
+      "status": "compared",
+      "assignments": 16,
+      "differences": 3,
+      "examples": [
+        {
+          "findings": {
+            "request": true,
+            "required": true,
+            "manner": false,
+            "timely": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "request": true,
+            "required": true,
+            "manner": false,
+            "timely": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "request": true,
+            "required": true,
+            "manner": true,
+            "timely": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "assumptions": "Compare the production trigger, not compliance. Manner and timeliness are performance findings. The draft's manner input is interpreted as manner met."
+    },
+    {
+      "kind": "act",
+      "section": "142BA",
+      "status": "unbound",
+      "reason": "The draft combines the duty trigger with performance and omits record production requirements."
+    },
+    {
+      "kind": "act",
+      "section": "142C",
+      "status": "unbound",
+      "reason": "The draft conflates the scope of the enabling power with actual prescribed matters."
+    },
+    {
+      "kind": "reg",
+      "section": "7",
+      "status": "compared",
+      "assignments": 16,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Assume a resident's room door. Outside operation must use a key within the regulation's definition."
+    },
+    {
+      "kind": "reg",
+      "section": "8",
+      "status": "unbound",
+      "reason": "The draft omits the number of outlets, licensed installation and wiring requirements."
+    },
+    {
+      "kind": "reg",
+      "section": "9",
+      "status": "compared",
+      "assignments": 32,
+      "differences": 7,
+      "examples": [
+        {
+          "findings": {
+            "notice": false,
+            "open": true,
+            "privacy": true,
+            "light": true,
+            "kind": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "notice": true,
+            "open": false,
+            "privacy": false,
+            "light": true,
+            "kind": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "open": false,
+            "privacy": true,
+            "light": true,
+            "kind": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "open": true,
+            "privacy": false,
+            "light": true,
+            "kind": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "open": true,
+            "privacy": true,
+            "light": false,
+            "kind": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "open": true,
+            "privacy": true,
+            "light": false,
+            "kind": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "notice": true,
+            "open": true,
+            "privacy": true,
+            "light": true,
+            "kind": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ],
+      "assumptions": "Assume the date is on or after 26 February 2025. Notice is not an input to this standard."
+    },
+    {
+      "kind": "reg",
+      "section": "9A",
+      "status": "unbound",
+      "reason": "The draft identifies a date range alone and omits the heating and reasonableness conditions."
+    },
+    {
+      "kind": "reg",
+      "section": "28",
+      "status": "compared",
+      "assignments": 8,
+      "differences": 6,
+      "examples": [
+        {
+          "findings": {
+            "request": false,
+            "resident": false,
+            "timely": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "request": false,
+            "resident": false,
+            "timely": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "request": false,
+            "resident": true,
+            "timely": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "request": false,
+            "resident": true,
+            "timely": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "request": true,
+            "resident": false,
+            "timely": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "request": true,
+            "resident": false,
+            "timely": true
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "assumptions": "Compare compliance with the copy duty. The request is written and a timely copy is the most recent one. The Lean expression uses day 0 for a timely copy and day 8 otherwise."
+    },
+    {
+      "kind": "reg",
+      "section": "29",
+      "status": "unbound",
+      "reason": "The draft does not separately represent retention and the required electrical reports."
+    },
+    {
+      "kind": "reg",
+      "section": "30",
+      "status": "compared",
+      "assignments": 2,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Compare whether an unavailable required record breaches the inspection duty. Investigation means one under s 131A."
+    }
+  ]
+}

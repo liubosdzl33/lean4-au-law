@@ -696,3 +696,7 @@ import LeanAuLaw.Victoria.RoomingHouseRulesAndInformation
 import LeanAuLaw.Victoria.RoomingHouseRepairs
 
 import LeanAuLaw.Victoria.RoomingHouseEntry
+
+import LeanAuLaw.Victoria.RoomingHouseStandards
+
+import LeanAuLaw.Victoria.RoomingHouseRoomStandards

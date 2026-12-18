@@ -136,6 +136,7 @@ to search and filter these entries.
 | Law | Official version | Lean version |
 | --- | --- | --- |
 | Interpretation of Legislation Act 1984 | [134](https://content.legislation.vic.gov.au/sites/default/files/2026-05/84-10096aa134-authorised.pdf) | [Selected Lean model](LeanAuLaw/Victoria/InterpretationOfLegislationAct1984.lean) · [Source structure](LeanAuLaw/StateGenerated/Structure/VicInterpretation.lean) |
+| Residential Tenancies (Rooming House Standards) Regulations 2023 | [002](https://content.legislation.vic.gov.au/sites/default/files/2024-11/23-10sra002-authorised.pdf) | [Selected Lean model](LeanAuLaw/Victoria/RoomingHouseRoomStandards.lean) |
 | Residential Tenancies Act 1997 | [115](https://content.legislation.vic.gov.au/sites/default/files/2026-10/97-109aa115-authorised.pdf) | [Selected Lean model](LeanAuLaw/Victoria/ResidentialTenanciesAct1997.lean) · [Source structure](LeanAuLaw/StateGenerated/Structure/VicResidentialTenancies.lean) |
 
 ### Western Australia

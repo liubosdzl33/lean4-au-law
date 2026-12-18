@@ -1,0 +1,86 @@
+{
+  "act_model_sha256": "070d529c5eeeee126a0bf9d379fbf2baa2e701927d5e8329c238a6caed941213",
+  "regulation_model_sha256": "4c85211e744211409ec0f303a8d8ca29f0aa47ee5d747647b79e92862b8a2822",
+  "act_scope_pins_sha256": "f9097e1d284aee702dfd9ed9738ade46b4c26f4db4b5334bbd425b123e784538",
+  "regulation_pins_sha256": "e9ec3ea365de906e3db05f6a4e3d0bc2011c1600ef9db81c2116f08dc58f99c2",
+  "scope": "Selected Act ss 142B–142C and regulations 6–9A, 28–30. Technical and reasonableness findings are supplied.",
+  "limits": "Finite checks do not establish legal fidelity or assess actual premises. Other regulations remain unmodeled.",
+  "checks": [
+    {
+      "scenario": "provisionProhibited",
+      "assignments": 4
+    },
+    {
+      "scenario": "recordsRequired",
+      "assignments": 2
+    },
+    {
+      "scenario": "recordsCompliant",
+      "assignments": 4
+    },
+    {
+      "scenario": "directorGuidancePublicationCompliant",
+      "assignments": 8
+    },
+    {
+      "scenario": "directorProductionCompliant",
+      "assignments": 16
+    },
+    {
+      "scenario": "safetyRecordCompliant",
+      "assignments": 4
+    },
+    {
+      "scenario": "exemptionEffective",
+      "assignments": 4
+    },
+    {
+      "scenario": "doorCompliant",
+      "assignments": 4
+    },
+    {
+      "scenario": "powerOutletsCompliant",
+      "assignments": 1024
+    },
+    {
+      "scenario": "windowCompliant",
+      "assignments": 64
+    },
+    {
+      "scenario": "fixedUnreasonable",
+      "assignments": 79
+    },
+    {
+      "scenario": "efficientUnreasonable",
+      "assignments": 79
+    },
+    {
+      "scenario": "heatingCompliant",
+      "assignments": 4096
+    },
+    {
+      "scenario": "heatingPhase",
+      "assignments": 6
+    },
+    {
+      "scenario": "baseRecordComplete",
+      "assignments": 32
+    },
+    {
+      "scenario": "gasRecordComplete",
+      "assignments": 128
+    },
+    {
+      "scenario": "electricalRecordComplete",
+      "assignments": 128
+    },
+    {
+      "scenario": "residentCopyCompliant",
+      "assignments": 40
+    },
+    {
+      "scenario": "directorInspectionCompliant",
+      "assignments": 8
+    }
+  ]
+}

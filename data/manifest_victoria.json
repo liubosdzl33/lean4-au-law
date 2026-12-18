@@ -33,6 +33,22 @@
       "page_count": 935,
       "local_cache_path": "~/.cache/lean-au-law/sources/victoria/residential-tenancies-act-1997/97-109aa115-authorised.pdf",
       "source_text_in_repository": false
+    },
+    {
+      "key": "vic-residential-tenancies-rooming-house-standards-regulations-2023",
+      "title": "Residential Tenancies (Rooming House Standards) Regulations 2023",
+      "version_id": "002",
+      "version_date": "2024-12-01",
+      "status": "In force, authorised version",
+      "status_as_at": "2026-12-19",
+      "item_url": "https://www.legislation.vic.gov.au/in-force/statutory-rules/residential-tenancies-rooming-house-standards-regulations-2023/002",
+      "format": "pdf",
+      "url": "https://content.legislation.vic.gov.au/sites/default/files/2024-11/23-10sra002-authorised.pdf",
+      "sha256": "fc6fe0ea2c8bb1dcfcafcc84e93d0cd1ac968eca4fe4350042fe2b8809926f8f",
+      "source_bytes": 314995,
+      "page_count": 49,
+      "local_cache_path": "~/.cache/lean-au-law/sources/victoria/residential-tenancies-rooming-house-standards-regulations-2023/23-10sra002-authorised.pdf",
+      "source_text_in_repository": false
     }
   ]
 }

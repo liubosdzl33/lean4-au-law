@@ -381,6 +381,18 @@ try {
   const gap = JSON.parse(readFileSync(new URL('../../reports/formalization_gap.json', import.meta.url), 'utf8'));
   assert.ok(gap.sources.length > 0, 'coverage report has no sources');
   assert.equal(await page.locator('.source-row').count(), gap.sources.length);
+  await page.goto(base + '#/laws/vic-residential-tenancies-rooming-house-standards-regulations-2023%3A002');
+  await page.getByRole('heading', { name: 'Residential Tenancies (Rooming House Standards) Regulations 2023' }).waitFor();
+  assert.match(await page.getByRole('link', { name: /Official version/ }).getAttribute('href'), /legislation.vic.gov.au/);
+  await page.getByRole('link', { name: 'Read model in portal' }).click();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem windowTransition');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem windowTransition/).waitFor();
+  await page.goto(base + '#/laws/vic-residential-tenancies-act-1997%3A115');
+  await page.getByRole('link', { name: /Rooming-house standards duties/ }).click();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def directorProductionRequired');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/def directorProductionRequired/).waitFor();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base + '#/learn?section=experiment');
   await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();

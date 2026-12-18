@@ -222,6 +222,11 @@ HEADINGS = {
     "142": "What if a person exercising right of entry fails to",
     "142A": "Offence relating to entering room occupied by",
     "142B": "Standards for rooming houses etc.",
+    "142BAA": "Records in relation to compliance with standards",
+    "142BAB": "Rooming house operator must produce relevant",
+    "142BA": "Records of gas and electrical safety checks",
+    "142C": "Regulations for rooming houses",
+    "142D": "Unregistered rooming house",
 }
 PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("51", "51A"), ("51A", "52"), ("52", "53"), ("53", "53A"),
@@ -279,6 +284,8 @@ PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("132", "133"), ("133", "134"), ("134", "135"), ("135", "136"),
     ("136", "137"), ("137", "138"), ("138", "139"), ("139", "140"),
     ("140", "141"), ("141", "142"), ("142", "142A"), ("142A", "142B"),
+    ("142B", "142BAA"), ("142BAA", "142BAB"), ("142BAB", "142BA"),
+    ("142BA", "142C"), ("142C", "142D"),
 ]
 
 

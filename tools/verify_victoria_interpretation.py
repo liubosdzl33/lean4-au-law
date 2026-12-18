@@ -54,7 +54,8 @@ def read_source(download: bool = False, key: str = "vic-interpretation-of-legisl
     return source, payload
 
 
-def extract_sections(payload: bytes, headings: dict[str, str], pairs: list[tuple[str, str]]) -> dict[str, str]:
+def extract_sections(payload: bytes, headings: dict[str, str], pairs: list[tuple[str, str]],
+                     body_start_pattern: str | None = None) -> dict[str, str]:
     text = subprocess.run(["pdftotext", "-layout", "-", "-"], input=payload,
                           capture_output=True, check=True).stdout.decode()
     # Authorised PDFs may reproduce provisions in historical endnotes.
@@ -62,9 +63,14 @@ def extract_sections(payload: bytes, headings: dict[str, str], pairs: list[tuple
     endnotes = re.search(r"^[ \t]*Endnotes[ \t]*$", text, re.M)
     if endnotes:
         text = text[:endnotes.start()]
+    if body_start_pattern:
+        body_start = re.search(body_start_pattern, text, re.M)
+        if not body_start:
+            raise ValueError("expected body start was not found")
+        text = text[body_start.start():]
     starts = {}
     for number, title in headings.items():
-        pattern = rf"^[ \t]*(?:S\.[ \t]*{number}[ \t]+)?{number}[ \t]+{re.escape(title)}[^\n]*"
+        pattern = rf"^[ \t]*(?:(?:S\.|Reg\.)[ \t]*{number}[ \t]+)?{number}[ \t]+{re.escape(title)}[^\n]*"
         # Table of provisions has a page number at the end of its heading line.
         matches = [m for m in re.finditer(pattern, text, re.M)
                    if not re.search(r"\s{2,}\d+\s*$", m.group())]

@@ -689,6 +689,19 @@
     "manifest": "data/manifest_victoria.json"
   },
   {
+    "key": "vic-residential-tenancies-rooming-house-standards-regulations-2023",
+    "title": "Residential Tenancies (Rooming House Standards) Regulations 2023",
+    "jurisdiction": "Victoria",
+    "version": "002",
+    "date": "2024-12-01",
+    "official_url": "https://content.legislation.vic.gov.au/sites/default/files/2024-11/23-10sra002-authorised.pdf",
+    "register_url": "https://www.legislation.vic.gov.au/in-force/statutory-rules/residential-tenancies-rooming-house-standards-regulations-2023/002",
+    "model_path": "LeanAuLaw/Victoria/RoomingHouseRoomStandards.lean",
+    "structure_path": null,
+    "status": "Selected Lean model",
+    "manifest": "data/manifest_victoria.json"
+  },
+  {
     "key": "vic-residential-tenancies-act-1997",
     "title": "Residential Tenancies Act 1997",
     "jurisdiction": "Victoria",

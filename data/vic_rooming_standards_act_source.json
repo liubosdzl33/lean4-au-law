@@ -1,0 +1,14 @@
+{
+  "source_key": "vic-residential-tenancies-act-1997",
+  "version_id": "115",
+  "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+  "extractor": "pdftotext-layout-whitespace-v1",
+  "model_path": "LeanAuLaw/Victoria/RoomingHouseStandards.lean",
+  "section_sha256": {
+    "142B": "81b3c1b079dd4df4432d2dd7aac2e397fdf852976b5f7fb52df1ae5d16002a5e",
+    "142BAA": "2093cb66bb504b6d4dbc8627f572cc1361aef937fba549367364354378def13b",
+    "142BAB": "b76ca4b06df1f5396b549262d6559c1f92f86e2df71ad8afc79fe872968c5abd",
+    "142BA": "986d3330e1a1eed7f1371f3ea2b72e3575cf4b18dbb401045294d9ebd3d75f58",
+    "142C": "1110429e81a0ed85c515a7af3d34d924b0d632d2d48f067f55b6b06e6b7166aa"
+  }
+}

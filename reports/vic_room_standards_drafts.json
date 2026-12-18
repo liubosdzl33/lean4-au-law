@@ -1,0 +1,629 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-rooming-house-standards-regulations-2023",
+    "version_id": "002",
+    "source_sha256": "fc6fe0ea2c8bb1dcfcafcc84e93d0cd1ac968eca4fe4350042fe2b8809926f8f",
+    "model": "qwen3:8b",
+    "jobs": {
+      "7": "When does a resident's room door meet regulation 7(1)?",
+      "8": "From 26 February 2024, what outlets must a room have under regulation 8(2)?",
+      "9": "From 26 February 2025, when does a window covering meet regulation 9?",
+      "9A": "From 1 December 2025 until 30 November 2030, when does heating meet regulation 9A(2)?",
+      "28": "When must a copy of the latest gas safety record be given under regulation 28(d)?",
+      "29": "What information must an electrical safety record include under regulation 29(a)?",
+      "30": "When must records be available for inspection under regulation 30?"
+    }
+  },
+  "drafts": {
+    "7": {
+      "binding": {
+        "section": "7",
+        "text_sha256": "63dfaa90dc249d61b752b552582b6a11d7eccbb9d132ecbe409bb5936ccad1d4"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2265.83,
+            "prompt_sha256": "a5c6c94b912244d8fe27f4c0a829947efdfb2b23be9b9ac440398bf2c4190877",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 469,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 188,
+            "load_duration_ns": 132530254
+          }
+        }
+      ],
+      "candidate": {
+        "name": "door_meets_standard",
+        "meaning": "true means the door satisfies regulation 7(1) as defined",
+        "inputs": [
+          "locking_device_present",
+          "key_operated_from_outside",
+          "unlocked_from_inside_without_key",
+          "key_defined_in_regulation"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "locking_device_present",
+              "value": true
+            },
+            {
+              "input": "key_operated_from_outside",
+              "value": true
+            },
+            {
+              "input": "unlocked_from_inside_without_key",
+              "value": true
+            },
+            {
+              "input": "key_defined_in_regulation",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "definition of key is not modeled",
+          "interpretation of 'can be unlocked' is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "locking_device_present"
+          },
+          {
+            "var": "key_operated_from_outside"
+          },
+          {
+            "var": "unlocked_from_inside_without_key"
+          },
+          {
+            "var": "key_defined_in_regulation"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 159,
+        "sha256": "951231070b1852fb19262490449c57fd953c0321acc05b6c267f415ec7ac0eed",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_door_meets_standard (arg_locking_device_present arg_key_operated_from_outside arg_unlocked_from_inside_without_key arg_key_defined_in_regulation : Bool) : Bool :=\n  (arg_locking_device_present && arg_key_operated_from_outside && arg_unlocked_from_inside_without_key && arg_key_defined_in_regulation)\ntheorem candidate_door_meets_standard_has_true_case : candidate_door_meets_standard true true true true = true := by decide\ntheorem candidate_door_meets_standard_has_false_case : candidate_door_meets_standard false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "8": {
+      "binding": {
+        "section": "8",
+        "text_sha256": "4629b8d389276c6c56cd9833fe3eb222c41a8d50d1932f091836c164e8db345b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 4173.07,
+            "prompt_sha256": "ac09cf2dce7453795960c9c15512067d9ff95c3de8f8c22f8f3a6919bbcce13a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 695,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 298,
+            "load_duration_ns": 133192434
+          }
+        }
+      ],
+      "candidate": {
+        "name": "power_outlets_required",
+        "meaning": "true means the room must have at least 2 unoccupied electrical power outlets in safe, working order available for use by the resident, in addition to any other outlets used to power amenities provided by the rooming house operator",
+        "inputs": [
+          "date_after_26_feb_2024",
+          "outlets_available_for_use",
+          "outlets_in_safe_working_order",
+          "outlets_in_addition_to_amenities"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "date_after_26_feb_2024",
+              "value": true
+            },
+            {
+              "input": "outlets_available_for_use",
+              "value": true
+            },
+            {
+              "input": "outlets_in_safe_working_order",
+              "value": true
+            },
+            {
+              "input": "outlets_in_addition_to_amenities",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L13, L14, L15",
+        "limitations": [
+          "does not model the requirement for outlets to be installed by a suitably licensed or qualified electrician",
+          "does not model the reference to AS/NZS 3000 standards",
+          "does not model the exact date transition from 26 February 2023 to 26 February 2024"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "date_after_26_feb_2024"
+          },
+          {
+            "var": "outlets_available_for_use"
+          },
+          {
+            "var": "outlets_in_safe_working_order"
+          },
+          {
+            "var": "outlets_in_addition_to_amenities"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 618,
+        "end": 755,
+        "sha256": "a4c7856a402960cc388fa166fd0e50b47a74f81787d661a4e49a655eec81c8ae",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L13",
+          "L14",
+          "L15"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_power_outlets_required (arg_date_after_26_feb_2024 arg_outlets_available_for_use arg_outlets_in_safe_working_order arg_outlets_in_addition_to_amenities : Bool) : Bool :=\n  (arg_date_after_26_feb_2024 && arg_outlets_available_for_use && arg_outlets_in_safe_working_order && arg_outlets_in_addition_to_amenities)\ntheorem candidate_power_outlets_required_has_true_case : candidate_power_outlets_required true true true true = true := by decide\ntheorem candidate_power_outlets_required_has_false_case : candidate_power_outlets_required false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "9": {
+      "binding": {
+        "section": "9",
+        "text_sha256": "34597bb5d33dd12f11b07849a0eb2fc5bfd66a1f9a39c28b4068249ca714d9e1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2632.6,
+            "prompt_sha256": "256400576d4489f67024e326181e31511fc52f4b480a8858ab9e09682fbff13f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 575,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 236,
+            "load_duration_ns": 138891119
+          },
+          "error": "formula must reference every declared input; unused inputs: ['notice_given']"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3085.6,
+            "prompt_sha256": "c14a3dfaa5b2d43e92c4d3a49bbc1ffb20a3c202e30206af829d8d66252a73f1",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 598,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 236,
+            "load_duration_ns": 127823496
+          },
+          "error": "inputs must be distinct short lowercase identifiers"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2450.34,
+            "prompt_sha256": "e656a9f61c95af1860d3ddd13874e0413d1c94218b9e6796a57fad9329300cb4",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 592,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 194,
+            "load_duration_ns": 127386310
+          }
+        }
+      ],
+      "candidate": {
+        "name": "window_covering_meets_regulation_9",
+        "meaning": "the window covering meets the regulation 9 standard as of 26 February 2025",
+        "inputs": [
+          "notice_given",
+          "resident_can_open_close",
+          "reasonable_privacy",
+          "reasonably_blocks_light",
+          "kind_for_personal_use"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "resident_can_open_close",
+              "value": true
+            },
+            {
+              "input": "reasonable_privacy",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "notice_given",
+              "value": true
+            },
+            {
+              "input": "reasonably_blocks_light",
+              "value": true
+            },
+            {
+              "input": "kind_for_personal_use",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the regulation does not specify what constitutes 'reasonable privacy' or 'kind for personal use'"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "resident_can_open_close"
+              },
+              {
+                "var": "reasonable_privacy"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "notice_given"
+              },
+              {
+                "var": "reasonably_blocks_light"
+              },
+              {
+                "var": "kind_for_personal_use"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 121,
+        "sha256": "0b4f444d3c1bb7eccf11ca08b9bd8e67355fcb14eade23a8009032eac93dc37c",
+        "truth_table_rows": 32,
+        "true_rows": 7,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_window_covering_meets_regulation_9 (arg_notice_given arg_resident_can_open_close arg_reasonable_privacy arg_reasonably_blocks_light arg_kind_for_personal_use : Bool) : Bool :=\n  ((arg_notice_given && arg_resident_can_open_close && arg_reasonable_privacy) || (arg_notice_given && arg_reasonably_blocks_light && arg_kind_for_personal_use))\ntheorem candidate_window_covering_meets_regulation_9_has_true_case : candidate_window_covering_meets_regulation_9 true false false true true = true := by decide\ntheorem candidate_window_covering_meets_regulation_9_has_false_case : candidate_window_covering_meets_regulation_9 false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "9A": {
+      "binding": {
+        "section": "9A",
+        "text_sha256": "2ff723c945614bf01f3230dfd7632ed7b72e7df9535109573cd058b88ee92366"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3556.79,
+            "prompt_sha256": "7f21ecf45a03395cd584adfe525cabcae037a5078b52bf1f4d87dccfeca0dd23",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 2997,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 230,
+            "load_duration_ns": 127961278
+          }
+        }
+      ],
+      "candidate": {
+        "name": "heating_meets_regulation_9a2",
+        "meaning": "heating meets regulation 9A(2) when the standard for heating in a room provided to a resident of a rooming house is as described in regulation 9A(2).",
+        "inputs": [
+          "date_between_1_dec_2025_and_30_nov_2030"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "date_between_1_dec_2025_and_30_nov_2030",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L20, L21, L22",
+        "limitations": [
+          "does not model the conditions under which it is unreasonable to install a heater",
+          "does not model the specific types of heaters or installations",
+          "does not model the exceptions listed in regulation 9A(2)(b) and (4)(a)(i) and (5)"
+        ]
+      },
+      "formula": {
+        "var": "date_between_1_dec_2025_and_30_nov_2030"
+      },
+      "evidence": {
+        "start": 1261,
+        "end": 1473,
+        "sha256": "9d37416b2737414eba0241d71cebcf7d0de220c7814c88085d3dce6a06f3986c",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L20",
+          "L21",
+          "L22"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_heating_meets_regulation_9a2 (arg_date_between_1_dec_2025_and_30_nov_2030 : Bool) : Bool :=\n  arg_date_between_1_dec_2025_and_30_nov_2030\ntheorem candidate_heating_meets_regulation_9a2_has_true_case : candidate_heating_meets_regulation_9a2 true = true := by decide\ntheorem candidate_heating_meets_regulation_9a2_has_false_case : candidate_heating_meets_regulation_9a2 false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "28": {
+      "binding": {
+        "section": "28",
+        "text_sha256": "fc56f1ad6c9f0c24679a2b4991616199ec4dc7d6dbe914bf5699ffca1012e2c2"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2162.11,
+            "prompt_sha256": "ee35a08c8cbdf41fb9082c633464502849210a00039e6b764013c6314e216ee0",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 810,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 181,
+            "load_duration_ns": 134745918
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_provide_copy_of_gas_safety_record",
+        "meaning": "true means the rooming house operator must give a copy of the latest gas safety record to the resident",
+        "inputs": [
+          "request_received",
+          "resident_request",
+          "within_7_days"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "request_received",
+              "value": true
+            },
+            {
+              "input": "resident_request",
+              "value": true
+            },
+            {
+              "input": "within_7_days",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L34, L35, L36",
+        "limitations": [
+          "does not model the content of the request",
+          "does not model the method of delivery",
+          "does not model the consequences of non-compliance"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "request_received"
+          },
+          {
+            "var": "resident_request"
+          },
+          {
+            "var": "within_7_days"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 1819,
+        "end": 2001,
+        "sha256": "ffda8ec38b585f6a143ce6dfdbd52093db75c12354891a641f6dd3477f18b625",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L34",
+          "L35",
+          "L36"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_provide_copy_of_gas_safety_record (arg_request_received arg_resident_request arg_within_7_days : Bool) : Bool :=\n  (arg_request_received && arg_resident_request && arg_within_7_days)\ntheorem candidate_must_provide_copy_of_gas_safety_record_has_true_case : candidate_must_provide_copy_of_gas_safety_record true true true = true := by decide\ntheorem candidate_must_provide_copy_of_gas_safety_record_has_false_case : candidate_must_provide_copy_of_gas_safety_record false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "29": {
+      "binding": {
+        "section": "29",
+        "text_sha256": "e35769c1ffc032ffe7b22ea4d321b9e1c3aae539550faae777b8311b6866470d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3165.88,
+            "prompt_sha256": "6bfb9a74d5f05c996e1c2aa7b345c68982952880e6fc68779ba0d6234f9d3ad6",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 821,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 206,
+            "load_duration_ns": 129790245
+          }
+        }
+      ],
+      "candidate": {
+        "name": "electrical_safety_record_must_include",
+        "meaning": "true means the record includes all required information as specified",
+        "inputs": [
+          "licensed_electrician_name",
+          "electrician_licence_number",
+          "check_date",
+          "check_results",
+          "report_compliance"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "licensed_electrician_name",
+              "value": true
+            },
+            {
+              "input": "electrician_licence_number",
+              "value": true
+            },
+            {
+              "input": "check_date",
+              "value": true
+            },
+            {
+              "input": "check_results",
+              "value": true
+            },
+            {
+              "input": "report_compliance",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L8, L9, L10",
+        "limitations": [
+          "report_compliance is not explicitly defined in the source text",
+          "check_results is not explicitly defined in the source text"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "licensed_electrician_name"
+          },
+          {
+            "var": "electrician_licence_number"
+          },
+          {
+            "var": "check_date"
+          },
+          {
+            "var": "check_results"
+          },
+          {
+            "var": "report_compliance"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 330,
+        "end": 506,
+        "sha256": "59844e7133035d0cc629860dc277ba2596d61468b01ce334792f5453e1af77a0",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L8",
+          "L9",
+          "L10"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_electrical_safety_record_must_include (arg_licensed_electrician_name arg_electrician_licence_number arg_check_date arg_check_results arg_report_compliance : Bool) : Bool :=\n  (arg_licensed_electrician_name && arg_electrician_licence_number && arg_check_date && arg_check_results && arg_report_compliance)\ntheorem candidate_electrical_safety_record_must_include_has_true_case : candidate_electrical_safety_record_must_include true true true true true = true := by decide\ntheorem candidate_electrical_safety_record_must_include_has_false_case : candidate_electrical_safety_record_must_include false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "30": {
+      "binding": {
+        "section": "30",
+        "text_sha256": "a808c060cfcb288eecdb7ff3605a95d1f80d73075dc637d511fc65cf7b1f014c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1490.86,
+            "prompt_sha256": "cc917c023a9101eacfa59457b495f8d3a7a71d06d89c55378e9f4be8f7a13024",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 350,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 111,
+            "load_duration_ns": 128246612
+          }
+        }
+      ],
+      "candidate": {
+        "name": "records_available_for_inspection",
+        "meaning": "true means the Director may inspect records when conducting an investigation under section 131A of the Act",
+        "inputs": [
+          "director_investigates"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "director_investigates",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5",
+        "limitations": [
+          "the specific records required to be kept under this Part are not modeled",
+          "the obligation to make records available is not modeled as a gate"
+        ]
+      },
+      "formula": {
+        "var": "director_investigates"
+      },
+      "evidence": {
+        "start": 137,
+        "end": 255,
+        "sha256": "7c728d52b4ebd3d8e4cba926e7e0b1b4990a7d5f2c0084746fac03c913b673b8",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_records_available_for_inspection (arg_director_investigates : Bool) : Bool :=\n  arg_director_investigates\ntheorem candidate_records_available_for_inspection_has_true_case : candidate_records_available_for_inspection true = true := by decide\ntheorem candidate_records_available_for_inspection_has_false_case : candidate_records_available_for_inspection false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

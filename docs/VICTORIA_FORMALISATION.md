@@ -773,3 +773,48 @@ python3 tools/check_victoria_rooming_entry.py --check --verify-lean
 python3 -m tools.compare_vic_rooming_entry_drafts --check --verify-lean
 python3 -m tools.draft_victoria --source rooming-entry --check
 ```
+
+## Rooming-house standards
+
+[RoomingHouseStandards](../LeanAuLaw/Victoria/RoomingHouseStandards.lean)
+screens selected duties and powers in sections 142B–142C of the Residential
+Tenancies Act 1997, authorised version 115. Its
+[section pins](../data/vic_rooming_standards_act_source.json) identify the
+source. [RoomingHouseRoomStandards](../LeanAuLaw/Victoria/RoomingHouseRoomStandards.lean)
+models selected room standards and records under regulations 6–9A and 28–30
+of the [authorised regulations](https://www.legislation.vic.gov.au/in-force/statutory-rules/residential-tenancies-rooming-house-standards-regulations-2023/002).
+The [regulation pins](../data/vic_room_standards_boundaries.json) identify
+the version and extracted text fingerprints.
+
+The screens distinguish the prohibition on providing noncompliant rooms from
+the duty to keep compliance records. They separate the Director's request
+under section 142BAB from inspection during a section 131A investigation.
+The seven-day resident-copy deadline is a separate requirement. The model
+tracks changes to outlet, window and heating standards, including the
+prospective heating phase beginning 1 December 2030 in version 002.
+
+The caller supplies findings about equipment classifications, reasonableness,
+licensing, incorporated standards and installation. The listed heating
+grounds are non-exhaustive. The models cover selected provisions only and
+do not assess actual premises, offences or every applicable regulation.
+
+The [finite checks](../reports/vic_rooming_standards_checks.json) cover 5,730
+assignments across 19 scenarios. The [draft comparisons](../reports/vic_room_standards_comparisons.json)
+record assumptions, disagreements and unbound proposals. The local Qwen3 8B
+[Act drafts](../reports/vic_rooming_standards_drafts.json) used 5 attempts,
+3,781 prompt tokens and 1,144 generated tokens. The
+[regulation drafts](../reports/vic_room_standards_drafts.json) used 9 attempts,
+7,907 prompt tokens and 1,880 generated tokens. These drafts remain
+unreviewed. Finite agreement does not establish legal fidelity.
+
+With Lean, Python and Poppler's `pdftotext` installed, reproduce the checks
+from the repository root.
+
+```sh
+lake build LeanAuLaw.Victoria.RoomingHouseRoomStandards
+python3 -m tools.verify_victoria_rooming_standards --download
+python3 tools/check_victoria_rooming_standards.py --check --verify-lean
+python3 -m tools.draft_victoria --source rooming-standards --check
+python3 -m tools.draft_vic_room_standards --check
+python3 -m tools.compare_vic_room_standards_drafts --check --verify-lean
+```

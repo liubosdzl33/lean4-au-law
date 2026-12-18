@@ -1,0 +1,487 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-act-1997",
+    "version_id": "115",
+    "source_sha256": "a49d3c1204601c438e3e5866319b6ad95304bc20dc19790e314d8c8ede8c4d63",
+    "model": "qwen3:8b",
+    "jobs": {
+      "142B": "When does section 142B(1) prohibit provision of a room?",
+      "142BAA": "When must the operator keep records under section 142BAA(1)?",
+      "142BAB": "When must the operator produce records under section 142BAB?",
+      "142BA": "What keeping and production requirements apply under section 142BA?",
+      "142C": "What may regulations prescribe under section 142C(1)(a)?"
+    }
+  },
+  "drafts": {
+    "142B": {
+      "binding": {
+        "section": "142B",
+        "text_sha256": "795973494ce4c0c46a67da45f27fe4b20440f14cf7438ec348d6f9c0da19704c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2195.24,
+            "prompt_sha256": "1dae5464ee04b16dee12fdebe95dc9646d2c3400732707da8a5040e3a834bdf9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 869,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 167,
+            "load_duration_ns": 130712906
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prohibit_provision_of_room",
+        "meaning": "true means the room does not comply with the prescribed privacy, safety, security and amenity standards",
+        "inputs": [
+          "room_complies_with_prescribed_standards"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "room_complies_with_prescribed_standards",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L9",
+        "limitations": [
+          "the standards are not explicitly defined in the text",
+          "the interpretation of 'prescribed' standards may vary",
+          "the definition of 'rooming house operator' is not provided",
+          "the definition of 'resident of a rooming house' is not provided"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "room_complies_with_prescribed_standards"
+        }
+      },
+      "evidence": {
+        "start": 593,
+        "end": 635,
+        "sha256": "b4af8dda682ed7f8fc3be59d24e107847625a3ae571a51751f4fdd042b781733",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prohibit_provision_of_room (arg_room_complies_with_prescribed_standards : Bool) : Bool :=\n  (!arg_room_complies_with_prescribed_standards)\ntheorem candidate_prohibit_provision_of_room_has_true_case : candidate_prohibit_provision_of_room false = true := by decide\ntheorem candidate_prohibit_provision_of_room_has_false_case : candidate_prohibit_provision_of_room true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "142BAA": {
+      "binding": {
+        "section": "142BAA",
+        "text_sha256": "a85ea79fe3a54e1df44ea43bba32613faf822529b62bd7189cc077bb2e72836a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3432.06,
+            "prompt_sha256": "1d5b362c9d4cbc0735fbabb8ee49c0daa3f84f9fbc4d2f3cb793c569c3cfa88d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 625,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 238,
+            "load_duration_ns": 134209648
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_keep_records",
+        "meaning": "true means the operator must keep records sufficient to demonstrate compliance",
+        "inputs": [
+          "rooming_house_operator",
+          "provides_room",
+          "provides_facility_service",
+          "provides_access_common_area"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "rooming_house_operator",
+              "value": true
+            },
+            {
+              "input": "provides_room",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "rooming_house_operator",
+              "value": true
+            },
+            {
+              "input": "provides_facility_service",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "rooming_house_operator",
+              "value": true
+            },
+            {
+              "input": "provides_access_common_area",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5, L6",
+        "limitations": [
+          "does not model the Director's guidance publication",
+          "does not model the requirement to publish in Government Gazette",
+          "does not model the sufficiency of records as defined by the Director"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "rooming_house_operator"
+              },
+              {
+                "var": "provides_room"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "rooming_house_operator"
+              },
+              {
+                "var": "provides_facility_service"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "rooming_house_operator"
+              },
+              {
+                "var": "provides_access_common_area"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 122,
+        "end": 336,
+        "sha256": "3cb1e9136b3e7a9294897d6342a9ef325e6b546a5ebf0aa38bcb99fa012a39ac",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_keep_records (arg_rooming_house_operator arg_provides_room arg_provides_facility_service arg_provides_access_common_area : Bool) : Bool :=\n  ((arg_rooming_house_operator && arg_provides_room) || (arg_rooming_house_operator && arg_provides_facility_service) || (arg_rooming_house_operator && arg_provides_access_common_area))\ntheorem candidate_must_keep_records_has_true_case : candidate_must_keep_records true false false true = true := by decide\ntheorem candidate_must_keep_records_has_false_case : candidate_must_keep_records false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "142BAB": {
+      "binding": {
+        "section": "142BAB",
+        "text_sha256": "30e7a5c98aea8001ce11417a7d869e4a78d45b718819df90f27c0b24c3681d1d"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2573.62,
+            "prompt_sha256": "abad2da8dde34e96a16e88493c48998a904692b5cf297a886af913c24ca0d922",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 527,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 202,
+            "load_duration_ns": 128675117
+          }
+        }
+      ],
+      "candidate": {
+        "name": "must_produce_records",
+        "meaning": "true means the operator must produce records as required by the Director",
+        "inputs": [
+          "director_request",
+          "records_required",
+          "manner_specified",
+          "as_soon_as_practicable"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "director_request",
+              "value": true
+            },
+            {
+              "input": "records_required",
+              "value": true
+            },
+            {
+              "input": "manner_specified",
+              "value": true
+            },
+            {
+              "input": "as_soon_as_practicable",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the penalty units for non-compliance",
+          "does not model the specific records required under section 142BAA",
+          "does not model the exact manner specified by the Director"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "director_request"
+          },
+          {
+            "var": "records_required"
+          },
+          {
+            "var": "manner_specified"
+          },
+          {
+            "var": "as_soon_as_practicable"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 128,
+        "sha256": "acf6437c371d187caa811b5cad9fda2af58d873ea1de71ec68aba5bcbc39de45",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_must_produce_records (arg_director_request arg_records_required arg_manner_specified arg_as_soon_as_practicable : Bool) : Bool :=\n  (arg_director_request && arg_records_required && arg_manner_specified && arg_as_soon_as_practicable)\ntheorem candidate_must_produce_records_has_true_case : candidate_must_produce_records true true true true = true := by decide\ntheorem candidate_must_produce_records_has_false_case : candidate_must_produce_records false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "142BA": {
+      "binding": {
+        "section": "142BA",
+        "text_sha256": "9cff09bb2b319c407f57a06abe2f659b715667bfd599da91d9afe4d926f8d8aa"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3288.59,
+            "prompt_sha256": "93c2b289deef5514c6118ee024b0ce0bde68c0df8348a542573be9e414c74f0d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 444,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 182,
+            "load_duration_ns": 138065475
+          }
+        }
+      ],
+      "candidate": {
+        "name": "gate_applies",
+        "meaning": "true means the rooming house operator must comply with prescribed requirements for keeping and production of records of gas and electrical safety checks",
+        "inputs": [
+          "prescribed_requirements_exist",
+          "operator_responsible",
+          "checks_conducted"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "prescribed_requirements_exist",
+              "value": true
+            },
+            {
+              "input": "operator_responsible",
+              "value": true
+            },
+            {
+              "input": "checks_conducted",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the specific content of prescribed requirements",
+          "does not model the exact nature of the checks conducted",
+          "does not model the penalty units or their application"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "prescribed_requirements_exist"
+          },
+          {
+            "var": "operator_responsible"
+          },
+          {
+            "var": "checks_conducted"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 233,
+        "sha256": "c3e721a0b219c6b1f315b6afb82748b9bd3e5f661055a9eeb3fddc1b1bd3b923",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_gate_applies (arg_prescribed_requirements_exist arg_operator_responsible arg_checks_conducted : Bool) : Bool :=\n  (arg_prescribed_requirements_exist && arg_operator_responsible && arg_checks_conducted)\ntheorem candidate_gate_applies_has_true_case : candidate_gate_applies true true true = true := by decide\ntheorem candidate_gate_applies_has_false_case : candidate_gate_applies false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "142C": {
+      "binding": {
+        "section": "142C",
+        "text_sha256": "5fb76f12ff1408d0bae7738e90940fb7f6d39d8be11cd12665c52c82b47fc0f1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5360.9,
+            "prompt_sha256": "74e0fac95c12fda3991c51e8c455daf55c0666fc617412b2355c9fce6ef2bd7f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1316,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 355,
+            "load_duration_ns": 128200580
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_regulations_prescribe_under_142c_1_a",
+        "meaning": "true means regulations may prescribe privacy, safety, security and amenity standards for rooming houses, rooms in rooming houses, rooming house facilities and services, common areas of rooming houses, and the general amenity of rooming houses",
+        "inputs": [
+          "privacy_prescribed",
+          "safety_prescribed",
+          "security_prescribed",
+          "amenity_prescribed",
+          "rooming_house_covered",
+          "room_covered",
+          "facility_service_covered",
+          "common_area_covered"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "privacy_prescribed",
+              "value": true
+            },
+            {
+              "input": "safety_prescribed",
+              "value": true
+            },
+            {
+              "input": "security_prescribed",
+              "value": true
+            },
+            {
+              "input": "amenity_prescribed",
+              "value": true
+            },
+            {
+              "input": "rooming_house_covered",
+              "value": true
+            },
+            {
+              "input": "room_covered",
+              "value": true
+            },
+            {
+              "input": "facility_service_covered",
+              "value": true
+            },
+            {
+              "input": "common_area_covered",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the specific standards or requirements",
+          "does not model the scope of 'any combination' of the listed items",
+          "does not model the requirement for regulations to be made under s 76",
+          "does not model the application of regulations under s 142C(2)"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "privacy_prescribed"
+          },
+          {
+            "var": "safety_prescribed"
+          },
+          {
+            "var": "security_prescribed"
+          },
+          {
+            "var": "amenity_prescribed"
+          },
+          {
+            "var": "rooming_house_covered"
+          },
+          {
+            "var": "room_covered"
+          },
+          {
+            "var": "facility_service_covered"
+          },
+          {
+            "var": "common_area_covered"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 231,
+        "sha256": "a6a2fed39567b40552c1eeef7b017df492b784748e109cc58c93ca8b83e664fe",
+        "truth_table_rows": 256,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_regulations_prescribe_under_142c_1_a (arg_privacy_prescribed arg_safety_prescribed arg_security_prescribed arg_amenity_prescribed arg_rooming_house_covered arg_room_covered arg_facility_service_covered arg_common_area_covered : Bool) : Bool :=\n  (arg_privacy_prescribed && arg_safety_prescribed && arg_security_prescribed && arg_amenity_prescribed && arg_rooming_house_covered && arg_room_covered && arg_facility_service_covered && arg_common_area_covered)\ntheorem candidate_may_regulations_prescribe_under_142c_1_a_has_true_case : candidate_may_regulations_prescribe_under_142c_1_a true true true true true true true true = true := by decide\ntheorem candidate_may_regulations_prescribe_under_142c_1_a_has_false_case : candidate_may_regulations_prescribe_under_142c_1_a false false false false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

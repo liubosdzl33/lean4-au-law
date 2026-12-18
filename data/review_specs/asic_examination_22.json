@@ -1,0 +1,114 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "22",
+  "provision_key": "v3:baacb009c87d9a620f9957b0d174de5d05698036d99c1acbbaff4c4ef27cae6e",
+  "provision_sha256": "5c80476862f3e4454a7061062edd666bfc7e639dee9e3dd337cfe682ab02195f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "22": {
+      "start": 0,
+      "end": 605,
+      "sha256": "5c80476862f3e4454a7061062edd666bfc7e639dee9e3dd337cfe682ab02195f"
+    },
+    "22(1)": {
+      "start": 40,
+      "end": 184,
+      "sha256": "e5157a5804f33091854141a8bdd7c29a8980f1ad8394ac6a6ef8771cae6c30ef"
+    },
+    "22(2)": {
+      "start": 185,
+      "end": 483,
+      "sha256": "43f7e7ba3979de071f6c152a74edbe31d05778769ca211865a297dccdf7aea20"
+    },
+    "22(3)": {
+      "start": 484,
+      "end": 605,
+      "sha256": "42c41eea72eb7390feeb7d11250fd8c96aa4615dd09a5892790ce0f7d8e1969b"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_22_private",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "examinationWithinDivision"
+      ],
+      "formula": {
+        "var": "examinationWithinDivision"
+      },
+      "review_note": "The examination must be private; the inspector may direct who is present during all or part.",
+      "passage_ids": [
+        "22(1)"
+      ]
+    },
+    {
+      "id": "asic_22_present",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "inspector",
+        "examinee",
+        "member",
+        "approvedStaff",
+        "direction",
+        "entitlement23_1"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "inspector"
+          },
+          {
+            "var": "examinee"
+          },
+          {
+            "var": "member"
+          },
+          {
+            "var": "approvedStaff"
+          },
+          {
+            "var": "direction"
+          },
+          {
+            "var": "entitlement23_1"
+          }
+        ]
+      },
+      "review_note": "Presence is permitted for the inspector, examinee, member, approved staff, a person covered by direction or a lawyer entitled under 23(1).",
+      "passage_ids": [
+        "22(2)"
+      ]
+    },
+    {
+      "id": "asic_22_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "offenceUnder22_2"
+      ],
+      "formula": {
+        "var": "offenceUnder22_2"
+      },
+      "review_note": "The offence under subsection (2) is strict liability.",
+      "passage_ids": [
+        "22(3)"
+      ]
+    },
+    {
+      "id": "asic_22_penalty",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 30,
+      "unit": "penalty_units",
+      "review_note": "The penalty for subsection (2) is 30 penalty units.",
+      "passage_ids": [
+        "22(2)"
+      ]
+    }
+  ]
+}

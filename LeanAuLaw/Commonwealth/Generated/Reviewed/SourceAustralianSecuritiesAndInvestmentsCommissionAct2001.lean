@@ -7018,6 +7018,660 @@ theorem asic_18_publish_depends_on_reportUnderDivision :
 theorem asic_18_publish_rejecting_assignment :
     asic_18_publish false = false := rfl
 
+/- Reviewed on 2026-12-18. ASIC must on reasonable grounds suspect or believe the person can give information relevant to a Division 1 investigation or proposed investigation.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 19 Notice requiring appearance for examination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c1c104db954be88e359609acce47e12306aca6de93d35a5451bb708efde136be. -/
+def asic_19_scope (reasonableGrounds suspectsOrBelieves canGiveRelevantInformation investigatingOrToInvestigateDivision1 : Bool) : Bool :=
+  (reasonableGrounds && suspectsOrBelieves && canGiveRelevantInformation && investigatingOrToInvestigateDivision1)
+theorem asic_19_scope_satisfying_assignment :
+    asic_19_scope true true true true = true := rfl
+theorem asic_19_scope_depends_on_reasonableGrounds :
+    (asic_19_scope false true true true = false) ∧
+      asic_19_scope true true true true = true := by constructor <;> rfl
+theorem asic_19_scope_depends_on_suspectsOrBelieves :
+    (asic_19_scope true false true true = false) ∧
+      asic_19_scope true true true true = true := by constructor <;> rfl
+theorem asic_19_scope_depends_on_canGiveRelevantInformation :
+    (asic_19_scope true true false true = false) ∧
+      asic_19_scope true true true true = true := by constructor <;> rfl
+theorem asic_19_scope_depends_on_investigatingOrToInvestigateDivision1 :
+    (asic_19_scope true true true false = false) ∧
+      asic_19_scope true true true true = true := by constructor <;> rfl
+theorem asic_19_scope_rejecting_assignment :
+    asic_19_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may give a written notice in the prescribed form requiring reasonable assistance and appearance before a specified member or staff member for sworn or affirmed examination and answers.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 19 Notice requiring appearance for examination / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c1c104db954be88e359609acce47e12306aca6de93d35a5451bb708efde136be. -/
+def asic_19_notice (scope written prescribedForm givenToPerson : Bool) : Bool :=
+  (scope && written && prescribedForm && givenToPerson)
+theorem asic_19_notice_satisfying_assignment :
+    asic_19_notice true true true true = true := rfl
+theorem asic_19_notice_depends_on_scope :
+    (asic_19_notice false true true true = false) ∧
+      asic_19_notice true true true true = true := by constructor <;> rfl
+theorem asic_19_notice_depends_on_written :
+    (asic_19_notice true false true true = false) ∧
+      asic_19_notice true true true true = true := by constructor <;> rfl
+theorem asic_19_notice_depends_on_prescribedForm :
+    (asic_19_notice true true false true = false) ∧
+      asic_19_notice true true true true = true := by constructor <;> rfl
+theorem asic_19_notice_depends_on_givenToPerson :
+    (asic_19_notice true true true false = false) ∧
+      asic_19_notice true true true true = true := by constructor <;> rfl
+theorem asic_19_notice_rejecting_assignment :
+    asic_19_notice false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The notice must state the general nature of the matter and set out the effect of subsection 23(1) and section 68.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 19 Notice requiring appearance for examination / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c1c104db954be88e359609acce47e12306aca6de93d35a5451bb708efde136be. -/
+def asic_19_content (generalNature effect23 effect68 : Bool) : Bool :=
+  (generalNature && effect23 && effect68)
+theorem asic_19_content_satisfying_assignment :
+    asic_19_content true true true = true := rfl
+theorem asic_19_content_depends_on_generalNature :
+    (asic_19_content false true true = false) ∧
+      asic_19_content true true true = true := by constructor <;> rfl
+theorem asic_19_content_depends_on_effect23 :
+    (asic_19_content true false true = false) ∧
+      asic_19_content true true true = true := by constructor <;> rfl
+theorem asic_19_content_depends_on_effect68 :
+    (asic_19_content true true false = false) ∧
+      asic_19_content true true true = true := by constructor <;> rfl
+theorem asic_19_content_rejecting_assignment :
+    asic_19_content false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The remaining Division provisions apply when an examinee appears before an inspector pursuant to a section 19 requirement for a Division 1 investigation.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 20 Proceedings at examination.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 1f5509084187497c5fca55d48642821c4704747c0ab1ab36b3aa349a01245604. -/
+def asic_20_scope (requirement19 division1Purpose appearsForExamination : Bool) : Bool :=
+  (requirement19 && division1Purpose && appearsForExamination)
+theorem asic_20_scope_satisfying_assignment :
+    asic_20_scope true true true = true := rfl
+theorem asic_20_scope_depends_on_requirement19 :
+    (asic_20_scope false true true = false) ∧
+      asic_20_scope true true true = true := by constructor <;> rfl
+theorem asic_20_scope_depends_on_division1Purpose :
+    (asic_20_scope true false true = false) ∧
+      asic_20_scope true true true = true := by constructor <;> rfl
+theorem asic_20_scope_depends_on_appearsForExamination :
+    (asic_20_scope true true false = false) ∧
+      asic_20_scope true true true = true := by constructor <;> rfl
+theorem asic_20_scope_rejecting_assignment :
+    asic_20_scope false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The inspector may examine on oath or affirmation and require and administer it.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 21 Requirements made of examinee / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 59996e1dda8163cbea6c07674ee95ac3d5f72ebf357e4171cd339617fc828e98. -/
+def asic_21_oath (examinationWithinDivision oathOrAffirmation : Bool) : Bool :=
+  (examinationWithinDivision && oathOrAffirmation)
+theorem asic_21_oath_satisfying_assignment :
+    asic_21_oath true true = true := rfl
+theorem asic_21_oath_depends_on_examinationWithinDivision :
+    (asic_21_oath false true = false) ∧
+      asic_21_oath true true = true := by constructor <;> rfl
+theorem asic_21_oath_depends_on_oathOrAffirmation :
+    (asic_21_oath true false = false) ∧
+      asic_21_oath true true = true := by constructor <;> rfl
+theorem asic_21_oath_rejecting_assignment :
+    asic_21_oath false false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified subsection 63(3) offence is one of strict liability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 21 Requirements made of examinee / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 59996e1dda8163cbea6c07674ee95ac3d5f72ebf357e4171cd339617fc828e98. -/
+def asic_21_strict (offence63_3 relatesTo21_1 : Bool) : Bool :=
+  (offence63_3 && relatesTo21_1)
+theorem asic_21_strict_satisfying_assignment :
+    asic_21_strict true true = true := rfl
+theorem asic_21_strict_depends_on_offence63_3 :
+    (asic_21_strict false true = false) ∧
+      asic_21_strict true true = true := by constructor <;> rfl
+theorem asic_21_strict_depends_on_relatesTo21_1 :
+    (asic_21_strict true false = false) ∧
+      asic_21_strict true true = true := by constructor <;> rfl
+theorem asic_21_strict_rejecting_assignment :
+    asic_21_strict false false = false := rfl
+
+/- Reviewed on 2026-12-18. The oath or affirmation is that the examinee’s statements will be true.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 21 Requirements made of examinee / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 59996e1dda8163cbea6c07674ee95ac3d5f72ebf357e4171cd339617fc828e98. -/
+def asic_21_truth (statementsWillBeTrue : Bool) : Bool :=
+  statementsWillBeTrue
+theorem asic_21_truth_satisfying_assignment :
+    asic_21_truth true = true := rfl
+theorem asic_21_truth_depends_on_statementsWillBeTrue :
+    (asic_21_truth false = false) ∧
+      asic_21_truth true = true := by constructor <;> rfl
+theorem asic_21_truth_rejecting_assignment :
+    asic_21_truth false = false := rfl
+
+/- Reviewed on 2026-12-18. The inspector may require an answer to a question put at the examination relevant to a Division 1 investigation or proposed investigation.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 21 Requirements made of examinee / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 59996e1dda8163cbea6c07674ee95ac3d5f72ebf357e4171cd339617fc828e98. -/
+def asic_21_answer (questionPutAtExamination relevantDivision1Matter : Bool) : Bool :=
+  (questionPutAtExamination && relevantDivision1Matter)
+theorem asic_21_answer_satisfying_assignment :
+    asic_21_answer true true = true := rfl
+theorem asic_21_answer_depends_on_questionPutAtExamination :
+    (asic_21_answer false true = false) ∧
+      asic_21_answer true true = true := by constructor <;> rfl
+theorem asic_21_answer_depends_on_relevantDivision1Matter :
+    (asic_21_answer true false = false) ∧
+      asic_21_answer true true = true := by constructor <;> rfl
+theorem asic_21_answer_rejecting_assignment :
+    asic_21_answer false false = false := rfl
+
+/- Reviewed on 2026-12-18. The examination must be private; the inspector may direct who is present during all or part.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 22 Examination to take place in private / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 5c80476862f3e4454a7061062edd666bfc7e639dee9e3dd337cfe682ab02195f. -/
+def asic_22_private (examinationWithinDivision : Bool) : Bool :=
+  examinationWithinDivision
+theorem asic_22_private_satisfying_assignment :
+    asic_22_private true = true := rfl
+theorem asic_22_private_depends_on_examinationWithinDivision :
+    (asic_22_private false = false) ∧
+      asic_22_private true = true := by constructor <;> rfl
+theorem asic_22_private_rejecting_assignment :
+    asic_22_private false = false := rfl
+
+/- Reviewed on 2026-12-18. Presence is permitted for the inspector, examinee, member, approved staff, a person covered by direction or a lawyer entitled under 23(1).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 22 Examination to take place in private / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 5c80476862f3e4454a7061062edd666bfc7e639dee9e3dd337cfe682ab02195f. -/
+def asic_22_present (inspector examinee member approvedStaff direction entitlement23_1 : Bool) : Bool :=
+  (inspector || examinee || member || approvedStaff || direction || entitlement23_1)
+theorem asic_22_present_satisfying_assignment :
+    asic_22_present false false false false false true = true := rfl
+theorem asic_22_present_depends_on_inspector :
+    (asic_22_present false false false false false false = false) ∧
+      asic_22_present true false false false false false = true := by constructor <;> rfl
+theorem asic_22_present_depends_on_examinee :
+    (asic_22_present false false false false false false = false) ∧
+      asic_22_present false true false false false false = true := by constructor <;> rfl
+theorem asic_22_present_depends_on_member :
+    (asic_22_present false false false false false false = false) ∧
+      asic_22_present false false true false false false = true := by constructor <;> rfl
+theorem asic_22_present_depends_on_approvedStaff :
+    (asic_22_present false false false false false false = false) ∧
+      asic_22_present false false false true false false = true := by constructor <;> rfl
+theorem asic_22_present_depends_on_direction :
+    (asic_22_present false false false false false false = false) ∧
+      asic_22_present false false false false true false = true := by constructor <;> rfl
+theorem asic_22_present_depends_on_entitlement23_1 :
+    (asic_22_present false false false false false false = false) ∧
+      asic_22_present false false false false false true = true := by constructor <;> rfl
+theorem asic_22_present_rejecting_assignment :
+    asic_22_present false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The offence under subsection (2) is strict liability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 22 Examination to take place in private / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 5c80476862f3e4454a7061062edd666bfc7e639dee9e3dd337cfe682ab02195f. -/
+def asic_22_strict (offenceUnder22_2 : Bool) : Bool :=
+  offenceUnder22_2
+theorem asic_22_strict_satisfying_assignment :
+    asic_22_strict true = true := rfl
+theorem asic_22_strict_depends_on_offenceUnder22_2 :
+    (asic_22_strict false = false) ∧
+      asic_22_strict true = true := by constructor <;> rfl
+theorem asic_22_strict_rejecting_assignment :
+    asic_22_strict false = false := rfl
+
+/- Reviewed on 2026-12-18. The penalty for subsection (2) is 30 penalty units.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 22 Examination to take place in private / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 5c80476862f3e4454a7061062edd666bfc7e639dee9e3dd337cfe682ab02195f. -/
+/-- The source amount is expressed in penalty_units. -/
+def asic_22_penalty : Nat := 30
+theorem asic_22_penalty_equals_30 : asic_22_penalty = 30 := rfl
+
+/- Reviewed on 2026-12-18. The inspector may hold the examination at physical venues, in hybrid form or virtually only.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 22A Proceedings at examination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a956b68ff7cbd918127cacdec6b28c57b131743a36d5bf30bc61029c0f675b8e. -/
+def asic_22a_venue (physical hybrid virtualOnly : Bool) : Bool :=
+  (physical || hybrid || virtualOnly)
+theorem asic_22a_venue_satisfying_assignment :
+    asic_22a_venue false false true = true := rfl
+theorem asic_22a_venue_depends_on_physical :
+    (asic_22a_venue false false false = false) ∧
+      asic_22a_venue true false false = true := by constructor <;> rfl
+theorem asic_22a_venue_depends_on_hybrid :
+    (asic_22a_venue false false false = false) ∧
+      asic_22a_venue false true false = true := by constructor <;> rfl
+theorem asic_22a_venue_depends_on_virtualOnly :
+    (asic_22a_venue false false false = false) ∧
+      asic_22a_venue false false true = true := by constructor <;> rfl
+theorem asic_22a_venue_rejecting_assignment :
+    asic_22a_venue false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (3) applies to hybrid and virtual-only examinations.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 22A Proceedings at examination / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a956b68ff7cbd918127cacdec6b28c57b131743a36d5bf30bc61029c0f675b8e. -/
+def asic_22a_reasonable (hybrid virtualOnly : Bool) : Bool :=
+  (hybrid || virtualOnly)
+theorem asic_22a_reasonable_satisfying_assignment :
+    asic_22a_reasonable false true = true := rfl
+theorem asic_22a_reasonable_depends_on_hybrid :
+    (asic_22a_reasonable false false = false) ∧
+      asic_22a_reasonable true false = true := by constructor <;> rfl
+theorem asic_22a_reasonable_depends_on_virtualOnly :
+    (asic_22a_reasonable false false = false) ∧
+      asic_22a_reasonable false true = true := by constructor <;> rfl
+theorem asic_22a_reasonable_rejecting_assignment :
+    asic_22a_reasonable false false = false := rfl
+
+/- Reviewed on 2026-12-18. The inspector must ensure use of virtual enquiry technology is reasonable.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 22A Proceedings at examination / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a956b68ff7cbd918127cacdec6b28c57b131743a36d5bf30bc61029c0f675b8e. -/
+def asic_22a_virtual (virtualUse reasonable : Bool) : Bool :=
+  (virtualUse && reasonable)
+theorem asic_22a_virtual_satisfying_assignment :
+    asic_22a_virtual true true = true := rfl
+theorem asic_22a_virtual_depends_on_virtualUse :
+    (asic_22a_virtual false true = false) ∧
+      asic_22a_virtual true true = true := by constructor <;> rfl
+theorem asic_22a_virtual_depends_on_reasonable :
+    (asic_22a_virtual true false = false) ∧
+      asic_22a_virtual true true = true := by constructor <;> rfl
+theorem asic_22a_virtual_rejecting_assignment :
+    asic_22a_virtual false false = false := rfl
+
+/- Reviewed on 2026-12-18. The inspector may appoint a single deemed place and time for multiple-venue, hybrid or virtual-only examinations.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 22A Proceedings at examination / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a956b68ff7cbd918127cacdec6b28c57b131743a36d5bf30bc61029c0f675b8e. -/
+def asic_22a_place (multiplePhysical hybrid virtualOnly : Bool) : Bool :=
+  (multiplePhysical || hybrid || virtualOnly)
+theorem asic_22a_place_satisfying_assignment :
+    asic_22a_place false false true = true := rfl
+theorem asic_22a_place_depends_on_multiplePhysical :
+    (asic_22a_place false false false = false) ∧
+      asic_22a_place true false false = true := by constructor <;> rfl
+theorem asic_22a_place_depends_on_hybrid :
+    (asic_22a_place false false false = false) ∧
+      asic_22a_place false true false = true := by constructor <;> rfl
+theorem asic_22a_place_depends_on_virtualOnly :
+    (asic_22a_place false false false = false) ∧
+      asic_22a_place false false true = true := by constructor <;> rfl
+theorem asic_22a_place_rejecting_assignment :
+    asic_22a_place false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The section applies to part as to all of an examination.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 22A Proceedings at examination / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: a956b68ff7cbd918127cacdec6b28c57b131743a36d5bf30bc61029c0f675b8e. -/
+def asic_22a_part (partOfExamination : Bool) : Bool :=
+  partOfExamination
+theorem asic_22a_part_satisfying_assignment :
+    asic_22a_part true = true := rfl
+theorem asic_22a_part_depends_on_partOfExamination :
+    (asic_22a_part false = false) ∧
+      asic_22a_part true = true := by constructor <;> rfl
+theorem asic_22a_part_rejecting_assignment :
+    asic_22a_part false = false := rfl
+
+/- Reviewed on 2026-12-18. The examinee’s lawyer may be present.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 23 Examinee’s lawyer may attend / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f2962e62b1f1ca29516465819aba0a806a145fa85709c0fe440fca1f4f44d72d. -/
+def asic_23_attend (examineeLawyer : Bool) : Bool :=
+  examineeLawyer
+theorem asic_23_attend_satisfying_assignment :
+    asic_23_attend true = true := rfl
+theorem asic_23_attend_depends_on_examineeLawyer :
+    (asic_23_attend false = false) ∧
+      asic_23_attend true = true := by constructor <;> rfl
+theorem asic_23_attend_rejecting_assignment :
+    asic_23_attend false = false := rfl
+
+/- Reviewed on 2026-12-18. At times determined by the inspector the lawyer may address the inspector and examine the examinee about matters the inspector has examined.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 23 Examinee’s lawyer may attend / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f2962e62b1f1ca29516465819aba0a806a145fa85709c0fe440fca1f4f44d72d. -/
+def asic_23_address (examineeLawyer inspectorTime mattersExamined : Bool) : Bool :=
+  (examineeLawyer && inspectorTime && mattersExamined)
+theorem asic_23_address_satisfying_assignment :
+    asic_23_address true true true = true := rfl
+theorem asic_23_address_depends_on_examineeLawyer :
+    (asic_23_address false true true = false) ∧
+      asic_23_address true true true = true := by constructor <;> rfl
+theorem asic_23_address_depends_on_inspectorTime :
+    (asic_23_address true false true = false) ∧
+      asic_23_address true true true = true := by constructor <;> rfl
+theorem asic_23_address_depends_on_mattersExamined :
+    (asic_23_address true true false = false) ∧
+      asic_23_address true true true = true := by constructor <;> rfl
+theorem asic_23_address_rejecting_assignment :
+    asic_23_address false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The inspector may require a person to stop addressing or examining when of the opinion the person is trying to obstruct by exercising subsection (1) rights.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 23 Examinee’s lawyer may attend / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f2962e62b1f1ca29516465819aba0a806a145fa85709c0fe440fca1f4f44d72d. -/
+def asic_23_stop (inspectorOpinesObstructing exercisingRightsUnder1 : Bool) : Bool :=
+  (inspectorOpinesObstructing && exercisingRightsUnder1)
+theorem asic_23_stop_satisfying_assignment :
+    asic_23_stop true true = true := rfl
+theorem asic_23_stop_depends_on_inspectorOpinesObstructing :
+    (asic_23_stop false true = false) ∧
+      asic_23_stop true true = true := by constructor <;> rfl
+theorem asic_23_stop_depends_on_exercisingRightsUnder1 :
+    (asic_23_stop true false = false) ∧
+      asic_23_stop true true = true := by constructor <;> rfl
+theorem asic_23_stop_rejecting_assignment :
+    asic_23_stop false false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified subsection 63(4) offence is strict liability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 23 Examinee’s lawyer may attend / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f2962e62b1f1ca29516465819aba0a806a145fa85709c0fe440fca1f4f44d72d. -/
+def asic_23_strict (offence63_4 relatesTo23_2 : Bool) : Bool :=
+  (offence63_4 && relatesTo23_2)
+theorem asic_23_strict_satisfying_assignment :
+    asic_23_strict true true = true := rfl
+theorem asic_23_strict_depends_on_offence63_4 :
+    (asic_23_strict false true = false) ∧
+      asic_23_strict true true = true := by constructor <;> rfl
+theorem asic_23_strict_depends_on_relatesTo23_2 :
+    (asic_23_strict true false = false) ∧
+      asic_23_strict true true = true := by constructor <;> rfl
+theorem asic_23_strict_rejecting_assignment :
+    asic_23_strict false false = false := rfl
+
+/- Reviewed on 2026-12-18. The inspector may cause a record of statements to be made.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 24 Record of examination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff54a852df4da2eb6cd132db79fa3b0fa3ac9153680b3d98feb7ccd262548dc5. -/
+def asic_24_record_may (examinationWithinDivision : Bool) : Bool :=
+  examinationWithinDivision
+theorem asic_24_record_may_satisfying_assignment :
+    asic_24_record_may true = true := rfl
+theorem asic_24_record_may_depends_on_examinationWithinDivision :
+    (asic_24_record_may false = false) ∧
+      asic_24_record_may true = true := by constructor <;> rfl
+theorem asic_24_record_may_rejecting_assignment :
+    asic_24_record_may false = false := rfl
+
+/- Reviewed on 2026-12-18. The inspector must cause a record if the examinee requests it.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 24 Record of examination / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff54a852df4da2eb6cd132db79fa3b0fa3ac9153680b3d98feb7ccd262548dc5. -/
+def asic_24_record_must (examinationWithinDivision examineeRequests : Bool) : Bool :=
+  (examinationWithinDivision && examineeRequests)
+theorem asic_24_record_must_satisfying_assignment :
+    asic_24_record_must true true = true := rfl
+theorem asic_24_record_must_depends_on_examinationWithinDivision :
+    (asic_24_record_must false true = false) ∧
+      asic_24_record_must true true = true := by constructor <;> rfl
+theorem asic_24_record_must_depends_on_examineeRequests :
+    (asic_24_record_must true false = false) ∧
+      asic_24_record_must true true = true := by constructor <;> rfl
+theorem asic_24_record_must_rejecting_assignment :
+    asic_24_record_must false false = false := rfl
+
+/- Reviewed on 2026-12-18. For a written record the inspector may require reading or reading aloud and signing.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 24 Record of examination / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff54a852df4da2eb6cd132db79fa3b0fa3ac9153680b3d98feb7ccd262548dc5. -/
+def asic_24_read_sign (recordUnder1 writtenOrReduced : Bool) : Bool :=
+  (recordUnder1 && writtenOrReduced)
+theorem asic_24_read_sign_satisfying_assignment :
+    asic_24_read_sign true true = true := rfl
+theorem asic_24_read_sign_depends_on_recordUnder1 :
+    (asic_24_read_sign false true = false) ∧
+      asic_24_read_sign true true = true := by constructor <;> rfl
+theorem asic_24_read_sign_depends_on_writtenOrReduced :
+    (asic_24_read_sign true false = false) ∧
+      asic_24_read_sign true true = true := by constructor <;> rfl
+theorem asic_24_read_sign_rejecting_assignment :
+    asic_24_read_sign false false = false := rfl
+
+/- Reviewed on 2026-12-18. The inspector must provide the requested written copy without charge, subject to any conditions imposed.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 24 Record of examination / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff54a852df4da2eb6cd132db79fa3b0fa3ac9153680b3d98feb7ccd262548dc5. -/
+def asic_24_copy (recordUnder1 writtenOrReduced examineeWrittenRequest : Bool) : Bool :=
+  (recordUnder1 && writtenOrReduced && examineeWrittenRequest)
+theorem asic_24_copy_satisfying_assignment :
+    asic_24_copy true true true = true := rfl
+theorem asic_24_copy_depends_on_recordUnder1 :
+    (asic_24_copy false true true = false) ∧
+      asic_24_copy true true true = true := by constructor <;> rfl
+theorem asic_24_copy_depends_on_writtenOrReduced :
+    (asic_24_copy true false true = false) ∧
+      asic_24_copy true true true = true := by constructor <;> rfl
+theorem asic_24_copy_depends_on_examineeWrittenRequest :
+    (asic_24_copy true true false = false) ∧
+      asic_24_copy true true true = true := by constructor <;> rfl
+theorem asic_24_copy_rejecting_assignment :
+    asic_24_copy false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified subsection 63(3) offence concerning paragraph (2)(a) is strict liability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 24 Record of examination / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ff54a852df4da2eb6cd132db79fa3b0fa3ac9153680b3d98feb7ccd262548dc5. -/
+def asic_24_strict (offence63_3 relatesTo24_2a : Bool) : Bool :=
+  (offence63_3 && relatesTo24_2a)
+theorem asic_24_strict_satisfying_assignment :
+    asic_24_strict true true = true := rfl
+theorem asic_24_strict_depends_on_offence63_3 :
+    (asic_24_strict false true = false) ∧
+      asic_24_strict true true = true := by constructor <;> rfl
+theorem asic_24_strict_depends_on_relatesTo24_2a :
+    (asic_24_strict true false = false) ∧
+      asic_24_strict true true = true := by constructor <;> rfl
+theorem asic_24_strict_rejecting_assignment :
+    asic_24_strict false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may give the written record, with any related book, to a person’s lawyer on the specified satisfaction.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 25 Giving to other persons copies of record / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 033b10aaec5bcea6b9775f920802a268801ed049816a23bc6403c9204341610d. -/
+def asic_25_lawyer (toLawyer lawyerSatisfiesAsic carryingOrGoodFaithContemplating relatedMatter : Bool) : Bool :=
+  (toLawyer && lawyerSatisfiesAsic && carryingOrGoodFaithContemplating && relatedMatter)
+theorem asic_25_lawyer_satisfying_assignment :
+    asic_25_lawyer true true true true = true := rfl
+theorem asic_25_lawyer_depends_on_toLawyer :
+    (asic_25_lawyer false true true true = false) ∧
+      asic_25_lawyer true true true true = true := by constructor <;> rfl
+theorem asic_25_lawyer_depends_on_lawyerSatisfiesAsic :
+    (asic_25_lawyer true false true true = false) ∧
+      asic_25_lawyer true true true true = true := by constructor <;> rfl
+theorem asic_25_lawyer_depends_on_carryingOrGoodFaithContemplating :
+    (asic_25_lawyer true true false true = false) ∧
+      asic_25_lawyer true true true true = true := by constructor <;> rfl
+theorem asic_25_lawyer_depends_on_relatedMatter :
+    (asic_25_lawyer true true true false = false) ∧
+      asic_25_lawyer true true true true = true := by constructor <;> rfl
+theorem asic_25_lawyer_rejecting_assignment :
+    asic_25_lawyer false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A holder of a copy given under subsection (1) must not use, publish or communicate it or its contents except in connection with a proceeding as specified.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 25 Giving to other persons copies of record / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 033b10aaec5bcea6b9775f920802a268801ed049816a23bc6403c9204341610d. -/
+def asic_25_restrict (copyGivenUnder1 possessionCustodyControl outsideProceedingConnection : Bool) : Bool :=
+  (copyGivenUnder1 && possessionCustodyControl && outsideProceedingConnection)
+theorem asic_25_restrict_satisfying_assignment :
+    asic_25_restrict true true true = true := rfl
+theorem asic_25_restrict_depends_on_copyGivenUnder1 :
+    (asic_25_restrict false true true = false) ∧
+      asic_25_restrict true true true = true := by constructor <;> rfl
+theorem asic_25_restrict_depends_on_possessionCustodyControl :
+    (asic_25_restrict true false true = false) ∧
+      asic_25_restrict true true true = true := by constructor <;> rfl
+theorem asic_25_restrict_depends_on_outsideProceedingConnection :
+    (asic_25_restrict true true false = false) ∧
+      asic_25_restrict true true true = true := by constructor <;> rfl
+theorem asic_25_restrict_rejecting_assignment :
+    asic_25_restrict false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2) is strict liability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 25 Giving to other persons copies of record / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 033b10aaec5bcea6b9775f920802a268801ed049816a23bc6403c9204341610d. -/
+def asic_25_strict (offenceUnder25_2 : Bool) : Bool :=
+  offenceUnder25_2
+theorem asic_25_strict_satisfying_assignment :
+    asic_25_strict true = true := rfl
+theorem asic_25_strict_depends_on_offenceUnder25_2 :
+    (asic_25_strict false = false) ∧
+      asic_25_strict true = true := by constructor <;> rfl
+theorem asic_25_strict_rejecting_assignment :
+    asic_25_strict false = false := rfl
+
+/- Reviewed on 2026-12-18. The penalty for subsection (2) is 30 penalty units.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 25 Giving to other persons copies of record / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 033b10aaec5bcea6b9775f920802a268801ed049816a23bc6403c9204341610d. -/
+/-- The source amount is expressed in penalty_units. -/
+def asic_25_penalty : Nat := 30
+theorem asic_25_penalty_equals_30 : asic_25_penalty = 30 := rfl
+
+/- Reviewed on 2026-12-18. ASIC may give a written record, with any related book, to a person subject to any conditions it imposes.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 25 Giving to other persons copies of record / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 033b10aaec5bcea6b9775f920802a268801ed049816a23bc6403c9204341610d. -/
+def asic_25_other (writtenRecord : Bool) : Bool :=
+  writtenRecord
+theorem asic_25_other_satisfying_assignment :
+    asic_25_other true = true := rfl
+theorem asic_25_other_depends_on_writtenRecord :
+    (asic_25_other false = false) ∧
+      asic_25_other true = true := by constructor <;> rfl
+theorem asic_25_other_rejecting_assignment :
+    asic_25_other false = false := rfl
+
+/- Reviewed on 2026-12-18. The recipient and any other holder must comply with conditions on a copy given under 24(2) or 25(3).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 26 Copies given subject to conditions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 672426aef93d302611af73922e1d219b4c0896d810bf9935814708cc27b3006f. -/
+def asic_26_comply (copyUnder24_2Or25_3 conditions possessionCustodyControl : Bool) : Bool :=
+  (copyUnder24_2Or25_3 && conditions && possessionCustodyControl)
+theorem asic_26_comply_satisfying_assignment :
+    asic_26_comply true true true = true := rfl
+theorem asic_26_comply_depends_on_copyUnder24_2Or25_3 :
+    (asic_26_comply false true true = false) ∧
+      asic_26_comply true true true = true := by constructor <;> rfl
+theorem asic_26_comply_depends_on_conditions :
+    (asic_26_comply true false true = false) ∧
+      asic_26_comply true true true = true := by constructor <;> rfl
+theorem asic_26_comply_depends_on_possessionCustodyControl :
+    (asic_26_comply true true false = false) ∧
+      asic_26_comply true true true = true := by constructor <;> rfl
+theorem asic_26_comply_rejecting_assignment :
+    asic_26_comply false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) is strict liability.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 26 Copies given subject to conditions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 672426aef93d302611af73922e1d219b4c0896d810bf9935814708cc27b3006f. -/
+def asic_26_strict (offenceUnder26_1 : Bool) : Bool :=
+  offenceUnder26_1
+theorem asic_26_strict_satisfying_assignment :
+    asic_26_strict true = true := rfl
+theorem asic_26_strict_depends_on_offenceUnder26_1 :
+    (asic_26_strict false = false) ∧
+      asic_26_strict true = true := by constructor <;> rfl
+theorem asic_26_strict_rejecting_assignment :
+    asic_26_strict false = false := rfl
+
+/- Reviewed on 2026-12-18. The penalty for subsection (1) is 30 penalty units.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 26 Copies given subject to conditions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 672426aef93d302611af73922e1d219b4c0896d810bf9935814708cc27b3006f. -/
+/-- The source amount is expressed in penalty_units. -/
+def asic_26_penalty : Nat := 30
+theorem asic_26_penalty_equals_30 : asic_26_penalty = 30 := rfl
+
+/- Reviewed on 2026-12-18. Each record of the examination must accompany the section 17 report about the section 20 investigation.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 27 Record to accompany report / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c02674e826aa36e115948e2129474d0b0fa2ee58437fffe61a1d4f9712a10203. -/
+def asic_27_original (section20Investigation reportUnder17 recordExists : Bool) : Bool :=
+  (section20Investigation && reportUnder17 && recordExists)
+theorem asic_27_original_satisfying_assignment :
+    asic_27_original true true true = true := rfl
+theorem asic_27_original_depends_on_section20Investigation :
+    (asic_27_original false true true = false) ∧
+      asic_27_original true true true = true := by constructor <;> rfl
+theorem asic_27_original_depends_on_reportUnder17 :
+    (asic_27_original true false true = false) ∧
+      asic_27_original true true true = true := by constructor <;> rfl
+theorem asic_27_original_depends_on_recordExists :
+    (asic_27_original true true false = false) ∧
+      asic_27_original true true true = true := by constructor <;> rfl
+theorem asic_27_original_rejecting_assignment :
+    asic_27_original false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A copy must accompany the report of another Division 1 investigation when ASIC considers the recorded statement relevant to it.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 2 — Examination of persons / section 27 Record to accompany report / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: c02674e826aa36e115948e2129474d0b0fa2ee58437fffe61a1d4f9712a10203. -/
+def asic_27_other (asicConsidersRelevant recordUnder24 otherReportUnder17 : Bool) : Bool :=
+  (asicConsidersRelevant && recordUnder24 && otherReportUnder17)
+theorem asic_27_other_satisfying_assignment :
+    asic_27_other true true true = true := rfl
+theorem asic_27_other_depends_on_asicConsidersRelevant :
+    (asic_27_other false true true = false) ∧
+      asic_27_other true true true = true := by constructor <;> rfl
+theorem asic_27_other_depends_on_recordUnder24 :
+    (asic_27_other true false true = false) ∧
+      asic_27_other true true true = true := by constructor <;> rfl
+theorem asic_27_other_depends_on_otherReportUnder17 :
+    (asic_27_other true true false = false) ∧
+      asic_27_other true true true = true := by constructor <;> rfl
+theorem asic_27_other_rejecting_assignment :
+    asic_27_other false false false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -10965,5 +11619,401 @@ theorem asic_18_publish_input_assignments_are_distinct : (booleanAssignments 1).
 theorem asic_18_publish_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem asic_18_publish_truth_table_true_count : booleanTrueCount asic_18_publish_truth_table = 1 := by decide
 theorem asic_18_publish_truth_table_false_count : booleanFalseCount asic_18_publish_truth_table = 1 := by decide
+
+def asic_19_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [reasonableGrounds, suspectsOrBelieves, canGiveRelevantInformation, investigatingOrToInvestigateDivision1] =>
+        asic_19_scope reasonableGrounds suspectsOrBelieves canGiveRelevantInformation investigatingOrToInvestigateDivision1
+    | _ => false)
+theorem asic_19_scope_truth_table_row_count : asic_19_scope_truth_table.length = 16 := by simp [asic_19_scope_truth_table, booleanAssignments_length]
+theorem asic_19_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_19_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_19_scope_truth_table_true_count : booleanTrueCount asic_19_scope_truth_table = 1 := by decide
+theorem asic_19_scope_truth_table_false_count : booleanFalseCount asic_19_scope_truth_table = 15 := by decide
+
+def asic_19_notice_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [scope, written, prescribedForm, givenToPerson] =>
+        asic_19_notice scope written prescribedForm givenToPerson
+    | _ => false)
+theorem asic_19_notice_truth_table_row_count : asic_19_notice_truth_table.length = 16 := by simp [asic_19_notice_truth_table, booleanAssignments_length]
+theorem asic_19_notice_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_19_notice_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_19_notice_truth_table_true_count : booleanTrueCount asic_19_notice_truth_table = 1 := by decide
+theorem asic_19_notice_truth_table_false_count : booleanFalseCount asic_19_notice_truth_table = 15 := by decide
+
+def asic_19_content_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [generalNature, effect23, effect68] =>
+        asic_19_content generalNature effect23 effect68
+    | _ => false)
+theorem asic_19_content_truth_table_row_count : asic_19_content_truth_table.length = 8 := by simp [asic_19_content_truth_table, booleanAssignments_length]
+theorem asic_19_content_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_19_content_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_19_content_truth_table_true_count : booleanTrueCount asic_19_content_truth_table = 1 := by decide
+theorem asic_19_content_truth_table_false_count : booleanFalseCount asic_19_content_truth_table = 7 := by decide
+
+def asic_20_scope_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [requirement19, division1Purpose, appearsForExamination] =>
+        asic_20_scope requirement19 division1Purpose appearsForExamination
+    | _ => false)
+theorem asic_20_scope_truth_table_row_count : asic_20_scope_truth_table.length = 8 := by simp [asic_20_scope_truth_table, booleanAssignments_length]
+theorem asic_20_scope_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_20_scope_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_20_scope_truth_table_true_count : booleanTrueCount asic_20_scope_truth_table = 1 := by decide
+theorem asic_20_scope_truth_table_false_count : booleanFalseCount asic_20_scope_truth_table = 7 := by decide
+
+def asic_21_oath_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [examinationWithinDivision, oathOrAffirmation] =>
+        asic_21_oath examinationWithinDivision oathOrAffirmation
+    | _ => false)
+theorem asic_21_oath_truth_table_row_count : asic_21_oath_truth_table.length = 4 := by simp [asic_21_oath_truth_table, booleanAssignments_length]
+theorem asic_21_oath_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_21_oath_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_21_oath_truth_table_true_count : booleanTrueCount asic_21_oath_truth_table = 1 := by decide
+theorem asic_21_oath_truth_table_false_count : booleanFalseCount asic_21_oath_truth_table = 3 := by decide
+
+def asic_21_strict_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [offence63_3, relatesTo21_1] =>
+        asic_21_strict offence63_3 relatesTo21_1
+    | _ => false)
+theorem asic_21_strict_truth_table_row_count : asic_21_strict_truth_table.length = 4 := by simp [asic_21_strict_truth_table, booleanAssignments_length]
+theorem asic_21_strict_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_21_strict_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_21_strict_truth_table_true_count : booleanTrueCount asic_21_strict_truth_table = 1 := by decide
+theorem asic_21_strict_truth_table_false_count : booleanFalseCount asic_21_strict_truth_table = 3 := by decide
+
+def asic_21_truth_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [statementsWillBeTrue] =>
+        asic_21_truth statementsWillBeTrue
+    | _ => false)
+theorem asic_21_truth_truth_table_row_count : asic_21_truth_truth_table.length = 2 := by simp [asic_21_truth_truth_table, booleanAssignments_length]
+theorem asic_21_truth_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_21_truth_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_21_truth_truth_table_true_count : booleanTrueCount asic_21_truth_truth_table = 1 := by decide
+theorem asic_21_truth_truth_table_false_count : booleanFalseCount asic_21_truth_truth_table = 1 := by decide
+
+def asic_21_answer_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [questionPutAtExamination, relevantDivision1Matter] =>
+        asic_21_answer questionPutAtExamination relevantDivision1Matter
+    | _ => false)
+theorem asic_21_answer_truth_table_row_count : asic_21_answer_truth_table.length = 4 := by simp [asic_21_answer_truth_table, booleanAssignments_length]
+theorem asic_21_answer_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_21_answer_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_21_answer_truth_table_true_count : booleanTrueCount asic_21_answer_truth_table = 1 := by decide
+theorem asic_21_answer_truth_table_false_count : booleanFalseCount asic_21_answer_truth_table = 3 := by decide
+
+def asic_22_private_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [examinationWithinDivision] =>
+        asic_22_private examinationWithinDivision
+    | _ => false)
+theorem asic_22_private_truth_table_row_count : asic_22_private_truth_table.length = 2 := by simp [asic_22_private_truth_table, booleanAssignments_length]
+theorem asic_22_private_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_22_private_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_22_private_truth_table_true_count : booleanTrueCount asic_22_private_truth_table = 1 := by decide
+theorem asic_22_private_truth_table_false_count : booleanFalseCount asic_22_private_truth_table = 1 := by decide
+
+def asic_22_present_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [inspector, examinee, member, approvedStaff, direction, entitlement23_1] =>
+        asic_22_present inspector examinee member approvedStaff direction entitlement23_1
+    | _ => false)
+theorem asic_22_present_truth_table_row_count : asic_22_present_truth_table.length = 64 := by simp [asic_22_present_truth_table, booleanAssignments_length]
+theorem asic_22_present_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_22_present_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_22_present_truth_table_true_count : booleanTrueCount asic_22_present_truth_table = 63 := by decide
+theorem asic_22_present_truth_table_false_count : booleanFalseCount asic_22_present_truth_table = 1 := by decide
+
+def asic_22_strict_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceUnder22_2] =>
+        asic_22_strict offenceUnder22_2
+    | _ => false)
+theorem asic_22_strict_truth_table_row_count : asic_22_strict_truth_table.length = 2 := by simp [asic_22_strict_truth_table, booleanAssignments_length]
+theorem asic_22_strict_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_22_strict_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_22_strict_truth_table_true_count : booleanTrueCount asic_22_strict_truth_table = 1 := by decide
+theorem asic_22_strict_truth_table_false_count : booleanFalseCount asic_22_strict_truth_table = 1 := by decide
+
+def asic_22a_venue_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [physical, hybrid, virtualOnly] =>
+        asic_22a_venue physical hybrid virtualOnly
+    | _ => false)
+theorem asic_22a_venue_truth_table_row_count : asic_22a_venue_truth_table.length = 8 := by simp [asic_22a_venue_truth_table, booleanAssignments_length]
+theorem asic_22a_venue_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_22a_venue_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_22a_venue_truth_table_true_count : booleanTrueCount asic_22a_venue_truth_table = 7 := by decide
+theorem asic_22a_venue_truth_table_false_count : booleanFalseCount asic_22a_venue_truth_table = 1 := by decide
+
+def asic_22a_reasonable_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [hybrid, virtualOnly] =>
+        asic_22a_reasonable hybrid virtualOnly
+    | _ => false)
+theorem asic_22a_reasonable_truth_table_row_count : asic_22a_reasonable_truth_table.length = 4 := by simp [asic_22a_reasonable_truth_table, booleanAssignments_length]
+theorem asic_22a_reasonable_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_22a_reasonable_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_22a_reasonable_truth_table_true_count : booleanTrueCount asic_22a_reasonable_truth_table = 3 := by decide
+theorem asic_22a_reasonable_truth_table_false_count : booleanFalseCount asic_22a_reasonable_truth_table = 1 := by decide
+
+def asic_22a_virtual_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [virtualUse, reasonable] =>
+        asic_22a_virtual virtualUse reasonable
+    | _ => false)
+theorem asic_22a_virtual_truth_table_row_count : asic_22a_virtual_truth_table.length = 4 := by simp [asic_22a_virtual_truth_table, booleanAssignments_length]
+theorem asic_22a_virtual_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_22a_virtual_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_22a_virtual_truth_table_true_count : booleanTrueCount asic_22a_virtual_truth_table = 1 := by decide
+theorem asic_22a_virtual_truth_table_false_count : booleanFalseCount asic_22a_virtual_truth_table = 3 := by decide
+
+def asic_22a_place_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [multiplePhysical, hybrid, virtualOnly] =>
+        asic_22a_place multiplePhysical hybrid virtualOnly
+    | _ => false)
+theorem asic_22a_place_truth_table_row_count : asic_22a_place_truth_table.length = 8 := by simp [asic_22a_place_truth_table, booleanAssignments_length]
+theorem asic_22a_place_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_22a_place_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_22a_place_truth_table_true_count : booleanTrueCount asic_22a_place_truth_table = 7 := by decide
+theorem asic_22a_place_truth_table_false_count : booleanFalseCount asic_22a_place_truth_table = 1 := by decide
+
+def asic_22a_part_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [partOfExamination] =>
+        asic_22a_part partOfExamination
+    | _ => false)
+theorem asic_22a_part_truth_table_row_count : asic_22a_part_truth_table.length = 2 := by simp [asic_22a_part_truth_table, booleanAssignments_length]
+theorem asic_22a_part_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_22a_part_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_22a_part_truth_table_true_count : booleanTrueCount asic_22a_part_truth_table = 1 := by decide
+theorem asic_22a_part_truth_table_false_count : booleanFalseCount asic_22a_part_truth_table = 1 := by decide
+
+def asic_23_attend_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [examineeLawyer] =>
+        asic_23_attend examineeLawyer
+    | _ => false)
+theorem asic_23_attend_truth_table_row_count : asic_23_attend_truth_table.length = 2 := by simp [asic_23_attend_truth_table, booleanAssignments_length]
+theorem asic_23_attend_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_23_attend_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_23_attend_truth_table_true_count : booleanTrueCount asic_23_attend_truth_table = 1 := by decide
+theorem asic_23_attend_truth_table_false_count : booleanFalseCount asic_23_attend_truth_table = 1 := by decide
+
+def asic_23_address_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [examineeLawyer, inspectorTime, mattersExamined] =>
+        asic_23_address examineeLawyer inspectorTime mattersExamined
+    | _ => false)
+theorem asic_23_address_truth_table_row_count : asic_23_address_truth_table.length = 8 := by simp [asic_23_address_truth_table, booleanAssignments_length]
+theorem asic_23_address_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_23_address_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_23_address_truth_table_true_count : booleanTrueCount asic_23_address_truth_table = 1 := by decide
+theorem asic_23_address_truth_table_false_count : booleanFalseCount asic_23_address_truth_table = 7 := by decide
+
+def asic_23_stop_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inspectorOpinesObstructing, exercisingRightsUnder1] =>
+        asic_23_stop inspectorOpinesObstructing exercisingRightsUnder1
+    | _ => false)
+theorem asic_23_stop_truth_table_row_count : asic_23_stop_truth_table.length = 4 := by simp [asic_23_stop_truth_table, booleanAssignments_length]
+theorem asic_23_stop_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_23_stop_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_23_stop_truth_table_true_count : booleanTrueCount asic_23_stop_truth_table = 1 := by decide
+theorem asic_23_stop_truth_table_false_count : booleanFalseCount asic_23_stop_truth_table = 3 := by decide
+
+def asic_23_strict_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [offence63_4, relatesTo23_2] =>
+        asic_23_strict offence63_4 relatesTo23_2
+    | _ => false)
+theorem asic_23_strict_truth_table_row_count : asic_23_strict_truth_table.length = 4 := by simp [asic_23_strict_truth_table, booleanAssignments_length]
+theorem asic_23_strict_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_23_strict_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_23_strict_truth_table_true_count : booleanTrueCount asic_23_strict_truth_table = 1 := by decide
+theorem asic_23_strict_truth_table_false_count : booleanFalseCount asic_23_strict_truth_table = 3 := by decide
+
+def asic_24_record_may_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [examinationWithinDivision] =>
+        asic_24_record_may examinationWithinDivision
+    | _ => false)
+theorem asic_24_record_may_truth_table_row_count : asic_24_record_may_truth_table.length = 2 := by simp [asic_24_record_may_truth_table, booleanAssignments_length]
+theorem asic_24_record_may_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_24_record_may_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_24_record_may_truth_table_true_count : booleanTrueCount asic_24_record_may_truth_table = 1 := by decide
+theorem asic_24_record_may_truth_table_false_count : booleanFalseCount asic_24_record_may_truth_table = 1 := by decide
+
+def asic_24_record_must_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [examinationWithinDivision, examineeRequests] =>
+        asic_24_record_must examinationWithinDivision examineeRequests
+    | _ => false)
+theorem asic_24_record_must_truth_table_row_count : asic_24_record_must_truth_table.length = 4 := by simp [asic_24_record_must_truth_table, booleanAssignments_length]
+theorem asic_24_record_must_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_24_record_must_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_24_record_must_truth_table_true_count : booleanTrueCount asic_24_record_must_truth_table = 1 := by decide
+theorem asic_24_record_must_truth_table_false_count : booleanFalseCount asic_24_record_must_truth_table = 3 := by decide
+
+def asic_24_read_sign_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [recordUnder1, writtenOrReduced] =>
+        asic_24_read_sign recordUnder1 writtenOrReduced
+    | _ => false)
+theorem asic_24_read_sign_truth_table_row_count : asic_24_read_sign_truth_table.length = 4 := by simp [asic_24_read_sign_truth_table, booleanAssignments_length]
+theorem asic_24_read_sign_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_24_read_sign_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_24_read_sign_truth_table_true_count : booleanTrueCount asic_24_read_sign_truth_table = 1 := by decide
+theorem asic_24_read_sign_truth_table_false_count : booleanFalseCount asic_24_read_sign_truth_table = 3 := by decide
+
+def asic_24_copy_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [recordUnder1, writtenOrReduced, examineeWrittenRequest] =>
+        asic_24_copy recordUnder1 writtenOrReduced examineeWrittenRequest
+    | _ => false)
+theorem asic_24_copy_truth_table_row_count : asic_24_copy_truth_table.length = 8 := by simp [asic_24_copy_truth_table, booleanAssignments_length]
+theorem asic_24_copy_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_24_copy_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_24_copy_truth_table_true_count : booleanTrueCount asic_24_copy_truth_table = 1 := by decide
+theorem asic_24_copy_truth_table_false_count : booleanFalseCount asic_24_copy_truth_table = 7 := by decide
+
+def asic_24_strict_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [offence63_3, relatesTo24_2a] =>
+        asic_24_strict offence63_3 relatesTo24_2a
+    | _ => false)
+theorem asic_24_strict_truth_table_row_count : asic_24_strict_truth_table.length = 4 := by simp [asic_24_strict_truth_table, booleanAssignments_length]
+theorem asic_24_strict_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_24_strict_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_24_strict_truth_table_true_count : booleanTrueCount asic_24_strict_truth_table = 1 := by decide
+theorem asic_24_strict_truth_table_false_count : booleanFalseCount asic_24_strict_truth_table = 3 := by decide
+
+def asic_25_lawyer_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [toLawyer, lawyerSatisfiesAsic, carryingOrGoodFaithContemplating, relatedMatter] =>
+        asic_25_lawyer toLawyer lawyerSatisfiesAsic carryingOrGoodFaithContemplating relatedMatter
+    | _ => false)
+theorem asic_25_lawyer_truth_table_row_count : asic_25_lawyer_truth_table.length = 16 := by simp [asic_25_lawyer_truth_table, booleanAssignments_length]
+theorem asic_25_lawyer_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_25_lawyer_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_25_lawyer_truth_table_true_count : booleanTrueCount asic_25_lawyer_truth_table = 1 := by decide
+theorem asic_25_lawyer_truth_table_false_count : booleanFalseCount asic_25_lawyer_truth_table = 15 := by decide
+
+def asic_25_restrict_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [copyGivenUnder1, possessionCustodyControl, outsideProceedingConnection] =>
+        asic_25_restrict copyGivenUnder1 possessionCustodyControl outsideProceedingConnection
+    | _ => false)
+theorem asic_25_restrict_truth_table_row_count : asic_25_restrict_truth_table.length = 8 := by simp [asic_25_restrict_truth_table, booleanAssignments_length]
+theorem asic_25_restrict_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_25_restrict_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_25_restrict_truth_table_true_count : booleanTrueCount asic_25_restrict_truth_table = 1 := by decide
+theorem asic_25_restrict_truth_table_false_count : booleanFalseCount asic_25_restrict_truth_table = 7 := by decide
+
+def asic_25_strict_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceUnder25_2] =>
+        asic_25_strict offenceUnder25_2
+    | _ => false)
+theorem asic_25_strict_truth_table_row_count : asic_25_strict_truth_table.length = 2 := by simp [asic_25_strict_truth_table, booleanAssignments_length]
+theorem asic_25_strict_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_25_strict_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_25_strict_truth_table_true_count : booleanTrueCount asic_25_strict_truth_table = 1 := by decide
+theorem asic_25_strict_truth_table_false_count : booleanFalseCount asic_25_strict_truth_table = 1 := by decide
+
+def asic_25_other_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [writtenRecord] =>
+        asic_25_other writtenRecord
+    | _ => false)
+theorem asic_25_other_truth_table_row_count : asic_25_other_truth_table.length = 2 := by simp [asic_25_other_truth_table, booleanAssignments_length]
+theorem asic_25_other_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_25_other_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_25_other_truth_table_true_count : booleanTrueCount asic_25_other_truth_table = 1 := by decide
+theorem asic_25_other_truth_table_false_count : booleanFalseCount asic_25_other_truth_table = 1 := by decide
+
+def asic_26_comply_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [copyUnder24_2Or25_3, conditions, possessionCustodyControl] =>
+        asic_26_comply copyUnder24_2Or25_3 conditions possessionCustodyControl
+    | _ => false)
+theorem asic_26_comply_truth_table_row_count : asic_26_comply_truth_table.length = 8 := by simp [asic_26_comply_truth_table, booleanAssignments_length]
+theorem asic_26_comply_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_26_comply_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_26_comply_truth_table_true_count : booleanTrueCount asic_26_comply_truth_table = 1 := by decide
+theorem asic_26_comply_truth_table_false_count : booleanFalseCount asic_26_comply_truth_table = 7 := by decide
+
+def asic_26_strict_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceUnder26_1] =>
+        asic_26_strict offenceUnder26_1
+    | _ => false)
+theorem asic_26_strict_truth_table_row_count : asic_26_strict_truth_table.length = 2 := by simp [asic_26_strict_truth_table, booleanAssignments_length]
+theorem asic_26_strict_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_26_strict_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_26_strict_truth_table_true_count : booleanTrueCount asic_26_strict_truth_table = 1 := by decide
+theorem asic_26_strict_truth_table_false_count : booleanFalseCount asic_26_strict_truth_table = 1 := by decide
+
+def asic_27_original_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [section20Investigation, reportUnder17, recordExists] =>
+        asic_27_original section20Investigation reportUnder17 recordExists
+    | _ => false)
+theorem asic_27_original_truth_table_row_count : asic_27_original_truth_table.length = 8 := by simp [asic_27_original_truth_table, booleanAssignments_length]
+theorem asic_27_original_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_27_original_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_27_original_truth_table_true_count : booleanTrueCount asic_27_original_truth_table = 1 := by decide
+theorem asic_27_original_truth_table_false_count : booleanFalseCount asic_27_original_truth_table = 7 := by decide
+
+def asic_27_other_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [asicConsidersRelevant, recordUnder24, otherReportUnder17] =>
+        asic_27_other asicConsidersRelevant recordUnder24 otherReportUnder17
+    | _ => false)
+theorem asic_27_other_truth_table_row_count : asic_27_other_truth_table.length = 8 := by simp [asic_27_other_truth_table, booleanAssignments_length]
+theorem asic_27_other_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_27_other_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_27_other_truth_table_true_count : booleanTrueCount asic_27_other_truth_table = 1 := by decide
+theorem asic_27_other_truth_table_false_count : booleanFalseCount asic_27_other_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1,0 +1,46 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "20",
+  "provision_key": "v3:3aa4653082f2585615df99146e363241b88cd3490933aca93fc6a102607bdd1c",
+  "provision_sha256": "1f5509084187497c5fca55d48642821c4704747c0ab1ab36b3aa349a01245604",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "20": {
+      "start": 0,
+      "end": 324,
+      "sha256": "1f5509084187497c5fca55d48642821c4704747c0ab1ab36b3aa349a01245604"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_20_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "requirement19",
+        "division1Purpose",
+        "appearsForExamination"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requirement19"
+          },
+          {
+            "var": "division1Purpose"
+          },
+          {
+            "var": "appearsForExamination"
+          }
+        ]
+      },
+      "review_note": "The remaining Division provisions apply when an examinee appears before an inspector pursuant to a section 19 requirement for a Division 1 investigation.",
+      "passage_ids": [
+        "20"
+      ]
+    }
+  ]
+}

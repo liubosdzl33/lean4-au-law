@@ -1,0 +1,159 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "22A",
+  "provision_key": "v3:809ece0af015342727e09b7569616c665f803f78e5af7a165be995f7a75b6921",
+  "provision_sha256": "a956b68ff7cbd918127cacdec6b28c57b131743a36d5bf30bc61029c0f675b8e",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "22A": {
+      "start": 0,
+      "end": 911,
+      "sha256": "a956b68ff7cbd918127cacdec6b28c57b131743a36d5bf30bc61029c0f675b8e"
+    },
+    "22A(1)": {
+      "start": 31,
+      "end": 242,
+      "sha256": "e992c571c29b1a49cf5cfddaa92442beb2bd30d69516563d488624c01093b5b5"
+    },
+    "22A(2)": {
+      "start": 243,
+      "end": 416,
+      "sha256": "137bb561a10059cfb8baf0d1355e8cb0c2c9ca06fb152094e9e58ffb40a1a34b"
+    },
+    "22A(3)": {
+      "start": 417,
+      "end": 508,
+      "sha256": "363c3dd5ee252786be00d9b3156fb922025540b04f8ccd58a8aef231b4d71f22"
+    },
+    "22A(4)": {
+      "start": 509,
+      "end": 802,
+      "sha256": "4a5c6309582e5509e3e898a15b5a5314d7d41e6f8852821e0ebb105b263a9d2f"
+    },
+    "22A(5)": {
+      "start": 803,
+      "end": 911,
+      "sha256": "ef81d70f13cab471014b98c3608fb6fd7b68ce88e2fc08fa3080249da5559b5d"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_22a_venue",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "physical",
+        "hybrid",
+        "virtualOnly"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "physical"
+          },
+          {
+            "var": "hybrid"
+          },
+          {
+            "var": "virtualOnly"
+          }
+        ]
+      },
+      "review_note": "The inspector may hold the examination at physical venues, in hybrid form or virtually only.",
+      "passage_ids": [
+        "22A(1)"
+      ]
+    },
+    {
+      "id": "asic_22a_reasonable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "hybrid",
+        "virtualOnly"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "hybrid"
+          },
+          {
+            "var": "virtualOnly"
+          }
+        ]
+      },
+      "review_note": "Subsection (3) applies to hybrid and virtual-only examinations.",
+      "passage_ids": [
+        "22A(2)"
+      ]
+    },
+    {
+      "id": "asic_22a_virtual",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "virtualUse",
+        "reasonable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "virtualUse"
+          },
+          {
+            "var": "reasonable"
+          }
+        ]
+      },
+      "review_note": "The inspector must ensure use of virtual enquiry technology is reasonable.",
+      "passage_ids": [
+        "22A(3)"
+      ]
+    },
+    {
+      "id": "asic_22a_place",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "multiplePhysical",
+        "hybrid",
+        "virtualOnly"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "multiplePhysical"
+          },
+          {
+            "var": "hybrid"
+          },
+          {
+            "var": "virtualOnly"
+          }
+        ]
+      },
+      "review_note": "The inspector may appoint a single deemed place and time for multiple-venue, hybrid or virtual-only examinations.",
+      "passage_ids": [
+        "22A(4)"
+      ]
+    },
+    {
+      "id": "asic_22a_part",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "partOfExamination"
+      ],
+      "formula": {
+        "var": "partOfExamination"
+      },
+      "review_note": "The section applies to part as to all of an examination.",
+      "passage_ids": [
+        "22A(5)"
+      ]
+    }
+  ]
+}

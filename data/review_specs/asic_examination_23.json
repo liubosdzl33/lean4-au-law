@@ -1,0 +1,122 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "23",
+  "provision_key": "v3:a02e2fc701264c9fb23b804de9de91f615e79c0a23eb13acefe06f5ec5b24398",
+  "provision_sha256": "f2962e62b1f1ca29516465819aba0a806a145fa85709c0fe440fca1f4f44d72d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "23": {
+      "start": 0,
+      "end": 809,
+      "sha256": "f2962e62b1f1ca29516465819aba0a806a145fa85709c0fe440fca1f4f44d72d"
+    },
+    "23(1)": {
+      "start": 32,
+      "end": 277,
+      "sha256": "936744c620774c1c2dd05573366cab31b53bd39d559d87b6bce49146a4f9b42d"
+    },
+    "23(2)": {
+      "start": 278,
+      "end": 625,
+      "sha256": "1a14fa839636422d913be189c42ca8ea393fa395199e7e93749513f5031865af"
+    },
+    "23(3)": {
+      "start": 626,
+      "end": 809,
+      "sha256": "6095daa40a2588bbed05ea01937213bf9e250bd67831e53a7ad62aee2efc7228"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_23_attend",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "examineeLawyer"
+      ],
+      "formula": {
+        "var": "examineeLawyer"
+      },
+      "review_note": "The examinee’s lawyer may be present.",
+      "passage_ids": [
+        "23(1)"
+      ]
+    },
+    {
+      "id": "asic_23_address",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "examineeLawyer",
+        "inspectorTime",
+        "mattersExamined"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "examineeLawyer"
+          },
+          {
+            "var": "inspectorTime"
+          },
+          {
+            "var": "mattersExamined"
+          }
+        ]
+      },
+      "review_note": "At times determined by the inspector the lawyer may address the inspector and examine the examinee about matters the inspector has examined.",
+      "passage_ids": [
+        "23(1)"
+      ]
+    },
+    {
+      "id": "asic_23_stop",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "inspectorOpinesObstructing",
+        "exercisingRightsUnder1"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inspectorOpinesObstructing"
+          },
+          {
+            "var": "exercisingRightsUnder1"
+          }
+        ]
+      },
+      "review_note": "The inspector may require a person to stop addressing or examining when of the opinion the person is trying to obstruct by exercising subsection (1) rights.",
+      "passage_ids": [
+        "23(2)"
+      ]
+    },
+    {
+      "id": "asic_23_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "offence63_4",
+        "relatesTo23_2"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence63_4"
+          },
+          {
+            "var": "relatesTo23_2"
+          }
+        ]
+      },
+      "review_note": "The specified subsection 63(4) offence is strict liability.",
+      "passage_ids": [
+        "23(3)"
+      ]
+    }
+  ]
+}

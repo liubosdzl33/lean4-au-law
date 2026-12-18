@@ -1,0 +1,83 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "27",
+  "provision_key": "v3:e3f0708c4a36015f0c43a7632a665abf58dd25aa17ed57d75d3e50278d7c6a32",
+  "provision_sha256": "c02674e826aa36e115948e2129474d0b0fa2ee58437fffe61a1d4f9712a10203",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "27": {
+      "start": 0,
+      "end": 501,
+      "sha256": "c02674e826aa36e115948e2129474d0b0fa2ee58437fffe61a1d4f9712a10203"
+    },
+    "27(1)": {
+      "start": 30,
+      "end": 192,
+      "sha256": "7e7caf077470adef6ae2fd43848c3396a40ff07455020820c8d339b66cae7d85"
+    },
+    "27(2)": {
+      "start": 193,
+      "end": 501,
+      "sha256": "0d787d0476810754d5b6663aa91442d9bf5bb17d0a08a3bfca71933baf4d0163"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_27_original",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "section20Investigation",
+        "reportUnder17",
+        "recordExists"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "section20Investigation"
+          },
+          {
+            "var": "reportUnder17"
+          },
+          {
+            "var": "recordExists"
+          }
+        ]
+      },
+      "review_note": "Each record of the examination must accompany the section 17 report about the section 20 investigation.",
+      "passage_ids": [
+        "27(1)"
+      ]
+    },
+    {
+      "id": "asic_27_other",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "asicConsidersRelevant",
+        "recordUnder24",
+        "otherReportUnder17"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicConsidersRelevant"
+          },
+          {
+            "var": "recordUnder24"
+          },
+          {
+            "var": "otherReportUnder17"
+          }
+        ]
+      },
+      "review_note": "A copy must accompany the report of another Division 1 investigation when ASIC considers the recorded statement relevant to it.",
+      "passage_ids": [
+        "27(2)"
+      ]
+    }
+  ]
+}

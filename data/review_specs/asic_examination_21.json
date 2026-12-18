@@ -1,0 +1,123 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "21",
+  "provision_key": "v3:76121e0965783e6faf925cdfaef897f9c7ccb74399dc1df3c6d55da4793a3ec9",
+  "provision_sha256": "59996e1dda8163cbea6c07674ee95ac3d5f72ebf357e4171cd339617fc828e98",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "21": {
+      "start": 0,
+      "end": 1040,
+      "sha256": "59996e1dda8163cbea6c07674ee95ac3d5f72ebf357e4171cd339617fc828e98"
+    },
+    "21(1)": {
+      "start": 33,
+      "end": 358,
+      "sha256": "55db726ee62ce6e4fc76fb95236ab568cec52974894a16b31b25cd47c4e3ae82"
+    },
+    "21(1A)": {
+      "start": 359,
+      "end": 543,
+      "sha256": "82ac3a4dbc54c2bf770a26fc579780d102665c6cd2d19e446fa1479ecb2cdfa0"
+    },
+    "21(2)": {
+      "start": 544,
+      "end": 731,
+      "sha256": "cadb8821f2bc739332cbcac9fcfce3e34603926e1242f4b380e9ee497b8ea47c"
+    },
+    "21(3)": {
+      "start": 732,
+      "end": 1040,
+      "sha256": "550de47ca377f569299d56282979e1178e98e054035cdfbec5ebbd98027c8a9c"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_21_oath",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "examinationWithinDivision",
+        "oathOrAffirmation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "examinationWithinDivision"
+          },
+          {
+            "var": "oathOrAffirmation"
+          }
+        ]
+      },
+      "review_note": "The inspector may examine on oath or affirmation and require and administer it.",
+      "passage_ids": [
+        "21(1)"
+      ]
+    },
+    {
+      "id": "asic_21_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "offence63_3",
+        "relatesTo21_1"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence63_3"
+          },
+          {
+            "var": "relatesTo21_1"
+          }
+        ]
+      },
+      "review_note": "The specified subsection 63(3) offence is one of strict liability.",
+      "passage_ids": [
+        "21(1A)"
+      ]
+    },
+    {
+      "id": "asic_21_truth",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "statementsWillBeTrue"
+      ],
+      "formula": {
+        "var": "statementsWillBeTrue"
+      },
+      "review_note": "The oath or affirmation is that the examinee’s statements will be true.",
+      "passage_ids": [
+        "21(2)"
+      ]
+    },
+    {
+      "id": "asic_21_answer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "questionPutAtExamination",
+        "relevantDivision1Matter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "questionPutAtExamination"
+          },
+          {
+            "var": "relevantDivision1Matter"
+          }
+        ]
+      },
+      "review_note": "The inspector may require an answer to a question put at the examination relevant to a Division 1 investigation or proposed investigation.",
+      "passage_ids": [
+        "21(3)"
+      ]
+    }
+  ]
+}

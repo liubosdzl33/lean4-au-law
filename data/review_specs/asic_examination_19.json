@@ -1,0 +1,123 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "19",
+  "provision_key": "v3:92b918711e15c657508e066be642f880cd937259c56872ec3aeaa467a92b81cf",
+  "provision_sha256": "c1c104db954be88e359609acce47e12306aca6de93d35a5451bb708efde136be",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "19": {
+      "start": 0,
+      "end": 838,
+      "sha256": "c1c104db954be88e359609acce47e12306aca6de93d35a5451bb708efde136be"
+    },
+    "19(1)": {
+      "start": 47,
+      "end": 249,
+      "sha256": "7b519a603563445098d58ae16453c2ec0e7e223a79c25e2553e6ea606f961309"
+    },
+    "19(2)": {
+      "start": 250,
+      "end": 655,
+      "sha256": "e2efca08ff472dc75a116a983669e2273f9b9484997f9e0c96ce8048cd0f9022"
+    },
+    "19(3)": {
+      "start": 656,
+      "end": 838,
+      "sha256": "21289404dc2c9924418e443425a6ae82e23f35e560e55faf7d1f62693ccab90a"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_19_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "reasonableGrounds",
+        "suspectsOrBelieves",
+        "canGiveRelevantInformation",
+        "investigatingOrToInvestigateDivision1"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonableGrounds"
+          },
+          {
+            "var": "suspectsOrBelieves"
+          },
+          {
+            "var": "canGiveRelevantInformation"
+          },
+          {
+            "var": "investigatingOrToInvestigateDivision1"
+          }
+        ]
+      },
+      "review_note": "ASIC must on reasonable grounds suspect or believe the person can give information relevant to a Division 1 investigation or proposed investigation.",
+      "passage_ids": [
+        "19(1)"
+      ]
+    },
+    {
+      "id": "asic_19_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "scope",
+        "written",
+        "prescribedForm",
+        "givenToPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "prescribedForm"
+          },
+          {
+            "var": "givenToPerson"
+          }
+        ]
+      },
+      "review_note": "ASIC may give a written notice in the prescribed form requiring reasonable assistance and appearance before a specified member or staff member for sworn or affirmed examination and answers.",
+      "passage_ids": [
+        "19(2)"
+      ]
+    },
+    {
+      "id": "asic_19_content",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "generalNature",
+        "effect23",
+        "effect68"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "generalNature"
+          },
+          {
+            "var": "effect23"
+          },
+          {
+            "var": "effect68"
+          }
+        ]
+      },
+      "review_note": "The notice must state the general nature of the matter and set out the effect of subsection 23(1) and section 68.",
+      "passage_ids": [
+        "19(3)"
+      ]
+    }
+  ]
+}

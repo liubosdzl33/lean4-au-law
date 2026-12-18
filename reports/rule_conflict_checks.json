@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "148fd2a367079b8d17b98a261f786f47becfdb541e420fac021539757bed8c94",
+  "scenarios_sha256": "164cb3694f71faf3717a6858cb22f6931d0ec0bb485d4ce578b7b1368d441b4f",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -19405,6 +19405,164 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "18",
           "sha256": "83db91ecc105e014d96948d6b0fc4f820b947bfc70a446e6cf9f413ef75620bf"
+        }
+      ]
+    },
+    {
+      "id": "asic-19-notice-scope",
+      "interpretation": "A section 19 notice requires the statutory investigation scope.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_19_notice",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "19",
+          "sha256": "362b24af601a56caecea89c1b8eb9b1adf1b334171a3ca0c6a3f1a7933b6815b"
+        }
+      ]
+    },
+    {
+      "id": "asic-22-presence",
+      "interpretation": "Presence is permitted only through a listed category.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 63,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_22_present",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "22",
+          "sha256": "0fa7e4a1f10ccfe3f266e93a213519a46effbf3d2e0a3f3ccfa427a4d0470436"
+        }
+      ]
+    },
+    {
+      "id": "asic-23-stop",
+      "interpretation": "The right to address may coincide with the inspector’s power to require stopping.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 4,
+      "barred": 8,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "lawyer": true,
+          "time": true,
+          "matter": true,
+          "opinion": true,
+          "exercising": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_23_address",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "23",
+          "sha256": "56b4bb02584fcf4a5609f0eac75145110d799d267257e78abc279ea30c22704c"
+        },
+        {
+          "id": "asic_23_stop",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "23",
+          "sha256": "c6aa7aa9364e2cd97615e98920afa11233c27103853a7bdb02073639cc43a2b0"
+        }
+      ]
+    },
+    {
+      "id": "asic-24-record-request",
+      "interpretation": "A requested record is within the recording power and is mandatory.",
+      "expect": "overlap",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "within": true,
+          "request": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_24_record_may",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "24",
+          "sha256": "3204a1849278060a0feaaad2023df53e43b1a32ad8d9a8aebce2255060859b9a"
+        },
+        {
+          "id": "asic_24_record_must",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "24",
+          "sha256": "ce5a684f7269ec9d822f6b48741fa4b238cd46c6cf9e8ac1f7d72ad9394f9b11"
+        }
+      ]
+    },
+    {
+      "id": "asic-25-use-restriction",
+      "interpretation": "The restriction does not apply to a use within the specified proceeding connection.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_25_restrict",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "25",
+          "sha256": "b870d9c13c2267250f8210dc29b5deac1a4f179768d735747ecc387067840327"
+        }
+      ]
+    },
+    {
+      "id": "asic-26-conditions",
+      "interpretation": "The duty under section 26 requires conditions on the specified copy.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_26_comply",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "26",
+          "sha256": "c39c5591ee3db918a33d93ade7d4578bebfa821cd0fda050b87b0330a24e3aed"
+        }
+      ]
+    },
+    {
+      "id": "asic-27-record",
+      "interpretation": "The original report attachment rule concerns existing records.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_27_original",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "27",
+          "sha256": "49c7df3b69899f92706b3c030e6c0ea4e98fa3667f5a8b6bab159073063a438c"
         }
       ]
     }

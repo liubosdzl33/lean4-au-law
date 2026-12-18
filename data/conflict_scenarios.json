@@ -32327,6 +32327,272 @@
       },
       "expect": "overlap",
       "interpretation": "Agency and person disclosure permissions can coincide on supplied findings."
+    },
+    {
+      "id": "asic-19-notice-scope",
+      "variables": [
+        "scope",
+        "written",
+        "form",
+        "given"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_19_notice",
+          "inputs": {
+            "scope": {
+              "var": "scope"
+            },
+            "written": {
+              "var": "written"
+            },
+            "prescribedForm": {
+              "var": "form"
+            },
+            "givenToPerson": {
+              "var": "given"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "scope"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A section 19 notice requires the statutory investigation scope."
+    },
+    {
+      "id": "asic-22-presence",
+      "variables": [
+        "inspector",
+        "examinee",
+        "member",
+        "staff",
+        "direction",
+        "lawyer"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_22_present",
+          "inputs": {
+            "inspector": {
+              "var": "inspector"
+            },
+            "examinee": {
+              "var": "examinee"
+            },
+            "member": {
+              "var": "member"
+            },
+            "approvedStaff": {
+              "var": "staff"
+            },
+            "direction": {
+              "var": "direction"
+            },
+            "entitlement23_1": {
+              "var": "lawyer"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "asic_22_present",
+            "inputs": {
+              "inspector": {
+                "var": "inspector"
+              },
+              "examinee": {
+                "var": "examinee"
+              },
+              "member": {
+                "var": "member"
+              },
+              "approvedStaff": {
+                "var": "staff"
+              },
+              "direction": {
+                "var": "direction"
+              },
+              "entitlement23_1": {
+                "var": "lawyer"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Presence is permitted only through a listed category."
+    },
+    {
+      "id": "asic-23-stop",
+      "variables": [
+        "lawyer",
+        "time",
+        "matter",
+        "opinion",
+        "exercising"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_23_address",
+          "inputs": {
+            "examineeLawyer": {
+              "var": "lawyer"
+            },
+            "inspectorTime": {
+              "var": "time"
+            },
+            "mattersExamined": {
+              "var": "matter"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_23_stop",
+          "inputs": {
+            "inspectorOpinesObstructing": {
+              "var": "opinion"
+            },
+            "exercisingRightsUnder1": {
+              "var": "exercising"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The right to address may coincide with the inspector’s power to require stopping."
+    },
+    {
+      "id": "asic-24-record-request",
+      "variables": [
+        "within",
+        "request"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_24_record_must",
+          "inputs": {
+            "examinationWithinDivision": {
+              "var": "within"
+            },
+            "examineeRequests": {
+              "var": "request"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_24_record_may",
+          "inputs": {
+            "examinationWithinDivision": {
+              "var": "within"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A requested record is within the recording power and is mandatory."
+    },
+    {
+      "id": "asic-25-use-restriction",
+      "variables": [
+        "copy",
+        "holder",
+        "outside"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_25_restrict",
+          "inputs": {
+            "copyGivenUnder1": {
+              "var": "copy"
+            },
+            "possessionCustodyControl": {
+              "var": "holder"
+            },
+            "outsideProceedingConnection": {
+              "var": "outside"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "outside"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The restriction does not apply to a use within the specified proceeding connection."
+    },
+    {
+      "id": "asic-26-conditions",
+      "variables": [
+        "copy",
+        "conditions",
+        "holder"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_26_comply",
+          "inputs": {
+            "copyUnder24_2Or25_3": {
+              "var": "copy"
+            },
+            "conditions": {
+              "var": "conditions"
+            },
+            "possessionCustodyControl": {
+              "var": "holder"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "conditions"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The duty under section 26 requires conditions on the specified copy."
+    },
+    {
+      "id": "asic-27-record",
+      "variables": [
+        "investigation",
+        "report",
+        "record"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_27_original",
+          "inputs": {
+            "section20Investigation": {
+              "var": "investigation"
+            },
+            "reportUnder17": {
+              "var": "report"
+            },
+            "recordExists": {
+              "var": "record"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "record"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The original report attachment rule concerns existing records."
     }
   ]
 }

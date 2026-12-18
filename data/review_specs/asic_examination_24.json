@@ -1,0 +1,145 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "24",
+  "provision_key": "v3:1b784a35f5193390f6e468c008777a0f074013a9f6bfabee4d90c3a2bcf14a25",
+  "provision_sha256": "ff54a852df4da2eb6cd132db79fa3b0fa3ac9153680b3d98feb7ccd262548dc5",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "24": {
+      "start": 0,
+      "end": 875,
+      "sha256": "ff54a852df4da2eb6cd132db79fa3b0fa3ac9153680b3d98feb7ccd262548dc5"
+    },
+    "24(1)": {
+      "start": 25,
+      "end": 150,
+      "sha256": "902b23f5a6a9a1e7a12971889238cbdece20f26e3c12f066e8f315f8989f484c"
+    },
+    "24(2)": {
+      "start": 151,
+      "end": 689,
+      "sha256": "51020e3965dbbcb2822d4fcacdb6e661ff3e43405da0200cbb8b556f47399482"
+    },
+    "24(3)": {
+      "start": 690,
+      "end": 875,
+      "sha256": "bf56710c1b31bd6cc5c4c21feab97819f97dcb37d7bc0b2728b314bf3c10966b"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_24_record_may",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "examinationWithinDivision"
+      ],
+      "formula": {
+        "var": "examinationWithinDivision"
+      },
+      "review_note": "The inspector may cause a record of statements to be made.",
+      "passage_ids": [
+        "24(1)"
+      ]
+    },
+    {
+      "id": "asic_24_record_must",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "examinationWithinDivision",
+        "examineeRequests"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "examinationWithinDivision"
+          },
+          {
+            "var": "examineeRequests"
+          }
+        ]
+      },
+      "review_note": "The inspector must cause a record if the examinee requests it.",
+      "passage_ids": [
+        "24(1)"
+      ]
+    },
+    {
+      "id": "asic_24_read_sign",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "recordUnder1",
+        "writtenOrReduced"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recordUnder1"
+          },
+          {
+            "var": "writtenOrReduced"
+          }
+        ]
+      },
+      "review_note": "For a written record the inspector may require reading or reading aloud and signing.",
+      "passage_ids": [
+        "24(2)"
+      ]
+    },
+    {
+      "id": "asic_24_copy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "recordUnder1",
+        "writtenOrReduced",
+        "examineeWrittenRequest"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recordUnder1"
+          },
+          {
+            "var": "writtenOrReduced"
+          },
+          {
+            "var": "examineeWrittenRequest"
+          }
+        ]
+      },
+      "review_note": "The inspector must provide the requested written copy without charge, subject to any conditions imposed.",
+      "passage_ids": [
+        "24(2)"
+      ]
+    },
+    {
+      "id": "asic_24_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "offence63_3",
+        "relatesTo24_2a"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence63_3"
+          },
+          {
+            "var": "relatesTo24_2a"
+          }
+        ]
+      },
+      "review_note": "The specified subsection 63(3) offence concerning paragraph (2)(a) is strict liability.",
+      "passage_ids": [
+        "24(3)"
+      ]
+    }
+  ]
+}

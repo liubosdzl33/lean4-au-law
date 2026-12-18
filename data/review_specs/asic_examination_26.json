@@ -1,0 +1,82 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "26",
+  "provision_key": "v3:e54fe3c218ceeac3b8b0226c2def8f26a1ddf0c20a04a86031848eb77ee8fa29",
+  "provision_sha256": "672426aef93d302611af73922e1d219b4c0896d810bf9935814708cc27b3006f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "26": {
+      "start": 0,
+      "end": 410,
+      "sha256": "672426aef93d302611af73922e1d219b4c0896d810bf9935814708cc27b3006f"
+    },
+    "26(1)": {
+      "start": 38,
+      "end": 288,
+      "sha256": "6e2cc9150c58aa077c02a8ff7f8617ffe2929c9236a7f5dc882cc7d4d2202767"
+    },
+    "26(2)": {
+      "start": 289,
+      "end": 410,
+      "sha256": "4775ea39efb2fb888f062c5f03177923e90fc6c821f6c7c83e1444f44be6ff5f"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_26_comply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "copyUnder24_2Or25_3",
+        "conditions",
+        "possessionCustodyControl"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "copyUnder24_2Or25_3"
+          },
+          {
+            "var": "conditions"
+          },
+          {
+            "var": "possessionCustodyControl"
+          }
+        ]
+      },
+      "review_note": "The recipient and any other holder must comply with conditions on a copy given under 24(2) or 25(3).",
+      "passage_ids": [
+        "26(1)"
+      ]
+    },
+    {
+      "id": "asic_26_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "offenceUnder26_1"
+      ],
+      "formula": {
+        "var": "offenceUnder26_1"
+      },
+      "review_note": "Subsection (1) is strict liability.",
+      "passage_ids": [
+        "26(2)"
+      ]
+    },
+    {
+      "id": "asic_26_penalty",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 30,
+      "unit": "penalty_units",
+      "review_note": "The penalty for subsection (1) is 30 penalty units.",
+      "passage_ids": [
+        "26(1)"
+      ]
+    }
+  ]
+}

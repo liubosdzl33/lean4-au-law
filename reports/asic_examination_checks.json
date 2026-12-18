@@ -1,0 +1,179 @@
+{
+  "model_sha256": "5deb977e926ba2774e9ff2df322c010f825a51a43de11a39fdfc7656296f17cc",
+  "spec_sha256": {
+    "19": "1d723be547b0f802000a24e223cc137ba5e0405280cae770c4fc71f9fe8c9397",
+    "20": "94cf8e87ebe61e5a5956d0bd24bd4e5782638c66102c95df0bab8850157cd8ee",
+    "21": "08f3ad104da11f4f7a6d3898dae3435bda1de797a964ac2f6900cfc6388fcaf0",
+    "22": "8044eecd5178119affabe8613dd25ad7ec4269158ab5037efcf334da4608fc9d",
+    "22A": "ac771394875294170ff4982bae81798d5038d74b384f31c845e3147829383935",
+    "23": "dd5f29e8b9cbd36c88699931781799aedf5b8014c5a71dcf7eef43428e6bddeb",
+    "24": "6789807b2269d3ed9437f162d9673116630c14b74a14988530da37521a24886d",
+    "25": "f1242224c63d19dc3cbd89f97547ca0d305d9e2f07c05a67f3f693fd158d43eb",
+    "26": "6fa496cedf6b6d9d9e5f35ca2d7ca7ed9d7b6585f2ec6ad4db3345e7748d3b34",
+    "27": "1387ff8ae07a023253d92daa2ec92b518517e78979b31333a4b7ab59544fcb86"
+  },
+  "draft_sha256": "3658b5f55b817314582c5b413ace9f5602970370ab4b619494a04fd8a17ed18d",
+  "checks": [
+    {
+      "scenario": "noticeScope",
+      "assignments": 16
+    },
+    {
+      "scenario": "mayIssue",
+      "assignments": 16
+    },
+    {
+      "scenario": "noticeContents",
+      "assignments": 8
+    },
+    {
+      "scenario": "examinationApplies",
+      "assignments": 8
+    },
+    {
+      "scenario": "mayExamineOnOath",
+      "assignments": 4
+    },
+    {
+      "scenario": "mayRequireAnswer",
+      "assignments": 4
+    },
+    {
+      "scenario": "lawyerMayAddressOrExamine",
+      "assignments": 8
+    },
+    {
+      "scenario": "mayStopLawyer",
+      "assignments": 4
+    },
+    {
+      "scenario": "recordRequired",
+      "assignments": 4
+    },
+    {
+      "scenario": "mayRequireReadSign",
+      "assignments": 4
+    },
+    {
+      "scenario": "copyRequired",
+      "assignments": 8
+    },
+    {
+      "scenario": "mayGiveLawyerCopy",
+      "assignments": 16
+    },
+    {
+      "scenario": "prohibitedUse",
+      "assignments": 16
+    },
+    {
+      "scenario": "conditionsBind",
+      "assignments": 8
+    },
+    {
+      "scenario": "originalRecordAccompanies",
+      "assignments": 8
+    },
+    {
+      "scenario": "otherRecordAccompanies",
+      "assignments": 8
+    },
+    {
+      "scenario": "presence",
+      "assignments": 64
+    },
+    {
+      "scenario": "venue",
+      "assignments": 4
+    },
+    {
+      "scenario": "virtual-reasonableness",
+      "assignments": 4
+    },
+    {
+      "scenario": "deemed-place",
+      "assignments": 4
+    },
+    {
+      "scenario": "virtual-compliance",
+      "assignments": 8
+    },
+    {
+      "scenario": "penalty-units",
+      "assignments": 3
+    },
+    {
+      "scenario": "strictOathOffence",
+      "assignments": 4
+    },
+    {
+      "scenario": "strictPresenceOffence",
+      "assignments": 2
+    },
+    {
+      "scenario": "strictStopOffence",
+      "assignments": 4
+    },
+    {
+      "scenario": "strictReadSignOffence",
+      "assignments": 4
+    },
+    {
+      "scenario": "strictUseOffence",
+      "assignments": 2
+    },
+    {
+      "scenario": "strictConditionsOffence",
+      "assignments": 2
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "19",
+      "note": "The draft misses the reasonable-grounds requirement, prescribed form and section 23 and 68 notices."
+    },
+    {
+      "provision": "20",
+      "note": "The draft identifies the section 19 appearance and Division 1 scope."
+    },
+    {
+      "provision": "21",
+      "note": "The draft omits the truth oath, powers to administer it and strict-liability classification."
+    },
+    {
+      "provision": "22",
+      "note": "The draft omits the permitted attendance categories and strict-liability offence."
+    },
+    {
+      "provision": "22A",
+      "note": "The draft omits the hybrid option, deemed place and time and application to part of an examination."
+    },
+    {
+      "provision": "23",
+      "note": "The draft omits the matters limitation and the inspector's opinion for a stop requirement."
+    },
+    {
+      "provision": "24",
+      "note": "The draft omits mandatory recording on request and the written-request, free-copy rule."
+    },
+    {
+      "provision": "25",
+      "note": "The draft omits the separate discretionary copy route and the full holder and communication restrictions."
+    },
+    {
+      "provision": "26",
+      "note": "The draft identifies conditions and penalty. The duty includes other holders and specified copy routes."
+    },
+    {
+      "provision": "27",
+      "note": "The draft identifies the report routes. The other-investigation route requires ASIC's relevance opinion."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4816,
+    "generated_tokens": 1605,
+    "load_duration_ns": 1292371635,
+    "total_duration_ns": 18930714864
+  },
+  "limits": "Relevance, directions, legal entitlement and proceeding connection are supplied."
+}

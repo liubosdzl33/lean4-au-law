@@ -5095,3 +5095,11 @@ specified corporations provisions from the section 13 route, preserve
 delegation alongside a direction to comply, and distinguish discretionary
 from directed reporting. Agency and person disclosures can coincide on
 supplied findings. These interactions do not establish statutory conflict.
+## ASIC examinations
+
+The [examinations model](../docs/ASIC_EXAMINATIONS.md) adds sections
+19–27, including 22A. The [interaction checks](rule_conflict_checks.json)
+require the notice scope, screen permitted attendance and distinguish
+recording powers from the duty on request. Lawyer participation can
+coincide with a stop direction. The use restriction applies outside the
+specified proceeding connection and conditions bind the specified copies.

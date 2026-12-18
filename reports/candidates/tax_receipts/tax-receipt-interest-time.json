@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:42:30.484801+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "15-35",
+  "provision_key": "v3:8bad986713f3852ad4ad79473c99e6fd47e4e28da368604d6e559854dbe7b5a5",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-35 Interest on overpayments and early payments of tax",
+  "extractor_version": 5,
+  "provision_sha256": "993ed178a8ec708ed447a3724ebc3bf5b7d47248eda9cdcfb002d938cf668f09",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 311,
+    "sha256": "993ed178a8ec708ed447a3724ebc3bf5b7d47248eda9cdcfb002d938cf668f09"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The interest becomes assessable when paid to the recipient or applied to discharge the recipient’s liability to the Commonwealth. Name the rule tax_receipt_interest_time.",
+  "usage": {
+    "elapsed_ms": 2036.89,
+    "prompt_sha256": "bf52787a7a40e3242e7206ec1273b5479b89be7eb0b9876e9ed1616adce665a5",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 432,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 179,
+    "load_duration_ns": 129210783,
+    "input_vocabulary": [
+      "paid_to_you",
+      "applied_to_commonwealth_liability"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2036.89,
+        "prompt_sha256": "bf52787a7a40e3242e7206ec1273b5479b89be7eb0b9876e9ed1616adce665a5",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 432,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 179,
+        "load_duration_ns": 129210783,
+        "input_vocabulary": [
+          "paid_to_you",
+          "applied_to_commonwealth_liability"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "tax_receipt_interest_time",
+    "meaning": "true means the interest is assessable when paid to the recipient or applied to discharge the recipient’s liability to the Commonwealth.",
+    "inputs": [
+      "paid_to_you",
+      "applied_to_commonwealth_liability"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "paid_to_you",
+          "value": true
+        },
+        {
+          "input": "applied_to_commonwealth_liability",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "the source does not specify whether the interest is payable under the Taxation (Interest on Overpayments and Early Payments) Act 1983",
+      "the source does not specify whether the interest is on overpayments or early payments of tax"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "paid_to_you"
+      },
+      {
+        "var": "applied_to_commonwealth_liability"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 59,
+    "end": 311,
+    "sha256": "2dc087fa074233a51c3a9ed63fd2213299c8c4fa92262879f7cbd5a7077cd6c6"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

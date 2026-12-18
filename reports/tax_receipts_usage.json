@@ -1,0 +1,281 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/tax_receipts_checkpoint.json",
+      "sha256": "8d747013870db558cbebc818af8d595b9aae6a72045adbd7a3b7dc6a35185b74",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "tax-receipt-bounty",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2132.74,
+                "prompt_sha256": "770df95101fd26c6086ca4459607feded1f6fa2d6e1262b7368438be374bd491",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 441,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 187,
+                "load_duration_ns": 129105442,
+                "input_vocabulary": [
+                  "bounty_or_subsidy",
+                  "business_relation",
+                  "not_ordinary"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-receipt-royalty-base",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1982.23,
+                "prompt_sha256": "685e0bfc3f978d34f2dfb45a44661337c48892f0f246820d3e3bfe1daab2234c",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 450,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 173,
+                "load_duration_ns": 130650596,
+                "input_vocabulary": [
+                  "received",
+                  "ordinary_meaning_royalty",
+                  "not_ordinary"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-receipt-royalty-excluded",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2207.39,
+                "prompt_sha256": "700b5573d6617e193b661966e27fe5ef55b8bb3e8bd8136ed18a784b9724ee18",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 405,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 205,
+                "load_duration_ns": 134620716,
+                "input_vocabulary": [
+                  "payment1522",
+                  "payment1523"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-receipt-royalty-inclusion",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 4299.76,
+                "prompt_sha256": "cfb3ea9e74d16cbe43faf4e638d52d2d7149d750a0a0bb57845e43d7986c42eb",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 510,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 327,
+                "load_duration_ns": 136824401,
+                "input_vocabulary": [
+                  "received",
+                  "ordinary_meaning_royalty",
+                  "not_ordinary",
+                  "payment1522",
+                  "payment1523"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-receipt-lease-repairs",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2511.58,
+                "prompt_sha256": "ee0dc8d4cbef8cda89a01f6737caecc0f80d9aa41cb4201f0227bd8c45897304",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 555,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 217,
+                "load_duration_ns": 136126050,
+                "input_vocabulary": [
+                  "received_as_lessor",
+                  "paid_for_repair_default",
+                  "premises_used_for_assessable_income",
+                  "not_ordinary"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-receipt-indemnity",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2622.08,
+                "prompt_sha256": "6fb479afdbe92c166fc0a73a30b5edd9c8184aaf2562e7373c7c3a41a818ced2",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 480,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 212,
+                "load_duration_ns": 131024720,
+                "input_vocabulary": [
+                  "insurance_or_indemnity",
+                  "lost_amount_assessable",
+                  "not_ordinary"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-receipt-interest-kind",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1640.97,
+                "prompt_sha256": "4693c89141bc52dfb4ba9efc28646c8005c22f46fb37bf1e68f55073c2eceea2",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 444,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 143,
+                "load_duration_ns": 129278313,
+                "input_vocabulary": [
+                  "interest_payable_under1983_act"
+                ]
+              },
+              "validation_error": "unknown or repeated input, or non-Boolean literal"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1222.87,
+                "prompt_sha256": "ad3fe42190460eb604c56d5de44d91afc967cf2fb2da8f0cc3b1889b8066ab95",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 585,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 112,
+                "load_duration_ns": 130990619,
+                "input_vocabulary": [
+                  "interest_payable_under1983_act"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-receipt-interest-time",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2036.89,
+                "prompt_sha256": "bf52787a7a40e3242e7206ec1273b5479b89be7eb0b9876e9ed1616adce665a5",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 432,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 179,
+                "load_duration_ns": 129210783,
+                "input_vocabulary": [
+                  "paid_to_you",
+                  "applied_to_commonwealth_liability"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-receipt-interest-inclusion",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2521.43,
+                "prompt_sha256": "a29964493dced2b7380949badf38a748d02c0a413ebef67956612b3c97cae567",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 446,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 209,
+                "load_duration_ns": 132939549,
+                "input_vocabulary": [
+                  "interest_payable_under1983_act",
+                  "paid_to_you",
+                  "applied_to_commonwealth_liability"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-receipt-policy-bonus",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2148.12,
+                "prompt_sha256": "5c9f27239c1a902f7d534e47739f27a9237ecff62541ad1feb4cc69bdb4c0988",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 448,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 187,
+                "load_duration_ns": 131454326,
+                "input_vocabulary": [
+                  "received_as_life_policy_bonus",
+                  "reversionary_bonus"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 11,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 5196,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 2151,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 25326.059999999998,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

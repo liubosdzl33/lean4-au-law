@@ -1,0 +1,126 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "15-20",
+  "provision_key": "v3:b086185f064add8b9e44dac403cf91b7a7e4dbc4eef1c302bd9e3289f9730380",
+  "provision_sha256": "90ed04640db7dd9a6758ecbd297b33af51a0dab9fff392e5366ea16fdb3908f1",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "15-20": {
+      "start": 0,
+      "end": 390,
+      "sha256": "90ed04640db7dd9a6758ecbd297b33af51a0dab9fff392e5366ea16fdb3908f1"
+    },
+    "15-20(1)": {
+      "start": 18,
+      "end": 286,
+      "sha256": "e39d35868292d61f7907169e3aba94fbda1155d02d14f8f276873abf410b9fd0"
+    },
+    "15-20(2)": {
+      "start": 286,
+      "end": 390,
+      "sha256": "9912dcc189eeb25d2687b9cb6dac5ca1370eb505684d5f3314a9386a8e0a9080"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_receipt_royalty_base",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "received",
+        "ordinaryMeaningRoyalty",
+        "notOrdinary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "received"
+          },
+          {
+            "var": "ordinaryMeaningRoyalty"
+          },
+          {
+            "var": "notOrdinary"
+          }
+        ]
+      },
+      "review_note": "Section 15-20(1) uses the ordinary meaning of royalty, disregarding the definition in section 995-1, and excludes amounts assessable as ordinary income. Subsection (2) also applies.",
+      "passage_ids": [
+        "15-20",
+        "15-20(1)"
+      ]
+    },
+    {
+      "id": "tax_receipt_royalty_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "payment1522",
+        "payment1523"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "payment1522"
+          },
+          {
+            "var": "payment1523"
+          }
+        ]
+      },
+      "review_note": "Section 15-20(2) excludes amounts of payments to which section 15-22 or 15-23 applies.",
+      "passage_ids": [
+        "15-20",
+        "15-20(2)"
+      ]
+    },
+    {
+      "id": "tax_receipt_royalty_inclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "received",
+        "ordinaryMeaningRoyalty",
+        "notOrdinary",
+        "payment1522",
+        "payment1523"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "received"
+              },
+              {
+                "var": "ordinaryMeaningRoyalty"
+              },
+              {
+                "var": "notOrdinary"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "payment1522"
+                },
+                {
+                  "var": "payment1523"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Section 15-20 includes ordinary-meaning royalties not assessable as ordinary income, except payments covered by section 15-22 or 15-23.",
+      "passage_ids": [
+        "15-20"
+      ]
+    }
+  ]
+}

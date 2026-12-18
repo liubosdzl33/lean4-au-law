@@ -1,0 +1,46 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "15-30",
+  "provision_key": "v3:48d3c92049451f24519e1247dbb738983ab49036879ba8539ddf84fd89a5d863",
+  "provision_sha256": "7e97d3d0809377cf2a812ccd5380517a19021293f3898a9434a1d0d1bea88a48",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "15-30": {
+      "start": 0,
+      "end": 359,
+      "sha256": "7e97d3d0809377cf2a812ccd5380517a19021293f3898a9434a1d0d1bea88a48"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_receipt_indemnity",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "insuranceOrIndemnity",
+        "lostAmountAssessable",
+        "notOrdinary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "insuranceOrIndemnity"
+          },
+          {
+            "var": "lostAmountAssessable"
+          },
+          {
+            "var": "notOrdinary"
+          }
+        ]
+      },
+      "review_note": "Section 15-30 includes insurance or indemnity received for a lost amount that would have been assessable, if the receipt is not assessable as ordinary income.",
+      "passage_ids": [
+        "15-30"
+      ]
+    }
+  ]
+}

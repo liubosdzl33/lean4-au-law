@@ -1,0 +1,130 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:42:38.282695+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "15-35",
+  "provision_key": "v3:8bad986713f3852ad4ad79473c99e6fd47e4e28da368604d6e559854dbe7b5a5",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-35 Interest on overpayments and early payments of tax",
+  "extractor_version": 5,
+  "provision_sha256": "993ed178a8ec708ed447a3724ebc3bf5b7d47248eda9cdcfb002d938cf668f09",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 311,
+    "sha256": "993ed178a8ec708ed447a3724ebc3bf5b7d47248eda9cdcfb002d938cf668f09"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 15-35 requires the specified interest and payment or application to discharge a Commonwealth liability for the timing screen. Name the rule tax_receipt_interest_inclusion.",
+  "usage": {
+    "elapsed_ms": 2521.43,
+    "prompt_sha256": "a29964493dced2b7380949badf38a748d02c0a413ebef67956612b3c97cae567",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 446,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 209,
+    "load_duration_ns": 132939549,
+    "input_vocabulary": [
+      "interest_payable_under1983_act",
+      "paid_to_you",
+      "applied_to_commonwealth_liability"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2521.43,
+        "prompt_sha256": "a29964493dced2b7380949badf38a748d02c0a413ebef67956612b3c97cae567",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 446,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 209,
+        "load_duration_ns": 132939549,
+        "input_vocabulary": [
+          "interest_payable_under1983_act",
+          "paid_to_you",
+          "applied_to_commonwealth_liability"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "tax_receipt_interest_inclusion",
+    "meaning": "true means the interest is included in assessable income",
+    "inputs": [
+      "interest_payable_under1983_act",
+      "paid_to_you",
+      "applied_to_commonwealth_liability"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "interest_payable_under1983_act",
+          "value": true
+        },
+        {
+          "input": "paid_to_you",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "interest_payable_under1983_act",
+          "value": true
+        },
+        {
+          "input": "applied_to_commonwealth_liability",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the timing of payment or application",
+      "does not model the nature of the liability",
+      "does not model the source of the overpayment or early payment"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "interest_payable_under1983_act"
+          },
+          {
+            "var": "paid_to_you"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "interest_payable_under1983_act"
+          },
+          {
+            "var": "applied_to_commonwealth_liability"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 59,
+    "end": 311,
+    "sha256": "2dc087fa074233a51c3a9ed63fd2213299c8c4fa92262879f7cbd5a7077cd6c6"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

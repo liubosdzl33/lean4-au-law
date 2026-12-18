@@ -113,6 +113,26 @@ function ExamplePreview() {
     </div>
   </section>;
 }
+function SourceTrail() {
+  const stages = [
+    { label: 'Official source', detail: 'Read the pinned Evidence Act 1995 compilation and its surrounding provisions.', href: example.source.url, action: 'Open compilation' },
+    { label: 'Reviewed interpretation', detail: 'Inspect the selected section 64(2) conditions and the assumptions recorded for them.', href: repo + '/blob/main/data/review_specs/evidence_64.json', action: 'Read review specification' },
+    { label: 'Lean definition and proofs', detail: 'See the Boolean definition and the theorems checked for this encoding.', href: repo + '/blob/main/LeanAuLaw/Commonwealth/Generated/Reviewed/SourceEvidenceAct1995.lean#L4677', action: 'Inspect Lean source' },
+  ];
+  return <section className="source-trail page-width" aria-labelledby="source-trail-heading">
+    <div className="section-heading"><div>
+      <div className="eyebrow"><span className="pixel-dot"/> SOURCE TO LEAN</div>
+      <h2 id="source-trail-heading">Follow one provision</h2>
+    </div><a className="text-link" href="#/learn">Try the guided example <Icon name="arrow" size={17}/></a></div>
+    <p className="trail-intro">Lean 4 is a proof assistant that checks mathematical statements about a formal model. Follow these links to see how one selected legal provision is represented.</p>
+    <ol className="trail-stages">{stages.map((stage, i) => <li key={stage.label}>
+      <span className="trail-number" aria-hidden="true">0{i + 1}</span>
+      <h3>{stage.label}</h3><p>{stage.detail}</p>
+      <a className="text-link" href={stage.href}>{stage.action} <Icon name="external" size={15}/></a>
+    </li>)}</ol>
+    <p className="trail-limit">The project is a work in progress. A checked proof establishes a property of the encoded definition. Assessing its legal meaning requires review of the source and assumptions.</p>
+  </section>;
+}
 function Home() {
   const s = gap.summary;
   const cards: { icon: IconName; label: string; text: string; href: string }[] = [
@@ -128,7 +148,7 @@ function Home() {
           <div className="col-sm-6 atlas-copy">
             <div className="eyebrow"><span className="pixel-dot"/> AUSTRALIAN LEGAL RESEARCH</div>
             <h1>Australian law,<br/>in <span>Lean 4.</span></h1>
-            <p className="hero-description">Explore how selected Australian legal provisions become explicit, source-linked definitions and machine-checked proofs.</p>
+            <p className="hero-description">Explore how selected Australian legal provisions become source-linked definitions and machine-checked proofs. Compare the official text, inspect the model and follow the evidence.</p>
             <div className="hero-actions">
               <a className="button primary" href="#/laws">Explore the law index <Icon name="arrow" size={19}/></a>
               <a className="button secondary" href="#/docs"><Icon name="book" size={18}/> Read the guide</a>
@@ -153,6 +173,7 @@ function Home() {
         <div className="metric"><strong>{s.headings_with_matching_rules.toLocaleString('en-AU')}</strong><span>Headings with a rule</span></div>
       </div>
     </section>
+    <SourceTrail/>
     <section className="container-block explore page-width">
       <div className="main-heading section-heading"><div><div className="eyebrow"><span className="pixel-dot"/> EXPLORE THE PROJECT</div><h2>Start your research</h2></div></div>
       <div className="services-holder explore-grid">{cards.map((c, i) => <a className="services-col explore-card" key={c.href} href={c.href}>

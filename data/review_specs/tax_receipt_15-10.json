@@ -1,0 +1,46 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "15-10",
+  "provision_key": "v3:878fc2aa9ee20bfa964764ea993b2cc8e88f9b243c08072b431f500df896a2be",
+  "provision_sha256": "ea4270eab7be041adf23070cb428df86c683a49e8ea79a45b2e9ff0b8cdda2d6",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "15-10": {
+      "start": 0,
+      "end": 213,
+      "sha256": "ea4270eab7be041adf23070cb428df86c683a49e8ea79a45b2e9ff0b8cdda2d6"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_receipt_bounty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "bountyOrSubsidy",
+        "businessRelation",
+        "notOrdinary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bountyOrSubsidy"
+          },
+          {
+            "var": "businessRelation"
+          },
+          {
+            "var": "notOrdinary"
+          }
+        ]
+      },
+      "review_note": "Section 15-10 includes a bounty or subsidy received in relation to carrying on a business when it is not assessable as ordinary income under section 6-5.",
+      "passage_ids": [
+        "15-10"
+      ]
+    }
+  ]
+}

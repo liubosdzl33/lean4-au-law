@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:42:11.693930+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "15-30",
+  "provision_key": "v3:48d3c92049451f24519e1247dbb738983ab49036879ba8539ddf84fd89a5d863",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-30 Insurance or indemnity for loss of assessable income",
+  "extractor_version": 5,
+  "provision_sha256": "7e97d3d0809377cf2a812ccd5380517a19021293f3898a9434a1d0d1bea88a48",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 359,
+    "sha256": "7e97d3d0809377cf2a812ccd5380517a19021293f3898a9434a1d0d1bea88a48"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 15-30 includes insurance or indemnity received for a lost amount that would have been assessable, if the receipt is not assessable as ordinary income. Name the rule tax_receipt_indemnity.",
+  "usage": {
+    "elapsed_ms": 2622.08,
+    "prompt_sha256": "6fb479afdbe92c166fc0a73a30b5edd9c8184aaf2562e7373c7c3a41a818ced2",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 480,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 212,
+    "load_duration_ns": 131024720,
+    "input_vocabulary": [
+      "insurance_or_indemnity",
+      "lost_amount_assessable",
+      "not_ordinary"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2622.08,
+        "prompt_sha256": "6fb479afdbe92c166fc0a73a30b5edd9c8184aaf2562e7373c7c3a41a818ced2",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 480,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 212,
+        "load_duration_ns": 131024720,
+        "input_vocabulary": [
+          "insurance_or_indemnity",
+          "lost_amount_assessable",
+          "not_ordinary"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "tax_receipt_indemnity",
+    "meaning": "true means the receipt of insurance or indemnity for a lost amount that would have been assessable income, but is not assessable as ordinary income",
+    "inputs": [
+      "insurance_or_indemnity",
+      "lost_amount_assessable",
+      "not_ordinary"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "insurance_or_indemnity",
+          "value": true
+        },
+        {
+          "input": "lost_amount_assessable",
+          "value": true
+        },
+        {
+          "input": "not_ordinary",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the specific conditions of section 6-5 regarding ordinary income",
+      "does not model the full context of the lost amount and its assessability",
+      "does not model the interaction with other sections of the Act"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "insurance_or_indemnity"
+      },
+      {
+        "var": "lost_amount_assessable"
+      },
+      {
+        "var": "not_ordinary"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 272,
+    "sha256": "189fdc36a71bfcf579b1ba6b03ffed6922fea23c0ebab29040718bc6a37d0574"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

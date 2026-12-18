@@ -1,0 +1,310 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/tax_receipts/tax-receipt-bounty.json",
+      "reviewed_rule": "tax_receipt_bounty",
+      "variables": [
+        "bounty_or_subsidy",
+        "business_relation",
+        "not_ordinary"
+      ],
+      "candidate_bindings": {
+        "bounty_or_subsidy": {
+          "var": "bounty_or_subsidy"
+        },
+        "business_relation": {
+          "var": "business_relation"
+        },
+        "not_ordinary": {
+          "var": "not_ordinary"
+        }
+      },
+      "reviewed_bindings": {
+        "bountyOrSubsidy": {
+          "var": "bounty_or_subsidy"
+        },
+        "businessRelation": {
+          "var": "business_relation"
+        },
+        "notOrdinary": {
+          "var": "not_ordinary"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/tax_receipts/tax-receipt-royalty-base.json",
+      "reviewed_rule": "tax_receipt_royalty_base",
+      "variables": [
+        "not_ordinary",
+        "ordinary_meaning_royalty",
+        "received"
+      ],
+      "candidate_bindings": {
+        "received": {
+          "var": "received"
+        },
+        "ordinary_meaning_royalty": {
+          "var": "ordinary_meaning_royalty"
+        },
+        "not_ordinary": {
+          "var": "not_ordinary"
+        }
+      },
+      "reviewed_bindings": {
+        "received": {
+          "var": "received"
+        },
+        "ordinaryMeaningRoyalty": {
+          "var": "ordinary_meaning_royalty"
+        },
+        "notOrdinary": {
+          "var": "not_ordinary"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/tax_receipts/tax-receipt-royalty-excluded.json",
+      "reviewed_rule": "tax_receipt_royalty_excluded",
+      "variables": [
+        "payment1522",
+        "payment1523"
+      ],
+      "candidate_bindings": {
+        "payment1522": {
+          "var": "payment1522"
+        },
+        "payment1523": {
+          "var": "payment1523"
+        }
+      },
+      "reviewed_bindings": {
+        "payment1522": {
+          "var": "payment1522"
+        },
+        "payment1523": {
+          "var": "payment1523"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/tax_receipts/tax-receipt-royalty-inclusion.json",
+      "reviewed_rule": "tax_receipt_royalty_inclusion",
+      "variables": [
+        "not_ordinary",
+        "ordinary_meaning_royalty",
+        "payment1522",
+        "payment1523",
+        "received"
+      ],
+      "candidate_bindings": {
+        "received": {
+          "var": "received"
+        },
+        "ordinary_meaning_royalty": {
+          "var": "ordinary_meaning_royalty"
+        },
+        "not_ordinary": {
+          "var": "not_ordinary"
+        },
+        "payment1522": {
+          "var": "payment1522"
+        },
+        "payment1523": {
+          "var": "payment1523"
+        }
+      },
+      "reviewed_bindings": {
+        "received": {
+          "var": "received"
+        },
+        "ordinaryMeaningRoyalty": {
+          "var": "ordinary_meaning_royalty"
+        },
+        "notOrdinary": {
+          "var": "not_ordinary"
+        },
+        "payment1522": {
+          "var": "payment1522"
+        },
+        "payment1523": {
+          "var": "payment1523"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/tax_receipts/tax-receipt-lease-repairs.json",
+      "reviewed_rule": "tax_receipt_lease_repairs",
+      "variables": [
+        "not_ordinary",
+        "paid_for_repair_default",
+        "premises_used_for_assessable_income",
+        "received_as_lessor"
+      ],
+      "candidate_bindings": {
+        "received_as_lessor": {
+          "var": "received_as_lessor"
+        },
+        "paid_for_repair_default": {
+          "var": "paid_for_repair_default"
+        },
+        "premises_used_for_assessable_income": {
+          "var": "premises_used_for_assessable_income"
+        },
+        "not_ordinary": {
+          "var": "not_ordinary"
+        }
+      },
+      "reviewed_bindings": {
+        "receivedAsLessor": {
+          "var": "received_as_lessor"
+        },
+        "paidForRepairDefault": {
+          "var": "paid_for_repair_default"
+        },
+        "premisesUsedForAssessableIncome": {
+          "var": "premises_used_for_assessable_income"
+        },
+        "notOrdinary": {
+          "var": "not_ordinary"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/tax_receipts/tax-receipt-indemnity.json",
+      "reviewed_rule": "tax_receipt_indemnity",
+      "variables": [
+        "insurance_or_indemnity",
+        "lost_amount_assessable",
+        "not_ordinary"
+      ],
+      "candidate_bindings": {
+        "insurance_or_indemnity": {
+          "var": "insurance_or_indemnity"
+        },
+        "lost_amount_assessable": {
+          "var": "lost_amount_assessable"
+        },
+        "not_ordinary": {
+          "var": "not_ordinary"
+        }
+      },
+      "reviewed_bindings": {
+        "insuranceOrIndemnity": {
+          "var": "insurance_or_indemnity"
+        },
+        "lostAmountAssessable": {
+          "var": "lost_amount_assessable"
+        },
+        "notOrdinary": {
+          "var": "not_ordinary"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/tax_receipts/tax-receipt-interest-kind.json",
+      "reviewed_rule": "tax_receipt_interest_kind",
+      "variables": [
+        "interest_payable_under1983_act"
+      ],
+      "candidate_bindings": {
+        "interest_payable_under1983_act": {
+          "var": "interest_payable_under1983_act"
+        }
+      },
+      "reviewed_bindings": {
+        "interestPayableUnder1983Act": {
+          "var": "interest_payable_under1983_act"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/tax_receipts/tax-receipt-interest-time.json",
+      "reviewed_rule": "tax_receipt_interest_time",
+      "variables": [
+        "applied_to_commonwealth_liability",
+        "paid_to_you"
+      ],
+      "candidate_bindings": {
+        "paid_to_you": {
+          "var": "paid_to_you"
+        },
+        "applied_to_commonwealth_liability": {
+          "var": "applied_to_commonwealth_liability"
+        }
+      },
+      "reviewed_bindings": {
+        "paidToYou": {
+          "var": "paid_to_you"
+        },
+        "appliedToCommonwealthLiability": {
+          "var": "applied_to_commonwealth_liability"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/tax_receipts/tax-receipt-interest-inclusion.json",
+      "reviewed_rule": "tax_receipt_interest_inclusion",
+      "variables": [
+        "applied_to_commonwealth_liability",
+        "interest_payable_under1983_act",
+        "paid_to_you"
+      ],
+      "candidate_bindings": {
+        "interest_payable_under1983_act": {
+          "var": "interest_payable_under1983_act"
+        },
+        "paid_to_you": {
+          "var": "paid_to_you"
+        },
+        "applied_to_commonwealth_liability": {
+          "var": "applied_to_commonwealth_liability"
+        }
+      },
+      "reviewed_bindings": {
+        "interestPayableUnder1983Act": {
+          "var": "interest_payable_under1983_act"
+        },
+        "paidToYou": {
+          "var": "paid_to_you"
+        },
+        "appliedToCommonwealthLiability": {
+          "var": "applied_to_commonwealth_liability"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/tax_receipts/tax-receipt-policy-bonus.json",
+      "reviewed_rule": "tax_receipt_policy_bonus",
+      "variables": [
+        "received_as_life_policy_bonus",
+        "reversionary_bonus"
+      ],
+      "candidate_bindings": {
+        "received_as_life_policy_bonus": {
+          "var": "received_as_life_policy_bonus"
+        },
+        "reversionary_bonus": {
+          "var": "reversionary_bonus"
+        }
+      },
+      "reviewed_bindings": {
+        "receivedAsLifePolicyBonus": {
+          "var": "received_as_life_policy_bonus"
+        },
+        "reversionaryBonus": {
+          "var": "reversionary_bonus"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    }
+  ]
+}

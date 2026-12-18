@@ -7204,6 +7204,210 @@ theorem tax_loss_calc_shipping_depends_on_shippingExempt :
 theorem tax_loss_calc_shipping_rejecting_assignment :
     tax_loss_calc_shipping false = false := rfl
 
+/- Reviewed on 2026-12-18. Section 15-10 includes a bounty or subsidy received in relation to carrying on a business when it is not assessable as ordinary income under section 6-5.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-10 Bounties and subsidies.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: ea4270eab7be041adf23070cb428df86c683a49e8ea79a45b2e9ff0b8cdda2d6. -/
+def tax_receipt_bounty (bountyOrSubsidy businessRelation notOrdinary : Bool) : Bool :=
+  (bountyOrSubsidy && businessRelation && notOrdinary)
+theorem tax_receipt_bounty_satisfying_assignment :
+    tax_receipt_bounty true true true = true := rfl
+theorem tax_receipt_bounty_depends_on_bountyOrSubsidy :
+    (tax_receipt_bounty false true true = false) ∧
+      tax_receipt_bounty true true true = true := by constructor <;> rfl
+theorem tax_receipt_bounty_depends_on_businessRelation :
+    (tax_receipt_bounty true false true = false) ∧
+      tax_receipt_bounty true true true = true := by constructor <;> rfl
+theorem tax_receipt_bounty_depends_on_notOrdinary :
+    (tax_receipt_bounty true true false = false) ∧
+      tax_receipt_bounty true true true = true := by constructor <;> rfl
+theorem tax_receipt_bounty_rejecting_assignment :
+    tax_receipt_bounty false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 15-20(1) uses the ordinary meaning of royalty, disregarding the definition in section 995-1, and excludes amounts assessable as ordinary income. Subsection (2) also applies.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-20 Royalties / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 90ed04640db7dd9a6758ecbd297b33af51a0dab9fff392e5366ea16fdb3908f1. -/
+def tax_receipt_royalty_base (received ordinaryMeaningRoyalty notOrdinary : Bool) : Bool :=
+  (received && ordinaryMeaningRoyalty && notOrdinary)
+theorem tax_receipt_royalty_base_satisfying_assignment :
+    tax_receipt_royalty_base true true true = true := rfl
+theorem tax_receipt_royalty_base_depends_on_received :
+    (tax_receipt_royalty_base false true true = false) ∧
+      tax_receipt_royalty_base true true true = true := by constructor <;> rfl
+theorem tax_receipt_royalty_base_depends_on_ordinaryMeaningRoyalty :
+    (tax_receipt_royalty_base true false true = false) ∧
+      tax_receipt_royalty_base true true true = true := by constructor <;> rfl
+theorem tax_receipt_royalty_base_depends_on_notOrdinary :
+    (tax_receipt_royalty_base true true false = false) ∧
+      tax_receipt_royalty_base true true true = true := by constructor <;> rfl
+theorem tax_receipt_royalty_base_rejecting_assignment :
+    tax_receipt_royalty_base false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 15-20(2) excludes amounts of payments to which section 15-22 or 15-23 applies.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-20 Royalties / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 90ed04640db7dd9a6758ecbd297b33af51a0dab9fff392e5366ea16fdb3908f1. -/
+def tax_receipt_royalty_excluded (payment1522 payment1523 : Bool) : Bool :=
+  (payment1522 || payment1523)
+theorem tax_receipt_royalty_excluded_satisfying_assignment :
+    tax_receipt_royalty_excluded false true = true := rfl
+theorem tax_receipt_royalty_excluded_depends_on_payment1522 :
+    (tax_receipt_royalty_excluded false false = false) ∧
+      tax_receipt_royalty_excluded true false = true := by constructor <;> rfl
+theorem tax_receipt_royalty_excluded_depends_on_payment1523 :
+    (tax_receipt_royalty_excluded false false = false) ∧
+      tax_receipt_royalty_excluded false true = true := by constructor <;> rfl
+theorem tax_receipt_royalty_excluded_rejecting_assignment :
+    tax_receipt_royalty_excluded false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 15-20 includes ordinary-meaning royalties not assessable as ordinary income, except payments covered by section 15-22 or 15-23.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-20 Royalties.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 90ed04640db7dd9a6758ecbd297b33af51a0dab9fff392e5366ea16fdb3908f1. -/
+def tax_receipt_royalty_inclusion (received ordinaryMeaningRoyalty notOrdinary payment1522 payment1523 : Bool) : Bool :=
+  ((received && ordinaryMeaningRoyalty && notOrdinary) && (!(payment1522 || payment1523)))
+theorem tax_receipt_royalty_inclusion_satisfying_assignment :
+    tax_receipt_royalty_inclusion true true true false false = true := rfl
+theorem tax_receipt_royalty_inclusion_depends_on_received :
+    (tax_receipt_royalty_inclusion false true true false false = false) ∧
+      tax_receipt_royalty_inclusion true true true false false = true := by constructor <;> rfl
+theorem tax_receipt_royalty_inclusion_depends_on_ordinaryMeaningRoyalty :
+    (tax_receipt_royalty_inclusion true false true false false = false) ∧
+      tax_receipt_royalty_inclusion true true true false false = true := by constructor <;> rfl
+theorem tax_receipt_royalty_inclusion_depends_on_notOrdinary :
+    (tax_receipt_royalty_inclusion true true false false false = false) ∧
+      tax_receipt_royalty_inclusion true true true false false = true := by constructor <;> rfl
+theorem tax_receipt_royalty_inclusion_depends_on_payment1522 :
+    (tax_receipt_royalty_inclusion true true true false false = true) ∧
+      tax_receipt_royalty_inclusion true true true true false = false := by constructor <;> rfl
+theorem tax_receipt_royalty_inclusion_depends_on_payment1523 :
+    (tax_receipt_royalty_inclusion true true true false false = true) ∧
+      tax_receipt_royalty_inclusion true true true false true = false := by constructor <;> rfl
+theorem tax_receipt_royalty_inclusion_rejecting_assignment :
+    tax_receipt_royalty_inclusion false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 15-25 includes a receipt as lessor or former lessor for the other entity’s failure to meet a lease repair obligation, where the premises were used for producing assessable income and the amount is not ordinary income.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-25 Amount received for lease obligation to repair.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 32b0fdccd6ab928956fa86b0255aad3fbe4eb90ea952a0d9f953892bdd9dcd22. -/
+def tax_receipt_lease_repairs (receivedAsLessor paidForRepairDefault premisesUsedForAssessableIncome notOrdinary : Bool) : Bool :=
+  (receivedAsLessor && paidForRepairDefault && premisesUsedForAssessableIncome && notOrdinary)
+theorem tax_receipt_lease_repairs_satisfying_assignment :
+    tax_receipt_lease_repairs true true true true = true := rfl
+theorem tax_receipt_lease_repairs_depends_on_receivedAsLessor :
+    (tax_receipt_lease_repairs false true true true = false) ∧
+      tax_receipt_lease_repairs true true true true = true := by constructor <;> rfl
+theorem tax_receipt_lease_repairs_depends_on_paidForRepairDefault :
+    (tax_receipt_lease_repairs true false true true = false) ∧
+      tax_receipt_lease_repairs true true true true = true := by constructor <;> rfl
+theorem tax_receipt_lease_repairs_depends_on_premisesUsedForAssessableIncome :
+    (tax_receipt_lease_repairs true true false true = false) ∧
+      tax_receipt_lease_repairs true true true true = true := by constructor <;> rfl
+theorem tax_receipt_lease_repairs_depends_on_notOrdinary :
+    (tax_receipt_lease_repairs true true true false = false) ∧
+      tax_receipt_lease_repairs true true true true = true := by constructor <;> rfl
+theorem tax_receipt_lease_repairs_rejecting_assignment :
+    tax_receipt_lease_repairs false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 15-30 includes insurance or indemnity received for a lost amount that would have been assessable, if the receipt is not assessable as ordinary income.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-30 Insurance or indemnity for loss of assessable income.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 7e97d3d0809377cf2a812ccd5380517a19021293f3898a9434a1d0d1bea88a48. -/
+def tax_receipt_indemnity (insuranceOrIndemnity lostAmountAssessable notOrdinary : Bool) : Bool :=
+  (insuranceOrIndemnity && lostAmountAssessable && notOrdinary)
+theorem tax_receipt_indemnity_satisfying_assignment :
+    tax_receipt_indemnity true true true = true := rfl
+theorem tax_receipt_indemnity_depends_on_insuranceOrIndemnity :
+    (tax_receipt_indemnity false true true = false) ∧
+      tax_receipt_indemnity true true true = true := by constructor <;> rfl
+theorem tax_receipt_indemnity_depends_on_lostAmountAssessable :
+    (tax_receipt_indemnity true false true = false) ∧
+      tax_receipt_indemnity true true true = true := by constructor <;> rfl
+theorem tax_receipt_indemnity_depends_on_notOrdinary :
+    (tax_receipt_indemnity true true false = false) ∧
+      tax_receipt_indemnity true true true = true := by constructor <;> rfl
+theorem tax_receipt_indemnity_rejecting_assignment :
+    tax_receipt_indemnity false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 15-35 includes interest payable under the Taxation (Interest on Overpayments and Early Payments) Act 1983. Timing is separately specified.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-35 Interest on overpayments and early payments of tax.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 993ed178a8ec708ed447a3724ebc3bf5b7d47248eda9cdcfb002d938cf668f09. -/
+def tax_receipt_interest_kind (interestPayableUnder1983Act : Bool) : Bool :=
+  interestPayableUnder1983Act
+theorem tax_receipt_interest_kind_satisfying_assignment :
+    tax_receipt_interest_kind true = true := rfl
+theorem tax_receipt_interest_kind_depends_on_interestPayableUnder1983Act :
+    (tax_receipt_interest_kind false = false) ∧
+      tax_receipt_interest_kind true = true := by constructor <;> rfl
+theorem tax_receipt_interest_kind_rejecting_assignment :
+    tax_receipt_interest_kind false = false := rfl
+
+/- Reviewed on 2026-12-18. The interest becomes assessable when paid to the recipient or applied to discharge the recipient’s liability to the Commonwealth.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-35 Interest on overpayments and early payments of tax.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 993ed178a8ec708ed447a3724ebc3bf5b7d47248eda9cdcfb002d938cf668f09. -/
+def tax_receipt_interest_time (paidToYou appliedToCommonwealthLiability : Bool) : Bool :=
+  (paidToYou || appliedToCommonwealthLiability)
+theorem tax_receipt_interest_time_satisfying_assignment :
+    tax_receipt_interest_time false true = true := rfl
+theorem tax_receipt_interest_time_depends_on_paidToYou :
+    (tax_receipt_interest_time false false = false) ∧
+      tax_receipt_interest_time true false = true := by constructor <;> rfl
+theorem tax_receipt_interest_time_depends_on_appliedToCommonwealthLiability :
+    (tax_receipt_interest_time false false = false) ∧
+      tax_receipt_interest_time false true = true := by constructor <;> rfl
+theorem tax_receipt_interest_time_rejecting_assignment :
+    tax_receipt_interest_time false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 15-35 requires the specified interest and payment or application to discharge a Commonwealth liability for the timing screen.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-35 Interest on overpayments and early payments of tax.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 993ed178a8ec708ed447a3724ebc3bf5b7d47248eda9cdcfb002d938cf668f09. -/
+def tax_receipt_interest_inclusion (interestPayableUnder1983Act paidToYou appliedToCommonwealthLiability : Bool) : Bool :=
+  (interestPayableUnder1983Act && (paidToYou || appliedToCommonwealthLiability))
+theorem tax_receipt_interest_inclusion_satisfying_assignment :
+    tax_receipt_interest_inclusion true false true = true := rfl
+theorem tax_receipt_interest_inclusion_depends_on_interestPayableUnder1983Act :
+    (tax_receipt_interest_inclusion false false true = false) ∧
+      tax_receipt_interest_inclusion true false true = true := by constructor <;> rfl
+theorem tax_receipt_interest_inclusion_depends_on_paidToYou :
+    (tax_receipt_interest_inclusion true false false = false) ∧
+      tax_receipt_interest_inclusion true true false = true := by constructor <;> rfl
+theorem tax_receipt_interest_inclusion_depends_on_appliedToCommonwealthLiability :
+    (tax_receipt_interest_inclusion true false false = false) ∧
+      tax_receipt_interest_inclusion true false true = true := by constructor <;> rfl
+theorem tax_receipt_interest_inclusion_rejecting_assignment :
+    tax_receipt_interest_inclusion false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 15-75 includes a bonus received on a life insurance policy other than a reversionary bonus.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-75 Bonuses.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 1152307aa3bf1f3a6327c3a69374cf3232fdb79f72f838aeedf91a5d43f102a2. -/
+def tax_receipt_policy_bonus (receivedAsLifePolicyBonus reversionaryBonus : Bool) : Bool :=
+  (receivedAsLifePolicyBonus && (!reversionaryBonus))
+theorem tax_receipt_policy_bonus_satisfying_assignment :
+    tax_receipt_policy_bonus true false = true := rfl
+theorem tax_receipt_policy_bonus_depends_on_receivedAsLifePolicyBonus :
+    (tax_receipt_policy_bonus false false = false) ∧
+      tax_receipt_policy_bonus true false = true := by constructor <;> rfl
+theorem tax_receipt_policy_bonus_depends_on_reversionaryBonus :
+    (tax_receipt_policy_bonus true false = true) ∧
+      tax_receipt_policy_bonus true true = false := by constructor <;> rfl
+theorem tax_receipt_policy_bonus_rejecting_assignment :
+    tax_receipt_policy_bonus false false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -11395,5 +11599,125 @@ theorem tax_loss_calc_shipping_input_assignments_are_distinct : (booleanAssignme
 theorem tax_loss_calc_shipping_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem tax_loss_calc_shipping_truth_table_true_count : booleanTrueCount tax_loss_calc_shipping_truth_table = 1 := by decide
 theorem tax_loss_calc_shipping_truth_table_false_count : booleanFalseCount tax_loss_calc_shipping_truth_table = 1 := by decide
+
+def tax_receipt_bounty_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [bountyOrSubsidy, businessRelation, notOrdinary] =>
+        tax_receipt_bounty bountyOrSubsidy businessRelation notOrdinary
+    | _ => false)
+theorem tax_receipt_bounty_truth_table_row_count : tax_receipt_bounty_truth_table.length = 8 := by simp [tax_receipt_bounty_truth_table, booleanAssignments_length]
+theorem tax_receipt_bounty_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_receipt_bounty_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_receipt_bounty_truth_table_true_count : booleanTrueCount tax_receipt_bounty_truth_table = 1 := by decide
+theorem tax_receipt_bounty_truth_table_false_count : booleanFalseCount tax_receipt_bounty_truth_table = 7 := by decide
+
+def tax_receipt_royalty_base_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [received, ordinaryMeaningRoyalty, notOrdinary] =>
+        tax_receipt_royalty_base received ordinaryMeaningRoyalty notOrdinary
+    | _ => false)
+theorem tax_receipt_royalty_base_truth_table_row_count : tax_receipt_royalty_base_truth_table.length = 8 := by simp [tax_receipt_royalty_base_truth_table, booleanAssignments_length]
+theorem tax_receipt_royalty_base_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_receipt_royalty_base_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_receipt_royalty_base_truth_table_true_count : booleanTrueCount tax_receipt_royalty_base_truth_table = 1 := by decide
+theorem tax_receipt_royalty_base_truth_table_false_count : booleanFalseCount tax_receipt_royalty_base_truth_table = 7 := by decide
+
+def tax_receipt_royalty_excluded_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [payment1522, payment1523] =>
+        tax_receipt_royalty_excluded payment1522 payment1523
+    | _ => false)
+theorem tax_receipt_royalty_excluded_truth_table_row_count : tax_receipt_royalty_excluded_truth_table.length = 4 := by simp [tax_receipt_royalty_excluded_truth_table, booleanAssignments_length]
+theorem tax_receipt_royalty_excluded_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_receipt_royalty_excluded_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_receipt_royalty_excluded_truth_table_true_count : booleanTrueCount tax_receipt_royalty_excluded_truth_table = 3 := by decide
+theorem tax_receipt_royalty_excluded_truth_table_false_count : booleanFalseCount tax_receipt_royalty_excluded_truth_table = 1 := by decide
+
+def tax_receipt_royalty_inclusion_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [received, ordinaryMeaningRoyalty, notOrdinary, payment1522, payment1523] =>
+        tax_receipt_royalty_inclusion received ordinaryMeaningRoyalty notOrdinary payment1522 payment1523
+    | _ => false)
+theorem tax_receipt_royalty_inclusion_truth_table_row_count : tax_receipt_royalty_inclusion_truth_table.length = 32 := by simp [tax_receipt_royalty_inclusion_truth_table, booleanAssignments_length]
+theorem tax_receipt_royalty_inclusion_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem tax_receipt_royalty_inclusion_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem tax_receipt_royalty_inclusion_truth_table_true_count : booleanTrueCount tax_receipt_royalty_inclusion_truth_table = 1 := by decide
+theorem tax_receipt_royalty_inclusion_truth_table_false_count : booleanFalseCount tax_receipt_royalty_inclusion_truth_table = 31 := by decide
+
+def tax_receipt_lease_repairs_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [receivedAsLessor, paidForRepairDefault, premisesUsedForAssessableIncome, notOrdinary] =>
+        tax_receipt_lease_repairs receivedAsLessor paidForRepairDefault premisesUsedForAssessableIncome notOrdinary
+    | _ => false)
+theorem tax_receipt_lease_repairs_truth_table_row_count : tax_receipt_lease_repairs_truth_table.length = 16 := by simp [tax_receipt_lease_repairs_truth_table, booleanAssignments_length]
+theorem tax_receipt_lease_repairs_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem tax_receipt_lease_repairs_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem tax_receipt_lease_repairs_truth_table_true_count : booleanTrueCount tax_receipt_lease_repairs_truth_table = 1 := by decide
+theorem tax_receipt_lease_repairs_truth_table_false_count : booleanFalseCount tax_receipt_lease_repairs_truth_table = 15 := by decide
+
+def tax_receipt_indemnity_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [insuranceOrIndemnity, lostAmountAssessable, notOrdinary] =>
+        tax_receipt_indemnity insuranceOrIndemnity lostAmountAssessable notOrdinary
+    | _ => false)
+theorem tax_receipt_indemnity_truth_table_row_count : tax_receipt_indemnity_truth_table.length = 8 := by simp [tax_receipt_indemnity_truth_table, booleanAssignments_length]
+theorem tax_receipt_indemnity_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_receipt_indemnity_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_receipt_indemnity_truth_table_true_count : booleanTrueCount tax_receipt_indemnity_truth_table = 1 := by decide
+theorem tax_receipt_indemnity_truth_table_false_count : booleanFalseCount tax_receipt_indemnity_truth_table = 7 := by decide
+
+def tax_receipt_interest_kind_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [interestPayableUnder1983Act] =>
+        tax_receipt_interest_kind interestPayableUnder1983Act
+    | _ => false)
+theorem tax_receipt_interest_kind_truth_table_row_count : tax_receipt_interest_kind_truth_table.length = 2 := by simp [tax_receipt_interest_kind_truth_table, booleanAssignments_length]
+theorem tax_receipt_interest_kind_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem tax_receipt_interest_kind_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem tax_receipt_interest_kind_truth_table_true_count : booleanTrueCount tax_receipt_interest_kind_truth_table = 1 := by decide
+theorem tax_receipt_interest_kind_truth_table_false_count : booleanFalseCount tax_receipt_interest_kind_truth_table = 1 := by decide
+
+def tax_receipt_interest_time_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [paidToYou, appliedToCommonwealthLiability] =>
+        tax_receipt_interest_time paidToYou appliedToCommonwealthLiability
+    | _ => false)
+theorem tax_receipt_interest_time_truth_table_row_count : tax_receipt_interest_time_truth_table.length = 4 := by simp [tax_receipt_interest_time_truth_table, booleanAssignments_length]
+theorem tax_receipt_interest_time_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_receipt_interest_time_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_receipt_interest_time_truth_table_true_count : booleanTrueCount tax_receipt_interest_time_truth_table = 3 := by decide
+theorem tax_receipt_interest_time_truth_table_false_count : booleanFalseCount tax_receipt_interest_time_truth_table = 1 := by decide
+
+def tax_receipt_interest_inclusion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [interestPayableUnder1983Act, paidToYou, appliedToCommonwealthLiability] =>
+        tax_receipt_interest_inclusion interestPayableUnder1983Act paidToYou appliedToCommonwealthLiability
+    | _ => false)
+theorem tax_receipt_interest_inclusion_truth_table_row_count : tax_receipt_interest_inclusion_truth_table.length = 8 := by simp [tax_receipt_interest_inclusion_truth_table, booleanAssignments_length]
+theorem tax_receipt_interest_inclusion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_receipt_interest_inclusion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_receipt_interest_inclusion_truth_table_true_count : booleanTrueCount tax_receipt_interest_inclusion_truth_table = 3 := by decide
+theorem tax_receipt_interest_inclusion_truth_table_false_count : booleanFalseCount tax_receipt_interest_inclusion_truth_table = 5 := by decide
+
+def tax_receipt_policy_bonus_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [receivedAsLifePolicyBonus, reversionaryBonus] =>
+        tax_receipt_policy_bonus receivedAsLifePolicyBonus reversionaryBonus
+    | _ => false)
+theorem tax_receipt_policy_bonus_truth_table_row_count : tax_receipt_policy_bonus_truth_table.length = 4 := by simp [tax_receipt_policy_bonus_truth_table, booleanAssignments_length]
+theorem tax_receipt_policy_bonus_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_receipt_policy_bonus_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_receipt_policy_bonus_truth_table_true_count : booleanTrueCount tax_receipt_policy_bonus_truth_table = 1 := by decide
+theorem tax_receipt_policy_bonus_truth_table_false_count : booleanFalseCount tax_receipt_policy_bonus_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

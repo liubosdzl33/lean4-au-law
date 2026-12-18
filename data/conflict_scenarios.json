@@ -50628,6 +50628,177 @@
       },
       "expect": "overlap",
       "interpretation": "The express route can meet the necessary condition without an implied duty route."
+    },
+    {
+      "id": "tax-receipt-royalty-excluded",
+      "variables": [
+        "received",
+        "royalty",
+        "notOrdinary",
+        "s1522",
+        "s1523"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_receipt_royalty_inclusion",
+          "inputs": {
+            "received": {
+              "var": "received"
+            },
+            "ordinaryMeaningRoyalty": {
+              "var": "royalty"
+            },
+            "notOrdinary": {
+              "var": "notOrdinary"
+            },
+            "payment1522": {
+              "var": "s1522"
+            },
+            "payment1523": {
+              "var": "s1523"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_receipt_royalty_excluded",
+          "inputs": {
+            "payment1522": {
+              "var": "s1522"
+            },
+            "payment1523": {
+              "var": "s1523"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A payment excluded under section 15-20(2) is outside the section 15-20 inclusion."
+    },
+    {
+      "id": "tax-receipt-royalty-ordinary",
+      "variables": [
+        "received",
+        "royalty",
+        "notOrdinary",
+        "s1522",
+        "s1523"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_receipt_royalty_inclusion",
+          "inputs": {
+            "received": {
+              "var": "received"
+            },
+            "ordinaryMeaningRoyalty": {
+              "var": "royalty"
+            },
+            "notOrdinary": {
+              "var": "notOrdinary"
+            },
+            "payment1522": {
+              "var": "s1522"
+            },
+            "payment1523": {
+              "var": "s1523"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "notOrdinary"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 15-20 route excludes ordinary income."
+    },
+    {
+      "id": "tax-receipt-interest-before-payment",
+      "variables": [
+        "kind",
+        "paid",
+        "applied"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_receipt_interest_inclusion",
+          "inputs": {
+            "interestPayableUnder1983Act": {
+              "var": "kind"
+            },
+            "paidToYou": {
+              "var": "paid"
+            },
+            "appliedToCommonwealthLiability": {
+              "var": "applied"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "tax_receipt_interest_time",
+            "inputs": {
+              "paidToYou": {
+                "var": "paid"
+              },
+              "appliedToCommonwealthLiability": {
+                "var": "applied"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 15-35 timing requires payment or application."
+    },
+    {
+      "id": "tax-receipt-bounty-indemnity-overlap",
+      "variables": [
+        "bounty",
+        "business",
+        "notOrdinary",
+        "insurance",
+        "lost"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_receipt_bounty",
+          "inputs": {
+            "bountyOrSubsidy": {
+              "var": "bounty"
+            },
+            "businessRelation": {
+              "var": "business"
+            },
+            "notOrdinary": {
+              "var": "notOrdinary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_receipt_indemnity",
+          "inputs": {
+            "insuranceOrIndemnity": {
+              "var": "insurance"
+            },
+            "lostAmountAssessable": {
+              "var": "lost"
+            },
+            "notOrdinary": {
+              "var": "notOrdinary"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Supplied classifications can make two inclusion routes true. Whether a receipt has both characters requires review and the amount must not be counted twice."
     }
   ]
 }

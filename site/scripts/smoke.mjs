@@ -32,6 +32,12 @@ try {
   await page.goto(base);
   await page.getByRole('heading', { name: 'Australian law, in Lean 4.' }).waitFor();
   await page.getByRole('heading', { name: 'Why formalise legislation?' }).waitFor();
+  await page.getByRole('heading', { name: 'Follow one provision' }).waitFor();
+  const trail = page.locator('.trail-stages');
+  assert.equal(await trail.getByRole('listitem').count(), 3);
+  assert.match(await trail.getByRole('link', { name: /Open compilation/ }).getAttribute('href'), /legislation\.gov\.au/);
+  assert.match(await trail.getByRole('link', { name: /Read review specification/ }).getAttribute('href'), /review_specs/);
+  assert.match(await trail.getByRole('link', { name: /Inspect Lean source/ }).getAttribute('href'), /SourceEvidenceAct1995\.lean/);
   await page.getByRole('heading', { name: 'Choose a reading path' }).waitFor();
   assert.equal(await page.locator('.reader-card').count(), 4);
   await page.getByRole('link', { name: 'Project posters', exact: true }).first().waitFor();

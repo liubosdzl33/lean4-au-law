@@ -11,9 +11,16 @@ Australian legislation.
 
 
 The [configured interaction audit](rule_conflict_checks.json) passes all
-1,246 checks. Of these, 208 have expected overlapping routes or effects.
+1,250 checks. Of these, 209 have expected overlapping routes or effects.
 Overlap may indicate a statutory override or distinct effects. It does not
 establish a contradiction. This audit does not cover every Australian law.
+
+## Statutory income receipts
+
+Four checks cover selected royalty exclusions, interest timing and overlapping
+bounty and indemnity routes. An overlap in supplied classifications does not
+establish a contradiction. The [receipt model](../docs/TAX_STATUTORY_RECEIPTS.md)
+uses a single inclusion flag for the same receipt.
 
 ## Criminal Code conduct and omissions
 

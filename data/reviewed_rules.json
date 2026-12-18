@@ -208616,6 +208616,310 @@
       "excerpt_sha256": "9e21aedd4065ebc1b2c01d79816676c1af97e6d42a53c974d65cb69bd8289992",
       "reviewed_on": "2026-12-18",
       "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.3 Omissions"
+    },
+    {
+      "id": "tax_receipt_bounty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 15-10 includes a bounty or subsidy received in relation to carrying on a business when it is not assessable as ordinary income under section 6-5.",
+      "boolean_inputs": [
+        "bountyOrSubsidy",
+        "businessRelation",
+        "notOrdinary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bountyOrSubsidy"
+          },
+          {
+            "var": "businessRelation"
+          },
+          {
+            "var": "notOrdinary"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-10",
+      "provision_key": "v3:878fc2aa9ee20bfa964764ea993b2cc8e88f9b243c08072b431f500df896a2be",
+      "extractor_version": 5,
+      "excerpt_sha256": "ea4270eab7be041adf23070cb428df86c683a49e8ea79a45b2e9ff0b8cdda2d6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-10 Bounties and subsidies"
+    },
+    {
+      "id": "tax_receipt_royalty_base",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 15-20(1) uses the ordinary meaning of royalty, disregarding the definition in section 995-1, and excludes amounts assessable as ordinary income. Subsection (2) also applies.",
+      "boolean_inputs": [
+        "received",
+        "ordinaryMeaningRoyalty",
+        "notOrdinary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "received"
+          },
+          {
+            "var": "ordinaryMeaningRoyalty"
+          },
+          {
+            "var": "notOrdinary"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-20",
+      "provision_key": "v3:b086185f064add8b9e44dac403cf91b7a7e4dbc4eef1c302bd9e3289f9730380",
+      "extractor_version": 5,
+      "excerpt_sha256": "90ed04640db7dd9a6758ecbd297b33af51a0dab9fff392e5366ea16fdb3908f1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-20 Royalties / subsection (1)"
+    },
+    {
+      "id": "tax_receipt_royalty_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 15-20(2) excludes amounts of payments to which section 15-22 or 15-23 applies.",
+      "boolean_inputs": [
+        "payment1522",
+        "payment1523"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "payment1522"
+          },
+          {
+            "var": "payment1523"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-20",
+      "provision_key": "v3:b086185f064add8b9e44dac403cf91b7a7e4dbc4eef1c302bd9e3289f9730380",
+      "extractor_version": 5,
+      "excerpt_sha256": "90ed04640db7dd9a6758ecbd297b33af51a0dab9fff392e5366ea16fdb3908f1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-20 Royalties / subsection (2)"
+    },
+    {
+      "id": "tax_receipt_royalty_inclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 15-20 includes ordinary-meaning royalties not assessable as ordinary income, except payments covered by section 15-22 or 15-23.",
+      "boolean_inputs": [
+        "received",
+        "ordinaryMeaningRoyalty",
+        "notOrdinary",
+        "payment1522",
+        "payment1523"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "received"
+              },
+              {
+                "var": "ordinaryMeaningRoyalty"
+              },
+              {
+                "var": "notOrdinary"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "payment1522"
+                },
+                {
+                  "var": "payment1523"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-20",
+      "provision_key": "v3:b086185f064add8b9e44dac403cf91b7a7e4dbc4eef1c302bd9e3289f9730380",
+      "extractor_version": 5,
+      "excerpt_sha256": "90ed04640db7dd9a6758ecbd297b33af51a0dab9fff392e5366ea16fdb3908f1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-20 Royalties"
+    },
+    {
+      "id": "tax_receipt_lease_repairs",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 15-25 includes a receipt as lessor or former lessor for the other entity’s failure to meet a lease repair obligation, where the premises were used for producing assessable income and the amount is not ordinary income.",
+      "boolean_inputs": [
+        "receivedAsLessor",
+        "paidForRepairDefault",
+        "premisesUsedForAssessableIncome",
+        "notOrdinary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "receivedAsLessor"
+          },
+          {
+            "var": "paidForRepairDefault"
+          },
+          {
+            "var": "premisesUsedForAssessableIncome"
+          },
+          {
+            "var": "notOrdinary"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-25",
+      "provision_key": "v3:7fdbf4a84033e891c4b90d06a32cde5075bbde5d72d55b6794afba0ca8cb5418",
+      "extractor_version": 5,
+      "excerpt_sha256": "32b0fdccd6ab928956fa86b0255aad3fbe4eb90ea952a0d9f953892bdd9dcd22",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-25 Amount received for lease obligation to repair"
+    },
+    {
+      "id": "tax_receipt_indemnity",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 15-30 includes insurance or indemnity received for a lost amount that would have been assessable, if the receipt is not assessable as ordinary income.",
+      "boolean_inputs": [
+        "insuranceOrIndemnity",
+        "lostAmountAssessable",
+        "notOrdinary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "insuranceOrIndemnity"
+          },
+          {
+            "var": "lostAmountAssessable"
+          },
+          {
+            "var": "notOrdinary"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-30",
+      "provision_key": "v3:48d3c92049451f24519e1247dbb738983ab49036879ba8539ddf84fd89a5d863",
+      "extractor_version": 5,
+      "excerpt_sha256": "7e97d3d0809377cf2a812ccd5380517a19021293f3898a9434a1d0d1bea88a48",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-30 Insurance or indemnity for loss of assessable income"
+    },
+    {
+      "id": "tax_receipt_interest_kind",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 15-35 includes interest payable under the Taxation (Interest on Overpayments and Early Payments) Act 1983. Timing is separately specified.",
+      "boolean_inputs": [
+        "interestPayableUnder1983Act"
+      ],
+      "formula": {
+        "var": "interestPayableUnder1983Act"
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-35",
+      "provision_key": "v3:8bad986713f3852ad4ad79473c99e6fd47e4e28da368604d6e559854dbe7b5a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "993ed178a8ec708ed447a3724ebc3bf5b7d47248eda9cdcfb002d938cf668f09",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-35 Interest on overpayments and early payments of tax"
+    },
+    {
+      "id": "tax_receipt_interest_time",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The interest becomes assessable when paid to the recipient or applied to discharge the recipient’s liability to the Commonwealth.",
+      "boolean_inputs": [
+        "paidToYou",
+        "appliedToCommonwealthLiability"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "paidToYou"
+          },
+          {
+            "var": "appliedToCommonwealthLiability"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-35",
+      "provision_key": "v3:8bad986713f3852ad4ad79473c99e6fd47e4e28da368604d6e559854dbe7b5a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "993ed178a8ec708ed447a3724ebc3bf5b7d47248eda9cdcfb002d938cf668f09",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-35 Interest on overpayments and early payments of tax"
+    },
+    {
+      "id": "tax_receipt_interest_inclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 15-35 requires the specified interest and payment or application to discharge a Commonwealth liability for the timing screen.",
+      "boolean_inputs": [
+        "interestPayableUnder1983Act",
+        "paidToYou",
+        "appliedToCommonwealthLiability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interestPayableUnder1983Act"
+          },
+          {
+            "or": [
+              {
+                "var": "paidToYou"
+              },
+              {
+                "var": "appliedToCommonwealthLiability"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-35",
+      "provision_key": "v3:8bad986713f3852ad4ad79473c99e6fd47e4e28da368604d6e559854dbe7b5a5",
+      "extractor_version": 5,
+      "excerpt_sha256": "993ed178a8ec708ed447a3724ebc3bf5b7d47248eda9cdcfb002d938cf668f09",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-35 Interest on overpayments and early payments of tax"
+    },
+    {
+      "id": "tax_receipt_policy_bonus",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 15-75 includes a bonus received on a life insurance policy other than a reversionary bonus.",
+      "boolean_inputs": [
+        "receivedAsLifePolicyBonus",
+        "reversionaryBonus"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "receivedAsLifePolicyBonus"
+          },
+          {
+            "not": {
+              "var": "reversionaryBonus"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-75",
+      "provision_key": "v3:494c8c0fd3d4a18652376bc067aff64f6f8a1361e242583296149175a76fcf15",
+      "extractor_version": 5,
+      "excerpt_sha256": "1152307aa3bf1f3a6327c3a69374cf3232fdb79f72f838aeedf91a5d43f102a2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-75 Bonuses"
     }
   ]
 }

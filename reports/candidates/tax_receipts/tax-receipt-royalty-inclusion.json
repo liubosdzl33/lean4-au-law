@@ -1,0 +1,177 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:41:43.897793+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "15-20",
+  "provision_key": "v3:b086185f064add8b9e44dac403cf91b7a7e4dbc4eef1c302bd9e3289f9730380",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-20 Royalties",
+  "extractor_version": 5,
+  "provision_sha256": "90ed04640db7dd9a6758ecbd297b33af51a0dab9fff392e5366ea16fdb3908f1",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 390,
+    "sha256": "90ed04640db7dd9a6758ecbd297b33af51a0dab9fff392e5366ea16fdb3908f1"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 15-20 includes ordinary-meaning royalties not assessable as ordinary income, except payments covered by section 15-22 or 15-23. Name the rule tax_receipt_royalty_inclusion.",
+  "usage": {
+    "elapsed_ms": 4299.76,
+    "prompt_sha256": "cfb3ea9e74d16cbe43faf4e638d52d2d7149d750a0a0bb57845e43d7986c42eb",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 510,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 327,
+    "load_duration_ns": 136824401,
+    "input_vocabulary": [
+      "received",
+      "ordinary_meaning_royalty",
+      "not_ordinary",
+      "payment1522",
+      "payment1523"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 4299.76,
+        "prompt_sha256": "cfb3ea9e74d16cbe43faf4e638d52d2d7149d750a0a0bb57845e43d7986c42eb",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 510,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 327,
+        "load_duration_ns": 136824401,
+        "input_vocabulary": [
+          "received",
+          "ordinary_meaning_royalty",
+          "not_ordinary",
+          "payment1522",
+          "payment1523"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "tax_receipt_royalty_inclusion",
+    "meaning": "true means the amount received is a royalty within the ordinary meaning and is not assessable as ordinary income",
+    "inputs": [
+      "received",
+      "ordinary_meaning_royalty",
+      "not_ordinary",
+      "payment1522",
+      "payment1523"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "received",
+          "value": true
+        },
+        {
+          "input": "ordinary_meaning_royalty",
+          "value": true
+        },
+        {
+          "input": "not_ordinary",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "received",
+          "value": true
+        },
+        {
+          "input": "ordinary_meaning_royalty",
+          "value": true
+        },
+        {
+          "input": "payment1522",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "received",
+          "value": true
+        },
+        {
+          "input": "ordinary_meaning_royalty",
+          "value": true
+        },
+        {
+          "input": "payment1523",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "Does not model the definition of royalty in subsection 995-1(1)",
+      "Does not model the exact conditions of section 15-22 or 15-23",
+      "Does not model the interaction between section 6-5 and section 15-20"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "received"
+          },
+          {
+            "var": "ordinary_meaning_royalty"
+          },
+          {
+            "var": "not_ordinary"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "received"
+          },
+          {
+            "var": "ordinary_meaning_royalty"
+          },
+          {
+            "var": "payment1522"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "received"
+          },
+          {
+            "var": "ordinary_meaning_royalty"
+          },
+          {
+            "var": "payment1523"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 390,
+    "sha256": "90ed04640db7dd9a6758ecbd297b33af51a0dab9fff392e5366ea16fdb3908f1"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

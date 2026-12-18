@@ -1,0 +1,132 @@
+{
+  "jobs": [
+    {
+      "name": "tax-receipt-bounty",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:878fc2aa9ee20bfa964764ea993b2cc8e88f9b243c08072b431f500df896a2be",
+      "focus": "",
+      "task": "Propose this gate for review. Section 15-10 includes a bounty or subsidy received in relation to carrying on a business when it is not assessable as ordinary income under section 6-5. Name the rule tax_receipt_bounty.",
+      "input_vocabulary": [
+        "bounty_or_subsidy",
+        "business_relation",
+        "not_ordinary"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "tax-receipt-royalty-base",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:b086185f064add8b9e44dac403cf91b7a7e4dbc4eef1c302bd9e3289f9730380",
+      "focus": "1",
+      "task": "Propose this gate for review. Section 15-20(1) uses the ordinary meaning of royalty, disregarding the definition in section 995-1, and excludes amounts assessable as ordinary income. Subsection (2) also applies. Name the rule tax_receipt_royalty_base.",
+      "input_vocabulary": [
+        "received",
+        "ordinary_meaning_royalty",
+        "not_ordinary"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "tax-receipt-royalty-excluded",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:b086185f064add8b9e44dac403cf91b7a7e4dbc4eef1c302bd9e3289f9730380",
+      "focus": "2",
+      "task": "Propose this gate for review. Section 15-20(2) excludes amounts of payments to which section 15-22 or 15-23 applies. Name the rule tax_receipt_royalty_excluded.",
+      "input_vocabulary": [
+        "payment1522",
+        "payment1523"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "tax-receipt-royalty-inclusion",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:b086185f064add8b9e44dac403cf91b7a7e4dbc4eef1c302bd9e3289f9730380",
+      "focus": "",
+      "task": "Propose this gate for review. Section 15-20 includes ordinary-meaning royalties not assessable as ordinary income, except payments covered by section 15-22 or 15-23. Name the rule tax_receipt_royalty_inclusion.",
+      "input_vocabulary": [
+        "received",
+        "ordinary_meaning_royalty",
+        "not_ordinary",
+        "payment1522",
+        "payment1523"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "tax-receipt-lease-repairs",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:7fdbf4a84033e891c4b90d06a32cde5075bbde5d72d55b6794afba0ca8cb5418",
+      "focus": "",
+      "task": "Propose this gate for review. Section 15-25 includes a receipt as lessor or former lessor for the other entity\u2019s failure to meet a lease repair obligation, where the premises were used for producing assessable income and the amount is not ordinary income. Name the rule tax_receipt_lease_repairs.",
+      "input_vocabulary": [
+        "received_as_lessor",
+        "paid_for_repair_default",
+        "premises_used_for_assessable_income",
+        "not_ordinary"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "tax-receipt-indemnity",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:48d3c92049451f24519e1247dbb738983ab49036879ba8539ddf84fd89a5d863",
+      "focus": "",
+      "task": "Propose this gate for review. Section 15-30 includes insurance or indemnity received for a lost amount that would have been assessable, if the receipt is not assessable as ordinary income. Name the rule tax_receipt_indemnity.",
+      "input_vocabulary": [
+        "insurance_or_indemnity",
+        "lost_amount_assessable",
+        "not_ordinary"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "tax-receipt-interest-kind",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:8bad986713f3852ad4ad79473c99e6fd47e4e28da368604d6e559854dbe7b5a5",
+      "focus": "",
+      "task": "Propose this gate for review. Section 15-35 includes interest payable under the Taxation (Interest on Overpayments and Early Payments) Act 1983. Timing is separately specified. Name the rule tax_receipt_interest_kind.",
+      "input_vocabulary": [
+        "interest_payable_under1983_act"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "tax-receipt-interest-time",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:8bad986713f3852ad4ad79473c99e6fd47e4e28da368604d6e559854dbe7b5a5",
+      "focus": "",
+      "task": "Propose this gate for review. The interest becomes assessable when paid to the recipient or applied to discharge the recipient\u2019s liability to the Commonwealth. Name the rule tax_receipt_interest_time.",
+      "input_vocabulary": [
+        "paid_to_you",
+        "applied_to_commonwealth_liability"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "tax-receipt-interest-inclusion",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:8bad986713f3852ad4ad79473c99e6fd47e4e28da368604d6e559854dbe7b5a5",
+      "focus": "",
+      "task": "Propose this gate for review. Section 15-35 requires the specified interest and payment or application to discharge a Commonwealth liability for the timing screen. Name the rule tax_receipt_interest_inclusion.",
+      "input_vocabulary": [
+        "interest_payable_under1983_act",
+        "paid_to_you",
+        "applied_to_commonwealth_liability"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "tax-receipt-policy-bonus",
+      "source_key": "income-tax-assessment-act-1997",
+      "provision_key": "v3:494c8c0fd3d4a18652376bc067aff64f6f8a1361e242583296149175a76fcf15",
+      "focus": "",
+      "task": "Propose this gate for review. Section 15-75 includes a bonus received on a life insurance policy other than a reversionary bonus. Name the rule tax_receipt_policy_bonus.",
+      "input_vocabulary": [
+        "received_as_life_policy_bonus",
+        "reversionary_bonus"
+      ],
+      "constrain_evidence": true
+    }
+  ]
+}

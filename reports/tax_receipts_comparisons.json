@@ -1,0 +1,374 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/tax_receipts/tax-receipt-bounty.json",
+      "candidate_sha256": "87a951d413738b25838f96159bc6aeef5a610946aa0951b999736c610f0c406b",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:878fc2aa9ee20bfa964764ea993b2cc8e88f9b243c08072b431f500df896a2be",
+      "reviewed_rule": "tax_receipt_bounty",
+      "reviewed_formula_sha256": "a1ad50828d911fa05eb4e993a142043ee348c51b7a26fcac2050ed438dc3a4a5",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_receipts/tax-receipt-royalty-base.json",
+      "candidate_sha256": "0657d206846bc7c85abb0f16256f08737952c5756d3fd946560e9010b010635b",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:b086185f064add8b9e44dac403cf91b7a7e4dbc4eef1c302bd9e3289f9730380",
+      "reviewed_rule": "tax_receipt_royalty_base",
+      "reviewed_formula_sha256": "135948c483d1d97f5db4e5faca3e063807a816d9537144b86a7e6527702ee48d",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_receipts/tax-receipt-royalty-excluded.json",
+      "candidate_sha256": "95d1b4c5c17be51ab99682ed8c712938377a3cc3e2861cbd8b1edef414925d82",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:b086185f064add8b9e44dac403cf91b7a7e4dbc4eef1c302bd9e3289f9730380",
+      "reviewed_rule": "tax_receipt_royalty_excluded",
+      "reviewed_formula_sha256": "39f5203f782c8b5b1d90cc3439edf58a1b99e4ee6bf92771d1f2d12cfde31218",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "payment1522": false,
+            "payment1523": true
+          },
+          "candidate_inputs": {
+            "payment1522": false,
+            "payment1523": true
+          },
+          "reviewed_inputs": {
+            "payment1522": false,
+            "payment1523": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "payment1522": true,
+            "payment1523": false
+          },
+          "candidate_inputs": {
+            "payment1522": true,
+            "payment1523": false
+          },
+          "reviewed_inputs": {
+            "payment1522": true,
+            "payment1523": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_receipts/tax-receipt-royalty-inclusion.json",
+      "candidate_sha256": "e4a281858f9fba71813f5921d648788c87e0c839d6f2f5832312e6f87125abee",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:b086185f064add8b9e44dac403cf91b7a7e4dbc4eef1c302bd9e3289f9730380",
+      "reviewed_rule": "tax_receipt_royalty_inclusion",
+      "reviewed_formula_sha256": "01d908020aaa487f7503a71155cd0378870fc4dc6f3032f28cbcb6cbb4b2f618",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 32,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "not_ordinary": false,
+            "ordinary_meaning_royalty": true,
+            "payment1522": false,
+            "payment1523": true,
+            "received": true
+          },
+          "candidate_inputs": {
+            "received": true,
+            "ordinary_meaning_royalty": true,
+            "not_ordinary": false,
+            "payment1522": false,
+            "payment1523": true
+          },
+          "reviewed_inputs": {
+            "received": true,
+            "ordinaryMeaningRoyalty": true,
+            "notOrdinary": false,
+            "payment1522": false,
+            "payment1523": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "not_ordinary": false,
+            "ordinary_meaning_royalty": true,
+            "payment1522": true,
+            "payment1523": false,
+            "received": true
+          },
+          "candidate_inputs": {
+            "received": true,
+            "ordinary_meaning_royalty": true,
+            "not_ordinary": false,
+            "payment1522": true,
+            "payment1523": false
+          },
+          "reviewed_inputs": {
+            "received": true,
+            "ordinaryMeaningRoyalty": true,
+            "notOrdinary": false,
+            "payment1522": true,
+            "payment1523": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "not_ordinary": false,
+            "ordinary_meaning_royalty": true,
+            "payment1522": true,
+            "payment1523": true,
+            "received": true
+          },
+          "candidate_inputs": {
+            "received": true,
+            "ordinary_meaning_royalty": true,
+            "not_ordinary": false,
+            "payment1522": true,
+            "payment1523": true
+          },
+          "reviewed_inputs": {
+            "received": true,
+            "ordinaryMeaningRoyalty": true,
+            "notOrdinary": false,
+            "payment1522": true,
+            "payment1523": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "not_ordinary": true,
+            "ordinary_meaning_royalty": true,
+            "payment1522": false,
+            "payment1523": true,
+            "received": true
+          },
+          "candidate_inputs": {
+            "received": true,
+            "ordinary_meaning_royalty": true,
+            "not_ordinary": true,
+            "payment1522": false,
+            "payment1523": true
+          },
+          "reviewed_inputs": {
+            "received": true,
+            "ordinaryMeaningRoyalty": true,
+            "notOrdinary": true,
+            "payment1522": false,
+            "payment1523": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "not_ordinary": true,
+            "ordinary_meaning_royalty": true,
+            "payment1522": true,
+            "payment1523": false,
+            "received": true
+          },
+          "candidate_inputs": {
+            "received": true,
+            "ordinary_meaning_royalty": true,
+            "not_ordinary": true,
+            "payment1522": true,
+            "payment1523": false
+          },
+          "reviewed_inputs": {
+            "received": true,
+            "ordinaryMeaningRoyalty": true,
+            "notOrdinary": true,
+            "payment1522": true,
+            "payment1523": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "not_ordinary": true,
+            "ordinary_meaning_royalty": true,
+            "payment1522": true,
+            "payment1523": true,
+            "received": true
+          },
+          "candidate_inputs": {
+            "received": true,
+            "ordinary_meaning_royalty": true,
+            "not_ordinary": true,
+            "payment1522": true,
+            "payment1523": true
+          },
+          "reviewed_inputs": {
+            "received": true,
+            "ordinaryMeaningRoyalty": true,
+            "notOrdinary": true,
+            "payment1522": true,
+            "payment1523": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_receipts/tax-receipt-lease-repairs.json",
+      "candidate_sha256": "1f53d23740e85e445f95372148a4291acb650b759f43ea830994be96ea1441e5",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:7fdbf4a84033e891c4b90d06a32cde5075bbde5d72d55b6794afba0ca8cb5418",
+      "reviewed_rule": "tax_receipt_lease_repairs",
+      "reviewed_formula_sha256": "09365ebb46f494def02551d734122c84deb299fabd2cf68f0b23b19e8399813d",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_receipts/tax-receipt-indemnity.json",
+      "candidate_sha256": "1388daf1f77537d2f1155c45fabb797d298bfa15c8da59a1c13801e290d53be5",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:48d3c92049451f24519e1247dbb738983ab49036879ba8539ddf84fd89a5d863",
+      "reviewed_rule": "tax_receipt_indemnity",
+      "reviewed_formula_sha256": "675da57e0ce40f759e14f604b0a8c74e60be659d1c4c9bd9522b49d01a9a13b3",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_receipts/tax-receipt-interest-kind.json",
+      "candidate_sha256": "a208ae60533d442089e004f623653188ef27f8d0488166bb39cf425a9dfb93a2",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:8bad986713f3852ad4ad79473c99e6fd47e4e28da368604d6e559854dbe7b5a5",
+      "reviewed_rule": "tax_receipt_interest_kind",
+      "reviewed_formula_sha256": "8915098b8c497d1f7f8ef562b4c9458da2c8a421eff8947f5e2250795c8341e9",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_receipts/tax-receipt-interest-time.json",
+      "candidate_sha256": "5a2ffc816ae1ca01f8ecdd15f2ad100cbe74a90255138aeeb5d6088975df3c7c",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:8bad986713f3852ad4ad79473c99e6fd47e4e28da368604d6e559854dbe7b5a5",
+      "reviewed_rule": "tax_receipt_interest_time",
+      "reviewed_formula_sha256": "8f0b84d467545b7c05b0a2b2fc6650f1a88b4caabb94065b09280135191fd744",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "applied_to_commonwealth_liability": false,
+            "paid_to_you": true
+          },
+          "candidate_inputs": {
+            "paid_to_you": true,
+            "applied_to_commonwealth_liability": false
+          },
+          "reviewed_inputs": {
+            "paidToYou": true,
+            "appliedToCommonwealthLiability": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "applied_to_commonwealth_liability": true,
+            "paid_to_you": false
+          },
+          "candidate_inputs": {
+            "paid_to_you": false,
+            "applied_to_commonwealth_liability": true
+          },
+          "reviewed_inputs": {
+            "paidToYou": false,
+            "appliedToCommonwealthLiability": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_receipts/tax-receipt-interest-inclusion.json",
+      "candidate_sha256": "a97b78fb80148606395d017896741a7be6b984c6e3c0260d47faf0e82d1edf44",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:8bad986713f3852ad4ad79473c99e6fd47e4e28da368604d6e559854dbe7b5a5",
+      "reviewed_rule": "tax_receipt_interest_inclusion",
+      "reviewed_formula_sha256": "87315fa043428e9f04dde6495e95d323b9fd4f08574baa8ec65fa9e728cd5438",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_receipts/tax-receipt-policy-bonus.json",
+      "candidate_sha256": "4986096bb9ca9cb916ee4f98990766b57ee9c4cbc8c80959b49723e987fdc735",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:494c8c0fd3d4a18652376bc067aff64f6f8a1361e242583296149175a76fcf15",
+      "reviewed_rule": "tax_receipt_policy_bonus",
+      "reviewed_formula_sha256": "0277a3c94762742adc0e8047260118f98545a1f4106cb0b10bc2a3744c25978c",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "13f43e667e72d7e702a262873cc789516087411fe1b4e2005549e40a2e0b5880"
+}

@@ -1,0 +1,88 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "15-35",
+  "provision_key": "v3:8bad986713f3852ad4ad79473c99e6fd47e4e28da368604d6e559854dbe7b5a5",
+  "provision_sha256": "993ed178a8ec708ed447a3724ebc3bf5b7d47248eda9cdcfb002d938cf668f09",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "15-35": {
+      "start": 0,
+      "end": 311,
+      "sha256": "993ed178a8ec708ed447a3724ebc3bf5b7d47248eda9cdcfb002d938cf668f09"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_receipt_interest_kind",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "interestPayableUnder1983Act"
+      ],
+      "formula": {
+        "var": "interestPayableUnder1983Act"
+      },
+      "review_note": "Section 15-35 includes interest payable under the Taxation (Interest on Overpayments and Early Payments) Act 1983. Timing is separately specified.",
+      "passage_ids": [
+        "15-35"
+      ]
+    },
+    {
+      "id": "tax_receipt_interest_time",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "paidToYou",
+        "appliedToCommonwealthLiability"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "paidToYou"
+          },
+          {
+            "var": "appliedToCommonwealthLiability"
+          }
+        ]
+      },
+      "review_note": "The interest becomes assessable when paid to the recipient or applied to discharge the recipient’s liability to the Commonwealth.",
+      "passage_ids": [
+        "15-35"
+      ]
+    },
+    {
+      "id": "tax_receipt_interest_inclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "interestPayableUnder1983Act",
+        "paidToYou",
+        "appliedToCommonwealthLiability"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interestPayableUnder1983Act"
+          },
+          {
+            "or": [
+              {
+                "var": "paidToYou"
+              },
+              {
+                "var": "appliedToCommonwealthLiability"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Section 15-35 requires the specified interest and payment or application to discharge a Commonwealth liability for the timing screen.",
+      "passage_ids": [
+        "15-35"
+      ]
+    }
+  ]
+}

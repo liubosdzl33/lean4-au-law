@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:42:21.829765+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "15-35",
+  "provision_key": "v3:8bad986713f3852ad4ad79473c99e6fd47e4e28da368604d6e559854dbe7b5a5",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-35 Interest on overpayments and early payments of tax",
+  "extractor_version": 5,
+  "provision_sha256": "993ed178a8ec708ed447a3724ebc3bf5b7d47248eda9cdcfb002d938cf668f09",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 311,
+    "sha256": "993ed178a8ec708ed447a3724ebc3bf5b7d47248eda9cdcfb002d938cf668f09"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 15-35 includes interest payable under the Taxation (Interest on Overpayments and Early Payments) Act 1983. Timing is separately specified. Name the rule tax_receipt_interest_kind.",
+  "usage": {
+    "elapsed_ms": 1222.87,
+    "prompt_sha256": "ad3fe42190460eb604c56d5de44d91afc967cf2fb2da8f0cc3b1889b8066ab95",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 585,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 112,
+    "load_duration_ns": 130990619,
+    "input_vocabulary": [
+      "interest_payable_under1983_act"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1640.97,
+        "prompt_sha256": "4693c89141bc52dfb4ba9efc28646c8005c22f46fb37bf1e68f55073c2eceea2",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 444,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 143,
+        "load_duration_ns": 129278313,
+        "input_vocabulary": [
+          "interest_payable_under1983_act"
+        ]
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1222.87,
+        "prompt_sha256": "ad3fe42190460eb604c56d5de44d91afc967cf2fb2da8f0cc3b1889b8066ab95",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 585,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 112,
+        "load_duration_ns": 130990619,
+        "input_vocabulary": [
+          "interest_payable_under1983_act"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "tax_receipt_interest_kind",
+    "meaning": "true means interest payable under the 1983 act is included in assessable income",
+    "inputs": [
+      "interest_payable_under1983_act"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "interest_payable_under1983_act",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "timing of payment not modeled",
+      "application to discharge liability not modeled"
+    ]
+  },
+  "formula": {
+    "var": "interest_payable_under1983_act"
+  },
+  "evidence_span": {
+    "start": 59,
+    "end": 311,
+    "sha256": "2dc087fa074233a51c3a9ed63fd2213299c8c4fa92262879f7cbd5a7077cd6c6"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

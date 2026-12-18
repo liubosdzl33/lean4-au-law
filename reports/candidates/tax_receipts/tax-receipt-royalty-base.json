@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:41:12.793042+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "15-20",
+  "provision_key": "v3:b086185f064add8b9e44dac403cf91b7a7e4dbc4eef1c302bd9e3289f9730380",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-20 Royalties",
+  "extractor_version": 5,
+  "provision_sha256": "90ed04640db7dd9a6758ecbd297b33af51a0dab9fff392e5366ea16fdb3908f1",
+  "focus": "1",
+  "focus_span": {
+    "start": 18,
+    "end": 286,
+    "sha256": "e39d35868292d61f7907169e3aba94fbda1155d02d14f8f276873abf410b9fd0"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 15-20(1) uses the ordinary meaning of royalty, disregarding the definition in section 995-1, and excludes amounts assessable as ordinary income. Subsection (2) also applies. Name the rule tax_receipt_royalty_base.",
+  "usage": {
+    "elapsed_ms": 1982.23,
+    "prompt_sha256": "685e0bfc3f978d34f2dfb45a44661337c48892f0f246820d3e3bfe1daab2234c",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 450,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 173,
+    "load_duration_ns": 130650596,
+    "input_vocabulary": [
+      "received",
+      "ordinary_meaning_royalty",
+      "not_ordinary"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1982.23,
+        "prompt_sha256": "685e0bfc3f978d34f2dfb45a44661337c48892f0f246820d3e3bfe1daab2234c",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 450,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 173,
+        "load_duration_ns": 130650596,
+        "input_vocabulary": [
+          "received",
+          "ordinary_meaning_royalty",
+          "not_ordinary"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "tax_receipt_royalty_base",
+    "meaning": "true means the amount received is a royalty under ordinary meaning and not assessable as ordinary income",
+    "inputs": [
+      "received",
+      "ordinary_meaning_royalty",
+      "not_ordinary"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "received",
+          "value": true
+        },
+        {
+          "input": "ordinary_meaning_royalty",
+          "value": true
+        },
+        {
+          "input": "not_ordinary",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "excludes other definitions of royalty",
+      "does not model the application of subsection (2)",
+      "does not model the interaction with section 6-5"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "received"
+      },
+      {
+        "var": "ordinary_meaning_royalty"
+      },
+      {
+        "var": "not_ordinary"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 18,
+    "end": 285,
+    "sha256": "462cf76c1ddf8ed4e404febd8ea43864ff96fb95ecee945fa764805cc1fd7e02"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

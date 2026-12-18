@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:41:05.845978+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "15-10",
+  "provision_key": "v3:878fc2aa9ee20bfa964764ea993b2cc8e88f9b243c08072b431f500df896a2be",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-10 Bounties and subsidies",
+  "extractor_version": 5,
+  "provision_sha256": "ea4270eab7be041adf23070cb428df86c683a49e8ea79a45b2e9ff0b8cdda2d6",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 213,
+    "sha256": "ea4270eab7be041adf23070cb428df86c683a49e8ea79a45b2e9ff0b8cdda2d6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 15-10 includes a bounty or subsidy received in relation to carrying on a business when it is not assessable as ordinary income under section 6-5. Name the rule tax_receipt_bounty.",
+  "usage": {
+    "elapsed_ms": 2132.74,
+    "prompt_sha256": "770df95101fd26c6086ca4459607feded1f6fa2d6e1262b7368438be374bd491",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 441,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 187,
+    "load_duration_ns": 129105442,
+    "input_vocabulary": [
+      "bounty_or_subsidy",
+      "business_relation",
+      "not_ordinary"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2132.74,
+        "prompt_sha256": "770df95101fd26c6086ca4459607feded1f6fa2d6e1262b7368438be374bd491",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 441,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 187,
+        "load_duration_ns": 129105442,
+        "input_vocabulary": [
+          "bounty_or_subsidy",
+          "business_relation",
+          "not_ordinary"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "tax_receipt_bounty",
+    "meaning": "true means the condition for including a bounty or subsidy in assessable income is met",
+    "inputs": [
+      "bounty_or_subsidy",
+      "business_relation",
+      "not_ordinary"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "bounty_or_subsidy",
+          "value": true
+        },
+        {
+          "input": "business_relation",
+          "value": true
+        },
+        {
+          "input": "not_ordinary",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the definition of 'business' or 'ordinary income'",
+      "does not model the interaction with other sections of the Act",
+      "does not model the exceptions or exclusions to the rule"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "bounty_or_subsidy"
+      },
+      {
+        "var": "business_relation"
+      },
+      {
+        "var": "not_ordinary"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 149,
+    "sha256": "df1a84af4a599dc8599fdf596d16047036babfe32be0f679d29cfbd0965ba424"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

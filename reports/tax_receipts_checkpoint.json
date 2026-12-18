@@ -1,0 +1,57 @@
+{
+  "updated_at_utc": "2026-12-18T11:42:45.926434+00:00",
+  "jobs_sha256": "801739c20d8994a6d909ee365d84b288d8a73cd2e95745b955bde0e832f4644c",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "tax-receipt-bounty",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "87a951d413738b25838f96159bc6aeef5a610946aa0951b999736c610f0c406b"
+    },
+    {
+      "name": "tax-receipt-royalty-base",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0657d206846bc7c85abb0f16256f08737952c5756d3fd946560e9010b010635b"
+    },
+    {
+      "name": "tax-receipt-royalty-excluded",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "95d1b4c5c17be51ab99682ed8c712938377a3cc3e2861cbd8b1edef414925d82"
+    },
+    {
+      "name": "tax-receipt-royalty-inclusion",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e4a281858f9fba71813f5921d648788c87e0c839d6f2f5832312e6f87125abee"
+    },
+    {
+      "name": "tax-receipt-lease-repairs",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1f53d23740e85e445f95372148a4291acb650b759f43ea830994be96ea1441e5"
+    },
+    {
+      "name": "tax-receipt-indemnity",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1388daf1f77537d2f1155c45fabb797d298bfa15c8da59a1c13801e290d53be5"
+    },
+    {
+      "name": "tax-receipt-interest-kind",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a208ae60533d442089e004f623653188ef27f8d0488166bb39cf425a9dfb93a2"
+    },
+    {
+      "name": "tax-receipt-interest-time",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5a2ffc816ae1ca01f8ecdd15f2ad100cbe74a90255138aeeb5d6088975df3c7c"
+    },
+    {
+      "name": "tax-receipt-interest-inclusion",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a97b78fb80148606395d017896741a7be6b984c6e3c0260d47faf0e82d1edf44"
+    },
+    {
+      "name": "tax-receipt-policy-bonus",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4986096bb9ca9cb916ee4f98990766b57ee9c4cbc8c80959b49723e987fdc735"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:41:54.233067+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "15-25",
+  "provision_key": "v3:7fdbf4a84033e891c4b90d06a32cde5075bbde5d72d55b6794afba0ca8cb5418",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-25 Amount received for lease obligation to repair",
+  "extractor_version": 5,
+  "provision_sha256": "32b0fdccd6ab928956fa86b0255aad3fbe4eb90ea952a0d9f953892bdd9dcd22",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 545,
+    "sha256": "32b0fdccd6ab928956fa86b0255aad3fbe4eb90ea952a0d9f953892bdd9dcd22"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 15-25 includes a receipt as lessor or former lessor for the other entity’s failure to meet a lease repair obligation, where the premises were used for producing assessable income and the amount is not ordinary income. Name the rule tax_receipt_lease_repairs.",
+  "usage": {
+    "elapsed_ms": 2511.58,
+    "prompt_sha256": "ee0dc8d4cbef8cda89a01f6737caecc0f80d9aa41cb4201f0227bd8c45897304",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 555,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 217,
+    "load_duration_ns": 136126050,
+    "input_vocabulary": [
+      "received_as_lessor",
+      "paid_for_repair_default",
+      "premises_used_for_assessable_income",
+      "not_ordinary"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2511.58,
+        "prompt_sha256": "ee0dc8d4cbef8cda89a01f6737caecc0f80d9aa41cb4201f0227bd8c45897304",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 555,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 217,
+        "load_duration_ns": 136126050,
+        "input_vocabulary": [
+          "received_as_lessor",
+          "paid_for_repair_default",
+          "premises_used_for_assessable_income",
+          "not_ordinary"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "tax_receipt_lease_repairs",
+    "meaning": "true means the amount received is assessable income under the conditions of section 15-25",
+    "inputs": [
+      "received_as_lessor",
+      "paid_for_repair_default",
+      "premises_used_for_assessable_income",
+      "not_ordinary"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "received_as_lessor",
+          "value": true
+        },
+        {
+          "input": "paid_for_repair_default",
+          "value": true
+        },
+        {
+          "input": "premises_used_for_assessable_income",
+          "value": true
+        },
+        {
+          "input": "not_ordinary",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the entity's ability to deduct the amount is not modeled",
+      "the interaction with other sections such as 6-5 and 25-15 is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "received_as_lessor"
+      },
+      {
+        "var": "paid_for_repair_default"
+      },
+      {
+        "var": "premises_used_for_assessable_income"
+      },
+      {
+        "var": "not_ordinary"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 192,
+    "sha256": "0493d1ad835490f8a954f1382326f03690a30491577538444335eeceb9ea459e"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

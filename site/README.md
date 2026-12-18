@@ -13,6 +13,10 @@ the selected Evidence Act 1995 section 64(2) rule using a browser-local truth
 table generated from the reviewed rule ledger. It does not execute Lean in the
 browser or determine admissibility under the whole Act.
 
+The landing page's **Follow one provision** guide links the official
+compilation, the review specification and the generated Lean definition.
+Use the guided example to experiment with the supplied findings.
+
 ## Local development
 
 Use Node.js 22.12 or newer.
@@ -62,10 +66,16 @@ index into a responsive “On this page” navigator with shareable section link
 Selected rules from `markup-package/css/all.css` are retained in
 `src/vendor/law-firm-layout.css` with their source hash and scoped to the
 overview. Project styles adapt those rules for readable research content.
+The supplied archive has SHA-256
+`6eeb55f6970b2833a555b7b4795696cf7e6cfecbde9493a3fb3655525b533bd5`.
+The source `markup-package/css/all.css` has SHA-256
+`618da9897c536147c0c135d77a02a700747a1ec9e28c01a08b29845d2b7b6a42`.
 The application also uses the Bootstrap 3.3.5 stylesheet and matching
 glyphicons from the supplied archive, retained in `src/vendor` and
 `src/fonts`. Bootstrap is distributed under the MIT licence in
 `src/vendor/LICENSE.bootstrap`.
+The retained Bootstrap stylesheet matches the supplied
+`markup-package/css/bootstrap.css` after normalising CRLF to LF.
 
 The research content, responsive styles and courthouse illustration are
 adapted for this project. React handles navigation and search locally. The

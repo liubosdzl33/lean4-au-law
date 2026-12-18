@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "4b4ab3bb7c0d72bd7dc3b3f09be2f466ec5a8d65b3bdae1bd98469fc2aa4ef07",
+  "scenarios_sha256": "811efd2940add6c7a2e15d0ad85bb867e0d7f8dba09143ae6343e41b0a86db25",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -30718,6 +30718,108 @@
           "source_key": "criminal-code-act-1995",
           "provision": "4.3",
           "sha256": "8e067b2f5d2c254075aaaa20e0738612b6c2a0af09d0236eee9ddd66a61b8d67"
+        }
+      ]
+    },
+    {
+      "id": "tax-receipt-royalty-excluded",
+      "interpretation": "A payment excluded under section 15-20(2) is outside the section 15-20 inclusion.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 24,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_receipt_royalty_excluded",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "15-20",
+          "sha256": "bd8d3962790edb369d3f45a6715ecdde01a4759d4be2d9cf10cc91d2701d21da"
+        },
+        {
+          "id": "tax_receipt_royalty_inclusion",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "15-20",
+          "sha256": "7868ec0ac38977d57a3a31b3da11259d1551f2dde90737d6aaa31dd6ac3e18f0"
+        }
+      ]
+    },
+    {
+      "id": "tax-receipt-royalty-ordinary",
+      "interpretation": "The section 15-20 route excludes ordinary income.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_receipt_royalty_inclusion",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "15-20",
+          "sha256": "7868ec0ac38977d57a3a31b3da11259d1551f2dde90737d6aaa31dd6ac3e18f0"
+        }
+      ]
+    },
+    {
+      "id": "tax-receipt-interest-before-payment",
+      "interpretation": "Section 15-35 timing requires payment or application.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_receipt_interest_inclusion",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "15-35",
+          "sha256": "fc9dc717c7d65f4499b2720f53393541eaf62098e9dd7ce789730f41ce3c8501"
+        },
+        {
+          "id": "tax_receipt_interest_time",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "15-35",
+          "sha256": "53292d4b7745db5db2c01a15a9c9ceb178a9d1559e2d997aa7f98c03ceb87b5b"
+        }
+      ]
+    },
+    {
+      "id": "tax-receipt-bounty-indemnity-overlap",
+      "interpretation": "Supplied classifications can make two inclusion routes true. Whether a receipt has both characters requires review and the amount must not be counted twice.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 4,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "bounty": true,
+          "business": true,
+          "notOrdinary": true,
+          "insurance": true,
+          "lost": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_receipt_bounty",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "15-10",
+          "sha256": "45a25c447f3e504713a161538ee51e0d2edfc73abc5530e03d44574d1ace8fe5"
+        },
+        {
+          "id": "tax_receipt_indemnity",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "15-30",
+          "sha256": "63007080f9f1f7ebc6f7760233570a13a3e5b0b2f46209022c8b3c4a57d2f9ab"
         }
       ]
     }

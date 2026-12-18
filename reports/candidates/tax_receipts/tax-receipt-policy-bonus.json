@@ -1,0 +1,105 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:42:45.910206+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "15-75",
+  "provision_key": "v3:494c8c0fd3d4a18652376bc067aff64f6f8a1361e242583296149175a76fcf15",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-75 Bonuses",
+  "extractor_version": 5,
+  "provision_sha256": "1152307aa3bf1f3a6327c3a69374cf3232fdb79f72f838aeedf91a5d43f102a2",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 320,
+    "sha256": "1152307aa3bf1f3a6327c3a69374cf3232fdb79f72f838aeedf91a5d43f102a2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 15-75 includes a bonus received on a life insurance policy other than a reversionary bonus. Name the rule tax_receipt_policy_bonus.",
+  "usage": {
+    "elapsed_ms": 2148.12,
+    "prompt_sha256": "5c9f27239c1a902f7d534e47739f27a9237ecff62541ad1feb4cc69bdb4c0988",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 448,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 187,
+    "load_duration_ns": 131454326,
+    "input_vocabulary": [
+      "received_as_life_policy_bonus",
+      "reversionary_bonus"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2148.12,
+        "prompt_sha256": "5c9f27239c1a902f7d534e47739f27a9237ecff62541ad1feb4cc69bdb4c0988",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 448,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 187,
+        "load_duration_ns": 131454326,
+        "input_vocabulary": [
+          "received_as_life_policy_bonus",
+          "reversionary_bonus"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "tax_receipt_policy_bonus",
+    "meaning": "true means the bonus is received on a life insurance policy and is not a reversionary bonus",
+    "inputs": [
+      "received_as_life_policy_bonus",
+      "reversionary_bonus"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "received_as_life_policy_bonus",
+          "value": true
+        },
+        {
+          "input": "reversionary_bonus",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L2",
+    "limitations": [
+      "does not model the distinction between ordinary income and non-ordinary income for reversionary bonuses",
+      "does not model the 1936 Act provisions for reversionary bonuses",
+      "does not model the specific conditions under which a bonus is assessable"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "received_as_life_policy_bonus"
+      },
+      {
+        "not": {
+          "var": "reversionary_bonus"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 16,
+    "end": 155,
+    "sha256": "f9067e5fae04a000d924857a087e12abdddd2a9d8c38bff5d5650a2988c4ef11"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

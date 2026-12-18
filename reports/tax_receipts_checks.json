@@ -1,0 +1,32 @@
+{
+  "specs_sha256": {
+    "tax_receipt_15-10.json": "7f200fd7e9fcd87760b12599302a1042c177e1f6fd82e3f708265f65ceeba4a6",
+    "tax_receipt_15-20.json": "4196c690f3c1c70c2119ba3425ea748b3bc28ccc6e438dae3d49268ba08fbebb",
+    "tax_receipt_15-25.json": "3a9668c4cc1a25c4a918fe3e6c8ba0a478263e1f9275e8ba203c99ac0bee62e4",
+    "tax_receipt_15-30.json": "cf4e376df2cb89c90e8fe6ff8d8ede279d7bba7e528e9dc6fa04584c13640510",
+    "tax_receipt_15-35.json": "06a5a418b6f6d9d216fae8bfa065844c3cb91d103d1dcb8114c7934e2d7b91cd",
+    "tax_receipt_15-75.json": "9f06205fb895ca710b84deb7f64a1b1f90d14a1a9bdbfccb25420227f462206c"
+  },
+  "cases": {
+    "bounty": 8,
+    "royalty_base": 8,
+    "royalty_excluded": 4,
+    "royalty_inclusion": 32,
+    "lease_repairs": 16,
+    "indemnity": 8,
+    "interest_kind": 2,
+    "interest_time": 4,
+    "interest_inclusion": 8,
+    "policy_bonus": 4,
+    "bountyScreen": 8,
+    "indemnityScreen": 8,
+    "royaltyScreen": 32,
+    "leaseScreen": 16,
+    "interestScreen": 8,
+    "bonusScreen": 4,
+    "assessableOnce": 32
+  },
+  "generated_sha256": "c7639f632af9d72ac04b6153b06cff19b3510231f4034b97a8ce05a1b56994f6",
+  "composition_sha256": "0a77e196423393330f99edc8df39a7abad3a562cbdca500c9e06e097c232d287",
+  "limits": "Receipt character, residence, source, timing and exemptions are supplied. Selected routes do not exhaust assessable income."
+}

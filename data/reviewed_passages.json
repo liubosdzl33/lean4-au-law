@@ -23673,6 +23673,82 @@
               "sha256": "b56b820639514c4e8395de0ff4c67332dc86a06ab705828e52f8932ef98dc296"
             }
           }
+        },
+        "15-10": {
+          "provision_key": "v3:878fc2aa9ee20bfa964764ea993b2cc8e88f9b243c08072b431f500df896a2be",
+          "text_sha256": "ea4270eab7be041adf23070cb428df86c683a49e8ea79a45b2e9ff0b8cdda2d6",
+          "passages": {
+            "15-10": {
+              "start": 0,
+              "end": 213,
+              "sha256": "ea4270eab7be041adf23070cb428df86c683a49e8ea79a45b2e9ff0b8cdda2d6"
+            }
+          }
+        },
+        "15-20": {
+          "provision_key": "v3:b086185f064add8b9e44dac403cf91b7a7e4dbc4eef1c302bd9e3289f9730380",
+          "text_sha256": "90ed04640db7dd9a6758ecbd297b33af51a0dab9fff392e5366ea16fdb3908f1",
+          "passages": {
+            "15-20": {
+              "start": 0,
+              "end": 390,
+              "sha256": "90ed04640db7dd9a6758ecbd297b33af51a0dab9fff392e5366ea16fdb3908f1"
+            },
+            "15-20(1)": {
+              "start": 18,
+              "end": 286,
+              "sha256": "e39d35868292d61f7907169e3aba94fbda1155d02d14f8f276873abf410b9fd0"
+            },
+            "15-20(2)": {
+              "start": 286,
+              "end": 390,
+              "sha256": "9912dcc189eeb25d2687b9cb6dac5ca1370eb505684d5f3314a9386a8e0a9080"
+            }
+          }
+        },
+        "15-25": {
+          "provision_key": "v3:7fdbf4a84033e891c4b90d06a32cde5075bbde5d72d55b6794afba0ca8cb5418",
+          "text_sha256": "32b0fdccd6ab928956fa86b0255aad3fbe4eb90ea952a0d9f953892bdd9dcd22",
+          "passages": {
+            "15-25": {
+              "start": 0,
+              "end": 545,
+              "sha256": "32b0fdccd6ab928956fa86b0255aad3fbe4eb90ea952a0d9f953892bdd9dcd22"
+            }
+          }
+        },
+        "15-30": {
+          "provision_key": "v3:48d3c92049451f24519e1247dbb738983ab49036879ba8539ddf84fd89a5d863",
+          "text_sha256": "7e97d3d0809377cf2a812ccd5380517a19021293f3898a9434a1d0d1bea88a48",
+          "passages": {
+            "15-30": {
+              "start": 0,
+              "end": 359,
+              "sha256": "7e97d3d0809377cf2a812ccd5380517a19021293f3898a9434a1d0d1bea88a48"
+            }
+          }
+        },
+        "15-35": {
+          "provision_key": "v3:8bad986713f3852ad4ad79473c99e6fd47e4e28da368604d6e559854dbe7b5a5",
+          "text_sha256": "993ed178a8ec708ed447a3724ebc3bf5b7d47248eda9cdcfb002d938cf668f09",
+          "passages": {
+            "15-35": {
+              "start": 0,
+              "end": 311,
+              "sha256": "993ed178a8ec708ed447a3724ebc3bf5b7d47248eda9cdcfb002d938cf668f09"
+            }
+          }
+        },
+        "15-75": {
+          "provision_key": "v3:494c8c0fd3d4a18652376bc067aff64f6f8a1361e242583296149175a76fcf15",
+          "text_sha256": "1152307aa3bf1f3a6327c3a69374cf3232fdb79f72f838aeedf91a5d43f102a2",
+          "passages": {
+            "15-75": {
+              "start": 0,
+              "end": 320,
+              "sha256": "1152307aa3bf1f3a6327c3a69374cf3232fdb79f72f838aeedf91a5d43f102a2"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -24791,6 +24867,38 @@
         ],
         "income_tax_assessment_act_1997_section_36_10_tax_loss_remainder": [
           "36-10(4)"
+        ],
+        "tax_receipt_bounty": [
+          "15-10"
+        ],
+        "tax_receipt_royalty_base": [
+          "15-20",
+          "15-20(1)"
+        ],
+        "tax_receipt_royalty_excluded": [
+          "15-20",
+          "15-20(2)"
+        ],
+        "tax_receipt_royalty_inclusion": [
+          "15-20"
+        ],
+        "tax_receipt_lease_repairs": [
+          "15-25"
+        ],
+        "tax_receipt_indemnity": [
+          "15-30"
+        ],
+        "tax_receipt_interest_kind": [
+          "15-35"
+        ],
+        "tax_receipt_interest_time": [
+          "15-35"
+        ],
+        "tax_receipt_interest_inclusion": [
+          "15-35"
+        ],
+        "tax_receipt_policy_bonus": [
+          "15-75"
         ]
       }
     },

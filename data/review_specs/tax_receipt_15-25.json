@@ -1,0 +1,50 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "15-25",
+  "provision_key": "v3:7fdbf4a84033e891c4b90d06a32cde5075bbde5d72d55b6794afba0ca8cb5418",
+  "provision_sha256": "32b0fdccd6ab928956fa86b0255aad3fbe4eb90ea952a0d9f953892bdd9dcd22",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "15-25": {
+      "start": 0,
+      "end": 545,
+      "sha256": "32b0fdccd6ab928956fa86b0255aad3fbe4eb90ea952a0d9f953892bdd9dcd22"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_receipt_lease_repairs",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "receivedAsLessor",
+        "paidForRepairDefault",
+        "premisesUsedForAssessableIncome",
+        "notOrdinary"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "receivedAsLessor"
+          },
+          {
+            "var": "paidForRepairDefault"
+          },
+          {
+            "var": "premisesUsedForAssessableIncome"
+          },
+          {
+            "var": "notOrdinary"
+          }
+        ]
+      },
+      "review_note": "Section 15-25 includes a receipt as lessor or former lessor for the other entity’s failure to meet a lease repair obligation, where the premises were used for producing assessable income and the amount is not ordinary income.",
+      "passage_ids": [
+        "15-25"
+      ]
+    }
+  ]
+}

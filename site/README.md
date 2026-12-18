@@ -8,7 +8,10 @@ GitHub Pages project URLs without server-side routing.
 
 The overview explains the project and links to the law index, coverage,
 benchmarks, posters and documentation. Each law version has a shareable source
-record with the official text, manifest and available Lean file. The guided example lets readers explore
+record with the official text, manifest and available Lean file. Use **Read model
+in portal** or **Read structure in portal** to search the indexed file and share
+links to individual lines. Files are loaded on demand from the static site.
+The guided example lets readers explore
 the selected Evidence Act 1995 section 64(2) rule using a browser-local truth
 table generated from the reviewed rule ledger. It does not execute Lean in the
 browser or determine admissibility under the whole Act.
@@ -29,6 +32,9 @@ npm run dev
 
 The development and build commands regenerate the document index. Restart
 the development server after editing source documentation to refresh it.
+The build also copies the law index's referenced Lean files into the ignored
+`public/lean-source` directory for the source reader. Add new file paths to the
+law index through its generator.
 
 ```sh
 npm run build

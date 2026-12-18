@@ -6,8 +6,10 @@ under a GitHub Pages project path without server-side rewrites.
 | Route | Purpose |
 | --- | --- |
 | `#/` | Project overview and reader paths |
+| `#/?section=posters` | Link to a section of the overview. Other sections include `trail`, `purpose`, `reading-paths` and `method`. |
 | `#/laws` | Search and filter recorded law versions |
 | `#/laws/<key>:<version>` | Source record and available model links, with the identifier URL-encoded |
+| `#/source/<key>:<version>?file=model&line=1` | Read an indexed Lean file, with the identifier URL-encoded. Use `file=structure` for the heading structure when available. |
 | `#/learn` | Guided Evidence Act example |
 | `#/docs` | Diátaxis documentation index |
 | `#/guide/tutorials` | Guided learning path |
@@ -29,3 +31,7 @@ The coverage page reads the [formalisation gap report](../reports/formalization_
 Benchmark cards use the [local comparison](../reports/luna_local_comparison.json)
 and [model matrix](../reports/local_matrix_summary.json). The documentation index
 is generated from repository Markdown during the site build.
+
+The source reader loads the law record's indexed Lean file on demand. Search
+matches individual lines and the line numbers link to shareable locations.
+The reader displays checked-in text and does not run Lean in the browser.

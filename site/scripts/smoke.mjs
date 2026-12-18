@@ -37,8 +37,12 @@ try {
   assert.equal(await trail.getByRole('listitem').count(), 3);
   assert.match(await trail.getByRole('link', { name: /Open compilation/ }).getAttribute('href'), /legislation\.gov\.au/);
   assert.match(await trail.getByRole('link', { name: /Read review specification/ }).getAttribute('href'), /review_specs/);
-  assert.match(await trail.getByRole('link', { name: /Inspect Lean source/ }).getAttribute('href'), /SourceEvidenceAct1995\.lean/);
+  assert.match(await trail.getByRole('link', { name: /Inspect Lean source/ }).getAttribute('href'), /#\/source\/evidence-act-1995%3A.*&line=\d+/);
   await page.getByRole('heading', { name: 'Choose a reading path' }).waitFor();
+  await page.getByRole('navigation', { name: 'On this overview' }).getByRole('link', { name: 'Posters' }).click();
+  assert.match(page.url(), /#\/\?section=posters/);
+  await page.reload();
+  await page.getByRole('heading', { name: 'Project posters' }).waitFor();
   assert.equal(await page.locator('.reader-card').count(), 4);
   await page.getByRole('link', { name: 'Project posters', exact: true }).first().waitFor();
   await page.getByRole('link', { name: 'Reproduce the checks' }).waitFor();
@@ -87,6 +91,17 @@ try {
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Commonwealth Electoral Act 1918');
   await page.locator('.law-table tbody tr').getByRole('link', { name: 'Commonwealth Electoral Act 1918' }).click();
   assert.match(await page.getByRole('link', { name: 'View Lean source' }).getAttribute('href'), /ElectoralEnrolment\.lean/);
+  await page.getByRole('link', { name: 'Read model in portal' }).click();
+  await page.getByRole('heading', { name: 'Inspect Lean source' }).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def overseasApplicant94');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/def overseasApplicant94/).waitFor();
+  assert.match(page.url(), /[?&]line=\d+/);
+  await page.reload();
+  await page.locator('.selected-line').getByText(/def overseasApplicant94/).waitFor();
+  await page.getByRole('link', { name: 'Source structure', exact: true }).click();
+  await page.getByText(/SourceCommonwealthElectoralAct1918\.lean/).waitFor();
+  await page.locator('.source-line').first().waitFor();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Law index', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Corporations Act 2001');
   await page.locator('.law-table tbody tr').filter({ hasText: 'C2026C00553' })

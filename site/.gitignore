@@ -1,6 +1,7 @@
 node_modules/
 dist/
 public/content/
+public/lean-source/
 src/generated-docs.json
 src/generated-walkthrough.json
 *.tsbuildinfo

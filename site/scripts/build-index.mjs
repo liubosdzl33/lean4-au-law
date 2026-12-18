@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const site = dirname(dirname(fileURLToPath(import.meta.url)));
 const root = dirname(site);
 const content = join(site, 'public/content');
+const leanSources = join(site, 'public/lean-source');
 const curated = {
   'docs/CORPORATIONS_VERSION_BRIDGE.md': ['Legal models', 'Corporations Act version bridge', 'Trace selected rules to the newer compilation and inspect changed provisions.'],
   'docs/ELECTORAL_ROLL_ROUTES.md': ['Legal models', 'Electoral roll routes', 'Family, itinerant and prisoner enrolment and identity checks.'],
@@ -77,6 +78,19 @@ function describe(path, text) {
 }
 
 await rm(content, { recursive: true, force: true });
+// Publish only the Lean files referenced by the law catalogue. The reader loads
+// one file on demand, keeping generated source text out of the application bundle.
+await rm(leanSources, { recursive: true, force: true });
+const laws = JSON.parse(await readFile(join(root, 'data/law_index.json'), 'utf8'));
+const leanPaths = new Set(laws.flatMap(law => [law.model_path, law.structure_path]).filter(Boolean));
+for (const path of leanPaths) {
+  if (!/^LeanAuLaw\/[A-Za-z0-9_/.-]+\.lean$/.test(path) || path.split('/').includes('..')) {
+    throw new Error('Invalid indexed Lean path: ' + path);
+  }
+  const destination = join(leanSources, path + '.txt');
+  await mkdir(dirname(destination), { recursive: true });
+  await copyFile(join(root, path), destination);
+}
 const paths = ['README.md', 'CONTRIBUTING.md'];
 for (const item of await readdir(join(root, 'docs'), { withFileTypes: true })) {
   if (item.isFile() && item.name.endsWith('.md')) paths.push('docs/' + item.name);

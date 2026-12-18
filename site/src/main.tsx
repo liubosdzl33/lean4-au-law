@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { asset, comparison, docById, docHref, docs, gap, matrix, repo, searchDocs, sourceTitles, type Doc } from './content';
+import { asset, comparison, docById, docHref, docs, gap, matrix, repo, searchDocs, sourceHref, sourceTitles, type Doc } from './content';
 import example from './generated-walkthrough.json';
 import './vendor/law-firm-bootstrap.css';
 import './vendor/law-firm-layout.css';
@@ -8,6 +8,7 @@ import './style.css';
 const LawsPage = lazy(() => import('./LawsPage'));
 const MarkdownDoc = lazy(() => import('./MarkdownDoc'));
 const Walkthrough = lazy(() => import('./Walkthrough'));
+const SourcePage = lazy(() => import('./SourcePage'));
 
 type IconName = 'search' | 'sun' | 'moon' | 'menu' | 'close' | 'book' | 'code' | 'chart' | 'layers' | 'external' | 'arrow' | 'branch' | 'check' | 'terminal';
 const icons: Record<IconName, ReactNode> = {
@@ -43,7 +44,8 @@ const nav = [
 function getRoute() {
   const hash = window.location.hash.slice(1) || '/';
   const url = new URL(hash.startsWith('/') ? hash : '/', 'https://portal.invalid');
-  return { path: url.pathname, section: url.searchParams.get('section') };
+  return { path: url.pathname, section: url.searchParams.get('section'),
+    file: url.searchParams.get('file'), line: url.searchParams.get('line') };
 }
 function Header({ path, onSearch, theme, onTheme }: { path: string; onSearch: () => void; theme: string; onTheme: () => void }) {
   const [menu, setMenu] = useState(false);
@@ -117,9 +119,9 @@ function SourceTrail() {
   const stages = [
     { label: 'Official source', detail: 'Read the pinned Evidence Act 1995 compilation and its surrounding provisions.', href: example.source.url, action: 'Open compilation' },
     { label: 'Reviewed interpretation', detail: 'Inspect the selected section 64(2) conditions and the assumptions recorded for them.', href: repo + '/blob/main/data/review_specs/evidence_64.json', action: 'Read review specification' },
-    { label: 'Lean definition and proofs', detail: 'See the Boolean definition and the theorems checked for this encoding.', href: repo + '/blob/main/LeanAuLaw/Commonwealth/Generated/Reviewed/SourceEvidenceAct1995.lean#L4677', action: 'Inspect Lean source' },
+    { label: 'Lean definition and proofs', detail: 'See the Boolean definition and the theorems checked for this encoding.', href: sourceHref(example.source.key, example.source.version_id, 'model', example.definitionLine), action: 'Inspect Lean source' },
   ];
-  return <section className="source-trail page-width" aria-labelledby="source-trail-heading">
+  return <section id="trail" className="source-trail page-width" aria-labelledby="source-trail-heading">
     <div className="section-heading"><div>
       <div className="eyebrow"><span className="pixel-dot"/> SOURCE TO LEAN</div>
       <h2 id="source-trail-heading">Follow one provision</h2>
@@ -128,12 +130,18 @@ function SourceTrail() {
     <ol className="trail-stages">{stages.map((stage, i) => <li key={stage.label}>
       <span className="trail-number" aria-hidden="true">0{i + 1}</span>
       <h3>{stage.label}</h3><p>{stage.detail}</p>
-      <a className="text-link" href={stage.href}>{stage.action} <Icon name="external" size={15}/></a>
+      <a className="text-link" href={stage.href}>{stage.action} <Icon name={stage.href.startsWith('#') ? 'arrow' : 'external'} size={15}/></a>
     </li>)}</ol>
     <p className="trail-limit">The project is a work in progress. A checked proof establishes a property of the encoded definition. Assessing its legal meaning requires review of the source and assumptions.</p>
   </section>;
 }
-function Home() {
+function Home({ section }: { section: string | null }) {
+  useEffect(() => {
+    if (section && ['trail', 'purpose', 'reading-paths', 'method', 'posters'].includes(section)) {
+      const frame = requestAnimationFrame(() => document.getElementById(section)?.scrollIntoView());
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [section]);
   const s = gap.summary;
   const cards: { icon: IconName; label: string; text: string; href: string }[] = [
     { icon: 'layers', label: 'Explore the law index', text: 'Find official compilations alongside the available Lean files and see where models are still missing.', href: '#/laws' },
@@ -173,6 +181,12 @@ function Home() {
         <div className="metric"><strong>{s.headings_with_matching_rules.toLocaleString('en-AU')}</strong><span>Headings with a rule</span></div>
       </div>
     </section>
+    <nav className="home-outline page-width" aria-label="On this overview">
+      <span className="overline">ON THIS OVERVIEW</span>
+      {([['trail', 'Source trail'], ['purpose', 'Project purpose'], ['reading-paths', 'Reading paths'],
+        ['method', 'Verification method'], ['posters', 'Posters']] as const).map(([id, label]) =>
+        <a key={id} href={'#/?section=' + id} aria-current={section === id ? 'location' : undefined}>{label}</a>)}
+    </nav>
     <SourceTrail/>
     <section className="container-block explore page-width">
       <div className="main-heading section-heading"><div><div className="eyebrow"><span className="pixel-dot"/> EXPLORE THE PROJECT</div><h2>Start your research</h2></div></div>
@@ -181,7 +195,7 @@ function Home() {
         <h3>{c.label}</h3><p>{c.text}</p><span className="card-arrow"><Icon name="arrow" size={19}/></span>
       </a>)}</div>
     </section>
-    <section className="purpose-section page-width" aria-labelledby="purpose-heading">
+    <section id="purpose" className="purpose-section page-width" aria-labelledby="purpose-heading">
       <div><div className="eyebrow"><span className="pixel-dot"/> PROJECT PURPOSE</div>
         <h2 id="purpose-heading">Why formalise legislation?</h2>
       </div>
@@ -190,7 +204,7 @@ function Home() {
         <a className="text-link" href={docHref('reproduce')}>Reproduce the checks <Icon name="arrow" size={17}/></a>
       </div>
     </section>
-    <section className="reader-paths page-width" aria-labelledby="reader-paths-heading">
+    <section id="reading-paths" className="reader-paths page-width" aria-labelledby="reader-paths-heading">
       <div className="section-heading"><div><div className="eyebrow"><span className="pixel-dot"/> DOCUMENTATION</div>
         <h2 id="reader-paths-heading">Choose a reading path</h2></div>
         <a className="text-link" href="#/docs">All documentation <Icon name="arrow" size={17}/></a>
@@ -205,7 +219,7 @@ function Home() {
         <span className="card-index">0{i + 1} / READER GUIDE</span><h3>{label}</h3><p>{description}</p><Icon name="arrow" size={18}/>
       </a>)}</div>
     </section>
-    <section className="method-section">
+    <section id="method" className="method-section">
       <div className="page-width method">
         <div><div className="eyebrow"><span className="pixel-dot"/> THE METHOD</div><h2>From legislation<br/>to a checked model</h2>
           <p>Lean checks claims about an encoded model. Reviewing the official text, its context and the model’s assumptions remains essential.</p>
@@ -219,7 +233,7 @@ function Home() {
       </div>
     </section>
     <ExamplePreview/>
-    <section className="poster-section page-width">
+    <section id="posters" className="poster-section page-width">
       <div className="section-heading"><div><div className="eyebrow"><span className="pixel-dot"/> VISUAL GUIDES</div><h2>Project posters</h2></div>
         <a className="text-link" href={docHref('posters-readme')}>Poster guide <Icon name="arrow" size={17}/></a>
       </div>
@@ -454,11 +468,11 @@ function App() {
     try { localStorage.setItem('au-law-theme', theme); } catch { /* storage may be unavailable */ }
   }, [theme]);
   useEffect(() => {
-    const label = route.path === '/learn' ? 'Guided example' : route.path.startsWith('/guide/') ? (guidePaths.find(p => p.slug === route.path.slice(7))?.title || 'Guide') : route.path.startsWith('/docs') ? 'Documentation' : route.path === '/laws' ? 'Law index' : route.path === '/benchmarks' ? 'Benchmarks' : route.path === '/coverage' ? 'Coverage' : 'Research portal';
+    const label = route.path.startsWith('/source/') ? 'Lean source reader' : route.path === '/learn' ? 'Guided example' : route.path.startsWith('/guide/') ? (guidePaths.find(p => p.slug === route.path.slice(7))?.title || 'Guide') : route.path.startsWith('/docs') ? 'Documentation' : route.path === '/laws' || route.path.startsWith('/laws/') ? 'Law index' : route.path === '/benchmarks' ? 'Benchmarks' : route.path === '/coverage' ? 'Coverage' : 'Research portal';
     document.title = label + ' · Lean4 AU Law';
   }, [route.path]);
   let page: ReactNode;
-  if (route.path === '/') page = <Home/>;
+  if (route.path === '/') page = <Home section={route.section}/>;
   else if (route.path === '/laws' || route.path.startsWith('/laws/')) {
     let lawKey: string | undefined;
     try { lawKey = route.path === '/laws' ? undefined : decodeURIComponent(route.path.slice('/laws/'.length)); }
@@ -466,6 +480,13 @@ function App() {
     page = <Suspense fallback={<div className="page-width feature-page">Loading law index…</div>}><LawsPage lawKey={lawKey}/></Suspense>;
   }
   else if (route.path === '/benchmarks') page = <Benchmarks/>;
+  else if (route.path.startsWith('/source/')) {
+    let key = '';
+    try { key = decodeURIComponent(route.path.slice('/source/'.length)); } catch { /* invalid record */ }
+    page = <Suspense fallback={<div className="page-width feature-page">Loading source reader…</div>}>
+      <SourcePage lawKey={key} file={route.file} line={route.line}/>
+    </Suspense>;
+  }
   else if (route.path === '/coverage') page = <Coverage/>;
   else if (route.path === '/learn') page = <Suspense fallback={<div className="page-width feature-page">Loading example…</div>}><Walkthrough section={route.section}/></Suspense>;
   else if (route.path.startsWith('/guide/')) page = <GuidePage slug={route.path.slice(7)}/>;

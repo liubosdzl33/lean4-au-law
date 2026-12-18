@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import example from './generated-walkthrough.json';
-import { docHref, repo } from './content';
+import { docHref, repo, sourceHref } from './content';
 
 const fields = [
   ['Civil proceeding', 'The proceeding is civil.'],
@@ -74,6 +74,7 @@ export default function Walkthrough({ section }: { section: string | null }) {
         <p>The browser uses a truth table generated from the reviewed rule ledger. Lean checks the repository’s definitions and theorems during the build. This demonstration does not determine admissibility under the whole Act.</p>
         <pre className="walk-code"><code>{example.definition.replaceAll(' && ', ' &&\n    ')}</code></pre>
         <div className="walk-links">
+          <a className="text-link" href={sourceHref(example.source.key, example.source.version_id, 'model', example.definitionLine)}>Read definition in portal</a>
           <a className="text-link" href={repo + '/blob/main/' + leanPath}>Generated Lean source</a>
           <a className="text-link" href={docHref('reproduce')}>Reproduce the checks</a>
           <a className="text-link" href={docHref('contributing')}>Contribute a rule</a>

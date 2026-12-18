@@ -21,6 +21,10 @@ export function docHref(id: string, section?: string): string {
     (section ? '?section=' + encodeURIComponent(section) : '');
 }
 
+export function sourceHref(key: string, version: string, file: 'model' | 'structure', line?: number): string {
+  return '#/source/' + encodeURIComponent(key + ':' + version) + '?file=' + file + (line ? '&line=' + line : '');
+}
+
 export function slug(text: string): string {
   return text.toLowerCase().replace(/<[^>]*>/g, '').replace(/[^\p{L}\p{N}\s_-]/gu, '')
     .trim().replace(/\s+/g, '-');

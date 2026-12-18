@@ -39,8 +39,10 @@ const truthTable = Array.from({ length: 2 ** expectedInputs.length }, (_, mask) 
 });
 const leanSource = await readFile(new URL(
   'LeanAuLaw/Commonwealth/Generated/Reviewed/SourceEvidenceAct1995.lean', root), 'utf8');
-const definition = leanSource.match(
-  /^def evidence_civil_available_expense_exception[^\n]*\n  [^\n]+/m)?.[0];
+const definitionMatch = leanSource.match(
+  /^def evidence_civil_available_expense_exception[^\n]*\n  [^\n]+/m);
+const definition = definitionMatch?.[0];
 if (!definition) throw new Error('Walkthrough Lean definition missing');
+const definitionLine = leanSource.slice(0, definitionMatch.index).split('\n').length;
 await writeFile(fileURLToPath(new URL('../src/generated-walkthrough.json', import.meta.url)),
-  JSON.stringify({ id: rule.id, inputs: expectedInputs, truthTable, source, definition }, null, 2) + '\n');
+  JSON.stringify({ id: rule.id, inputs: expectedInputs, truthTable, source, definition, definitionLine }, null, 2) + '\n');

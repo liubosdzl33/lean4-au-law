@@ -1,0 +1,65 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "111",
+  "provision_key": "v3:4b357de6e0c6a09b6eecb789ef8da5b0ec19816d8ddec7c3144ae1fd9bc2a4f8",
+  "provision_sha256": "564bca2361b46fc9fc7360d3ae9009a385096bbb72c4f937d2abd33bce9b9fed",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "111": {
+      "start": 0,
+      "end": 287,
+      "sha256": "564bca2361b46fc9fc7360d3ae9009a385096bbb72c4f937d2abd33bce9b9fed"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_111_surrender",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "stateParliament",
+        "partOfState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateParliament"
+          },
+          {
+            "var": "partOfState"
+          }
+        ]
+      },
+      "review_note": "A State Parliament may surrender part of its State to the Commonwealth.",
+      "passage_ids": [
+        "111"
+      ]
+    },
+    {
+      "id": "constitution_111_jurisdiction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "surrender",
+        "commonwealthAcceptance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "surrender"
+          },
+          {
+            "var": "commonwealthAcceptance"
+          }
+        ]
+      },
+      "review_note": "On surrender and Commonwealth acceptance the territory becomes subject to exclusive Commonwealth jurisdiction.",
+      "passage_ids": [
+        "111"
+      ]
+    }
+  ]
+}

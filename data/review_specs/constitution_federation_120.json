@@ -1,0 +1,100 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "120",
+  "provision_key": "v3:8b548abe07e71aa7652ad7bf6e41a5be75937ffe029d5de68a38478e4ccd0ea1",
+  "provision_sha256": "dceadb48fccd0cb7fb74489d9bd7923e354c026d1d7fa04264316dad286e2c16",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "120": {
+      "start": 0,
+      "end": 356,
+      "sha256": "dceadb48fccd0cb7fb74489d9bd7923e354c026d1d7fa04264316dad286e2c16"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_120_detention",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "state",
+        "inItsPrisons",
+        "accusedOrConvicted",
+        "offenceAgainstCommonwealthLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state"
+          },
+          {
+            "var": "inItsPrisons"
+          },
+          {
+            "var": "accusedOrConvicted"
+          },
+          {
+            "var": "offenceAgainstCommonwealthLaw"
+          }
+        ]
+      },
+      "review_note": "Every State shall provide for detention in its prisons of persons accused or convicted of Commonwealth offences.",
+      "passage_ids": [
+        "120"
+      ]
+    },
+    {
+      "id": "constitution_120_punishment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "state",
+        "convicted",
+        "offenceAgainstCommonwealthLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state"
+          },
+          {
+            "var": "convicted"
+          },
+          {
+            "var": "offenceAgainstCommonwealthLaw"
+          }
+        ]
+      },
+      "review_note": "Every State shall provide for punishment of persons convicted of Commonwealth offences.",
+      "passage_ids": [
+        "120"
+      ]
+    },
+    {
+      "id": "constitution_120_laws",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "commonwealthParliament",
+        "lawToGiveEffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthParliament"
+          },
+          {
+            "var": "lawToGiveEffect"
+          }
+        ]
+      },
+      "review_note": "The Commonwealth Parliament may make laws to give effect to the provision.",
+      "passage_ids": [
+        "120"
+      ]
+    }
+  ]
+}

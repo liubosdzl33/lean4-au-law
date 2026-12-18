@@ -39,6 +39,8 @@ When Parliament otherwise provides, the default returns `none`.
   91–100, including historical customs and State accounting.
 - The [State powers model](CONSTITUTION_STATES.md) covers selected effects of
   sections 101–110 and 105A, including debt agreements and inconsistency.
+- The [federation model](CONSTITUTION_FEDERATION.md) covers selected effects
+  of sections 111–120, including State relations and constitutional limits.
 - Section 128 models ordinary and alternative submission conditions and
   referendum majorities. The state list must include all States. National
   votes include eligible Territory electors. Affected-state requirements and

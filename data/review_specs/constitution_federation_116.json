@@ -1,0 +1,127 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "116",
+  "provision_key": "v3:4feb59a7f5972e9f58887b0f3db8ee41160f3e212a240ab3afb22305240bd646",
+  "provision_sha256": "7f817ed01de8f62e169087f92825839de805c27a0f52b710a7944e93a343329c",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "116": {
+      "start": 0,
+      "end": 339,
+      "sha256": "7f817ed01de8f62e169087f92825839de805c27a0f52b710a7944e93a343329c"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_116_establish",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "commonwealth",
+        "law",
+        "forEstablishingReligion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealth"
+          },
+          {
+            "var": "law"
+          },
+          {
+            "var": "forEstablishingReligion"
+          }
+        ]
+      },
+      "review_note": "The Commonwealth may not make a law for establishing a religion.",
+      "passage_ids": [
+        "116"
+      ]
+    },
+    {
+      "id": "constitution_116_observance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "commonwealth",
+        "law",
+        "forImposingReligiousObservance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealth"
+          },
+          {
+            "var": "law"
+          },
+          {
+            "var": "forImposingReligiousObservance"
+          }
+        ]
+      },
+      "review_note": "The Commonwealth may not make a law for imposing religious observance.",
+      "passage_ids": [
+        "116"
+      ]
+    },
+    {
+      "id": "constitution_116_exercise",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "commonwealth",
+        "law",
+        "forProhibitingFreeExercise"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealth"
+          },
+          {
+            "var": "law"
+          },
+          {
+            "var": "forProhibitingFreeExercise"
+          }
+        ]
+      },
+      "review_note": "The Commonwealth may not make a law for prohibiting free exercise of religion.",
+      "passage_ids": [
+        "116"
+      ]
+    },
+    {
+      "id": "constitution_116_test",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "religiousTest",
+        "qualification",
+        "commonwealthOfficeOrPublicTrust"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "religiousTest"
+          },
+          {
+            "var": "qualification"
+          },
+          {
+            "var": "commonwealthOfficeOrPublicTrust"
+          }
+        ]
+      },
+      "review_note": "No religious test may be required as a qualification for Commonwealth office or public trust.",
+      "passage_ids": [
+        "116"
+      ]
+    }
+  ]
+}

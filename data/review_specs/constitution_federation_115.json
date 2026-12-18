@@ -1,0 +1,71 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "115",
+  "provision_key": "v3:2abca764507f663a53b23d7d1a3b34b68e827fe268698e1bfef1194b95128084",
+  "provision_sha256": "de6e64efcbd7f6a126745b25b3e4bee64bb91b54bb26f0a8da12849bd2946dd8",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "115": {
+      "start": 0,
+      "end": 139,
+      "sha256": "de6e64efcbd7f6a126745b25b3e4bee64bb91b54bb26f0a8da12849bd2946dd8"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_115_coin",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "state",
+        "coinsMoney"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state"
+          },
+          {
+            "var": "coinsMoney"
+          }
+        ]
+      },
+      "review_note": "A State may not coin money.",
+      "passage_ids": [
+        "115"
+      ]
+    },
+    {
+      "id": "constitution_115_tender",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "state",
+        "makesLegalTenderForDebts",
+        "goldOrSilverCoin"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state"
+          },
+          {
+            "var": "makesLegalTenderForDebts"
+          },
+          {
+            "not": {
+              "var": "goldOrSilverCoin"
+            }
+          }
+        ]
+      },
+      "review_note": "A State may not make anything other than gold or silver coin legal tender in payment of debts.",
+      "passage_ids": [
+        "115"
+      ]
+    }
+  ]
+}

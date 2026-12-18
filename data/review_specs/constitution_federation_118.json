@@ -1,0 +1,46 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "118",
+  "provision_key": "v3:359de75c3530bf85676362a161aaa3015e3f7d711996292477ed24a2593c4c93",
+  "provision_sha256": "f3d435d53f77e7705d79653c33b693ecd2f44f6242ad8b2e95a28aaa672f9bd6",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "118": {
+      "start": 0,
+      "end": 194,
+      "sha256": "f3d435d53f77e7705d79653c33b693ecd2f44f6242ad8b2e95a28aaa672f9bd6"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_118_credit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "throughoutCommonwealth",
+        "stateSource",
+        "lawPublicActRecordOrJudicialProceeding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "throughoutCommonwealth"
+          },
+          {
+            "var": "stateSource"
+          },
+          {
+            "var": "lawPublicActRecordOrJudicialProceeding"
+          }
+        ]
+      },
+      "review_note": "Full faith and credit is due throughout the Commonwealth to the laws, public Acts and records, and judicial proceedings of every State.",
+      "passage_ids": [
+        "118"
+      ]
+    }
+  ]
+}

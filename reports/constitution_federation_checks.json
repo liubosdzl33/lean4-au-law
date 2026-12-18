@@ -1,0 +1,58 @@
+{
+  "model_sha256": "27dfc05d23532aa48be8671fcf49277c54022b95d12062173f686728711c693f",
+  "spec_sha256": {
+    "111": "18b95f1aa89fcd044455fef0e895a819c2e8268f91b21436514564eb0635c7bf",
+    "112": "358705334771408ab9ad4f070ccd0bd6f3b591880d20930d930d838f784b22a2",
+    "113": "87e07af6d4429234173b09601780fe6b0c99465eead854ef9c8ab8468f4ca824",
+    "114": "f9371566eea9bf4f43232d9b9d9dce4837249f71a6f2b3abc2de4b6066c293bc",
+    "115": "779f86fa07016b7f1a8b1fc7730d31f2ef121fb9937dc052a1e32dbd26a665f3",
+    "116": "33ccd83666cfcfc971c81f198811676bee86051918c1345813aeb6c7721b3c92",
+    "117": "5d5f649687cb7e327d0ea4004ea1a565531a58f3a79dfb044c56f6430c11ee3b",
+    "118": "5dad8daa86e53624b3b445d88d55a43f8a8b8f328feb37cbeee0cc080832bb66",
+    "119": "f7a6d19ac51a1959705e33349e21e131dc5d74a5682052ed7df5d90a5fdc42e0",
+    "120": "f78a6b3ff148b7a88f675e6fdfc772724bec2dcd40604cffdee42e4516cd125a"
+  },
+  "draft_sha256": "b714e4407c3b8b99c02eb194f83dbcbed8c1295235718b7eab1834eb3334ce91",
+  "checks": {
+    "surrender111": 4,
+    "jurisdiction111": 4,
+    "annul112": 4,
+    "cthTax114": 4,
+    "coin115": 4,
+    "test116": 8,
+    "punishment120": 8,
+    "stateTax114": 8,
+    "tender115": 8,
+    "law120": 8,
+    "levy112": 16,
+    "liquor113": 16,
+    "force114": 16,
+    "detention120": 16,
+    "protect119": 16,
+    "protect119noApplication": 16,
+    "resident117": 32,
+    "religion116": 16,
+    "religiousPurposes116": 32,
+    "credit118": 16,
+    "net112": 32
+  },
+  "draft_review": {
+    "111": "A State Parliament may surrender territory. Exclusive Commonwealth jurisdiction follows surrender and acceptance.",
+    "112": "Necessary inspection charges may be levied after uniform duties. Net proceeds go to the Commonwealth and its Parliament may annul the inspection laws.",
+    "113": "Intoxicating liquids entering a State or remaining for use, consumption, sale or storage are subject to State laws as if produced there.",
+    "114": "State action and State taxation of Commonwealth property require Commonwealth parliamentary consent. Commonwealth taxation of State property has a separate prohibition.",
+    "115": "States may not coin money or make anything but gold or silver coin legal tender for debts.",
+    "116": "The three religious-law purposes and the religious qualification prohibition are distinct.",
+    "117": "The comparison is with a subject resident in the other State. Modern legal classifications are supplied.",
+    "118": "Full faith and credit covers State laws, public Acts and records, and judicial proceedings throughout the Commonwealth.",
+    "119": "The Commonwealth's protection obligation against invasion does not require a State application. Domestic violence requires application by the State Executive Government.",
+    "120": "States provide for detention of accused or convicted Commonwealth offenders and punishment of convicted offenders. Commonwealth Parliament may implement the provision."
+  },
+  "usage": {
+    "prompt_tokens": 3534,
+    "generated_tokens": 1479,
+    "load_duration_ns": 1377666242,
+    "total_duration_ns": 17260323026
+  },
+  "limits": "Legal classifications and constitutional interpretation are supplied. Finite checks do not establish legal correctness."
+}

@@ -191993,6 +191993,672 @@
       "excerpt_sha256": "9e3f02b8473bac6a4ace3581a1243505f788f8bdcb7a584b760948fb69e0831e",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter V. — The States. / section 110 Provisions referring to Governor."
+    },
+    {
+      "id": "constitution_111_surrender",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A State Parliament may surrender part of its State to the Commonwealth.",
+      "boolean_inputs": [
+        "stateParliament",
+        "partOfState"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "stateParliament"
+          },
+          {
+            "var": "partOfState"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "111",
+      "provision_key": "v3:4b357de6e0c6a09b6eecb789ef8da5b0ec19816d8ddec7c3144ae1fd9bc2a4f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "564bca2361b46fc9fc7360d3ae9009a385096bbb72c4f937d2abd33bce9b9fed",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 111 States may surrender territory."
+    },
+    {
+      "id": "constitution_111_jurisdiction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On surrender and Commonwealth acceptance the territory becomes subject to exclusive Commonwealth jurisdiction.",
+      "boolean_inputs": [
+        "surrender",
+        "commonwealthAcceptance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "surrender"
+          },
+          {
+            "var": "commonwealthAcceptance"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "111",
+      "provision_key": "v3:4b357de6e0c6a09b6eecb789ef8da5b0ec19816d8ddec7c3144ae1fd9bc2a4f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "564bca2361b46fc9fc7360d3ae9009a385096bbb72c4f937d2abd33bce9b9fed",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 111 States may surrender territory."
+    },
+    {
+      "id": "constitution_112_levy",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After uniform duties a State may levy necessary inspection-law charges on imports, exports or goods entering or leaving.",
+      "boolean_inputs": [
+        "uniformDutiesImposed",
+        "stateCharge",
+        "importsExportsOrTransit",
+        "necessaryForStateInspectionLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "uniformDutiesImposed"
+          },
+          {
+            "var": "stateCharge"
+          },
+          {
+            "var": "importsExportsOrTransit"
+          },
+          {
+            "var": "necessaryForStateInspectionLaw"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "112",
+      "provision_key": "v3:eeb5f82f5b4c4ff0a8eb4e4c6df79bb7213363a2c075e4206fbe8c3c47207688",
+      "extractor_version": 5,
+      "excerpt_sha256": "693a6516dc614bbddbba824b90916654d138e8a1308f0a11752e069f8f7d33ab",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 112 States may levy charges for inspection laws."
+    },
+    {
+      "id": "constitution_112_net",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Net proceeds of such charges are for Commonwealth use.",
+      "boolean_inputs": [
+        "netProceedsOfSuchCharges"
+      ],
+      "formula": {
+        "var": "netProceedsOfSuchCharges"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "112",
+      "provision_key": "v3:eeb5f82f5b4c4ff0a8eb4e4c6df79bb7213363a2c075e4206fbe8c3c47207688",
+      "extractor_version": 5,
+      "excerpt_sha256": "693a6516dc614bbddbba824b90916654d138e8a1308f0a11752e069f8f7d33ab",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 112 States may levy charges for inspection laws."
+    },
+    {
+      "id": "constitution_112_annul",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commonwealth Parliament may annul such inspection laws.",
+      "boolean_inputs": [
+        "commonwealthParliament",
+        "suchInspectionLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthParliament"
+          },
+          {
+            "var": "suchInspectionLaw"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "112",
+      "provision_key": "v3:eeb5f82f5b4c4ff0a8eb4e4c6df79bb7213363a2c075e4206fbe8c3c47207688",
+      "extractor_version": 5,
+      "excerpt_sha256": "693a6516dc614bbddbba824b90916654d138e8a1308f0a11752e069f8f7d33ab",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 112 States may levy charges for inspection laws."
+    },
+    {
+      "id": "constitution_113_state_law",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Intoxicating liquids entering a State or remaining for the specified purposes are subject to State law as if produced there.",
+      "boolean_inputs": [
+        "intoxicatingLiquid",
+        "passingIntoState",
+        "remainingInState",
+        "useConsumptionSaleOrStorage"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "intoxicatingLiquid"
+          },
+          {
+            "or": [
+              {
+                "var": "passingIntoState"
+              },
+              {
+                "and": [
+                  {
+                    "var": "remainingInState"
+                  },
+                  {
+                    "var": "useConsumptionSaleOrStorage"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "113",
+      "provision_key": "v3:528294314ff52f479de8c8d7d69646de913680bb0d51a6624fbac5a3b57d93f8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f23b5b9c880e05bd8080b2478f0e0fd2f4628fd1d8a9108b036dbbe58fe84e31",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 113 Intoxicating liquids."
+    },
+    {
+      "id": "constitution_114_force",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A State may not raise or maintain a naval or military force without Commonwealth parliamentary consent.",
+      "boolean_inputs": [
+        "state",
+        "raiseOrMaintain",
+        "navalOrMilitaryForce",
+        "commonwealthParliamentConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state"
+          },
+          {
+            "var": "raiseOrMaintain"
+          },
+          {
+            "var": "navalOrMilitaryForce"
+          },
+          {
+            "not": {
+              "var": "commonwealthParliamentConsent"
+            }
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "114",
+      "provision_key": "v3:faf39059e49fbc1840824b5e2c09cb77c4ac59a0146c67925aaa74d581073432",
+      "extractor_version": 5,
+      "excerpt_sha256": "dc19d2386b4f5882460c334a29283350c684e8b884a3283edd68eafcfad23207",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 114 States may not raise forces. Taxation of property of Commonwealth or State."
+    },
+    {
+      "id": "constitution_114_state_tax",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A State may not tax Commonwealth property without Commonwealth parliamentary consent.",
+      "boolean_inputs": [
+        "state",
+        "taxOnCommonwealthProperty",
+        "commonwealthParliamentConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state"
+          },
+          {
+            "var": "taxOnCommonwealthProperty"
+          },
+          {
+            "not": {
+              "var": "commonwealthParliamentConsent"
+            }
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "114",
+      "provision_key": "v3:faf39059e49fbc1840824b5e2c09cb77c4ac59a0146c67925aaa74d581073432",
+      "extractor_version": 5,
+      "excerpt_sha256": "dc19d2386b4f5882460c334a29283350c684e8b884a3283edd68eafcfad23207",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 114 States may not raise forces. Taxation of property of Commonwealth or State."
+    },
+    {
+      "id": "constitution_114_commonwealth_tax",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commonwealth may not tax property belonging to a State.",
+      "boolean_inputs": [
+        "commonwealth",
+        "taxOnStateProperty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealth"
+          },
+          {
+            "var": "taxOnStateProperty"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "114",
+      "provision_key": "v3:faf39059e49fbc1840824b5e2c09cb77c4ac59a0146c67925aaa74d581073432",
+      "extractor_version": 5,
+      "excerpt_sha256": "dc19d2386b4f5882460c334a29283350c684e8b884a3283edd68eafcfad23207",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 114 States may not raise forces. Taxation of property of Commonwealth or State."
+    },
+    {
+      "id": "constitution_115_coin",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A State may not coin money.",
+      "boolean_inputs": [
+        "state",
+        "coinsMoney"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state"
+          },
+          {
+            "var": "coinsMoney"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "115",
+      "provision_key": "v3:2abca764507f663a53b23d7d1a3b34b68e827fe268698e1bfef1194b95128084",
+      "extractor_version": 5,
+      "excerpt_sha256": "de6e64efcbd7f6a126745b25b3e4bee64bb91b54bb26f0a8da12849bd2946dd8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 115 States not to coin money."
+    },
+    {
+      "id": "constitution_115_tender",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A State may not make anything other than gold or silver coin legal tender in payment of debts.",
+      "boolean_inputs": [
+        "state",
+        "makesLegalTenderForDebts",
+        "goldOrSilverCoin"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state"
+          },
+          {
+            "var": "makesLegalTenderForDebts"
+          },
+          {
+            "not": {
+              "var": "goldOrSilverCoin"
+            }
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "115",
+      "provision_key": "v3:2abca764507f663a53b23d7d1a3b34b68e827fe268698e1bfef1194b95128084",
+      "extractor_version": 5,
+      "excerpt_sha256": "de6e64efcbd7f6a126745b25b3e4bee64bb91b54bb26f0a8da12849bd2946dd8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 115 States not to coin money."
+    },
+    {
+      "id": "constitution_116_establish",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commonwealth may not make a law for establishing a religion.",
+      "boolean_inputs": [
+        "commonwealth",
+        "law",
+        "forEstablishingReligion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealth"
+          },
+          {
+            "var": "law"
+          },
+          {
+            "var": "forEstablishingReligion"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "116",
+      "provision_key": "v3:4feb59a7f5972e9f58887b0f3db8ee41160f3e212a240ab3afb22305240bd646",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f817ed01de8f62e169087f92825839de805c27a0f52b710a7944e93a343329c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 116 Commonwealth not to legislate in respect of religion."
+    },
+    {
+      "id": "constitution_116_observance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commonwealth may not make a law for imposing religious observance.",
+      "boolean_inputs": [
+        "commonwealth",
+        "law",
+        "forImposingReligiousObservance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealth"
+          },
+          {
+            "var": "law"
+          },
+          {
+            "var": "forImposingReligiousObservance"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "116",
+      "provision_key": "v3:4feb59a7f5972e9f58887b0f3db8ee41160f3e212a240ab3afb22305240bd646",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f817ed01de8f62e169087f92825839de805c27a0f52b710a7944e93a343329c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 116 Commonwealth not to legislate in respect of religion."
+    },
+    {
+      "id": "constitution_116_exercise",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commonwealth may not make a law for prohibiting free exercise of religion.",
+      "boolean_inputs": [
+        "commonwealth",
+        "law",
+        "forProhibitingFreeExercise"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealth"
+          },
+          {
+            "var": "law"
+          },
+          {
+            "var": "forProhibitingFreeExercise"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "116",
+      "provision_key": "v3:4feb59a7f5972e9f58887b0f3db8ee41160f3e212a240ab3afb22305240bd646",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f817ed01de8f62e169087f92825839de805c27a0f52b710a7944e93a343329c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 116 Commonwealth not to legislate in respect of religion."
+    },
+    {
+      "id": "constitution_116_test",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "No religious test may be required as a qualification for Commonwealth office or public trust.",
+      "boolean_inputs": [
+        "religiousTest",
+        "qualification",
+        "commonwealthOfficeOrPublicTrust"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "religiousTest"
+          },
+          {
+            "var": "qualification"
+          },
+          {
+            "var": "commonwealthOfficeOrPublicTrust"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "116",
+      "provision_key": "v3:4feb59a7f5972e9f58887b0f3db8ee41160f3e212a240ab3afb22305240bd646",
+      "extractor_version": 5,
+      "excerpt_sha256": "7f817ed01de8f62e169087f92825839de805c27a0f52b710a7944e93a343329c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 116 Commonwealth not to legislate in respect of religion."
+    },
+    {
+      "id": "constitution_117_discrimination",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A subject resident in one State is protected in another from disability or discrimination not equally applicable if resident there.",
+      "boolean_inputs": [
+        "subjectOfQueen",
+        "residentInState",
+        "inOtherState",
+        "disabilityOrDiscrimination",
+        "notEqualIfResidentThere"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subjectOfQueen"
+          },
+          {
+            "var": "residentInState"
+          },
+          {
+            "var": "inOtherState"
+          },
+          {
+            "var": "disabilityOrDiscrimination"
+          },
+          {
+            "var": "notEqualIfResidentThere"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "117",
+      "provision_key": "v3:7d57147904592724e432e841882ae0bdd88b171cc5af7a47b66b25014d93e27c",
+      "extractor_version": 5,
+      "excerpt_sha256": "028904df3a97d899f84a93040780463dea03300116f4654df5a64c2e53e33aab",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 117 Rights of residents in States."
+    },
+    {
+      "id": "constitution_118_credit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Full faith and credit is due throughout the Commonwealth to the laws, public Acts and records, and judicial proceedings of every State.",
+      "boolean_inputs": [
+        "throughoutCommonwealth",
+        "stateSource",
+        "lawPublicActRecordOrJudicialProceeding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "throughoutCommonwealth"
+          },
+          {
+            "var": "stateSource"
+          },
+          {
+            "var": "lawPublicActRecordOrJudicialProceeding"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "118",
+      "provision_key": "v3:359de75c3530bf85676362a161aaa3015e3f7d711996292477ed24a2593c4c93",
+      "extractor_version": 5,
+      "excerpt_sha256": "f3d435d53f77e7705d79653c33b693ecd2f44f6242ad8b2e95a28aaa672f9bd6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 118 Recognition of laws & c. of States."
+    },
+    {
+      "id": "constitution_119_invasion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commonwealth shall protect every State against invasion.",
+      "boolean_inputs": [
+        "commonwealth",
+        "state",
+        "invasion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealth"
+          },
+          {
+            "var": "state"
+          },
+          {
+            "var": "invasion"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "119",
+      "provision_key": "v3:1dfbad2882633c660a8562cd1497280154498124149c223603de85df868f4f65",
+      "extractor_version": 5,
+      "excerpt_sha256": "a3e452868061b2a39edfe2ddcd53ef50549e1a90de4e18a432bc70aed9e4ee3d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 119 Protection of States from invasion and violence."
+    },
+    {
+      "id": "constitution_119_domestic",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Protection against domestic violence is on application of the State Executive Government.",
+      "boolean_inputs": [
+        "commonwealth",
+        "state",
+        "domesticViolence",
+        "applicationByStateExecutive"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealth"
+          },
+          {
+            "var": "state"
+          },
+          {
+            "var": "domesticViolence"
+          },
+          {
+            "var": "applicationByStateExecutive"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "119",
+      "provision_key": "v3:1dfbad2882633c660a8562cd1497280154498124149c223603de85df868f4f65",
+      "extractor_version": 5,
+      "excerpt_sha256": "a3e452868061b2a39edfe2ddcd53ef50549e1a90de4e18a432bc70aed9e4ee3d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 119 Protection of States from invasion and violence."
+    },
+    {
+      "id": "constitution_120_detention",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Every State shall provide for detention in its prisons of persons accused or convicted of Commonwealth offences.",
+      "boolean_inputs": [
+        "state",
+        "inItsPrisons",
+        "accusedOrConvicted",
+        "offenceAgainstCommonwealthLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state"
+          },
+          {
+            "var": "inItsPrisons"
+          },
+          {
+            "var": "accusedOrConvicted"
+          },
+          {
+            "var": "offenceAgainstCommonwealthLaw"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "120",
+      "provision_key": "v3:8b548abe07e71aa7652ad7bf6e41a5be75937ffe029d5de68a38478e4ccd0ea1",
+      "extractor_version": 5,
+      "excerpt_sha256": "dceadb48fccd0cb7fb74489d9bd7923e354c026d1d7fa04264316dad286e2c16",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 120 Custody of offenders against laws of the Commonwealth."
+    },
+    {
+      "id": "constitution_120_punishment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Every State shall provide for punishment of persons convicted of Commonwealth offences.",
+      "boolean_inputs": [
+        "state",
+        "convicted",
+        "offenceAgainstCommonwealthLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "state"
+          },
+          {
+            "var": "convicted"
+          },
+          {
+            "var": "offenceAgainstCommonwealthLaw"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "120",
+      "provision_key": "v3:8b548abe07e71aa7652ad7bf6e41a5be75937ffe029d5de68a38478e4ccd0ea1",
+      "extractor_version": 5,
+      "excerpt_sha256": "dceadb48fccd0cb7fb74489d9bd7923e354c026d1d7fa04264316dad286e2c16",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 120 Custody of offenders against laws of the Commonwealth."
+    },
+    {
+      "id": "constitution_120_laws",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Commonwealth Parliament may make laws to give effect to the provision.",
+      "boolean_inputs": [
+        "commonwealthParliament",
+        "lawToGiveEffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthParliament"
+          },
+          {
+            "var": "lawToGiveEffect"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "120",
+      "provision_key": "v3:8b548abe07e71aa7652ad7bf6e41a5be75937ffe029d5de68a38478e4ccd0ea1",
+      "extractor_version": 5,
+      "excerpt_sha256": "dceadb48fccd0cb7fb74489d9bd7923e354c026d1d7fa04264316dad286e2c16",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter V. — The States. / section 120 Custody of offenders against laws of the Commonwealth."
     }
   ]
 }

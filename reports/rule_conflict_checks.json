@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "3198c53aaf610fc4251fe46e275060ad7a264da9bd5559be11cb83db9838f446",
+  "scenarios_sha256": "1b982272e82c30e604154c440d1a58059c8cd89a62d0a1b01b2c210a4108dee9",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -25344,6 +25344,223 @@
           "source_key": "commonwealth-of-australia-constitution-act",
           "provision": "109",
           "sha256": "e4e80f2c5ce59cac0d4279df64ff4e07582909268e729aa9bd979892a8d98ddb"
+        }
+      ]
+    },
+    {
+      "id": "constitution-federation-unaccepted-territory",
+      "interpretation": "Exclusive jurisdiction under section 111 requires Commonwealth acceptance.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_111_jurisdiction",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "111",
+          "sha256": "c688674cc746f885b88a3d9d8637b3aa83fbb8e8af650822343dc7ba4b74d39b"
+        }
+      ]
+    },
+    {
+      "id": "constitution-federation-inspection-before-uniform",
+      "interpretation": "The section 112 levy follows imposition of uniform duties.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_112_levy",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "112",
+          "sha256": "9745a8c94f8914aa7bf2398ed6cda76a5488d9cb988ec20481c585f188b8e0c7"
+        }
+      ]
+    },
+    {
+      "id": "constitution-federation-inspection-unnecessary",
+      "interpretation": "The charge must be necessary for executing State inspection laws.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_112_levy",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "112",
+          "sha256": "9745a8c94f8914aa7bf2398ed6cda76a5488d9cb988ec20481c585f188b8e0c7"
+        }
+      ]
+    },
+    {
+      "id": "constitution-federation-state-force-with-consent",
+      "interpretation": "The section 114 restriction on State forces is qualified by parliamentary consent.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_114_force",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "114",
+          "sha256": "fa3ceb8c5856604b306fab51f0b43ed0ebc80c072582a90b3ca292ebde42aabd"
+        }
+      ]
+    },
+    {
+      "id": "constitution-federation-state-tax-with-consent",
+      "interpretation": "The State tax restriction is qualified by Commonwealth parliamentary consent.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_114_state_tax",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "114",
+          "sha256": "44f46c96dbe90075e9c8a713fe6bbefbac2943516bd7ae21f07e264628dd4979"
+        }
+      ]
+    },
+    {
+      "id": "constitution-federation-coin-tender-exception",
+      "interpretation": "The tender restriction excludes gold or silver coin.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_115_tender",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "115",
+          "sha256": "ec0796756beb03dd936cfb1ac7c82fd086017f7d07296e13d361c62ae7782159"
+        }
+      ]
+    },
+    {
+      "id": "constitution-federation-religious-purposes-overlap",
+      "interpretation": "A law may have multiple prohibited purposes. The two restrictions can apply together.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 2,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "commonwealth": true,
+          "law": true,
+          "establish": true,
+          "observance": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_116_establish",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "116",
+          "sha256": "c37deec6c46092bca038296925116bd971ed2ea9d3a57488187a0aa77b6434da"
+        },
+        {
+          "id": "constitution_116_observance",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "116",
+          "sha256": "7a8118bc333f8f2861f98bdc250326a5c1cf6a5b925f24a50240d2bcf0a5f324"
+        }
+      ]
+    },
+    {
+      "id": "constitution-federation-resident-equal",
+      "interpretation": "Section 117 uses the resident comparator in the other State.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_117_discrimination",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "117",
+          "sha256": "d30b359967679ca6b62c73c68cb4953236bbababa1b4bdcd43824a752ec583d4"
+        }
+      ]
+    },
+    {
+      "id": "constitution-federation-domestic-without-application",
+      "interpretation": "The domestic-violence obligation requires a State Executive application.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_119_domestic",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "119",
+          "sha256": "5e958bd56c3a198635c51bcbdce3703d25163bbb5ffbe40867b06c9618eb2df2"
+        }
+      ]
+    },
+    {
+      "id": "constitution-federation-detention-and-punishment",
+      "interpretation": "For a convicted person, the separate provision duties may overlap when the detention conditions also hold.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 2,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "state": true,
+          "prison": true,
+          "accusedOrConvicted": true,
+          "convicted": true,
+          "offence": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_120_detention",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "120",
+          "sha256": "4263db9ed8b094f1a5b844c3049fb0f80bc72c8e6d2c9f679536b0e520230197"
+        },
+        {
+          "id": "constitution_120_punishment",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "120",
+          "sha256": "24890378c6eb3ff056bb6d976dfa4b4b92aac7a2238d6e996c71d102f9217579"
         }
       ]
     }

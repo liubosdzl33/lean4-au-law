@@ -6742,6 +6742,465 @@ theorem constitution_110_governor_depends_on_governorForTimeBeingOrChiefExecutiv
 theorem constitution_110_governor_rejecting_assignment :
     constitution_110_governor false false = false := rfl
 
+/- Reviewed on 2026-12-18. A State Parliament may surrender part of its State to the Commonwealth.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 111 States may surrender territory..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 564bca2361b46fc9fc7360d3ae9009a385096bbb72c4f937d2abd33bce9b9fed. -/
+def constitution_111_surrender (stateParliament partOfState : Bool) : Bool :=
+  (stateParliament && partOfState)
+theorem constitution_111_surrender_satisfying_assignment :
+    constitution_111_surrender true true = true := rfl
+theorem constitution_111_surrender_depends_on_stateParliament :
+    (constitution_111_surrender false true = false) ∧
+      constitution_111_surrender true true = true := by constructor <;> rfl
+theorem constitution_111_surrender_depends_on_partOfState :
+    (constitution_111_surrender true false = false) ∧
+      constitution_111_surrender true true = true := by constructor <;> rfl
+theorem constitution_111_surrender_rejecting_assignment :
+    constitution_111_surrender false false = false := rfl
+
+/- Reviewed on 2026-12-18. On surrender and Commonwealth acceptance the territory becomes subject to exclusive Commonwealth jurisdiction.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 111 States may surrender territory..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 564bca2361b46fc9fc7360d3ae9009a385096bbb72c4f937d2abd33bce9b9fed. -/
+def constitution_111_jurisdiction (surrender commonwealthAcceptance : Bool) : Bool :=
+  (surrender && commonwealthAcceptance)
+theorem constitution_111_jurisdiction_satisfying_assignment :
+    constitution_111_jurisdiction true true = true := rfl
+theorem constitution_111_jurisdiction_depends_on_surrender :
+    (constitution_111_jurisdiction false true = false) ∧
+      constitution_111_jurisdiction true true = true := by constructor <;> rfl
+theorem constitution_111_jurisdiction_depends_on_commonwealthAcceptance :
+    (constitution_111_jurisdiction true false = false) ∧
+      constitution_111_jurisdiction true true = true := by constructor <;> rfl
+theorem constitution_111_jurisdiction_rejecting_assignment :
+    constitution_111_jurisdiction false false = false := rfl
+
+/- Reviewed on 2026-12-18. After uniform duties a State may levy necessary inspection-law charges on imports, exports or goods entering or leaving.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 112 States may levy charges for inspection laws..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 693a6516dc614bbddbba824b90916654d138e8a1308f0a11752e069f8f7d33ab. -/
+def constitution_112_levy (uniformDutiesImposed stateCharge importsExportsOrTransit necessaryForStateInspectionLaw : Bool) : Bool :=
+  (uniformDutiesImposed && stateCharge && importsExportsOrTransit && necessaryForStateInspectionLaw)
+theorem constitution_112_levy_satisfying_assignment :
+    constitution_112_levy true true true true = true := rfl
+theorem constitution_112_levy_depends_on_uniformDutiesImposed :
+    (constitution_112_levy false true true true = false) ∧
+      constitution_112_levy true true true true = true := by constructor <;> rfl
+theorem constitution_112_levy_depends_on_stateCharge :
+    (constitution_112_levy true false true true = false) ∧
+      constitution_112_levy true true true true = true := by constructor <;> rfl
+theorem constitution_112_levy_depends_on_importsExportsOrTransit :
+    (constitution_112_levy true true false true = false) ∧
+      constitution_112_levy true true true true = true := by constructor <;> rfl
+theorem constitution_112_levy_depends_on_necessaryForStateInspectionLaw :
+    (constitution_112_levy true true true false = false) ∧
+      constitution_112_levy true true true true = true := by constructor <;> rfl
+theorem constitution_112_levy_rejecting_assignment :
+    constitution_112_levy false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Net proceeds of such charges are for Commonwealth use.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 112 States may levy charges for inspection laws..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 693a6516dc614bbddbba824b90916654d138e8a1308f0a11752e069f8f7d33ab. -/
+def constitution_112_net (netProceedsOfSuchCharges : Bool) : Bool :=
+  netProceedsOfSuchCharges
+theorem constitution_112_net_satisfying_assignment :
+    constitution_112_net true = true := rfl
+theorem constitution_112_net_depends_on_netProceedsOfSuchCharges :
+    (constitution_112_net false = false) ∧
+      constitution_112_net true = true := by constructor <;> rfl
+theorem constitution_112_net_rejecting_assignment :
+    constitution_112_net false = false := rfl
+
+/- Reviewed on 2026-12-18. The Commonwealth Parliament may annul such inspection laws.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 112 States may levy charges for inspection laws..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 693a6516dc614bbddbba824b90916654d138e8a1308f0a11752e069f8f7d33ab. -/
+def constitution_112_annul (commonwealthParliament suchInspectionLaw : Bool) : Bool :=
+  (commonwealthParliament && suchInspectionLaw)
+theorem constitution_112_annul_satisfying_assignment :
+    constitution_112_annul true true = true := rfl
+theorem constitution_112_annul_depends_on_commonwealthParliament :
+    (constitution_112_annul false true = false) ∧
+      constitution_112_annul true true = true := by constructor <;> rfl
+theorem constitution_112_annul_depends_on_suchInspectionLaw :
+    (constitution_112_annul true false = false) ∧
+      constitution_112_annul true true = true := by constructor <;> rfl
+theorem constitution_112_annul_rejecting_assignment :
+    constitution_112_annul false false = false := rfl
+
+/- Reviewed on 2026-12-18. Intoxicating liquids entering a State or remaining for the specified purposes are subject to State law as if produced there.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 113 Intoxicating liquids..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: f23b5b9c880e05bd8080b2478f0e0fd2f4628fd1d8a9108b036dbbe58fe84e31. -/
+def constitution_113_state_law (intoxicatingLiquid passingIntoState remainingInState useConsumptionSaleOrStorage : Bool) : Bool :=
+  (intoxicatingLiquid && (passingIntoState || (remainingInState && useConsumptionSaleOrStorage)))
+theorem constitution_113_state_law_satisfying_assignment :
+    constitution_113_state_law true false true true = true := rfl
+theorem constitution_113_state_law_depends_on_intoxicatingLiquid :
+    (constitution_113_state_law false false true true = false) ∧
+      constitution_113_state_law true false true true = true := by constructor <;> rfl
+theorem constitution_113_state_law_depends_on_passingIntoState :
+    (constitution_113_state_law true false false false = false) ∧
+      constitution_113_state_law true true false false = true := by constructor <;> rfl
+theorem constitution_113_state_law_depends_on_remainingInState :
+    (constitution_113_state_law true false false true = false) ∧
+      constitution_113_state_law true false true true = true := by constructor <;> rfl
+theorem constitution_113_state_law_depends_on_useConsumptionSaleOrStorage :
+    (constitution_113_state_law true false true false = false) ∧
+      constitution_113_state_law true false true true = true := by constructor <;> rfl
+theorem constitution_113_state_law_rejecting_assignment :
+    constitution_113_state_law false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A State may not raise or maintain a naval or military force without Commonwealth parliamentary consent.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 114 States may not raise forces. Taxation of property of Commonwealth or State..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: dc19d2386b4f5882460c334a29283350c684e8b884a3283edd68eafcfad23207. -/
+def constitution_114_force (state raiseOrMaintain navalOrMilitaryForce commonwealthParliamentConsent : Bool) : Bool :=
+  (state && raiseOrMaintain && navalOrMilitaryForce && (!commonwealthParliamentConsent))
+theorem constitution_114_force_satisfying_assignment :
+    constitution_114_force true true true false = true := rfl
+theorem constitution_114_force_depends_on_state :
+    (constitution_114_force false true true false = false) ∧
+      constitution_114_force true true true false = true := by constructor <;> rfl
+theorem constitution_114_force_depends_on_raiseOrMaintain :
+    (constitution_114_force true false true false = false) ∧
+      constitution_114_force true true true false = true := by constructor <;> rfl
+theorem constitution_114_force_depends_on_navalOrMilitaryForce :
+    (constitution_114_force true true false false = false) ∧
+      constitution_114_force true true true false = true := by constructor <;> rfl
+theorem constitution_114_force_depends_on_commonwealthParliamentConsent :
+    (constitution_114_force true true true false = true) ∧
+      constitution_114_force true true true true = false := by constructor <;> rfl
+theorem constitution_114_force_rejecting_assignment :
+    constitution_114_force false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A State may not tax Commonwealth property without Commonwealth parliamentary consent.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 114 States may not raise forces. Taxation of property of Commonwealth or State..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: dc19d2386b4f5882460c334a29283350c684e8b884a3283edd68eafcfad23207. -/
+def constitution_114_state_tax (state taxOnCommonwealthProperty commonwealthParliamentConsent : Bool) : Bool :=
+  (state && taxOnCommonwealthProperty && (!commonwealthParliamentConsent))
+theorem constitution_114_state_tax_satisfying_assignment :
+    constitution_114_state_tax true true false = true := rfl
+theorem constitution_114_state_tax_depends_on_state :
+    (constitution_114_state_tax false true false = false) ∧
+      constitution_114_state_tax true true false = true := by constructor <;> rfl
+theorem constitution_114_state_tax_depends_on_taxOnCommonwealthProperty :
+    (constitution_114_state_tax true false false = false) ∧
+      constitution_114_state_tax true true false = true := by constructor <;> rfl
+theorem constitution_114_state_tax_depends_on_commonwealthParliamentConsent :
+    (constitution_114_state_tax true true false = true) ∧
+      constitution_114_state_tax true true true = false := by constructor <;> rfl
+theorem constitution_114_state_tax_rejecting_assignment :
+    constitution_114_state_tax false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Commonwealth may not tax property belonging to a State.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 114 States may not raise forces. Taxation of property of Commonwealth or State..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: dc19d2386b4f5882460c334a29283350c684e8b884a3283edd68eafcfad23207. -/
+def constitution_114_commonwealth_tax (commonwealth taxOnStateProperty : Bool) : Bool :=
+  (commonwealth && taxOnStateProperty)
+theorem constitution_114_commonwealth_tax_satisfying_assignment :
+    constitution_114_commonwealth_tax true true = true := rfl
+theorem constitution_114_commonwealth_tax_depends_on_commonwealth :
+    (constitution_114_commonwealth_tax false true = false) ∧
+      constitution_114_commonwealth_tax true true = true := by constructor <;> rfl
+theorem constitution_114_commonwealth_tax_depends_on_taxOnStateProperty :
+    (constitution_114_commonwealth_tax true false = false) ∧
+      constitution_114_commonwealth_tax true true = true := by constructor <;> rfl
+theorem constitution_114_commonwealth_tax_rejecting_assignment :
+    constitution_114_commonwealth_tax false false = false := rfl
+
+/- Reviewed on 2026-12-18. A State may not coin money.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 115 States not to coin money..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: de6e64efcbd7f6a126745b25b3e4bee64bb91b54bb26f0a8da12849bd2946dd8. -/
+def constitution_115_coin (state coinsMoney : Bool) : Bool :=
+  (state && coinsMoney)
+theorem constitution_115_coin_satisfying_assignment :
+    constitution_115_coin true true = true := rfl
+theorem constitution_115_coin_depends_on_state :
+    (constitution_115_coin false true = false) ∧
+      constitution_115_coin true true = true := by constructor <;> rfl
+theorem constitution_115_coin_depends_on_coinsMoney :
+    (constitution_115_coin true false = false) ∧
+      constitution_115_coin true true = true := by constructor <;> rfl
+theorem constitution_115_coin_rejecting_assignment :
+    constitution_115_coin false false = false := rfl
+
+/- Reviewed on 2026-12-18. A State may not make anything other than gold or silver coin legal tender in payment of debts.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 115 States not to coin money..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: de6e64efcbd7f6a126745b25b3e4bee64bb91b54bb26f0a8da12849bd2946dd8. -/
+def constitution_115_tender (state makesLegalTenderForDebts goldOrSilverCoin : Bool) : Bool :=
+  (state && makesLegalTenderForDebts && (!goldOrSilverCoin))
+theorem constitution_115_tender_satisfying_assignment :
+    constitution_115_tender true true false = true := rfl
+theorem constitution_115_tender_depends_on_state :
+    (constitution_115_tender false true false = false) ∧
+      constitution_115_tender true true false = true := by constructor <;> rfl
+theorem constitution_115_tender_depends_on_makesLegalTenderForDebts :
+    (constitution_115_tender true false false = false) ∧
+      constitution_115_tender true true false = true := by constructor <;> rfl
+theorem constitution_115_tender_depends_on_goldOrSilverCoin :
+    (constitution_115_tender true true false = true) ∧
+      constitution_115_tender true true true = false := by constructor <;> rfl
+theorem constitution_115_tender_rejecting_assignment :
+    constitution_115_tender false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Commonwealth may not make a law for establishing a religion.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 116 Commonwealth not to legislate in respect of religion..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 7f817ed01de8f62e169087f92825839de805c27a0f52b710a7944e93a343329c. -/
+def constitution_116_establish (commonwealth law forEstablishingReligion : Bool) : Bool :=
+  (commonwealth && law && forEstablishingReligion)
+theorem constitution_116_establish_satisfying_assignment :
+    constitution_116_establish true true true = true := rfl
+theorem constitution_116_establish_depends_on_commonwealth :
+    (constitution_116_establish false true true = false) ∧
+      constitution_116_establish true true true = true := by constructor <;> rfl
+theorem constitution_116_establish_depends_on_law :
+    (constitution_116_establish true false true = false) ∧
+      constitution_116_establish true true true = true := by constructor <;> rfl
+theorem constitution_116_establish_depends_on_forEstablishingReligion :
+    (constitution_116_establish true true false = false) ∧
+      constitution_116_establish true true true = true := by constructor <;> rfl
+theorem constitution_116_establish_rejecting_assignment :
+    constitution_116_establish false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Commonwealth may not make a law for imposing religious observance.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 116 Commonwealth not to legislate in respect of religion..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 7f817ed01de8f62e169087f92825839de805c27a0f52b710a7944e93a343329c. -/
+def constitution_116_observance (commonwealth law forImposingReligiousObservance : Bool) : Bool :=
+  (commonwealth && law && forImposingReligiousObservance)
+theorem constitution_116_observance_satisfying_assignment :
+    constitution_116_observance true true true = true := rfl
+theorem constitution_116_observance_depends_on_commonwealth :
+    (constitution_116_observance false true true = false) ∧
+      constitution_116_observance true true true = true := by constructor <;> rfl
+theorem constitution_116_observance_depends_on_law :
+    (constitution_116_observance true false true = false) ∧
+      constitution_116_observance true true true = true := by constructor <;> rfl
+theorem constitution_116_observance_depends_on_forImposingReligiousObservance :
+    (constitution_116_observance true true false = false) ∧
+      constitution_116_observance true true true = true := by constructor <;> rfl
+theorem constitution_116_observance_rejecting_assignment :
+    constitution_116_observance false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Commonwealth may not make a law for prohibiting free exercise of religion.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 116 Commonwealth not to legislate in respect of religion..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 7f817ed01de8f62e169087f92825839de805c27a0f52b710a7944e93a343329c. -/
+def constitution_116_exercise (commonwealth law forProhibitingFreeExercise : Bool) : Bool :=
+  (commonwealth && law && forProhibitingFreeExercise)
+theorem constitution_116_exercise_satisfying_assignment :
+    constitution_116_exercise true true true = true := rfl
+theorem constitution_116_exercise_depends_on_commonwealth :
+    (constitution_116_exercise false true true = false) ∧
+      constitution_116_exercise true true true = true := by constructor <;> rfl
+theorem constitution_116_exercise_depends_on_law :
+    (constitution_116_exercise true false true = false) ∧
+      constitution_116_exercise true true true = true := by constructor <;> rfl
+theorem constitution_116_exercise_depends_on_forProhibitingFreeExercise :
+    (constitution_116_exercise true true false = false) ∧
+      constitution_116_exercise true true true = true := by constructor <;> rfl
+theorem constitution_116_exercise_rejecting_assignment :
+    constitution_116_exercise false false false = false := rfl
+
+/- Reviewed on 2026-12-18. No religious test may be required as a qualification for Commonwealth office or public trust.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 116 Commonwealth not to legislate in respect of religion..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 7f817ed01de8f62e169087f92825839de805c27a0f52b710a7944e93a343329c. -/
+def constitution_116_test (religiousTest qualification commonwealthOfficeOrPublicTrust : Bool) : Bool :=
+  (religiousTest && qualification && commonwealthOfficeOrPublicTrust)
+theorem constitution_116_test_satisfying_assignment :
+    constitution_116_test true true true = true := rfl
+theorem constitution_116_test_depends_on_religiousTest :
+    (constitution_116_test false true true = false) ∧
+      constitution_116_test true true true = true := by constructor <;> rfl
+theorem constitution_116_test_depends_on_qualification :
+    (constitution_116_test true false true = false) ∧
+      constitution_116_test true true true = true := by constructor <;> rfl
+theorem constitution_116_test_depends_on_commonwealthOfficeOrPublicTrust :
+    (constitution_116_test true true false = false) ∧
+      constitution_116_test true true true = true := by constructor <;> rfl
+theorem constitution_116_test_rejecting_assignment :
+    constitution_116_test false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A subject resident in one State is protected in another from disability or discrimination not equally applicable if resident there.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 117 Rights of residents in States..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 028904df3a97d899f84a93040780463dea03300116f4654df5a64c2e53e33aab. -/
+def constitution_117_discrimination (subjectOfQueen residentInState inOtherState disabilityOrDiscrimination notEqualIfResidentThere : Bool) : Bool :=
+  (subjectOfQueen && residentInState && inOtherState && disabilityOrDiscrimination && notEqualIfResidentThere)
+theorem constitution_117_discrimination_satisfying_assignment :
+    constitution_117_discrimination true true true true true = true := rfl
+theorem constitution_117_discrimination_depends_on_subjectOfQueen :
+    (constitution_117_discrimination false true true true true = false) ∧
+      constitution_117_discrimination true true true true true = true := by constructor <;> rfl
+theorem constitution_117_discrimination_depends_on_residentInState :
+    (constitution_117_discrimination true false true true true = false) ∧
+      constitution_117_discrimination true true true true true = true := by constructor <;> rfl
+theorem constitution_117_discrimination_depends_on_inOtherState :
+    (constitution_117_discrimination true true false true true = false) ∧
+      constitution_117_discrimination true true true true true = true := by constructor <;> rfl
+theorem constitution_117_discrimination_depends_on_disabilityOrDiscrimination :
+    (constitution_117_discrimination true true true false true = false) ∧
+      constitution_117_discrimination true true true true true = true := by constructor <;> rfl
+theorem constitution_117_discrimination_depends_on_notEqualIfResidentThere :
+    (constitution_117_discrimination true true true true false = false) ∧
+      constitution_117_discrimination true true true true true = true := by constructor <;> rfl
+theorem constitution_117_discrimination_rejecting_assignment :
+    constitution_117_discrimination false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Full faith and credit is due throughout the Commonwealth to the laws, public Acts and records, and judicial proceedings of every State.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 118 Recognition of laws & c. of States..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: f3d435d53f77e7705d79653c33b693ecd2f44f6242ad8b2e95a28aaa672f9bd6. -/
+def constitution_118_credit (throughoutCommonwealth stateSource lawPublicActRecordOrJudicialProceeding : Bool) : Bool :=
+  (throughoutCommonwealth && stateSource && lawPublicActRecordOrJudicialProceeding)
+theorem constitution_118_credit_satisfying_assignment :
+    constitution_118_credit true true true = true := rfl
+theorem constitution_118_credit_depends_on_throughoutCommonwealth :
+    (constitution_118_credit false true true = false) ∧
+      constitution_118_credit true true true = true := by constructor <;> rfl
+theorem constitution_118_credit_depends_on_stateSource :
+    (constitution_118_credit true false true = false) ∧
+      constitution_118_credit true true true = true := by constructor <;> rfl
+theorem constitution_118_credit_depends_on_lawPublicActRecordOrJudicialProceeding :
+    (constitution_118_credit true true false = false) ∧
+      constitution_118_credit true true true = true := by constructor <;> rfl
+theorem constitution_118_credit_rejecting_assignment :
+    constitution_118_credit false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Commonwealth shall protect every State against invasion.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 119 Protection of States from invasion and violence..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: a3e452868061b2a39edfe2ddcd53ef50549e1a90de4e18a432bc70aed9e4ee3d. -/
+def constitution_119_invasion (commonwealth state invasion : Bool) : Bool :=
+  (commonwealth && state && invasion)
+theorem constitution_119_invasion_satisfying_assignment :
+    constitution_119_invasion true true true = true := rfl
+theorem constitution_119_invasion_depends_on_commonwealth :
+    (constitution_119_invasion false true true = false) ∧
+      constitution_119_invasion true true true = true := by constructor <;> rfl
+theorem constitution_119_invasion_depends_on_state :
+    (constitution_119_invasion true false true = false) ∧
+      constitution_119_invasion true true true = true := by constructor <;> rfl
+theorem constitution_119_invasion_depends_on_invasion :
+    (constitution_119_invasion true true false = false) ∧
+      constitution_119_invasion true true true = true := by constructor <;> rfl
+theorem constitution_119_invasion_rejecting_assignment :
+    constitution_119_invasion false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Protection against domestic violence is on application of the State Executive Government.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 119 Protection of States from invasion and violence..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: a3e452868061b2a39edfe2ddcd53ef50549e1a90de4e18a432bc70aed9e4ee3d. -/
+def constitution_119_domestic (commonwealth state domesticViolence applicationByStateExecutive : Bool) : Bool :=
+  (commonwealth && state && domesticViolence && applicationByStateExecutive)
+theorem constitution_119_domestic_satisfying_assignment :
+    constitution_119_domestic true true true true = true := rfl
+theorem constitution_119_domestic_depends_on_commonwealth :
+    (constitution_119_domestic false true true true = false) ∧
+      constitution_119_domestic true true true true = true := by constructor <;> rfl
+theorem constitution_119_domestic_depends_on_state :
+    (constitution_119_domestic true false true true = false) ∧
+      constitution_119_domestic true true true true = true := by constructor <;> rfl
+theorem constitution_119_domestic_depends_on_domesticViolence :
+    (constitution_119_domestic true true false true = false) ∧
+      constitution_119_domestic true true true true = true := by constructor <;> rfl
+theorem constitution_119_domestic_depends_on_applicationByStateExecutive :
+    (constitution_119_domestic true true true false = false) ∧
+      constitution_119_domestic true true true true = true := by constructor <;> rfl
+theorem constitution_119_domestic_rejecting_assignment :
+    constitution_119_domestic false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Every State shall provide for detention in its prisons of persons accused or convicted of Commonwealth offences.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 120 Custody of offenders against laws of the Commonwealth..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: dceadb48fccd0cb7fb74489d9bd7923e354c026d1d7fa04264316dad286e2c16. -/
+def constitution_120_detention (state inItsPrisons accusedOrConvicted offenceAgainstCommonwealthLaw : Bool) : Bool :=
+  (state && inItsPrisons && accusedOrConvicted && offenceAgainstCommonwealthLaw)
+theorem constitution_120_detention_satisfying_assignment :
+    constitution_120_detention true true true true = true := rfl
+theorem constitution_120_detention_depends_on_state :
+    (constitution_120_detention false true true true = false) ∧
+      constitution_120_detention true true true true = true := by constructor <;> rfl
+theorem constitution_120_detention_depends_on_inItsPrisons :
+    (constitution_120_detention true false true true = false) ∧
+      constitution_120_detention true true true true = true := by constructor <;> rfl
+theorem constitution_120_detention_depends_on_accusedOrConvicted :
+    (constitution_120_detention true true false true = false) ∧
+      constitution_120_detention true true true true = true := by constructor <;> rfl
+theorem constitution_120_detention_depends_on_offenceAgainstCommonwealthLaw :
+    (constitution_120_detention true true true false = false) ∧
+      constitution_120_detention true true true true = true := by constructor <;> rfl
+theorem constitution_120_detention_rejecting_assignment :
+    constitution_120_detention false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Every State shall provide for punishment of persons convicted of Commonwealth offences.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 120 Custody of offenders against laws of the Commonwealth..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: dceadb48fccd0cb7fb74489d9bd7923e354c026d1d7fa04264316dad286e2c16. -/
+def constitution_120_punishment (state convicted offenceAgainstCommonwealthLaw : Bool) : Bool :=
+  (state && convicted && offenceAgainstCommonwealthLaw)
+theorem constitution_120_punishment_satisfying_assignment :
+    constitution_120_punishment true true true = true := rfl
+theorem constitution_120_punishment_depends_on_state :
+    (constitution_120_punishment false true true = false) ∧
+      constitution_120_punishment true true true = true := by constructor <;> rfl
+theorem constitution_120_punishment_depends_on_convicted :
+    (constitution_120_punishment true false true = false) ∧
+      constitution_120_punishment true true true = true := by constructor <;> rfl
+theorem constitution_120_punishment_depends_on_offenceAgainstCommonwealthLaw :
+    (constitution_120_punishment true true false = false) ∧
+      constitution_120_punishment true true true = true := by constructor <;> rfl
+theorem constitution_120_punishment_rejecting_assignment :
+    constitution_120_punishment false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Commonwealth Parliament may make laws to give effect to the provision.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter V. — The States. / section 120 Custody of offenders against laws of the Commonwealth..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: dceadb48fccd0cb7fb74489d9bd7923e354c026d1d7fa04264316dad286e2c16. -/
+def constitution_120_laws (commonwealthParliament lawToGiveEffect : Bool) : Bool :=
+  (commonwealthParliament && lawToGiveEffect)
+theorem constitution_120_laws_satisfying_assignment :
+    constitution_120_laws true true = true := rfl
+theorem constitution_120_laws_depends_on_commonwealthParliament :
+    (constitution_120_laws false true = false) ∧
+      constitution_120_laws true true = true := by constructor <;> rfl
+theorem constitution_120_laws_depends_on_lawToGiveEffect :
+    (constitution_120_laws true false = false) ∧
+      constitution_120_laws true true = true := by constructor <;> rfl
+theorem constitution_120_laws_rejecting_assignment :
+    constitution_120_laws false false = false := rfl
+
 def constitution_legislative_power_truth_table : List Bool :=
   (booleanAssignments 1).map (fun inputs =>
     match inputs with
@@ -10593,5 +11052,269 @@ theorem constitution_110_governor_input_assignments_are_distinct : (booleanAssig
 theorem constitution_110_governor_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem constitution_110_governor_truth_table_true_count : booleanTrueCount constitution_110_governor_truth_table = 1 := by decide
 theorem constitution_110_governor_truth_table_false_count : booleanFalseCount constitution_110_governor_truth_table = 3 := by decide
+
+def constitution_111_surrender_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [stateParliament, partOfState] =>
+        constitution_111_surrender stateParliament partOfState
+    | _ => false)
+theorem constitution_111_surrender_truth_table_row_count : constitution_111_surrender_truth_table.length = 4 := by simp [constitution_111_surrender_truth_table, booleanAssignments_length]
+theorem constitution_111_surrender_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_111_surrender_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_111_surrender_truth_table_true_count : booleanTrueCount constitution_111_surrender_truth_table = 1 := by decide
+theorem constitution_111_surrender_truth_table_false_count : booleanFalseCount constitution_111_surrender_truth_table = 3 := by decide
+
+def constitution_111_jurisdiction_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [surrender, commonwealthAcceptance] =>
+        constitution_111_jurisdiction surrender commonwealthAcceptance
+    | _ => false)
+theorem constitution_111_jurisdiction_truth_table_row_count : constitution_111_jurisdiction_truth_table.length = 4 := by simp [constitution_111_jurisdiction_truth_table, booleanAssignments_length]
+theorem constitution_111_jurisdiction_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_111_jurisdiction_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_111_jurisdiction_truth_table_true_count : booleanTrueCount constitution_111_jurisdiction_truth_table = 1 := by decide
+theorem constitution_111_jurisdiction_truth_table_false_count : booleanFalseCount constitution_111_jurisdiction_truth_table = 3 := by decide
+
+def constitution_112_levy_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [uniformDutiesImposed, stateCharge, importsExportsOrTransit, necessaryForStateInspectionLaw] =>
+        constitution_112_levy uniformDutiesImposed stateCharge importsExportsOrTransit necessaryForStateInspectionLaw
+    | _ => false)
+theorem constitution_112_levy_truth_table_row_count : constitution_112_levy_truth_table.length = 16 := by simp [constitution_112_levy_truth_table, booleanAssignments_length]
+theorem constitution_112_levy_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_112_levy_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_112_levy_truth_table_true_count : booleanTrueCount constitution_112_levy_truth_table = 1 := by decide
+theorem constitution_112_levy_truth_table_false_count : booleanFalseCount constitution_112_levy_truth_table = 15 := by decide
+
+def constitution_112_net_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [netProceedsOfSuchCharges] =>
+        constitution_112_net netProceedsOfSuchCharges
+    | _ => false)
+theorem constitution_112_net_truth_table_row_count : constitution_112_net_truth_table.length = 2 := by simp [constitution_112_net_truth_table, booleanAssignments_length]
+theorem constitution_112_net_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_112_net_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_112_net_truth_table_true_count : booleanTrueCount constitution_112_net_truth_table = 1 := by decide
+theorem constitution_112_net_truth_table_false_count : booleanFalseCount constitution_112_net_truth_table = 1 := by decide
+
+def constitution_112_annul_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [commonwealthParliament, suchInspectionLaw] =>
+        constitution_112_annul commonwealthParliament suchInspectionLaw
+    | _ => false)
+theorem constitution_112_annul_truth_table_row_count : constitution_112_annul_truth_table.length = 4 := by simp [constitution_112_annul_truth_table, booleanAssignments_length]
+theorem constitution_112_annul_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_112_annul_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_112_annul_truth_table_true_count : booleanTrueCount constitution_112_annul_truth_table = 1 := by decide
+theorem constitution_112_annul_truth_table_false_count : booleanFalseCount constitution_112_annul_truth_table = 3 := by decide
+
+def constitution_113_state_law_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [intoxicatingLiquid, passingIntoState, remainingInState, useConsumptionSaleOrStorage] =>
+        constitution_113_state_law intoxicatingLiquid passingIntoState remainingInState useConsumptionSaleOrStorage
+    | _ => false)
+theorem constitution_113_state_law_truth_table_row_count : constitution_113_state_law_truth_table.length = 16 := by simp [constitution_113_state_law_truth_table, booleanAssignments_length]
+theorem constitution_113_state_law_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_113_state_law_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_113_state_law_truth_table_true_count : booleanTrueCount constitution_113_state_law_truth_table = 5 := by decide
+theorem constitution_113_state_law_truth_table_false_count : booleanFalseCount constitution_113_state_law_truth_table = 11 := by decide
+
+def constitution_114_force_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [state, raiseOrMaintain, navalOrMilitaryForce, commonwealthParliamentConsent] =>
+        constitution_114_force state raiseOrMaintain navalOrMilitaryForce commonwealthParliamentConsent
+    | _ => false)
+theorem constitution_114_force_truth_table_row_count : constitution_114_force_truth_table.length = 16 := by simp [constitution_114_force_truth_table, booleanAssignments_length]
+theorem constitution_114_force_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_114_force_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_114_force_truth_table_true_count : booleanTrueCount constitution_114_force_truth_table = 1 := by decide
+theorem constitution_114_force_truth_table_false_count : booleanFalseCount constitution_114_force_truth_table = 15 := by decide
+
+def constitution_114_state_tax_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [state, taxOnCommonwealthProperty, commonwealthParliamentConsent] =>
+        constitution_114_state_tax state taxOnCommonwealthProperty commonwealthParliamentConsent
+    | _ => false)
+theorem constitution_114_state_tax_truth_table_row_count : constitution_114_state_tax_truth_table.length = 8 := by simp [constitution_114_state_tax_truth_table, booleanAssignments_length]
+theorem constitution_114_state_tax_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_114_state_tax_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_114_state_tax_truth_table_true_count : booleanTrueCount constitution_114_state_tax_truth_table = 1 := by decide
+theorem constitution_114_state_tax_truth_table_false_count : booleanFalseCount constitution_114_state_tax_truth_table = 7 := by decide
+
+def constitution_114_commonwealth_tax_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [commonwealth, taxOnStateProperty] =>
+        constitution_114_commonwealth_tax commonwealth taxOnStateProperty
+    | _ => false)
+theorem constitution_114_commonwealth_tax_truth_table_row_count : constitution_114_commonwealth_tax_truth_table.length = 4 := by simp [constitution_114_commonwealth_tax_truth_table, booleanAssignments_length]
+theorem constitution_114_commonwealth_tax_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_114_commonwealth_tax_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_114_commonwealth_tax_truth_table_true_count : booleanTrueCount constitution_114_commonwealth_tax_truth_table = 1 := by decide
+theorem constitution_114_commonwealth_tax_truth_table_false_count : booleanFalseCount constitution_114_commonwealth_tax_truth_table = 3 := by decide
+
+def constitution_115_coin_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [state, coinsMoney] =>
+        constitution_115_coin state coinsMoney
+    | _ => false)
+theorem constitution_115_coin_truth_table_row_count : constitution_115_coin_truth_table.length = 4 := by simp [constitution_115_coin_truth_table, booleanAssignments_length]
+theorem constitution_115_coin_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_115_coin_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_115_coin_truth_table_true_count : booleanTrueCount constitution_115_coin_truth_table = 1 := by decide
+theorem constitution_115_coin_truth_table_false_count : booleanFalseCount constitution_115_coin_truth_table = 3 := by decide
+
+def constitution_115_tender_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [state, makesLegalTenderForDebts, goldOrSilverCoin] =>
+        constitution_115_tender state makesLegalTenderForDebts goldOrSilverCoin
+    | _ => false)
+theorem constitution_115_tender_truth_table_row_count : constitution_115_tender_truth_table.length = 8 := by simp [constitution_115_tender_truth_table, booleanAssignments_length]
+theorem constitution_115_tender_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_115_tender_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_115_tender_truth_table_true_count : booleanTrueCount constitution_115_tender_truth_table = 1 := by decide
+theorem constitution_115_tender_truth_table_false_count : booleanFalseCount constitution_115_tender_truth_table = 7 := by decide
+
+def constitution_116_establish_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [commonwealth, law, forEstablishingReligion] =>
+        constitution_116_establish commonwealth law forEstablishingReligion
+    | _ => false)
+theorem constitution_116_establish_truth_table_row_count : constitution_116_establish_truth_table.length = 8 := by simp [constitution_116_establish_truth_table, booleanAssignments_length]
+theorem constitution_116_establish_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_116_establish_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_116_establish_truth_table_true_count : booleanTrueCount constitution_116_establish_truth_table = 1 := by decide
+theorem constitution_116_establish_truth_table_false_count : booleanFalseCount constitution_116_establish_truth_table = 7 := by decide
+
+def constitution_116_observance_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [commonwealth, law, forImposingReligiousObservance] =>
+        constitution_116_observance commonwealth law forImposingReligiousObservance
+    | _ => false)
+theorem constitution_116_observance_truth_table_row_count : constitution_116_observance_truth_table.length = 8 := by simp [constitution_116_observance_truth_table, booleanAssignments_length]
+theorem constitution_116_observance_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_116_observance_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_116_observance_truth_table_true_count : booleanTrueCount constitution_116_observance_truth_table = 1 := by decide
+theorem constitution_116_observance_truth_table_false_count : booleanFalseCount constitution_116_observance_truth_table = 7 := by decide
+
+def constitution_116_exercise_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [commonwealth, law, forProhibitingFreeExercise] =>
+        constitution_116_exercise commonwealth law forProhibitingFreeExercise
+    | _ => false)
+theorem constitution_116_exercise_truth_table_row_count : constitution_116_exercise_truth_table.length = 8 := by simp [constitution_116_exercise_truth_table, booleanAssignments_length]
+theorem constitution_116_exercise_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_116_exercise_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_116_exercise_truth_table_true_count : booleanTrueCount constitution_116_exercise_truth_table = 1 := by decide
+theorem constitution_116_exercise_truth_table_false_count : booleanFalseCount constitution_116_exercise_truth_table = 7 := by decide
+
+def constitution_116_test_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [religiousTest, qualification, commonwealthOfficeOrPublicTrust] =>
+        constitution_116_test religiousTest qualification commonwealthOfficeOrPublicTrust
+    | _ => false)
+theorem constitution_116_test_truth_table_row_count : constitution_116_test_truth_table.length = 8 := by simp [constitution_116_test_truth_table, booleanAssignments_length]
+theorem constitution_116_test_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_116_test_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_116_test_truth_table_true_count : booleanTrueCount constitution_116_test_truth_table = 1 := by decide
+theorem constitution_116_test_truth_table_false_count : booleanFalseCount constitution_116_test_truth_table = 7 := by decide
+
+def constitution_117_discrimination_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [subjectOfQueen, residentInState, inOtherState, disabilityOrDiscrimination, notEqualIfResidentThere] =>
+        constitution_117_discrimination subjectOfQueen residentInState inOtherState disabilityOrDiscrimination notEqualIfResidentThere
+    | _ => false)
+theorem constitution_117_discrimination_truth_table_row_count : constitution_117_discrimination_truth_table.length = 32 := by simp [constitution_117_discrimination_truth_table, booleanAssignments_length]
+theorem constitution_117_discrimination_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem constitution_117_discrimination_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem constitution_117_discrimination_truth_table_true_count : booleanTrueCount constitution_117_discrimination_truth_table = 1 := by decide
+theorem constitution_117_discrimination_truth_table_false_count : booleanFalseCount constitution_117_discrimination_truth_table = 31 := by decide
+
+def constitution_118_credit_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [throughoutCommonwealth, stateSource, lawPublicActRecordOrJudicialProceeding] =>
+        constitution_118_credit throughoutCommonwealth stateSource lawPublicActRecordOrJudicialProceeding
+    | _ => false)
+theorem constitution_118_credit_truth_table_row_count : constitution_118_credit_truth_table.length = 8 := by simp [constitution_118_credit_truth_table, booleanAssignments_length]
+theorem constitution_118_credit_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_118_credit_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_118_credit_truth_table_true_count : booleanTrueCount constitution_118_credit_truth_table = 1 := by decide
+theorem constitution_118_credit_truth_table_false_count : booleanFalseCount constitution_118_credit_truth_table = 7 := by decide
+
+def constitution_119_invasion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [commonwealth, state, invasion] =>
+        constitution_119_invasion commonwealth state invasion
+    | _ => false)
+theorem constitution_119_invasion_truth_table_row_count : constitution_119_invasion_truth_table.length = 8 := by simp [constitution_119_invasion_truth_table, booleanAssignments_length]
+theorem constitution_119_invasion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_119_invasion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_119_invasion_truth_table_true_count : booleanTrueCount constitution_119_invasion_truth_table = 1 := by decide
+theorem constitution_119_invasion_truth_table_false_count : booleanFalseCount constitution_119_invasion_truth_table = 7 := by decide
+
+def constitution_119_domestic_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [commonwealth, state, domesticViolence, applicationByStateExecutive] =>
+        constitution_119_domestic commonwealth state domesticViolence applicationByStateExecutive
+    | _ => false)
+theorem constitution_119_domestic_truth_table_row_count : constitution_119_domestic_truth_table.length = 16 := by simp [constitution_119_domestic_truth_table, booleanAssignments_length]
+theorem constitution_119_domestic_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_119_domestic_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_119_domestic_truth_table_true_count : booleanTrueCount constitution_119_domestic_truth_table = 1 := by decide
+theorem constitution_119_domestic_truth_table_false_count : booleanFalseCount constitution_119_domestic_truth_table = 15 := by decide
+
+def constitution_120_detention_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [state, inItsPrisons, accusedOrConvicted, offenceAgainstCommonwealthLaw] =>
+        constitution_120_detention state inItsPrisons accusedOrConvicted offenceAgainstCommonwealthLaw
+    | _ => false)
+theorem constitution_120_detention_truth_table_row_count : constitution_120_detention_truth_table.length = 16 := by simp [constitution_120_detention_truth_table, booleanAssignments_length]
+theorem constitution_120_detention_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem constitution_120_detention_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem constitution_120_detention_truth_table_true_count : booleanTrueCount constitution_120_detention_truth_table = 1 := by decide
+theorem constitution_120_detention_truth_table_false_count : booleanFalseCount constitution_120_detention_truth_table = 15 := by decide
+
+def constitution_120_punishment_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [state, convicted, offenceAgainstCommonwealthLaw] =>
+        constitution_120_punishment state convicted offenceAgainstCommonwealthLaw
+    | _ => false)
+theorem constitution_120_punishment_truth_table_row_count : constitution_120_punishment_truth_table.length = 8 := by simp [constitution_120_punishment_truth_table, booleanAssignments_length]
+theorem constitution_120_punishment_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_120_punishment_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_120_punishment_truth_table_true_count : booleanTrueCount constitution_120_punishment_truth_table = 1 := by decide
+theorem constitution_120_punishment_truth_table_false_count : booleanFalseCount constitution_120_punishment_truth_table = 7 := by decide
+
+def constitution_120_laws_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [commonwealthParliament, lawToGiveEffect] =>
+        constitution_120_laws commonwealthParliament lawToGiveEffect
+    | _ => false)
+theorem constitution_120_laws_truth_table_row_count : constitution_120_laws_truth_table.length = 4 := by simp [constitution_120_laws_truth_table, booleanAssignments_length]
+theorem constitution_120_laws_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_120_laws_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_120_laws_truth_table_true_count : booleanTrueCount constitution_120_laws_truth_table = 1 := by decide
+theorem constitution_120_laws_truth_table_false_count : booleanFalseCount constitution_120_laws_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

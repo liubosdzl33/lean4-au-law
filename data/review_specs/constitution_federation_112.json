@@ -1,0 +1,88 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "112",
+  "provision_key": "v3:eeb5f82f5b4c4ff0a8eb4e4c6df79bb7213363a2c075e4206fbe8c3c47207688",
+  "provision_sha256": "693a6516dc614bbddbba824b90916654d138e8a1308f0a11752e069f8f7d33ab",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "112": {
+      "start": 0,
+      "end": 438,
+      "sha256": "693a6516dc614bbddbba824b90916654d138e8a1308f0a11752e069f8f7d33ab"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_112_levy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "uniformDutiesImposed",
+        "stateCharge",
+        "importsExportsOrTransit",
+        "necessaryForStateInspectionLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "uniformDutiesImposed"
+          },
+          {
+            "var": "stateCharge"
+          },
+          {
+            "var": "importsExportsOrTransit"
+          },
+          {
+            "var": "necessaryForStateInspectionLaw"
+          }
+        ]
+      },
+      "review_note": "After uniform duties a State may levy necessary inspection-law charges on imports, exports or goods entering or leaving.",
+      "passage_ids": [
+        "112"
+      ]
+    },
+    {
+      "id": "constitution_112_net",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "netProceedsOfSuchCharges"
+      ],
+      "formula": {
+        "var": "netProceedsOfSuchCharges"
+      },
+      "review_note": "Net proceeds of such charges are for Commonwealth use.",
+      "passage_ids": [
+        "112"
+      ]
+    },
+    {
+      "id": "constitution_112_annul",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "commonwealthParliament",
+        "suchInspectionLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commonwealthParliament"
+          },
+          {
+            "var": "suchInspectionLaw"
+          }
+        ]
+      },
+      "review_note": "The Commonwealth Parliament may annul such inspection laws.",
+      "passage_ids": [
+        "112"
+      ]
+    }
+  ]
+}

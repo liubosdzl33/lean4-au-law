@@ -1,0 +1,58 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "113",
+  "provision_key": "v3:528294314ff52f479de8c8d7d69646de913680bb0d51a6624fbac5a3b57d93f8",
+  "provision_sha256": "f23b5b9c880e05bd8080b2478f0e0fd2f4628fd1d8a9108b036dbbe58fe84e31",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "113": {
+      "start": 0,
+      "end": 259,
+      "sha256": "f23b5b9c880e05bd8080b2478f0e0fd2f4628fd1d8a9108b036dbbe58fe84e31"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_113_state_law",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "intoxicatingLiquid",
+        "passingIntoState",
+        "remainingInState",
+        "useConsumptionSaleOrStorage"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "intoxicatingLiquid"
+          },
+          {
+            "or": [
+              {
+                "var": "passingIntoState"
+              },
+              {
+                "and": [
+                  {
+                    "var": "remainingInState"
+                  },
+                  {
+                    "var": "useConsumptionSaleOrStorage"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Intoxicating liquids entering a State or remaining for the specified purposes are subject to State law as if produced there.",
+      "passage_ids": [
+        "113"
+      ]
+    }
+  ]
+}

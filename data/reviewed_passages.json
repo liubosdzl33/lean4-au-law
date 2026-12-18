@@ -37528,6 +37528,116 @@
               "sha256": "9e3f02b8473bac6a4ace3581a1243505f788f8bdcb7a584b760948fb69e0831e"
             }
           }
+        },
+        "111": {
+          "provision_key": "v3:4b357de6e0c6a09b6eecb789ef8da5b0ec19816d8ddec7c3144ae1fd9bc2a4f8",
+          "text_sha256": "564bca2361b46fc9fc7360d3ae9009a385096bbb72c4f937d2abd33bce9b9fed",
+          "passages": {
+            "111": {
+              "start": 0,
+              "end": 287,
+              "sha256": "564bca2361b46fc9fc7360d3ae9009a385096bbb72c4f937d2abd33bce9b9fed"
+            }
+          }
+        },
+        "112": {
+          "provision_key": "v3:eeb5f82f5b4c4ff0a8eb4e4c6df79bb7213363a2c075e4206fbe8c3c47207688",
+          "text_sha256": "693a6516dc614bbddbba824b90916654d138e8a1308f0a11752e069f8f7d33ab",
+          "passages": {
+            "112": {
+              "start": 0,
+              "end": 438,
+              "sha256": "693a6516dc614bbddbba824b90916654d138e8a1308f0a11752e069f8f7d33ab"
+            }
+          }
+        },
+        "113": {
+          "provision_key": "v3:528294314ff52f479de8c8d7d69646de913680bb0d51a6624fbac5a3b57d93f8",
+          "text_sha256": "f23b5b9c880e05bd8080b2478f0e0fd2f4628fd1d8a9108b036dbbe58fe84e31",
+          "passages": {
+            "113": {
+              "start": 0,
+              "end": 259,
+              "sha256": "f23b5b9c880e05bd8080b2478f0e0fd2f4628fd1d8a9108b036dbbe58fe84e31"
+            }
+          }
+        },
+        "114": {
+          "provision_key": "v3:faf39059e49fbc1840824b5e2c09cb77c4ac59a0146c67925aaa74d581073432",
+          "text_sha256": "dc19d2386b4f5882460c334a29283350c684e8b884a3283edd68eafcfad23207",
+          "passages": {
+            "114": {
+              "start": 0,
+              "end": 366,
+              "sha256": "dc19d2386b4f5882460c334a29283350c684e8b884a3283edd68eafcfad23207"
+            }
+          }
+        },
+        "115": {
+          "provision_key": "v3:2abca764507f663a53b23d7d1a3b34b68e827fe268698e1bfef1194b95128084",
+          "text_sha256": "de6e64efcbd7f6a126745b25b3e4bee64bb91b54bb26f0a8da12849bd2946dd8",
+          "passages": {
+            "115": {
+              "start": 0,
+              "end": 139,
+              "sha256": "de6e64efcbd7f6a126745b25b3e4bee64bb91b54bb26f0a8da12849bd2946dd8"
+            }
+          }
+        },
+        "116": {
+          "provision_key": "v3:4feb59a7f5972e9f58887b0f3db8ee41160f3e212a240ab3afb22305240bd646",
+          "text_sha256": "7f817ed01de8f62e169087f92825839de805c27a0f52b710a7944e93a343329c",
+          "passages": {
+            "116": {
+              "start": 0,
+              "end": 339,
+              "sha256": "7f817ed01de8f62e169087f92825839de805c27a0f52b710a7944e93a343329c"
+            }
+          }
+        },
+        "117": {
+          "provision_key": "v3:7d57147904592724e432e841882ae0bdd88b171cc5af7a47b66b25014d93e27c",
+          "text_sha256": "028904df3a97d899f84a93040780463dea03300116f4654df5a64c2e53e33aab",
+          "passages": {
+            "117": {
+              "start": 0,
+              "end": 267,
+              "sha256": "028904df3a97d899f84a93040780463dea03300116f4654df5a64c2e53e33aab"
+            }
+          }
+        },
+        "118": {
+          "provision_key": "v3:359de75c3530bf85676362a161aaa3015e3f7d711996292477ed24a2593c4c93",
+          "text_sha256": "f3d435d53f77e7705d79653c33b693ecd2f44f6242ad8b2e95a28aaa672f9bd6",
+          "passages": {
+            "118": {
+              "start": 0,
+              "end": 194,
+              "sha256": "f3d435d53f77e7705d79653c33b693ecd2f44f6242ad8b2e95a28aaa672f9bd6"
+            }
+          }
+        },
+        "119": {
+          "provision_key": "v3:1dfbad2882633c660a8562cd1497280154498124149c223603de85df868f4f65",
+          "text_sha256": "a3e452868061b2a39edfe2ddcd53ef50549e1a90de4e18a432bc70aed9e4ee3d",
+          "passages": {
+            "119": {
+              "start": 0,
+              "end": 206,
+              "sha256": "a3e452868061b2a39edfe2ddcd53ef50549e1a90de4e18a432bc70aed9e4ee3d"
+            }
+          }
+        },
+        "120": {
+          "provision_key": "v3:8b548abe07e71aa7652ad7bf6e41a5be75937ffe029d5de68a38478e4ccd0ea1",
+          "text_sha256": "dceadb48fccd0cb7fb74489d9bd7923e354c026d1d7fa04264316dad286e2c16",
+          "passages": {
+            "120": {
+              "start": 0,
+              "end": 356,
+              "sha256": "dceadb48fccd0cb7fb74489d9bd7923e354c026d1d7fa04264316dad286e2c16"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -38679,6 +38789,72 @@
         ],
         "constitution_110_governor": [
           "110"
+        ],
+        "constitution_111_surrender": [
+          "111"
+        ],
+        "constitution_111_jurisdiction": [
+          "111"
+        ],
+        "constitution_112_levy": [
+          "112"
+        ],
+        "constitution_112_net": [
+          "112"
+        ],
+        "constitution_112_annul": [
+          "112"
+        ],
+        "constitution_113_state_law": [
+          "113"
+        ],
+        "constitution_114_force": [
+          "114"
+        ],
+        "constitution_114_state_tax": [
+          "114"
+        ],
+        "constitution_114_commonwealth_tax": [
+          "114"
+        ],
+        "constitution_115_coin": [
+          "115"
+        ],
+        "constitution_115_tender": [
+          "115"
+        ],
+        "constitution_116_establish": [
+          "116"
+        ],
+        "constitution_116_observance": [
+          "116"
+        ],
+        "constitution_116_exercise": [
+          "116"
+        ],
+        "constitution_116_test": [
+          "116"
+        ],
+        "constitution_117_discrimination": [
+          "117"
+        ],
+        "constitution_118_credit": [
+          "118"
+        ],
+        "constitution_119_invasion": [
+          "119"
+        ],
+        "constitution_119_domestic": [
+          "119"
+        ],
+        "constitution_120_detention": [
+          "120"
+        ],
+        "constitution_120_punishment": [
+          "120"
+        ],
+        "constitution_120_laws": [
+          "120"
         ]
       }
     },

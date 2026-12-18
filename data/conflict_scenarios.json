@@ -42483,6 +42483,358 @@
       },
       "expect": "overlap",
       "interpretation": "Binding effect under section 105A and section 109 inconsistency can both be relevant to supplied facts. They concern different legal effects."
+    },
+    {
+      "id": "constitution-federation-unaccepted-territory",
+      "variables": [
+        "surrender",
+        "acceptance"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_111_jurisdiction",
+          "inputs": {
+            "surrender": {
+              "var": "surrender"
+            },
+            "commonwealthAcceptance": {
+              "var": "acceptance"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "acceptance"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Exclusive jurisdiction under section 111 requires Commonwealth acceptance."
+    },
+    {
+      "id": "constitution-federation-inspection-before-uniform",
+      "variables": [
+        "uniform",
+        "charge",
+        "goods",
+        "necessary"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_112_levy",
+          "inputs": {
+            "uniformDutiesImposed": {
+              "var": "uniform"
+            },
+            "stateCharge": {
+              "var": "charge"
+            },
+            "importsExportsOrTransit": {
+              "var": "goods"
+            },
+            "necessaryForStateInspectionLaw": {
+              "var": "necessary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "uniform"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 112 levy follows imposition of uniform duties."
+    },
+    {
+      "id": "constitution-federation-inspection-unnecessary",
+      "variables": [
+        "uniform",
+        "charge",
+        "goods",
+        "necessary"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_112_levy",
+          "inputs": {
+            "uniformDutiesImposed": {
+              "var": "uniform"
+            },
+            "stateCharge": {
+              "var": "charge"
+            },
+            "importsExportsOrTransit": {
+              "var": "goods"
+            },
+            "necessaryForStateInspectionLaw": {
+              "var": "necessary"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "necessary"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The charge must be necessary for executing State inspection laws."
+    },
+    {
+      "id": "constitution-federation-state-force-with-consent",
+      "variables": [
+        "state",
+        "action",
+        "force",
+        "consent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_114_force",
+          "inputs": {
+            "state": {
+              "var": "state"
+            },
+            "raiseOrMaintain": {
+              "var": "action"
+            },
+            "navalOrMilitaryForce": {
+              "var": "force"
+            },
+            "commonwealthParliamentConsent": {
+              "var": "consent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "consent"
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 114 restriction on State forces is qualified by parliamentary consent."
+    },
+    {
+      "id": "constitution-federation-state-tax-with-consent",
+      "variables": [
+        "state",
+        "property",
+        "consent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_114_state_tax",
+          "inputs": {
+            "state": {
+              "var": "state"
+            },
+            "taxOnCommonwealthProperty": {
+              "var": "property"
+            },
+            "commonwealthParliamentConsent": {
+              "var": "consent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "consent"
+      },
+      "expect": "disjoint",
+      "interpretation": "The State tax restriction is qualified by Commonwealth parliamentary consent."
+    },
+    {
+      "id": "constitution-federation-coin-tender-exception",
+      "variables": [
+        "state",
+        "tender",
+        "gold"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_115_tender",
+          "inputs": {
+            "state": {
+              "var": "state"
+            },
+            "makesLegalTenderForDebts": {
+              "var": "tender"
+            },
+            "goldOrSilverCoin": {
+              "var": "gold"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "gold"
+      },
+      "expect": "disjoint",
+      "interpretation": "The tender restriction excludes gold or silver coin."
+    },
+    {
+      "id": "constitution-federation-religious-purposes-overlap",
+      "variables": [
+        "commonwealth",
+        "law",
+        "establish",
+        "observance"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_116_establish",
+          "inputs": {
+            "commonwealth": {
+              "var": "commonwealth"
+            },
+            "law": {
+              "var": "law"
+            },
+            "forEstablishingReligion": {
+              "var": "establish"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "constitution_116_observance",
+          "inputs": {
+            "commonwealth": {
+              "var": "commonwealth"
+            },
+            "law": {
+              "var": "law"
+            },
+            "forImposingReligiousObservance": {
+              "var": "observance"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A law may have multiple prohibited purposes. The two restrictions can apply together."
+    },
+    {
+      "id": "constitution-federation-resident-equal",
+      "variables": [
+        "subject",
+        "resident",
+        "other",
+        "discrimination",
+        "unequal"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_117_discrimination",
+          "inputs": {
+            "subjectOfQueen": {
+              "var": "subject"
+            },
+            "residentInState": {
+              "var": "resident"
+            },
+            "inOtherState": {
+              "var": "other"
+            },
+            "disabilityOrDiscrimination": {
+              "var": "discrimination"
+            },
+            "notEqualIfResidentThere": {
+              "var": "unequal"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "unequal"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 117 uses the resident comparator in the other State."
+    },
+    {
+      "id": "constitution-federation-domestic-without-application",
+      "variables": [
+        "commonwealth",
+        "state",
+        "domestic",
+        "application"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_119_domestic",
+          "inputs": {
+            "commonwealth": {
+              "var": "commonwealth"
+            },
+            "state": {
+              "var": "state"
+            },
+            "domesticViolence": {
+              "var": "domestic"
+            },
+            "applicationByStateExecutive": {
+              "var": "application"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "application"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The domestic-violence obligation requires a State Executive application."
+    },
+    {
+      "id": "constitution-federation-detention-and-punishment",
+      "variables": [
+        "state",
+        "prison",
+        "accusedOrConvicted",
+        "convicted",
+        "offence"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_120_detention",
+          "inputs": {
+            "state": {
+              "var": "state"
+            },
+            "inItsPrisons": {
+              "var": "prison"
+            },
+            "accusedOrConvicted": {
+              "var": "accusedOrConvicted"
+            },
+            "offenceAgainstCommonwealthLaw": {
+              "var": "offence"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "constitution_120_punishment",
+          "inputs": {
+            "state": {
+              "var": "state"
+            },
+            "convicted": {
+              "var": "convicted"
+            },
+            "offenceAgainstCommonwealthLaw": {
+              "var": "offence"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "For a convicted person, the separate provision duties may overlap when the detention conditions also hold."
     }
   ]
 }

@@ -9,6 +9,15 @@ Australian legislation.
 
 
 
+
+## Constitution federation provisions
+
+The [sections 111–120 model](../docs/CONSTITUTION_FEDERATION.md) checks
+territory acceptance, inspection charges, constitutional limits and State
+obligations. Configured overlaps for multiple religious-law purposes and
+detention and punishment provisions describe distinct effects. These
+examples do not decide the validity of a particular law.
+
 ## Constitution State powers and debt agreements
 
 The [sections 101–110 model](../docs/CONSTITUTION_STATES.md) checks railway

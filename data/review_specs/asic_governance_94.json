@@ -1,0 +1,46 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "94",
+  "provision_key": "v3:cea9b166f50392ab33b99fbbef2114f002b920463c0adbf459a329a36e25e57a",
+  "provision_sha256": "f7277c55c86e06d4076b03fbfb177d123772fd5cc4a4e5082245e46032be3111",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "94": {
+      "start": 0,
+      "end": 132,
+      "sha256": "f7277c55c86e06d4076b03fbfb177d123772fd5cc4a4e5082245e46032be3111"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_94_directions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "subject10A",
+        "subject12",
+        "businessArrangement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subject10A"
+          },
+          {
+            "var": "subject12"
+          },
+          {
+            "var": "businessArrangement"
+          }
+        ]
+      },
+      "review_note": "ASIC may direct arrangements of its business subject to sections 10A and 12.",
+      "passage_ids": [
+        "94"
+      ]
+    }
+  ]
+}

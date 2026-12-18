@@ -13894,6 +13894,258 @@ theorem asic_93_additional_depends_on_otherLaw :
 theorem asic_93_additional_rejecting_assignment :
     asic_93_additional false false = false := rfl
 
+/- Reviewed on 2026-12-18. ASIC may direct arrangements of its business subject to sections 10A and 12.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 1 — General / section 94 Arrangement of ASIC’s business.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f7277c55c86e06d4076b03fbfb177d123772fd5cc4a4e5082245e46032be3111. -/
+def asic_94_directions (subject10A subject12 businessArrangement : Bool) : Bool :=
+  (subject10A && subject12 && businessArrangement)
+theorem asic_94_directions_satisfying_assignment :
+    asic_94_directions true true true = true := rfl
+theorem asic_94_directions_depends_on_subject10A :
+    (asic_94_directions false true true = false) ∧
+      asic_94_directions true true true = true := by constructor <;> rfl
+theorem asic_94_directions_depends_on_subject12 :
+    (asic_94_directions true false true = false) ∧
+      asic_94_directions true true true = true := by constructor <;> rfl
+theorem asic_94_directions_depends_on_businessArrangement :
+    (asic_94_directions true true false = false) ∧
+      asic_94_directions true true true = true := by constructor <;> rfl
+theorem asic_94_directions_rejecting_assignment :
+    asic_94_directions false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A regional office is required in each referring State, the ACT and the Northern Territory.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 1 — General / section 95 ASIC to establish offices / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2b0b2f31a883d305a208d41efe6206b6bc5e60fe4231876810538848a060f3a4. -/
+def asic_95_required (corporationsPurpose referringState actOrNT : Bool) : Bool :=
+  (corporationsPurpose && (referringState || actOrNT))
+theorem asic_95_required_satisfying_assignment :
+    asic_95_required true false true = true := rfl
+theorem asic_95_required_depends_on_corporationsPurpose :
+    (asic_95_required false false true = false) ∧
+      asic_95_required true false true = true := by constructor <;> rfl
+theorem asic_95_required_depends_on_referringState :
+    (asic_95_required true false false = false) ∧
+      asic_95_required true true false = true := by constructor <;> rfl
+theorem asic_95_required_depends_on_actOrNT :
+    (asic_95_required true false false = false) ∧
+      asic_95_required true false true = true := by constructor <;> rfl
+theorem asic_95_required_rejecting_assignment :
+    asic_95_required false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may establish a regional office in a State outside the jurisdiction and other offices it thinks fit.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 1 — General / section 95 ASIC to establish offices / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2b0b2f31a883d305a208d41efe6206b6bc5e60fe4231876810538848a060f3a4. -/
+def asic_95_optional (corporationsPurpose nonJurisdictionState otherOfficeFit : Bool) : Bool :=
+  (corporationsPurpose && (nonJurisdictionState || otherOfficeFit))
+theorem asic_95_optional_satisfying_assignment :
+    asic_95_optional true false true = true := rfl
+theorem asic_95_optional_depends_on_corporationsPurpose :
+    (asic_95_optional false false true = false) ∧
+      asic_95_optional true false true = true := by constructor <;> rfl
+theorem asic_95_optional_depends_on_nonJurisdictionState :
+    (asic_95_optional true false false = false) ∧
+      asic_95_optional true true false = true := by constructor <;> rfl
+theorem asic_95_optional_depends_on_otherOfficeFit :
+    (asic_95_optional true false false = false) ∧
+      asic_95_optional true false true = true := by constructor <;> rfl
+theorem asic_95_optional_rejecting_assignment :
+    asic_95_optional false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Office decisions must seek to serve adequately business communities in the States and Territories in this jurisdiction for the relevant purposes.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 1 — General / section 95 ASIC to establish offices / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2b0b2f31a883d305a208d41efe6206b6bc5e60fe4231876810538848a060f3a4. -/
+def asic_95_local_needs (corporationsPurpose excludedProvisions : Bool) : Bool :=
+  (corporationsPurpose && (!excludedProvisions))
+theorem asic_95_local_needs_satisfying_assignment :
+    asic_95_local_needs true false = true := rfl
+theorem asic_95_local_needs_depends_on_corporationsPurpose :
+    (asic_95_local_needs false false = false) ∧
+      asic_95_local_needs true false = true := by constructor <;> rfl
+theorem asic_95_local_needs_depends_on_excludedProvisions :
+    (asic_95_local_needs true false = true) ∧
+      asic_95_local_needs true true = false := by constructor <;> rfl
+theorem asic_95_local_needs_rejecting_assignment :
+    asic_95_local_needs false false = false := rfl
+
+/- Reviewed on 2026-12-18. For Division 2 of Part 2 the office decision must seek to serve business communities throughout Australia.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 1 — General / section 95 ASIC to establish offices / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2b0b2f31a883d305a208d41efe6206b6bc5e60fe4231876810538848a060f3a4. -/
+def asic_95_national_needs (division2Part2 : Bool) : Bool :=
+  division2Part2
+theorem asic_95_national_needs_satisfying_assignment :
+    asic_95_national_needs true = true := rfl
+theorem asic_95_national_needs_depends_on_division2Part2 :
+    (asic_95_national_needs false = false) ∧
+      asic_95_national_needs true = true := by constructor <;> rfl
+theorem asic_95_national_needs_rejecting_assignment :
+    asic_95_national_needs false = false := rfl
+
+/- Reviewed on 2026-12-18. Each regional office has a different Regional Commissioner employed under section 120 who must manage it.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 1 — General / section 96 Regional Commissioners.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 9747ab0ab8f2b6479c76f45243076f377ea3e950556558b101c5b6fd7e4d1a02. -/
+def asic_96_manager (regionalOffice differentCommissioner employed120 manages : Bool) : Bool :=
+  (regionalOffice && differentCommissioner && employed120 && manages)
+theorem asic_96_manager_satisfying_assignment :
+    asic_96_manager true true true true = true := rfl
+theorem asic_96_manager_depends_on_regionalOffice :
+    (asic_96_manager false true true true = false) ∧
+      asic_96_manager true true true true = true := by constructor <;> rfl
+theorem asic_96_manager_depends_on_differentCommissioner :
+    (asic_96_manager true false true true = false) ∧
+      asic_96_manager true true true true = true := by constructor <;> rfl
+theorem asic_96_manager_depends_on_employed120 :
+    (asic_96_manager true true false true = false) ∧
+      asic_96_manager true true true true = true := by constructor <;> rfl
+theorem asic_96_manager_depends_on_manages :
+    (asic_96_manager true true true false = false) ∧
+      asic_96_manager true true true true = true := by constructor <;> rfl
+theorem asic_96_manager_rejecting_assignment :
+    asic_96_manager false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may direct in writing that at least two specified members perform or exercise specified functions or powers, generally or as directed.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 2 — Divisions of ASIC / section 97 ASIC may establish Division / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: de2501cb63b00b062134402b418322d25d37cbbac5aed82301457775f8a0c8f8. -/
+def asic_97_direction (written atLeastTwoSpecified specifiedFunctions : Bool) : Bool :=
+  (written && atLeastTwoSpecified && specifiedFunctions)
+theorem asic_97_direction_satisfying_assignment :
+    asic_97_direction true true true = true := rfl
+theorem asic_97_direction_depends_on_written :
+    (asic_97_direction false true true = false) ∧
+      asic_97_direction true true true = true := by constructor <;> rfl
+theorem asic_97_direction_depends_on_atLeastTwoSpecified :
+    (asic_97_direction true false true = false) ∧
+      asic_97_direction true true true = true := by constructor <;> rfl
+theorem asic_97_direction_depends_on_specifiedFunctions :
+    (asic_97_direction true true false = false) ∧
+      asic_97_direction true true true = true := by constructor <;> rfl
+theorem asic_97_direction_rejecting_assignment :
+    asic_97_direction false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A direction in force without the Chairperson as member must specify a member as Division chairperson.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 2 — Divisions of ASIC / section 97 ASIC may establish Division / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: de2501cb63b00b062134402b418322d25d37cbbac5aed82301457775f8a0c8f8. -/
+def asic_97_chair (inForce chairMember specifiedMemberChair : Bool) : Bool :=
+  ((!inForce) || chairMember || specifiedMemberChair)
+theorem asic_97_chair_satisfying_assignment :
+    asic_97_chair false false false = true := rfl
+theorem asic_97_chair_depends_on_inForce :
+    (asic_97_chair false false false = true) ∧
+      asic_97_chair true false false = false := by constructor <;> rfl
+theorem asic_97_chair_depends_on_chairMember :
+    (asic_97_chair true false false = false) ∧
+      asic_97_chair true true false = true := by constructor <;> rfl
+theorem asic_97_chair_depends_on_specifiedMemberChair :
+    (asic_97_chair true false false = false) ∧
+      asic_97_chair true false true = true := by constructor <;> rfl
+theorem asic_97_chair_rejecting_assignment :
+    asic_97_chair true false false = false := rfl
+
+/- Reviewed on 2026-12-18. The deeming rules apply to performance or exercise in accordance with a direction in force.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 2 — Divisions of ASIC / section 98 Effect of direction establishing Division / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3faffa978c48c34c812aceb796c7c10d8224bc863ff2ec92eb912fbb561ca341. -/
+def asic_98_scope (directionInForce inAccordance : Bool) : Bool :=
+  (directionInForce && inAccordance)
+theorem asic_98_scope_satisfying_assignment :
+    asic_98_scope true true = true := rfl
+theorem asic_98_scope_depends_on_directionInForce :
+    (asic_98_scope false true = false) ∧
+      asic_98_scope true true = true := by constructor <;> rfl
+theorem asic_98_scope_depends_on_inAccordance :
+    (asic_98_scope true false = false) ∧
+      asic_98_scope true true = true := by constructor <;> rfl
+theorem asic_98_scope_rejecting_assignment :
+    asic_98_scope false false = false := rfl
+
+/- Reviewed on 2026-12-18. For the specified purposes ASIC is taken to consist of the Division.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 2 — Divisions of ASIC / section 98 Effect of direction establishing Division / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3faffa978c48c34c812aceb796c7c10d8224bc863ff2ec92eb912fbb561ca341. -/
+def asic_98_consists (scope : Bool) : Bool :=
+  scope
+theorem asic_98_consists_satisfying_assignment :
+    asic_98_consists true = true := rfl
+theorem asic_98_consists_depends_on_scope :
+    (asic_98_consists false = false) ∧
+      asic_98_consists true = true := by constructor <;> rfl
+theorem asic_98_consists_rejecting_assignment :
+    asic_98_consists false = false := rfl
+
+/- Reviewed on 2026-12-18. If the Chairperson is not a member, the specified member chairperson is taken to be Chairperson.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 2 — Divisions of ASIC / section 98 Effect of direction establishing Division / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3faffa978c48c34c812aceb796c7c10d8224bc863ff2ec92eb912fbb561ca341. -/
+def asic_98_chair (scope chairMember specifiedMemberChair : Bool) : Bool :=
+  (scope && (!chairMember) && specifiedMemberChair)
+theorem asic_98_chair_satisfying_assignment :
+    asic_98_chair true false true = true := rfl
+theorem asic_98_chair_depends_on_scope :
+    (asic_98_chair false false true = false) ∧
+      asic_98_chair true false true = true := by constructor <;> rfl
+theorem asic_98_chair_depends_on_chairMember :
+    (asic_98_chair true false true = true) ∧
+      asic_98_chair true true true = false := by constructor <;> rfl
+theorem asic_98_chair_depends_on_specifiedMemberChair :
+    (asic_98_chair true false false = false) ∧
+      asic_98_chair true false true = true := by constructor <;> rfl
+theorem asic_98_chair_rejecting_assignment :
+    asic_98_chair false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A Division meeting is taken to be a meeting of ASIC.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 2 — Divisions of ASIC / section 98 Effect of direction establishing Division / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3faffa978c48c34c812aceb796c7c10d8224bc863ff2ec92eb912fbb561ca341. -/
+def asic_98_meeting (scope divisionMeeting : Bool) : Bool :=
+  (scope && divisionMeeting)
+theorem asic_98_meeting_satisfying_assignment :
+    asic_98_meeting true true = true := rfl
+theorem asic_98_meeting_depends_on_scope :
+    (asic_98_meeting false true = false) ∧
+      asic_98_meeting true true = true := by constructor <;> rfl
+theorem asic_98_meeting_depends_on_divisionMeeting :
+    (asic_98_meeting true false = false) ∧
+      asic_98_meeting true true = true := by constructor <;> rfl
+theorem asic_98_meeting_rejecting_assignment :
+    asic_98_meeting false false = false := rfl
+
+/- Reviewed on 2026-12-18. A Division meeting is an ASIC meeting for the relevant purpose. Two members form a quorum.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 4 — ASIC’s business / Division 2 — Divisions of ASIC / section 98 Effect of direction establishing Division / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 3faffa978c48c34c812aceb796c7c10d8224bc863ff2ec92eb912fbb561ca341. -/
+def asic_98_quorum (scope twoMembersPresent : Bool) : Bool :=
+  (scope && twoMembersPresent)
+theorem asic_98_quorum_satisfying_assignment :
+    asic_98_quorum true true = true := rfl
+theorem asic_98_quorum_depends_on_scope :
+    (asic_98_quorum false true = false) ∧
+      asic_98_quorum true true = true := by constructor <;> rfl
+theorem asic_98_quorum_depends_on_twoMembersPresent :
+    (asic_98_quorum true false = false) ∧
+      asic_98_quorum true true = true := by constructor <;> rfl
+theorem asic_98_quorum_rejecting_assignment :
+    asic_98_quorum false false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -21693,5 +21945,161 @@ theorem asic_93_additional_input_assignments_are_distinct : (booleanAssignments 
 theorem asic_93_additional_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem asic_93_additional_truth_table_true_count : booleanTrueCount asic_93_additional_truth_table = 1 := by decide
 theorem asic_93_additional_truth_table_false_count : booleanFalseCount asic_93_additional_truth_table = 3 := by decide
+
+def asic_94_directions_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [subject10A, subject12, businessArrangement] =>
+        asic_94_directions subject10A subject12 businessArrangement
+    | _ => false)
+theorem asic_94_directions_truth_table_row_count : asic_94_directions_truth_table.length = 8 := by simp [asic_94_directions_truth_table, booleanAssignments_length]
+theorem asic_94_directions_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_94_directions_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_94_directions_truth_table_true_count : booleanTrueCount asic_94_directions_truth_table = 1 := by decide
+theorem asic_94_directions_truth_table_false_count : booleanFalseCount asic_94_directions_truth_table = 7 := by decide
+
+def asic_95_required_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [corporationsPurpose, referringState, actOrNT] =>
+        asic_95_required corporationsPurpose referringState actOrNT
+    | _ => false)
+theorem asic_95_required_truth_table_row_count : asic_95_required_truth_table.length = 8 := by simp [asic_95_required_truth_table, booleanAssignments_length]
+theorem asic_95_required_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_95_required_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_95_required_truth_table_true_count : booleanTrueCount asic_95_required_truth_table = 3 := by decide
+theorem asic_95_required_truth_table_false_count : booleanFalseCount asic_95_required_truth_table = 5 := by decide
+
+def asic_95_optional_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [corporationsPurpose, nonJurisdictionState, otherOfficeFit] =>
+        asic_95_optional corporationsPurpose nonJurisdictionState otherOfficeFit
+    | _ => false)
+theorem asic_95_optional_truth_table_row_count : asic_95_optional_truth_table.length = 8 := by simp [asic_95_optional_truth_table, booleanAssignments_length]
+theorem asic_95_optional_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_95_optional_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_95_optional_truth_table_true_count : booleanTrueCount asic_95_optional_truth_table = 3 := by decide
+theorem asic_95_optional_truth_table_false_count : booleanFalseCount asic_95_optional_truth_table = 5 := by decide
+
+def asic_95_local_needs_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [corporationsPurpose, excludedProvisions] =>
+        asic_95_local_needs corporationsPurpose excludedProvisions
+    | _ => false)
+theorem asic_95_local_needs_truth_table_row_count : asic_95_local_needs_truth_table.length = 4 := by simp [asic_95_local_needs_truth_table, booleanAssignments_length]
+theorem asic_95_local_needs_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_95_local_needs_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_95_local_needs_truth_table_true_count : booleanTrueCount asic_95_local_needs_truth_table = 1 := by decide
+theorem asic_95_local_needs_truth_table_false_count : booleanFalseCount asic_95_local_needs_truth_table = 3 := by decide
+
+def asic_95_national_needs_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [division2Part2] =>
+        asic_95_national_needs division2Part2
+    | _ => false)
+theorem asic_95_national_needs_truth_table_row_count : asic_95_national_needs_truth_table.length = 2 := by simp [asic_95_national_needs_truth_table, booleanAssignments_length]
+theorem asic_95_national_needs_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_95_national_needs_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_95_national_needs_truth_table_true_count : booleanTrueCount asic_95_national_needs_truth_table = 1 := by decide
+theorem asic_95_national_needs_truth_table_false_count : booleanFalseCount asic_95_national_needs_truth_table = 1 := by decide
+
+def asic_96_manager_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [regionalOffice, differentCommissioner, employed120, manages] =>
+        asic_96_manager regionalOffice differentCommissioner employed120 manages
+    | _ => false)
+theorem asic_96_manager_truth_table_row_count : asic_96_manager_truth_table.length = 16 := by simp [asic_96_manager_truth_table, booleanAssignments_length]
+theorem asic_96_manager_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_96_manager_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_96_manager_truth_table_true_count : booleanTrueCount asic_96_manager_truth_table = 1 := by decide
+theorem asic_96_manager_truth_table_false_count : booleanFalseCount asic_96_manager_truth_table = 15 := by decide
+
+def asic_97_direction_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [written, atLeastTwoSpecified, specifiedFunctions] =>
+        asic_97_direction written atLeastTwoSpecified specifiedFunctions
+    | _ => false)
+theorem asic_97_direction_truth_table_row_count : asic_97_direction_truth_table.length = 8 := by simp [asic_97_direction_truth_table, booleanAssignments_length]
+theorem asic_97_direction_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_97_direction_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_97_direction_truth_table_true_count : booleanTrueCount asic_97_direction_truth_table = 1 := by decide
+theorem asic_97_direction_truth_table_false_count : booleanFalseCount asic_97_direction_truth_table = 7 := by decide
+
+def asic_97_chair_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [inForce, chairMember, specifiedMemberChair] =>
+        asic_97_chair inForce chairMember specifiedMemberChair
+    | _ => false)
+theorem asic_97_chair_truth_table_row_count : asic_97_chair_truth_table.length = 8 := by simp [asic_97_chair_truth_table, booleanAssignments_length]
+theorem asic_97_chair_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_97_chair_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_97_chair_truth_table_true_count : booleanTrueCount asic_97_chair_truth_table = 7 := by decide
+theorem asic_97_chair_truth_table_false_count : booleanFalseCount asic_97_chair_truth_table = 1 := by decide
+
+def asic_98_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [directionInForce, inAccordance] =>
+        asic_98_scope directionInForce inAccordance
+    | _ => false)
+theorem asic_98_scope_truth_table_row_count : asic_98_scope_truth_table.length = 4 := by simp [asic_98_scope_truth_table, booleanAssignments_length]
+theorem asic_98_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_98_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_98_scope_truth_table_true_count : booleanTrueCount asic_98_scope_truth_table = 1 := by decide
+theorem asic_98_scope_truth_table_false_count : booleanFalseCount asic_98_scope_truth_table = 3 := by decide
+
+def asic_98_consists_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [scope] =>
+        asic_98_consists scope
+    | _ => false)
+theorem asic_98_consists_truth_table_row_count : asic_98_consists_truth_table.length = 2 := by simp [asic_98_consists_truth_table, booleanAssignments_length]
+theorem asic_98_consists_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_98_consists_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_98_consists_truth_table_true_count : booleanTrueCount asic_98_consists_truth_table = 1 := by decide
+theorem asic_98_consists_truth_table_false_count : booleanFalseCount asic_98_consists_truth_table = 1 := by decide
+
+def asic_98_chair_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [scope, chairMember, specifiedMemberChair] =>
+        asic_98_chair scope chairMember specifiedMemberChair
+    | _ => false)
+theorem asic_98_chair_truth_table_row_count : asic_98_chair_truth_table.length = 8 := by simp [asic_98_chair_truth_table, booleanAssignments_length]
+theorem asic_98_chair_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_98_chair_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_98_chair_truth_table_true_count : booleanTrueCount asic_98_chair_truth_table = 1 := by decide
+theorem asic_98_chair_truth_table_false_count : booleanFalseCount asic_98_chair_truth_table = 7 := by decide
+
+def asic_98_meeting_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [scope, divisionMeeting] =>
+        asic_98_meeting scope divisionMeeting
+    | _ => false)
+theorem asic_98_meeting_truth_table_row_count : asic_98_meeting_truth_table.length = 4 := by simp [asic_98_meeting_truth_table, booleanAssignments_length]
+theorem asic_98_meeting_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_98_meeting_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_98_meeting_truth_table_true_count : booleanTrueCount asic_98_meeting_truth_table = 1 := by decide
+theorem asic_98_meeting_truth_table_false_count : booleanFalseCount asic_98_meeting_truth_table = 3 := by decide
+
+def asic_98_quorum_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [scope, twoMembersPresent] =>
+        asic_98_quorum scope twoMembersPresent
+    | _ => false)
+theorem asic_98_quorum_truth_table_row_count : asic_98_quorum_truth_table.length = 4 := by simp [asic_98_quorum_truth_table, booleanAssignments_length]
+theorem asic_98_quorum_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_98_quorum_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_98_quorum_truth_table_true_count : booleanTrueCount asic_98_quorum_truth_table = 1 := by decide
+theorem asic_98_quorum_truth_table_false_count : booleanFalseCount asic_98_quorum_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

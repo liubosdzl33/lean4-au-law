@@ -179393,6 +179393,374 @@
       "excerpt_sha256": "8fe027e864995e540380a0e5ebe55bee8c724a810bd41061ce576befb7421743",
       "reviewed_on": "2026-12-18",
       "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 93 Effect of Part / subsection (2)"
+    },
+    {
+      "id": "asic_94_directions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may direct arrangements of its business subject to sections 10A and 12.",
+      "boolean_inputs": [
+        "subject10A",
+        "subject12",
+        "businessArrangement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "subject10A"
+          },
+          {
+            "var": "subject12"
+          },
+          {
+            "var": "businessArrangement"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "94",
+      "provision_key": "v3:cea9b166f50392ab33b99fbbef2114f002b920463c0adbf459a329a36e25e57a",
+      "extractor_version": 5,
+      "excerpt_sha256": "f7277c55c86e06d4076b03fbfb177d123772fd5cc4a4e5082245e46032be3111",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 1 — General / section 94 Arrangement of ASIC’s business"
+    },
+    {
+      "id": "asic_95_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A regional office is required in each referring State, the ACT and the Northern Territory.",
+      "boolean_inputs": [
+        "corporationsPurpose",
+        "referringState",
+        "actOrNT"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporationsPurpose"
+          },
+          {
+            "or": [
+              {
+                "var": "referringState"
+              },
+              {
+                "var": "actOrNT"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "95",
+      "provision_key": "v3:b2a32d3a592552ffb4b89f9e332257ade3b8fdfb43e49b1bd953c7513eb60398",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b0b2f31a883d305a208d41efe6206b6bc5e60fe4231876810538848a060f3a4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 1 — General / section 95 ASIC to establish offices / subsection (1)"
+    },
+    {
+      "id": "asic_95_optional",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may establish a regional office in a State outside the jurisdiction and other offices it thinks fit.",
+      "boolean_inputs": [
+        "corporationsPurpose",
+        "nonJurisdictionState",
+        "otherOfficeFit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporationsPurpose"
+          },
+          {
+            "or": [
+              {
+                "var": "nonJurisdictionState"
+              },
+              {
+                "var": "otherOfficeFit"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "95",
+      "provision_key": "v3:b2a32d3a592552ffb4b89f9e332257ade3b8fdfb43e49b1bd953c7513eb60398",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b0b2f31a883d305a208d41efe6206b6bc5e60fe4231876810538848a060f3a4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 1 — General / section 95 ASIC to establish offices / subsection (1)"
+    },
+    {
+      "id": "asic_95_local_needs",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Office decisions must seek to serve adequately business communities in the States and Territories in this jurisdiction for the relevant purposes.",
+      "boolean_inputs": [
+        "corporationsPurpose",
+        "excludedProvisions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporationsPurpose"
+          },
+          {
+            "not": {
+              "var": "excludedProvisions"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "95",
+      "provision_key": "v3:b2a32d3a592552ffb4b89f9e332257ade3b8fdfb43e49b1bd953c7513eb60398",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b0b2f31a883d305a208d41efe6206b6bc5e60fe4231876810538848a060f3a4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 1 — General / section 95 ASIC to establish offices / subsection (2)"
+    },
+    {
+      "id": "asic_95_national_needs",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For Division 2 of Part 2 the office decision must seek to serve business communities throughout Australia.",
+      "boolean_inputs": [
+        "division2Part2"
+      ],
+      "formula": {
+        "var": "division2Part2"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "95",
+      "provision_key": "v3:b2a32d3a592552ffb4b89f9e332257ade3b8fdfb43e49b1bd953c7513eb60398",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b0b2f31a883d305a208d41efe6206b6bc5e60fe4231876810538848a060f3a4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 1 — General / section 95 ASIC to establish offices / subsection (2)"
+    },
+    {
+      "id": "asic_96_manager",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Each regional office has a different Regional Commissioner employed under section 120 who must manage it.",
+      "boolean_inputs": [
+        "regionalOffice",
+        "differentCommissioner",
+        "employed120",
+        "manages"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regionalOffice"
+          },
+          {
+            "var": "differentCommissioner"
+          },
+          {
+            "var": "employed120"
+          },
+          {
+            "var": "manages"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "96",
+      "provision_key": "v3:949d852771cd2c9a24a0f26603ce5c3726dd3d1f52945a93f714acc1116fa3fe",
+      "extractor_version": 5,
+      "excerpt_sha256": "9747ab0ab8f2b6479c76f45243076f377ea3e950556558b101c5b6fd7e4d1a02",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 1 — General / section 96 Regional Commissioners"
+    },
+    {
+      "id": "asic_97_direction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may direct in writing that at least two specified members perform or exercise specified functions or powers, generally or as directed.",
+      "boolean_inputs": [
+        "written",
+        "atLeastTwoSpecified",
+        "specifiedFunctions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "atLeastTwoSpecified"
+          },
+          {
+            "var": "specifiedFunctions"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "97",
+      "provision_key": "v3:5ad2ca31c56ebbde90c990d205c15c1462b76ca8b4a291e0810686c6abce7d2b",
+      "extractor_version": 5,
+      "excerpt_sha256": "de2501cb63b00b062134402b418322d25d37cbbac5aed82301457775f8a0c8f8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 2 — Divisions of ASIC / section 97 ASIC may establish Division / subsection (1)"
+    },
+    {
+      "id": "asic_97_chair",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A direction in force without the Chairperson as member must specify a member as Division chairperson.",
+      "boolean_inputs": [
+        "inForce",
+        "chairMember",
+        "specifiedMemberChair"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "inForce"
+            }
+          },
+          {
+            "var": "chairMember"
+          },
+          {
+            "var": "specifiedMemberChair"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "97",
+      "provision_key": "v3:5ad2ca31c56ebbde90c990d205c15c1462b76ca8b4a291e0810686c6abce7d2b",
+      "extractor_version": 5,
+      "excerpt_sha256": "de2501cb63b00b062134402b418322d25d37cbbac5aed82301457775f8a0c8f8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 2 — Divisions of ASIC / section 97 ASIC may establish Division / subsection (2)"
+    },
+    {
+      "id": "asic_98_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The deeming rules apply to performance or exercise in accordance with a direction in force.",
+      "boolean_inputs": [
+        "directionInForce",
+        "inAccordance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directionInForce"
+          },
+          {
+            "var": "inAccordance"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "98",
+      "provision_key": "v3:fd5f4846862620e1df2ae4cf037318b45b195322eceb004650dff93febbe403f",
+      "extractor_version": 5,
+      "excerpt_sha256": "3faffa978c48c34c812aceb796c7c10d8224bc863ff2ec92eb912fbb561ca341",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 2 — Divisions of ASIC / section 98 Effect of direction establishing Division / subsection (1)"
+    },
+    {
+      "id": "asic_98_consists",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the specified purposes ASIC is taken to consist of the Division.",
+      "boolean_inputs": [
+        "scope"
+      ],
+      "formula": {
+        "var": "scope"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "98",
+      "provision_key": "v3:fd5f4846862620e1df2ae4cf037318b45b195322eceb004650dff93febbe403f",
+      "extractor_version": 5,
+      "excerpt_sha256": "3faffa978c48c34c812aceb796c7c10d8224bc863ff2ec92eb912fbb561ca341",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 2 — Divisions of ASIC / section 98 Effect of direction establishing Division / subsection (2)"
+    },
+    {
+      "id": "asic_98_chair",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If the Chairperson is not a member, the specified member chairperson is taken to be Chairperson.",
+      "boolean_inputs": [
+        "scope",
+        "chairMember",
+        "specifiedMemberChair"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "not": {
+              "var": "chairMember"
+            }
+          },
+          {
+            "var": "specifiedMemberChair"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "98",
+      "provision_key": "v3:fd5f4846862620e1df2ae4cf037318b45b195322eceb004650dff93febbe403f",
+      "extractor_version": 5,
+      "excerpt_sha256": "3faffa978c48c34c812aceb796c7c10d8224bc863ff2ec92eb912fbb561ca341",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 2 — Divisions of ASIC / section 98 Effect of direction establishing Division / subsection (3)"
+    },
+    {
+      "id": "asic_98_meeting",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A Division meeting is taken to be a meeting of ASIC.",
+      "boolean_inputs": [
+        "scope",
+        "divisionMeeting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "divisionMeeting"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "98",
+      "provision_key": "v3:fd5f4846862620e1df2ae4cf037318b45b195322eceb004650dff93febbe403f",
+      "extractor_version": 5,
+      "excerpt_sha256": "3faffa978c48c34c812aceb796c7c10d8224bc863ff2ec92eb912fbb561ca341",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 2 — Divisions of ASIC / section 98 Effect of direction establishing Division / subsection (4)"
+    },
+    {
+      "id": "asic_98_quorum",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A Division meeting is an ASIC meeting for the relevant purpose. Two members form a quorum.",
+      "boolean_inputs": [
+        "scope",
+        "twoMembersPresent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "twoMembersPresent"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "98",
+      "provision_key": "v3:fd5f4846862620e1df2ae4cf037318b45b195322eceb004650dff93febbe403f",
+      "extractor_version": 5,
+      "excerpt_sha256": "3faffa978c48c34c812aceb796c7c10d8224bc863ff2ec92eb912fbb561ca341",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 4 — ASIC’s business / Division 2 — Divisions of ASIC / section 98 Effect of direction establishing Division / subsection (4)"
     }
   ]
 }

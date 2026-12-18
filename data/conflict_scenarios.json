@@ -36367,6 +36367,248 @@
       },
       "expect": "disjoint",
       "interpretation": "An applicable express limitation overrides the generality rule."
+    },
+    {
+      "id": "asic-business-direction-limit",
+      "variables": [
+        "s10a",
+        "s12",
+        "arrangement"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_94_directions",
+          "inputs": {
+            "subject10A": {
+              "var": "s10a"
+            },
+            "subject12": {
+              "var": "s12"
+            },
+            "businessArrangement": {
+              "var": "arrangement"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "s10a"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Business directions are subject to section 10A."
+    },
+    {
+      "id": "asic-office-purpose",
+      "variables": [
+        "purpose",
+        "referring",
+        "actNT"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_95_required",
+          "inputs": {
+            "corporationsPurpose": {
+              "var": "purpose"
+            },
+            "referringState": {
+              "var": "referring"
+            },
+            "actOrNT": {
+              "var": "actNT"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "purpose"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The regional office duty is for the corporations legislation purpose."
+    },
+    {
+      "id": "asic-office-local-exclusion",
+      "variables": [
+        "purpose",
+        "excluded"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_95_local_needs",
+          "inputs": {
+            "corporationsPurpose": {
+              "var": "purpose"
+            },
+            "excludedProvisions": {
+              "var": "excluded"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "excluded"
+      },
+      "expect": "disjoint",
+      "interpretation": "The local service duty excludes the specified provisions."
+    },
+    {
+      "id": "asic-regional-manager",
+      "variables": [
+        "office",
+        "distinct",
+        "employed",
+        "manages"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_96_manager",
+          "inputs": {
+            "regionalOffice": {
+              "var": "office"
+            },
+            "differentCommissioner": {
+              "var": "distinct"
+            },
+            "employed120": {
+              "var": "employed"
+            },
+            "manages": {
+              "var": "manages"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "distinct"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Each regional office needs a different commissioner."
+    },
+    {
+      "id": "asic-division-writing",
+      "variables": [
+        "written",
+        "members",
+        "functions"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_97_direction",
+          "inputs": {
+            "written": {
+              "var": "written"
+            },
+            "atLeastTwoSpecified": {
+              "var": "members"
+            },
+            "specifiedFunctions": {
+              "var": "functions"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "written"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A Division direction must be written."
+    },
+    {
+      "id": "asic-division-chair",
+      "variables": [
+        "force",
+        "chairMember",
+        "specified"
+      ],
+      "enabled": {
+        "not": {
+          "rule": {
+            "id": "asic_97_chair",
+            "inputs": {
+              "inForce": {
+                "var": "force"
+              },
+              "chairMember": {
+                "var": "chairMember"
+              },
+              "specifiedMemberChair": {
+                "var": "specified"
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "force"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The chair specification condition applies to a direction in force."
+    },
+    {
+      "id": "asic-deemed-chair",
+      "variables": [
+        "scope",
+        "chairMember",
+        "specified"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_98_chair",
+          "inputs": {
+            "scope": {
+              "var": "scope"
+            },
+            "chairMember": {
+              "var": "chairMember"
+            },
+            "specifiedMemberChair": {
+              "var": "specified"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "chairMember"
+      },
+      "expect": "disjoint",
+      "interpretation": "The substitute chair rule applies when the Chairperson is not a member."
+    },
+    {
+      "id": "asic-division-quorum",
+      "variables": [
+        "scope",
+        "two"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_98_quorum",
+          "inputs": {
+            "scope": {
+              "var": "scope"
+            },
+            "twoMembersPresent": {
+              "var": "two"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "two"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Two members are required for the Division quorum."
     }
   ]
 }

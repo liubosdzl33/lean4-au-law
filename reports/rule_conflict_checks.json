@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "3e70fe7685d32ab7e57ebe489ce61206f7d0e6f71f2983e7699ee3ff365a0946",
+  "scenarios_sha256": "442c2fa40dce7974f247d4a4360fdc5f0a1348eff0b95dd2a7972b0f1c183bda",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -21712,6 +21712,158 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "93",
           "sha256": "48d25415ac7094dd9efa6f26a3db6cfbc0182ff1113f60b5a61511ec58928651"
+        }
+      ]
+    },
+    {
+      "id": "asic-business-direction-limit",
+      "interpretation": "Business directions are subject to section 10A.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_94_directions",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "94",
+          "sha256": "a30be4da871acfd6fb00e01574664b7c605201ed88f24ed08873616ac7af5db7"
+        }
+      ]
+    },
+    {
+      "id": "asic-office-purpose",
+      "interpretation": "The regional office duty is for the corporations legislation purpose.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_95_required",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "95",
+          "sha256": "b2e883e4e1deb10fbba05d8714fe596585ea45674a69ec66a67d2ce32c1b1f2f"
+        }
+      ]
+    },
+    {
+      "id": "asic-office-local-exclusion",
+      "interpretation": "The local service duty excludes the specified provisions.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_95_local_needs",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "95",
+          "sha256": "126f3ea14070a5d33b8695cdea6364c2bb5b131708d4f6d270719b08f4b0b0a4"
+        }
+      ]
+    },
+    {
+      "id": "asic-regional-manager",
+      "interpretation": "Each regional office needs a different commissioner.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_96_manager",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "96",
+          "sha256": "55c86508d91373294b72f5684661ee7d2fe987e6138592c3881cc6d7ef28a8cc"
+        }
+      ]
+    },
+    {
+      "id": "asic-division-writing",
+      "interpretation": "A Division direction must be written.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_97_direction",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "97",
+          "sha256": "3f975632ccfdf467f72871d05eb457803c6e7e288904fefa87b49f22fe3f5c89"
+        }
+      ]
+    },
+    {
+      "id": "asic-division-chair",
+      "interpretation": "The chair specification condition applies to a direction in force.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_97_chair",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "97",
+          "sha256": "917d846730c9f36762876e4761918029c832c555d1373a7717228f2d7e46cd24"
+        }
+      ]
+    },
+    {
+      "id": "asic-deemed-chair",
+      "interpretation": "The substitute chair rule applies when the Chairperson is not a member.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_98_chair",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "98",
+          "sha256": "334164a3e85fd2cd6215644a0c8403da23d01ca3c21b0722157f3c87d7e94186"
+        }
+      ]
+    },
+    {
+      "id": "asic-division-quorum",
+      "interpretation": "Two members are required for the Division quorum.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_98_quorum",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "98",
+          "sha256": "8880827eadf611bf635f269c6cbdbb894a7b7d2ddd80693cb8ad8cc8e370bf08"
         }
       ]
     }

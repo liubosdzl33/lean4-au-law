@@ -1,0 +1,131 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "95",
+  "provision_key": "v3:b2a32d3a592552ffb4b89f9e332257ade3b8fdfb43e49b1bd953c7513eb60398",
+  "provision_sha256": "2b0b2f31a883d305a208d41efe6206b6bc5e60fe4231876810538848a060f3a4",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "95": {
+      "start": 0,
+      "end": 824,
+      "sha256": "2b0b2f31a883d305a208d41efe6206b6bc5e60fe4231876810538848a060f3a4"
+    },
+    "95(1)": {
+      "start": 29,
+      "end": 411,
+      "sha256": "debfcf824f7e8f55dc42ddedaf5b0f7c6d2ae5ad5a9030237c9679282aaebcac"
+    },
+    "95(2)": {
+      "start": 412,
+      "end": 824,
+      "sha256": "dd5e292b2483affa59316fda16aa60e566fe033b456128892d5b421c913b0034"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_95_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "corporationsPurpose",
+        "referringState",
+        "actOrNT"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporationsPurpose"
+          },
+          {
+            "or": [
+              {
+                "var": "referringState"
+              },
+              {
+                "var": "actOrNT"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A regional office is required in each referring State, the ACT and the Northern Territory.",
+      "passage_ids": [
+        "95(1)"
+      ]
+    },
+    {
+      "id": "asic_95_optional",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "corporationsPurpose",
+        "nonJurisdictionState",
+        "otherOfficeFit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporationsPurpose"
+          },
+          {
+            "or": [
+              {
+                "var": "nonJurisdictionState"
+              },
+              {
+                "var": "otherOfficeFit"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "ASIC may establish a regional office in a State outside the jurisdiction and other offices it thinks fit.",
+      "passage_ids": [
+        "95(1)"
+      ]
+    },
+    {
+      "id": "asic_95_local_needs",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "corporationsPurpose",
+        "excludedProvisions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporationsPurpose"
+          },
+          {
+            "not": {
+              "var": "excludedProvisions"
+            }
+          }
+        ]
+      },
+      "review_note": "Office decisions must seek to serve adequately business communities in the States and Territories in this jurisdiction for the relevant purposes.",
+      "passage_ids": [
+        "95(2)"
+      ]
+    },
+    {
+      "id": "asic_95_national_needs",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "division2Part2"
+      ],
+      "formula": {
+        "var": "division2Part2"
+      },
+      "review_note": "For Division 2 of Part 2 the office decision must seek to serve business communities throughout Australia.",
+      "passage_ids": [
+        "95(2)"
+      ]
+    }
+  ]
+}

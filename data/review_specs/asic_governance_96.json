@@ -1,0 +1,50 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "96",
+  "provision_key": "v3:949d852771cd2c9a24a0f26603ce5c3726dd3d1f52945a93f714acc1116fa3fe",
+  "provision_sha256": "9747ab0ab8f2b6479c76f45243076f377ea3e950556558b101c5b6fd7e4d1a02",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "96": {
+      "start": 0,
+      "end": 199,
+      "sha256": "9747ab0ab8f2b6479c76f45243076f377ea3e950556558b101c5b6fd7e4d1a02"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_96_manager",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "regionalOffice",
+        "differentCommissioner",
+        "employed120",
+        "manages"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "regionalOffice"
+          },
+          {
+            "var": "differentCommissioner"
+          },
+          {
+            "var": "employed120"
+          },
+          {
+            "var": "manages"
+          }
+        ]
+      },
+      "review_note": "Each regional office has a different Regional Commissioner employed under section 120 who must manage it.",
+      "passage_ids": [
+        "96"
+      ]
+    }
+  ]
+}

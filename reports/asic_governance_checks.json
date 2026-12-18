@@ -1,0 +1,98 @@
+{
+  "model_sha256": "0e7827762734a6a8384333153ff5753c7387a068876b269e2226753d4b958c53",
+  "spec_sha256": {
+    "94": "3726365a6d1020b995c76a0d659328016e577ae086519101968bb2df84eb3c53",
+    "95": "0b55194dc6ed1f49efb8602e119632af32229f86f76ed0c198ebfcc9d883362d",
+    "96": "98dc0bc8e1846c676dc8f6b077e735ecb1e77a87fad1fb10338e6f258f737817",
+    "97": "d143a780f10189089a204bc54ca97db100818b52d72ebf505997f05ba971d74e",
+    "98": "476bb55563ef178b1c04ae2e4b92d061fd3f87cd23a0c4590d108425e6904324"
+  },
+  "draft_sha256": "af3129de88c043afecd885cb3c88e75c24d6cb8bdd97c3da97c2cc999c0755d7",
+  "checks": [
+    {
+      "scenario": "directions94",
+      "assignments": 8
+    },
+    {
+      "scenario": "local95",
+      "assignments": 8
+    },
+    {
+      "scenario": "scope98",
+      "assignments": 8
+    },
+    {
+      "scenario": "meeting98",
+      "assignments": 8
+    },
+    {
+      "scenario": "required95",
+      "assignments": 40
+    },
+    {
+      "scenario": "permitted95",
+      "assignments": 40
+    },
+    {
+      "scenario": "power97",
+      "assignments": 64
+    },
+    {
+      "scenario": "chair97",
+      "assignments": 64
+    },
+    {
+      "scenario": "chair98",
+      "assignments": 128
+    },
+    {
+      "scenario": "distinctMembers97",
+      "assignments": 1
+    },
+    {
+      "scenario": "distinctQuorum98",
+      "assignments": 3
+    },
+    {
+      "scenario": "management96",
+      "assignments": 8
+    },
+    {
+      "scenario": "national95",
+      "assignments": 2
+    },
+    {
+      "scenario": "consists98",
+      "assignments": 2
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "94",
+      "note": "The business direction power is subject to sections 10A and 12."
+    },
+    {
+      "provision": "95",
+      "note": "The draft omits other offices and the distinct nationwide duty to seek adequate service for Division 2 of Part 2."
+    },
+    {
+      "provision": "96",
+      "note": "Each regional office must also be managed by its distinct commissioner employed under section 120."
+    },
+    {
+      "provision": "97",
+      "note": "The draft reverses the chair rule. If the Chairperson is absent from the membership, a member must be specified as chair."
+    },
+    {
+      "provision": "98",
+      "note": "The model distinguishes the scope of the direction, ASIC deeming, the substitute chair, meetings and the two-member quorum."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1996,
+    "generated_tokens": 897,
+    "load_duration_ns": 681014187,
+    "total_duration_ns": 10212052805
+  },
+  "limits": "The office list must be complete. External statutory constraints and factual classifications are supplied. Finite checks do not establish legal correctness."
+}

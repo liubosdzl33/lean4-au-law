@@ -1,0 +1,85 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "97",
+  "provision_key": "v3:5ad2ca31c56ebbde90c990d205c15c1462b76ca8b4a291e0810686c6abce7d2b",
+  "provision_sha256": "de2501cb63b00b062134402b418322d25d37cbbac5aed82301457775f8a0c8f8",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "97": {
+      "start": 0,
+      "end": 429,
+      "sha256": "de2501cb63b00b062134402b418322d25d37cbbac5aed82301457775f8a0c8f8"
+    },
+    "97(1)": {
+      "start": 31,
+      "end": 254,
+      "sha256": "10a557c57322240f514a7f1a7c919e3746a082c00405947159f3e6d4a5857655"
+    },
+    "97(2)": {
+      "start": 255,
+      "end": 429,
+      "sha256": "4a0db731ad0ec4a60dab3616896e60f2bd083f152ae49b1257196e55157137e7"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_97_direction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "written",
+        "atLeastTwoSpecified",
+        "specifiedFunctions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "atLeastTwoSpecified"
+          },
+          {
+            "var": "specifiedFunctions"
+          }
+        ]
+      },
+      "review_note": "ASIC may direct in writing that at least two specified members perform or exercise specified functions or powers, generally or as directed.",
+      "passage_ids": [
+        "97(1)"
+      ]
+    },
+    {
+      "id": "asic_97_chair",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "inForce",
+        "chairMember",
+        "specifiedMemberChair"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "inForce"
+            }
+          },
+          {
+            "var": "chairMember"
+          },
+          {
+            "var": "specifiedMemberChair"
+          }
+        ]
+      },
+      "review_note": "A direction in force without the Chairperson as member must specify a member as Division chairperson.",
+      "passage_ids": [
+        "97(2)"
+      ]
+    }
+  ]
+}

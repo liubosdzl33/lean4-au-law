@@ -5220,3 +5220,10 @@ The [expenses model](../docs/ASIC_EXPENSES_AND_EFFECT.md) adds sections
 89–93. The [interaction checks](rule_conflict_checks.json) screen payer
 selection, investigation outcomes, order form, unpaid debt, compliance
 protection and express limitations. These checks cover configured interactions only.
+
+## ASIC governance
+
+The [governance model](../docs/ASIC_GOVERNANCE.md) adds sections 94–98.
+The [interaction checks](rule_conflict_checks.json) screen business directions,
+office purposes, commissioner distinctness, Division membership, chair
+selection and quorum. These checks cover configured interactions only.

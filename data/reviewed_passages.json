@@ -42885,6 +42885,101 @@
               "sha256": "d1435ace55b561df45a8d8beba2c205a89614f95917d0cdb12ea74b9f5b9ee61"
             }
           }
+        },
+        "94": {
+          "provision_key": "v3:cea9b166f50392ab33b99fbbef2114f002b920463c0adbf459a329a36e25e57a",
+          "text_sha256": "f7277c55c86e06d4076b03fbfb177d123772fd5cc4a4e5082245e46032be3111",
+          "passages": {
+            "94": {
+              "start": 0,
+              "end": 132,
+              "sha256": "f7277c55c86e06d4076b03fbfb177d123772fd5cc4a4e5082245e46032be3111"
+            }
+          }
+        },
+        "95": {
+          "provision_key": "v3:b2a32d3a592552ffb4b89f9e332257ade3b8fdfb43e49b1bd953c7513eb60398",
+          "text_sha256": "2b0b2f31a883d305a208d41efe6206b6bc5e60fe4231876810538848a060f3a4",
+          "passages": {
+            "95": {
+              "start": 0,
+              "end": 824,
+              "sha256": "2b0b2f31a883d305a208d41efe6206b6bc5e60fe4231876810538848a060f3a4"
+            },
+            "95(1)": {
+              "start": 29,
+              "end": 411,
+              "sha256": "debfcf824f7e8f55dc42ddedaf5b0f7c6d2ae5ad5a9030237c9679282aaebcac"
+            },
+            "95(2)": {
+              "start": 412,
+              "end": 824,
+              "sha256": "dd5e292b2483affa59316fda16aa60e566fe033b456128892d5b421c913b0034"
+            }
+          }
+        },
+        "96": {
+          "provision_key": "v3:949d852771cd2c9a24a0f26603ce5c3726dd3d1f52945a93f714acc1116fa3fe",
+          "text_sha256": "9747ab0ab8f2b6479c76f45243076f377ea3e950556558b101c5b6fd7e4d1a02",
+          "passages": {
+            "96": {
+              "start": 0,
+              "end": 199,
+              "sha256": "9747ab0ab8f2b6479c76f45243076f377ea3e950556558b101c5b6fd7e4d1a02"
+            }
+          }
+        },
+        "97": {
+          "provision_key": "v3:5ad2ca31c56ebbde90c990d205c15c1462b76ca8b4a291e0810686c6abce7d2b",
+          "text_sha256": "de2501cb63b00b062134402b418322d25d37cbbac5aed82301457775f8a0c8f8",
+          "passages": {
+            "97": {
+              "start": 0,
+              "end": 429,
+              "sha256": "de2501cb63b00b062134402b418322d25d37cbbac5aed82301457775f8a0c8f8"
+            },
+            "97(1)": {
+              "start": 31,
+              "end": 254,
+              "sha256": "10a557c57322240f514a7f1a7c919e3746a082c00405947159f3e6d4a5857655"
+            },
+            "97(2)": {
+              "start": 255,
+              "end": 429,
+              "sha256": "4a0db731ad0ec4a60dab3616896e60f2bd083f152ae49b1257196e55157137e7"
+            }
+          }
+        },
+        "98": {
+          "provision_key": "v3:fd5f4846862620e1df2ae4cf037318b45b195322eceb004650dff93febbe403f",
+          "text_sha256": "3faffa978c48c34c812aceb796c7c10d8224bc863ff2ec92eb912fbb561ca341",
+          "passages": {
+            "98": {
+              "start": 0,
+              "end": 593,
+              "sha256": "3faffa978c48c34c812aceb796c7c10d8224bc863ff2ec92eb912fbb561ca341"
+            },
+            "98(1)": {
+              "start": 45,
+              "end": 251,
+              "sha256": "c6ede1c547510d70a6d7c536f772ce9c345dac6d0e278b684cd189d2da3e77af"
+            },
+            "98(2)": {
+              "start": 252,
+              "end": 297,
+              "sha256": "135b645b215c8fe29e5ac01c0074951e18526a31481407faecea307cb038aa18"
+            },
+            "98(3)": {
+              "start": 298,
+              "end": 455,
+              "sha256": "f3cfe3ac4aab51131ede4603d8ece6fd8b1e41d2f0f4b005a929028045f06cee"
+            },
+            "98(4)": {
+              "start": 456,
+              "end": 593,
+              "sha256": "bb758b5504053c79532b4d7c03d6ce95cbf3bfdcf5df9cd2da7410d70a97ab73"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -45016,6 +45111,45 @@
         ],
         "asic_93_additional": [
           "93(2)"
+        ],
+        "asic_94_directions": [
+          "94"
+        ],
+        "asic_95_required": [
+          "95(1)"
+        ],
+        "asic_95_optional": [
+          "95(1)"
+        ],
+        "asic_95_local_needs": [
+          "95(2)"
+        ],
+        "asic_95_national_needs": [
+          "95(2)"
+        ],
+        "asic_96_manager": [
+          "96"
+        ],
+        "asic_97_direction": [
+          "97(1)"
+        ],
+        "asic_97_chair": [
+          "97(2)"
+        ],
+        "asic_98_scope": [
+          "98(1)"
+        ],
+        "asic_98_consists": [
+          "98(2)"
+        ],
+        "asic_98_chair": [
+          "98(3)"
+        ],
+        "asic_98_meeting": [
+          "98(4)"
+        ],
+        "asic_98_quorum": [
+          "98(4)"
         ]
       }
     }

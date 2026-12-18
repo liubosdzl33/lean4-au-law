@@ -1,0 +1,152 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "98",
+  "provision_key": "v3:fd5f4846862620e1df2ae4cf037318b45b195322eceb004650dff93febbe403f",
+  "provision_sha256": "3faffa978c48c34c812aceb796c7c10d8224bc863ff2ec92eb912fbb561ca341",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "98": {
+      "start": 0,
+      "end": 593,
+      "sha256": "3faffa978c48c34c812aceb796c7c10d8224bc863ff2ec92eb912fbb561ca341"
+    },
+    "98(1)": {
+      "start": 45,
+      "end": 251,
+      "sha256": "c6ede1c547510d70a6d7c536f772ce9c345dac6d0e278b684cd189d2da3e77af"
+    },
+    "98(2)": {
+      "start": 252,
+      "end": 297,
+      "sha256": "135b645b215c8fe29e5ac01c0074951e18526a31481407faecea307cb038aa18"
+    },
+    "98(3)": {
+      "start": 298,
+      "end": 455,
+      "sha256": "f3cfe3ac4aab51131ede4603d8ece6fd8b1e41d2f0f4b005a929028045f06cee"
+    },
+    "98(4)": {
+      "start": 456,
+      "end": 593,
+      "sha256": "bb758b5504053c79532b4d7c03d6ce95cbf3bfdcf5df9cd2da7410d70a97ab73"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_98_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "directionInForce",
+        "inAccordance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "directionInForce"
+          },
+          {
+            "var": "inAccordance"
+          }
+        ]
+      },
+      "review_note": "The deeming rules apply to performance or exercise in accordance with a direction in force.",
+      "passage_ids": [
+        "98(1)"
+      ]
+    },
+    {
+      "id": "asic_98_consists",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "scope"
+      ],
+      "formula": {
+        "var": "scope"
+      },
+      "review_note": "For the specified purposes ASIC is taken to consist of the Division.",
+      "passage_ids": [
+        "98(2)"
+      ]
+    },
+    {
+      "id": "asic_98_chair",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "scope",
+        "chairMember",
+        "specifiedMemberChair"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "not": {
+              "var": "chairMember"
+            }
+          },
+          {
+            "var": "specifiedMemberChair"
+          }
+        ]
+      },
+      "review_note": "If the Chairperson is not a member, the specified member chairperson is taken to be Chairperson.",
+      "passage_ids": [
+        "98(3)"
+      ]
+    },
+    {
+      "id": "asic_98_meeting",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "scope",
+        "divisionMeeting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "divisionMeeting"
+          }
+        ]
+      },
+      "review_note": "A Division meeting is taken to be a meeting of ASIC.",
+      "passage_ids": [
+        "98(4)"
+      ]
+    },
+    {
+      "id": "asic_98_quorum",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "scope",
+        "twoMembersPresent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "twoMembersPresent"
+          }
+        ]
+      },
+      "review_note": "A Division meeting is an ASIC meeting for the relevant purpose. Two members form a quorum.",
+      "passage_ids": [
+        "98(4)"
+      ]
+    }
+  ]
+}

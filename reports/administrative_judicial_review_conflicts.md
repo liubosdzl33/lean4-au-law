@@ -3,7 +3,7 @@
 The [source pins](../data/administrative_judicial_review_source.json) and
 [Lean model](../LeanAuLaw/Commonwealth/AdministrativeJudicialReview.lean)
 cover selected ADJR Act procedures. The
-[check record](administrative_judicial_review_checks.json) contains 287
+[check record](administrative_judicial_review_checks.json) contains 349
 finite cases and six interaction assertions.
 
 ## Findings
@@ -13,6 +13,8 @@ Section 10(2) gives a discretion concerning overlapping proceedings.
 The reasons-request routes distinguish written terms furnished to the
 requester from other decisions. Section 13A distinguishes omission of
 protected information from withholding a statement that would be misleading.
+The section 11 timing checks distinguish the 28-day volunteered-statement
+boundary, a pending request and a court extension.
 
 The [cross-law example](../examples/JudicialReviewOmbudsmanInteraction.lean)
 checks section 10(1)(b) against Ombudsman Act section 6(3). ADJR rights

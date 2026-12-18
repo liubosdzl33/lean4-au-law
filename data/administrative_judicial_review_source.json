@@ -31,6 +31,11 @@
       "provision_key": "v3:f1dd3adf7adff1cc0638f7261f710cd72ef0383f0a45e5bdb1cda48fdf1aa4f2",
       "text_sha256": "ae0597ddb7deff88bb556df9a5105743eb49688e78df56ca479f06e74c3dc51a"
     },
+    "11": {
+      "locator": "section 11 Manner of making applications",
+      "provision_key": "v3:5a05ccacbeb93581d686709de184d5d9b7d0b8815aecb1040f541cb04f64b8f4",
+      "text_sha256": "50f6eea9c377f65fee807ff95cce3474fb255a2c20aa6b4c63a54b273b959cb0"
+    },
     "13": {
       "locator": "section 13 Reasons for decision may be obtained",
       "provision_key": "v3:d50f4230dfab02e08e880c6ed85f30c9effb542e4471d82a16a7e1f3921f5511",

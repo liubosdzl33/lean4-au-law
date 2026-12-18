@@ -17,7 +17,7 @@ PINS = ROOT / "data/administrative_judicial_review_source.json"
 REPORT = ROOT / "reports/administrative_judicial_review_checks.json"
 MODEL = ROOT / "LeanAuLaw/Commonwealth/AdministrativeJudicialReview.lean"
 KEY, VERSION = "administrative-decisions-judicial-review-act-1977", "C2026C00448"
-LABELS = ("3", "5", "6", "7", "10", "13", "13A", "16")
+LABELS = ("3", "5", "6", "7", "10", "11", "13", "13A", "16")
 
 
 def digest(data):
@@ -51,6 +51,8 @@ def checks():
         ("mayRefuseOtherProceeding10", 2, all),
         ("mayRefuseAdJr10", 2, any),
         ("ombudsmanOtherRight10", 2, lambda b: b[1]),
+        ("mayRefuseNoPeriod11", 3, lambda b: (b[0] or b[1]) and b[2]),
+        ("rulesCompliance11", 2, any),
         ("reasonsDecision13", 4, lambda b: b[0] and not any(b[1:])),
         ("reasonsRequest13", 3, all),
         ("courtRestoresStatement13", 4, lambda b: b[0] and (b[1] or (b[2] and b[3]))),
@@ -70,6 +72,16 @@ def checks():
             cases.append(f"example : entitlementChallenge13 {lit(allowed)} {days} = {lit(allowed and days <= 28)} := by decide")
     for days in (27, 28, 29):
         cases.append(f"example : statementAfterCourtTimely13 {days} = {lit(days <= 28)} := by decide")
+    option = lambda n: "none" if n is None else f"(some {n})"
+    for complete, volunteered, requested, outcome in product(
+            (False, True), (None, 9, 10, 38, 39), (False, True), (None, 20)):
+        anchor = 10 if complete else (volunteered if volunteered is not None and 10 <= volunteered <= 38
+            else outcome if requested else 10)
+        cases.append(f"example : reviewPeriodAnchor11 {lit(complete)} 10 {option(volunteered)} "
+                     f"{lit(requested)} {option(outcome)} = {option(anchor)} := by decide")
+    for lodged, extension in product((0, 1, 37, 38, 39), (False, True)):
+        expected = lodged >= 1 and (lodged <= 38 or extension)
+        cases.append(f"example : lodgedWithinPeriod11 1 {lodged} (some 10) {lit(extension)} = {lit(expected)} := by decide")
     for bits in product((False, True), repeat=3):
         for days in (13, 14, 15):
             expected = not bits[0] or (bits[1] and bits[2] and days <= 14)

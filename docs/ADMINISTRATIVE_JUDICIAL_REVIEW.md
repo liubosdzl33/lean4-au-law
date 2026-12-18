@@ -23,6 +23,13 @@ recognises overlapping review routes and discretionary refusal. Its
 subsection (1)(b) disregards specified ADJR rights for the Ombudsman
 Act section 6(3) inquiry.
 
+Section 11 models the prescribed-period anchor for a decision with written
+terms furnished to the applicant. It distinguishes reasons accompanying the
+decision, a timely volunteered statement, a section 13 request outcome and
+the default terms-furnished day. A pending request has no known anchor.
+The caller supplies calendar day numbers and any court extension.
+The no-prescribed-period route uses the court's reasonable-time finding.
+
 ## Reasons
 
 Section 13 limits the decisions for which reasons can be requested. The
@@ -33,7 +40,8 @@ separates protected information, withholding a misleading statement and
 notice of omission or withholding.
 
 The court orders listed in section 16 are discretionary. Referral is listed
-for decision review. Other jurisdictional exclusions, application periods,
+for decision review. Other jurisdictional exclusions, applications outside the
+selected timing route,
 court procedures and remedies require further review.
 
 ## Reproduce the checks
@@ -52,6 +60,6 @@ The draft checks use committed provision extracts checked against the section
 fingerprints. Use `tools/bound_provisions.py --help` to verify those extracts
 against the cached publisher file.
 The [check record](../reports/administrative_judicial_review_checks.json)
-covers 287 finite cases and six interaction assertions. The
+covers 349 finite cases and six interaction assertions. The
 [conflict report](../reports/administrative_judicial_review_conflicts.md)
 describes the cross-law checks and draft disagreements.

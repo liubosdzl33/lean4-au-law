@@ -40,6 +40,39 @@ def mayRefuseAdJr10 (otherReviewSought adequateAlternativeProvision : Bool) : Bo
 review-right inquiry. Other review rights remain separately relevant. -/
 def ombudsmanOtherRight10 (_adjrRight otherRight : Bool) : Bool := otherRight
 
+/-- Section 11(3). Day numbers share one calendar origin. A volunteered
+statement must contain the required findings, evidence and reasons and must
+have been furnished outside a section 13 request. A request outcome denotes
+one of the events in paragraph (b)(ii). Missing outcomes remain unknown. -/
+def reviewPeriodAnchor11 (completeDecision : Bool) (termsFurnishedDay : Nat)
+    (volunteeredStatementDay : Option Nat) (validReasonsRequest : Bool)
+    (requestOutcomeDay : Option Nat) : Option Nat :=
+  if completeDecision then some termsFurnishedDay
+  else
+    match volunteeredStatementDay with
+    | some day =>
+      if termsFurnishedDay ≤ day && day ≤ termsFurnishedDay + 28 then some day
+      else if validReasonsRequest then requestOutcomeDay else some termsFurnishedDay
+    | none => if validReasonsRequest then requestOutcomeDay else some termsFurnishedDay
+
+/-- Section 11(1)(c), (3). The supplied extension is the further time allowed
+by the court. The caller establishes that the written-terms route applies. -/
+def lodgedWithinPeriod11 (decisionDay lodgedDay : Nat) (anchor : Option Nat)
+    (courtAllowedFurtherTime : Bool) : Bool :=
+  match anchor with
+  | none => false
+  | some day => decide (decisionDay ≤ lodgedDay) &&
+      (decide (lodgedDay ≤ day + 28) || courtAllowedFurtherTime)
+
+/-- Section 11(4) permits refusal where no period is prescribed and the court
+judges the application outside a reasonable time. -/
+def mayRefuseNoPeriod11 (noPeriodForDecision noPeriodForPerson
+    courtFindsUnreasonable : Bool) : Bool :=
+  (noPeriodForDecision || noPeriodForPerson) && courtFindsUnreasonable
+
+/-- Section 11(9) accepts substantial compliance with the relevant rules. -/
+def rulesCompliance11 (strict substantial : Bool) : Bool := strict || substantial
+
 /-- Section 13(11) limits the decisions for which reasons may be requested. -/
 def reasonsDecision13 (applicable art268Applies reasonsAlreadyAccompany
     schedule2 : Bool) : Bool :=
@@ -102,6 +135,18 @@ theorem delay_routes_require_different_period_findings (d a f u g : Bool) :
 
 theorem reasons_challenge_deadline :
     entitlementChallenge13 true 28 = true ∧ entitlementChallenge13 true 29 = false := by decide
+
+theorem volunteered_statement_boundary :
+    reviewPeriodAnchor11 false 10 (some 38) false none = some 38 ∧
+    reviewPeriodAnchor11 false 10 (some 39) false none = some 10 := by decide
+
+theorem pending_request_has_no_known_anchor :
+    reviewPeriodAnchor11 false 10 none true none = none := rfl
+
+theorem lodgement_boundary :
+    lodgedWithinPeriod11 1 38 (some 10) false = true ∧
+    lodgedWithinPeriod11 1 39 (some 10) false = false ∧
+    lodgedWithinPeriod11 1 39 (some 10) true = true := by decide
 
 theorem late_notice_deadline :
     lateRefusalNoticeCompliant13 true true true 14 = true ∧

@@ -56,6 +56,17 @@ When adding Corporations Act rules, regenerate the
 [version bridge](../reports/corporations_version_bridge.json) using both
 cached compilations, then refresh the dependent checks.
 
+The refresh command groups the generated modules, selected Corporations Act
+checks, bridge and comparison index. It never promotes local drafts.
+
+```sh
+python3 -m tools.refresh_corporations_evidence --write --verify-sources --verify-lean
+python3 -m tools.refresh_corporations_evidence --check --verify-lean
+```
+
+The command covers the selected Corporations Act evidence. Refresh the
+repository-wide coverage and queue reports separately when the ledger changes.
+
 ```sh
 python3 tools/build_corporations_version_bridge.py
 python3 tools/verify_corporations_current_changes.py

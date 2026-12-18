@@ -1,0 +1,75 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "88",
+  "provision_key": "v3:10f24e3e9afd24b757d8526ee4a9871edef588fcd317b088c4fa81e1b098d7f1",
+  "provision_sha256": "fff6cc2d8d6b088ea090cb22ca8c2f19c0bd8b66b0a34d087c06bcc81048c43a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "88": {
+      "start": 0,
+      "end": 378,
+      "sha256": "fff6cc2d8d6b088ea090cb22ca8c2f19c0bd8b66b0a34d087c06bcc81048c43a"
+    },
+    "88(1)": {
+      "start": 46,
+      "end": 157,
+      "sha256": "5d3e57c819498f8e431f93a12e7720f21ead0db4b8943074841cf54f0f47ba11"
+    },
+    "88(2)": {
+      "start": 158,
+      "end": 378,
+      "sha256": "b98e1c91f6276017c18e925555e7b7c395f1a8e8dc1ccd2fd98ccdee9c382957"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_88_judicial",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "examination",
+        "hearing"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "examination"
+          },
+          {
+            "var": "hearing"
+          }
+        ]
+      },
+      "review_note": "For Part III of the Crimes Act 1914 an examination or hearing is a judicial proceeding.",
+      "passage_ids": [
+        "88(1)"
+      ]
+    },
+    {
+      "id": "asic_88_evidence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "examination",
+        "listedProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "examination"
+          },
+          {
+            "var": "listedProvision"
+          }
+        ]
+      },
+      "review_note": "The listed Evidence Act provisions apply to an examination as to a proceeding within section 4 of that Act.",
+      "passage_ids": [
+        "88(2)"
+      ]
+    }
+  ]
+}

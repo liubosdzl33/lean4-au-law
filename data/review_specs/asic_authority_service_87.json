@@ -1,0 +1,69 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "87",
+  "provision_key": "v3:5a4818101854970953a7a12a3a55a55e11170319db55fe64297b19978d78896e",
+  "provision_sha256": "43675302cdd1a5fa63f35203b869af848539ae2ca9447097bcef9f989fa42da7",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "87": {
+      "start": 0,
+      "end": 461,
+      "sha256": "43675302cdd1a5fa63f35203b869af848539ae2ca9447097bcef9f989fa42da7"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_87_specified",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "bookProductionPower",
+        "reasonablePlace",
+        "reasonableTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bookProductionPower"
+          },
+          {
+            "var": "reasonablePlace"
+          },
+          {
+            "var": "reasonableTime"
+          }
+        ]
+      },
+      "review_note": "A specified place and time must both be reasonable in all the circumstances.",
+      "passage_ids": [
+        "87"
+      ]
+    },
+    {
+      "id": "asic_87_forthwith",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "bookProductionPower",
+        "reasonableForthwith"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bookProductionPower"
+          },
+          {
+            "var": "reasonableForthwith"
+          }
+        ]
+      },
+      "review_note": "The power extends to forthwith production if reasonable in all the circumstances.",
+      "passage_ids": [
+        "87"
+      ]
+    }
+  ]
+}

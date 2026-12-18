@@ -1,0 +1,79 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "84",
+  "provision_key": "v3:91a2e9a9f2558e392d039da569fe0dd458dc697a8d477936fbfaa12fda1a2f32",
+  "provision_sha256": "564253307e881efa880ccc17172662b10b88e843aa8c625dc0936acf6489b2b3",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "84": {
+      "start": 0,
+      "end": 441,
+      "sha256": "564253307e881efa880ccc17172662b10b88e843aa8c625dc0936acf6489b2b3"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_84_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "corporatePower",
+        "cciv",
+        "officer",
+        "employee",
+        "directorOfficer",
+        "directorEmployee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporatePower"
+          },
+          {
+            "or": [
+              {
+                "var": "officer"
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "cciv"
+                    }
+                  },
+                  {
+                    "var": "employee"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "cciv"
+                  },
+                  {
+                    "or": [
+                      {
+                        "var": "directorOfficer"
+                      },
+                      {
+                        "var": "directorEmployee"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "An existing Part power extends to current or former officers or employees, with the distinct CCIV categories in paragraph (b).",
+      "passage_ids": [
+        "84"
+      ]
+    }
+  ]
+}

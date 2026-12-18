@@ -1,0 +1,74 @@
+{
+  "model_sha256": "03abe52f04d4b8d98d9c32d9e5a465b27e71ed7cd009c00eaa5280e9a383195e",
+  "spec_sha256": {
+    "84": "db0e73a5416129a3d8d273eebccde5f790677d82510b6d81614d8e1e64226b41",
+    "85": "07bd6a007d6f3341704f48ad8e68e45ada1a9bd7aefb64a4eb302762918ad3b6",
+    "86": "8a58fbab00643bd26a71cd10d99c58e7ed5dd6b016cdd73d5907f7c9ed2a8b5c",
+    "87": "ddce36d06815d230b2b6139987eb7619de84f6039f2b571cd9c482e53998534a",
+    "88": "25cbcd608044d41787ca9d137af7ba961099dcf8446d813d8427ca6c36c36504"
+  },
+  "draft_sha256": "3b13709fb5af7b1395292d9d89e3a268875af81194fed6d150e8adf71a930c83",
+  "checks": [
+    {
+      "scenario": "corporate84",
+      "assignments": 64
+    },
+    {
+      "scenario": "duty85",
+      "assignments": 16
+    },
+    {
+      "scenario": "compliance85",
+      "assignments": 256
+    },
+    {
+      "scenario": "address86",
+      "assignments": 160
+    },
+    {
+      "scenario": "specified87",
+      "assignments": 16
+    },
+    {
+      "scenario": "forthwith87",
+      "assignments": 16
+    },
+    {
+      "scenario": "judicial88",
+      "assignments": 4
+    },
+    {
+      "scenario": "evidence88",
+      "assignments": 28
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "84",
+      "note": "The draft identifies the CCIV exception. The model distinguishes the CCIV's officers from its corporate director's officers and employees."
+    },
+    {
+      "provision": "85",
+      "note": "The duty excludes ASIC and Division 6. The model requires a current ASIC photo card and the applicable authorisation or other evidence."
+    },
+    {
+      "provision": "86",
+      "note": "The draft's sketch omits reasonable grounds. The adapted address route requires reasonable belief about both residence or work and age."
+    },
+    {
+      "provision": "87",
+      "note": "The draft captures the reasonableness requirements for specified place and time and for immediate production."
+    },
+    {
+      "provision": "88",
+      "note": "The judicial-proceeding classification is limited to Crimes Act Part III. The listed Evidence Act provisions apply to examinations on the section 4 footing."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2108,
+    "generated_tokens": 897,
+    "load_duration_ns": 652589858,
+    "total_duration_ns": 10106449764
+  },
+  "limits": "Underlying powers, reasonable grounds and external statutory conditions are supplied. Finite checks do not establish legal correctness."
+}

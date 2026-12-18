@@ -178657,6 +178657,324 @@
       "excerpt_sha256": "1c3061a990bb45fefea8b0de66ecf1f3a290f483f561ab7b5096e8a856fe9e7f",
       "reviewed_on": "2026-12-18",
       "locator": "Part 3 — Investigations and information ‑ gathering / Division 9 — Evidentiary use of certain material / section 83 Material otherwise admissible"
+    },
+    {
+      "id": "asic_84_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An existing Part power extends to current or former officers or employees, with the distinct CCIV categories in paragraph (b).",
+      "boolean_inputs": [
+        "corporatePower",
+        "cciv",
+        "officer",
+        "employee",
+        "directorOfficer",
+        "directorEmployee"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "corporatePower"
+          },
+          {
+            "or": [
+              {
+                "var": "officer"
+              },
+              {
+                "and": [
+                  {
+                    "not": {
+                      "var": "cciv"
+                    }
+                  },
+                  {
+                    "var": "employee"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "var": "cciv"
+                  },
+                  {
+                    "or": [
+                      {
+                        "var": "directorOfficer"
+                      },
+                      {
+                        "var": "directorEmployee"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "84",
+      "provision_key": "v3:91a2e9a9f2558e392d039da569fe0dd458dc697a8d477936fbfaa12fda1a2f32",
+      "extractor_version": 5,
+      "excerpt_sha256": "564253307e881efa880ccc17172662b10b88e843aa8c625dc0936acf6489b2b3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 84 Requirement made of a body corporate"
+    },
+    {
+      "id": "asic_85_duty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On request, an inspector other than ASIC must produce evidence for a requirement under this Part outside Division 6.",
+      "boolean_inputs": [
+        "notASIC",
+        "aboutOrMade",
+        "outsideDivision6",
+        "requested"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notASIC"
+          },
+          {
+            "var": "aboutOrMade"
+          },
+          {
+            "var": "outsideDivision6"
+          },
+          {
+            "var": "requested"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "85",
+      "provision_key": "v3:93534e1093f403416433c40343f6b25f607161e5e05a7c6020cfc45885f2ea14",
+      "extractor_version": 5,
+      "excerpt_sha256": "23e0af4bf070f8623f560a2cfd62599a0bc72588bbe4f4d3f42476ce2c78f98c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 85 Evidence of authority"
+    },
+    {
+      "id": "asic_85_compliance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A current ASIC photo identity card is required with the relevant authorisation document if authorised, otherwise any evidence ASIC determines.",
+      "boolean_inputs": [
+        "duty",
+        "identityCard",
+        "authorised",
+        "authorisationDocument",
+        "otherEvidenceCompliant"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "duty"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "identityCard"
+              },
+              {
+                "or": [
+                  {
+                    "and": [
+                      {
+                        "var": "authorised"
+                      },
+                      {
+                        "var": "authorisationDocument"
+                      }
+                    ]
+                  },
+                  {
+                    "and": [
+                      {
+                        "not": {
+                          "var": "authorised"
+                        }
+                      },
+                      {
+                        "var": "otherEvidenceCompliant"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "85",
+      "provision_key": "v3:93534e1093f403416433c40343f6b25f607161e5e05a7c6020cfc45885f2ea14",
+      "extractor_version": 5,
+      "excerpt_sha256": "23e0af4bf070f8623f560a2cfd62599a0bc72588bbe4f4d3f42476ce2c78f98c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 85 Evidence of authority"
+    },
+    {
+      "id": "asic_86_delivery",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the adapted address route, the person leaving the document must reasonably believe the recipient lives or works there and is at least 16.",
+      "boolean_inputs": [
+        "under109X2",
+        "atAddress",
+        "withPerson",
+        "reasonableResidenceOrWork",
+        "reasonableAge"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "under109X2"
+          },
+          {
+            "var": "atAddress"
+          },
+          {
+            "var": "withPerson"
+          },
+          {
+            "var": "reasonableResidenceOrWork"
+          },
+          {
+            "var": "reasonableAge"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "86",
+      "provision_key": "v3:eb55810f053f626ebed46b3b937d794e5c20102a47d3cfd9864d54fa386af8ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "39c8c895364f7eb45d00af2e8e251420be7bec53ddd2844d6a29bec04bc25bf8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 86 Giving documents to natural persons"
+    },
+    {
+      "id": "asic_86_minimum_age",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The reasonable belief concerns attainment of age 16.",
+      "unit": "years",
+      "value": 16,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "86",
+      "provision_key": "v3:eb55810f053f626ebed46b3b937d794e5c20102a47d3cfd9864d54fa386af8ab",
+      "extractor_version": 5,
+      "excerpt_sha256": "39c8c895364f7eb45d00af2e8e251420be7bec53ddd2844d6a29bec04bc25bf8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 86 Giving documents to natural persons"
+    },
+    {
+      "id": "asic_87_specified",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A specified place and time must both be reasonable in all the circumstances.",
+      "boolean_inputs": [
+        "bookProductionPower",
+        "reasonablePlace",
+        "reasonableTime"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bookProductionPower"
+          },
+          {
+            "var": "reasonablePlace"
+          },
+          {
+            "var": "reasonableTime"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "87",
+      "provision_key": "v3:5a4818101854970953a7a12a3a55a55e11170319db55fe64297b19978d78896e",
+      "extractor_version": 5,
+      "excerpt_sha256": "43675302cdd1a5fa63f35203b869af848539ae2ca9447097bcef9f989fa42da7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 87 Place and time for production of books"
+    },
+    {
+      "id": "asic_87_forthwith",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The power extends to forthwith production if reasonable in all the circumstances.",
+      "boolean_inputs": [
+        "bookProductionPower",
+        "reasonableForthwith"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bookProductionPower"
+          },
+          {
+            "var": "reasonableForthwith"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "87",
+      "provision_key": "v3:5a4818101854970953a7a12a3a55a55e11170319db55fe64297b19978d78896e",
+      "extractor_version": 5,
+      "excerpt_sha256": "43675302cdd1a5fa63f35203b869af848539ae2ca9447097bcef9f989fa42da7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 87 Place and time for production of books"
+    },
+    {
+      "id": "asic_88_judicial",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For Part III of the Crimes Act 1914 an examination or hearing is a judicial proceeding.",
+      "boolean_inputs": [
+        "examination",
+        "hearing"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "examination"
+          },
+          {
+            "var": "hearing"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "88",
+      "provision_key": "v3:10f24e3e9afd24b757d8526ee4a9871edef588fcd317b088c4fa81e1b098d7f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "fff6cc2d8d6b088ea090cb22ca8c2f19c0bd8b66b0a34d087c06bcc81048c43a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 88 Application of Crimes Act and Evidence Act / subsection (1)"
+    },
+    {
+      "id": "asic_88_evidence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed Evidence Act provisions apply to an examination as to a proceeding within section 4 of that Act.",
+      "boolean_inputs": [
+        "examination",
+        "listedProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "examination"
+          },
+          {
+            "var": "listedProvision"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "88",
+      "provision_key": "v3:10f24e3e9afd24b757d8526ee4a9871edef588fcd317b088c4fa81e1b098d7f1",
+      "extractor_version": 5,
+      "excerpt_sha256": "fff6cc2d8d6b088ea090cb22ca8c2f19c0bd8b66b0a34d087c06bcc81048c43a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 88 Application of Crimes Act and Evidence Act / subsection (2)"
     }
   ]
 }

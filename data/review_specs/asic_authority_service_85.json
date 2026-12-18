@@ -1,0 +1,108 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "85",
+  "provision_key": "v3:93534e1093f403416433c40343f6b25f607161e5e05a7c6020cfc45885f2ea14",
+  "provision_sha256": "23e0af4bf070f8623f560a2cfd62599a0bc72588bbe4f4d3f42476ce2c78f98c",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "85": {
+      "start": 0,
+      "end": 746,
+      "sha256": "23e0af4bf070f8623f560a2cfd62599a0bc72588bbe4f4d3f42476ce2c78f98c"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_85_duty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "notASIC",
+        "aboutOrMade",
+        "outsideDivision6",
+        "requested"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notASIC"
+          },
+          {
+            "var": "aboutOrMade"
+          },
+          {
+            "var": "outsideDivision6"
+          },
+          {
+            "var": "requested"
+          }
+        ]
+      },
+      "review_note": "On request, an inspector other than ASIC must produce evidence for a requirement under this Part outside Division 6.",
+      "passage_ids": [
+        "85"
+      ]
+    },
+    {
+      "id": "asic_85_compliance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "duty",
+        "identityCard",
+        "authorised",
+        "authorisationDocument",
+        "otherEvidenceCompliant"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "duty"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "identityCard"
+              },
+              {
+                "or": [
+                  {
+                    "and": [
+                      {
+                        "var": "authorised"
+                      },
+                      {
+                        "var": "authorisationDocument"
+                      }
+                    ]
+                  },
+                  {
+                    "and": [
+                      {
+                        "not": {
+                          "var": "authorised"
+                        }
+                      },
+                      {
+                        "var": "otherEvidenceCompliant"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A current ASIC photo identity card is required with the relevant authorisation document if authorised, otherwise any evidence ASIC determines.",
+      "passage_ids": [
+        "85"
+      ]
+    }
+  ]
+}

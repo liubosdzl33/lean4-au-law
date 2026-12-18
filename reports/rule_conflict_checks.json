@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "4d5233f0d8b3420e4d32fd4c096d946ea661639804ca469ae0a3a9c3497f368c",
+  "scenarios_sha256": "f8a9213ddfbb449c0f1989a937b8cdfa8fcdc788dc6f0398de727975e5545158",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -21383,6 +21383,177 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "83",
           "sha256": "ad68586cf355295c61105b86354605cd72ef132f249f66eb92299e16ddeed430"
+        }
+      ]
+    },
+    {
+      "id": "asic-corporate-power",
+      "interpretation": "Section 84 extends an existing power only.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 26,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_84_power",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "84",
+          "sha256": "6a9461c2c860d29784c8ae80a8fef4e9cc7436999b11fd8d08dc8184422eb9e2"
+        }
+      ]
+    },
+    {
+      "id": "asic-corporate-cciv-employee",
+      "interpretation": "A CCIV employee alone does not satisfy the specified roles.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 26,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_84_power",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "84",
+          "sha256": "6a9461c2c860d29784c8ae80a8fef4e9cc7436999b11fd8d08dc8184422eb9e2"
+        }
+      ]
+    },
+    {
+      "id": "asic-authority-request",
+      "interpretation": "The evidence duty arises on request.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_85_duty",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "85",
+          "sha256": "2c2b15c48bb44d9b0ce5fbb55aab6d816bdcf36b970d5fdb82406c9ca24a3191"
+        }
+      ]
+    },
+    {
+      "id": "asic-authority-division",
+      "interpretation": "Division 6 is excluded from section 85.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_85_duty",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "85",
+          "sha256": "2c2b15c48bb44d9b0ce5fbb55aab6d816bdcf36b970d5fdb82406c9ca24a3191"
+        }
+      ]
+    },
+    {
+      "id": "asic-authority-card",
+      "interpretation": "No section 85 compliance failure occurs when no duty arises.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 12,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_85_compliance",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "85",
+          "sha256": "8c77c76abee6dbf1bdae5f7aae728a309c01aec867989111e61f7307d10d19dd"
+        }
+      ]
+    },
+    {
+      "id": "asic-address-reasonable",
+      "interpretation": "The adapted route requires reasonable grounds for the age belief.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_86_delivery",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "86",
+          "sha256": "7c11d363c0814051688d537d0746ce84205c5526cbca2d0ade47fd043bbd3d05"
+        }
+      ]
+    },
+    {
+      "id": "asic-production-time",
+      "interpretation": "The specified time must be reasonable.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_87_specified",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "87",
+          "sha256": "df063fcdc98f16dd05e65733529709b66e0f8ad0f6ebfabee883b5eecf55a3d7"
+        }
+      ]
+    },
+    {
+      "id": "asic-production-forthwith",
+      "interpretation": "Immediate production requires reasonableness.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_87_forthwith",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "87",
+          "sha256": "3e49a99279034e3462c2340ec72a9590773533c18643cf9c4f09682ed637d9f7"
+        }
+      ]
+    },
+    {
+      "id": "asic-evidence-examination",
+      "interpretation": "Section 88(2) applies the listed provisions to examinations.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_88_evidence",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "88",
+          "sha256": "ff69fba9ef5f0cb3a6bbb2f1a84022bb2776a7d9c94b9a142206eb7c85804a41"
         }
       ]
     }

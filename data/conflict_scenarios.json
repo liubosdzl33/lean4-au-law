@@ -35783,6 +35783,344 @@
       },
       "expect": "disjoint",
       "interpretation": "Section 83 preserves existing admissibility and creates no independent route."
+    },
+    {
+      "id": "asic-corporate-power",
+      "variables": [
+        "power",
+        "cciv",
+        "officer",
+        "employee",
+        "directorOfficer",
+        "directorEmployee"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_84_power",
+          "inputs": {
+            "corporatePower": {
+              "var": "power"
+            },
+            "cciv": {
+              "var": "cciv"
+            },
+            "officer": {
+              "var": "officer"
+            },
+            "employee": {
+              "var": "employee"
+            },
+            "directorOfficer": {
+              "var": "directorOfficer"
+            },
+            "directorEmployee": {
+              "var": "directorEmployee"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "power"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 84 extends an existing power only."
+    },
+    {
+      "id": "asic-corporate-cciv-employee",
+      "variables": [
+        "power",
+        "cciv",
+        "officer",
+        "employee",
+        "directorOfficer",
+        "directorEmployee"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_84_power",
+          "inputs": {
+            "corporatePower": {
+              "var": "power"
+            },
+            "cciv": {
+              "var": "cciv"
+            },
+            "officer": {
+              "var": "officer"
+            },
+            "employee": {
+              "var": "employee"
+            },
+            "directorOfficer": {
+              "var": "directorOfficer"
+            },
+            "directorEmployee": {
+              "var": "directorEmployee"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "cciv"
+          },
+          {
+            "not": {
+              "var": "officer"
+            }
+          },
+          {
+            "not": {
+              "var": "directorOfficer"
+            }
+          },
+          {
+            "not": {
+              "var": "directorEmployee"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A CCIV employee alone does not satisfy the specified roles."
+    },
+    {
+      "id": "asic-authority-request",
+      "variables": [
+        "notASIC",
+        "about",
+        "outside",
+        "requested"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_85_duty",
+          "inputs": {
+            "notASIC": {
+              "var": "notASIC"
+            },
+            "aboutOrMade": {
+              "var": "about"
+            },
+            "outsideDivision6": {
+              "var": "outside"
+            },
+            "requested": {
+              "var": "requested"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "requested"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The evidence duty arises on request."
+    },
+    {
+      "id": "asic-authority-division",
+      "variables": [
+        "notASIC",
+        "about",
+        "outside",
+        "requested"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_85_duty",
+          "inputs": {
+            "notASIC": {
+              "var": "notASIC"
+            },
+            "aboutOrMade": {
+              "var": "about"
+            },
+            "outsideDivision6": {
+              "var": "outside"
+            },
+            "requested": {
+              "var": "requested"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "outside"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Division 6 is excluded from section 85."
+    },
+    {
+      "id": "asic-authority-card",
+      "variables": [
+        "duty",
+        "card",
+        "authorised",
+        "document",
+        "other"
+      ],
+      "enabled": {
+        "not": {
+          "rule": {
+            "id": "asic_85_compliance",
+            "inputs": {
+              "duty": {
+                "var": "duty"
+              },
+              "identityCard": {
+                "var": "card"
+              },
+              "authorised": {
+                "var": "authorised"
+              },
+              "authorisationDocument": {
+                "var": "document"
+              },
+              "otherEvidenceCompliant": {
+                "var": "other"
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "duty"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "No section 85 compliance failure occurs when no duty arises."
+    },
+    {
+      "id": "asic-address-reasonable",
+      "variables": [
+        "under",
+        "at",
+        "with",
+        "location",
+        "age"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_86_delivery",
+          "inputs": {
+            "under109X2": {
+              "var": "under"
+            },
+            "atAddress": {
+              "var": "at"
+            },
+            "withPerson": {
+              "var": "with"
+            },
+            "reasonableResidenceOrWork": {
+              "var": "location"
+            },
+            "reasonableAge": {
+              "var": "age"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "age"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The adapted route requires reasonable grounds for the age belief."
+    },
+    {
+      "id": "asic-production-time",
+      "variables": [
+        "power",
+        "place",
+        "time"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_87_specified",
+          "inputs": {
+            "bookProductionPower": {
+              "var": "power"
+            },
+            "reasonablePlace": {
+              "var": "place"
+            },
+            "reasonableTime": {
+              "var": "time"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "time"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The specified time must be reasonable."
+    },
+    {
+      "id": "asic-production-forthwith",
+      "variables": [
+        "power",
+        "reasonable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_87_forthwith",
+          "inputs": {
+            "bookProductionPower": {
+              "var": "power"
+            },
+            "reasonableForthwith": {
+              "var": "reasonable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "reasonable"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Immediate production requires reasonableness."
+    },
+    {
+      "id": "asic-evidence-examination",
+      "variables": [
+        "examination",
+        "listed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_88_evidence",
+          "inputs": {
+            "examination": {
+              "var": "examination"
+            },
+            "listedProvision": {
+              "var": "listed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "examination"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 88(2) applies the listed provisions to examinations."
     }
   ]
 }

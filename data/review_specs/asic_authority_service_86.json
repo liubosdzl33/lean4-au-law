@@ -1,0 +1,65 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "86",
+  "provision_key": "v3:eb55810f053f626ebed46b3b937d794e5c20102a47d3cfd9864d54fa386af8ab",
+  "provision_sha256": "39c8c895364f7eb45d00af2e8e251420be7bec53ddd2844d6a29bec04bc25bf8",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "86": {
+      "start": 0,
+      "end": 417,
+      "sha256": "39c8c895364f7eb45d00af2e8e251420be7bec53ddd2844d6a29bec04bc25bf8"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_86_delivery",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "under109X2",
+        "atAddress",
+        "withPerson",
+        "reasonableResidenceOrWork",
+        "reasonableAge"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "under109X2"
+          },
+          {
+            "var": "atAddress"
+          },
+          {
+            "var": "withPerson"
+          },
+          {
+            "var": "reasonableResidenceOrWork"
+          },
+          {
+            "var": "reasonableAge"
+          }
+        ]
+      },
+      "review_note": "For the adapted address route, the person leaving the document must reasonably believe the recipient lives or works there and is at least 16.",
+      "passage_ids": [
+        "86"
+      ]
+    },
+    {
+      "id": "asic_86_minimum_age",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 16,
+      "unit": "years",
+      "review_note": "The reasonable belief concerns attainment of age 16.",
+      "passage_ids": [
+        "86"
+      ]
+    }
+  ]
+}

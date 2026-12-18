@@ -5206,3 +5206,10 @@ The [report evidence model](../docs/ASIC_REPORT_EVIDENCE.md) adds sections
 proof, criminal proceedings, delivery, opportunity, mandatory grant and
 unfair-prejudice refusal. The section 82 override of the base section 81 route
 is an intended overlap. These checks cover configured interactions only.
+
+## ASIC authority and service
+
+The [authority model](../docs/ASIC_AUTHORITY_AND_SERVICE.md) adds sections
+84–88. The [interaction checks](rule_conflict_checks.json) screen corporate
+roles, evidence requests, Division 6 exclusion, reasonable belief, production
+timing and examination scope. These checks cover configured interactions only.

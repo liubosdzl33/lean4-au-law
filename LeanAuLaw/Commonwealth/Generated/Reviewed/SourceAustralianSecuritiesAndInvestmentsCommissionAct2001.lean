@@ -13411,6 +13411,198 @@ theorem asic_83_preserve_depends_on_otherwiseAdmissible :
 theorem asic_83_preserve_rejecting_assignment :
     asic_83_preserve false = false := rfl
 
+/- Reviewed on 2026-12-18. An existing Part power extends to current or former officers or employees, with the distinct CCIV categories in paragraph (b).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 84 Requirement made of a body corporate.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 564253307e881efa880ccc17172662b10b88e843aa8c625dc0936acf6489b2b3. -/
+def asic_84_power (corporatePower cciv officer employee directorOfficer directorEmployee : Bool) : Bool :=
+  (corporatePower && (officer || ((!cciv) && employee) || (cciv && (directorOfficer || directorEmployee))))
+theorem asic_84_power_satisfying_assignment :
+    asic_84_power true false false true false false = true := rfl
+theorem asic_84_power_depends_on_corporatePower :
+    (asic_84_power false false false true false false = false) ∧
+      asic_84_power true false false true false false = true := by constructor <;> rfl
+theorem asic_84_power_depends_on_cciv :
+    (asic_84_power true false false false false true = false) ∧
+      asic_84_power true true false false false true = true := by constructor <;> rfl
+theorem asic_84_power_depends_on_officer :
+    (asic_84_power true false false false false false = false) ∧
+      asic_84_power true false true false false false = true := by constructor <;> rfl
+theorem asic_84_power_depends_on_employee :
+    (asic_84_power true false false false false false = false) ∧
+      asic_84_power true false false true false false = true := by constructor <;> rfl
+theorem asic_84_power_depends_on_directorOfficer :
+    (asic_84_power true true false false false false = false) ∧
+      asic_84_power true true false false true false = true := by constructor <;> rfl
+theorem asic_84_power_depends_on_directorEmployee :
+    (asic_84_power true true false false false false = false) ∧
+      asic_84_power true true false false false true = true := by constructor <;> rfl
+theorem asic_84_power_rejecting_assignment :
+    asic_84_power false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. On request, an inspector other than ASIC must produce evidence for a requirement under this Part outside Division 6.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 85 Evidence of authority.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 23e0af4bf070f8623f560a2cfd62599a0bc72588bbe4f4d3f42476ce2c78f98c. -/
+def asic_85_duty (notASIC aboutOrMade outsideDivision6 requested : Bool) : Bool :=
+  (notASIC && aboutOrMade && outsideDivision6 && requested)
+theorem asic_85_duty_satisfying_assignment :
+    asic_85_duty true true true true = true := rfl
+theorem asic_85_duty_depends_on_notASIC :
+    (asic_85_duty false true true true = false) ∧
+      asic_85_duty true true true true = true := by constructor <;> rfl
+theorem asic_85_duty_depends_on_aboutOrMade :
+    (asic_85_duty true false true true = false) ∧
+      asic_85_duty true true true true = true := by constructor <;> rfl
+theorem asic_85_duty_depends_on_outsideDivision6 :
+    (asic_85_duty true true false true = false) ∧
+      asic_85_duty true true true true = true := by constructor <;> rfl
+theorem asic_85_duty_depends_on_requested :
+    (asic_85_duty true true true false = false) ∧
+      asic_85_duty true true true true = true := by constructor <;> rfl
+theorem asic_85_duty_rejecting_assignment :
+    asic_85_duty false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A current ASIC photo identity card is required with the relevant authorisation document if authorised, otherwise any evidence ASIC determines.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 85 Evidence of authority.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 23e0af4bf070f8623f560a2cfd62599a0bc72588bbe4f4d3f42476ce2c78f98c. -/
+def asic_85_compliance (duty identityCard authorised authorisationDocument otherEvidenceCompliant : Bool) : Bool :=
+  ((!duty) || (identityCard && ((authorised && authorisationDocument) || ((!authorised) && otherEvidenceCompliant))))
+theorem asic_85_compliance_satisfying_assignment :
+    asic_85_compliance false false false false false = true := rfl
+theorem asic_85_compliance_depends_on_duty :
+    (asic_85_compliance false false false false false = true) ∧
+      asic_85_compliance true false false false false = false := by constructor <;> rfl
+theorem asic_85_compliance_depends_on_identityCard :
+    (asic_85_compliance true false false false true = false) ∧
+      asic_85_compliance true true false false true = true := by constructor <;> rfl
+theorem asic_85_compliance_depends_on_authorised :
+    (asic_85_compliance true true false false true = true) ∧
+      asic_85_compliance true true true false true = false := by constructor <;> rfl
+theorem asic_85_compliance_depends_on_authorisationDocument :
+    (asic_85_compliance true true true false false = false) ∧
+      asic_85_compliance true true true true false = true := by constructor <;> rfl
+theorem asic_85_compliance_depends_on_otherEvidenceCompliant :
+    (asic_85_compliance true true false false false = false) ∧
+      asic_85_compliance true true false false true = true := by constructor <;> rfl
+theorem asic_85_compliance_rejecting_assignment :
+    asic_85_compliance true false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For the adapted address route, the person leaving the document must reasonably believe the recipient lives or works there and is at least 16.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 86 Giving documents to natural persons.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 39c8c895364f7eb45d00af2e8e251420be7bec53ddd2844d6a29bec04bc25bf8. -/
+def asic_86_delivery (under109X2 atAddress withPerson reasonableResidenceOrWork reasonableAge : Bool) : Bool :=
+  (under109X2 && atAddress && withPerson && reasonableResidenceOrWork && reasonableAge)
+theorem asic_86_delivery_satisfying_assignment :
+    asic_86_delivery true true true true true = true := rfl
+theorem asic_86_delivery_depends_on_under109X2 :
+    (asic_86_delivery false true true true true = false) ∧
+      asic_86_delivery true true true true true = true := by constructor <;> rfl
+theorem asic_86_delivery_depends_on_atAddress :
+    (asic_86_delivery true false true true true = false) ∧
+      asic_86_delivery true true true true true = true := by constructor <;> rfl
+theorem asic_86_delivery_depends_on_withPerson :
+    (asic_86_delivery true true false true true = false) ∧
+      asic_86_delivery true true true true true = true := by constructor <;> rfl
+theorem asic_86_delivery_depends_on_reasonableResidenceOrWork :
+    (asic_86_delivery true true true false true = false) ∧
+      asic_86_delivery true true true true true = true := by constructor <;> rfl
+theorem asic_86_delivery_depends_on_reasonableAge :
+    (asic_86_delivery true true true true false = false) ∧
+      asic_86_delivery true true true true true = true := by constructor <;> rfl
+theorem asic_86_delivery_rejecting_assignment :
+    asic_86_delivery false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The reasonable belief concerns attainment of age 16.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 86 Giving documents to natural persons.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 39c8c895364f7eb45d00af2e8e251420be7bec53ddd2844d6a29bec04bc25bf8. -/
+/-- The source amount is expressed in years. -/
+def asic_86_minimum_age : Nat := 16
+theorem asic_86_minimum_age_equals_16 : asic_86_minimum_age = 16 := rfl
+
+/- Reviewed on 2026-12-18. A specified place and time must both be reasonable in all the circumstances.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 87 Place and time for production of books.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 43675302cdd1a5fa63f35203b869af848539ae2ca9447097bcef9f989fa42da7. -/
+def asic_87_specified (bookProductionPower reasonablePlace reasonableTime : Bool) : Bool :=
+  (bookProductionPower && reasonablePlace && reasonableTime)
+theorem asic_87_specified_satisfying_assignment :
+    asic_87_specified true true true = true := rfl
+theorem asic_87_specified_depends_on_bookProductionPower :
+    (asic_87_specified false true true = false) ∧
+      asic_87_specified true true true = true := by constructor <;> rfl
+theorem asic_87_specified_depends_on_reasonablePlace :
+    (asic_87_specified true false true = false) ∧
+      asic_87_specified true true true = true := by constructor <;> rfl
+theorem asic_87_specified_depends_on_reasonableTime :
+    (asic_87_specified true true false = false) ∧
+      asic_87_specified true true true = true := by constructor <;> rfl
+theorem asic_87_specified_rejecting_assignment :
+    asic_87_specified false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The power extends to forthwith production if reasonable in all the circumstances.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 87 Place and time for production of books.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 43675302cdd1a5fa63f35203b869af848539ae2ca9447097bcef9f989fa42da7. -/
+def asic_87_forthwith (bookProductionPower reasonableForthwith : Bool) : Bool :=
+  (bookProductionPower && reasonableForthwith)
+theorem asic_87_forthwith_satisfying_assignment :
+    asic_87_forthwith true true = true := rfl
+theorem asic_87_forthwith_depends_on_bookProductionPower :
+    (asic_87_forthwith false true = false) ∧
+      asic_87_forthwith true true = true := by constructor <;> rfl
+theorem asic_87_forthwith_depends_on_reasonableForthwith :
+    (asic_87_forthwith true false = false) ∧
+      asic_87_forthwith true true = true := by constructor <;> rfl
+theorem asic_87_forthwith_rejecting_assignment :
+    asic_87_forthwith false false = false := rfl
+
+/- Reviewed on 2026-12-18. For Part III of the Crimes Act 1914 an examination or hearing is a judicial proceeding.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 88 Application of Crimes Act and Evidence Act / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: fff6cc2d8d6b088ea090cb22ca8c2f19c0bd8b66b0a34d087c06bcc81048c43a. -/
+def asic_88_judicial (examination hearing : Bool) : Bool :=
+  (examination || hearing)
+theorem asic_88_judicial_satisfying_assignment :
+    asic_88_judicial false true = true := rfl
+theorem asic_88_judicial_depends_on_examination :
+    (asic_88_judicial false false = false) ∧
+      asic_88_judicial true false = true := by constructor <;> rfl
+theorem asic_88_judicial_depends_on_hearing :
+    (asic_88_judicial false false = false) ∧
+      asic_88_judicial false true = true := by constructor <;> rfl
+theorem asic_88_judicial_rejecting_assignment :
+    asic_88_judicial false false = false := rfl
+
+/- Reviewed on 2026-12-18. The listed Evidence Act provisions apply to an examination as to a proceeding within section 4 of that Act.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 10 — Miscellaneous / section 88 Application of Crimes Act and Evidence Act / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: fff6cc2d8d6b088ea090cb22ca8c2f19c0bd8b66b0a34d087c06bcc81048c43a. -/
+def asic_88_evidence (examination listedProvision : Bool) : Bool :=
+  (examination && listedProvision)
+theorem asic_88_evidence_satisfying_assignment :
+    asic_88_evidence true true = true := rfl
+theorem asic_88_evidence_depends_on_examination :
+    (asic_88_evidence false true = false) ∧
+      asic_88_evidence true true = true := by constructor <;> rfl
+theorem asic_88_evidence_depends_on_listedProvision :
+    (asic_88_evidence true false = false) ∧
+      asic_88_evidence true true = true := by constructor <;> rfl
+theorem asic_88_evidence_rejecting_assignment :
+    asic_88_evidence false false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -20934,5 +21126,101 @@ theorem asic_83_preserve_input_assignments_are_distinct : (booleanAssignments 1)
 theorem asic_83_preserve_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem asic_83_preserve_truth_table_true_count : booleanTrueCount asic_83_preserve_truth_table = 1 := by decide
 theorem asic_83_preserve_truth_table_false_count : booleanFalseCount asic_83_preserve_truth_table = 1 := by decide
+
+def asic_84_power_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [corporatePower, cciv, officer, employee, directorOfficer, directorEmployee] =>
+        asic_84_power corporatePower cciv officer employee directorOfficer directorEmployee
+    | _ => false)
+theorem asic_84_power_truth_table_row_count : asic_84_power_truth_table.length = 64 := by simp [asic_84_power_truth_table, booleanAssignments_length]
+theorem asic_84_power_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_84_power_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_84_power_truth_table_true_count : booleanTrueCount asic_84_power_truth_table = 26 := by decide
+theorem asic_84_power_truth_table_false_count : booleanFalseCount asic_84_power_truth_table = 38 := by decide
+
+def asic_85_duty_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [notASIC, aboutOrMade, outsideDivision6, requested] =>
+        asic_85_duty notASIC aboutOrMade outsideDivision6 requested
+    | _ => false)
+theorem asic_85_duty_truth_table_row_count : asic_85_duty_truth_table.length = 16 := by simp [asic_85_duty_truth_table, booleanAssignments_length]
+theorem asic_85_duty_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_85_duty_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_85_duty_truth_table_true_count : booleanTrueCount asic_85_duty_truth_table = 1 := by decide
+theorem asic_85_duty_truth_table_false_count : booleanFalseCount asic_85_duty_truth_table = 15 := by decide
+
+def asic_85_compliance_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [duty, identityCard, authorised, authorisationDocument, otherEvidenceCompliant] =>
+        asic_85_compliance duty identityCard authorised authorisationDocument otherEvidenceCompliant
+    | _ => false)
+theorem asic_85_compliance_truth_table_row_count : asic_85_compliance_truth_table.length = 32 := by simp [asic_85_compliance_truth_table, booleanAssignments_length]
+theorem asic_85_compliance_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_85_compliance_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_85_compliance_truth_table_true_count : booleanTrueCount asic_85_compliance_truth_table = 20 := by decide
+theorem asic_85_compliance_truth_table_false_count : booleanFalseCount asic_85_compliance_truth_table = 12 := by decide
+
+def asic_86_delivery_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [under109X2, atAddress, withPerson, reasonableResidenceOrWork, reasonableAge] =>
+        asic_86_delivery under109X2 atAddress withPerson reasonableResidenceOrWork reasonableAge
+    | _ => false)
+theorem asic_86_delivery_truth_table_row_count : asic_86_delivery_truth_table.length = 32 := by simp [asic_86_delivery_truth_table, booleanAssignments_length]
+theorem asic_86_delivery_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_86_delivery_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_86_delivery_truth_table_true_count : booleanTrueCount asic_86_delivery_truth_table = 1 := by decide
+theorem asic_86_delivery_truth_table_false_count : booleanFalseCount asic_86_delivery_truth_table = 31 := by decide
+
+def asic_87_specified_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [bookProductionPower, reasonablePlace, reasonableTime] =>
+        asic_87_specified bookProductionPower reasonablePlace reasonableTime
+    | _ => false)
+theorem asic_87_specified_truth_table_row_count : asic_87_specified_truth_table.length = 8 := by simp [asic_87_specified_truth_table, booleanAssignments_length]
+theorem asic_87_specified_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_87_specified_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_87_specified_truth_table_true_count : booleanTrueCount asic_87_specified_truth_table = 1 := by decide
+theorem asic_87_specified_truth_table_false_count : booleanFalseCount asic_87_specified_truth_table = 7 := by decide
+
+def asic_87_forthwith_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [bookProductionPower, reasonableForthwith] =>
+        asic_87_forthwith bookProductionPower reasonableForthwith
+    | _ => false)
+theorem asic_87_forthwith_truth_table_row_count : asic_87_forthwith_truth_table.length = 4 := by simp [asic_87_forthwith_truth_table, booleanAssignments_length]
+theorem asic_87_forthwith_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_87_forthwith_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_87_forthwith_truth_table_true_count : booleanTrueCount asic_87_forthwith_truth_table = 1 := by decide
+theorem asic_87_forthwith_truth_table_false_count : booleanFalseCount asic_87_forthwith_truth_table = 3 := by decide
+
+def asic_88_judicial_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [examination, hearing] =>
+        asic_88_judicial examination hearing
+    | _ => false)
+theorem asic_88_judicial_truth_table_row_count : asic_88_judicial_truth_table.length = 4 := by simp [asic_88_judicial_truth_table, booleanAssignments_length]
+theorem asic_88_judicial_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_88_judicial_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_88_judicial_truth_table_true_count : booleanTrueCount asic_88_judicial_truth_table = 3 := by decide
+theorem asic_88_judicial_truth_table_false_count : booleanFalseCount asic_88_judicial_truth_table = 1 := by decide
+
+def asic_88_evidence_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [examination, listedProvision] =>
+        asic_88_evidence examination listedProvision
+    | _ => false)
+theorem asic_88_evidence_truth_table_row_count : asic_88_evidence_truth_table.length = 4 := by simp [asic_88_evidence_truth_table, booleanAssignments_length]
+theorem asic_88_evidence_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_88_evidence_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_88_evidence_truth_table_true_count : booleanTrueCount asic_88_evidence_truth_table = 1 := by decide
+theorem asic_88_evidence_truth_table_false_count : booleanFalseCount asic_88_evidence_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

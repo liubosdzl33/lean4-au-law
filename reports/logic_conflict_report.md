@@ -5603,3 +5603,7 @@ The [timing interaction report](discount_acquisition_timing_conflicts.md) checks
 ## Discount percentage overlap
 
 The [percentage overlap review](discount_percentage_overlap.md) records a hypothetical 50% and 55% route difference for further legal review.
+
+## Trust capital gains
+
+See the [trust attribution interaction checks](trust_capital_gains_conflicts.md) for the shortfall adjustment, gross-up and resident trustee choice.

@@ -1,0 +1,200 @@
+{
+  "config": {
+    "source_key": "income-tax-assessment-act-1997",
+    "version_id": "C2026C00558",
+    "source_sha256": "99a56941d707d29c0cc4bbb724e1a97c24bd9a6baee0953f3a317ed5463eaac2",
+    "model": "qwen3:8b",
+    "jobs": {
+      "115-220(1)": {
+        "section": "115-220",
+        "focus": "1",
+        "task": "Determine whether section 115-220 applies to the trustee.",
+        "inputs": [
+          "is_trustee",
+          "hypothetical_section_98_liability"
+        ]
+      },
+      "115-230(3)": {
+        "section": "115-230",
+        "focus": "3",
+        "task": "Determine whether the choice may be made, assuming the trust is resident.",
+        "inputs": [
+          "gain_in_net_capital_gain",
+          "property_not_paid_or_applied",
+          "within_deadline"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "115-220(1)": {
+      "binding": {
+        "section": "115-220",
+        "focus": "1",
+        "start": 84,
+        "end": 459,
+        "text_sha256": "bf82844ce23737a11459e50b2ff14284a926fff7e634eb7cf2d73a1a917c3523"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2480.43,
+            "prompt_sha256": "312931b77d909529e1cb9a4dd82d86d7bda2ab6b03b75a0898ca38577e766afc",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 430,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 197,
+            "load_duration_ns": 135461189,
+            "input_vocabulary": [
+              "is_trustee",
+              "hypothetical_section_98_liability"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "trustee_applies_section_115_220",
+        "meaning": "true means section 115-220 applies to the trustee",
+        "inputs": [
+          "is_trustee",
+          "hypothetical_section_98_liability"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "is_trustee",
+              "value": true
+            },
+            {
+              "input": "hypothetical_section_98_liability",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the interpretation of 'presently entitled' is not modeled",
+          "the assumption in (b) is not explicitly modeled as a conditional",
+          "the application of section 98 is not directly modeled as a predicate"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "is_trustee"
+          },
+          {
+            "var": "hypothetical_section_98_liability"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 374,
+        "sha256": "c1f00d49eb9fce012940beea4ac8a5bbb6217300aa22f137742fb76db6f71a1b",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_trustee_applies_section_115_220 (arg_is_trustee arg_hypothetical_section_98_liability : Bool) : Bool :=\n  (arg_is_trustee && arg_hypothetical_section_98_liability)\ntheorem candidate_trustee_applies_section_115_220_has_true_case : candidate_trustee_applies_section_115_220 true true = true := by decide\ntheorem candidate_trustee_applies_section_115_220_has_false_case : candidate_trustee_applies_section_115_220 false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "115-230(3)": {
+      "binding": {
+        "section": "115-230",
+        "focus": "3",
+        "start": 737,
+        "end": 1235,
+        "text_sha256": "3df3d0e5e2e058d54ad9d4be957d02c38a319e10bc7e53e9768b76446bb94b78"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2781.76,
+            "prompt_sha256": "4e8ea75431dde794756442326f2673153196b4bf8509c632faeddec812d6509f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 456,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 190,
+            "load_duration_ns": 137513791,
+            "input_vocabulary": [
+              "gain_in_net_capital_gain",
+              "property_not_paid_or_applied",
+              "within_deadline"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "may_make_choice",
+        "meaning": "true means the trustee may make the choice as per the condition",
+        "inputs": [
+          "gain_in_net_capital_gain",
+          "property_not_paid_or_applied",
+          "within_deadline"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "gain_in_net_capital_gain",
+              "value": true
+            },
+            {
+              "input": "property_not_paid_or_applied",
+              "value": true
+            },
+            {
+              "input": "within_deadline",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the trust must be resident",
+          "the choice must be made no later than the deadline in subsection (5)",
+          "the capital gain must be taken into account in working out the net capital gain of a trust"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "gain_in_net_capital_gain"
+          },
+          {
+            "var": "property_not_paid_or_applied"
+          },
+          {
+            "var": "within_deadline"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 323,
+        "sha256": "04a03866ce5e652df87666668ab3fda08078345e36f3d5a00eeb22a1a7702496",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_may_make_choice (arg_gain_in_net_capital_gain arg_property_not_paid_or_applied arg_within_deadline : Bool) : Bool :=\n  (arg_gain_in_net_capital_gain && arg_property_not_paid_or_applied && arg_within_deadline)\ntheorem candidate_may_make_choice_has_true_case : candidate_may_make_choice true true true = true := by decide\ntheorem candidate_may_make_choice_has_false_case : candidate_may_make_choice false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

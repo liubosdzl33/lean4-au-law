@@ -54,5 +54,12 @@
     "source_pins": "data/discount_acquisition_timing_source.json",
     "model_path": "LeanAuLaw/Commonwealth/DiscountAcquisitionTiming.lean",
     "label": "Discount acquisition timing"
+  },
+  {
+    "source_key": "income-tax-assessment-act-1997",
+    "version_id": "C2026C00558",
+    "source_pins": "data/trust_capital_gains_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/TrustCapitalGains.lean",
+    "label": "Trust capital gains"
   }
 ]

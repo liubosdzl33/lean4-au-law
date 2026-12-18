@@ -1,0 +1,26 @@
+import LeanAuLaw.Commonwealth.TrustCapitalGains
+open LeanAuLaw.Commonwealth.TrustCapitalGains
+
+-- Illustrative amounts after the statutory method statement.
+example : specificAmount228 100 30 60 true true true true = some 50 := by native_decide
+example : specificAmount228 100 30 60 true true true false = some 0 := by native_decide
+example : share227 10 60 (1 / 4) = 25 := by native_decide
+example : attributable225 50 20 100 30 40 20 = some 5 := by native_decide
+example : attributable225 50 20 100 60 40 20 = some 10 := by native_decide
+example : extraGain215 5 true true = 20 := by native_decide
+example : trusteeIncrease220 true true true 5 = 10 := by native_decide
+
+def elected : ChoiceFindings :=
+  { residentTrust := true, gainInNetCapitalGain := true,
+    allOrPartNotPaidOrAppliedAtTwoMonths := true, withinOrdinaryDeadline := false,
+    withinCommissionerExtension := true, choiceMade := true }
+
+example : choiceEffective230 elected = true := by decide
+example : beneficiaryExtraAfterChoice elected 5 true true = 0 := by native_decide
+example : choiceEffective230 { elected with residentTrust := false } = false := by decide
+
+-- The published 115-222(4) paragraphs reference different steps.
+-- These abstract findings expose potential overlaps and gaps for review.
+example : multipliers99A false true false = [1, 2] := by decide
+example : multipliers99A true false false = [] := by decide
+example : multipliers99A true true false = [2] := by decide

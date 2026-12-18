@@ -1,0 +1,114 @@
+{
+  "model_sha256": "7a53ed06a30fe02c9dfcd130a64b0b03ec7dda0f8d9512d8cdcada1d468f3861",
+  "spec_sha256": {
+    "111": "51c9a0524fbcd2e225a18759bc0b89e3c69d0ae55d70313ee8635e503566b411",
+    "112": "8f77672472191d64b2f6f988fdde9e074813f9752d7fd68986b0803f08ab995a",
+    "113": "8c642e32febc692e5ca888297b677113375ec802393c5442712d7d54739799f2",
+    "114": "a64659b40f05dce890f19dd188e85dee1d1a4569a0384a4baca49b1db59e2961",
+    "115": "fd72fc0273fea1f8b5f293dec48da033c97136ac9eed65869ed031676f76a162"
+  },
+  "draft_sha256": "5e55b9f3a416f66b9690a9acf30fbebefe8730ffdeab1a578ae3756d67efff83",
+  "checks": [
+    {
+      "scenario": "termination111",
+      "assignments": 2048
+    },
+    {
+      "scenario": "absence111",
+      "assignments": 16
+    },
+    {
+      "scenario": "partAbsence111",
+      "assignments": 4
+    },
+    {
+      "scenario": "retirement111",
+      "assignments": 8192
+    },
+    {
+      "scenario": "separateInvalidity111",
+      "assignments": 128
+    },
+    {
+      "scenario": "insolvency111",
+      "assignments": 5
+    },
+    {
+      "scenario": "contravention111",
+      "assignments": 5
+    },
+    {
+      "scenario": "remuneration112",
+      "assignments": 8
+    },
+    {
+      "scenario": "source112",
+      "assignments": 8
+    },
+    {
+      "scenario": "benefit112",
+      "assignments": 8
+    },
+    {
+      "scenario": "reimburse112",
+      "assignments": 8
+    },
+    {
+      "scenario": "leave113",
+      "assignments": 8
+    },
+    {
+      "scenario": "otherLeave113",
+      "assignments": 8
+    },
+    {
+      "scenario": "meetingLeave113",
+      "assignments": 8
+    },
+    {
+      "scenario": "variation114",
+      "assignments": 8
+    },
+    {
+      "scenario": "benefits114",
+      "assignments": 8
+    },
+    {
+      "scenario": "residual115",
+      "assignments": 8
+    },
+    {
+      "scenario": "super114",
+      "assignments": 32
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "111",
+      "note": "The draft omits detailed termination grounds, absence thresholds and the distinct certificate protections."
+    },
+    {
+      "provision": "112",
+      "note": "The Tribunal has priority while its determination is in operation. Other benefits require the Minister's stated opinion."
+    },
+    {
+      "provision": "113",
+      "note": "Recreation leave is for full-time members. Other leave and part-time meeting leave are discretionary."
+    },
+    {
+      "provision": "114",
+      "note": "Eligibility is tested at determination time. Variation or revocation must be written and benefits use the determination then in force."
+    },
+    {
+      "provision": "115",
+      "note": "Ministerial written terms cover only matters not provided for by the Act."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2697,
+    "generated_tokens": 905,
+    "load_duration_ns": 682782928,
+    "total_duration_ns": 10071554115
+  },
+  "limits": "Legal classifications and absence periods are supplied. These finite examples do not establish legal correctness."
+}

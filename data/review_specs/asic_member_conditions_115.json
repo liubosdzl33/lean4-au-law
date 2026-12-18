@@ -1,0 +1,42 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "115",
+  "provision_key": "v3:48dae6dbd60dd57e412f895e6d07d1c6516386fb84f5b3d473c199d8d97f0632",
+  "provision_sha256": "2d14cd3e3afe5bc6710a8d533a5db79c45bd75d57baf305192b42e29b4254149",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "115": {
+      "start": 0,
+      "end": 180,
+      "sha256": "2d14cd3e3afe5bc6710a8d533a5db79c45bd75d57baf305192b42e29b4254149"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_115_terms",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "notProvidedByAct",
+        "ministerWritten"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notProvidedByAct"
+          },
+          {
+            "var": "ministerWritten"
+          }
+        ]
+      },
+      "review_note": "The Minister may determine in writing terms for matters not provided for by the Act.",
+      "passage_ids": [
+        "115"
+      ]
+    }
+  ]
+}

@@ -37118,6 +37118,384 @@
       },
       "expect": "disjoint",
       "interpretation": "The signed writing must be delivered to the Governor-General."
+    },
+    {
+      "id": "asic-termination-absence",
+      "variables": [
+        "full",
+        "absent",
+        "consecutive",
+        "aggregate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_111_full_absence",
+          "inputs": {
+            "fullTime": {
+              "var": "full"
+            },
+            "notOnLeave": {
+              "var": "absent"
+            },
+            "consecutiveThreshold": {
+              "var": "consecutive"
+            },
+            "aggregateThreshold": {
+              "var": "aggregate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "absent"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Full-time absence grounds require absence without leave."
+    },
+    {
+      "id": "asic-termination-contravention",
+      "variables": [
+        "excuse",
+        "contra"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_111_contravention",
+          "inputs": {
+            "withoutExcuse": {
+              "var": "excuse"
+            },
+            "relevantContravention": {
+              "var": "contra"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "excuse"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The specified contravention must lack reasonable excuse."
+    },
+    {
+      "id": "asic-retirement-consent",
+      "variables": [
+        "full",
+        "consent",
+        "eligible",
+        "scheme",
+        "pssap",
+        "incap"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_111_retire",
+          "inputs": {
+            "fullTime": {
+              "var": "full"
+            },
+            "consent": {
+              "var": "consent"
+            },
+            "eligibleEmployee": {
+              "var": "eligible"
+            },
+            "scheme1990": {
+              "var": "scheme"
+            },
+            "pssap": {
+              "var": "pssap"
+            },
+            "incapacity": {
+              "var": "incap"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "consent"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Retirement under subsection 2 requires consent."
+    },
+    {
+      "id": "asic-invalidity-1976",
+      "variables": [
+        "eligible",
+        "below",
+        "certificate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_111_certificate1976",
+          "inputs": {
+            "eligibleEmployee": {
+              "var": "eligible"
+            },
+            "belowMaximumAge": {
+              "var": "below"
+            },
+            "certificate54C": {
+              "var": "certificate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "eligible"
+          },
+          {
+            "var": "below"
+          },
+          {
+            "not": {
+              "var": "certificate"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "An eligible employee below maximum age needs a certificate for the relevant invalidity retirement."
+    },
+    {
+      "id": "asic-invalidity-1990",
+      "variables": [
+        "scheme",
+        "under",
+        "certificate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_111_certificate1990",
+          "inputs": {
+            "scheme1990": {
+              "var": "scheme"
+            },
+            "under60": {
+              "var": "under"
+            },
+            "certificate13": {
+              "var": "certificate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "scheme"
+          },
+          {
+            "var": "under"
+          },
+          {
+            "not": {
+              "var": "certificate"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The applicable 1990 scheme invalidity retirement requires a certificate."
+    },
+    {
+      "id": "asic-invalidity-2005",
+      "variables": [
+        "pssap",
+        "under",
+        "approval",
+        "certificate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_111_certificate2005",
+          "inputs": {
+            "pssap": {
+              "var": "pssap"
+            },
+            "under60": {
+              "var": "under"
+            },
+            "approval43": {
+              "var": "approval"
+            },
+            "certificate43": {
+              "var": "certificate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "pssap"
+          },
+          {
+            "var": "under"
+          },
+          {
+            "not": {
+              "var": "approval"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The applicable PSSAP invalidity retirement requires approval and certificate."
+    },
+    {
+      "id": "asic-invalidity-2005-certificate",
+      "variables": [
+        "pssap",
+        "under",
+        "approval",
+        "certificate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_111_certificate2005",
+          "inputs": {
+            "pssap": {
+              "var": "pssap"
+            },
+            "under60": {
+              "var": "under"
+            },
+            "approval43": {
+              "var": "approval"
+            },
+            "certificate43": {
+              "var": "certificate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "pssap"
+          },
+          {
+            "var": "under"
+          },
+          {
+            "not": {
+              "var": "certificate"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The applicable PSSAP invalidity retirement requires a certificate."
+    },
+    {
+      "id": "asic-benefit-opinion",
+      "variables": [
+        "written",
+        "opinion"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_112_benefit",
+          "inputs": {
+            "ministerWritten": {
+              "var": "written"
+            },
+            "ministerConsidersHelpful": {
+              "var": "opinion"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "opinion"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Other benefits require the Minister\u2019s opinion."
+    },
+    {
+      "id": "asic-super-eligibility",
+      "variables": [
+        "written",
+        "specified",
+        "full",
+        "eligible",
+        "scheme"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_114_determine",
+          "inputs": {
+            "written": {
+              "var": "written"
+            },
+            "specified": {
+              "var": "specified"
+            },
+            "fullTime": {
+              "var": "full"
+            },
+            "eligibleEmployee": {
+              "var": "eligible"
+            },
+            "scheme1990": {
+              "var": "scheme"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "eligible"
+      },
+      "expect": "disjoint",
+      "interpretation": "A new determination excludes eligible employees."
+    },
+    {
+      "id": "asic-super-scheme",
+      "variables": [
+        "written",
+        "specified",
+        "full",
+        "eligible",
+        "scheme"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_114_determine",
+          "inputs": {
+            "written": {
+              "var": "written"
+            },
+            "specified": {
+              "var": "specified"
+            },
+            "fullTime": {
+              "var": "full"
+            },
+            "eligibleEmployee": {
+              "var": "eligible"
+            },
+            "scheme1990": {
+              "var": "scheme"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "scheme"
+      },
+      "expect": "disjoint",
+      "interpretation": "A new determination excludes 1990 scheme members."
     }
   ]
 }

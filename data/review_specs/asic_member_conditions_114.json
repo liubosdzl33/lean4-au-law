@@ -1,0 +1,121 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "114",
+  "provision_key": "v3:0e2730bf3b2cd1d31fceebe4bef81902750efa7d0b0e0e6c2bbf1c7ff417d7ca",
+  "provision_sha256": "ca18272535d7dc0df516e9d4da273041899a4c73b79efc0a3c703631b6f63972",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "114": {
+      "start": 0,
+      "end": 650,
+      "sha256": "ca18272535d7dc0df516e9d4da273041899a4c73b79efc0a3c703631b6f63972"
+    },
+    "114(1)": {
+      "start": 32,
+      "end": 343,
+      "sha256": "6ab2db10e89e19d8fd43a0f8f81274a9e542fdbb54997cbf24f7a4a216c7640c"
+    },
+    "114(2)": {
+      "start": 344,
+      "end": 484,
+      "sha256": "1e9ab5c6dffa4dd376d7d5bb4823e3983c35316973aa4a607b52540494a72701"
+    },
+    "114(4)": {
+      "start": 485,
+      "end": 650,
+      "sha256": "3ccb52a910390b27f84f884dcc510ffba47bfc87802601c884ce63efdfa9332f"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_114_determine",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "written",
+        "specified",
+        "fullTime",
+        "eligibleEmployee",
+        "scheme1990"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "specified"
+          },
+          {
+            "var": "fullTime"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "eligibleEmployee"
+                },
+                {
+                  "var": "scheme1990"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "A written determination may cover a specified full-time member who at the time is neither an eligible employee nor a 1990 scheme member.",
+      "passage_ids": [
+        "114(1)"
+      ]
+    },
+    {
+      "id": "asic_114_vary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "written",
+        "existingDetermination"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "existingDetermination"
+          }
+        ]
+      },
+      "review_note": "The Minister may vary or revoke the determination in writing, including after earlier variations.",
+      "passage_ids": [
+        "114(2)"
+      ]
+    },
+    {
+      "id": "asic_114_benefits",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "inForceWhenProvided",
+        "inAccordance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inForceWhenProvided"
+          },
+          {
+            "var": "inAccordance"
+          }
+        ]
+      },
+      "review_note": "Benefits may be provided in accordance with the determination in force when provided.",
+      "passage_ids": [
+        "114(4)"
+      ]
+    }
+  ]
+}

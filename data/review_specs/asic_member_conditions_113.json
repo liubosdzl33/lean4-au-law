@@ -1,0 +1,98 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "113",
+  "provision_key": "v3:6d84b199bf81d756b6b815b69ef2f7eb1902204954931834b7783dc6932dbc06",
+  "provision_sha256": "e9951281f8a98885af3be30225af8bfef0b80086112d28a7fb849eaae92885f1",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "113": {
+      "start": 0,
+      "end": 397,
+      "sha256": "e9951281f8a98885af3be30225af8bfef0b80086112d28a7fb849eaae92885f1"
+    },
+    "113(1)": {
+      "start": 21,
+      "end": 132,
+      "sha256": "ab54eae6259b4c5ec5b00423723c7683c848cc9d53882a15db6542e093176712"
+    },
+    "113(2)": {
+      "start": 133,
+      "end": 397,
+      "sha256": "6b51a311319c834999000d5e00f3201e600fa9001d8bd143a0df516275a25215"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_113_recreation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "fullTime",
+        "tribunalDetermination"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fullTime"
+          },
+          {
+            "var": "tribunalDetermination"
+          }
+        ]
+      },
+      "review_note": "Full-time members have recreation leave entitlements determined by the Tribunal.",
+      "passage_ids": [
+        "113(1)"
+      ]
+    },
+    {
+      "id": "asic_113_full",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "fullTime",
+        "otherLeave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fullTime"
+          },
+          {
+            "var": "otherLeave"
+          }
+        ]
+      },
+      "review_note": "The Minister may grant full-time leave other than recreation leave on determined terms.",
+      "passage_ids": [
+        "113(2)"
+      ]
+    },
+    {
+      "id": "asic_113_part",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "partTime",
+        "meetingLeave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partTime"
+          },
+          {
+            "var": "meetingLeave"
+          }
+        ]
+      },
+      "review_note": "The Minister may grant part-time leave from an ASIC meeting.",
+      "passage_ids": [
+        "113(2)"
+      ]
+    }
+  ]
+}

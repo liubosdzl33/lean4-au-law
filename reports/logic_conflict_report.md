@@ -5244,3 +5244,11 @@ The [interaction checks](rule_conflict_checks.json) screen presiding routes,
 casting votes, term limits, office-ending events and resignation form. Quorum
 thresholds and binary voting examples are checked in Lean. These checks cover
 configured interactions only.
+
+## ASIC member conditions
+
+The [member conditions model](../docs/ASIC_MEMBER_CONDITIONS.md) adds sections
+111–115. The [interaction checks](rule_conflict_checks.json) screen absence,
+reasonable excuse, retirement consent, invalidity certificates, benefit
+opinions and superannuation eligibility. These checks cover configured
+interactions only.

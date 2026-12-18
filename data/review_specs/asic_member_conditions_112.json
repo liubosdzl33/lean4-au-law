@@ -1,0 +1,128 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "112",
+  "provision_key": "v3:d9b6e68b854375a200f139f8598df9e900c4b7b01c772edbe3bde96fbf189027",
+  "provision_sha256": "aaf23b9f5e50a11355ddbc3902ef8d03b8a8dd4ecbea3cc1cfb1a921dc3b2af5",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "112": {
+      "start": 0,
+      "end": 1106,
+      "sha256": "aaf23b9f5e50a11355ddbc3902ef8d03b8a8dd4ecbea3cc1cfb1a921dc3b2af5"
+    },
+    "112(1)": {
+      "start": 37,
+      "end": 284,
+      "sha256": "2023074f41d2a14adab1eb83ec180cf7520d3457078ae7103ffc5ad82e49d5d6"
+    },
+    "112(2)": {
+      "start": 285,
+      "end": 433,
+      "sha256": "fca6441ec45942131d63f7209144f0ceb9be2c219ad2323ff45c8b8a871ffb81"
+    },
+    "112(3)": {
+      "start": 434,
+      "end": 873,
+      "sha256": "b0ad3786f412b1a22bd55e8b18a247f8fe6b648b86529922579b6c2c2a33a7b6"
+    },
+    "112(4)": {
+      "start": 874,
+      "end": 1030,
+      "sha256": "3efee8dac9e367b463ade8e2227bc6506f32ccfc954bae8847c9c6d9a07dd936"
+    },
+    "112(5)": {
+      "start": 1031,
+      "end": 1106,
+      "sha256": "792b7fa401f6073f11df01cbf8a2bca181c820cc525127f1fe2740c0cf6bd7cc"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_112_remuneration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "tribunalInOperation",
+        "ministerWritten"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "tribunalInOperation"
+          },
+          {
+            "var": "ministerWritten"
+          }
+        ]
+      },
+      "review_note": "The Tribunal determination applies if in operation, otherwise the Minister determines remuneration in writing.",
+      "passage_ids": [
+        "112(1)"
+      ]
+    },
+    {
+      "id": "asic_112_allowance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "ministerWritten"
+      ],
+      "formula": {
+        "var": "ministerWritten"
+      },
+      "review_note": "The Minister determines allowances in writing.",
+      "passage_ids": [
+        "112(2)"
+      ]
+    },
+    {
+      "id": "asic_112_benefit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "ministerWritten",
+        "ministerConsidersHelpful"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ministerWritten"
+          },
+          {
+            "var": "ministerConsidersHelpful"
+          }
+        ]
+      },
+      "review_note": "Other benefits require the Minister’s opinion that they are necessary or desirable to assist or facilitate functions.",
+      "passage_ids": [
+        "112(3)"
+      ]
+    },
+    {
+      "id": "asic_112_reimburse",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "member",
+        "incurredInFunction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "incurredInFunction"
+          }
+        ]
+      },
+      "review_note": "ASIC may reimburse loss or expenditure incurred because of or in the course of functions.",
+      "passage_ids": [
+        "112(4)"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "399bcfc85df9928b4ab206bd03c7a09727d7a4881c216720149b25244f8a1254",
+  "scenarios_sha256": "673b561aec60938cd6d30e46731b826f2d4114abf516f0b308f3eedb4cf39b1f",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -22203,6 +22203,196 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "110",
           "sha256": "ff15a2ca01ea267858bf54ab9966df03be79f7b3eaa9065658b595a4ebee1251"
+        }
+      ]
+    },
+    {
+      "id": "asic-termination-absence",
+      "interpretation": "Full-time absence grounds require absence without leave.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 3,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_111_full_absence",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "111",
+          "sha256": "fe04547c2e4ee705c10d22238b1593432b7e7720a867bf76d1c62e07730b154f"
+        }
+      ]
+    },
+    {
+      "id": "asic-termination-contravention",
+      "interpretation": "The specified contravention must lack reasonable excuse.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_111_contravention",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "111",
+          "sha256": "dad88c21e5472bf20a1d39b7e2a330f6de27052a5cb8fdeebf3d2e9b4f7be620"
+        }
+      ]
+    },
+    {
+      "id": "asic-retirement-consent",
+      "interpretation": "Retirement under subsection 2 requires consent.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 7,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_111_retire",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "111",
+          "sha256": "cd7f8700231a8d988e0b88ef35ac3c96cbd9586fe3467abaceca628d88462c1d"
+        }
+      ]
+    },
+    {
+      "id": "asic-invalidity-1976",
+      "interpretation": "An eligible employee below maximum age needs a certificate for the relevant invalidity retirement.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 7,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_111_certificate1976",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "111",
+          "sha256": "6677fff564fb9f0d5b698ec086366065de87a07e38387269cf16858145ab9e36"
+        }
+      ]
+    },
+    {
+      "id": "asic-invalidity-1990",
+      "interpretation": "The applicable 1990 scheme invalidity retirement requires a certificate.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 7,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_111_certificate1990",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "111",
+          "sha256": "bb1dd2d12d039669458bc67c71feb63d6430280861465cd44b5d60ec83e55986"
+        }
+      ]
+    },
+    {
+      "id": "asic-invalidity-2005",
+      "interpretation": "The applicable PSSAP invalidity retirement requires approval and certificate.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 13,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_111_certificate2005",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "111",
+          "sha256": "535b234b96b77d77dd4f4991690a155e3ebf6ae25934790dc229c564831da8fd"
+        }
+      ]
+    },
+    {
+      "id": "asic-invalidity-2005-certificate",
+      "interpretation": "The applicable PSSAP invalidity retirement requires a certificate.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 13,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_111_certificate2005",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "111",
+          "sha256": "535b234b96b77d77dd4f4991690a155e3ebf6ae25934790dc229c564831da8fd"
+        }
+      ]
+    },
+    {
+      "id": "asic-benefit-opinion",
+      "interpretation": "Other benefits require the Minister’s opinion.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_112_benefit",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "112",
+          "sha256": "2ce75f47e6ed9cb2e303bdb8622f7cfbed2c837960228846d2b95bbe332a3f0a"
+        }
+      ]
+    },
+    {
+      "id": "asic-super-eligibility",
+      "interpretation": "A new determination excludes eligible employees.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_114_determine",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "114",
+          "sha256": "9cf4840bf1df18c9556b4eeca94b70df4f217b1be521d3df4eba9653be69b952"
+        }
+      ]
+    },
+    {
+      "id": "asic-super-scheme",
+      "interpretation": "A new determination excludes 1990 scheme members.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_114_determine",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "114",
+          "sha256": "9cf4840bf1df18c9556b4eeca94b70df4f217b1be521d3df4eba9653be69b952"
         }
       ]
     }

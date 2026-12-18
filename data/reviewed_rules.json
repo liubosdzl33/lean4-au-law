@@ -180559,6 +180559,688 @@
       "excerpt_sha256": "ce6d1baa8be3a636e46c74e37212fe440667d55f4d84bba869519e9d1c5f6074",
       "reviewed_on": "2026-12-18",
       "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 110 Resignation"
+    },
+    {
+      "id": "asic_111_general",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Misbehaviour, physical or mental incapacity, and the specified insolvency events are discretionary termination grounds.",
+      "boolean_inputs": [
+        "misbehaviour",
+        "incapacity",
+        "insolvency"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "misbehaviour"
+          },
+          {
+            "var": "incapacity"
+          },
+          {
+            "var": "insolvency"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "111",
+      "provision_key": "v3:c46a39020c1375cea39b203215d8c7275a3b38fb7559d78e84a74e43fb2c1f9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (1)"
+    },
+    {
+      "id": "asic_111_employment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Unauthorised outside paid employment is a ground for a full-time member.",
+      "boolean_inputs": [
+        "fullTime",
+        "outsidePaidEmployment",
+        "noConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fullTime"
+          },
+          {
+            "var": "outsidePaidEmployment"
+          },
+          {
+            "var": "noConsent"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "111",
+      "provision_key": "v3:c46a39020c1375cea39b203215d8c7275a3b38fb7559d78e84a74e43fb2c1f9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (1)"
+    },
+    {
+      "id": "asic_111_full_absence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Full-time absence without leave for 14 consecutive days or 28 days in 12 months is a ground.",
+      "boolean_inputs": [
+        "fullTime",
+        "notOnLeave",
+        "consecutiveThreshold",
+        "aggregateThreshold"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fullTime"
+          },
+          {
+            "var": "notOnLeave"
+          },
+          {
+            "or": [
+              {
+                "var": "consecutiveThreshold"
+              },
+              {
+                "var": "aggregateThreshold"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "111",
+      "provision_key": "v3:c46a39020c1375cea39b203215d8c7275a3b38fb7559d78e84a74e43fb2c1f9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (1)"
+    },
+    {
+      "id": "asic_111_part_absence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Three consecutive meetings missed by a part-time member without subsection 113(2) leave is a ground.",
+      "boolean_inputs": [
+        "partTime",
+        "noValidLeave",
+        "threeMeetings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partTime"
+          },
+          {
+            "var": "noValidLeave"
+          },
+          {
+            "var": "threeMeetings"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "111",
+      "provision_key": "v3:c46a39020c1375cea39b203215d8c7275a3b38fb7559d78e84a74e43fb2c1f9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (1)"
+    },
+    {
+      "id": "asic_111_contravention",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Contravention of the listed provisions or rules without reasonable excuse is a ground.",
+      "boolean_inputs": [
+        "withoutExcuse",
+        "relevantContravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withoutExcuse"
+          },
+          {
+            "var": "relevantContravention"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "111",
+      "provision_key": "v3:c46a39020c1375cea39b203215d8c7275a3b38fb7559d78e84a74e43fb2c1f9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (1)"
+    },
+    {
+      "id": "asic_111_retire",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "With consent, a qualifying full-time member may be retired on incapacity grounds, subject to the following limits.",
+      "boolean_inputs": [
+        "fullTime",
+        "consent",
+        "eligibleEmployee",
+        "scheme1990",
+        "pssap",
+        "incapacity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fullTime"
+          },
+          {
+            "var": "consent"
+          },
+          {
+            "var": "incapacity"
+          },
+          {
+            "or": [
+              {
+                "var": "eligibleEmployee"
+              },
+              {
+                "var": "scheme1990"
+              },
+              {
+                "var": "pssap"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "111",
+      "provision_key": "v3:c46a39020c1375cea39b203215d8c7275a3b38fb7559d78e84a74e43fb2c1f9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (2)"
+    },
+    {
+      "id": "asic_111_certificate1976",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Invalidity retirement of an eligible employee below maximum retiring age requires a section 54C certificate.",
+      "boolean_inputs": [
+        "eligibleEmployee",
+        "belowMaximumAge",
+        "certificate54C"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "eligibleEmployee"
+                },
+                {
+                  "var": "belowMaximumAge"
+                }
+              ]
+            }
+          },
+          {
+            "var": "certificate54C"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "111",
+      "provision_key": "v3:c46a39020c1375cea39b203215d8c7275a3b38fb7559d78e84a74e43fb2c1f9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (3)"
+    },
+    {
+      "id": "asic_111_certificate1990",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Invalidity retirement of a scheme member under 60 requires a section 13 certificate.",
+      "boolean_inputs": [
+        "scheme1990",
+        "under60",
+        "certificate13"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "scheme1990"
+                },
+                {
+                  "var": "under60"
+                }
+              ]
+            }
+          },
+          {
+            "var": "certificate13"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "111",
+      "provision_key": "v3:c46a39020c1375cea39b203215d8c7275a3b38fb7559d78e84a74e43fb2c1f9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (4)"
+    },
+    {
+      "id": "asic_111_certificate2005",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Invalidity retirement of a PSSAP member under 60 requires section 43 approval and certificate.",
+      "boolean_inputs": [
+        "pssap",
+        "under60",
+        "approval43",
+        "certificate43"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "pssap"
+                },
+                {
+                  "var": "under60"
+                }
+              ]
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "approval43"
+              },
+              {
+                "var": "certificate43"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "111",
+      "provision_key": "v3:c46a39020c1375cea39b203215d8c7275a3b38fb7559d78e84a74e43fb2c1f9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (5)"
+    },
+    {
+      "id": "asic_111_full_consecutive",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The full-time consecutive absence threshold is 14 days.",
+      "unit": "days",
+      "value": 14,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "111",
+      "provision_key": "v3:c46a39020c1375cea39b203215d8c7275a3b38fb7559d78e84a74e43fb2c1f9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (1)"
+    },
+    {
+      "id": "asic_111_full_aggregate",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The full-time aggregate absence threshold is 28 days.",
+      "unit": "days",
+      "value": 28,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "111",
+      "provision_key": "v3:c46a39020c1375cea39b203215d8c7275a3b38fb7559d78e84a74e43fb2c1f9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (1)"
+    },
+    {
+      "id": "asic_111_period",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The aggregate period is any 12 months.",
+      "unit": "months",
+      "value": 12,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "111",
+      "provision_key": "v3:c46a39020c1375cea39b203215d8c7275a3b38fb7559d78e84a74e43fb2c1f9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (1)"
+    },
+    {
+      "id": "asic_111_part_meetings",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The part-time absence threshold is 3 consecutive meetings.",
+      "unit": "meetings",
+      "value": 3,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "111",
+      "provision_key": "v3:c46a39020c1375cea39b203215d8c7275a3b38fb7559d78e84a74e43fb2c1f9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (1)"
+    },
+    {
+      "id": "asic_111_age",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The specified scheme member protection applies under age 60.",
+      "unit": "years",
+      "value": 60,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "111",
+      "provision_key": "v3:c46a39020c1375cea39b203215d8c7275a3b38fb7559d78e84a74e43fb2c1f9b",
+      "extractor_version": 5,
+      "excerpt_sha256": "afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (4)"
+    },
+    {
+      "id": "asic_112_remuneration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Tribunal determination applies if in operation, otherwise the Minister determines remuneration in writing.",
+      "boolean_inputs": [
+        "tribunalInOperation",
+        "ministerWritten"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "tribunalInOperation"
+          },
+          {
+            "var": "ministerWritten"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "112",
+      "provision_key": "v3:d9b6e68b854375a200f139f8598df9e900c4b7b01c772edbe3bde96fbf189027",
+      "extractor_version": 5,
+      "excerpt_sha256": "aaf23b9f5e50a11355ddbc3902ef8d03b8a8dd4ecbea3cc1cfb1a921dc3b2af5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 112 Remuneration and allowances etc. / subsection (1)"
+    },
+    {
+      "id": "asic_112_allowance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister determines allowances in writing.",
+      "boolean_inputs": [
+        "ministerWritten"
+      ],
+      "formula": {
+        "var": "ministerWritten"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "112",
+      "provision_key": "v3:d9b6e68b854375a200f139f8598df9e900c4b7b01c772edbe3bde96fbf189027",
+      "extractor_version": 5,
+      "excerpt_sha256": "aaf23b9f5e50a11355ddbc3902ef8d03b8a8dd4ecbea3cc1cfb1a921dc3b2af5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 112 Remuneration and allowances etc. / subsection (2)"
+    },
+    {
+      "id": "asic_112_benefit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other benefits require the Minister’s opinion that they are necessary or desirable to assist or facilitate functions.",
+      "boolean_inputs": [
+        "ministerWritten",
+        "ministerConsidersHelpful"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ministerWritten"
+          },
+          {
+            "var": "ministerConsidersHelpful"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "112",
+      "provision_key": "v3:d9b6e68b854375a200f139f8598df9e900c4b7b01c772edbe3bde96fbf189027",
+      "extractor_version": 5,
+      "excerpt_sha256": "aaf23b9f5e50a11355ddbc3902ef8d03b8a8dd4ecbea3cc1cfb1a921dc3b2af5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 112 Remuneration and allowances etc. / subsection (3)"
+    },
+    {
+      "id": "asic_112_reimburse",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may reimburse loss or expenditure incurred because of or in the course of functions.",
+      "boolean_inputs": [
+        "member",
+        "incurredInFunction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "member"
+          },
+          {
+            "var": "incurredInFunction"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "112",
+      "provision_key": "v3:d9b6e68b854375a200f139f8598df9e900c4b7b01c772edbe3bde96fbf189027",
+      "extractor_version": 5,
+      "excerpt_sha256": "aaf23b9f5e50a11355ddbc3902ef8d03b8a8dd4ecbea3cc1cfb1a921dc3b2af5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 112 Remuneration and allowances etc. / subsection (4)"
+    },
+    {
+      "id": "asic_113_recreation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Full-time members have recreation leave entitlements determined by the Tribunal.",
+      "boolean_inputs": [
+        "fullTime",
+        "tribunalDetermination"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fullTime"
+          },
+          {
+            "var": "tribunalDetermination"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "113",
+      "provision_key": "v3:6d84b199bf81d756b6b815b69ef2f7eb1902204954931834b7783dc6932dbc06",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9951281f8a98885af3be30225af8bfef0b80086112d28a7fb849eaae92885f1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 113 Leave of absence / subsection (1)"
+    },
+    {
+      "id": "asic_113_full",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may grant full-time leave other than recreation leave on determined terms.",
+      "boolean_inputs": [
+        "fullTime",
+        "otherLeave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fullTime"
+          },
+          {
+            "var": "otherLeave"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "113",
+      "provision_key": "v3:6d84b199bf81d756b6b815b69ef2f7eb1902204954931834b7783dc6932dbc06",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9951281f8a98885af3be30225af8bfef0b80086112d28a7fb849eaae92885f1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 113 Leave of absence / subsection (2)"
+    },
+    {
+      "id": "asic_113_part",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may grant part-time leave from an ASIC meeting.",
+      "boolean_inputs": [
+        "partTime",
+        "meetingLeave"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partTime"
+          },
+          {
+            "var": "meetingLeave"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "113",
+      "provision_key": "v3:6d84b199bf81d756b6b815b69ef2f7eb1902204954931834b7783dc6932dbc06",
+      "extractor_version": 5,
+      "excerpt_sha256": "e9951281f8a98885af3be30225af8bfef0b80086112d28a7fb849eaae92885f1",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 113 Leave of absence / subsection (2)"
+    },
+    {
+      "id": "asic_114_determine",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A written determination may cover a specified full-time member who at the time is neither an eligible employee nor a 1990 scheme member.",
+      "boolean_inputs": [
+        "written",
+        "specified",
+        "fullTime",
+        "eligibleEmployee",
+        "scheme1990"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "specified"
+          },
+          {
+            "var": "fullTime"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "eligibleEmployee"
+                },
+                {
+                  "var": "scheme1990"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "114",
+      "provision_key": "v3:0e2730bf3b2cd1d31fceebe4bef81902750efa7d0b0e0e6c2bbf1c7ff417d7ca",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca18272535d7dc0df516e9d4da273041899a4c73b79efc0a3c703631b6f63972",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 114 Superannuation arrangements / subsection (1)"
+    },
+    {
+      "id": "asic_114_vary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may vary or revoke the determination in writing, including after earlier variations.",
+      "boolean_inputs": [
+        "written",
+        "existingDetermination"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "existingDetermination"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "114",
+      "provision_key": "v3:0e2730bf3b2cd1d31fceebe4bef81902750efa7d0b0e0e6c2bbf1c7ff417d7ca",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca18272535d7dc0df516e9d4da273041899a4c73b79efc0a3c703631b6f63972",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 114 Superannuation arrangements / subsection (2)"
+    },
+    {
+      "id": "asic_114_benefits",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Benefits may be provided in accordance with the determination in force when provided.",
+      "boolean_inputs": [
+        "inForceWhenProvided",
+        "inAccordance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "inForceWhenProvided"
+          },
+          {
+            "var": "inAccordance"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "114",
+      "provision_key": "v3:0e2730bf3b2cd1d31fceebe4bef81902750efa7d0b0e0e6c2bbf1c7ff417d7ca",
+      "extractor_version": 5,
+      "excerpt_sha256": "ca18272535d7dc0df516e9d4da273041899a4c73b79efc0a3c703631b6f63972",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 114 Superannuation arrangements / subsection (4)"
+    },
+    {
+      "id": "asic_115_terms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Minister may determine in writing terms for matters not provided for by the Act.",
+      "boolean_inputs": [
+        "notProvidedByAct",
+        "ministerWritten"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notProvidedByAct"
+          },
+          {
+            "var": "ministerWritten"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "115",
+      "provision_key": "v3:48dae6dbd60dd57e412f895e6d07d1c6516386fb84f5b3d473c199d8d97f0632",
+      "extractor_version": 5,
+      "excerpt_sha256": "2d14cd3e3afe5bc6710a8d533a5db79c45bd75d57baf305192b42e29b4254149",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 115 Other terms and conditions"
     }
   ]
 }

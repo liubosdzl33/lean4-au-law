@@ -129,6 +129,8 @@ jobs:
           python3 tools/check_asic_delegation.py --check --verify-lean
           python3 tools/check_review_spec_links.py data/review_specs/asic_meetings_office_*.json
           python3 tools/check_asic_meetings_office.py --check --verify-lean
+          python3 tools/check_review_spec_links.py data/review_specs/asic_member_conditions_*.json
+          python3 tools/check_asic_member_conditions.py --check --verify-lean
       - name: Check federal acquisition queue and Judiciary Act jurisdiction
         run: |
           python3 -m tools.build_federal_acquisition_queue --check

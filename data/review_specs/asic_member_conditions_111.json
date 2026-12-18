@@ -1,0 +1,388 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "111",
+  "provision_key": "v3:c46a39020c1375cea39b203215d8c7275a3b38fb7559d78e84a74e43fb2c1f9b",
+  "provision_sha256": "afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "111": {
+      "start": 0,
+      "end": 2636,
+      "sha256": "afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382"
+    },
+    "111(1)": {
+      "start": 31,
+      "end": 1108,
+      "sha256": "c14312e19721212171cbd8e1bf325a54a8a0f77dfb35fa2755c28858f0a2e320"
+    },
+    "111(2)": {
+      "start": 1109,
+      "end": 1484,
+      "sha256": "b6b0f9fa0a0becfe7baa704f230d763b6fc863d6f1325a696e1bff0e8a085ba0"
+    },
+    "111(3)": {
+      "start": 1485,
+      "end": 1872,
+      "sha256": "ada5ca92d1bad7d0b904622adf3a6639d832f1fc87fe77a5b4a6623b49ff6ae0"
+    },
+    "111(4)": {
+      "start": 1873,
+      "end": 2243,
+      "sha256": "c85d3bd6abce8f1080ad7ef9ce57b89bcf5f77158a3ca29fc3fe7606290d167c"
+    },
+    "111(5)": {
+      "start": 2244,
+      "end": 2636,
+      "sha256": "0e06f94f15704c3d4bf6b153d9fe92a28575643fb42b5e142ab605271bfd8793"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_111_general",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "misbehaviour",
+        "incapacity",
+        "insolvency"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "misbehaviour"
+          },
+          {
+            "var": "incapacity"
+          },
+          {
+            "var": "insolvency"
+          }
+        ]
+      },
+      "review_note": "Misbehaviour, physical or mental incapacity, and the specified insolvency events are discretionary termination grounds.",
+      "passage_ids": [
+        "111(1)"
+      ]
+    },
+    {
+      "id": "asic_111_employment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "fullTime",
+        "outsidePaidEmployment",
+        "noConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fullTime"
+          },
+          {
+            "var": "outsidePaidEmployment"
+          },
+          {
+            "var": "noConsent"
+          }
+        ]
+      },
+      "review_note": "Unauthorised outside paid employment is a ground for a full-time member.",
+      "passage_ids": [
+        "111(1)"
+      ]
+    },
+    {
+      "id": "asic_111_full_absence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "fullTime",
+        "notOnLeave",
+        "consecutiveThreshold",
+        "aggregateThreshold"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fullTime"
+          },
+          {
+            "var": "notOnLeave"
+          },
+          {
+            "or": [
+              {
+                "var": "consecutiveThreshold"
+              },
+              {
+                "var": "aggregateThreshold"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Full-time absence without leave for 14 consecutive days or 28 days in 12 months is a ground.",
+      "passage_ids": [
+        "111(1)"
+      ]
+    },
+    {
+      "id": "asic_111_part_absence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "partTime",
+        "noValidLeave",
+        "threeMeetings"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partTime"
+          },
+          {
+            "var": "noValidLeave"
+          },
+          {
+            "var": "threeMeetings"
+          }
+        ]
+      },
+      "review_note": "Three consecutive meetings missed by a part-time member without subsection 113(2) leave is a ground.",
+      "passage_ids": [
+        "111(1)"
+      ]
+    },
+    {
+      "id": "asic_111_contravention",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "withoutExcuse",
+        "relevantContravention"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withoutExcuse"
+          },
+          {
+            "var": "relevantContravention"
+          }
+        ]
+      },
+      "review_note": "Contravention of the listed provisions or rules without reasonable excuse is a ground.",
+      "passage_ids": [
+        "111(1)"
+      ]
+    },
+    {
+      "id": "asic_111_retire",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "fullTime",
+        "consent",
+        "eligibleEmployee",
+        "scheme1990",
+        "pssap",
+        "incapacity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "fullTime"
+          },
+          {
+            "var": "consent"
+          },
+          {
+            "var": "incapacity"
+          },
+          {
+            "or": [
+              {
+                "var": "eligibleEmployee"
+              },
+              {
+                "var": "scheme1990"
+              },
+              {
+                "var": "pssap"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "With consent, a qualifying full-time member may be retired on incapacity grounds, subject to the following limits.",
+      "passage_ids": [
+        "111(2)"
+      ]
+    },
+    {
+      "id": "asic_111_certificate1976",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "eligibleEmployee",
+        "belowMaximumAge",
+        "certificate54C"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "eligibleEmployee"
+                },
+                {
+                  "var": "belowMaximumAge"
+                }
+              ]
+            }
+          },
+          {
+            "var": "certificate54C"
+          }
+        ]
+      },
+      "review_note": "Invalidity retirement of an eligible employee below maximum retiring age requires a section 54C certificate.",
+      "passage_ids": [
+        "111(3)"
+      ]
+    },
+    {
+      "id": "asic_111_certificate1990",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "scheme1990",
+        "under60",
+        "certificate13"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "scheme1990"
+                },
+                {
+                  "var": "under60"
+                }
+              ]
+            }
+          },
+          {
+            "var": "certificate13"
+          }
+        ]
+      },
+      "review_note": "Invalidity retirement of a scheme member under 60 requires a section 13 certificate.",
+      "passage_ids": [
+        "111(4)"
+      ]
+    },
+    {
+      "id": "asic_111_certificate2005",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "pssap",
+        "under60",
+        "approval43",
+        "certificate43"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "pssap"
+                },
+                {
+                  "var": "under60"
+                }
+              ]
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "approval43"
+              },
+              {
+                "var": "certificate43"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Invalidity retirement of a PSSAP member under 60 requires section 43 approval and certificate.",
+      "passage_ids": [
+        "111(5)"
+      ]
+    },
+    {
+      "id": "asic_111_full_consecutive",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 14,
+      "unit": "days",
+      "review_note": "The full-time consecutive absence threshold is 14 days.",
+      "passage_ids": [
+        "111(1)"
+      ]
+    },
+    {
+      "id": "asic_111_full_aggregate",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 28,
+      "unit": "days",
+      "review_note": "The full-time aggregate absence threshold is 28 days.",
+      "passage_ids": [
+        "111(1)"
+      ]
+    },
+    {
+      "id": "asic_111_period",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 12,
+      "unit": "months",
+      "review_note": "The aggregate period is any 12 months.",
+      "passage_ids": [
+        "111(1)"
+      ]
+    },
+    {
+      "id": "asic_111_part_meetings",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 3,
+      "unit": "meetings",
+      "review_note": "The part-time absence threshold is 3 consecutive meetings.",
+      "passage_ids": [
+        "111(1)"
+      ]
+    },
+    {
+      "id": "asic_111_age",
+      "kind": "reviewed_natural_constant",
+      "subsection": "4",
+      "value": 60,
+      "unit": "years",
+      "review_note": "The specified scheme member protection applies under age 60.",
+      "passage_ids": [
+        "111(4)"
+      ]
+    }
+  ]
+}

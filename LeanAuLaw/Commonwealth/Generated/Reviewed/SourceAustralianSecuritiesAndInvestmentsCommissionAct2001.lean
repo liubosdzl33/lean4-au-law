@@ -14719,6 +14719,456 @@ theorem asic_110_resign_depends_on_deliveredGovernorGeneral :
 theorem asic_110_resign_rejecting_assignment :
     asic_110_resign false false false = false := rfl
 
+/- Reviewed on 2026-12-18. Misbehaviour, physical or mental incapacity, and the specified insolvency events are discretionary termination grounds.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382. -/
+def asic_111_general (misbehaviour incapacity insolvency : Bool) : Bool :=
+  (misbehaviour || incapacity || insolvency)
+theorem asic_111_general_satisfying_assignment :
+    asic_111_general false false true = true := rfl
+theorem asic_111_general_depends_on_misbehaviour :
+    (asic_111_general false false false = false) ∧
+      asic_111_general true false false = true := by constructor <;> rfl
+theorem asic_111_general_depends_on_incapacity :
+    (asic_111_general false false false = false) ∧
+      asic_111_general false true false = true := by constructor <;> rfl
+theorem asic_111_general_depends_on_insolvency :
+    (asic_111_general false false false = false) ∧
+      asic_111_general false false true = true := by constructor <;> rfl
+theorem asic_111_general_rejecting_assignment :
+    asic_111_general false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Unauthorised outside paid employment is a ground for a full-time member.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382. -/
+def asic_111_employment (fullTime outsidePaidEmployment noConsent : Bool) : Bool :=
+  (fullTime && outsidePaidEmployment && noConsent)
+theorem asic_111_employment_satisfying_assignment :
+    asic_111_employment true true true = true := rfl
+theorem asic_111_employment_depends_on_fullTime :
+    (asic_111_employment false true true = false) ∧
+      asic_111_employment true true true = true := by constructor <;> rfl
+theorem asic_111_employment_depends_on_outsidePaidEmployment :
+    (asic_111_employment true false true = false) ∧
+      asic_111_employment true true true = true := by constructor <;> rfl
+theorem asic_111_employment_depends_on_noConsent :
+    (asic_111_employment true true false = false) ∧
+      asic_111_employment true true true = true := by constructor <;> rfl
+theorem asic_111_employment_rejecting_assignment :
+    asic_111_employment false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Full-time absence without leave for 14 consecutive days or 28 days in 12 months is a ground.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382. -/
+def asic_111_full_absence (fullTime notOnLeave consecutiveThreshold aggregateThreshold : Bool) : Bool :=
+  (fullTime && notOnLeave && (consecutiveThreshold || aggregateThreshold))
+theorem asic_111_full_absence_satisfying_assignment :
+    asic_111_full_absence true true false true = true := rfl
+theorem asic_111_full_absence_depends_on_fullTime :
+    (asic_111_full_absence false true false true = false) ∧
+      asic_111_full_absence true true false true = true := by constructor <;> rfl
+theorem asic_111_full_absence_depends_on_notOnLeave :
+    (asic_111_full_absence true false false true = false) ∧
+      asic_111_full_absence true true false true = true := by constructor <;> rfl
+theorem asic_111_full_absence_depends_on_consecutiveThreshold :
+    (asic_111_full_absence true true false false = false) ∧
+      asic_111_full_absence true true true false = true := by constructor <;> rfl
+theorem asic_111_full_absence_depends_on_aggregateThreshold :
+    (asic_111_full_absence true true false false = false) ∧
+      asic_111_full_absence true true false true = true := by constructor <;> rfl
+theorem asic_111_full_absence_rejecting_assignment :
+    asic_111_full_absence false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Three consecutive meetings missed by a part-time member without subsection 113(2) leave is a ground.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382. -/
+def asic_111_part_absence (partTime noValidLeave threeMeetings : Bool) : Bool :=
+  (partTime && noValidLeave && threeMeetings)
+theorem asic_111_part_absence_satisfying_assignment :
+    asic_111_part_absence true true true = true := rfl
+theorem asic_111_part_absence_depends_on_partTime :
+    (asic_111_part_absence false true true = false) ∧
+      asic_111_part_absence true true true = true := by constructor <;> rfl
+theorem asic_111_part_absence_depends_on_noValidLeave :
+    (asic_111_part_absence true false true = false) ∧
+      asic_111_part_absence true true true = true := by constructor <;> rfl
+theorem asic_111_part_absence_depends_on_threeMeetings :
+    (asic_111_part_absence true true false = false) ∧
+      asic_111_part_absence true true true = true := by constructor <;> rfl
+theorem asic_111_part_absence_rejecting_assignment :
+    asic_111_part_absence false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Contravention of the listed provisions or rules without reasonable excuse is a ground.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382. -/
+def asic_111_contravention (withoutExcuse relevantContravention : Bool) : Bool :=
+  (withoutExcuse && relevantContravention)
+theorem asic_111_contravention_satisfying_assignment :
+    asic_111_contravention true true = true := rfl
+theorem asic_111_contravention_depends_on_withoutExcuse :
+    (asic_111_contravention false true = false) ∧
+      asic_111_contravention true true = true := by constructor <;> rfl
+theorem asic_111_contravention_depends_on_relevantContravention :
+    (asic_111_contravention true false = false) ∧
+      asic_111_contravention true true = true := by constructor <;> rfl
+theorem asic_111_contravention_rejecting_assignment :
+    asic_111_contravention false false = false := rfl
+
+/- Reviewed on 2026-12-18. With consent, a qualifying full-time member may be retired on incapacity grounds, subject to the following limits.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382. -/
+def asic_111_retire (fullTime consent eligibleEmployee scheme1990 pssap incapacity : Bool) : Bool :=
+  (fullTime && consent && incapacity && (eligibleEmployee || scheme1990 || pssap))
+theorem asic_111_retire_satisfying_assignment :
+    asic_111_retire true true false false true true = true := rfl
+theorem asic_111_retire_depends_on_fullTime :
+    (asic_111_retire false true false false true true = false) ∧
+      asic_111_retire true true false false true true = true := by constructor <;> rfl
+theorem asic_111_retire_depends_on_consent :
+    (asic_111_retire true false false false true true = false) ∧
+      asic_111_retire true true false false true true = true := by constructor <;> rfl
+theorem asic_111_retire_depends_on_eligibleEmployee :
+    (asic_111_retire true true false false false true = false) ∧
+      asic_111_retire true true true false false true = true := by constructor <;> rfl
+theorem asic_111_retire_depends_on_scheme1990 :
+    (asic_111_retire true true false false false true = false) ∧
+      asic_111_retire true true false true false true = true := by constructor <;> rfl
+theorem asic_111_retire_depends_on_pssap :
+    (asic_111_retire true true false false false true = false) ∧
+      asic_111_retire true true false false true true = true := by constructor <;> rfl
+theorem asic_111_retire_depends_on_incapacity :
+    (asic_111_retire true true false false true false = false) ∧
+      asic_111_retire true true false false true true = true := by constructor <;> rfl
+theorem asic_111_retire_rejecting_assignment :
+    asic_111_retire false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Invalidity retirement of an eligible employee below maximum retiring age requires a section 54C certificate.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382. -/
+def asic_111_certificate1976 (eligibleEmployee belowMaximumAge certificate54C : Bool) : Bool :=
+  ((!(eligibleEmployee && belowMaximumAge)) || certificate54C)
+theorem asic_111_certificate1976_satisfying_assignment :
+    asic_111_certificate1976 false false false = true := rfl
+theorem asic_111_certificate1976_depends_on_eligibleEmployee :
+    (asic_111_certificate1976 false true false = true) ∧
+      asic_111_certificate1976 true true false = false := by constructor <;> rfl
+theorem asic_111_certificate1976_depends_on_belowMaximumAge :
+    (asic_111_certificate1976 true false false = true) ∧
+      asic_111_certificate1976 true true false = false := by constructor <;> rfl
+theorem asic_111_certificate1976_depends_on_certificate54C :
+    (asic_111_certificate1976 true true false = false) ∧
+      asic_111_certificate1976 true true true = true := by constructor <;> rfl
+theorem asic_111_certificate1976_rejecting_assignment :
+    asic_111_certificate1976 true true false = false := rfl
+
+/- Reviewed on 2026-12-18. Invalidity retirement of a scheme member under 60 requires a section 13 certificate.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382. -/
+def asic_111_certificate1990 (scheme1990 under60 certificate13 : Bool) : Bool :=
+  ((!(scheme1990 && under60)) || certificate13)
+theorem asic_111_certificate1990_satisfying_assignment :
+    asic_111_certificate1990 false false false = true := rfl
+theorem asic_111_certificate1990_depends_on_scheme1990 :
+    (asic_111_certificate1990 false true false = true) ∧
+      asic_111_certificate1990 true true false = false := by constructor <;> rfl
+theorem asic_111_certificate1990_depends_on_under60 :
+    (asic_111_certificate1990 true false false = true) ∧
+      asic_111_certificate1990 true true false = false := by constructor <;> rfl
+theorem asic_111_certificate1990_depends_on_certificate13 :
+    (asic_111_certificate1990 true true false = false) ∧
+      asic_111_certificate1990 true true true = true := by constructor <;> rfl
+theorem asic_111_certificate1990_rejecting_assignment :
+    asic_111_certificate1990 true true false = false := rfl
+
+/- Reviewed on 2026-12-18. Invalidity retirement of a PSSAP member under 60 requires section 43 approval and certificate.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382. -/
+def asic_111_certificate2005 (pssap under60 approval43 certificate43 : Bool) : Bool :=
+  ((!(pssap && under60)) || (approval43 && certificate43))
+theorem asic_111_certificate2005_satisfying_assignment :
+    asic_111_certificate2005 false false false false = true := rfl
+theorem asic_111_certificate2005_depends_on_pssap :
+    (asic_111_certificate2005 false true false false = true) ∧
+      asic_111_certificate2005 true true false false = false := by constructor <;> rfl
+theorem asic_111_certificate2005_depends_on_under60 :
+    (asic_111_certificate2005 true false false false = true) ∧
+      asic_111_certificate2005 true true false false = false := by constructor <;> rfl
+theorem asic_111_certificate2005_depends_on_approval43 :
+    (asic_111_certificate2005 true true false true = false) ∧
+      asic_111_certificate2005 true true true true = true := by constructor <;> rfl
+theorem asic_111_certificate2005_depends_on_certificate43 :
+    (asic_111_certificate2005 true true true false = false) ∧
+      asic_111_certificate2005 true true true true = true := by constructor <;> rfl
+theorem asic_111_certificate2005_rejecting_assignment :
+    asic_111_certificate2005 true true false false = false := rfl
+
+/- Reviewed on 2026-12-18. The full-time consecutive absence threshold is 14 days.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382. -/
+/-- The source amount is expressed in days. -/
+def asic_111_full_consecutive : Nat := 14
+theorem asic_111_full_consecutive_equals_14 : asic_111_full_consecutive = 14 := rfl
+
+/- Reviewed on 2026-12-18. The full-time aggregate absence threshold is 28 days.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382. -/
+/-- The source amount is expressed in days. -/
+def asic_111_full_aggregate : Nat := 28
+theorem asic_111_full_aggregate_equals_28 : asic_111_full_aggregate = 28 := rfl
+
+/- Reviewed on 2026-12-18. The aggregate period is any 12 months.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382. -/
+/-- The source amount is expressed in months. -/
+def asic_111_period : Nat := 12
+theorem asic_111_period_equals_12 : asic_111_period = 12 := rfl
+
+/- Reviewed on 2026-12-18. The part-time absence threshold is 3 consecutive meetings.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382. -/
+/-- The source amount is expressed in meetings. -/
+def asic_111_part_meetings : Nat := 3
+theorem asic_111_part_meetings_equals_3 : asic_111_part_meetings = 3 := rfl
+
+/- Reviewed on 2026-12-18. The specified scheme member protection applies under age 60.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 111 Termination of appointment / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382. -/
+/-- The source amount is expressed in years. -/
+def asic_111_age : Nat := 60
+theorem asic_111_age_equals_60 : asic_111_age = 60 := rfl
+
+/- Reviewed on 2026-12-18. The Tribunal determination applies if in operation, otherwise the Minister determines remuneration in writing.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 112 Remuneration and allowances etc. / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: aaf23b9f5e50a11355ddbc3902ef8d03b8a8dd4ecbea3cc1cfb1a921dc3b2af5. -/
+def asic_112_remuneration (tribunalInOperation ministerWritten : Bool) : Bool :=
+  (tribunalInOperation || ministerWritten)
+theorem asic_112_remuneration_satisfying_assignment :
+    asic_112_remuneration false true = true := rfl
+theorem asic_112_remuneration_depends_on_tribunalInOperation :
+    (asic_112_remuneration false false = false) ∧
+      asic_112_remuneration true false = true := by constructor <;> rfl
+theorem asic_112_remuneration_depends_on_ministerWritten :
+    (asic_112_remuneration false false = false) ∧
+      asic_112_remuneration false true = true := by constructor <;> rfl
+theorem asic_112_remuneration_rejecting_assignment :
+    asic_112_remuneration false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Minister determines allowances in writing.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 112 Remuneration and allowances etc. / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: aaf23b9f5e50a11355ddbc3902ef8d03b8a8dd4ecbea3cc1cfb1a921dc3b2af5. -/
+def asic_112_allowance (ministerWritten : Bool) : Bool :=
+  ministerWritten
+theorem asic_112_allowance_satisfying_assignment :
+    asic_112_allowance true = true := rfl
+theorem asic_112_allowance_depends_on_ministerWritten :
+    (asic_112_allowance false = false) ∧
+      asic_112_allowance true = true := by constructor <;> rfl
+theorem asic_112_allowance_rejecting_assignment :
+    asic_112_allowance false = false := rfl
+
+/- Reviewed on 2026-12-18. Other benefits require the Minister’s opinion that they are necessary or desirable to assist or facilitate functions.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 112 Remuneration and allowances etc. / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: aaf23b9f5e50a11355ddbc3902ef8d03b8a8dd4ecbea3cc1cfb1a921dc3b2af5. -/
+def asic_112_benefit (ministerWritten ministerConsidersHelpful : Bool) : Bool :=
+  (ministerWritten && ministerConsidersHelpful)
+theorem asic_112_benefit_satisfying_assignment :
+    asic_112_benefit true true = true := rfl
+theorem asic_112_benefit_depends_on_ministerWritten :
+    (asic_112_benefit false true = false) ∧
+      asic_112_benefit true true = true := by constructor <;> rfl
+theorem asic_112_benefit_depends_on_ministerConsidersHelpful :
+    (asic_112_benefit true false = false) ∧
+      asic_112_benefit true true = true := by constructor <;> rfl
+theorem asic_112_benefit_rejecting_assignment :
+    asic_112_benefit false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may reimburse loss or expenditure incurred because of or in the course of functions.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 112 Remuneration and allowances etc. / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: aaf23b9f5e50a11355ddbc3902ef8d03b8a8dd4ecbea3cc1cfb1a921dc3b2af5. -/
+def asic_112_reimburse (member incurredInFunction : Bool) : Bool :=
+  (member && incurredInFunction)
+theorem asic_112_reimburse_satisfying_assignment :
+    asic_112_reimburse true true = true := rfl
+theorem asic_112_reimburse_depends_on_member :
+    (asic_112_reimburse false true = false) ∧
+      asic_112_reimburse true true = true := by constructor <;> rfl
+theorem asic_112_reimburse_depends_on_incurredInFunction :
+    (asic_112_reimburse true false = false) ∧
+      asic_112_reimburse true true = true := by constructor <;> rfl
+theorem asic_112_reimburse_rejecting_assignment :
+    asic_112_reimburse false false = false := rfl
+
+/- Reviewed on 2026-12-18. Full-time members have recreation leave entitlements determined by the Tribunal.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 113 Leave of absence / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e9951281f8a98885af3be30225af8bfef0b80086112d28a7fb849eaae92885f1. -/
+def asic_113_recreation (fullTime tribunalDetermination : Bool) : Bool :=
+  (fullTime && tribunalDetermination)
+theorem asic_113_recreation_satisfying_assignment :
+    asic_113_recreation true true = true := rfl
+theorem asic_113_recreation_depends_on_fullTime :
+    (asic_113_recreation false true = false) ∧
+      asic_113_recreation true true = true := by constructor <;> rfl
+theorem asic_113_recreation_depends_on_tribunalDetermination :
+    (asic_113_recreation true false = false) ∧
+      asic_113_recreation true true = true := by constructor <;> rfl
+theorem asic_113_recreation_rejecting_assignment :
+    asic_113_recreation false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Minister may grant full-time leave other than recreation leave on determined terms.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 113 Leave of absence / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e9951281f8a98885af3be30225af8bfef0b80086112d28a7fb849eaae92885f1. -/
+def asic_113_full (fullTime otherLeave : Bool) : Bool :=
+  (fullTime && otherLeave)
+theorem asic_113_full_satisfying_assignment :
+    asic_113_full true true = true := rfl
+theorem asic_113_full_depends_on_fullTime :
+    (asic_113_full false true = false) ∧
+      asic_113_full true true = true := by constructor <;> rfl
+theorem asic_113_full_depends_on_otherLeave :
+    (asic_113_full true false = false) ∧
+      asic_113_full true true = true := by constructor <;> rfl
+theorem asic_113_full_rejecting_assignment :
+    asic_113_full false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Minister may grant part-time leave from an ASIC meeting.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 113 Leave of absence / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: e9951281f8a98885af3be30225af8bfef0b80086112d28a7fb849eaae92885f1. -/
+def asic_113_part (partTime meetingLeave : Bool) : Bool :=
+  (partTime && meetingLeave)
+theorem asic_113_part_satisfying_assignment :
+    asic_113_part true true = true := rfl
+theorem asic_113_part_depends_on_partTime :
+    (asic_113_part false true = false) ∧
+      asic_113_part true true = true := by constructor <;> rfl
+theorem asic_113_part_depends_on_meetingLeave :
+    (asic_113_part true false = false) ∧
+      asic_113_part true true = true := by constructor <;> rfl
+theorem asic_113_part_rejecting_assignment :
+    asic_113_part false false = false := rfl
+
+/- Reviewed on 2026-12-18. A written determination may cover a specified full-time member who at the time is neither an eligible employee nor a 1990 scheme member.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 114 Superannuation arrangements / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ca18272535d7dc0df516e9d4da273041899a4c73b79efc0a3c703631b6f63972. -/
+def asic_114_determine (written specified fullTime eligibleEmployee scheme1990 : Bool) : Bool :=
+  (written && specified && fullTime && (!(eligibleEmployee || scheme1990)))
+theorem asic_114_determine_satisfying_assignment :
+    asic_114_determine true true true false false = true := rfl
+theorem asic_114_determine_depends_on_written :
+    (asic_114_determine false true true false false = false) ∧
+      asic_114_determine true true true false false = true := by constructor <;> rfl
+theorem asic_114_determine_depends_on_specified :
+    (asic_114_determine true false true false false = false) ∧
+      asic_114_determine true true true false false = true := by constructor <;> rfl
+theorem asic_114_determine_depends_on_fullTime :
+    (asic_114_determine true true false false false = false) ∧
+      asic_114_determine true true true false false = true := by constructor <;> rfl
+theorem asic_114_determine_depends_on_eligibleEmployee :
+    (asic_114_determine true true true false false = true) ∧
+      asic_114_determine true true true true false = false := by constructor <;> rfl
+theorem asic_114_determine_depends_on_scheme1990 :
+    (asic_114_determine true true true false false = true) ∧
+      asic_114_determine true true true false true = false := by constructor <;> rfl
+theorem asic_114_determine_rejecting_assignment :
+    asic_114_determine false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Minister may vary or revoke the determination in writing, including after earlier variations.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 114 Superannuation arrangements / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ca18272535d7dc0df516e9d4da273041899a4c73b79efc0a3c703631b6f63972. -/
+def asic_114_vary (written existingDetermination : Bool) : Bool :=
+  (written && existingDetermination)
+theorem asic_114_vary_satisfying_assignment :
+    asic_114_vary true true = true := rfl
+theorem asic_114_vary_depends_on_written :
+    (asic_114_vary false true = false) ∧
+      asic_114_vary true true = true := by constructor <;> rfl
+theorem asic_114_vary_depends_on_existingDetermination :
+    (asic_114_vary true false = false) ∧
+      asic_114_vary true true = true := by constructor <;> rfl
+theorem asic_114_vary_rejecting_assignment :
+    asic_114_vary false false = false := rfl
+
+/- Reviewed on 2026-12-18. Benefits may be provided in accordance with the determination in force when provided.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 114 Superannuation arrangements / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: ca18272535d7dc0df516e9d4da273041899a4c73b79efc0a3c703631b6f63972. -/
+def asic_114_benefits (inForceWhenProvided inAccordance : Bool) : Bool :=
+  (inForceWhenProvided && inAccordance)
+theorem asic_114_benefits_satisfying_assignment :
+    asic_114_benefits true true = true := rfl
+theorem asic_114_benefits_depends_on_inForceWhenProvided :
+    (asic_114_benefits false true = false) ∧
+      asic_114_benefits true true = true := by constructor <;> rfl
+theorem asic_114_benefits_depends_on_inAccordance :
+    (asic_114_benefits true false = false) ∧
+      asic_114_benefits true true = true := by constructor <;> rfl
+theorem asic_114_benefits_rejecting_assignment :
+    asic_114_benefits false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Minister may determine in writing terms for matters not provided for by the Act.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 5 — ASIC’s members / Division 1 — Terms and conditions / section 115 Other terms and conditions.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2d14cd3e3afe5bc6710a8d533a5db79c45bd75d57baf305192b42e29b4254149. -/
+def asic_115_terms (notProvidedByAct ministerWritten : Bool) : Bool :=
+  (notProvidedByAct && ministerWritten)
+theorem asic_115_terms_satisfying_assignment :
+    asic_115_terms true true = true := rfl
+theorem asic_115_terms_depends_on_notProvidedByAct :
+    (asic_115_terms false true = false) ∧
+      asic_115_terms true true = true := by constructor <;> rfl
+theorem asic_115_terms_depends_on_ministerWritten :
+    (asic_115_terms true false = false) ∧
+      asic_115_terms true true = true := by constructor <;> rfl
+theorem asic_115_terms_rejecting_assignment :
+    asic_115_terms false false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -23046,5 +23496,245 @@ theorem asic_110_resign_input_assignments_are_distinct : (booleanAssignments 3).
 theorem asic_110_resign_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem asic_110_resign_truth_table_true_count : booleanTrueCount asic_110_resign_truth_table = 1 := by decide
 theorem asic_110_resign_truth_table_false_count : booleanFalseCount asic_110_resign_truth_table = 7 := by decide
+
+def asic_111_general_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [misbehaviour, incapacity, insolvency] =>
+        asic_111_general misbehaviour incapacity insolvency
+    | _ => false)
+theorem asic_111_general_truth_table_row_count : asic_111_general_truth_table.length = 8 := by simp [asic_111_general_truth_table, booleanAssignments_length]
+theorem asic_111_general_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_111_general_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_111_general_truth_table_true_count : booleanTrueCount asic_111_general_truth_table = 7 := by decide
+theorem asic_111_general_truth_table_false_count : booleanFalseCount asic_111_general_truth_table = 1 := by decide
+
+def asic_111_employment_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [fullTime, outsidePaidEmployment, noConsent] =>
+        asic_111_employment fullTime outsidePaidEmployment noConsent
+    | _ => false)
+theorem asic_111_employment_truth_table_row_count : asic_111_employment_truth_table.length = 8 := by simp [asic_111_employment_truth_table, booleanAssignments_length]
+theorem asic_111_employment_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_111_employment_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_111_employment_truth_table_true_count : booleanTrueCount asic_111_employment_truth_table = 1 := by decide
+theorem asic_111_employment_truth_table_false_count : booleanFalseCount asic_111_employment_truth_table = 7 := by decide
+
+def asic_111_full_absence_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [fullTime, notOnLeave, consecutiveThreshold, aggregateThreshold] =>
+        asic_111_full_absence fullTime notOnLeave consecutiveThreshold aggregateThreshold
+    | _ => false)
+theorem asic_111_full_absence_truth_table_row_count : asic_111_full_absence_truth_table.length = 16 := by simp [asic_111_full_absence_truth_table, booleanAssignments_length]
+theorem asic_111_full_absence_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_111_full_absence_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_111_full_absence_truth_table_true_count : booleanTrueCount asic_111_full_absence_truth_table = 3 := by decide
+theorem asic_111_full_absence_truth_table_false_count : booleanFalseCount asic_111_full_absence_truth_table = 13 := by decide
+
+def asic_111_part_absence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [partTime, noValidLeave, threeMeetings] =>
+        asic_111_part_absence partTime noValidLeave threeMeetings
+    | _ => false)
+theorem asic_111_part_absence_truth_table_row_count : asic_111_part_absence_truth_table.length = 8 := by simp [asic_111_part_absence_truth_table, booleanAssignments_length]
+theorem asic_111_part_absence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_111_part_absence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_111_part_absence_truth_table_true_count : booleanTrueCount asic_111_part_absence_truth_table = 1 := by decide
+theorem asic_111_part_absence_truth_table_false_count : booleanFalseCount asic_111_part_absence_truth_table = 7 := by decide
+
+def asic_111_contravention_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [withoutExcuse, relevantContravention] =>
+        asic_111_contravention withoutExcuse relevantContravention
+    | _ => false)
+theorem asic_111_contravention_truth_table_row_count : asic_111_contravention_truth_table.length = 4 := by simp [asic_111_contravention_truth_table, booleanAssignments_length]
+theorem asic_111_contravention_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_111_contravention_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_111_contravention_truth_table_true_count : booleanTrueCount asic_111_contravention_truth_table = 1 := by decide
+theorem asic_111_contravention_truth_table_false_count : booleanFalseCount asic_111_contravention_truth_table = 3 := by decide
+
+def asic_111_retire_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [fullTime, consent, eligibleEmployee, scheme1990, pssap, incapacity] =>
+        asic_111_retire fullTime consent eligibleEmployee scheme1990 pssap incapacity
+    | _ => false)
+theorem asic_111_retire_truth_table_row_count : asic_111_retire_truth_table.length = 64 := by simp [asic_111_retire_truth_table, booleanAssignments_length]
+theorem asic_111_retire_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem asic_111_retire_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem asic_111_retire_truth_table_true_count : booleanTrueCount asic_111_retire_truth_table = 7 := by decide
+theorem asic_111_retire_truth_table_false_count : booleanFalseCount asic_111_retire_truth_table = 57 := by decide
+
+def asic_111_certificate1976_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [eligibleEmployee, belowMaximumAge, certificate54C] =>
+        asic_111_certificate1976 eligibleEmployee belowMaximumAge certificate54C
+    | _ => false)
+theorem asic_111_certificate1976_truth_table_row_count : asic_111_certificate1976_truth_table.length = 8 := by simp [asic_111_certificate1976_truth_table, booleanAssignments_length]
+theorem asic_111_certificate1976_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_111_certificate1976_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_111_certificate1976_truth_table_true_count : booleanTrueCount asic_111_certificate1976_truth_table = 7 := by decide
+theorem asic_111_certificate1976_truth_table_false_count : booleanFalseCount asic_111_certificate1976_truth_table = 1 := by decide
+
+def asic_111_certificate1990_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [scheme1990, under60, certificate13] =>
+        asic_111_certificate1990 scheme1990 under60 certificate13
+    | _ => false)
+theorem asic_111_certificate1990_truth_table_row_count : asic_111_certificate1990_truth_table.length = 8 := by simp [asic_111_certificate1990_truth_table, booleanAssignments_length]
+theorem asic_111_certificate1990_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_111_certificate1990_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_111_certificate1990_truth_table_true_count : booleanTrueCount asic_111_certificate1990_truth_table = 7 := by decide
+theorem asic_111_certificate1990_truth_table_false_count : booleanFalseCount asic_111_certificate1990_truth_table = 1 := by decide
+
+def asic_111_certificate2005_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [pssap, under60, approval43, certificate43] =>
+        asic_111_certificate2005 pssap under60 approval43 certificate43
+    | _ => false)
+theorem asic_111_certificate2005_truth_table_row_count : asic_111_certificate2005_truth_table.length = 16 := by simp [asic_111_certificate2005_truth_table, booleanAssignments_length]
+theorem asic_111_certificate2005_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_111_certificate2005_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_111_certificate2005_truth_table_true_count : booleanTrueCount asic_111_certificate2005_truth_table = 13 := by decide
+theorem asic_111_certificate2005_truth_table_false_count : booleanFalseCount asic_111_certificate2005_truth_table = 3 := by decide
+
+def asic_112_remuneration_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [tribunalInOperation, ministerWritten] =>
+        asic_112_remuneration tribunalInOperation ministerWritten
+    | _ => false)
+theorem asic_112_remuneration_truth_table_row_count : asic_112_remuneration_truth_table.length = 4 := by simp [asic_112_remuneration_truth_table, booleanAssignments_length]
+theorem asic_112_remuneration_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_112_remuneration_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_112_remuneration_truth_table_true_count : booleanTrueCount asic_112_remuneration_truth_table = 3 := by decide
+theorem asic_112_remuneration_truth_table_false_count : booleanFalseCount asic_112_remuneration_truth_table = 1 := by decide
+
+def asic_112_allowance_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [ministerWritten] =>
+        asic_112_allowance ministerWritten
+    | _ => false)
+theorem asic_112_allowance_truth_table_row_count : asic_112_allowance_truth_table.length = 2 := by simp [asic_112_allowance_truth_table, booleanAssignments_length]
+theorem asic_112_allowance_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_112_allowance_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_112_allowance_truth_table_true_count : booleanTrueCount asic_112_allowance_truth_table = 1 := by decide
+theorem asic_112_allowance_truth_table_false_count : booleanFalseCount asic_112_allowance_truth_table = 1 := by decide
+
+def asic_112_benefit_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ministerWritten, ministerConsidersHelpful] =>
+        asic_112_benefit ministerWritten ministerConsidersHelpful
+    | _ => false)
+theorem asic_112_benefit_truth_table_row_count : asic_112_benefit_truth_table.length = 4 := by simp [asic_112_benefit_truth_table, booleanAssignments_length]
+theorem asic_112_benefit_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_112_benefit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_112_benefit_truth_table_true_count : booleanTrueCount asic_112_benefit_truth_table = 1 := by decide
+theorem asic_112_benefit_truth_table_false_count : booleanFalseCount asic_112_benefit_truth_table = 3 := by decide
+
+def asic_112_reimburse_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [member, incurredInFunction] =>
+        asic_112_reimburse member incurredInFunction
+    | _ => false)
+theorem asic_112_reimburse_truth_table_row_count : asic_112_reimburse_truth_table.length = 4 := by simp [asic_112_reimburse_truth_table, booleanAssignments_length]
+theorem asic_112_reimburse_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_112_reimburse_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_112_reimburse_truth_table_true_count : booleanTrueCount asic_112_reimburse_truth_table = 1 := by decide
+theorem asic_112_reimburse_truth_table_false_count : booleanFalseCount asic_112_reimburse_truth_table = 3 := by decide
+
+def asic_113_recreation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [fullTime, tribunalDetermination] =>
+        asic_113_recreation fullTime tribunalDetermination
+    | _ => false)
+theorem asic_113_recreation_truth_table_row_count : asic_113_recreation_truth_table.length = 4 := by simp [asic_113_recreation_truth_table, booleanAssignments_length]
+theorem asic_113_recreation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_113_recreation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_113_recreation_truth_table_true_count : booleanTrueCount asic_113_recreation_truth_table = 1 := by decide
+theorem asic_113_recreation_truth_table_false_count : booleanFalseCount asic_113_recreation_truth_table = 3 := by decide
+
+def asic_113_full_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [fullTime, otherLeave] =>
+        asic_113_full fullTime otherLeave
+    | _ => false)
+theorem asic_113_full_truth_table_row_count : asic_113_full_truth_table.length = 4 := by simp [asic_113_full_truth_table, booleanAssignments_length]
+theorem asic_113_full_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_113_full_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_113_full_truth_table_true_count : booleanTrueCount asic_113_full_truth_table = 1 := by decide
+theorem asic_113_full_truth_table_false_count : booleanFalseCount asic_113_full_truth_table = 3 := by decide
+
+def asic_113_part_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [partTime, meetingLeave] =>
+        asic_113_part partTime meetingLeave
+    | _ => false)
+theorem asic_113_part_truth_table_row_count : asic_113_part_truth_table.length = 4 := by simp [asic_113_part_truth_table, booleanAssignments_length]
+theorem asic_113_part_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_113_part_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_113_part_truth_table_true_count : booleanTrueCount asic_113_part_truth_table = 1 := by decide
+theorem asic_113_part_truth_table_false_count : booleanFalseCount asic_113_part_truth_table = 3 := by decide
+
+def asic_114_determine_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [written, specified, fullTime, eligibleEmployee, scheme1990] =>
+        asic_114_determine written specified fullTime eligibleEmployee scheme1990
+    | _ => false)
+theorem asic_114_determine_truth_table_row_count : asic_114_determine_truth_table.length = 32 := by simp [asic_114_determine_truth_table, booleanAssignments_length]
+theorem asic_114_determine_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_114_determine_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_114_determine_truth_table_true_count : booleanTrueCount asic_114_determine_truth_table = 1 := by decide
+theorem asic_114_determine_truth_table_false_count : booleanFalseCount asic_114_determine_truth_table = 31 := by decide
+
+def asic_114_vary_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [written, existingDetermination] =>
+        asic_114_vary written existingDetermination
+    | _ => false)
+theorem asic_114_vary_truth_table_row_count : asic_114_vary_truth_table.length = 4 := by simp [asic_114_vary_truth_table, booleanAssignments_length]
+theorem asic_114_vary_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_114_vary_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_114_vary_truth_table_true_count : booleanTrueCount asic_114_vary_truth_table = 1 := by decide
+theorem asic_114_vary_truth_table_false_count : booleanFalseCount asic_114_vary_truth_table = 3 := by decide
+
+def asic_114_benefits_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [inForceWhenProvided, inAccordance] =>
+        asic_114_benefits inForceWhenProvided inAccordance
+    | _ => false)
+theorem asic_114_benefits_truth_table_row_count : asic_114_benefits_truth_table.length = 4 := by simp [asic_114_benefits_truth_table, booleanAssignments_length]
+theorem asic_114_benefits_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_114_benefits_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_114_benefits_truth_table_true_count : booleanTrueCount asic_114_benefits_truth_table = 1 := by decide
+theorem asic_114_benefits_truth_table_false_count : booleanFalseCount asic_114_benefits_truth_table = 3 := by decide
+
+def asic_115_terms_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [notProvidedByAct, ministerWritten] =>
+        asic_115_terms notProvidedByAct ministerWritten
+    | _ => false)
+theorem asic_115_terms_truth_table_row_count : asic_115_terms_truth_table.length = 4 := by simp [asic_115_terms_truth_table, booleanAssignments_length]
+theorem asic_115_terms_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_115_terms_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_115_terms_truth_table_true_count : booleanTrueCount asic_115_terms_truth_table = 1 := by decide
+theorem asic_115_terms_truth_table_false_count : booleanFalseCount asic_115_terms_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

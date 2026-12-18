@@ -43216,6 +43216,136 @@
               "sha256": "ce6d1baa8be3a636e46c74e37212fe440667d55f4d84bba869519e9d1c5f6074"
             }
           }
+        },
+        "111": {
+          "provision_key": "v3:c46a39020c1375cea39b203215d8c7275a3b38fb7559d78e84a74e43fb2c1f9b",
+          "text_sha256": "afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382",
+          "passages": {
+            "111": {
+              "start": 0,
+              "end": 2636,
+              "sha256": "afd8fb387000f8e45b88f940945f77b60287c66534924cdbc7ccc86cb2c8e382"
+            },
+            "111(1)": {
+              "start": 31,
+              "end": 1108,
+              "sha256": "c14312e19721212171cbd8e1bf325a54a8a0f77dfb35fa2755c28858f0a2e320"
+            },
+            "111(2)": {
+              "start": 1109,
+              "end": 1484,
+              "sha256": "b6b0f9fa0a0becfe7baa704f230d763b6fc863d6f1325a696e1bff0e8a085ba0"
+            },
+            "111(3)": {
+              "start": 1485,
+              "end": 1872,
+              "sha256": "ada5ca92d1bad7d0b904622adf3a6639d832f1fc87fe77a5b4a6623b49ff6ae0"
+            },
+            "111(4)": {
+              "start": 1873,
+              "end": 2243,
+              "sha256": "c85d3bd6abce8f1080ad7ef9ce57b89bcf5f77158a3ca29fc3fe7606290d167c"
+            },
+            "111(5)": {
+              "start": 2244,
+              "end": 2636,
+              "sha256": "0e06f94f15704c3d4bf6b153d9fe92a28575643fb42b5e142ab605271bfd8793"
+            }
+          }
+        },
+        "112": {
+          "provision_key": "v3:d9b6e68b854375a200f139f8598df9e900c4b7b01c772edbe3bde96fbf189027",
+          "text_sha256": "aaf23b9f5e50a11355ddbc3902ef8d03b8a8dd4ecbea3cc1cfb1a921dc3b2af5",
+          "passages": {
+            "112": {
+              "start": 0,
+              "end": 1106,
+              "sha256": "aaf23b9f5e50a11355ddbc3902ef8d03b8a8dd4ecbea3cc1cfb1a921dc3b2af5"
+            },
+            "112(1)": {
+              "start": 37,
+              "end": 284,
+              "sha256": "2023074f41d2a14adab1eb83ec180cf7520d3457078ae7103ffc5ad82e49d5d6"
+            },
+            "112(2)": {
+              "start": 285,
+              "end": 433,
+              "sha256": "fca6441ec45942131d63f7209144f0ceb9be2c219ad2323ff45c8b8a871ffb81"
+            },
+            "112(3)": {
+              "start": 434,
+              "end": 873,
+              "sha256": "b0ad3786f412b1a22bd55e8b18a247f8fe6b648b86529922579b6c2c2a33a7b6"
+            },
+            "112(4)": {
+              "start": 874,
+              "end": 1030,
+              "sha256": "3efee8dac9e367b463ade8e2227bc6506f32ccfc954bae8847c9c6d9a07dd936"
+            },
+            "112(5)": {
+              "start": 1031,
+              "end": 1106,
+              "sha256": "792b7fa401f6073f11df01cbf8a2bca181c820cc525127f1fe2740c0cf6bd7cc"
+            }
+          }
+        },
+        "113": {
+          "provision_key": "v3:6d84b199bf81d756b6b815b69ef2f7eb1902204954931834b7783dc6932dbc06",
+          "text_sha256": "e9951281f8a98885af3be30225af8bfef0b80086112d28a7fb849eaae92885f1",
+          "passages": {
+            "113": {
+              "start": 0,
+              "end": 397,
+              "sha256": "e9951281f8a98885af3be30225af8bfef0b80086112d28a7fb849eaae92885f1"
+            },
+            "113(1)": {
+              "start": 21,
+              "end": 132,
+              "sha256": "ab54eae6259b4c5ec5b00423723c7683c848cc9d53882a15db6542e093176712"
+            },
+            "113(2)": {
+              "start": 133,
+              "end": 397,
+              "sha256": "6b51a311319c834999000d5e00f3201e600fa9001d8bd143a0df516275a25215"
+            }
+          }
+        },
+        "114": {
+          "provision_key": "v3:0e2730bf3b2cd1d31fceebe4bef81902750efa7d0b0e0e6c2bbf1c7ff417d7ca",
+          "text_sha256": "ca18272535d7dc0df516e9d4da273041899a4c73b79efc0a3c703631b6f63972",
+          "passages": {
+            "114": {
+              "start": 0,
+              "end": 650,
+              "sha256": "ca18272535d7dc0df516e9d4da273041899a4c73b79efc0a3c703631b6f63972"
+            },
+            "114(1)": {
+              "start": 32,
+              "end": 343,
+              "sha256": "6ab2db10e89e19d8fd43a0f8f81274a9e542fdbb54997cbf24f7a4a216c7640c"
+            },
+            "114(2)": {
+              "start": 344,
+              "end": 484,
+              "sha256": "1e9ab5c6dffa4dd376d7d5bb4823e3983c35316973aa4a607b52540494a72701"
+            },
+            "114(4)": {
+              "start": 485,
+              "end": 650,
+              "sha256": "3ccb52a910390b27f84f884dcc510ffba47bfc87802601c884ce63efdfa9332f"
+            }
+          }
+        },
+        "115": {
+          "provision_key": "v3:48dae6dbd60dd57e412f895e6d07d1c6516386fb84f5b3d473c199d8d97f0632",
+          "text_sha256": "2d14cd3e3afe5bc6710a8d533a5db79c45bd75d57baf305192b42e29b4254149",
+          "passages": {
+            "115": {
+              "start": 0,
+              "end": 180,
+              "sha256": "2d14cd3e3afe5bc6710a8d533a5db79c45bd75d57baf305192b42e29b4254149"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -45488,6 +45618,81 @@
         ],
         "asic_110_resign": [
           "110"
+        ],
+        "asic_111_general": [
+          "111(1)"
+        ],
+        "asic_111_employment": [
+          "111(1)"
+        ],
+        "asic_111_full_absence": [
+          "111(1)"
+        ],
+        "asic_111_part_absence": [
+          "111(1)"
+        ],
+        "asic_111_contravention": [
+          "111(1)"
+        ],
+        "asic_111_retire": [
+          "111(2)"
+        ],
+        "asic_111_certificate1976": [
+          "111(3)"
+        ],
+        "asic_111_certificate1990": [
+          "111(4)"
+        ],
+        "asic_111_certificate2005": [
+          "111(5)"
+        ],
+        "asic_111_full_consecutive": [
+          "111(1)"
+        ],
+        "asic_111_full_aggregate": [
+          "111(1)"
+        ],
+        "asic_111_period": [
+          "111(1)"
+        ],
+        "asic_111_part_meetings": [
+          "111(1)"
+        ],
+        "asic_111_age": [
+          "111(4)"
+        ],
+        "asic_112_remuneration": [
+          "112(1)"
+        ],
+        "asic_112_allowance": [
+          "112(2)"
+        ],
+        "asic_112_benefit": [
+          "112(3)"
+        ],
+        "asic_112_reimburse": [
+          "112(4)"
+        ],
+        "asic_113_recreation": [
+          "113(1)"
+        ],
+        "asic_113_full": [
+          "113(2)"
+        ],
+        "asic_113_part": [
+          "113(2)"
+        ],
+        "asic_114_determine": [
+          "114(1)"
+        ],
+        "asic_114_vary": [
+          "114(2)"
+        ],
+        "asic_114_benefits": [
+          "114(4)"
+        ],
+        "asic_115_terms": [
+          "115"
         ]
       }
     }

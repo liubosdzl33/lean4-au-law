@@ -10,6 +10,10 @@ under a GitHub Pages project path without server-side rewrites.
 | `#/laws/<key>:<version>` | Source record and available model links, with the identifier URL-encoded |
 | `#/learn` | Guided Evidence Act example |
 | `#/docs` | Diátaxis documentation index |
+| `#/guide/tutorials` | Guided learning path |
+| `#/guide/how-to` | Practical development and contribution guides |
+| `#/guide/reference` | Lookup resources, including the law index |
+| `#/guide/explanation` | Background on evidence and model assumptions |
 | `#/docs/<id>` | Individual indexed Markdown document |
 | `#/benchmarks` | Recorded local and Luna benchmark evidence |
 | `#/coverage` | Pinned-source heading coverage |

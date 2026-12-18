@@ -58,7 +58,7 @@ function Header({ path, onSearch, theme, onTheme }: { path: string; onSearch: ()
       <nav id="nav" aria-label="Main navigation" className={menu ? 'main-nav nav-holder open' : 'main-nav nav-holder'}>
         {nav.map(([label, href]) => {
           const target = href.slice(1);
-          const active = target === '/' ? path === '/' : path.startsWith(target) || (target === '/docs' && path === '/learn');
+          const active = target === '/' ? path === '/' : path.startsWith(target) || (target === '/docs' && (path === '/learn' || path.startsWith('/guide/')));
           return <a key={label} href={href} className={active ? 'active' : ''} aria-current={active ? 'page' : undefined}>{label}</a>;
         })}
       </nav>
@@ -197,10 +197,10 @@ function Home() {
       </div>
       <p className="reader-intro">The guide follows Diátaxis. Choose the kind of help you need to explore the project.</p>
       <div className="reader-grid">{[
-        ['Tutorials', 'Learn by following a source-to-Lean example.', '#/learn'],
-        ['How-to guides', 'Build the project or contribute a reviewed rule.', docHref('reproduce')],
-        ['Reference', 'Look up official sources and indexed models.', '#/laws'],
-        ['Explanation', 'Understand coverage, assumptions and conflict checks.', docHref('conflict_checks')],
+        ['Tutorials', 'Learn by following a source-to-Lean example.', '#/guide/tutorials'],
+        ['How-to guides', 'Build the project or contribute a reviewed rule.', '#/guide/how-to'],
+        ['Reference', 'Look up official sources and indexed models.', '#/guide/reference'],
+        ['Explanation', 'Understand coverage, assumptions and conflict checks.', '#/guide/explanation'],
       ].map(([label, description, href], i) => <a className="reader-card" href={href} key={label}>
         <span className="card-index">0{i + 1} / READER GUIDE</span><h3>{label}</h3><p>{description}</p><Icon name="arrow" size={18}/>
       </a>)}</div>
@@ -273,17 +273,26 @@ function SearchDialog({ open, close }: { open: boolean; close: () => void }) {
     <div className="dialog-foot"><kbd>ESC</kbd> to close</div>
   </dialog>;
 }
-function DocsIntro() {
-  const paths: { title: string; description: string; icon: IconName; links: [string, string][] }[] = [
+type GuidePath = {
+  title: string; description: string; icon: IconName; links: [string, string][];
+  slug: string; outcome: string; audience: string;
+};
+const guidePaths: GuidePath[] = [
     { title: 'Tutorials', description: 'Learn by following a worked example.', icon: 'book',
+      slug: 'tutorials', audience: 'New readers', outcome: 'Trace a provision from its official text to a selected Lean definition and experiment with hypothetical findings.',
       links: [['Try the guided Lean example', 'walkthrough'], ['Read the portal tutorial', 'portal_tutorial'], ['Read a civil hearsay model', 'civil_hearsay'], ['Explore the visual guides', 'posters-readme']] },
     { title: 'How-to guides', description: 'Complete a practical task in the repository.', icon: 'terminal',
+      slug: 'how-to', audience: 'Developers and contributors', outcome: 'Build the portal, reproduce the checks and prepare a source-linked contribution.',
       links: [['Build and publish the portal', 'portal_how_to'], ['Reproduce the checks', 'reproduce'], ['Contribute a rule', 'contributing']] },
     { title: 'Reference', description: 'Look up sources, reports and project details.', icon: 'layers',
-      links: [['Portal routes and data', 'portal_reference'], ['Sources and attribution', 'sources'], ['Coverage methodology', 'formalization_gap']] },
+      slug: 'reference', audience: 'Readers looking up evidence', outcome: 'Find recorded law versions, source attribution and the definitions used in coverage reports.',
+      links: [['Browse the law index', 'law-index'], ['Portal routes and data', 'portal_reference'], ['Sources and attribution', 'sources'], ['Coverage methodology', 'formalization_gap']] },
     { title: 'Explanation', description: 'Understand the choices behind the project.', icon: 'chart',
+      slug: 'explanation', audience: 'Researchers and reviewers', outcome: 'Understand how source versions, interpretations, proofs and conflict checks fit together.',
       links: [['How the portal represents law', 'portal_explanation'], ['Conflict checks', 'conflict_checks'], ['Related projects', 'related_work']] },
-  ];
+];
+function guideLink(id: string) { return id === 'walkthrough' ? '#/learn' : id === 'law-index' ? '#/laws' : docHref(id); }
+function DocsIntro() {
   return <>
     <div className="breadcrumbs"><a href="#/">Portal</a><span>/</span> Documentation</div>
     <div className="eyebrow"><span className="pixel-dot"/> READER GUIDE</div>
@@ -296,14 +305,39 @@ function DocsIntro() {
       </div>
       <a className="button primary" href="#/learn">Start the tutorial <Icon name="arrow" size={18}/></a>
     </div>
-    <div className="docs-path-heading"><h2>Choose a guide</h2><p>Each path serves a different reading need.</p></div>
-    <div className="docs-intro-grid">{paths.map(path => <section className="docs-intro-card" key={path.title}>
+    <div className="docs-path-heading"><h2>Choose a guide</h2><p>Diátaxis organises the material by what you want to do.</p></div>
+    <div className="docs-intro-grid">{guidePaths.map(path => <section className="docs-intro-card" key={path.title}>
       <span className="card-icon"><Icon name={path.icon}/></span>
       <h2>{path.title}</h2><p>{path.description}</p>
-      <ul>{path.links.map(([label, id]) => <li key={id}><a href={id === 'walkthrough' ? '#/learn' : docHref(id)}>{label} <Icon name="arrow" size={15}/></a></li>)}</ul>
+      <ul>{path.links.map(([label, id]) => <li key={id}><a href={guideLink(id)}>{label} <Icon name="arrow" size={15}/></a></li>)}</ul>
+      <a className="guide-path-link" href={'#/guide/' + path.slug}>Explore this path <Icon name="arrow" size={15}/><span className="sr-only"> for {path.title}</span></a>
     </section>)}</div>
     <p className="docs-intro-note">Use the documentation index to browse all project guides and reports.</p>
   </>;
+}
+function GuidePage({ slug }: { slug: string }) {
+  const path = guidePaths.find(item => item.slug === slug);
+  if (!path) return <div className="page-width feature-page"><h1>Guide path not found</h1><a className="text-link" href="#/docs">Return to documentation</a></div>;
+  return <div className="page-width feature-page guide-page">
+    <div className="breadcrumbs"><a href="#/">Portal</a><span>/</span><a href="#/docs">Documentation</a><span>/</span>{path.title}</div>
+    <div className="eyebrow"><span className="pixel-dot"/> DIÁTAXIS GUIDE</div>
+    <h1>{path.title}</h1><p className="page-lead">{path.outcome}</p>
+    <div className="guide-layout">
+      <section className="guide-steps" aria-label={path.title + ' reading path'}>
+        <div className="overline">{path.audience}</div>
+        <h2>Suggested reading</h2>
+        <ol>{path.links.map(([label, id], index) => <li key={id}>
+          <span className="trail-number">{String(index + 1).padStart(2, '0')}</span>
+          <div><a className="text-link" href={guideLink(id)}>{label} <Icon name="arrow" size={17}/></a>
+            <p>{id === 'walkthrough' ? 'Try the browser-local example and inspect the source trail.' : id === 'law-index' ? 'Search recorded versions and open their official and Lean source links.' : docById.get(id)?.summary || 'Open the repository guide for details.'}</p></div>
+        </li>)}</ol>
+      </section>
+      <nav className="guide-switcher" aria-label="Documentation paths"><div className="overline">OTHER READING PATHS</div>
+        {guidePaths.map(item => <a key={item.slug} href={'#/guide/' + item.slug} aria-current={item.slug === slug ? 'page' : undefined}>{item.title}</a>)}
+        <a href="#/docs">All documentation</a>
+      </nav>
+    </div>
+  </div>;
 }
 const groupNames = ['Start here', 'Methods & evidence', 'Legal models', 'Project operations', 'Archive'];
 function DocsPage({ id, section }: { id?: string; section: string | null }) {
@@ -420,7 +454,7 @@ function App() {
     try { localStorage.setItem('au-law-theme', theme); } catch { /* storage may be unavailable */ }
   }, [theme]);
   useEffect(() => {
-    const label = route.path === '/learn' ? 'Guided example' : route.path.startsWith('/docs') ? 'Documentation' : route.path === '/laws' ? 'Law index' : route.path === '/benchmarks' ? 'Benchmarks' : route.path === '/coverage' ? 'Coverage' : 'Research portal';
+    const label = route.path === '/learn' ? 'Guided example' : route.path.startsWith('/guide/') ? (guidePaths.find(p => p.slug === route.path.slice(7))?.title || 'Guide') : route.path.startsWith('/docs') ? 'Documentation' : route.path === '/laws' ? 'Law index' : route.path === '/benchmarks' ? 'Benchmarks' : route.path === '/coverage' ? 'Coverage' : 'Research portal';
     document.title = label + ' · Lean4 AU Law';
   }, [route.path]);
   let page: ReactNode;
@@ -434,6 +468,7 @@ function App() {
   else if (route.path === '/benchmarks') page = <Benchmarks/>;
   else if (route.path === '/coverage') page = <Coverage/>;
   else if (route.path === '/learn') page = <Suspense fallback={<div className="page-width feature-page">Loading example…</div>}><Walkthrough section={route.section}/></Suspense>;
+  else if (route.path.startsWith('/guide/')) page = <GuidePage slug={route.path.slice(7)}/>;
   else if (route.path === '/docs' || route.path.startsWith('/docs/')) page = <DocsPage id={route.path.split('/')[2] ? decodeURIComponent(route.path.split('/')[2]) : undefined} section={route.section}/>;
   else page = <div className="page-width feature-page"><h1>Page not found</h1><a href="#/">Return to overview</a></div>;
   return <><a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>Skip to content</a>

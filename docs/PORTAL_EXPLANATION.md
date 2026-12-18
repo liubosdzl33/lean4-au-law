@@ -33,3 +33,16 @@ The guided example uses a generated truth table for a selected rule. It runs
 locally in the browser and illustrates how the supplied findings affect that
 rule. It does not determine legal outcomes. Consult the official legislation and
 qualified advice for legal decisions.
+
+## Documentation and template design
+
+The documentation hub follows [Diátaxis](https://diataxis.fr/). Tutorials guide
+learning, how-to guides support tasks, reference helps with lookup, and
+explanation supplies context. Each path links to the repository material it
+uses. The documentation index and search also expose the wider collection.
+
+The supplied Law Firm template by htmlbeans informed the portal's header,
+navigation, content blocks and section index. The site retains adapted layout
+rules and the supplied Bootstrap stylesheet. The legacy scripts and external
+font services are not loaded. See the [site README](../site/README.md) for
+asset provenance and build instructions.

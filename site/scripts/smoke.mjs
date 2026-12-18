@@ -103,6 +103,20 @@ try {
   for (const name of ['Tutorials', 'How-to guides', 'Reference', 'Explanation']) {
     await page.getByRole('heading', { name, exact: true }).waitFor();
   }
+  for (const [slug, title] of [['tutorials', 'Tutorials'], ['how-to', 'How-to guides'],
+    ['reference', 'Reference'], ['explanation', 'Explanation']]) {
+    await page.locator('.docs-intro-card').filter({ has: page.getByRole('heading', { name: title, exact: true }) })
+      .getByRole('link', { name: 'Explore this path for ' + title }).click();
+    assert.match(page.url(), new RegExp('#/guide/' + slug + '$'));
+    await page.getByRole('heading', { name: title, exact: true }).waitFor();
+    await page.getByRole('heading', { name: 'Suggested reading' }).waitFor();
+    assert.equal(await page.getByRole('navigation', { name: 'Documentation paths' }).getByRole('link').count(), 5);
+    await page.getByRole('link', { name: 'All documentation' }).click();
+  }
+  await page.goto(base + '#/guide/reference');
+  await page.getByRole('link', { name: 'Browse the law index' }).click();
+  await page.getByRole('heading', { name: 'Law index', exact: true }).waitFor();
+  await page.goto(base + '#/docs');
   await page.getByRole('link', { name: 'Start the tutorial' }).waitFor();
   await page.locator('.doc-article').getByRole('link', { name: 'Build and publish the portal' }).click();
   await page.getByRole('heading', { name: 'Build and publish the portal' }).waitFor();

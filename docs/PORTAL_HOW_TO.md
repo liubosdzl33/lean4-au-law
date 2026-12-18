@@ -39,3 +39,8 @@ To change documentation, edit the Markdown under `docs/` or `reports/`. Add a
 curated description in `site/scripts/build-index.mjs` when a guide should appear
 in the reader paths. For law records, follow the [index instructions](../site/README.md)
 and check the generated index before committing.
+
+The four Diátaxis reading paths are defined in `site/src/main.tsx` in
+`guidePaths`. Add an indexed document ID to the relevant path and check the
+link in the production preview. The guided example and law index use the
+special IDs `walkthrough` and `law-index`.

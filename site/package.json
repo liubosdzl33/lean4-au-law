@@ -9,7 +9,8 @@
     "prebuild": "node scripts/build-index.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test:portal": "node scripts/smoke.mjs"
+    "test:portal": "node scripts/smoke.mjs",
+    "test:lean-example": "node scripts/check-walkthrough-lean.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

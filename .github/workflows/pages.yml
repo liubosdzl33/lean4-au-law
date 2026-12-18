@@ -16,6 +16,7 @@ on:
       - 'data/nsw_interpretation_source.json'
       - 'data/reviewed_rules.json'
       - 'data/reviewed_passages.json'
+      - 'data/review_specs/evidence_64.json'
       - 'tools/build_law_index.py'
       - 'LeanAuLaw/**'
       - 'README.md'

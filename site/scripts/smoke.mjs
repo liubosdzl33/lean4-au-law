@@ -34,6 +34,21 @@ try {
   await page.getByRole('heading', { name: 'Why formalise legislation?' }).waitFor();
   await page.getByRole('link', { name: 'Reproduce the checks' }).waitFor();
   await page.locator('.art-frame img').evaluate(img => img.decode());
+  await page.getByRole('link', { name: 'Start the guided tutorial' }).click();
+  await page.getByRole('heading', { name: 'From source to a Lean rule' }).waitFor();
+  await page.getByRole('link', { name: /Official compilation/ }).waitFor();
+  await page.getByRole('checkbox', { name: /Civil proceeding/ }).uncheck();
+  await page.getByText('Selected gate does not pass').waitFor();
+  await page.getByRole('button', { name: 'Reset findings' }).click();
+  await page.getByText('Selected gate passes').waitFor();
+  await page.getByRole('checkbox', { name: /Percipient witness/ }).uncheck();
+  await page.getByText('Selected gate does not pass').waitFor();
+  await page.getByRole('checkbox', { name: /Qualifying document/ }).check();
+  await page.getByText('Selected gate passes').waitFor();
+  await page.getByRole('link', { name: /03 Inspect Lean/ }).click();
+  assert.match(page.url(), /#\/learn\?section=definition/);
+  await page.getByRole('heading', { name: 'Inspect the definition' }).waitFor();
+  await page.goto(base);
   if (process.env.PORTAL_SCREENSHOT) {
     mkdirSync(process.env.PORTAL_SCREENSHOT, { recursive: true });
     await page.screenshot({ path: process.env.PORTAL_SCREENSHOT + '/home.png', fullPage: true });
@@ -75,6 +90,11 @@ try {
   assert.ok(gap.sources.length > 0, 'coverage report has no sources');
   assert.equal(await page.locator('.source-row').count(), gap.sources.length);
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(base + '#/learn?section=experiment');
+  await page.getByRole('heading', { name: 'Test the conditions' }).waitFor();
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+    'mobile tutorial should not overflow horizontally');
+  await page.goto(base + '#/coverage');
   await page.getByRole('button', { name: 'Toggle navigation' }).click();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Documentation' }).click();
   await page.getByRole('button', { name: 'Documentation index' }).click();

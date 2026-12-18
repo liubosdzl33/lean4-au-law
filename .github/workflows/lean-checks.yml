@@ -23,6 +23,12 @@ jobs:
           use-mathlib-cache: false
       - name: Run README example
         run: lake env lean examples/ReadCivilHearsay.lean
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check portal walkthrough against Lean
+        working-directory: site
+        run: npm run test:lean-example
       - name: Check ten-source Luna comparison
         run: python3 tools/summarize_luna_benchmark.py --check
       - name: Audit Lean axioms

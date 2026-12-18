@@ -2,5 +2,6 @@ node_modules/
 dist/
 public/content/
 src/generated-docs.json
+src/generated-walkthrough.json
 *.tsbuildinfo
 .qa/

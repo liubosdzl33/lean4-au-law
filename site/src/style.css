@@ -330,6 +330,7 @@ button, input, select { font-family: var(--sans); }
 .atlas-copy h1 span { color: var(--accent); font-style: italic; }
 .hero-description { max-width: 540px; font-size: clamp(1.08rem, 1.55vw, 1.3rem); color: var(--muted); line-height: 1.55; }
 .hero-actions { margin-top: 29px; gap: 12px; }
+.hero-tutorial-link { margin-top: 15px; font-size: .95rem; }
 .button { clip-path: none; border-radius: 4px; border: 1px solid var(--line); padding: 12px 17px; line-height: 1.4; }
 .button.primary { background: #173443; border-color: #173443; color: #fffdf7; }
 .button.primary:hover { background: #285063; color: #fffdf7; }
@@ -418,3 +419,48 @@ button, input, select { font-family: var(--sans); }
 .docs-intro-card a { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; color: var(--accent); font-weight: 650; }
 .docs-intro-card a:hover { text-decoration: underline; }
 @media (max-width: 720px) { .docs-intro-grid { grid-template-columns: 1fr; } }
+
+.walkthrough .page-lead { max-width: 760px; }
+.walk-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 34px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+}
+.walk-steps li + li { border-left: 1px solid var(--line); }
+.walk-steps a { display: flex; align-items: center; gap: 12px; padding: 15px 18px; font-weight: 650; }
+.walk-steps span, .walk-field small, .walk-result li span { font-family: var(--mono); }
+.walk-steps span { color: var(--accent); font-size: .85rem; }
+.walk-section {
+  display: grid;
+  grid-template-columns: minmax(190px, .7fr) minmax(0, 1.3fr);
+  gap: clamp(22px, 5vw, 76px);
+  padding: 27px 0 35px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 92px;
+}
+.walk-section h2 { margin: 8px 0 10px; font-weight: 400; }
+.walk-section p { color: var(--muted); }
+.walk-links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 13px; }
+.walk-lab { padding: 19px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
+.walk-lab fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.walk-lab legend { display: block; width: 100%; padding: 0 0 9px; margin: 0; border: 0; color: var(--ink); font: 500 1.35rem var(--serif); }
+.walk-field { display: flex; align-items: start; gap: 12px; padding: 10px 0; margin: 0; border-top: 1px solid var(--line); cursor: pointer; }
+.walk-field input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--green); flex-shrink: 0; }
+.walk-field strong, .walk-field small { display: block; }
+.walk-field small { color: var(--muted); font: .86rem var(--sans); margin-top: 2px; }
+.walk-result { margin: 14px 0; padding: 15px; border-left: 3px solid var(--accent-bright); background: var(--surface-2); }
+.walk-result > strong { display: block; font: 500 1.4rem var(--serif); margin: 4px 0 9px; }
+.walk-result ul { list-style: none; padding: 0; margin: 0; }
+.walk-result li { color: var(--muted); font-size: .9rem; margin-top: 4px; }
+.walk-result li span { color: var(--green); font-size: .75rem; font-weight: 700; }
+.walk-code { overflow: auto; padding: 16px; margin: 15px 0; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); font-size: .86rem; line-height: 1.55; }
+@media (max-width: 720px) {
+  .walk-steps, .walk-section { grid-template-columns: 1fr; }
+  .walk-steps li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .walk-section { gap: 10px; scroll-margin-top: 75px; }
+}

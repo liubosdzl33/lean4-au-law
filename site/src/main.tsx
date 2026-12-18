@@ -5,6 +5,7 @@ import './vendor/law-firm-bootstrap.css';
 import './style.css';
 const LawsPage = lazy(() => import('./LawsPage'));
 const MarkdownDoc = lazy(() => import('./MarkdownDoc'));
+const Walkthrough = lazy(() => import('./Walkthrough'));
 
 type IconName = 'search' | 'sun' | 'moon' | 'menu' | 'close' | 'book' | 'code' | 'chart' | 'layers' | 'external' | 'arrow' | 'branch' | 'check' | 'terminal';
 const icons: Record<IconName, ReactNode> = {
@@ -51,7 +52,7 @@ function Header({ path, onSearch, theme, onTheme }: { path: string; onSearch: ()
       <nav id="nav" aria-label="Main navigation" className={menu ? 'main-nav nav-holder open' : 'main-nav nav-holder'}>
         {nav.map(([label, href]) => {
           const target = href.slice(1);
-          const active = target === '/' ? path === '/' : path.startsWith(target);
+          const active = target === '/' ? path === '/' : path.startsWith(target) || (target === '/docs' && path === '/learn');
           return <a key={label} href={href} className={active ? 'active' : ''} aria-current={active ? 'page' : undefined}>{label}</a>;
         })}
       </nav>
@@ -90,6 +91,7 @@ function Home() {
               <a className="button primary" href="#/laws">Explore the law index <Icon name="arrow" size={19}/></a>
               <a className="button secondary" href="#/docs"><Icon name="book" size={18}/> Read the guide</a>
             </div>
+            <a className="text-link hero-tutorial-link" href="#/learn">Start the guided tutorial <Icon name="arrow" size={17}/></a>
           </div>
           <div className="col-sm-6 atlas-figure-wrap">
             <figure className="art-frame">
@@ -129,7 +131,10 @@ function Home() {
       <div className="page-width method">
         <div><div className="eyebrow"><span className="pixel-dot"/> THE METHOD</div><h2>From legislation<br/>to a checked model</h2>
           <p>Lean checks claims about an encoded model. Reviewing the official text, its context and the model’s assumptions remains essential.</p>
-          <a className="text-link" href={docHref('conflict_checks')}>Read about conflict checks <Icon name="arrow" size={17}/></a>
+          <div className="walk-links">
+            <a className="text-link" href="#/learn">Try the guided example <Icon name="arrow" size={17}/></a>
+            <a className="text-link" href={docHref('conflict_checks')}>Read about conflict checks <Icon name="arrow" size={17}/></a>
+          </div>
         </div>
         <ol className="steps">{[['Pin the source','Record the official compilation and its hash.'],['Review the conditions','Inspect provisions, exceptions and assumptions.'],['Check in Lean','Build definitions, proofs and interaction checks.']].map(([title, text], i) =>
           <li key={title}><span>0{i + 1}</span><div><strong>{title}</strong><p>{text}</p></div></li>)}</ol>
@@ -192,7 +197,7 @@ function SearchDialog({ open, close }: { open: boolean; close: () => void }) {
 function DocsIntro() {
   const paths: { title: string; description: string; icon: IconName; links: [string, string][] }[] = [
     { title: 'Tutorials', description: 'Learn by following a worked example.', icon: 'book',
-      links: [['Read a civil hearsay model', 'civil_hearsay'], ['Explore the visual guides', 'posters-readme']] },
+      links: [['Try the guided Lean example', 'walkthrough'], ['Read a civil hearsay model', 'civil_hearsay'], ['Explore the visual guides', 'posters-readme']] },
     { title: 'How-to guides', description: 'Complete a practical task in the repository.', icon: 'terminal',
       links: [['Reproduce the checks', 'reproduce'], ['Contribute a rule', 'contributing']] },
     { title: 'Reference', description: 'Look up sources, reports and project details.', icon: 'layers',
@@ -208,7 +213,7 @@ function DocsIntro() {
     <div className="docs-intro-grid">{paths.map(path => <section className="docs-intro-card" key={path.title}>
       <span className="card-icon"><Icon name={path.icon}/></span>
       <h2>{path.title}</h2><p>{path.description}</p>
-      <ul>{path.links.map(([label, id]) => <li key={id}><a href={docHref(id)}>{label} <Icon name="arrow" size={15}/></a></li>)}</ul>
+      <ul>{path.links.map(([label, id]) => <li key={id}><a href={id === 'walkthrough' ? '#/learn' : docHref(id)}>{label} <Icon name="arrow" size={15}/></a></li>)}</ul>
     </section>)}</div>
     <p className="docs-intro-note">Use the documentation index to browse all project guides and reports.</p>
   </>;
@@ -328,7 +333,7 @@ function App() {
     try { localStorage.setItem('au-law-theme', theme); } catch { /* storage may be unavailable */ }
   }, [theme]);
   useEffect(() => {
-    const label = route.path.startsWith('/docs') ? 'Documentation' : route.path === '/laws' ? 'Law index' : route.path === '/benchmarks' ? 'Benchmarks' : route.path === '/coverage' ? 'Coverage' : 'Research portal';
+    const label = route.path === '/learn' ? 'Guided example' : route.path.startsWith('/docs') ? 'Documentation' : route.path === '/laws' ? 'Law index' : route.path === '/benchmarks' ? 'Benchmarks' : route.path === '/coverage' ? 'Coverage' : 'Research portal';
     document.title = label + ' · Lean4 AU Law';
   }, [route.path]);
   let page: ReactNode;
@@ -336,6 +341,7 @@ function App() {
   else if (route.path === '/laws') page = <Suspense fallback={<div className="page-width feature-page">Loading law index…</div>}><LawsPage/></Suspense>;
   else if (route.path === '/benchmarks') page = <Benchmarks/>;
   else if (route.path === '/coverage') page = <Coverage/>;
+  else if (route.path === '/learn') page = <Suspense fallback={<div className="page-width feature-page">Loading example…</div>}><Walkthrough section={route.section}/></Suspense>;
   else if (route.path === '/docs' || route.path.startsWith('/docs/')) page = <DocsPage id={route.path.split('/')[2] ? decodeURIComponent(route.path.split('/')[2]) : undefined} section={route.section}/>;
   else page = <div className="page-width feature-page"><h1>Page not found</h1><a href="#/">Return to overview</a></div>;
   return <><a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); document.getElementById('main-content')?.focus(); }}>Skip to content</a>

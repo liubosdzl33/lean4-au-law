@@ -72,3 +72,4 @@ for (const file of await readdir(join(root, 'docs/posters'))) {
 await writeFile(join(content, 'search-index.json'), JSON.stringify(searchIndex));
 await writeFile(join(site, 'src/generated-docs.json'), JSON.stringify(docs));
 console.log('Indexed ' + docs.length + ' project documents');
+await import('./build-walkthrough.mjs');

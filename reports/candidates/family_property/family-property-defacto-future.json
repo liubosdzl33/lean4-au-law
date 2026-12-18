@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:28:19.623507+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90SM",
+  "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SM Alteration of property interests",
+  "extractor_version": 5,
+  "provision_sha256": "c7e6de2465e42c52f8dbd8dd8f247ae5aafad9f42bfce3cea81791cdc6f32fa6",
+  "focus": "5",
+  "focus_span": {
+    "start": 4705,
+    "end": 9691,
+    "sha256": "981ace310b9267c425a71a3e6f702e5c5504646464cb18dfa8f20503da8823a2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What current and future circumstances apply under subsection 90SM(5)?",
+  "usage": {
+    "elapsed_ms": 2200.29,
+    "prompt_sha256": "e95395d05e0c472b557e00fa5a04a66fd0083d7e138306b3114bd314ae363056",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 1491,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 170,
+    "load_duration_ns": 136017960
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2200.29,
+        "prompt_sha256": "e95395d05e0c472b557e00fa5a04a66fd0083d7e138306b3114bd314ae363056",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1491,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 170,
+        "load_duration_ns": 136017960
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "current_future_circumstances",
+    "meaning": "the current and future circumstances of the other party are affected by family violence",
+    "inputs": [
+      "family_violence_subject",
+      "current_future_circumstances_affected"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "family_violence_subject",
+          "value": true
+        },
+        {
+          "input": "current_future_circumstances_affected",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "other_factors_not_modelled",
+      "subject_de_facto_relationship_not_modelled",
+      "matters_mentioned_elsewhere_not_modelled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "family_violence_subject"
+      },
+      {
+        "var": "current_future_circumstances_affected"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 4705,
+    "end": 5144,
+    "sha256": "7e84c43766825e9f16ea5284214539726f7330b1e1b0c339ca0cc3ce1d008033"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

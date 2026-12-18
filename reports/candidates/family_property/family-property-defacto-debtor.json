@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:29:19.470449+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90SS",
+  "provision_key": "v3:3f1a356073b03a661ceef5a7362581c381269565e40f74a76c92c9b088e4713e",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision E — Court powers / section 90SS General powers of court",
+  "extractor_version": 5,
+  "provision_sha256": "709a4e10ac19efd99cace3d83757a2c0efc9999123d0a773b1db126391740053",
+  "focus": "7",
+  "focus_span": {
+    "start": 3344,
+    "end": 3543,
+    "sha256": "257ae1c72bbba3bbbdad69b8ee8e2c6c0386e0959781485232a9c214c9cc5298"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may an order be directed to a debtor under subsection 90SS(7)?",
+  "usage": {
+    "elapsed_ms": 1265.83,
+    "prompt_sha256": "78bb258bb2f2ebf04e90140afa1c74c893fd634ccc8a72c0c054813d03edcd2b",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 354,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 112,
+    "load_duration_ns": 136445457
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1265.83,
+        "prompt_sha256": "78bb258bb2f2ebf04e90140afa1c74c893fd634ccc8a72c0c054813d03edcd2b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 354,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 112,
+        "load_duration_ns": 136445457
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "order_directed_to_debtor",
+    "meaning": "true means the court may make an order under paragraph (1)(e) directed to the debtor subject to the agreement",
+    "inputs": [
+      "trustee_party_to_proceeding"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "trustee_party_to_proceeding",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the court's discretion is not modeled",
+      "the conditions of paragraph (1)(e) are not modeled"
+    ]
+  },
+  "formula": {
+    "var": "trustee_party_to_proceeding"
+  },
+  "evidence_span": {
+    "start": 3344,
+    "end": 3542,
+    "sha256": "e6cd0bf0c50ed6fdf4d19eec63ccabba2d600b78d1d0146a68858946328897ed"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

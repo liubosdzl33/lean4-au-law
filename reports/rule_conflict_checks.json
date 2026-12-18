@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "ec527e0443b68163bb39d9c3cb3513ba3058ac845f2762bb1848a37bcc8b4c91",
+  "scenarios_sha256": "b8c2888862fbc3bf59be7348ecd57c80baf70d3e303a8b64601906af9f332fd1",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -27527,6 +27527,524 @@
           "source_key": "family-law-act-1975",
           "provision": "90SK",
           "sha256": "2ca1109b3af1d55031e8aad130cce494d98519000f92953b2030ddf427c0eee8"
+        }
+      ]
+    },
+    {
+      "id": "family-property-spousal-just",
+      "interpretation": "The court cannot make an alteration order without being satisfied it is just and equitable.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 9,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_property_spousal_just_equitable",
+          "source_key": "family-law-act-1975",
+          "provision": "79",
+          "sha256": "a03525e09428522dff3932541e3563cf0ef7ee0157827c36ae59752f965d5585"
+        },
+        {
+          "id": "family_property_spousal_scope",
+          "source_key": "family-law-act-1975",
+          "provision": "79",
+          "sha256": "97cd9d0a305d8d1cc8c1212e96dd394db2e75515b9bcd8015d56db41f304fa14"
+        }
+      ]
+    },
+    {
+      "id": "family-property-spousal-animal-kind",
+      "interpretation": "Companion-animal ownership orders are limited to the permitted kinds.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 9,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_property_spousal_just_equitable",
+          "source_key": "family-law-act-1975",
+          "provision": "79",
+          "sha256": "a03525e09428522dff3932541e3563cf0ef7ee0157827c36ae59752f965d5585"
+        },
+        {
+          "id": "family_property_spousal_scope",
+          "source_key": "family-law-act-1975",
+          "provision": "79",
+          "sha256": "97cd9d0a305d8d1cc8c1212e96dd394db2e75515b9bcd8015d56db41f304fa14"
+        }
+      ]
+    },
+    {
+      "id": "family-property-spousal-ordinary-animal",
+      "interpretation": "The ordinary subsection (4) and (5) factor requirement excludes the animal-ownership purpose.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_property_spousal_ordinary_factors_required",
+          "source_key": "family-law-act-1975",
+          "provision": "79",
+          "sha256": "92a0fb53894223f5b5ab08aa1428ce57f641b0f3442bd17dfea78fce424397e4"
+        }
+      ]
+    },
+    {
+      "id": "family-property-spousal-animal-routes",
+      "interpretation": "Alternative kinds of order can be available on the same facts; the court selects the order.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 6,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "owner": true,
+          "transfer": false,
+          "sale": true
+        },
+        {
+          "owner": true,
+          "transfer": true,
+          "sale": false
+        },
+        {
+          "owner": true,
+          "transfer": true,
+          "sale": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_property_spousal_animal_order",
+          "source_key": "family-law-act-1975",
+          "provision": "79",
+          "sha256": "e1e53e93ed370f683d72c9996c19d7d704e56f530a62b6439acbe50a71d5e343"
+        }
+      ]
+    },
+    {
+      "id": "family-property-spousal-affected",
+      "interpretation": "The contested variation route requires an affected applicant.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 31,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_property_spousal_discretion",
+          "source_key": "family-law-act-1975",
+          "provision": "79A",
+          "sha256": "6a71399bc5a018cd80270e480775f23958ce2c24332f6be647a2aeeb2787cd0c"
+        }
+      ]
+    },
+    {
+      "id": "family-property-spousal-multiple-grounds",
+      "interpretation": "Distinct statutory grounds may coexist and permit discretionary relief.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 24,
+      "barred": 28,
+      "overlap": 21,
+      "witnesses": [
+        {
+          "affected": true,
+          "miscarriage": false,
+          "impracticable": true,
+          "default": false,
+          "hardship": false,
+          "proceeds": true
+        },
+        {
+          "affected": true,
+          "miscarriage": false,
+          "impracticable": true,
+          "default": false,
+          "hardship": true,
+          "proceeds": false
+        },
+        {
+          "affected": true,
+          "miscarriage": false,
+          "impracticable": true,
+          "default": false,
+          "hardship": true,
+          "proceeds": true
+        },
+        {
+          "affected": true,
+          "miscarriage": false,
+          "impracticable": true,
+          "default": true,
+          "hardship": false,
+          "proceeds": false
+        },
+        {
+          "affected": true,
+          "miscarriage": false,
+          "impracticable": true,
+          "default": true,
+          "hardship": false,
+          "proceeds": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_property_spousal_discretion",
+          "source_key": "family-law-act-1975",
+          "provision": "79A",
+          "sha256": "6a71399bc5a018cd80270e480775f23958ce2c24332f6be647a2aeeb2787cd0c"
+        }
+      ]
+    },
+    {
+      "id": "family-property-spousal-care",
+      "interpretation": "Applicant hardship requires caring responsibility when child hardship is absent.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 5,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_property_spousal_hardship",
+          "source_key": "family-law-act-1975",
+          "provision": "79A",
+          "sha256": "d8b740073c87e20c5d125a334316f460360253aa8ea16fc541b4c3800bafb8a4"
+        }
+      ]
+    },
+    {
+      "id": "family-property-spousal-protection",
+      "interpretation": "A failure of the protection duty cannot coexist with both required actions being satisfied.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_property_spousal_protection",
+          "source_key": "family-law-act-1975",
+          "provision": "79A",
+          "sha256": "361089ce2ec367ad1f4e5bae0ebdf21032ed9d06d8fca30db1a5ca9c157e8f3a"
+        }
+      ]
+    },
+    {
+      "id": "family-property-spousal-prior-order",
+      "interpretation": "The prior-order rule addresses the effect of an existing maintenance order.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_property_spousal_subsequent",
+          "source_key": "family-law-act-1975",
+          "provision": "80",
+          "sha256": "41fc6badaee0b7f98ddec44b49bcf58b7f8af630f5e5a95a4f92ab4291fb29a8"
+        }
+      ]
+    },
+    {
+      "id": "family-property-defacto-just",
+      "interpretation": "The court cannot make an alteration order without being satisfied it is just and equitable.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 9,
+      "barred": 256,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_property_defacto_just_equitable",
+          "source_key": "family-law-act-1975",
+          "provision": "90SM",
+          "sha256": "4761a7c44ed214d28c79a5526601261bf36c85024d11ba42b5f588275da2b4ec"
+        },
+        {
+          "id": "family_property_defacto_scope",
+          "source_key": "family-law-act-1975",
+          "provision": "90SM",
+          "sha256": "afad91712791a0d9f8a3934a34abc58c7823b78b45ee0a11809666dd178c8726"
+        }
+      ]
+    },
+    {
+      "id": "family-property-defacto-animal-kind",
+      "interpretation": "Companion-animal ownership orders are limited to the permitted kinds.",
+      "expect": "disjoint",
+      "assignments": 512,
+      "enabled": 9,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_property_defacto_just_equitable",
+          "source_key": "family-law-act-1975",
+          "provision": "90SM",
+          "sha256": "4761a7c44ed214d28c79a5526601261bf36c85024d11ba42b5f588275da2b4ec"
+        },
+        {
+          "id": "family_property_defacto_scope",
+          "source_key": "family-law-act-1975",
+          "provision": "90SM",
+          "sha256": "afad91712791a0d9f8a3934a34abc58c7823b78b45ee0a11809666dd178c8726"
+        }
+      ]
+    },
+    {
+      "id": "family-property-defacto-ordinary-animal",
+      "interpretation": "The ordinary subsection (4) and (5) factor requirement excludes the animal-ownership purpose.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_property_defacto_ordinary_factors_required",
+          "source_key": "family-law-act-1975",
+          "provision": "90SM",
+          "sha256": "ede5781c21586d94cce233dddd43e586f9b9959cbce37a062872599a56cef6d2"
+        }
+      ]
+    },
+    {
+      "id": "family-property-defacto-animal-routes",
+      "interpretation": "Alternative kinds of order can be available on the same facts; the court selects the order.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 6,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "owner": true,
+          "transfer": false,
+          "sale": true
+        },
+        {
+          "owner": true,
+          "transfer": true,
+          "sale": false
+        },
+        {
+          "owner": true,
+          "transfer": true,
+          "sale": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_property_defacto_animal_order",
+          "source_key": "family-law-act-1975",
+          "provision": "90SM",
+          "sha256": "80a97990ab96ce54b3ae30e029c7652dbc9ca884272b27623aae8ceeeb9dabbf"
+        }
+      ]
+    },
+    {
+      "id": "family-property-defacto-affected",
+      "interpretation": "The contested variation route requires an affected applicant.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 31,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_property_defacto_discretion",
+          "source_key": "family-law-act-1975",
+          "provision": "90SN",
+          "sha256": "205013d7d1767e38fa5b11bf5189b438b549e287899a09b53c03dc138258be0c"
+        }
+      ]
+    },
+    {
+      "id": "family-property-defacto-multiple-grounds",
+      "interpretation": "Distinct statutory grounds may coexist and permit discretionary relief.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 24,
+      "barred": 28,
+      "overlap": 21,
+      "witnesses": [
+        {
+          "affected": true,
+          "miscarriage": false,
+          "impracticable": true,
+          "default": false,
+          "hardship": false,
+          "proceeds": true
+        },
+        {
+          "affected": true,
+          "miscarriage": false,
+          "impracticable": true,
+          "default": false,
+          "hardship": true,
+          "proceeds": false
+        },
+        {
+          "affected": true,
+          "miscarriage": false,
+          "impracticable": true,
+          "default": false,
+          "hardship": true,
+          "proceeds": true
+        },
+        {
+          "affected": true,
+          "miscarriage": false,
+          "impracticable": true,
+          "default": true,
+          "hardship": false,
+          "proceeds": false
+        },
+        {
+          "affected": true,
+          "miscarriage": false,
+          "impracticable": true,
+          "default": true,
+          "hardship": false,
+          "proceeds": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_property_defacto_discretion",
+          "source_key": "family-law-act-1975",
+          "provision": "90SN",
+          "sha256": "205013d7d1767e38fa5b11bf5189b438b549e287899a09b53c03dc138258be0c"
+        }
+      ]
+    },
+    {
+      "id": "family-property-defacto-care",
+      "interpretation": "Applicant hardship requires caring responsibility when child hardship is absent.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 5,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_property_defacto_hardship",
+          "source_key": "family-law-act-1975",
+          "provision": "90SN",
+          "sha256": "9a9206f5e637eb4459dc06da0627a62bb7ca1c2a60b9bcedf660b440d7f8b4b0"
+        }
+      ]
+    },
+    {
+      "id": "family-property-defacto-protection",
+      "interpretation": "A failure of the protection duty cannot coexist with both required actions being satisfied.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_property_defacto_protection",
+          "source_key": "family-law-act-1975",
+          "provision": "90SN",
+          "sha256": "99871c3c177a3e35dc42940a18c231aded46d06e2f3ae22b2586a323204d63d2"
+        }
+      ]
+    },
+    {
+      "id": "family-property-defacto-prior-order",
+      "interpretation": "The prior-order rule addresses the effect of an existing maintenance order.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_property_defacto_subsequent",
+          "source_key": "family-law-act-1975",
+          "provision": "90SS",
+          "sha256": "08caadaa91db4f35e0a18bf4e6ea1eb2faed59aae44f594778efdf3dcf4c5fa6"
+        }
+      ]
+    },
+    {
+      "id": "family-property-third-party",
+      "interpretation": "A covered order compliant with section 90AF does not fail the section 90SS(2) gate.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_property_defacto_third_party_limit",
+          "source_key": "family-law-act-1975",
+          "provision": "90SS",
+          "sha256": "9efa43e10a704670d6ad8a8ebd7b7f5bf3dc8928e7488ac2d25e2a9a994e60b6"
+        }
+      ]
+    },
+    {
+      "id": "family-property-financial-end",
+      "interpretation": "Section 81 excludes section 78 proceedings and maintenance during marriage.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 6,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_property_spousal_final_relations",
+          "source_key": "family-law-act-1975",
+          "provision": "81",
+          "sha256": "485c699fa4f242fe99126bd8168b4020474ebdf9ea86744f1f22f1553945e0ac"
         }
       ]
     }

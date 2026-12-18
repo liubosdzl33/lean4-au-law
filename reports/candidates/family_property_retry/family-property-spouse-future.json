@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:30:09.555137+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "79",
+  "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79 Alteration of property interests",
+  "extractor_version": 5,
+  "provision_sha256": "2f2f472ec837aebe11d6031b67999e9394ecd6e818e698a9a9f0f7f6bbfc3aef",
+  "focus": "5",
+  "focus_span": {
+    "start": 4073,
+    "end": 8036,
+    "sha256": "54b487e6da9b17c13b0744fcad5dbd6460117e4d63e0aaf065bb40e168b2dab5"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Are age and health relevant under paragraph 79(5)(b)?",
+  "usage": {
+    "elapsed_ms": 2023.44,
+    "prompt_sha256": "b1eadaedc7a812e59d52d7787c68642ed3e38a90ffcc1954421c7a3eeb74c8e9",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 1249,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 157,
+    "load_duration_ns": 131812293
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2023.44,
+        "prompt_sha256": "b1eadaedc7a812e59d52d7787c68642ed3e38a90ffcc1954421c7a3eeb74c8e9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1249,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 157,
+        "load_duration_ns": 131812293
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "age_and_health_relevant",
+    "meaning": "true means the court must consider age and health as relevant factors under paragraph 79(5)(b) of the Family Law Act 1975",
+    "inputs": [
+      "age_and_health_relevant"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "age_and_health_relevant",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "the court's discretion in determining relevance is not modeled",
+      "the interaction between age and health with other factors is not modeled",
+      "the effect of age and health on the outcome is not quantified"
+    ]
+  },
+  "formula": {
+    "var": "age_and_health_relevant"
+  },
+  "evidence_span": {
+    "start": 4463,
+    "end": 4534,
+    "sha256": "596bd6a5a3def7e165e328a609318ece27133580f25f809a2c9b38ed7d997562"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

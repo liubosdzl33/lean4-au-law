@@ -1,0 +1,52 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "81",
+  "provision_key": "v3:5d62b4c6dad493f6d886240c2c8d8adf700a8a7483873df29a600f7cc5fbf1d7",
+  "provision_sha256": "64681a2201241b3b22a7d05d696aee23ab1fcc65f1b9b1de6cd0662ab7a39878",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "81": {
+      "start": 0,
+      "end": 395,
+      "sha256": "64681a2201241b3b22a7d05d696aee23ab1fcc65f1b9b1de6cd0662ab7a39878"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_property_spousal_final_relations",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "partProceedings",
+        "section78",
+        "maintenanceDuringMarriage"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partProceedings"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "section78"
+                },
+                {
+                  "var": "maintenanceDuringMarriage"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Section 81 requires, as far as practicable, orders finally determining financial relations and avoiding further proceedings. Proceedings under section 78 and maintenance during marriage are excluded.",
+      "passage_ids": [
+        "81"
+      ]
+    }
+  ]
+}

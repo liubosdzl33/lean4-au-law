@@ -45529,6 +45529,865 @@
       },
       "expect": "overlap",
       "interpretation": "Sections 90SD and 90SK have parallel geographical conditions for different orders."
+    },
+    {
+      "id": "family-property-spousal-just",
+      "variables": [
+        "proceedings",
+        "parties",
+        "bank",
+        "animal",
+        "kind",
+        "just"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "family_property_spousal_scope",
+              "inputs": {
+                "propertyProceedings": {
+                  "var": "proceedings"
+                },
+                "partiesProperty": {
+                  "var": "parties"
+                },
+                "vestedBankruptcyProperty": {
+                  "var": "bank"
+                },
+                "animalLimitsMet": {
+                  "or": [
+                    {
+                      "not": {
+                        "var": "animal"
+                      }
+                    },
+                    {
+                      "var": "kind"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "family_property_spousal_just_equitable",
+              "inputs": {
+                "justAndEquitable": {
+                  "var": "just"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "not": {
+          "var": "just"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The court cannot make an alteration order without being satisfied it is just and equitable."
+    },
+    {
+      "id": "family-property-spousal-animal-kind",
+      "variables": [
+        "proceedings",
+        "parties",
+        "bank",
+        "animal",
+        "kind",
+        "just"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "family_property_spousal_scope",
+              "inputs": {
+                "propertyProceedings": {
+                  "var": "proceedings"
+                },
+                "partiesProperty": {
+                  "var": "parties"
+                },
+                "vestedBankruptcyProperty": {
+                  "var": "bank"
+                },
+                "animalLimitsMet": {
+                  "or": [
+                    {
+                      "not": {
+                        "var": "animal"
+                      }
+                    },
+                    {
+                      "var": "kind"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "family_property_spousal_just_equitable",
+              "inputs": {
+                "justAndEquitable": {
+                  "var": "just"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "animal"
+          },
+          {
+            "not": {
+              "var": "kind"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Companion-animal ownership orders are limited to the permitted kinds."
+    },
+    {
+      "id": "family-property-spousal-ordinary-animal",
+      "variables": [
+        "proceedings",
+        "animal"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_property_spousal_ordinary_factors_required",
+          "inputs": {
+            "propertyProceedings": {
+              "var": "proceedings"
+            },
+            "companionAnimalOwnership": {
+              "var": "animal"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "animal"
+      },
+      "expect": "disjoint",
+      "interpretation": "The ordinary subsection (4) and (5) factor requirement excludes the animal-ownership purpose."
+    },
+    {
+      "id": "family-property-spousal-animal-routes",
+      "variables": [
+        "owner",
+        "transfer",
+        "sale"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_property_spousal_animal_order",
+          "inputs": {
+            "singleEligibleOwner": {
+              "var": "owner"
+            },
+            "transferToConsentingPerson": false,
+            "sale": false
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "family_property_spousal_animal_order",
+          "inputs": {
+            "singleEligibleOwner": false,
+            "transferToConsentingPerson": {
+              "var": "transfer"
+            },
+            "sale": {
+              "var": "sale"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Alternative kinds of order can be available on the same facts; the court selects the order."
+    },
+    {
+      "id": "family-property-spousal-affected",
+      "variables": [
+        "affected",
+        "miscarriage",
+        "impracticable",
+        "default",
+        "hardship",
+        "proceeds"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_property_spousal_discretion",
+          "inputs": {
+            "affectedApplicant": {
+              "var": "affected"
+            },
+            "miscarriage": {
+              "var": "miscarriage"
+            },
+            "impracticable": {
+              "var": "impracticable"
+            },
+            "default": {
+              "var": "default"
+            },
+            "hardship": {
+              "var": "hardship"
+            },
+            "proceeds": {
+              "var": "proceeds"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "affected"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The contested variation route requires an affected applicant."
+    },
+    {
+      "id": "family-property-spousal-multiple-grounds",
+      "variables": [
+        "affected",
+        "miscarriage",
+        "impracticable",
+        "default",
+        "hardship",
+        "proceeds"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_property_spousal_discretion",
+          "inputs": {
+            "affectedApplicant": {
+              "var": "affected"
+            },
+            "miscarriage": {
+              "var": "miscarriage"
+            },
+            "impracticable": {
+              "var": "impracticable"
+            },
+            "default": false,
+            "hardship": false,
+            "proceeds": false
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "family_property_spousal_discretion",
+          "inputs": {
+            "affectedApplicant": {
+              "var": "affected"
+            },
+            "miscarriage": false,
+            "impracticable": false,
+            "default": {
+              "var": "default"
+            },
+            "hardship": {
+              "var": "hardship"
+            },
+            "proceeds": {
+              "var": "proceeds"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Distinct statutory grounds may coexist and permit discretionary relief."
+    },
+    {
+      "id": "family-property-spousal-care",
+      "variables": [
+        "exceptional",
+        "child",
+        "care",
+        "applicant"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_property_spousal_hardship",
+          "inputs": {
+            "exceptionalChildCircumstances": {
+              "var": "exceptional"
+            },
+            "childHardship": {
+              "var": "child"
+            },
+            "caringResponsibility": {
+              "var": "care"
+            },
+            "applicantHardship": {
+              "var": "applicant"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "child"
+            }
+          },
+          {
+            "not": {
+              "var": "care"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Applicant hardship requires caring responsibility when child hardship is absent."
+    },
+    {
+      "id": "family-property-spousal-protection",
+      "variables": [
+        "interested",
+        "regard",
+        "protect"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_property_spousal_protection",
+          "inputs": {
+            "interestedPerson": {
+              "var": "interested"
+            },
+            "regardToInterests": {
+              "var": "regard"
+            },
+            "properProtectionOrder": {
+              "var": "protect"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "regard"
+          },
+          {
+            "var": "protect"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A failure of the protection duty cannot coexist with both required actions being satisfied."
+    },
+    {
+      "id": "family-property-spousal-prior-order",
+      "variables": [
+        "prior"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_property_spousal_subsequent",
+          "inputs": {
+            "priorMaintenanceOrder": {
+              "var": "prior"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "prior"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The prior-order rule addresses the effect of an existing maintenance order."
+    },
+    {
+      "id": "family-property-defacto-just",
+      "variables": [
+        "proceedings",
+        "parties",
+        "bank",
+        "animal",
+        "kind",
+        "just",
+        "breakdown",
+        "threshold",
+        "geo"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "family_property_defacto_scope",
+              "inputs": {
+                "propertyProceedings": {
+                  "var": "proceedings"
+                },
+                "partiesProperty": {
+                  "var": "parties"
+                },
+                "vestedBankruptcyProperty": {
+                  "var": "bank"
+                },
+                "animalLimitsMet": {
+                  "or": [
+                    {
+                      "not": {
+                        "var": "animal"
+                      }
+                    },
+                    {
+                      "var": "kind"
+                    }
+                  ]
+                },
+                "afterBreakdown": {
+                  "var": "breakdown"
+                },
+                "threshold90SB": {
+                  "var": "threshold"
+                },
+                "geography90SK": {
+                  "var": "geo"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "family_property_defacto_just_equitable",
+              "inputs": {
+                "justAndEquitable": {
+                  "var": "just"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "not": {
+          "var": "just"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The court cannot make an alteration order without being satisfied it is just and equitable."
+    },
+    {
+      "id": "family-property-defacto-animal-kind",
+      "variables": [
+        "proceedings",
+        "parties",
+        "bank",
+        "animal",
+        "kind",
+        "just",
+        "breakdown",
+        "threshold",
+        "geo"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "family_property_defacto_scope",
+              "inputs": {
+                "propertyProceedings": {
+                  "var": "proceedings"
+                },
+                "partiesProperty": {
+                  "var": "parties"
+                },
+                "vestedBankruptcyProperty": {
+                  "var": "bank"
+                },
+                "animalLimitsMet": {
+                  "or": [
+                    {
+                      "not": {
+                        "var": "animal"
+                      }
+                    },
+                    {
+                      "var": "kind"
+                    }
+                  ]
+                },
+                "afterBreakdown": {
+                  "var": "breakdown"
+                },
+                "threshold90SB": {
+                  "var": "threshold"
+                },
+                "geography90SK": {
+                  "var": "geo"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "family_property_defacto_just_equitable",
+              "inputs": {
+                "justAndEquitable": {
+                  "var": "just"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "animal"
+          },
+          {
+            "not": {
+              "var": "kind"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Companion-animal ownership orders are limited to the permitted kinds."
+    },
+    {
+      "id": "family-property-defacto-ordinary-animal",
+      "variables": [
+        "proceedings",
+        "animal"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_property_defacto_ordinary_factors_required",
+          "inputs": {
+            "propertyProceedings": {
+              "var": "proceedings"
+            },
+            "companionAnimalOwnership": {
+              "var": "animal"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "animal"
+      },
+      "expect": "disjoint",
+      "interpretation": "The ordinary subsection (4) and (5) factor requirement excludes the animal-ownership purpose."
+    },
+    {
+      "id": "family-property-defacto-animal-routes",
+      "variables": [
+        "owner",
+        "transfer",
+        "sale"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_property_defacto_animal_order",
+          "inputs": {
+            "singleEligibleOwner": {
+              "var": "owner"
+            },
+            "transferToConsentingPerson": false,
+            "sale": false
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "family_property_defacto_animal_order",
+          "inputs": {
+            "singleEligibleOwner": false,
+            "transferToConsentingPerson": {
+              "var": "transfer"
+            },
+            "sale": {
+              "var": "sale"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Alternative kinds of order can be available on the same facts; the court selects the order."
+    },
+    {
+      "id": "family-property-defacto-affected",
+      "variables": [
+        "affected",
+        "miscarriage",
+        "impracticable",
+        "default",
+        "hardship",
+        "proceeds"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_property_defacto_discretion",
+          "inputs": {
+            "affectedApplicant": {
+              "var": "affected"
+            },
+            "miscarriage": {
+              "var": "miscarriage"
+            },
+            "impracticable": {
+              "var": "impracticable"
+            },
+            "default": {
+              "var": "default"
+            },
+            "hardship": {
+              "var": "hardship"
+            },
+            "proceeds": {
+              "var": "proceeds"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "affected"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The contested variation route requires an affected applicant."
+    },
+    {
+      "id": "family-property-defacto-multiple-grounds",
+      "variables": [
+        "affected",
+        "miscarriage",
+        "impracticable",
+        "default",
+        "hardship",
+        "proceeds"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_property_defacto_discretion",
+          "inputs": {
+            "affectedApplicant": {
+              "var": "affected"
+            },
+            "miscarriage": {
+              "var": "miscarriage"
+            },
+            "impracticable": {
+              "var": "impracticable"
+            },
+            "default": false,
+            "hardship": false,
+            "proceeds": false
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "family_property_defacto_discretion",
+          "inputs": {
+            "affectedApplicant": {
+              "var": "affected"
+            },
+            "miscarriage": false,
+            "impracticable": false,
+            "default": {
+              "var": "default"
+            },
+            "hardship": {
+              "var": "hardship"
+            },
+            "proceeds": {
+              "var": "proceeds"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Distinct statutory grounds may coexist and permit discretionary relief."
+    },
+    {
+      "id": "family-property-defacto-care",
+      "variables": [
+        "exceptional",
+        "child",
+        "care",
+        "applicant"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_property_defacto_hardship",
+          "inputs": {
+            "exceptionalChildCircumstances": {
+              "var": "exceptional"
+            },
+            "childHardship": {
+              "var": "child"
+            },
+            "caringResponsibility": {
+              "var": "care"
+            },
+            "applicantHardship": {
+              "var": "applicant"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "child"
+            }
+          },
+          {
+            "not": {
+              "var": "care"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Applicant hardship requires caring responsibility when child hardship is absent."
+    },
+    {
+      "id": "family-property-defacto-protection",
+      "variables": [
+        "interested",
+        "regard",
+        "protect"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_property_defacto_protection",
+          "inputs": {
+            "interestedPerson": {
+              "var": "interested"
+            },
+            "regardToInterests": {
+              "var": "regard"
+            },
+            "properProtectionOrder": {
+              "var": "protect"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "regard"
+          },
+          {
+            "var": "protect"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A failure of the protection duty cannot coexist with both required actions being satisfied."
+    },
+    {
+      "id": "family-property-defacto-prior-order",
+      "variables": [
+        "prior"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_property_defacto_subsequent",
+          "inputs": {
+            "priorMaintenanceOrder": {
+              "var": "prior"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "prior"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The prior-order rule addresses the effect of an existing maintenance order."
+    },
+    {
+      "id": "family-property-third-party",
+      "variables": [
+        "covered",
+        "compliant"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_property_defacto_third_party_limit",
+          "inputs": {
+            "coveredBy90AF": {
+              "var": "covered"
+            },
+            "compliant90AF": {
+              "var": "compliant"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "compliant"
+      },
+      "expect": "disjoint",
+      "interpretation": "A covered order compliant with section 90AF does not fail the section 90SS(2) gate."
+    },
+    {
+      "id": "family-property-financial-end",
+      "variables": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_property_spousal_final_relations",
+          "inputs": {
+            "partProceedings": {
+              "var": "p1"
+            },
+            "section78": {
+              "var": "p2"
+            },
+            "maintenanceDuringMarriage": {
+              "var": "p3"
+            }
+          }
+        }
+      },
+      "barred": {
+        "or": [
+          {
+            "var": "p2"
+          },
+          {
+            "var": "p3"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 81 excludes section 78 proceedings and maintenance during marriage."
     }
   ]
 }

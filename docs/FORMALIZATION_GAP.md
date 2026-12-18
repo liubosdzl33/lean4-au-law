@@ -6,8 +6,8 @@ hashes and matches section text hashes and labels. For version 5 rules it also
 requires the provision key.
 
 The current manifest contains 25 Commonwealth sources and 25,386 extracted
-heading candidates. **1,680** have at least one matching rule and **23,706**
-have none. All **6,291** ledger rules match a heading. These counts describe
+heading candidates. **1,689** have at least one matching rule and **23,697**
+have none. All **6,360** ledger rules match a heading. These counts describe
 the parser and the ledger. A heading with a rule can still contain many
 unmodeled conditions. The figures do not measure the proportion of Australian
 law verified in Lean.
@@ -174,3 +174,10 @@ The [Family Law Act model](FAMILY_MAINTENANCE.md) adds 42 source-linked rules
 across 14 headings. Its 960 finite cases and 16 configured interactions cover
 spousal and de facto maintenance, trustee participation, order specification
 and selected property and geographical requirements.
+
+## Family property and variation
+
+The [property increment](FAMILY_PROPERTY.md) adds 69 rules across nine
+headings. Its 2,424 finite cases and 20 configured interactions cover selected
+property, variation and general-power screens. Findings and judicial
+discretion remain external to the model.

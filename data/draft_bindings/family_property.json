@@ -1,0 +1,525 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/family_property/family-property-spouse-just-equitable.json",
+      "reviewed_rule": "family_property_spousal_just_equitable",
+      "variables": [
+        "equitable"
+      ],
+      "candidate_bindings": {
+        "just_and_equitable": {
+          "var": "equitable"
+        }
+      },
+      "reviewed_bindings": {
+        "justAndEquitable": {
+          "var": "equitable"
+        }
+      },
+      "assumptions": "Compare the necessary just and equitable finding. Other order requirements remain external."
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-spouse-consent.json",
+      "reviewed_rule": "family_property_spousal_consent",
+      "variables": [
+        "affected",
+        "consent"
+      ],
+      "candidate_bindings": {
+        "application_by_affected_person": {
+          "var": "affected"
+        },
+        "consent_of_all_parties": {
+          "var": "consent"
+        }
+      },
+      "reviewed_bindings": {
+        "affectedApplicant": {
+          "var": "affected"
+        },
+        "allPartiesConsent": {
+          "var": "consent"
+        }
+      },
+      "assumptions": "Assume a relevant existing order and an application under the variation provision."
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-spouse-animal-factors.json",
+      "reviewed_rule": "family_property_spousal_animal_factors",
+      "variables": [
+        "acquisition",
+        "attachment",
+        "care",
+        "cruelty",
+        "future",
+        "other",
+        "ownership",
+        "violence"
+      ],
+      "candidate_bindings": {
+        "circumstances_acquired": {
+          "var": "acquisition"
+        },
+        "ownership_possession": {
+          "var": "ownership"
+        },
+        "care_maintenance": {
+          "var": "care"
+        },
+        "family_violence": {
+          "var": "violence"
+        },
+        "cruelty_abuse": {
+          "var": "cruelty"
+        },
+        "attachment": {
+          "var": "attachment"
+        },
+        "future_care_ability": {
+          "var": "future"
+        },
+        "other_circumstances": {
+          "var": "other"
+        }
+      },
+      "reviewed_bindings": {
+        "acquisition": {
+          "var": "acquisition"
+        },
+        "ownershipPossession": {
+          "var": "ownership"
+        },
+        "careAndCost": {
+          "var": "care"
+        },
+        "familyViolence": {
+          "var": "violence"
+        },
+        "crueltyOrAbuse": {
+          "var": "cruelty"
+        },
+        "attachment": {
+          "var": "attachment"
+        },
+        "futureCareAbility": {
+          "var": "future"
+        },
+        "otherJustice": {
+          "var": "other"
+        }
+      },
+      "assumptions": "Each flag represents relevance of a listed consideration. The draft conjoins the flags; the reviewed screen detects any relevant factor."
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-spouse-animal-order.json",
+      "reviewed_rule": "family_property_spousal_animal_order",
+      "variables": [
+        "owner",
+        "sale",
+        "transfer"
+      ],
+      "candidate_bindings": {
+        "property_settlement": true,
+        "companion_animal": true,
+        "one_party": {
+          "var": "owner"
+        },
+        "consented_transfer": {
+          "var": "transfer"
+        },
+        "sale_order": {
+          "var": "sale"
+        }
+      },
+      "reviewed_bindings": {
+        "singleEligibleOwner": {
+          "var": "owner"
+        },
+        "transferToConsentingPerson": {
+          "var": "transfer"
+        },
+        "sale": {
+          "var": "sale"
+        }
+      },
+      "assumptions": "Assume property settlement proceedings concerning a companion animal. Owner and transfer include the statutory eligibility and consent conditions."
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-spouse-set-aside.json",
+      "reviewed_rule": "family_property_spousal_discretion",
+      "variables": [
+        "default",
+        "hardship",
+        "impracticable",
+        "miscarriage",
+        "proceeds"
+      ],
+      "candidate_bindings": {
+        "miscarriage_of_justice": {
+          "var": "miscarriage"
+        },
+        "impracticable_to_carry_out": {
+          "var": "impracticable"
+        },
+        "default_and_just_equitable": {
+          "var": "default"
+        },
+        "child_hardship": {
+          "var": "hardship"
+        },
+        "proceeds_of_crime_order": {
+          "var": "proceeds"
+        }
+      },
+      "reviewed_bindings": {
+        "affectedApplicant": true,
+        "miscarriage": {
+          "var": "miscarriage"
+        },
+        "impracticable": {
+          "var": "impracticable"
+        },
+        "default": {
+          "var": "default"
+        },
+        "hardship": {
+          "var": "hardship"
+        },
+        "proceeds": {
+          "var": "proceeds"
+        }
+      },
+      "assumptions": "Assume an affected applicant. Each ground includes its statutory qualifications, including the child and carer conditions for hardship."
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-defacto-just-equitable.json",
+      "reviewed_rule": "family_property_defacto_just_equitable",
+      "variables": [
+        "equitable"
+      ],
+      "candidate_bindings": {
+        "just_and_equitable": {
+          "var": "equitable"
+        }
+      },
+      "reviewed_bindings": {
+        "justAndEquitable": {
+          "var": "equitable"
+        }
+      },
+      "assumptions": "Compare the necessary just and equitable finding. Other order requirements remain external."
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-defacto-consent.json",
+      "reviewed_rule": "family_property_defacto_consent",
+      "variables": [
+        "affected",
+        "consent"
+      ],
+      "candidate_bindings": {
+        "application_by_affected_person": {
+          "var": "affected"
+        },
+        "consent_of_all_parties": {
+          "var": "consent"
+        }
+      },
+      "reviewed_bindings": {
+        "affectedApplicant": {
+          "var": "affected"
+        },
+        "allPartiesConsent": {
+          "var": "consent"
+        }
+      },
+      "assumptions": "Assume a relevant existing order and an application under the variation provision."
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-defacto-animal-factors.json",
+      "reviewed_rule": "family_property_defacto_animal_factors",
+      "variables": [
+        "acquisition",
+        "attachment",
+        "care",
+        "cruelty",
+        "future",
+        "other",
+        "ownership",
+        "violence"
+      ],
+      "candidate_bindings": {
+        "circumstances_acquired": {
+          "var": "acquisition"
+        },
+        "ownership_possession": {
+          "var": "ownership"
+        },
+        "care_maintenance": {
+          "var": "care"
+        },
+        "family_violence": {
+          "var": "violence"
+        },
+        "cruelty_abuse": {
+          "var": "cruelty"
+        },
+        "attachment": {
+          "var": "attachment"
+        },
+        "future_care_ability": {
+          "var": "future"
+        },
+        "other_circumstances": {
+          "var": "other"
+        }
+      },
+      "reviewed_bindings": {
+        "acquisition": {
+          "var": "acquisition"
+        },
+        "ownershipPossession": {
+          "var": "ownership"
+        },
+        "careAndCost": {
+          "var": "care"
+        },
+        "familyViolence": {
+          "var": "violence"
+        },
+        "crueltyOrAbuse": {
+          "var": "cruelty"
+        },
+        "attachment": {
+          "var": "attachment"
+        },
+        "futureCareAbility": {
+          "var": "future"
+        },
+        "otherJustice": {
+          "var": "other"
+        }
+      },
+      "assumptions": "Each flag represents relevance of a listed consideration. The draft conjoins the flags; the reviewed screen detects any relevant factor."
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-defacto-animal-order.json",
+      "reviewed_rule": "family_property_defacto_animal_order",
+      "variables": [
+        "owner",
+        "sale",
+        "transfer"
+      ],
+      "candidate_bindings": {
+        "property_settlement_proceedings": true,
+        "companion_animal": true,
+        "one_party_ownership": {
+          "var": "owner"
+        },
+        "another_person_consent": {
+          "var": "transfer"
+        },
+        "sale_order": {
+          "var": "sale"
+        }
+      },
+      "reviewed_bindings": {
+        "singleEligibleOwner": {
+          "var": "owner"
+        },
+        "transferToConsentingPerson": {
+          "var": "transfer"
+        },
+        "sale": {
+          "var": "sale"
+        }
+      },
+      "assumptions": "Assume property settlement proceedings concerning a companion animal. Owner and transfer include the statutory eligibility and consent conditions."
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-defacto-set-aside.json",
+      "reviewed_rule": "family_property_defacto_discretion",
+      "variables": [
+        "default",
+        "hardship",
+        "impracticable",
+        "miscarriage",
+        "proceeds"
+      ],
+      "candidate_bindings": {
+        "miscarriage_of_justice": {
+          "var": "miscarriage"
+        },
+        "impracticable_carry_out": {
+          "var": "impracticable"
+        },
+        "default_and_just_equitable": {
+          "var": "default"
+        },
+        "child_hardship": {
+          "var": "hardship"
+        },
+        "proceeds_of_crime_order": {
+          "var": "proceeds"
+        }
+      },
+      "reviewed_bindings": {
+        "affectedApplicant": true,
+        "miscarriage": {
+          "var": "miscarriage"
+        },
+        "impracticable": {
+          "var": "impracticable"
+        },
+        "default": {
+          "var": "default"
+        },
+        "hardship": {
+          "var": "hardship"
+        },
+        "proceeds": {
+          "var": "proceeds"
+        }
+      },
+      "assumptions": "Assume an affected applicant. Each ground includes its statutory qualifications, including the child and carer conditions for hardship."
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-spouse-contributions.json",
+      "reviewed_rule": "family_property_spousal_contribution_factors",
+      "variables": [
+        "earning",
+        "financial",
+        "nonfinancial",
+        "other",
+        "support",
+        "violence",
+        "welfare"
+      ],
+      "candidate_bindings": {
+        "financial_contribution_made": {
+          "var": "financial"
+        },
+        "non_financial_contribution_made": {
+          "var": "nonfinancial"
+        },
+        "contribution_to_family_welfare": {
+          "var": "welfare"
+        },
+        "effect_of_family_violence": {
+          "var": "violence"
+        },
+        "effect_of_proposed_order_on_earning_capacity": {
+          "var": "earning"
+        },
+        "other_orders_under_act": {
+          "var": "other"
+        },
+        "child_support_provided": {
+          "var": "support"
+        }
+      },
+      "reviewed_bindings": {
+        "financial": {
+          "var": "financial"
+        },
+        "nonFinancial": {
+          "var": "nonfinancial"
+        },
+        "familyWelfare": {
+          "var": "welfare"
+        },
+        "violenceImpact": {
+          "var": "violence"
+        },
+        "earningEffect": {
+          "var": "earning"
+        },
+        "otherOrder": {
+          "var": "other"
+        },
+        "childSupport": {
+          "var": "support"
+        }
+      },
+      "assumptions": "Flags denote relevance of each consideration. The draft requires all flags; the reviewed screen detects any relevant factor."
+    },
+    {
+      "candidate": "reports/candidates/family_property_retry/family-property-spouse-future.json",
+      "reviewed_rule": "family_property_spousal_future_personal",
+      "variables": [
+        "age"
+      ],
+      "candidate_bindings": {
+        "age_and_health_relevant": {
+          "var": "age"
+        }
+      },
+      "reviewed_bindings": {
+        "violenceImpact": false,
+        "ageHealth": {
+          "var": "age"
+        },
+        "resourcesCapacity": false,
+        "materialWastage": false,
+        "liabilities": false,
+        "childCareHousing": false,
+        "necessaryCommitments": false,
+        "otherSupport": false
+      },
+      "assumptions": "Restrict comparison to age and health as a relevant factor. Other factors are set false for this illustration."
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-defacto-future.json",
+      "reviewed_rule": "family_property_defacto_future_personal",
+      "variables": [
+        "violence"
+      ],
+      "candidate_bindings": {
+        "family_violence_subject": true,
+        "current_future_circumstances_affected": {
+          "var": "violence"
+        }
+      },
+      "reviewed_bindings": {
+        "violenceImpact": {
+          "var": "violence"
+        },
+        "ageHealth": false,
+        "resourcesCapacity": false,
+        "materialWastage": false,
+        "liabilities": false,
+        "childCareHousing": false,
+        "necessaryCommitments": false,
+        "otherSupport": false
+      },
+      "assumptions": "Restrict comparison to the effect of family violence. The draft's subject flag is assumed true and other factors are false."
+    },
+    {
+      "candidate": "reports/candidates/family_property_retry/family-property-spouse-general.json",
+      "reviewed_rule": "family_property_spousal_payment_forms",
+      "variables": [
+        "act",
+        "lump",
+        "rules"
+      ],
+      "candidate_bindings": {
+        "lump_sum_ordered": {
+          "var": "lump"
+        },
+        "not_excluded_by_rules": {
+          "var": "rules"
+        },
+        "not_excluded_by_act": {
+          "var": "act"
+        }
+      },
+      "reviewed_bindings": {
+        "lumpSum": {
+          "var": "lump"
+        },
+        "periodicSum": false,
+        "propertyMaintenance": false
+      },
+      "assumptions": "Restrict to lump sums, with the draft's additional exclusions supplied independently. The reviewed screen lists forms of order."
+    }
+  ]
+}

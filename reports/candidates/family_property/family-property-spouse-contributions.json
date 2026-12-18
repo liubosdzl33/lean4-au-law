@@ -1,0 +1,135 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:24:39.214323+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "79",
+  "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79 Alteration of property interests",
+  "extractor_version": 5,
+  "provision_sha256": "2f2f472ec837aebe11d6031b67999e9394ecd6e818e698a9a9f0f7f6bbfc3aef",
+  "focus": "4",
+  "focus_span": {
+    "start": 2075,
+    "end": 4073,
+    "sha256": "3b3bdf3f04398e638dcfc4437e9687d0079bfb1ec4773149280a824e237f9f39"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What considerations relating to contributions are relevant under subsection 79(4)?",
+  "usage": {
+    "elapsed_ms": 3757.19,
+    "prompt_sha256": "36674068cb40f7c377c6510f8d050a68c44729bf2b991330a3933f7d3914c926",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 727,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 323,
+    "load_duration_ns": 135277129
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3757.19,
+        "prompt_sha256": "36674068cb40f7c377c6510f8d050a68c44729bf2b991330a3933f7d3914c926",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 727,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 323,
+        "load_duration_ns": 135277129
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "considerations_contributions_relevant",
+    "meaning": "true means the court must take into account the considerations listed in subsection 79(4) of the Family Law Act 1975",
+    "inputs": [
+      "financial_contribution_made",
+      "non_financial_contribution_made",
+      "contribution_to_family_welfare",
+      "effect_of_family_violence",
+      "effect_of_proposed_order_on_earning_capacity",
+      "other_orders_under_act",
+      "child_support_provided"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "financial_contribution_made",
+          "value": true
+        },
+        {
+          "input": "non_financial_contribution_made",
+          "value": true
+        },
+        {
+          "input": "contribution_to_family_welfare",
+          "value": true
+        },
+        {
+          "input": "effect_of_family_violence",
+          "value": true
+        },
+        {
+          "input": "effect_of_proposed_order_on_earning_capacity",
+          "value": true
+        },
+        {
+          "input": "other_orders_under_act",
+          "value": true
+        },
+        {
+          "input": "child_support_provided",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6, L7, L8",
+    "limitations": [
+      "the relevance of each consideration is not modeled",
+      "the court's discretion in applying the considerations is not modeled",
+      "the interaction between considerations is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "financial_contribution_made"
+      },
+      {
+        "var": "non_financial_contribution_made"
+      },
+      {
+        "var": "contribution_to_family_welfare"
+      },
+      {
+        "var": "effect_of_family_violence"
+      },
+      {
+        "var": "effect_of_proposed_order_on_earning_capacity"
+      },
+      {
+        "var": "other_orders_under_act"
+      },
+      {
+        "var": "child_support_provided"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2075,
+    "end": 4012,
+    "sha256": "ffc8bb923004e65350e4f943ae1fd2d67775cf811e86a31d2d55ac7b63f69652"
+  },
+  "truth_table_rows": 128,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

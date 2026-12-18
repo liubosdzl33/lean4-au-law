@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:28:49.589570+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90SN",
+  "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SN Varying and setting aside orders altering property interests",
+  "extractor_version": 5,
+  "provision_sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f",
+  "focus": "6",
+  "focus_span": {
+    "start": 3825,
+    "end": 4043,
+    "sha256": "eff44747dec9e6ff91130fc6deb97c1d8a96e8c4619d4236b9722cae6b2da5c1"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What protection is required under subsection 90SN(6)?",
+  "usage": {
+    "elapsed_ms": 2013.69,
+    "prompt_sha256": "3aeb785076fe55353185566d8083259017f5299a680a918dd38dd805ac89345d",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 367,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 177,
+    "load_duration_ns": 134503276
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2013.69,
+        "prompt_sha256": "3aeb785076fe55353185566d8083259017f5299a680a918dd38dd805ac89345d",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 367,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 177,
+        "load_duration_ns": 134503276
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "protection_required",
+    "meaning": "true means a court must make an order proper for the protection of a bona fide purchaser or other person interested",
+    "inputs": [
+      "bona_fide_purchaser",
+      "other_person_interested"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "bona_fide_purchaser",
+          "value": true
+        },
+        {
+          "input": "other_person_interested",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'bona fide purchaser' or 'other person interested'",
+      "does not model the criteria for an 'order proper for the protection'",
+      "does not model the court's discretion in making the order"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "bona_fide_purchaser"
+      },
+      {
+        "var": "other_person_interested"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3825,
+    "end": 4042,
+    "sha256": "b838f85d05ec832a9518cc85830589414be5468b0e0e80496713600988bfdc0e"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

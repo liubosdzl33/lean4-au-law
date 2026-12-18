@@ -577,3 +577,5 @@ import LeanAuLaw.Commonwealth.FreedomOfInformationExemptions
 import LeanAuLaw.Commonwealth.FreedomOfInformationConditional
 
 import LeanAuLaw.Commonwealth.FamilyMaintenance
+
+import LeanAuLaw.Commonwealth.FamilyProperty

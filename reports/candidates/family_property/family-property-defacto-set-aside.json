@@ -1,0 +1,120 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:28:37.870798+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90SN",
+  "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SN Varying and setting aside orders altering property interests",
+  "extractor_version": 5,
+  "provision_sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f",
+  "focus": "1",
+  "focus_span": {
+    "start": 66,
+    "end": 1832,
+    "sha256": "57052368bc73d979910f527d9d8ecc7159efe4b123ea2217b30a219a82299d19"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may a court vary or set aside an order under subsection 90SN(1)?",
+  "usage": {
+    "elapsed_ms": 3817.28,
+    "prompt_sha256": "86dce9ea856d7bd629933007b3505f47928063de6ac9f9ddfa520c05a595c003",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 716,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 288,
+    "load_duration_ns": 140295068
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3817.28,
+        "prompt_sha256": "86dce9ea856d7bd629933007b3505f47928063de6ac9f9ddfa520c05a595c003",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 716,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 288,
+        "load_duration_ns": 140295068
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "court_may_vary_order",
+    "meaning": "true means the court may vary or set aside the order under subsection 90SN(1) based on the condition met",
+    "inputs": [
+      "miscarriage_of_justice",
+      "impracticable_carry_out",
+      "default_and_just_equitable",
+      "child_hardship",
+      "proceeds_of_crime_order"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "miscarriage_of_justice",
+          "value": true
+        },
+        {
+          "input": "impracticable_carry_out",
+          "value": true
+        },
+        {
+          "input": "default_and_just_equitable",
+          "value": true
+        },
+        {
+          "input": "child_hardship",
+          "value": true
+        },
+        {
+          "input": "proceeds_of_crime_order",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6",
+    "limitations": [
+      "the court's discretion is not modeled",
+      "the definition of 'child of a de facto relationship' is not modeled",
+      "the concept of 'just and equitable' is not fully captured by the literal conditions",
+      "the effect of 'proceeds of crime order' is not modeled in relation to the order"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "miscarriage_of_justice"
+      },
+      {
+        "var": "impracticable_carry_out"
+      },
+      {
+        "var": "default_and_just_equitable"
+      },
+      {
+        "var": "child_hardship"
+      },
+      {
+        "var": "proceeds_of_crime_order"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 66,
+    "end": 1580,
+    "sha256": "16b87750afd97769cc03d42e70e1fa7b2da10ebf1508d13f99d8c371b639b955"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

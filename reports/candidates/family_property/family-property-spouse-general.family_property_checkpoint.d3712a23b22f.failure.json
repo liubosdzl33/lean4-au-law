@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "family-law-act-1975",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "extractor_version": 5,
+  "provision_key": "v3:19018ba8a39e259cd9cf249ec855d1ef3b264f8b8087291206ea86c7158b9707",
+  "focus": "1",
+  "focus_sha256": "ec784db41822d303476e198d3066c9eb77f940744790b3fc64074deeb5c08c4e",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 12155.08,
+        "prompt_sha256": "7c32ff524bfc8ec57f1d599f343505419fdee50f311854a3ff2847ac8e513da4",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 658,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 900,
+        "load_duration_ns": 130826927
+      },
+      "validation_error": "candidate fields do not match the schema"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2683.8,
+        "prompt_sha256": "7c5ab395ea6e24f8b202f224f9590b3d0a62330167261e3b4911c5c8557e5ed0",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 675,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 254,
+        "load_duration_ns": 137748318
+      },
+      "validation_error": "evidence must be supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2117.87,
+        "prompt_sha256": "4896d3e41ebc907fe5f8d39dd5befbc9a2e55050b9ee338ad4d6315ff9b24dda",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 900,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 174,
+        "load_duration_ns": 131962265
+      },
+      "validation_error": "name must be a short lowercase identifier"
+    }
+  ]
+}

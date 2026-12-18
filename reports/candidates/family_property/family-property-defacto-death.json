@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:29:02.808136+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90SN",
+  "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SN Varying and setting aside orders altering property interests",
+  "extractor_version": 5,
+  "provision_sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f",
+  "focus": "5",
+  "focus_span": {
+    "start": 2777,
+    "end": 3825,
+    "sha256": "a82e43bf61d093202679787d72e8b754b0830361d73cf7c4344f819b87c8f15d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may proceedings continue and orders be made after death under subsection 90SN(5)?",
+  "usage": {
+    "elapsed_ms": 2203.94,
+    "prompt_sha256": "324f89da1d6d7eed04c2ceaf38048e3846f53b1ebee86418b60140629c2bd183",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 577,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 192,
+    "load_duration_ns": 133389128
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2203.94,
+        "prompt_sha256": "324f89da1d6d7eed04c2ceaf38048e3846f53b1ebee86418b60140629c2bd183",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 577,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 192,
+        "load_duration_ns": 133389128
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "proceedings_continue_after_death",
+    "meaning": "true means the court may vary, set aside, or make a new order under section 90SM in substitution for the order",
+    "inputs": [
+      "notice_given",
+      "court_opinion",
+      "order_appropriate"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "court_opinion",
+          "value": true
+        },
+        {
+          "input": "order_appropriate",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3, L4, L5, L6",
+    "limitations": [
+      "the death of a party to the de facto relationship",
+      "the court's opinion on the appropriateness of the order",
+      "the enforceability of the order against the estate"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "notice_given"
+      },
+      {
+        "var": "court_opinion"
+      },
+      {
+        "var": "order_appropriate"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2777,
+    "end": 3661,
+    "sha256": "07342f4401034b4c8f0bb1bc2d100f78d1b948a2dc93eeb181d97ee5664a57da"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

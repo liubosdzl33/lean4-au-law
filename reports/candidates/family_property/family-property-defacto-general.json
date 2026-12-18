@@ -1,0 +1,112 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:29:08.984604+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90SS",
+  "provision_key": "v3:3f1a356073b03a661ceef5a7362581c381269565e40f74a76c92c9b088e4713e",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision E — Court powers / section 90SS General powers of court",
+  "extractor_version": 5,
+  "provision_sha256": "709a4e10ac19efd99cace3d83757a2c0efc9999123d0a773b1db126391740053",
+  "focus": "1",
+  "focus_span": {
+    "start": 44,
+    "end": 1867,
+    "sha256": "1db696ef37517668b167a49efd345940eae0259675af6151b73c186d800537ba"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What general powers does subsection 90SS(1) give the court?",
+  "usage": {
+    "elapsed_ms": 2573.08,
+    "prompt_sha256": "17b4d3316f62e73fae46383a358137d37ff842d1157af2c9c4b20db382792995",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 900,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 197,
+    "load_duration_ns": 130767076
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1451.69,
+        "prompt_sha256": "c162c115ebbd9ae3e22491ef67d5322ccb320c26f85e4761b6255e75a3e2740a",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 757,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 119,
+        "load_duration_ns": 140848647
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2573.08,
+        "prompt_sha256": "17b4d3316f62e73fae46383a358137d37ff842d1157af2c9c4b20db382792995",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 900,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 197,
+        "load_duration_ns": 130767076
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "court_can_order_lump_sum",
+    "meaning": "true means the court is authorized to order a lump sum payment, whether in one amount or by instalments",
+    "inputs": [
+      "court_exercising_powers",
+      "order_lump_sum"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "court_exercising_powers",
+          "value": true
+        },
+        {
+          "input": "order_lump_sum",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "court_powers_are_subject_to_law",
+      "court_may_order_other_types_of_payments",
+      "court_can_order_periodic_payments",
+      "court_can_order_property_transfers",
+      "court_can_order_security_for_payments",
+      "court_can_execute_deeds",
+      "court_can_appoint_trustees",
+      "court_can_direct_payments_to_parties_or_trustees_or_court_or_authority_for_benefit_of_parties_to_de_facto_relationships"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "court_exercising_powers"
+      },
+      {
+        "var": "order_lump_sum"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 44,
+    "end": 214,
+    "sha256": "77ccbfc8f811510cc8feef6a2410f9989985ea4781603e6977739148459ada14"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

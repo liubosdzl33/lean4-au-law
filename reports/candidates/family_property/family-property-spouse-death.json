@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:26:54.308601+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "79A",
+  "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79A Setting aside of orders altering property interests",
+  "extractor_version": 5,
+  "provision_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+  "focus": "1C",
+  "focus_span": {
+    "start": 2642,
+    "end": 3675,
+    "sha256": "3dd2ed4be5c6707f6db5903c6da5b45d70acd29d419be2073b57d067eb777111"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may proceedings continue and orders be made after death under subsection 79A(1C)?",
+  "usage": {
+    "elapsed_ms": 2117.0,
+    "prompt_sha256": "34527fc9cade366e972329e27f97f8aa08a1166d7b44f30075fb218a8c7464ec",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 547,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 155,
+    "load_duration_ns": 128059303
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2117.0,
+        "prompt_sha256": "34527fc9cade366e972329e27f97f8aa08a1166d7b44f30075fb218a8c7464ec",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 547,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 155,
+        "load_duration_ns": 128059303
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "proceedings_continue_after_death",
+    "meaning": "true means the court may continue proceedings after the death of a party to the marriage",
+    "inputs": [
+      "notice_given",
+      "court_opinion"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "court_opinion",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "court_opinion",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6, L7",
+    "limitations": [
+      "the court's opinion is not explicitly defined in the text",
+      "the enforcement of orders against the estate is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "court_opinion"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "court_opinion"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2642,
+    "end": 3674,
+    "sha256": "3df1fb1e53f322b2c7037f200ffa301e6dc5d6c29657dba7195249db96e743e0"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

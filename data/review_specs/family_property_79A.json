@@ -1,0 +1,459 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "79A",
+  "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+  "provision_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "79A": {
+      "start": 0,
+      "end": 5690,
+      "sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20"
+    },
+    "79A(1)": {
+      "start": 56,
+      "end": 1721,
+      "sha256": "f87ed6f6dbdfb6d14207df35bd6e6e832ca7347e6bbee1e61e861e5c8893add2"
+    },
+    "79A(1A)": {
+      "start": 1721,
+      "end": 2096,
+      "sha256": "98f6172ca9578dce33c3b67bf7731f22932c2325356cbb35d03a760795617408"
+    },
+    "79A(1AA)": {
+      "start": 2096,
+      "end": 2402,
+      "sha256": "8f1f8bf1580e1e73e25df819ae04622296beb7008943dcd5e7d99e97e5703aa9"
+    },
+    "79A(1B)": {
+      "start": 2402,
+      "end": 2642,
+      "sha256": "5249c664125d37d2ef38cf6018ca295ca071a5dc9b41e6787205a58dc1fd7eb5"
+    },
+    "79A(1C)": {
+      "start": 2642,
+      "end": 3675,
+      "sha256": "3dd2ed4be5c6707f6db5903c6da5b45d70acd29d419be2073b57d067eb777111"
+    },
+    "79A(2)": {
+      "start": 3675,
+      "end": 3897,
+      "sha256": "7c8edbb2aed91e275a07eec0d61be55b9a4ca6b5f98983bb594bba3bfa8b5e73"
+    },
+    "79A(4)": {
+      "start": 4062,
+      "end": 4344,
+      "sha256": "bfb7f9afadab46b35163f7707c32e396da834138a195cadd9a4c85995dc20185"
+    },
+    "79A(5)": {
+      "start": 4344,
+      "end": 4812,
+      "sha256": "69aabcc06032371774134e278b1f741ed0e6704e294c0157eece6cf923d3171d"
+    },
+    "79A(6)": {
+      "start": 4812,
+      "end": 5135,
+      "sha256": "6dcfe08834f297d3709bac07b2c9566284d4b75454201fbea9aa625aa776d4ff"
+    },
+    "79A(7)": {
+      "start": 5135,
+      "end": 5690,
+      "sha256": "0d08efcb2e47bb13c5094bbf50ca4f4ca673a7902c25f6dc22fed23ed7a97051"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_property_spousal_miscarriage",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "miscarriageOfJustice"
+      ],
+      "formula": {
+        "var": "miscarriageOfJustice"
+      },
+      "review_note": "Paragraph (1)(a) covers miscarriage of justice from fraud, duress, suppression including non-disclosure, false evidence or another circumstance.",
+      "passage_ids": [
+        "79A",
+        "79A(1)"
+      ]
+    },
+    {
+      "id": "family_property_spousal_impracticable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "postOrderCircumstances",
+        "impracticableWholeOrPart"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "postOrderCircumstances"
+          },
+          {
+            "var": "impracticableWholeOrPart"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(b) concerns impracticability of carrying out all or part of the order in circumstances arising since it was made.",
+      "passage_ids": [
+        "79A",
+        "79A(1)"
+      ]
+    },
+    {
+      "id": "family_property_spousal_default",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "default",
+        "justEquitableAfterDefault"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "default"
+          },
+          {
+            "var": "justEquitableAfterDefault"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(c) requires default and that variation or substitution is just and equitable in the resulting circumstances.",
+      "passage_ids": [
+        "79A",
+        "79A(1)"
+      ]
+    },
+    {
+      "id": "family_property_spousal_hardship",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "exceptionalChildCircumstances",
+        "childHardship",
+        "caringResponsibility",
+        "applicantHardship"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "exceptionalChildCircumstances"
+          },
+          {
+            "or": [
+              {
+                "var": "childHardship"
+              },
+              {
+                "and": [
+                  {
+                    "var": "caringResponsibility"
+                  },
+                  {
+                    "var": "applicantHardship"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(d) concerns exceptional circumstances since the order relating to a child’s care, welfare and development. Hardship must result without variation or substitution. Applicant hardship requires caring responsibility.",
+      "passage_ids": [
+        "79A",
+        "79A(1)"
+      ]
+    },
+    {
+      "id": "family_property_spousal_proceeds",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "qualifyingProceedsOrder"
+      ],
+      "formula": {
+        "var": "qualifyingProceedsOrder"
+      },
+      "review_note": "Paragraph (1)(e) covers a proceeds of crime order against a party or covering relevant property.",
+      "passage_ids": [
+        "79A",
+        "79A(1)"
+      ]
+    },
+    {
+      "id": "family_property_spousal_discretion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "affectedApplicant",
+        "miscarriage",
+        "impracticable",
+        "default",
+        "hardship",
+        "proceeds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "affectedApplicant"
+          },
+          {
+            "or": [
+              {
+                "var": "miscarriage"
+              },
+              {
+                "var": "impracticable"
+              },
+              {
+                "var": "default"
+              },
+              {
+                "var": "hardship"
+              },
+              {
+                "var": "proceeds"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "On application by an affected person, subsection (1) permits discretionary variation or setting aside on a listed ground and appropriate substitution. No ground compels relief.",
+      "passage_ids": [
+        "79A",
+        "79A(1)"
+      ]
+    },
+    {
+      "id": "family_property_spousal_consent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "affectedApplicant",
+        "allPartiesConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "affectedApplicant"
+          },
+          {
+            "var": "allPartiesConsent"
+          }
+        ]
+      },
+      "review_note": "The consent route requires an affected applicant and consent of all parties to the original proceedings. Substitution remains discretionary.",
+      "passage_ids": [
+        "79A",
+        "79A(1A)"
+      ]
+    },
+    {
+      "id": "family_property_spousal_caring",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1AA",
+      "boolean_inputs": [
+        "parentChildLivesWith",
+        "parentingOrderLives",
+        "parentingOrderResponsibility"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "parentChildLivesWith"
+          },
+          {
+            "var": "parentingOrderLives"
+          },
+          {
+            "var": "parentingOrderResponsibility"
+          }
+        ]
+      },
+      "review_note": "Caring responsibility includes a parent with whom the child lives, or a parenting order for residence or parental responsibility.",
+      "passage_ids": [
+        "79A",
+        "79A(1AA)"
+      ]
+    },
+    {
+      "id": "family_property_spousal_death",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1C",
+      "boolean_inputs": [
+        "deathBeforeCompletion",
+        "wouldHaveExercised",
+        "stillAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deathBeforeCompletion"
+          },
+          {
+            "var": "wouldHaveExercised"
+          },
+          {
+            "var": "stillAppropriate"
+          }
+        ]
+      },
+      "review_note": "Proceedings may continue by or against the legal personal representative after death. Variation or replacement requires both counterfactual exercise and continuing appropriateness.",
+      "passage_ids": [
+        "79A",
+        "79A(1C)"
+      ]
+    },
+    {
+      "id": "family_property_spousal_estate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1B",
+      "boolean_inputs": [
+        "orderVariedOrMadeUnderSection"
+      ],
+      "formula": {
+        "var": "orderVariedOrMadeUnderSection"
+      },
+      "review_note": "A varied or replacement order may be enforced on behalf of or against the deceased party’s estate after death.",
+      "passage_ids": [
+        "79A",
+        "79A(1B)"
+      ]
+    },
+    {
+      "id": "family_property_spousal_protection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "interestedPerson",
+        "regardToInterests",
+        "properProtectionOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interestedPerson"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "regardToInterests"
+                },
+                {
+                  "var": "properProtectionOrder"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Identifies failure to meet the duties to consider interests and make proper protection orders for a bona fide purchaser or other interested person.",
+      "passage_ids": [
+        "79A",
+        "79A(2)"
+      ]
+    },
+    {
+      "id": "family_property_spousal_creditor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "partyCreditor",
+        "recoveryMayFailBecauseOfOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partyCreditor"
+          },
+          {
+            "var": "recoveryMayFailBecauseOfOrder"
+          }
+        ]
+      },
+      "review_note": "A creditor of a party is affected if the order may prevent recovery of the debt.",
+      "passage_ids": [
+        "79A",
+        "79A(4)"
+      ]
+    },
+    {
+      "id": "family_property_spousal_bankruptcy_trustee",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "partyPropertyOrder",
+        "bankruptAtOrAfterOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partyPropertyOrder"
+          },
+          {
+            "var": "bankruptAtOrAfterOrder"
+          }
+        ]
+      },
+      "review_note": "A bankruptcy trustee is deemed affected for a party-property order where bankruptcy existed at or arose after the order.",
+      "passage_ids": [
+        "79A",
+        "79A(5)"
+      ]
+    },
+    {
+      "id": "family_property_spousal_vested_trustee",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "bankrupt",
+        "vestedPropertyOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bankrupt"
+          },
+          {
+            "var": "vestedPropertyOrder"
+          }
+        ]
+      },
+      "review_note": "A bankruptcy trustee is deemed affected where the order concerns the bankrupt party’s vested bankruptcy property.",
+      "passage_ids": [
+        "79A",
+        "79A(6)"
+      ]
+    },
+    {
+      "id": "family_property_spousal_insolvency_trustee",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "partyPropertyOrder",
+        "debtorAtOrAfterOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partyPropertyOrder"
+          },
+          {
+            "var": "debtorAtOrAfterOrder"
+          }
+        ]
+      },
+      "review_note": "The trustee of a personal insolvency agreement is deemed affected when qualifying debtor status exists at or arises after the party-property order.",
+      "passage_ids": [
+        "79A",
+        "79A(7)"
+      ]
+    }
+  ]
+}

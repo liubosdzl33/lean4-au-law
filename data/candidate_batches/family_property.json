@@ -1,0 +1,228 @@
+{
+  "jobs": [
+    {
+      "name": "family-property-spouse-property-power",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "focus": "1",
+      "task": "When may the court alter property interests under subsection 79(1)?"
+    },
+    {
+      "name": "family-property-spouse-just-equitable",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "focus": "2",
+      "task": "What condition must be satisfied before an order under subsection 79(2)?"
+    },
+    {
+      "name": "family-property-spouse-property-identify",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "focus": "3",
+      "task": "What must be identified under subsection 79(3)?"
+    },
+    {
+      "name": "family-property-spouse-contributions",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "focus": "4",
+      "task": "What considerations relating to contributions are relevant under subsection 79(4)?"
+    },
+    {
+      "name": "family-property-spouse-future",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "focus": "5",
+      "task": "What current and future circumstances are relevant under subsection 79(5)?"
+    },
+    {
+      "name": "family-property-spouse-animal-order",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "focus": "6",
+      "task": "Which orders concerning ownership of a companion animal are permitted under subsection 79(6)?"
+    },
+    {
+      "name": "family-property-spouse-animal-factors",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "focus": "7",
+      "task": "What considerations apply to companion animal ownership under subsection 79(7)?"
+    },
+    {
+      "name": "family-property-spouse-set-aside",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "focus": "1",
+      "task": "When may a court vary or set aside an order under subsection 79A(1)?"
+    },
+    {
+      "name": "family-property-spouse-consent",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "focus": "1A",
+      "task": "When may an order be varied by consent under subsection 79A(1A)?"
+    },
+    {
+      "name": "family-property-spouse-protect",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "focus": "2",
+      "task": "What protection is required under subsection 79A(2)?"
+    },
+    {
+      "name": "family-property-spouse-creditor",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "focus": "4",
+      "task": "When is a creditor affected under subsection 79A(4)?"
+    },
+    {
+      "name": "family-property-spouse-death",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "focus": "1C",
+      "task": "When may proceedings continue and orders be made after death under subsection 79A(1C)?"
+    },
+    {
+      "name": "family-property-spouse-general",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:19018ba8a39e259cd9cf249ec855d1ef3b264f8b8087291206ea86c7158b9707",
+      "focus": "1",
+      "task": "What general powers does subsection 80(1) give the court?"
+    },
+    {
+      "name": "family-property-spouse-subsequent",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:19018ba8a39e259cd9cf249ec855d1ef3b264f8b8087291206ea86c7158b9707",
+      "focus": "2",
+      "task": "Does a maintenance order prevent a subsequent order under subsection 80(2)?"
+    },
+    {
+      "name": "family-property-spouse-debtor",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:19018ba8a39e259cd9cf249ec855d1ef3b264f8b8087291206ea86c7158b9707",
+      "focus": "5",
+      "task": "When may an order be directed to a debtor under subsection 80(5)?"
+    },
+    {
+      "name": "family-property-spouse-final-relations",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:5d62b4c6dad493f6d886240c2c8d8adf700a8a7483873df29a600f7cc5fbf1d7",
+      "focus": "",
+      "task": "What duty does section 81 impose on the court?"
+    },
+    {
+      "name": "family-property-defacto-property-power",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "focus": "1",
+      "task": "When may the court alter property interests under subsection 90SM(1)?"
+    },
+    {
+      "name": "family-property-defacto-just-equitable",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "focus": "2",
+      "task": "What condition must be satisfied before an order under subsection 90SM(2)?"
+    },
+    {
+      "name": "family-property-defacto-property-identify",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "focus": "3",
+      "task": "What must be identified under subsection 90SM(3)?"
+    },
+    {
+      "name": "family-property-defacto-contributions",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "focus": "4",
+      "task": "What considerations relating to contributions apply under subsection 90SM(4)?"
+    },
+    {
+      "name": "family-property-defacto-future",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "focus": "5",
+      "task": "What current and future circumstances apply under subsection 90SM(5)?"
+    },
+    {
+      "name": "family-property-defacto-animal-order",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "focus": "6",
+      "task": "Which orders concerning ownership of a companion animal are permitted under subsection 90SM(6)?"
+    },
+    {
+      "name": "family-property-defacto-animal-factors",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "focus": "7",
+      "task": "What considerations apply to companion animal ownership under subsection 90SM(7)?"
+    },
+    {
+      "name": "family-property-defacto-set-aside",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "focus": "1",
+      "task": "When may a court vary or set aside an order under subsection 90SN(1)?"
+    },
+    {
+      "name": "family-property-defacto-consent",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "focus": "2",
+      "task": "When may an order be varied by consent under subsection 90SN(2)?"
+    },
+    {
+      "name": "family-property-defacto-protect",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "focus": "6",
+      "task": "What protection is required under subsection 90SN(6)?"
+    },
+    {
+      "name": "family-property-defacto-creditor",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "focus": "7",
+      "task": "When is a creditor affected under subsection 90SN(7)?"
+    },
+    {
+      "name": "family-property-defacto-death",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "focus": "5",
+      "task": "When may proceedings continue and orders be made after death under subsection 90SN(5)?"
+    },
+    {
+      "name": "family-property-defacto-general",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:3f1a356073b03a661ceef5a7362581c381269565e40f74a76c92c9b088e4713e",
+      "focus": "1",
+      "task": "What general powers does subsection 90SS(1) give the court?"
+    },
+    {
+      "name": "family-property-defacto-subsequent",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:3f1a356073b03a661ceef5a7362581c381269565e40f74a76c92c9b088e4713e",
+      "focus": "3",
+      "task": "Does a maintenance order prevent a subsequent order under subsection 90SS(3)?"
+    },
+    {
+      "name": "family-property-defacto-debtor",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:3f1a356073b03a661ceef5a7362581c381269565e40f74a76c92c9b088e4713e",
+      "focus": "7",
+      "task": "When may an order be directed to a debtor under subsection 90SS(7)?"
+    },
+    {
+      "name": "family-property-defacto-final-relations",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:e3fb60a9652feda9ff0e0e2fb1f246fcd53dfc409d6046dc2eb9d4e8db75a7fc",
+      "focus": "",
+      "task": "What duty does section 90ST impose on the court?"
+    }
+  ]
+}

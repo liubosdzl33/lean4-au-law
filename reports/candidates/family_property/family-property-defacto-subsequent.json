@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:29:14.672731+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90SS",
+  "provision_key": "v3:3f1a356073b03a661ceef5a7362581c381269565e40f74a76c92c9b088e4713e",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision E — Court powers / section 90SS General powers of court",
+  "extractor_version": 5,
+  "provision_sha256": "709a4e10ac19efd99cace3d83757a2c0efc9999123d0a773b1db126391740053",
+  "focus": "3",
+  "focus_span": {
+    "start": 2191,
+    "end": 2474,
+    "sha256": "16c707a8db950752954e4e0657b1631b66033f20335d4f725d19d062e77d3b52"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Does a maintenance order prevent a subsequent order under subsection 90SS(3)?",
+  "usage": {
+    "elapsed_ms": 1937.92,
+    "prompt_sha256": "de993fab193ac0c1c40bbb8b3542311d515f99a574d7b160e6e03c8650b267fd",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 370,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 176,
+    "load_duration_ns": 131986706
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1937.92,
+        "prompt_sha256": "de993fab193ac0c1c40bbb8b3542311d515f99a574d7b160e6e03c8650b267fd",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 370,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 176,
+        "load_duration_ns": 131986706
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "maintenance_order_prevents_subsequent_order",
+    "meaning": "true means a maintenance order under subsection 90SS(3) prevents a subsequent order",
+    "inputs": [
+      "order_made_under_90ss3",
+      "subsequent_order_made"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "order_made_under_90ss3",
+          "value": true
+        },
+        {
+          "input": "subsequent_order_made",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific nature of the subsequent order",
+      "does not model the court's discretion in making subsequent orders",
+      "does not model the conditions under which a subsequent order may be made"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "order_made_under_90ss3"
+      },
+      {
+        "var": "subsequent_order_made"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2191,
+    "end": 2473,
+    "sha256": "a9ac3a9f523f28ad98f3779d0eb23e99a7fc7d0a389d72563d4ff621a0fd73f3"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -6,6 +6,7 @@ const site = dirname(dirname(fileURLToPath(import.meta.url)));
 const root = dirname(site);
 const content = join(site, 'public/content');
 const curated = {
+  'docs/FAMILY_PROPERTY.md': ['Legal models', 'Family property and variation', 'Selected property, companion-animal and variation screens.'],
   'docs/PORTAL_TUTORIAL.md': ['Start here', 'Portal tutorial', 'Trace one official provision through a browser example and a Lean definition.'],
   'docs/PORTAL_HOW_TO.md': ['Project operations', 'Build and publish the portal', 'Run the static site locally and deploy it with GitHub Actions.'],
   'docs/PORTAL_REFERENCE.md': ['Methods & evidence', 'Portal routes and data', 'Find the portal routes, data inputs and model status meanings.'],

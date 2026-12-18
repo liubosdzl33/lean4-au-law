@@ -1,0 +1,177 @@
+{
+  "updated_at_utc": "2026-12-18T09:29:27.983023+00:00",
+  "jobs_sha256": "d3712a23b22f16427c0674454acaa71ac6abcf97afdd44902e7d5dcc93acfd9b",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "family-property-spouse-property-power",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be supplied line IDs\n",
+      "failure_report": "reports/candidates/family_property/family-property-spouse-property-power.family_property_checkpoint.d3712a23b22f.failure.json",
+      "failure_report_sha256": "d2a623bdb6d118d0bb43e860264422e37d121461bd0f7da5fd95f2f4627fd863"
+    },
+    {
+      "name": "family-property-spouse-just-equitable",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6e3c53a142d8ca45b54e5994388ecf82174cb2b6bcb479603ae5154d0f8923fe"
+    },
+    {
+      "name": "family-property-spouse-property-identify",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1a57e3173878d4c80019d22fac4381593862d0f03c6323aeb62c358a7d71609a"
+    },
+    {
+      "name": "family-property-spouse-contributions",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "20a10befc7cf480afbb6f9202bb0b952d119ee02080198af2660e25c182b7bc2"
+    },
+    {
+      "name": "family-property-spouse-future",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: candidate fields do not match the schema\n",
+      "failure_report": "reports/candidates/family_property/family-property-spouse-future.family_property_checkpoint.d3712a23b22f.failure.json",
+      "failure_report_sha256": "dfc9883c1a23260e6fd28696a7de40aafc9c3ad363a5b6fb51a971c775a32491"
+    },
+    {
+      "name": "family-property-spouse-animal-order",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d9703a76a86d4147988b3b3a778be3598e94cc43f46d322d44f1ca1693f706df"
+    },
+    {
+      "name": "family-property-spouse-animal-factors",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8805e660eb0993be8e723b7c58fef79e4d3130724f8b4d5cf208a1cf6b2f2e29"
+    },
+    {
+      "name": "family-property-spouse-set-aside",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0aba6359749cdf384fbbfa6f8ab12803d2d8deacd889394625ec37a90f1ccbd8"
+    },
+    {
+      "name": "family-property-spouse-consent",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3f14efb2975dc731cee36b98c57a5264499b7fa0d445b4872bb2b97e4f88ff03"
+    },
+    {
+      "name": "family-property-spouse-protect",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1c9f83e2105f326455c908714027bda6069baf8c3e2a7afa12633b01c7b9a063"
+    },
+    {
+      "name": "family-property-spouse-creditor",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e3c564cc647fe63316094971d8f926324498c512d0311fec3efdd086b5683864"
+    },
+    {
+      "name": "family-property-spouse-death",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ee977d4849365697b40b4400b1812ad667f6c6439c41b87d57e26b231a0f4f9f"
+    },
+    {
+      "name": "family-property-spouse-general",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/family_property/family-property-spouse-general.family_property_checkpoint.d3712a23b22f.failure.json",
+      "failure_report_sha256": "b5ae33d98346315f2e8b163cd58a82a32865198f6cdcaedc364501c10bb58bb2"
+    },
+    {
+      "name": "family-property-spouse-subsequent",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "cffaf02ee308d391c120d581b7dc0c5df9b4de9500af1a42cc165d4196f6eca4"
+    },
+    {
+      "name": "family-property-spouse-debtor",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b2ac4c47424156bacd4679ab32e071242417d802715202562b32fdf78b876796"
+    },
+    {
+      "name": "family-property-spouse-final-relations",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/family_property/family-property-spouse-final-relations.family_property_checkpoint.d3712a23b22f.failure.json",
+      "failure_report_sha256": "a7e114cbfa710f67712cbfd386266a4341753ec62a6f2344f03675907c16a667"
+    },
+    {
+      "name": "family-property-defacto-property-power",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "9c22cccaa25df96ffdc6b6770d7f5e35150806a83777f84c14df49ae7c6c4ec4"
+    },
+    {
+      "name": "family-property-defacto-just-equitable",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d1d07f712b1926c48ba1d4a1a70c7453fa513257ca03e65d3594d717ea492134"
+    },
+    {
+      "name": "family-property-defacto-property-identify",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a31a6afa8b513a958ea1587d701c94e845fdb0af3e3740cc21faa4d74f819297"
+    },
+    {
+      "name": "family-property-defacto-contributions",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence must be supplied line IDs\n",
+      "failure_report": "reports/candidates/family_property/family-property-defacto-contributions.family_property_checkpoint.d3712a23b22f.failure.json",
+      "failure_report_sha256": "c1b10a0fd571a34e9e49557a9c0b0953b442e8868f066da289307d6b4fe9c778"
+    },
+    {
+      "name": "family-property-defacto-future",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4526f0b82753b53bbcc5453e1378762d4cb957d6cf784c59a7356d8165a77e93"
+    },
+    {
+      "name": "family-property-defacto-animal-order",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1b2835afee940b2d29faed8ec751d0a0663c45c7588066d439a62e29c99ff7bf"
+    },
+    {
+      "name": "family-property-defacto-animal-factors",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a11509aad65f4c6faa5ef4fa472f98de43c5058bf530ce339d08eef727b29155"
+    },
+    {
+      "name": "family-property-defacto-set-aside",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a97e4a2af42fd6edde40717beb5097038e7eb9eb808864db0e66d84ec5c13678"
+    },
+    {
+      "name": "family-property-defacto-consent",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "850860228ed0416bde2091928c6e4b4306e0dc763b0dcbc41143f9f6bac6e52b"
+    },
+    {
+      "name": "family-property-defacto-protect",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1a5807803a8d37e18340f71cf2e701f5565bb6f3cddd0e55a750fcf4a85678b3"
+    },
+    {
+      "name": "family-property-defacto-creditor",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "62535933e2525271e2521b3ec66a020f978b4b9c99a448c041aad9469c8d7311"
+    },
+    {
+      "name": "family-property-defacto-death",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8d793d3549c424ea90c69d19eb5e2678b498de80e8b6f048a6dc53518163caf1"
+    },
+    {
+      "name": "family-property-defacto-general",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f54099e6b26c54a86a99ce3170279c36ab01609a6ef36c552a66114bd2bd7abc"
+    },
+    {
+      "name": "family-property-defacto-subsequent",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d502092094222ccf3704f4785b2069e61d7440a5f0a3740e2c35b87b0b0fb304"
+    },
+    {
+      "name": "family-property-defacto-debtor",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4b9638b0ef1ae5358cfd86cc3f37163a9c5da0f17b51c83655f3da4d114d9bb7"
+    },
+    {
+      "name": "family-property-defacto-final-relations",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2f8b7298633e089fccbe657f8bcc96ea762465dbc7b7d9fe3e8837369d5d85c7"
+    }
+  ]
+}

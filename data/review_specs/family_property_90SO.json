@@ -1,0 +1,46 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "90SO",
+  "provision_key": "v3:858fc65731de9151c7ed81f7e5bab8c169d96cbc168bc901957341c268a0ff44",
+  "provision_sha256": "40d306208cb74c98c9704217bc99b8c720a4483d4fea01c471ec47add090235c",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "90SO": {
+      "start": 0,
+      "end": 529,
+      "sha256": "40d306208cb74c98c9704217bc99b8c720a4483d4fea01c471ec47add090235c"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_property_defacto_notice_rules",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "rulesSpecify",
+        "applicantOrParty",
+        "nonParty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rulesSpecify"
+          },
+          {
+            "var": "applicantOrParty"
+          },
+          {
+            "var": "nonParty"
+          }
+        ]
+      },
+      "review_note": "Section 90SO permits rules to specify circumstances where an applicant or party must notify a non-party. The applicable rules supply the actual notice obligation.",
+      "passage_ids": [
+        "90SO"
+      ]
+    }
+  ]
+}

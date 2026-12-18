@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:26:40.011021+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "79A",
+  "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79A Setting aside of orders altering property interests",
+  "extractor_version": 5,
+  "provision_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+  "focus": "1A",
+  "focus_span": {
+    "start": 1721,
+    "end": 2096,
+    "sha256": "98f6172ca9578dce33c3b67bf7731f22932c2325356cbb35d03a760795617408"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may an order be varied by consent under subsection 79A(1A)?",
+  "usage": {
+    "elapsed_ms": 1559.83,
+    "prompt_sha256": "5e659c2b26691755ba8ba91493933a770cc2d1c774e866ad41b59834c0954ec1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 373,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 135,
+    "load_duration_ns": 136462457
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1559.83,
+        "prompt_sha256": "5e659c2b26691755ba8ba91493933a770cc2d1c774e866ad41b59834c0954ec1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 373,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 135,
+        "load_duration_ns": 136462457
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "order_varied_by_consent",
+    "meaning": "true means the court may vary or set aside the order with the consent of all parties and on application by an affected person.",
+    "inputs": [
+      "application_by_affected_person",
+      "consent_of_all_parties"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "application_by_affected_person",
+          "value": true
+        },
+        {
+          "input": "consent_of_all_parties",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the court's discretion to consider appropriateness is not modeled",
+      "the requirement to apply under section 79 is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "application_by_affected_person"
+      },
+      {
+        "var": "consent_of_all_parties"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1721,
+    "end": 2095,
+    "sha256": "b946319c58e78fe7838a497b3ae3c0847a621ec5ce2694184baae2005ee93e02"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:29:27.969438+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90ST",
+  "provision_key": "v3:e3fb60a9652feda9ff0e0e2fb1f246fcd53dfc409d6046dc2eb9d4e8db75a7fc",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision E — Court powers / section 90ST Duty of court to end financial relations",
+  "extractor_version": 5,
+  "provision_sha256": "5c160de221e2968a17e27e177ecd7c49fc8e10e53601d3aafc8f4243d5f09d5d",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 327,
+    "sha256": "5c160de221e2968a17e27e177ecd7c49fc8e10e53601d3aafc8f4243d5f09d5d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What duty does section 90ST impose on the court?",
+  "usage": {
+    "elapsed_ms": 2308.02,
+    "prompt_sha256": "d2a5dc1a7d18e4a0624e40edc08c8c75ce4a487d6b1e243358a34e1d281352e1",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 374,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 225,
+    "load_duration_ns": 133285716
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2308.02,
+        "prompt_sha256": "d2a5dc1a7d18e4a0624e40edc08c8c75ce4a487d6b1e243358a34e1d281352e1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 374,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 225,
+        "load_duration_ns": 133285716
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "court_must_end_relations",
+    "meaning": "true means the court is required to make orders that finally determine financial relationships and avoid further proceedings",
+    "inputs": [
+      "proceedings_under_division",
+      "not_proceedings_under_90sl",
+      "orders_must_end_relations",
+      "avoid_further_proceedings"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "proceedings_under_division",
+          "value": true
+        },
+        {
+          "input": "not_proceedings_under_90sl",
+          "value": true
+        },
+        {
+          "input": "orders_must_end_relations",
+          "value": true
+        },
+        {
+          "input": "avoid_further_proceedings",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "does_not_model_the_scope_of_financial_relations",
+      "does_not_model_the_definition_of_de_facto_relationship",
+      "does_not_model_the_court's_discretion_in_making_orders"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "proceedings_under_division"
+      },
+      {
+        "var": "not_proceedings_under_90sl"
+      },
+      {
+        "var": "orders_must_end_relations"
+      },
+      {
+        "var": "avoid_further_proceedings"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 327,
+    "sha256": "5c160de221e2968a17e27e177ecd7c49fc8e10e53601d3aafc8f4243d5f09d5d"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

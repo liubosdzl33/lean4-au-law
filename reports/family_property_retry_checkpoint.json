@@ -1,0 +1,38 @@
+{
+  "updated_at_utc": "2026-12-18T09:30:43.005052+00:00",
+  "jobs_sha256": "73eaefbafc90fd87f2aef88da3b415747be948e88310aa95deb42d7cc3ed4c07",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "family-property-spouse-property-power",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/family_property_retry/family-property-spouse-property-power.family_property_retry_checkpoint.73eaefbafc90.failure.json",
+      "failure_report_sha256": "b2ea3d93f88b01d8b493e35bef17a8e751334577e9c985d0f5a13ff3f7ec4fc8"
+    },
+    {
+      "name": "family-property-spouse-future",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b6ed733ce0ef74d3785ed48d2d0348ce3863464e8a6c810bbbded97275a53499"
+    },
+    {
+      "name": "family-property-spouse-general",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "baa1381277a656bbfee28612386efbdd1816734d1e24e20fe2382abf334b11d6"
+    },
+    {
+      "name": "family-property-spouse-final-relations",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: name must be a short lowercase identifier\n",
+      "failure_report": "reports/candidates/family_property_retry/family-property-spouse-final-relations.family_property_retry_checkpoint.73eaefbafc90.failure.json",
+      "failure_report_sha256": "3fbf214283ff9755b58cf261ef55b567efe9e461a4a91b852e88b66623c49828"
+    },
+    {
+      "name": "family-property-defacto-contributions",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: evidence span must contain 8–2000 characters\n",
+      "failure_report": "reports/candidates/family_property_retry/family-property-defacto-contributions.family_property_retry_checkpoint.73eaefbafc90.failure.json",
+      "failure_report_sha256": "bd9a3c668beb4465fac066fbb81d74c7a7c3183513b953d4e3adf3a0ae7ea052"
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "90SM",
+  "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+  "provision_sha256": "c7e6de2465e42c52f8dbd8dd8f247ae5aafad9f42bfce3cea81791cdc6f32fa6",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "90SM": {
+      "start": 0,
+      "end": 11395,
+      "sha256": "c7e6de2465e42c52f8dbd8dd8f247ae5aafad9f42bfce3cea81791cdc6f32fa6"
+    },
+    "90SM(1)": {
+      "start": 80,
+      "end": 1416,
+      "sha256": "2e088826582c16ce1b49d976f9f12bc1c903725d36e0919320b7bdecc01ad811"
+    },
+    "90SM(2)": {
+      "start": 1416,
+      "end": 1571,
+      "sha256": "89dfc1c3d1d49f4be6579c4de7ed18e9803b0bf2b40b250a4261a166c4a4894c"
+    },
+    "90SM(3)": {
+      "start": 1571,
+      "end": 2451,
+      "sha256": "aab167ef955640a25b1ccbfac00f0fd7e010f1a56647c87d1d62428fbbf0f505"
+    },
+    "90SM(4)": {
+      "start": 2451,
+      "end": 4705,
+      "sha256": "e98061138f9e423f4121013af0a6d50b9faec0c77c14d186963fe814ba883ba3"
+    },
+    "90SM(5)": {
+      "start": 4705,
+      "end": 9691,
+      "sha256": "981ace310b9267c425a71a3e6f702e5c5504646464cb18dfa8f20503da8823a2"
+    },
+    "90SM(6)": {
+      "start": 9691,
+      "end": 10365,
+      "sha256": "d516ed2216a8c6e5e6f616cfdea238638a309c483e6ac160fcdf6966090a89c5"
+    },
+    "90SM(7)": {
+      "start": 10365,
+      "end": 11395,
+      "sha256": "587d42140434a7de273b1b3c7784d1af7ab55af3954c61828f12c1b421bab907"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_property_defacto_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "propertyProceedings",
+        "partiesProperty",
+        "vestedBankruptcyProperty",
+        "animalLimitsMet",
+        "afterBreakdown",
+        "threshold90SB",
+        "geography90SK"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "propertyProceedings"
+          },
+          {
+            "or": [
+              {
+                "var": "partiesProperty"
+              },
+              {
+                "var": "vestedBankruptcyProperty"
+              }
+            ]
+          },
+          {
+            "var": "animalLimitsMet"
+          },
+          {
+            "var": "afterBreakdown"
+          },
+          {
+            "var": "threshold90SB"
+          },
+          {
+            "var": "geography90SK"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) permits appropriate orders altering party or bankruptcy trustee interests, including substitution or transfer. Subsection (6) limits companion-animal orders. The breakdown, section 90SB and 90SK findings are supplied. The just and equitable requirement and discretion remain separate.",
+      "passage_ids": [
+        "90SM",
+        "90SM(1)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_just_equitable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "justAndEquitable"
+      ],
+      "formula": {
+        "var": "justAndEquitable"
+      },
+      "review_note": "Subsection (2) prohibits an order unless the court is satisfied it is just and equitable in all the circumstances. This is a necessary condition.",
+      "passage_ids": [
+        "90SM",
+        "90SM(2)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_identify",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "rightsIdentified",
+        "liabilitiesIdentified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rightsIdentified"
+          },
+          {
+            "var": "liabilitiesIdentified"
+          }
+        ]
+      },
+      "review_note": "Paragraph (3)(a) requires identification of existing legal and equitable property rights and interests and existing liabilities.",
+      "passage_ids": [
+        "90SM",
+        "90SM(3)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_ordinary_factors_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "propertyProceedings",
+        "companionAnimalOwnership"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "propertyProceedings"
+          },
+          {
+            "not": {
+              "var": "companionAnimalOwnership"
+            }
+          }
+        ]
+      },
+      "review_note": "Paragraph (3)(b) requires consideration of subsections (4) and (5), except for the purpose of making an order concerning ownership of a companion animal.",
+      "passage_ids": [
+        "90SM",
+        "90SM(3)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_contribution_factors",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "financial",
+        "nonFinancial",
+        "familyWelfare",
+        "violenceImpact",
+        "earningEffect",
+        "otherOrder",
+        "childSupport"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "financial"
+          },
+          {
+            "var": "nonFinancial"
+          },
+          {
+            "var": "familyWelfare"
+          },
+          {
+            "var": "violenceImpact"
+          },
+          {
+            "var": "earningEffect"
+          },
+          {
+            "var": "otherOrder"
+          },
+          {
+            "var": "childSupport"
+          }
+        ]
+      },
+      "review_note": "Subsection (4) lists financial and non-financial contributions, family welfare, family violence affecting contributions, earning capacity, other orders and child support. Flags denote relevant matters within each paragraph. The provision includes indirect contributions and property no longer held.",
+      "passage_ids": [
+        "90SM",
+        "90SM(4)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_future_personal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "violenceImpact",
+        "ageHealth",
+        "resourcesCapacity",
+        "materialWastage",
+        "liabilities",
+        "childCareHousing",
+        "necessaryCommitments",
+        "otherSupport"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "violenceImpact"
+          },
+          {
+            "var": "ageHealth"
+          },
+          {
+            "var": "resourcesCapacity"
+          },
+          {
+            "var": "materialWastage"
+          },
+          {
+            "var": "liabilities"
+          },
+          {
+            "var": "childCareHousing"
+          },
+          {
+            "var": "necessaryCommitments"
+          },
+          {
+            "var": "otherSupport"
+          }
+        ]
+      },
+      "review_note": "Subsection (5) includes family violence, age and health, resources and capacity, material intentional or reckless wastage, liabilities, care and housing of children under 18, necessary commitments and other support. Flags denote relevant matters.",
+      "passage_ids": [
+        "90SM",
+        "90SM(5)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_future_financial",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "pensionEligibility",
+        "pensionRate",
+        "livingStandard",
+        "educationIncome",
+        "creditorRecovery",
+        "contributionToOther",
+        "durationImpact"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "pensionEligibility"
+          },
+          {
+            "var": "pensionRate"
+          },
+          {
+            "var": "livingStandard"
+          },
+          {
+            "var": "educationIncome"
+          },
+          {
+            "var": "creditorRecovery"
+          },
+          {
+            "var": "contributionToOther"
+          },
+          {
+            "var": "durationImpact"
+          }
+        ]
+      },
+      "review_note": "Subsection (5) includes pension eligibility and rate, reasonable living standard, education or income opportunities, creditor recovery, contributions to the other party and duration affecting earning capacity. Rate presupposes eligibility.",
+      "passage_ids": [
+        "90SM",
+        "90SM(5)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_future_relationship",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "parentRole",
+        "cohabitationFinances",
+        "relatedOrders",
+        "childSupport",
+        "bindingAgreement",
+        "relatedAgreement",
+        "otherJustice"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "parentRole"
+          },
+          {
+            "var": "cohabitationFinances"
+          },
+          {
+            "var": "relatedOrders"
+          },
+          {
+            "var": "childSupport"
+          },
+          {
+            "var": "bindingAgreement"
+          },
+          {
+            "var": "relatedAgreement"
+          },
+          {
+            "var": "otherJustice"
+          }
+        ]
+      },
+      "review_note": "Subsection (5) includes parenting, cohabitation finances, specified related orders or declarations, child support, binding agreements and other circumstances the court considers justice requires. Flags refer to the specific relationships and orders described in the provision.",
+      "passage_ids": [
+        "90SM",
+        "90SM(5)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_animal_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "singleEligibleOwner",
+        "transferToConsentingPerson",
+        "sale"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "singleEligibleOwner"
+          },
+          {
+            "var": "transferToConsentingPerson"
+          },
+          {
+            "var": "sale"
+          }
+        ]
+      },
+      "review_note": "Subsection (6) limits ownership orders for companion animals to one party or one joined person, transfer to another consenting person, or sale. Each flag denotes the complete permitted kind of order.",
+      "passage_ids": [
+        "90SM",
+        "90SM(6)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_animal_factors",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "acquisition",
+        "ownershipPossession",
+        "careAndCost",
+        "familyViolence",
+        "crueltyOrAbuse",
+        "attachment",
+        "futureCareAbility",
+        "otherJustice"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "acquisition"
+          },
+          {
+            "var": "ownershipPossession"
+          },
+          {
+            "var": "careAndCost"
+          },
+          {
+            "var": "familyViolence"
+          },
+          {
+            "var": "crueltyOrAbuse"
+          },
+          {
+            "var": "attachment"
+          },
+          {
+            "var": "futureCareAbility"
+          },
+          {
+            "var": "otherJustice"
+          }
+        ]
+      },
+      "review_note": "Subsection (7) lists acquisition, ownership or possession, care and cost, family violence, cruelty or abuse, attachment, independent future care and other matters justice requires. Flags denote relevant considerations.",
+      "passage_ids": [
+        "90SM",
+        "90SM(7)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:25:38.460436+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "79",
+  "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79 Alteration of property interests",
+  "extractor_version": 5,
+  "provision_sha256": "2f2f472ec837aebe11d6031b67999e9394ecd6e818e698a9a9f0f7f6bbfc3aef",
+  "focus": "6",
+  "focus_span": {
+    "start": 8036,
+    "end": 8697,
+    "sha256": "c0e66a3cf837b507ac29528707169c7d9164127f2be42cd89f53c148a61397e6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Which orders concerning ownership of a companion animal are permitted under subsection 79(6)?",
+  "usage": {
+    "elapsed_ms": 2444.93,
+    "prompt_sha256": "45722de655477f0a1223ca26b839373dccb7949d4fb92e5b106d9587d3e3f8f6",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 446,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 227,
+    "load_duration_ns": 133012823
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2444.93,
+        "prompt_sha256": "45722de655477f0a1223ca26b839373dccb7949d4fb92e5b106d9587d3e3f8f6",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 446,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 227,
+        "load_duration_ns": 133012823
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "ownership_order_permitted",
+    "meaning": "true means the court may make an order under subsection 79(6) regarding ownership of a companion animal",
+    "inputs": [
+      "property_settlement",
+      "companion_animal",
+      "one_party",
+      "consented_transfer",
+      "sale_order"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "property_settlement",
+          "value": true
+        },
+        {
+          "input": "companion_animal",
+          "value": true
+        },
+        {
+          "input": "one_party",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "property_settlement",
+          "value": true
+        },
+        {
+          "input": "companion_animal",
+          "value": true
+        },
+        {
+          "input": "consented_transfer",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "property_settlement",
+          "value": true
+        },
+        {
+          "input": "companion_animal",
+          "value": true
+        },
+        {
+          "input": "sale_order",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "court_may_not_make_other_orders",
+      "definition_of_companion_animal"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "property_settlement"
+          },
+          {
+            "var": "companion_animal"
+          },
+          {
+            "var": "one_party"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "property_settlement"
+          },
+          {
+            "var": "companion_animal"
+          },
+          {
+            "var": "consented_transfer"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "property_settlement"
+          },
+          {
+            "var": "companion_animal"
+          },
+          {
+            "var": "sale_order"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 8036,
+    "end": 8525,
+    "sha256": "24d7730f664bdb3da00572d211a2c740825901cb07f3fb36fa4bc3c1b984adbb"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

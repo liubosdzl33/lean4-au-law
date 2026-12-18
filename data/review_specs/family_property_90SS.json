@@ -1,0 +1,325 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "90SS",
+  "provision_key": "v3:3f1a356073b03a661ceef5a7362581c381269565e40f74a76c92c9b088e4713e",
+  "provision_sha256": "709a4e10ac19efd99cace3d83757a2c0efc9999123d0a773b1db126391740053",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "90SS": {
+      "start": 0,
+      "end": 4359,
+      "sha256": "709a4e10ac19efd99cace3d83757a2c0efc9999123d0a773b1db126391740053"
+    },
+    "90SS(1)": {
+      "start": 44,
+      "end": 1867,
+      "sha256": "1db696ef37517668b167a49efd345940eae0259675af6151b73c186d800537ba"
+    },
+    "90SS(2)": {
+      "start": 1867,
+      "end": 2191,
+      "sha256": "332bea3aa2d41f552e14a2cfe819307c397e80188bb4cdcff6f2e7218f11cba0"
+    },
+    "90SS(3)": {
+      "start": 2191,
+      "end": 2474,
+      "sha256": "16c707a8db950752954e4e0657b1631b66033f20335d4f725d19d062e77d3b52"
+    },
+    "90SS(5)": {
+      "start": 2808,
+      "end": 3194,
+      "sha256": "22dded55160c3311138612ad1b87c897b5fab8cb0cac376d3e2f028666fe799f"
+    },
+    "90SS(6)": {
+      "start": 3194,
+      "end": 3344,
+      "sha256": "936027f603c9c46a91ef173aa6e969e4e3feb5c16be8114d430e5e0d85d9e6e9"
+    },
+    "90SS(7)": {
+      "start": 3344,
+      "end": 3543,
+      "sha256": "257ae1c72bbba3bbbdad69b8ee8e2c6c0386e0959781485232a9c214c9cc5298"
+    },
+    "90SS(9)": {
+      "start": 3602,
+      "end": 3916,
+      "sha256": "74199b931285f28f2c173feaed5a8ffac355c5d67c5c0747a864c1ef58caab8b"
+    },
+    "90SS(10)": {
+      "start": 3916,
+      "end": 4292,
+      "sha256": "15cc2df87a28f72766efdaed620b7bb747b2fceeb8a7b07809926b16d484b9b2"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_property_defacto_payment_forms",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "lumpSum",
+        "periodicSum",
+        "propertyMaintenance"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "lumpSum"
+          },
+          {
+            "var": "periodicSum"
+          },
+          {
+            "var": "propertyMaintenance"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) permits lump sums, periodic sums and specified property transfers or settlements for maintenance. Flags denote kinds of order within the court’s existing powers.",
+      "passage_ids": [
+        "90SS",
+        "90SS(1)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_implementation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "security",
+        "necessaryInstrument",
+        "trusteeAppointment",
+        "paymentRecipient"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "security"
+          },
+          {
+            "var": "necessaryInstrument"
+          },
+          {
+            "var": "trusteeAppointment"
+          },
+          {
+            "var": "paymentRecipient"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) permits security, necessary instruments and acts, trustee appointment or removal, and specified payment arrangements.",
+      "passage_ids": [
+        "90SS",
+        "90SS(1)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_other_forms",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "duration",
+        "terms",
+        "consent",
+        "necessaryJustice",
+        "timingSubjectToAct"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "duration"
+          },
+          {
+            "var": "terms"
+          },
+          {
+            "var": "consent"
+          },
+          {
+            "var": "necessaryJustice"
+          },
+          {
+            "var": "timingSubjectToAct"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) includes duration, conditions, consent, other orders necessary for justice and timing subject to the Act and rules.",
+      "passage_ids": [
+        "90SS",
+        "90SS(1)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_subsequent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "priorMaintenanceOrder"
+      ],
+      "formula": {
+        "var": "priorMaintenanceOrder"
+      },
+      "review_note": "A prior maintenance order does not itself prevent a subsequent maintenance order. Other requirements remain applicable.",
+      "passage_ids": [
+        "90SS",
+        "90SS(3)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_bankrupt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "bankruptcyTrusteeParty",
+        "necessaryInstrumentOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bankruptcyTrusteeParty"
+          },
+          {
+            "var": "necessaryInstrumentOrder"
+          }
+        ]
+      },
+      "review_note": "The court may direct an order of the relevant implementation kind to the bankrupt when the bankruptcy trustee is a party.",
+      "passage_ids": [
+        "90SS",
+        "90SS(6)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_debtor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "agreementTrusteeParty",
+        "necessaryInstrumentOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementTrusteeParty"
+          },
+          {
+            "var": "necessaryInstrumentOrder"
+          }
+        ]
+      },
+      "review_note": "The court may direct an order of the relevant implementation kind to the debtor when the agreement trustee is a party.",
+      "passage_ids": [
+        "90SS",
+        "90SS(7)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_third_party_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "coveredBy90AF",
+        "compliant90AF"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredBy90AF"
+          },
+          {
+            "not": {
+              "var": "compliant90AF"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (2) subjects the general powers to section 90AF(3) as applied by 90TA. A covered order must comply.",
+      "passage_ids": [
+        "90SS",
+        "90SS(2)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_injunction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "interlocutoryOrEnforcement",
+        "justOrConvenient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interlocutoryOrEnforcement"
+          },
+          {
+            "var": "justOrConvenient"
+          }
+        ]
+      },
+      "review_note": "Subsection (5) permits interlocutory or decree-enforcement injunctions where just or convenient, on appropriate terms.",
+      "passage_ids": [
+        "90SS",
+        "90SS(5)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_bankrupt_injunction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "9",
+      "boolean_inputs": [
+        "bankrupt",
+        "otherPartyApplication",
+        "interlocutory"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bankrupt"
+          },
+          {
+            "var": "otherPartyApplication"
+          },
+          {
+            "var": "interlocutory"
+          }
+        ]
+      },
+      "review_note": "Subsection (9) permits an interlocutory restraint on the bankruptcy trustee declaring and distributing dividends on the other party’s application.",
+      "passage_ids": [
+        "90SS",
+        "90SS(9)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_debtor_injunction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "10",
+      "boolean_inputs": [
+        "debtor",
+        "otherPartyApplication",
+        "interlocutory"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "debtor"
+          },
+          {
+            "var": "otherPartyApplication"
+          },
+          {
+            "var": "interlocutory"
+          }
+        ]
+      },
+      "review_note": "Subsection (10) permits an interlocutory restraint on the agreement trustee disposing of property subject to the agreement on the other party’s application.",
+      "passage_ids": [
+        "90SS",
+        "90SS(10)"
+      ]
+    }
+  ]
+}

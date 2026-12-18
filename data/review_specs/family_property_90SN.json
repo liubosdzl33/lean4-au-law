@@ -1,0 +1,459 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "90SN",
+  "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+  "provision_sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "90SN": {
+      "start": 0,
+      "end": 5745,
+      "sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f"
+    },
+    "90SN(1)": {
+      "start": 66,
+      "end": 1832,
+      "sha256": "57052368bc73d979910f527d9d8ecc7159efe4b123ea2217b30a219a82299d19"
+    },
+    "90SN(2)": {
+      "start": 1832,
+      "end": 2210,
+      "sha256": "b0432eb5d7ec788ef278c2792c48ef6c550581c9287aaec6ea8f32bd244b8881"
+    },
+    "90SN(3)": {
+      "start": 2210,
+      "end": 2514,
+      "sha256": "af2c8b2b9b2436089d9d9ed74a58bf673990f57fdf2aecdea4b49dabde5b244c"
+    },
+    "90SN(4)": {
+      "start": 2514,
+      "end": 2777,
+      "sha256": "da124c74421683317544d4cb1a307055b043a5c91dee812267a4d1f4fb9ce82f"
+    },
+    "90SN(5)": {
+      "start": 2777,
+      "end": 3825,
+      "sha256": "a82e43bf61d093202679787d72e8b754b0830361d73cf7c4344f819b87c8f15d"
+    },
+    "90SN(6)": {
+      "start": 3825,
+      "end": 4043,
+      "sha256": "eff44747dec9e6ff91130fc6deb97c1d8a96e8c4619d4236b9722cae6b2da5c1"
+    },
+    "90SN(7)": {
+      "start": 4043,
+      "end": 4327,
+      "sha256": "96cef197e5bb865ef0fdfc85f38c3b16652f5c6de1f26a707274da058f603d5c"
+    },
+    "90SN(8)": {
+      "start": 4327,
+      "end": 4823,
+      "sha256": "eee3341b9752800ed10449e60dea676ec5e2c0550caa3bf58b727ec1d15c503e"
+    },
+    "90SN(9)": {
+      "start": 4823,
+      "end": 5161,
+      "sha256": "1fff210ce11a59c96f328965d469ae8f2abee7f4c33c9d14e604f75b385b4fb6"
+    },
+    "90SN(10)": {
+      "start": 5161,
+      "end": 5745,
+      "sha256": "472252196cc3cbed0fd1c4ddd9a8f2ccf36b58137dc1dd3e5db280f0b772cca5"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_property_defacto_miscarriage",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "miscarriageOfJustice"
+      ],
+      "formula": {
+        "var": "miscarriageOfJustice"
+      },
+      "review_note": "Paragraph (1)(a) covers miscarriage of justice from fraud, duress, suppression including non-disclosure, false evidence or another circumstance.",
+      "passage_ids": [
+        "90SN",
+        "90SN(1)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_impracticable",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "postOrderCircumstances",
+        "impracticableWholeOrPart"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "postOrderCircumstances"
+          },
+          {
+            "var": "impracticableWholeOrPart"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(b) concerns impracticability of carrying out all or part of the order in circumstances arising since it was made.",
+      "passage_ids": [
+        "90SN",
+        "90SN(1)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_default",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "default",
+        "justEquitableAfterDefault"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "default"
+          },
+          {
+            "var": "justEquitableAfterDefault"
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(c) requires default and that variation or substitution is just and equitable in the resulting circumstances.",
+      "passage_ids": [
+        "90SN",
+        "90SN(1)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_hardship",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "exceptionalChildCircumstances",
+        "childHardship",
+        "caringResponsibility",
+        "applicantHardship"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "exceptionalChildCircumstances"
+          },
+          {
+            "or": [
+              {
+                "var": "childHardship"
+              },
+              {
+                "and": [
+                  {
+                    "var": "caringResponsibility"
+                  },
+                  {
+                    "var": "applicantHardship"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Paragraph (1)(d) concerns exceptional circumstances since the order relating to a child’s care, welfare and development. Hardship must result without variation or substitution. Applicant hardship requires caring responsibility.",
+      "passage_ids": [
+        "90SN",
+        "90SN(1)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_proceeds",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "qualifyingProceedsOrder"
+      ],
+      "formula": {
+        "var": "qualifyingProceedsOrder"
+      },
+      "review_note": "Paragraph (1)(e) covers a proceeds of crime order against a party or covering relevant property.",
+      "passage_ids": [
+        "90SN",
+        "90SN(1)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_discretion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "affectedApplicant",
+        "miscarriage",
+        "impracticable",
+        "default",
+        "hardship",
+        "proceeds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "affectedApplicant"
+          },
+          {
+            "or": [
+              {
+                "var": "miscarriage"
+              },
+              {
+                "var": "impracticable"
+              },
+              {
+                "var": "default"
+              },
+              {
+                "var": "hardship"
+              },
+              {
+                "var": "proceeds"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "On application by an affected person, subsection (1) permits discretionary variation or setting aside on a listed ground and appropriate substitution. No ground compels relief.",
+      "passage_ids": [
+        "90SN",
+        "90SN(1)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_consent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "affectedApplicant",
+        "allPartiesConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "affectedApplicant"
+          },
+          {
+            "var": "allPartiesConsent"
+          }
+        ]
+      },
+      "review_note": "The consent route requires an affected applicant and consent of all parties to the original proceedings. Substitution remains discretionary.",
+      "passage_ids": [
+        "90SN",
+        "90SN(2)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_caring",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "parentChildLivesWith",
+        "parentingOrderLives",
+        "parentingOrderResponsibility"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "parentChildLivesWith"
+          },
+          {
+            "var": "parentingOrderLives"
+          },
+          {
+            "var": "parentingOrderResponsibility"
+          }
+        ]
+      },
+      "review_note": "Caring responsibility includes a parent with whom the child lives, or a parenting order for residence or parental responsibility.",
+      "passage_ids": [
+        "90SN",
+        "90SN(3)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_death",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "deathBeforeCompletion",
+        "wouldHaveExercised",
+        "stillAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deathBeforeCompletion"
+          },
+          {
+            "var": "wouldHaveExercised"
+          },
+          {
+            "var": "stillAppropriate"
+          }
+        ]
+      },
+      "review_note": "Proceedings may continue by or against the legal personal representative after death. Variation or replacement requires both counterfactual exercise and continuing appropriateness.",
+      "passage_ids": [
+        "90SN",
+        "90SN(5)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_estate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "orderVariedOrMadeUnderSection"
+      ],
+      "formula": {
+        "var": "orderVariedOrMadeUnderSection"
+      },
+      "review_note": "A varied or replacement order may be enforced on behalf of or against the deceased party’s estate after death.",
+      "passage_ids": [
+        "90SN",
+        "90SN(4)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_protection",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "interestedPerson",
+        "regardToInterests",
+        "properProtectionOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interestedPerson"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "regardToInterests"
+                },
+                {
+                  "var": "properProtectionOrder"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "Identifies failure to meet the duties to consider interests and make proper protection orders for a bona fide purchaser or other interested person.",
+      "passage_ids": [
+        "90SN",
+        "90SN(6)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_creditor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "partyCreditor",
+        "recoveryMayFailBecauseOfOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partyCreditor"
+          },
+          {
+            "var": "recoveryMayFailBecauseOfOrder"
+          }
+        ]
+      },
+      "review_note": "A creditor of a party is affected if the order may prevent recovery of the debt.",
+      "passage_ids": [
+        "90SN",
+        "90SN(7)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_bankruptcy_trustee",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "partyPropertyOrder",
+        "bankruptAtOrAfterOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partyPropertyOrder"
+          },
+          {
+            "var": "bankruptAtOrAfterOrder"
+          }
+        ]
+      },
+      "review_note": "A bankruptcy trustee is deemed affected for a party-property order where bankruptcy existed at or arose after the order.",
+      "passage_ids": [
+        "90SN",
+        "90SN(8)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_vested_trustee",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "9",
+      "boolean_inputs": [
+        "bankrupt",
+        "vestedPropertyOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bankrupt"
+          },
+          {
+            "var": "vestedPropertyOrder"
+          }
+        ]
+      },
+      "review_note": "A bankruptcy trustee is deemed affected where the order concerns the bankrupt party’s vested bankruptcy property.",
+      "passage_ids": [
+        "90SN",
+        "90SN(9)"
+      ]
+    },
+    {
+      "id": "family_property_defacto_insolvency_trustee",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "10",
+      "boolean_inputs": [
+        "partyPropertyOrder",
+        "debtorAtOrAfterOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partyPropertyOrder"
+          },
+          {
+            "var": "debtorAtOrAfterOrder"
+          }
+        ]
+      },
+      "review_note": "The trustee of a personal insolvency agreement is deemed affected when qualifying debtor status exists at or arises after the party-property order.",
+      "passage_ids": [
+        "90SN",
+        "90SN(10)"
+      ]
+    }
+  ]
+}

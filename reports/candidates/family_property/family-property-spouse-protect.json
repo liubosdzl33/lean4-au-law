@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:26:44.104856+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "79A",
+  "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79A Setting aside of orders altering property interests",
+  "extractor_version": 5,
+  "provision_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+  "focus": "2",
+  "focus_span": {
+    "start": 3675,
+    "end": 3897,
+    "sha256": "7c8edbb2aed91e275a07eec0d61be55b9a4ca6b5f98983bb594bba3bfa8b5e73"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What protection is required under subsection 79A(2)?",
+  "usage": {
+    "elapsed_ms": 1850.87,
+    "prompt_sha256": "5f9b9809331c5bceb275fa2cd4571111973ec0a4a3c4660f2bddeb4f2efc5937",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 340,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 166,
+    "load_duration_ns": 137844739
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1850.87,
+        "prompt_sha256": "5f9b9809331c5bceb275fa2cd4571111973ec0a4a3c4660f2bddeb4f2efc5937",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 340,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 166,
+        "load_duration_ns": 137844739
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "protection_required",
+    "meaning": "true means a court must make an order proper for the protection of a bona fide purchaser or other person interested",
+    "inputs": [
+      "bona_fide_purchaser",
+      "other_person_interested"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "bona_fide_purchaser",
+          "value": true
+        },
+        {
+          "input": "other_person_interested",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the definition of 'bona fide purchaser' or 'other person interested'",
+      "does not model the criteria for an 'order proper for the protection' of such persons"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "bona_fide_purchaser"
+      },
+      {
+        "var": "other_person_interested"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3675,
+    "end": 3896,
+    "sha256": "3440bf2c98d536ed3d9b2f49feb490fc76c699a3ee298c5542b2b199fa021907"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

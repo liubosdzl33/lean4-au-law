@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:27:58.307076+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90SM",
+  "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SM Alteration of property interests",
+  "extractor_version": 5,
+  "provision_sha256": "c7e6de2465e42c52f8dbd8dd8f247ae5aafad9f42bfce3cea81791cdc6f32fa6",
+  "focus": "3",
+  "focus_span": {
+    "start": 1571,
+    "end": 2451,
+    "sha256": "aab167ef955640a25b1ccbfac00f0fd7e010f1a56647c87d1d62428fbbf0f505"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What must be identified under subsection 90SM(3)?",
+  "usage": {
+    "elapsed_ms": 1206.72,
+    "prompt_sha256": "616cef50f4c61e7ffd4f7a853deeac7e8097ea889abe458b2325f2344c212b57",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 521,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 93,
+    "load_duration_ns": 128573881
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1206.72,
+        "prompt_sha256": "616cef50f4c61e7ffd4f7a853deeac7e8097ea889abe458b2325f2344c212b57",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 521,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 93,
+        "load_duration_ns": 128573881
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "gate_to_identify_property_interests",
+    "meaning": "true means the court must identify the existing legal and equitable rights and interests in any property of the parties to the de facto relationship or either of them",
+    "inputs": [
+      "notice_given"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "court_order_made",
+      "property_type"
+    ]
+  },
+  "formula": {
+    "var": "notice_given"
+  },
+  "evidence_span": {
+    "start": 1711,
+    "end": 1851,
+    "sha256": "0fa35145c7f2f4bafae44521cf59f6179e66aee8e65e628a3ccafdfd6803adee"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:24:26.001255+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "79",
+  "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79 Alteration of property interests",
+  "extractor_version": 5,
+  "provision_sha256": "2f2f472ec837aebe11d6031b67999e9394ecd6e818e698a9a9f0f7f6bbfc3aef",
+  "focus": "3",
+  "focus_span": {
+    "start": 1221,
+    "end": 2075,
+    "sha256": "700c0730a4d2686638a7a2a17f8ecf2c9aa4ba6a3f5fb4986005a261517e3b92"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What must be identified under subsection 79(3)?",
+  "usage": {
+    "elapsed_ms": 1666.61,
+    "prompt_sha256": "1ce56b6c205d9712bb7cc4d40b47a67f29377b49dc0fc4797cd3d39ac885f5c3",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 488,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 138,
+    "load_duration_ns": 136768903
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1666.61,
+        "prompt_sha256": "1ce56b6c205d9712bb7cc4d40b47a67f29377b49dc0fc4797cd3d39ac885f5c3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 488,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 138,
+        "load_duration_ns": 136768903
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "must_identify_property_rights",
+    "meaning": "true means the court must identify the legal and equitable rights and interests in property of the parties to the marriage or either of them",
+    "inputs": [
+      "notice_given",
+      "party_involved"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "party_involved",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "notice_given",
+          "value": true
+        },
+        {
+          "input": "party_involved",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "liabilities_not_modelled",
+      "companion_animal_exemption_not_modelled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "party_involved"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "notice_given"
+          },
+          {
+            "var": "party_involved"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1361,
+    "end": 1488,
+    "sha256": "ddedc3e1612b9dec0c4d4ee3a3a81afeb494351c199bb3334edb19a7a285a7e7"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

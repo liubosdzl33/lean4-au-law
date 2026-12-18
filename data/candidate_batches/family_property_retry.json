@@ -1,0 +1,39 @@
+{
+  "jobs": [
+    {
+      "name": "family-property-spouse-property-power",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "focus": "1",
+      "task": "When may interests of the spouses in their property be altered under subsection 79(1)?"
+    },
+    {
+      "name": "family-property-spouse-future",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "focus": "5",
+      "task": "Are age and health relevant under paragraph 79(5)(b)?"
+    },
+    {
+      "name": "family-property-spouse-general",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:19018ba8a39e259cd9cf249ec855d1ef3b264f8b8087291206ea86c7158b9707",
+      "focus": "1",
+      "task": "May the court order payment of a lump sum under paragraph 80(1)(a)?"
+    },
+    {
+      "name": "family-property-spouse-final-relations",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:5d62b4c6dad493f6d886240c2c8d8adf700a8a7483873df29a600f7cc5fbf1d7",
+      "focus": "",
+      "task": "Does section 81 apply to proceedings under section 78?"
+    },
+    {
+      "name": "family-property-defacto-contributions",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "focus": "4",
+      "task": "Is a non-financial contribution relevant under paragraph 90SM(4)(b)?"
+    }
+  ]
+}

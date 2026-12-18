@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "family-law-act-1975",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "extractor_version": 5,
+  "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+  "focus": "1",
+  "focus_sha256": "388f5951c9cec89c0ddd2b51a7116cdeaf9aea7eacbe091fdea3490669b0865e",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2771.45,
+        "prompt_sha256": "dcae0fe9fd54b74ef43bb0de92dcfa747bd2ff5c79af2f8778e6d3a40e45b3ab",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 527,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 233,
+        "load_duration_ns": 133276316
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 4600.15,
+        "prompt_sha256": "bcd827cd7233289d2f51a4bcdb76beec188dfe0cec810c8ef0c04724d330b0b2",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 781,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 261,
+        "load_duration_ns": 130508242
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2718.27,
+        "prompt_sha256": "dfb56961b9158a2c8fd4d9b5e64f0b59d122d3c0aa1875935c61920dd36a8040",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 809,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 261,
+        "load_duration_ns": 133541301
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    }
+  ]
+}

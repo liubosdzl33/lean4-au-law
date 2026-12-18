@@ -1,0 +1,3300 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/family_property/family-property-spouse-just-equitable.json",
+      "candidate_sha256": "6e3c53a142d8ca45b54e5994388ecf82174cb2b6bcb479603ae5154d0f8923fe",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "reviewed_rule": "family_property_spousal_just_equitable",
+      "reviewed_formula_sha256": "b8021f03a11cff7802fd9bd7fab24f3989ec78f4a71e17df5dc6e8be0659b01e",
+      "assumptions": "Compare the necessary just and equitable finding. Other order requirements remain external.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-spouse-consent.json",
+      "candidate_sha256": "3f14efb2975dc731cee36b98c57a5264499b7fa0d445b4872bb2b97e4f88ff03",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "reviewed_rule": "family_property_spousal_consent",
+      "reviewed_formula_sha256": "0d4f722ccc9f567d01fe92a8f2c510b1e2c87471479f7a9974bd1ed2b060a61a",
+      "assumptions": "Assume a relevant existing order and an application under the variation provision.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-spouse-animal-factors.json",
+      "candidate_sha256": "8805e660eb0993be8e723b7c58fef79e4d3130724f8b4d5cf208a1cf6b2f2e29",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "reviewed_rule": "family_property_spousal_animal_factors",
+      "reviewed_formula_sha256": "9ff4a47cfd4e2c6c94182a868e9d67eb410003304d4189a85a1717927ca26e0b",
+      "assumptions": "Each flag represents relevance of a listed consideration. The draft conjoins the flags; the reviewed screen detects any relevant factor.",
+      "assignments": 256,
+      "differences": 254,
+      "counterexamples": [
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": false,
+            "other": false,
+            "ownership": false,
+            "violence": true
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": false,
+            "care_maintenance": false,
+            "family_violence": true,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": false,
+            "careAndCost": false,
+            "familyViolence": true,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": false,
+            "other": false,
+            "ownership": true,
+            "violence": false
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": true,
+            "care_maintenance": false,
+            "family_violence": false,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": true,
+            "careAndCost": false,
+            "familyViolence": false,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": false,
+            "other": false,
+            "ownership": true,
+            "violence": true
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": true,
+            "care_maintenance": false,
+            "family_violence": true,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": true,
+            "careAndCost": false,
+            "familyViolence": true,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": false,
+            "other": true,
+            "ownership": false,
+            "violence": false
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": false,
+            "care_maintenance": false,
+            "family_violence": false,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": true
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": false,
+            "careAndCost": false,
+            "familyViolence": false,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": false,
+            "other": true,
+            "ownership": false,
+            "violence": true
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": false,
+            "care_maintenance": false,
+            "family_violence": true,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": true
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": false,
+            "careAndCost": false,
+            "familyViolence": true,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": false,
+            "other": true,
+            "ownership": true,
+            "violence": false
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": true,
+            "care_maintenance": false,
+            "family_violence": false,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": true
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": true,
+            "careAndCost": false,
+            "familyViolence": false,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": false,
+            "other": true,
+            "ownership": true,
+            "violence": true
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": true,
+            "care_maintenance": false,
+            "family_violence": true,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": true
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": true,
+            "careAndCost": false,
+            "familyViolence": true,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": true,
+            "other": false,
+            "ownership": false,
+            "violence": false
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": false,
+            "care_maintenance": false,
+            "family_violence": false,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": true,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": false,
+            "careAndCost": false,
+            "familyViolence": false,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": true,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": true,
+            "other": false,
+            "ownership": false,
+            "violence": true
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": false,
+            "care_maintenance": false,
+            "family_violence": true,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": true,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": false,
+            "careAndCost": false,
+            "familyViolence": true,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": true,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": true,
+            "other": false,
+            "ownership": true,
+            "violence": false
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": true,
+            "care_maintenance": false,
+            "family_violence": false,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": true,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": true,
+            "careAndCost": false,
+            "familyViolence": false,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": true,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": true,
+            "other": false,
+            "ownership": true,
+            "violence": true
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": true,
+            "care_maintenance": false,
+            "family_violence": true,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": true,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": true,
+            "careAndCost": false,
+            "familyViolence": true,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": true,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": true,
+            "other": true,
+            "ownership": false,
+            "violence": false
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": false,
+            "care_maintenance": false,
+            "family_violence": false,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": true,
+            "other_circumstances": true
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": false,
+            "careAndCost": false,
+            "familyViolence": false,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": true,
+            "otherJustice": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": true,
+            "other": true,
+            "ownership": false,
+            "violence": true
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": false,
+            "care_maintenance": false,
+            "family_violence": true,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": true,
+            "other_circumstances": true
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": false,
+            "careAndCost": false,
+            "familyViolence": true,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": true,
+            "otherJustice": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": true,
+            "other": true,
+            "ownership": true,
+            "violence": false
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": true,
+            "care_maintenance": false,
+            "family_violence": false,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": true,
+            "other_circumstances": true
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": true,
+            "careAndCost": false,
+            "familyViolence": false,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": true,
+            "otherJustice": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": true,
+            "other": true,
+            "ownership": true,
+            "violence": true
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": true,
+            "care_maintenance": false,
+            "family_violence": true,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": true,
+            "other_circumstances": true
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": true,
+            "careAndCost": false,
+            "familyViolence": true,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": true,
+            "otherJustice": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": true,
+            "future": false,
+            "other": false,
+            "ownership": false,
+            "violence": false
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": false,
+            "care_maintenance": false,
+            "family_violence": false,
+            "cruelty_abuse": true,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": false,
+            "careAndCost": false,
+            "familyViolence": false,
+            "crueltyOrAbuse": true,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": true,
+            "future": false,
+            "other": false,
+            "ownership": false,
+            "violence": true
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": false,
+            "care_maintenance": false,
+            "family_violence": true,
+            "cruelty_abuse": true,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": false,
+            "careAndCost": false,
+            "familyViolence": true,
+            "crueltyOrAbuse": true,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": true,
+            "future": false,
+            "other": false,
+            "ownership": true,
+            "violence": false
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": true,
+            "care_maintenance": false,
+            "family_violence": false,
+            "cruelty_abuse": true,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": true,
+            "careAndCost": false,
+            "familyViolence": false,
+            "crueltyOrAbuse": true,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": true,
+            "future": false,
+            "other": false,
+            "ownership": true,
+            "violence": true
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": true,
+            "care_maintenance": false,
+            "family_violence": true,
+            "cruelty_abuse": true,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": true,
+            "careAndCost": false,
+            "familyViolence": true,
+            "crueltyOrAbuse": true,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": true,
+            "future": false,
+            "other": true,
+            "ownership": false,
+            "violence": false
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": false,
+            "care_maintenance": false,
+            "family_violence": false,
+            "cruelty_abuse": true,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": true
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": false,
+            "careAndCost": false,
+            "familyViolence": false,
+            "crueltyOrAbuse": true,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-spouse-animal-order.json",
+      "candidate_sha256": "d9703a76a86d4147988b3b3a778be3598e94cc43f46d322d44f1ca1693f706df",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "reviewed_rule": "family_property_spousal_animal_order",
+      "reviewed_formula_sha256": "06cd55301fe4d88e4352c69654c59ec86412e5711d1952cf2e80740897ee1348",
+      "assumptions": "Assume property settlement proceedings concerning a companion animal. Owner and transfer include the statutory eligibility and consent conditions.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-spouse-set-aside.json",
+      "candidate_sha256": "0aba6359749cdf384fbbfa6f8ab12803d2d8deacd889394625ec37a90f1ccbd8",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "reviewed_rule": "family_property_spousal_discretion",
+      "reviewed_formula_sha256": "4be143a18c3dfbe00e0ab1854be974c342ba689d5a4bb3cbc2dcfdd19f57a5d0",
+      "assumptions": "Assume an affected applicant. Each ground includes its statutory qualifications, including the child and carer conditions for hardship.",
+      "assignments": 32,
+      "differences": 30,
+      "counterexamples": [
+        {
+          "assignment": {
+            "default": false,
+            "hardship": false,
+            "impracticable": false,
+            "miscarriage": false,
+            "proceeds": true
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": false,
+            "impracticable_to_carry_out": false,
+            "default_and_just_equitable": false,
+            "child_hardship": false,
+            "proceeds_of_crime_order": true
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": false,
+            "impracticable": false,
+            "default": false,
+            "hardship": false,
+            "proceeds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": false,
+            "impracticable": false,
+            "miscarriage": true,
+            "proceeds": false
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": true,
+            "impracticable_to_carry_out": false,
+            "default_and_just_equitable": false,
+            "child_hardship": false,
+            "proceeds_of_crime_order": false
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": true,
+            "impracticable": false,
+            "default": false,
+            "hardship": false,
+            "proceeds": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": false,
+            "impracticable": false,
+            "miscarriage": true,
+            "proceeds": true
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": true,
+            "impracticable_to_carry_out": false,
+            "default_and_just_equitable": false,
+            "child_hardship": false,
+            "proceeds_of_crime_order": true
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": true,
+            "impracticable": false,
+            "default": false,
+            "hardship": false,
+            "proceeds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": false,
+            "impracticable": true,
+            "miscarriage": false,
+            "proceeds": false
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": false,
+            "impracticable_to_carry_out": true,
+            "default_and_just_equitable": false,
+            "child_hardship": false,
+            "proceeds_of_crime_order": false
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": false,
+            "impracticable": true,
+            "default": false,
+            "hardship": false,
+            "proceeds": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": false,
+            "impracticable": true,
+            "miscarriage": false,
+            "proceeds": true
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": false,
+            "impracticable_to_carry_out": true,
+            "default_and_just_equitable": false,
+            "child_hardship": false,
+            "proceeds_of_crime_order": true
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": false,
+            "impracticable": true,
+            "default": false,
+            "hardship": false,
+            "proceeds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": false,
+            "impracticable": true,
+            "miscarriage": true,
+            "proceeds": false
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": true,
+            "impracticable_to_carry_out": true,
+            "default_and_just_equitable": false,
+            "child_hardship": false,
+            "proceeds_of_crime_order": false
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": true,
+            "impracticable": true,
+            "default": false,
+            "hardship": false,
+            "proceeds": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": false,
+            "impracticable": true,
+            "miscarriage": true,
+            "proceeds": true
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": true,
+            "impracticable_to_carry_out": true,
+            "default_and_just_equitable": false,
+            "child_hardship": false,
+            "proceeds_of_crime_order": true
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": true,
+            "impracticable": true,
+            "default": false,
+            "hardship": false,
+            "proceeds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": true,
+            "impracticable": false,
+            "miscarriage": false,
+            "proceeds": false
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": false,
+            "impracticable_to_carry_out": false,
+            "default_and_just_equitable": false,
+            "child_hardship": true,
+            "proceeds_of_crime_order": false
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": false,
+            "impracticable": false,
+            "default": false,
+            "hardship": true,
+            "proceeds": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": true,
+            "impracticable": false,
+            "miscarriage": false,
+            "proceeds": true
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": false,
+            "impracticable_to_carry_out": false,
+            "default_and_just_equitable": false,
+            "child_hardship": true,
+            "proceeds_of_crime_order": true
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": false,
+            "impracticable": false,
+            "default": false,
+            "hardship": true,
+            "proceeds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": true,
+            "impracticable": false,
+            "miscarriage": true,
+            "proceeds": false
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": true,
+            "impracticable_to_carry_out": false,
+            "default_and_just_equitable": false,
+            "child_hardship": true,
+            "proceeds_of_crime_order": false
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": true,
+            "impracticable": false,
+            "default": false,
+            "hardship": true,
+            "proceeds": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": true,
+            "impracticable": false,
+            "miscarriage": true,
+            "proceeds": true
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": true,
+            "impracticable_to_carry_out": false,
+            "default_and_just_equitable": false,
+            "child_hardship": true,
+            "proceeds_of_crime_order": true
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": true,
+            "impracticable": false,
+            "default": false,
+            "hardship": true,
+            "proceeds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": true,
+            "impracticable": true,
+            "miscarriage": false,
+            "proceeds": false
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": false,
+            "impracticable_to_carry_out": true,
+            "default_and_just_equitable": false,
+            "child_hardship": true,
+            "proceeds_of_crime_order": false
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": false,
+            "impracticable": true,
+            "default": false,
+            "hardship": true,
+            "proceeds": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": true,
+            "impracticable": true,
+            "miscarriage": false,
+            "proceeds": true
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": false,
+            "impracticable_to_carry_out": true,
+            "default_and_just_equitable": false,
+            "child_hardship": true,
+            "proceeds_of_crime_order": true
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": false,
+            "impracticable": true,
+            "default": false,
+            "hardship": true,
+            "proceeds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": true,
+            "impracticable": true,
+            "miscarriage": true,
+            "proceeds": false
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": true,
+            "impracticable_to_carry_out": true,
+            "default_and_just_equitable": false,
+            "child_hardship": true,
+            "proceeds_of_crime_order": false
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": true,
+            "impracticable": true,
+            "default": false,
+            "hardship": true,
+            "proceeds": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": true,
+            "impracticable": true,
+            "miscarriage": true,
+            "proceeds": true
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": true,
+            "impracticable_to_carry_out": true,
+            "default_and_just_equitable": false,
+            "child_hardship": true,
+            "proceeds_of_crime_order": true
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": true,
+            "impracticable": true,
+            "default": false,
+            "hardship": true,
+            "proceeds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": true,
+            "hardship": false,
+            "impracticable": false,
+            "miscarriage": false,
+            "proceeds": false
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": false,
+            "impracticable_to_carry_out": false,
+            "default_and_just_equitable": true,
+            "child_hardship": false,
+            "proceeds_of_crime_order": false
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": false,
+            "impracticable": false,
+            "default": true,
+            "hardship": false,
+            "proceeds": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": true,
+            "hardship": false,
+            "impracticable": false,
+            "miscarriage": false,
+            "proceeds": true
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": false,
+            "impracticable_to_carry_out": false,
+            "default_and_just_equitable": true,
+            "child_hardship": false,
+            "proceeds_of_crime_order": true
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": false,
+            "impracticable": false,
+            "default": true,
+            "hardship": false,
+            "proceeds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": true,
+            "hardship": false,
+            "impracticable": false,
+            "miscarriage": true,
+            "proceeds": false
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": true,
+            "impracticable_to_carry_out": false,
+            "default_and_just_equitable": true,
+            "child_hardship": false,
+            "proceeds_of_crime_order": false
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": true,
+            "impracticable": false,
+            "default": true,
+            "hardship": false,
+            "proceeds": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": true,
+            "hardship": false,
+            "impracticable": false,
+            "miscarriage": true,
+            "proceeds": true
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": true,
+            "impracticable_to_carry_out": false,
+            "default_and_just_equitable": true,
+            "child_hardship": false,
+            "proceeds_of_crime_order": true
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": true,
+            "impracticable": false,
+            "default": true,
+            "hardship": false,
+            "proceeds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": true,
+            "hardship": false,
+            "impracticable": true,
+            "miscarriage": false,
+            "proceeds": false
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": false,
+            "impracticable_to_carry_out": true,
+            "default_and_just_equitable": true,
+            "child_hardship": false,
+            "proceeds_of_crime_order": false
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": false,
+            "impracticable": true,
+            "default": true,
+            "hardship": false,
+            "proceeds": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-defacto-just-equitable.json",
+      "candidate_sha256": "d1d07f712b1926c48ba1d4a1a70c7453fa513257ca03e65d3594d717ea492134",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "reviewed_rule": "family_property_defacto_just_equitable",
+      "reviewed_formula_sha256": "b8021f03a11cff7802fd9bd7fab24f3989ec78f4a71e17df5dc6e8be0659b01e",
+      "assumptions": "Compare the necessary just and equitable finding. Other order requirements remain external.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-defacto-consent.json",
+      "candidate_sha256": "850860228ed0416bde2091928c6e4b4306e0dc763b0dcbc41143f9f6bac6e52b",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "reviewed_rule": "family_property_defacto_consent",
+      "reviewed_formula_sha256": "0d4f722ccc9f567d01fe92a8f2c510b1e2c87471479f7a9974bd1ed2b060a61a",
+      "assumptions": "Assume a relevant existing order and an application under the variation provision.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-defacto-animal-factors.json",
+      "candidate_sha256": "a11509aad65f4c6faa5ef4fa472f98de43c5058bf530ce339d08eef727b29155",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "reviewed_rule": "family_property_defacto_animal_factors",
+      "reviewed_formula_sha256": "9ff4a47cfd4e2c6c94182a868e9d67eb410003304d4189a85a1717927ca26e0b",
+      "assumptions": "Each flag represents relevance of a listed consideration. The draft conjoins the flags; the reviewed screen detects any relevant factor.",
+      "assignments": 256,
+      "differences": 254,
+      "counterexamples": [
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": false,
+            "other": false,
+            "ownership": false,
+            "violence": true
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": false,
+            "care_maintenance": false,
+            "family_violence": true,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": false,
+            "careAndCost": false,
+            "familyViolence": true,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": false,
+            "other": false,
+            "ownership": true,
+            "violence": false
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": true,
+            "care_maintenance": false,
+            "family_violence": false,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": true,
+            "careAndCost": false,
+            "familyViolence": false,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": false,
+            "other": false,
+            "ownership": true,
+            "violence": true
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": true,
+            "care_maintenance": false,
+            "family_violence": true,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": true,
+            "careAndCost": false,
+            "familyViolence": true,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": false,
+            "other": true,
+            "ownership": false,
+            "violence": false
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": false,
+            "care_maintenance": false,
+            "family_violence": false,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": true
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": false,
+            "careAndCost": false,
+            "familyViolence": false,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": false,
+            "other": true,
+            "ownership": false,
+            "violence": true
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": false,
+            "care_maintenance": false,
+            "family_violence": true,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": true
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": false,
+            "careAndCost": false,
+            "familyViolence": true,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": false,
+            "other": true,
+            "ownership": true,
+            "violence": false
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": true,
+            "care_maintenance": false,
+            "family_violence": false,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": true
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": true,
+            "careAndCost": false,
+            "familyViolence": false,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": false,
+            "other": true,
+            "ownership": true,
+            "violence": true
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": true,
+            "care_maintenance": false,
+            "family_violence": true,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": true
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": true,
+            "careAndCost": false,
+            "familyViolence": true,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": true,
+            "other": false,
+            "ownership": false,
+            "violence": false
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": false,
+            "care_maintenance": false,
+            "family_violence": false,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": true,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": false,
+            "careAndCost": false,
+            "familyViolence": false,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": true,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": true,
+            "other": false,
+            "ownership": false,
+            "violence": true
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": false,
+            "care_maintenance": false,
+            "family_violence": true,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": true,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": false,
+            "careAndCost": false,
+            "familyViolence": true,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": true,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": true,
+            "other": false,
+            "ownership": true,
+            "violence": false
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": true,
+            "care_maintenance": false,
+            "family_violence": false,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": true,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": true,
+            "careAndCost": false,
+            "familyViolence": false,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": true,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": true,
+            "other": false,
+            "ownership": true,
+            "violence": true
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": true,
+            "care_maintenance": false,
+            "family_violence": true,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": true,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": true,
+            "careAndCost": false,
+            "familyViolence": true,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": true,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": true,
+            "other": true,
+            "ownership": false,
+            "violence": false
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": false,
+            "care_maintenance": false,
+            "family_violence": false,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": true,
+            "other_circumstances": true
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": false,
+            "careAndCost": false,
+            "familyViolence": false,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": true,
+            "otherJustice": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": true,
+            "other": true,
+            "ownership": false,
+            "violence": true
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": false,
+            "care_maintenance": false,
+            "family_violence": true,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": true,
+            "other_circumstances": true
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": false,
+            "careAndCost": false,
+            "familyViolence": true,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": true,
+            "otherJustice": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": true,
+            "other": true,
+            "ownership": true,
+            "violence": false
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": true,
+            "care_maintenance": false,
+            "family_violence": false,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": true,
+            "other_circumstances": true
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": true,
+            "careAndCost": false,
+            "familyViolence": false,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": true,
+            "otherJustice": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": false,
+            "future": true,
+            "other": true,
+            "ownership": true,
+            "violence": true
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": true,
+            "care_maintenance": false,
+            "family_violence": true,
+            "cruelty_abuse": false,
+            "attachment": false,
+            "future_care_ability": true,
+            "other_circumstances": true
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": true,
+            "careAndCost": false,
+            "familyViolence": true,
+            "crueltyOrAbuse": false,
+            "attachment": false,
+            "futureCareAbility": true,
+            "otherJustice": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": true,
+            "future": false,
+            "other": false,
+            "ownership": false,
+            "violence": false
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": false,
+            "care_maintenance": false,
+            "family_violence": false,
+            "cruelty_abuse": true,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": false,
+            "careAndCost": false,
+            "familyViolence": false,
+            "crueltyOrAbuse": true,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": true,
+            "future": false,
+            "other": false,
+            "ownership": false,
+            "violence": true
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": false,
+            "care_maintenance": false,
+            "family_violence": true,
+            "cruelty_abuse": true,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": false,
+            "careAndCost": false,
+            "familyViolence": true,
+            "crueltyOrAbuse": true,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": true,
+            "future": false,
+            "other": false,
+            "ownership": true,
+            "violence": false
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": true,
+            "care_maintenance": false,
+            "family_violence": false,
+            "cruelty_abuse": true,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": true,
+            "careAndCost": false,
+            "familyViolence": false,
+            "crueltyOrAbuse": true,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": true,
+            "future": false,
+            "other": false,
+            "ownership": true,
+            "violence": true
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": true,
+            "care_maintenance": false,
+            "family_violence": true,
+            "cruelty_abuse": true,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": false
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": true,
+            "careAndCost": false,
+            "familyViolence": true,
+            "crueltyOrAbuse": true,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "acquisition": false,
+            "attachment": false,
+            "care": false,
+            "cruelty": true,
+            "future": false,
+            "other": true,
+            "ownership": false,
+            "violence": false
+          },
+          "candidate_inputs": {
+            "circumstances_acquired": false,
+            "ownership_possession": false,
+            "care_maintenance": false,
+            "family_violence": false,
+            "cruelty_abuse": true,
+            "attachment": false,
+            "future_care_ability": false,
+            "other_circumstances": true
+          },
+          "reviewed_inputs": {
+            "acquisition": false,
+            "ownershipPossession": false,
+            "careAndCost": false,
+            "familyViolence": false,
+            "crueltyOrAbuse": true,
+            "attachment": false,
+            "futureCareAbility": false,
+            "otherJustice": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-defacto-animal-order.json",
+      "candidate_sha256": "1b2835afee940b2d29faed8ec751d0a0663c45c7588066d439a62e29c99ff7bf",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "reviewed_rule": "family_property_defacto_animal_order",
+      "reviewed_formula_sha256": "06cd55301fe4d88e4352c69654c59ec86412e5711d1952cf2e80740897ee1348",
+      "assumptions": "Assume property settlement proceedings concerning a companion animal. Owner and transfer include the statutory eligibility and consent conditions.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-defacto-set-aside.json",
+      "candidate_sha256": "a97e4a2af42fd6edde40717beb5097038e7eb9eb808864db0e66d84ec5c13678",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "reviewed_rule": "family_property_defacto_discretion",
+      "reviewed_formula_sha256": "4be143a18c3dfbe00e0ab1854be974c342ba689d5a4bb3cbc2dcfdd19f57a5d0",
+      "assumptions": "Assume an affected applicant. Each ground includes its statutory qualifications, including the child and carer conditions for hardship.",
+      "assignments": 32,
+      "differences": 30,
+      "counterexamples": [
+        {
+          "assignment": {
+            "default": false,
+            "hardship": false,
+            "impracticable": false,
+            "miscarriage": false,
+            "proceeds": true
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": false,
+            "impracticable_carry_out": false,
+            "default_and_just_equitable": false,
+            "child_hardship": false,
+            "proceeds_of_crime_order": true
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": false,
+            "impracticable": false,
+            "default": false,
+            "hardship": false,
+            "proceeds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": false,
+            "impracticable": false,
+            "miscarriage": true,
+            "proceeds": false
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": true,
+            "impracticable_carry_out": false,
+            "default_and_just_equitable": false,
+            "child_hardship": false,
+            "proceeds_of_crime_order": false
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": true,
+            "impracticable": false,
+            "default": false,
+            "hardship": false,
+            "proceeds": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": false,
+            "impracticable": false,
+            "miscarriage": true,
+            "proceeds": true
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": true,
+            "impracticable_carry_out": false,
+            "default_and_just_equitable": false,
+            "child_hardship": false,
+            "proceeds_of_crime_order": true
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": true,
+            "impracticable": false,
+            "default": false,
+            "hardship": false,
+            "proceeds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": false,
+            "impracticable": true,
+            "miscarriage": false,
+            "proceeds": false
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": false,
+            "impracticable_carry_out": true,
+            "default_and_just_equitable": false,
+            "child_hardship": false,
+            "proceeds_of_crime_order": false
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": false,
+            "impracticable": true,
+            "default": false,
+            "hardship": false,
+            "proceeds": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": false,
+            "impracticable": true,
+            "miscarriage": false,
+            "proceeds": true
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": false,
+            "impracticable_carry_out": true,
+            "default_and_just_equitable": false,
+            "child_hardship": false,
+            "proceeds_of_crime_order": true
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": false,
+            "impracticable": true,
+            "default": false,
+            "hardship": false,
+            "proceeds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": false,
+            "impracticable": true,
+            "miscarriage": true,
+            "proceeds": false
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": true,
+            "impracticable_carry_out": true,
+            "default_and_just_equitable": false,
+            "child_hardship": false,
+            "proceeds_of_crime_order": false
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": true,
+            "impracticable": true,
+            "default": false,
+            "hardship": false,
+            "proceeds": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": false,
+            "impracticable": true,
+            "miscarriage": true,
+            "proceeds": true
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": true,
+            "impracticable_carry_out": true,
+            "default_and_just_equitable": false,
+            "child_hardship": false,
+            "proceeds_of_crime_order": true
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": true,
+            "impracticable": true,
+            "default": false,
+            "hardship": false,
+            "proceeds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": true,
+            "impracticable": false,
+            "miscarriage": false,
+            "proceeds": false
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": false,
+            "impracticable_carry_out": false,
+            "default_and_just_equitable": false,
+            "child_hardship": true,
+            "proceeds_of_crime_order": false
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": false,
+            "impracticable": false,
+            "default": false,
+            "hardship": true,
+            "proceeds": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": true,
+            "impracticable": false,
+            "miscarriage": false,
+            "proceeds": true
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": false,
+            "impracticable_carry_out": false,
+            "default_and_just_equitable": false,
+            "child_hardship": true,
+            "proceeds_of_crime_order": true
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": false,
+            "impracticable": false,
+            "default": false,
+            "hardship": true,
+            "proceeds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": true,
+            "impracticable": false,
+            "miscarriage": true,
+            "proceeds": false
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": true,
+            "impracticable_carry_out": false,
+            "default_and_just_equitable": false,
+            "child_hardship": true,
+            "proceeds_of_crime_order": false
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": true,
+            "impracticable": false,
+            "default": false,
+            "hardship": true,
+            "proceeds": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": true,
+            "impracticable": false,
+            "miscarriage": true,
+            "proceeds": true
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": true,
+            "impracticable_carry_out": false,
+            "default_and_just_equitable": false,
+            "child_hardship": true,
+            "proceeds_of_crime_order": true
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": true,
+            "impracticable": false,
+            "default": false,
+            "hardship": true,
+            "proceeds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": true,
+            "impracticable": true,
+            "miscarriage": false,
+            "proceeds": false
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": false,
+            "impracticable_carry_out": true,
+            "default_and_just_equitable": false,
+            "child_hardship": true,
+            "proceeds_of_crime_order": false
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": false,
+            "impracticable": true,
+            "default": false,
+            "hardship": true,
+            "proceeds": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": true,
+            "impracticable": true,
+            "miscarriage": false,
+            "proceeds": true
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": false,
+            "impracticable_carry_out": true,
+            "default_and_just_equitable": false,
+            "child_hardship": true,
+            "proceeds_of_crime_order": true
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": false,
+            "impracticable": true,
+            "default": false,
+            "hardship": true,
+            "proceeds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": true,
+            "impracticable": true,
+            "miscarriage": true,
+            "proceeds": false
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": true,
+            "impracticable_carry_out": true,
+            "default_and_just_equitable": false,
+            "child_hardship": true,
+            "proceeds_of_crime_order": false
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": true,
+            "impracticable": true,
+            "default": false,
+            "hardship": true,
+            "proceeds": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": false,
+            "hardship": true,
+            "impracticable": true,
+            "miscarriage": true,
+            "proceeds": true
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": true,
+            "impracticable_carry_out": true,
+            "default_and_just_equitable": false,
+            "child_hardship": true,
+            "proceeds_of_crime_order": true
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": true,
+            "impracticable": true,
+            "default": false,
+            "hardship": true,
+            "proceeds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": true,
+            "hardship": false,
+            "impracticable": false,
+            "miscarriage": false,
+            "proceeds": false
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": false,
+            "impracticable_carry_out": false,
+            "default_and_just_equitable": true,
+            "child_hardship": false,
+            "proceeds_of_crime_order": false
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": false,
+            "impracticable": false,
+            "default": true,
+            "hardship": false,
+            "proceeds": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": true,
+            "hardship": false,
+            "impracticable": false,
+            "miscarriage": false,
+            "proceeds": true
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": false,
+            "impracticable_carry_out": false,
+            "default_and_just_equitable": true,
+            "child_hardship": false,
+            "proceeds_of_crime_order": true
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": false,
+            "impracticable": false,
+            "default": true,
+            "hardship": false,
+            "proceeds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": true,
+            "hardship": false,
+            "impracticable": false,
+            "miscarriage": true,
+            "proceeds": false
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": true,
+            "impracticable_carry_out": false,
+            "default_and_just_equitable": true,
+            "child_hardship": false,
+            "proceeds_of_crime_order": false
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": true,
+            "impracticable": false,
+            "default": true,
+            "hardship": false,
+            "proceeds": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": true,
+            "hardship": false,
+            "impracticable": false,
+            "miscarriage": true,
+            "proceeds": true
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": true,
+            "impracticable_carry_out": false,
+            "default_and_just_equitable": true,
+            "child_hardship": false,
+            "proceeds_of_crime_order": true
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": true,
+            "impracticable": false,
+            "default": true,
+            "hardship": false,
+            "proceeds": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "default": true,
+            "hardship": false,
+            "impracticable": true,
+            "miscarriage": false,
+            "proceeds": false
+          },
+          "candidate_inputs": {
+            "miscarriage_of_justice": false,
+            "impracticable_carry_out": true,
+            "default_and_just_equitable": true,
+            "child_hardship": false,
+            "proceeds_of_crime_order": false
+          },
+          "reviewed_inputs": {
+            "affectedApplicant": true,
+            "miscarriage": false,
+            "impracticable": true,
+            "default": true,
+            "hardship": false,
+            "proceeds": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-spouse-contributions.json",
+      "candidate_sha256": "20a10befc7cf480afbb6f9202bb0b952d119ee02080198af2660e25c182b7bc2",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "reviewed_rule": "family_property_spousal_contribution_factors",
+      "reviewed_formula_sha256": "d363de2c6865119a151766c4226e68b18c2ce1d1f93dfc0aae50b3e412aa526a",
+      "assumptions": "Flags denote relevance of each consideration. The draft requires all flags; the reviewed screen detects any relevant factor.",
+      "assignments": 128,
+      "differences": 126,
+      "counterexamples": [
+        {
+          "assignment": {
+            "earning": false,
+            "financial": false,
+            "nonfinancial": false,
+            "other": false,
+            "support": false,
+            "violence": false,
+            "welfare": true
+          },
+          "candidate_inputs": {
+            "financial_contribution_made": false,
+            "non_financial_contribution_made": false,
+            "contribution_to_family_welfare": true,
+            "effect_of_family_violence": false,
+            "effect_of_proposed_order_on_earning_capacity": false,
+            "other_orders_under_act": false,
+            "child_support_provided": false
+          },
+          "reviewed_inputs": {
+            "financial": false,
+            "nonFinancial": false,
+            "familyWelfare": true,
+            "violenceImpact": false,
+            "earningEffect": false,
+            "otherOrder": false,
+            "childSupport": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "earning": false,
+            "financial": false,
+            "nonfinancial": false,
+            "other": false,
+            "support": false,
+            "violence": true,
+            "welfare": false
+          },
+          "candidate_inputs": {
+            "financial_contribution_made": false,
+            "non_financial_contribution_made": false,
+            "contribution_to_family_welfare": false,
+            "effect_of_family_violence": true,
+            "effect_of_proposed_order_on_earning_capacity": false,
+            "other_orders_under_act": false,
+            "child_support_provided": false
+          },
+          "reviewed_inputs": {
+            "financial": false,
+            "nonFinancial": false,
+            "familyWelfare": false,
+            "violenceImpact": true,
+            "earningEffect": false,
+            "otherOrder": false,
+            "childSupport": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "earning": false,
+            "financial": false,
+            "nonfinancial": false,
+            "other": false,
+            "support": false,
+            "violence": true,
+            "welfare": true
+          },
+          "candidate_inputs": {
+            "financial_contribution_made": false,
+            "non_financial_contribution_made": false,
+            "contribution_to_family_welfare": true,
+            "effect_of_family_violence": true,
+            "effect_of_proposed_order_on_earning_capacity": false,
+            "other_orders_under_act": false,
+            "child_support_provided": false
+          },
+          "reviewed_inputs": {
+            "financial": false,
+            "nonFinancial": false,
+            "familyWelfare": true,
+            "violenceImpact": true,
+            "earningEffect": false,
+            "otherOrder": false,
+            "childSupport": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "earning": false,
+            "financial": false,
+            "nonfinancial": false,
+            "other": false,
+            "support": true,
+            "violence": false,
+            "welfare": false
+          },
+          "candidate_inputs": {
+            "financial_contribution_made": false,
+            "non_financial_contribution_made": false,
+            "contribution_to_family_welfare": false,
+            "effect_of_family_violence": false,
+            "effect_of_proposed_order_on_earning_capacity": false,
+            "other_orders_under_act": false,
+            "child_support_provided": true
+          },
+          "reviewed_inputs": {
+            "financial": false,
+            "nonFinancial": false,
+            "familyWelfare": false,
+            "violenceImpact": false,
+            "earningEffect": false,
+            "otherOrder": false,
+            "childSupport": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "earning": false,
+            "financial": false,
+            "nonfinancial": false,
+            "other": false,
+            "support": true,
+            "violence": false,
+            "welfare": true
+          },
+          "candidate_inputs": {
+            "financial_contribution_made": false,
+            "non_financial_contribution_made": false,
+            "contribution_to_family_welfare": true,
+            "effect_of_family_violence": false,
+            "effect_of_proposed_order_on_earning_capacity": false,
+            "other_orders_under_act": false,
+            "child_support_provided": true
+          },
+          "reviewed_inputs": {
+            "financial": false,
+            "nonFinancial": false,
+            "familyWelfare": true,
+            "violenceImpact": false,
+            "earningEffect": false,
+            "otherOrder": false,
+            "childSupport": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "earning": false,
+            "financial": false,
+            "nonfinancial": false,
+            "other": false,
+            "support": true,
+            "violence": true,
+            "welfare": false
+          },
+          "candidate_inputs": {
+            "financial_contribution_made": false,
+            "non_financial_contribution_made": false,
+            "contribution_to_family_welfare": false,
+            "effect_of_family_violence": true,
+            "effect_of_proposed_order_on_earning_capacity": false,
+            "other_orders_under_act": false,
+            "child_support_provided": true
+          },
+          "reviewed_inputs": {
+            "financial": false,
+            "nonFinancial": false,
+            "familyWelfare": false,
+            "violenceImpact": true,
+            "earningEffect": false,
+            "otherOrder": false,
+            "childSupport": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "earning": false,
+            "financial": false,
+            "nonfinancial": false,
+            "other": false,
+            "support": true,
+            "violence": true,
+            "welfare": true
+          },
+          "candidate_inputs": {
+            "financial_contribution_made": false,
+            "non_financial_contribution_made": false,
+            "contribution_to_family_welfare": true,
+            "effect_of_family_violence": true,
+            "effect_of_proposed_order_on_earning_capacity": false,
+            "other_orders_under_act": false,
+            "child_support_provided": true
+          },
+          "reviewed_inputs": {
+            "financial": false,
+            "nonFinancial": false,
+            "familyWelfare": true,
+            "violenceImpact": true,
+            "earningEffect": false,
+            "otherOrder": false,
+            "childSupport": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "earning": false,
+            "financial": false,
+            "nonfinancial": false,
+            "other": true,
+            "support": false,
+            "violence": false,
+            "welfare": false
+          },
+          "candidate_inputs": {
+            "financial_contribution_made": false,
+            "non_financial_contribution_made": false,
+            "contribution_to_family_welfare": false,
+            "effect_of_family_violence": false,
+            "effect_of_proposed_order_on_earning_capacity": false,
+            "other_orders_under_act": true,
+            "child_support_provided": false
+          },
+          "reviewed_inputs": {
+            "financial": false,
+            "nonFinancial": false,
+            "familyWelfare": false,
+            "violenceImpact": false,
+            "earningEffect": false,
+            "otherOrder": true,
+            "childSupport": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "earning": false,
+            "financial": false,
+            "nonfinancial": false,
+            "other": true,
+            "support": false,
+            "violence": false,
+            "welfare": true
+          },
+          "candidate_inputs": {
+            "financial_contribution_made": false,
+            "non_financial_contribution_made": false,
+            "contribution_to_family_welfare": true,
+            "effect_of_family_violence": false,
+            "effect_of_proposed_order_on_earning_capacity": false,
+            "other_orders_under_act": true,
+            "child_support_provided": false
+          },
+          "reviewed_inputs": {
+            "financial": false,
+            "nonFinancial": false,
+            "familyWelfare": true,
+            "violenceImpact": false,
+            "earningEffect": false,
+            "otherOrder": true,
+            "childSupport": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "earning": false,
+            "financial": false,
+            "nonfinancial": false,
+            "other": true,
+            "support": false,
+            "violence": true,
+            "welfare": false
+          },
+          "candidate_inputs": {
+            "financial_contribution_made": false,
+            "non_financial_contribution_made": false,
+            "contribution_to_family_welfare": false,
+            "effect_of_family_violence": true,
+            "effect_of_proposed_order_on_earning_capacity": false,
+            "other_orders_under_act": true,
+            "child_support_provided": false
+          },
+          "reviewed_inputs": {
+            "financial": false,
+            "nonFinancial": false,
+            "familyWelfare": false,
+            "violenceImpact": true,
+            "earningEffect": false,
+            "otherOrder": true,
+            "childSupport": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "earning": false,
+            "financial": false,
+            "nonfinancial": false,
+            "other": true,
+            "support": false,
+            "violence": true,
+            "welfare": true
+          },
+          "candidate_inputs": {
+            "financial_contribution_made": false,
+            "non_financial_contribution_made": false,
+            "contribution_to_family_welfare": true,
+            "effect_of_family_violence": true,
+            "effect_of_proposed_order_on_earning_capacity": false,
+            "other_orders_under_act": true,
+            "child_support_provided": false
+          },
+          "reviewed_inputs": {
+            "financial": false,
+            "nonFinancial": false,
+            "familyWelfare": true,
+            "violenceImpact": true,
+            "earningEffect": false,
+            "otherOrder": true,
+            "childSupport": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "earning": false,
+            "financial": false,
+            "nonfinancial": false,
+            "other": true,
+            "support": true,
+            "violence": false,
+            "welfare": false
+          },
+          "candidate_inputs": {
+            "financial_contribution_made": false,
+            "non_financial_contribution_made": false,
+            "contribution_to_family_welfare": false,
+            "effect_of_family_violence": false,
+            "effect_of_proposed_order_on_earning_capacity": false,
+            "other_orders_under_act": true,
+            "child_support_provided": true
+          },
+          "reviewed_inputs": {
+            "financial": false,
+            "nonFinancial": false,
+            "familyWelfare": false,
+            "violenceImpact": false,
+            "earningEffect": false,
+            "otherOrder": true,
+            "childSupport": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "earning": false,
+            "financial": false,
+            "nonfinancial": false,
+            "other": true,
+            "support": true,
+            "violence": false,
+            "welfare": true
+          },
+          "candidate_inputs": {
+            "financial_contribution_made": false,
+            "non_financial_contribution_made": false,
+            "contribution_to_family_welfare": true,
+            "effect_of_family_violence": false,
+            "effect_of_proposed_order_on_earning_capacity": false,
+            "other_orders_under_act": true,
+            "child_support_provided": true
+          },
+          "reviewed_inputs": {
+            "financial": false,
+            "nonFinancial": false,
+            "familyWelfare": true,
+            "violenceImpact": false,
+            "earningEffect": false,
+            "otherOrder": true,
+            "childSupport": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "earning": false,
+            "financial": false,
+            "nonfinancial": false,
+            "other": true,
+            "support": true,
+            "violence": true,
+            "welfare": false
+          },
+          "candidate_inputs": {
+            "financial_contribution_made": false,
+            "non_financial_contribution_made": false,
+            "contribution_to_family_welfare": false,
+            "effect_of_family_violence": true,
+            "effect_of_proposed_order_on_earning_capacity": false,
+            "other_orders_under_act": true,
+            "child_support_provided": true
+          },
+          "reviewed_inputs": {
+            "financial": false,
+            "nonFinancial": false,
+            "familyWelfare": false,
+            "violenceImpact": true,
+            "earningEffect": false,
+            "otherOrder": true,
+            "childSupport": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "earning": false,
+            "financial": false,
+            "nonfinancial": false,
+            "other": true,
+            "support": true,
+            "violence": true,
+            "welfare": true
+          },
+          "candidate_inputs": {
+            "financial_contribution_made": false,
+            "non_financial_contribution_made": false,
+            "contribution_to_family_welfare": true,
+            "effect_of_family_violence": true,
+            "effect_of_proposed_order_on_earning_capacity": false,
+            "other_orders_under_act": true,
+            "child_support_provided": true
+          },
+          "reviewed_inputs": {
+            "financial": false,
+            "nonFinancial": false,
+            "familyWelfare": true,
+            "violenceImpact": true,
+            "earningEffect": false,
+            "otherOrder": true,
+            "childSupport": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "earning": false,
+            "financial": false,
+            "nonfinancial": true,
+            "other": false,
+            "support": false,
+            "violence": false,
+            "welfare": false
+          },
+          "candidate_inputs": {
+            "financial_contribution_made": false,
+            "non_financial_contribution_made": true,
+            "contribution_to_family_welfare": false,
+            "effect_of_family_violence": false,
+            "effect_of_proposed_order_on_earning_capacity": false,
+            "other_orders_under_act": false,
+            "child_support_provided": false
+          },
+          "reviewed_inputs": {
+            "financial": false,
+            "nonFinancial": true,
+            "familyWelfare": false,
+            "violenceImpact": false,
+            "earningEffect": false,
+            "otherOrder": false,
+            "childSupport": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "earning": false,
+            "financial": false,
+            "nonfinancial": true,
+            "other": false,
+            "support": false,
+            "violence": false,
+            "welfare": true
+          },
+          "candidate_inputs": {
+            "financial_contribution_made": false,
+            "non_financial_contribution_made": true,
+            "contribution_to_family_welfare": true,
+            "effect_of_family_violence": false,
+            "effect_of_proposed_order_on_earning_capacity": false,
+            "other_orders_under_act": false,
+            "child_support_provided": false
+          },
+          "reviewed_inputs": {
+            "financial": false,
+            "nonFinancial": true,
+            "familyWelfare": true,
+            "violenceImpact": false,
+            "earningEffect": false,
+            "otherOrder": false,
+            "childSupport": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "earning": false,
+            "financial": false,
+            "nonfinancial": true,
+            "other": false,
+            "support": false,
+            "violence": true,
+            "welfare": false
+          },
+          "candidate_inputs": {
+            "financial_contribution_made": false,
+            "non_financial_contribution_made": true,
+            "contribution_to_family_welfare": false,
+            "effect_of_family_violence": true,
+            "effect_of_proposed_order_on_earning_capacity": false,
+            "other_orders_under_act": false,
+            "child_support_provided": false
+          },
+          "reviewed_inputs": {
+            "financial": false,
+            "nonFinancial": true,
+            "familyWelfare": false,
+            "violenceImpact": true,
+            "earningEffect": false,
+            "otherOrder": false,
+            "childSupport": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "earning": false,
+            "financial": false,
+            "nonfinancial": true,
+            "other": false,
+            "support": false,
+            "violence": true,
+            "welfare": true
+          },
+          "candidate_inputs": {
+            "financial_contribution_made": false,
+            "non_financial_contribution_made": true,
+            "contribution_to_family_welfare": true,
+            "effect_of_family_violence": true,
+            "effect_of_proposed_order_on_earning_capacity": false,
+            "other_orders_under_act": false,
+            "child_support_provided": false
+          },
+          "reviewed_inputs": {
+            "financial": false,
+            "nonFinancial": true,
+            "familyWelfare": true,
+            "violenceImpact": true,
+            "earningEffect": false,
+            "otherOrder": false,
+            "childSupport": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "earning": false,
+            "financial": false,
+            "nonfinancial": true,
+            "other": false,
+            "support": true,
+            "violence": false,
+            "welfare": false
+          },
+          "candidate_inputs": {
+            "financial_contribution_made": false,
+            "non_financial_contribution_made": true,
+            "contribution_to_family_welfare": false,
+            "effect_of_family_violence": false,
+            "effect_of_proposed_order_on_earning_capacity": false,
+            "other_orders_under_act": false,
+            "child_support_provided": true
+          },
+          "reviewed_inputs": {
+            "financial": false,
+            "nonFinancial": true,
+            "familyWelfare": false,
+            "violenceImpact": false,
+            "earningEffect": false,
+            "otherOrder": false,
+            "childSupport": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/family_property_retry/family-property-spouse-future.json",
+      "candidate_sha256": "b6ed733ce0ef74d3785ed48d2d0348ce3863464e8a6c810bbbded97275a53499",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "reviewed_rule": "family_property_spousal_future_personal",
+      "reviewed_formula_sha256": "2896d8931c36507b973fbe770e1f9e0056d45f7b6cf2e713ffa626d11ae2b495",
+      "assumptions": "Restrict comparison to age and health as a relevant factor. Other factors are set false for this illustration.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_property/family-property-defacto-future.json",
+      "candidate_sha256": "4526f0b82753b53bbcc5453e1378762d4cb957d6cf784c59a7356d8165a77e93",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "reviewed_rule": "family_property_defacto_future_personal",
+      "reviewed_formula_sha256": "2896d8931c36507b973fbe770e1f9e0056d45f7b6cf2e713ffa626d11ae2b495",
+      "assumptions": "Restrict comparison to the effect of family violence. The draft's subject flag is assumed true and other factors are false.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_property_retry/family-property-spouse-general.json",
+      "candidate_sha256": "baa1381277a656bbfee28612386efbdd1816734d1e24e20fe2382abf334b11d6",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:19018ba8a39e259cd9cf249ec855d1ef3b264f8b8087291206ea86c7158b9707",
+      "reviewed_rule": "family_property_spousal_payment_forms",
+      "reviewed_formula_sha256": "bedf70f0e6a0056b83e006429eb6146976421699f9bfd4565fe288f3d341372f",
+      "assumptions": "Restrict to lump sums, with the draft's additional exclusions supplied independently. The reviewed screen lists forms of order.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "act": false,
+            "lump": true,
+            "rules": false
+          },
+          "candidate_inputs": {
+            "lump_sum_ordered": true,
+            "not_excluded_by_rules": false,
+            "not_excluded_by_act": false
+          },
+          "reviewed_inputs": {
+            "lumpSum": true,
+            "periodicSum": false,
+            "propertyMaintenance": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "act": false,
+            "lump": true,
+            "rules": true
+          },
+          "candidate_inputs": {
+            "lump_sum_ordered": true,
+            "not_excluded_by_rules": true,
+            "not_excluded_by_act": false
+          },
+          "reviewed_inputs": {
+            "lumpSum": true,
+            "periodicSum": false,
+            "propertyMaintenance": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "act": true,
+            "lump": true,
+            "rules": false
+          },
+          "candidate_inputs": {
+            "lump_sum_ordered": true,
+            "not_excluded_by_rules": false,
+            "not_excluded_by_act": true
+          },
+          "reviewed_inputs": {
+            "lumpSum": true,
+            "periodicSum": false,
+            "propertyMaintenance": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "90eb08ff10bc8f1cbbb707ab822eaa089b27832d8f453a25e6ac4750aaf66fe3"
+}

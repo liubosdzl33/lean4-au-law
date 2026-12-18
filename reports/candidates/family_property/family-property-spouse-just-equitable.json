@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:24:21.062256+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "79",
+  "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79 Alteration of property interests",
+  "extractor_version": 5,
+  "provision_sha256": "2f2f472ec837aebe11d6031b67999e9394ecd6e818e698a9a9f0f7f6bbfc3aef",
+  "focus": "2",
+  "focus_span": {
+    "start": 1066,
+    "end": 1221,
+    "sha256": "89dfc1c3d1d49f4be6579c4de7ed18e9803b0bf2b40b250a4261a166c4a4894c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What condition must be satisfied before an order under subsection 79(2)?",
+  "usage": {
+    "elapsed_ms": 1335.7,
+    "prompt_sha256": "dccc0cd73522a2ab72831091dcc076dec6aba2d6bd6f42a20fc696b1f2e66e7e",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 319,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 105,
+    "load_duration_ns": 130740886
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1335.7,
+        "prompt_sha256": "dccc0cd73522a2ab72831091dcc076dec6aba2d6bd6f42a20fc696b1f2e66e7e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 319,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 105,
+        "load_duration_ns": 130740886
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "order_under_79_2",
+    "meaning": "the court makes an order under subsection 79(2) of the Family Law Act 1975",
+    "inputs": [
+      "just_and_equitable"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "just_and_equitable",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the court's satisfaction is not explicitly modeled",
+      "the assessment of 'just and equitable' is not quantified"
+    ]
+  },
+  "formula": {
+    "var": "just_and_equitable"
+  },
+  "evidence_span": {
+    "start": 1066,
+    "end": 1220,
+    "sha256": "f4b28337f6a8dd117256cc978602e5f7beab4ee986facfc231804fc3936d14f2"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

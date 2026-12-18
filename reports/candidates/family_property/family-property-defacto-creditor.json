@@ -1,0 +1,118 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:28:58.311133+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90SN",
+  "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SN Varying and setting aside orders altering property interests",
+  "extractor_version": 5,
+  "provision_sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f",
+  "focus": "7",
+  "focus_span": {
+    "start": 4043,
+    "end": 4327,
+    "sha256": "96cef197e5bb865ef0fdfc85f38c3b16652f5c6de1f26a707274da058f603d5c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a creditor affected under subsection 90SN(7)?",
+  "usage": {
+    "elapsed_ms": 1629.76,
+    "prompt_sha256": "90735848b4ab73f918c1312984ccf58ab41db82c333c8c8117f7f94839d129f7",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 379,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 146,
+    "load_duration_ns": 139055229
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1629.76,
+        "prompt_sha256": "90735848b4ab73f918c1312984ccf58ab41db82c333c8c8117f7f94839d129f7",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 379,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 146,
+        "load_duration_ns": 139055229
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "creditor_affected",
+    "meaning": "true means the creditor may not be able to recover his or her debt because the order has been made",
+    "inputs": [
+      "order_made",
+      "creditor_party"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "order_made",
+          "value": true
+        },
+        {
+          "input": "creditor_party",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "order_made",
+          "value": true
+        },
+        {
+          "input": "creditor_party",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the creditor's inability to recover debt is not explicitly defined",
+      "the condition of being a 'party to the proceedings' is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "order_made"
+          },
+          {
+            "var": "creditor_party"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "order_made"
+          },
+          {
+            "var": "creditor_party"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 4043,
+    "end": 4326,
+    "sha256": "65f6d7229e9ab4c99c170fc9f0d661ab20e8a2cd266e5c5df960115ea7092a80"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,120 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:26:19.709464+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "79A",
+  "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79A Setting aside of orders altering property interests",
+  "extractor_version": 5,
+  "provision_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+  "focus": "1",
+  "focus_span": {
+    "start": 56,
+    "end": 1721,
+    "sha256": "f87ed6f6dbdfb6d14207df35bd6e6e832ca7347e6bbee1e61e861e5c8893add2"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may a court vary or set aside an order under subsection 79A(1)?",
+  "usage": {
+    "elapsed_ms": 3092.87,
+    "prompt_sha256": "ae5e0a8f73c35ede088f9b0040b211cddb173875b3cbf49144015c112d48027f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 660,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 277,
+    "load_duration_ns": 138783814
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3092.87,
+        "prompt_sha256": "ae5e0a8f73c35ede088f9b0040b211cddb173875b3cbf49144015c112d48027f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 660,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 277,
+        "load_duration_ns": 138783814
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "court_may_vary_or_set_aside_order",
+    "meaning": "true means the court may vary or set aside the order under subsection 79A(1) based on the stated conditions",
+    "inputs": [
+      "miscarriage_of_justice",
+      "impracticable_to_carry_out",
+      "default_and_just_equitable",
+      "child_hardship",
+      "proceeds_of_crime_order"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "miscarriage_of_justice",
+          "value": true
+        },
+        {
+          "input": "impracticable_to_carry_out",
+          "value": true
+        },
+        {
+          "input": "default_and_just_equitable",
+          "value": true
+        },
+        {
+          "input": "child_hardship",
+          "value": true
+        },
+        {
+          "input": "proceeds_of_crime_order",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6",
+    "limitations": [
+      "the court's discretion is not modeled",
+      "the definition of 'just and equitable' is not modeled",
+      "the definition of 'exceptional circumstances' is not modeled",
+      "the definition of 'hardship' is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "miscarriage_of_justice"
+      },
+      {
+        "var": "impracticable_to_carry_out"
+      },
+      {
+        "var": "default_and_just_equitable"
+      },
+      {
+        "var": "child_hardship"
+      },
+      {
+        "var": "proceeds_of_crime_order"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 56,
+    "end": 1534,
+    "sha256": "971ab036c16054c9101cb577d7f71d1c5a259602ebdbff5469e0fd814af4da8e"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

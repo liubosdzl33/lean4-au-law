@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:26:47.576807+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "79A",
+  "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79A Setting aside of orders altering property interests",
+  "extractor_version": 5,
+  "provision_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+  "focus": "4",
+  "focus_span": {
+    "start": 4062,
+    "end": 4344,
+    "sha256": "bfb7f9afadab46b35163f7707c32e396da834138a195cadd9a4c85995dc20185"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a creditor affected under subsection 79A(4)?",
+  "usage": {
+    "elapsed_ms": 1366.72,
+    "prompt_sha256": "734302e7aa3044bbe17704c88dadfeeb1d853869111fa46ad631e6b79e8964c3",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 349,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 123,
+    "load_duration_ns": 132946821
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1366.72,
+        "prompt_sha256": "734302e7aa3044bbe17704c88dadfeeb1d853869111fa46ad631e6b79e8964c3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 349,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 123,
+        "load_duration_ns": 132946821
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "creditor_affected",
+    "meaning": "true means the creditor may not be able to recover his or her debt because the order has been made",
+    "inputs": [
+      "order_made",
+      "debt_unrecoverable"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "order_made",
+          "value": true
+        },
+        {
+          "input": "debt_unrecoverable",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific creditor's relationship to the party",
+      "the nature of the debt",
+      "the timing of the debt relative to the order"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "order_made"
+      },
+      {
+        "var": "debt_unrecoverable"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 4062,
+    "end": 4343,
+    "sha256": "42eb451da9b212ed951fec8d72add8fa72a8cb83f519f9542f74a05d3377ad08"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

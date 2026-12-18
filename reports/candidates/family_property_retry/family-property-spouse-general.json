@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:30:19.185149+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "80",
+  "provision_key": "v3:19018ba8a39e259cd9cf249ec855d1ef3b264f8b8087291206ea86c7158b9707",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 80 General powers of court",
+  "extractor_version": 5,
+  "provision_sha256": "0cd1ad9881a11d8eb3791f0f742d7161a17f6371948cd8ab9a3c44bb7e891e87",
+  "focus": "1",
+  "focus_span": {
+    "start": 27,
+    "end": 1542,
+    "sha256": "ec784db41822d303476e198d3066c9eb77f940744790b3fc64074deeb5c08c4e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "May the court order payment of a lump sum under paragraph 80(1)(a)?",
+  "usage": {
+    "elapsed_ms": 2313.39,
+    "prompt_sha256": "75e8f24191954f0c850e826de739277fbee194446fe69a01b980ecf3fa9a1d39",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 662,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 203,
+    "load_duration_ns": 135338619
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2313.39,
+        "prompt_sha256": "75e8f24191954f0c850e826de739277fbee194446fe69a01b980ecf3fa9a1d39",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 662,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 203,
+        "load_duration_ns": 135338619
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "may_order_lump_sum",
+    "meaning": "true means the court may order payment of a lump sum under paragraph 80(1)(a)",
+    "inputs": [
+      "lump_sum_ordered",
+      "not_excluded_by_rules",
+      "not_excluded_by_act"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "lump_sum_ordered",
+          "value": true
+        },
+        {
+          "input": "not_excluded_by_rules",
+          "value": true
+        },
+        {
+          "input": "not_excluded_by_act",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L13",
+    "limitations": [
+      "does not model the specific conditions under which a lump sum may be ordered",
+      "does not model the exclusions or limitations under the Act or Rules of Court",
+      "does not model the discretion of the court in determining the necessity of a lump sum"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "lump_sum_ordered"
+      },
+      {
+        "var": "not_excluded_by_rules"
+      },
+      {
+        "var": "not_excluded_by_act"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 120,
+    "end": 1541,
+    "sha256": "187b50b668cd975b56b8b6ed32600d360a1b67104780c41a5efdfd883fc814f3"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

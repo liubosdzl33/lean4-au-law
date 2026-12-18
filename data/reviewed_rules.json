@@ -200027,6 +200027,2166 @@
       "excerpt_sha256": "bf5cf3a4878d1d20d1be5394f577b75572bef2d39e413cefb8c6eb071963b8aa",
       "reviewed_on": "2026-12-18",
       "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SL Declaration of interests in property / subsection (2)"
+    },
+    {
+      "id": "family_property_spousal_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) permits appropriate orders altering party or bankruptcy trustee interests, including substitution or transfer. Subsection (6) limits companion-animal orders. The just and equitable requirement and discretion remain separate.",
+      "boolean_inputs": [
+        "propertyProceedings",
+        "partiesProperty",
+        "vestedBankruptcyProperty",
+        "animalLimitsMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "propertyProceedings"
+          },
+          {
+            "or": [
+              {
+                "var": "partiesProperty"
+              },
+              {
+                "var": "vestedBankruptcyProperty"
+              }
+            ]
+          },
+          {
+            "var": "animalLimitsMet"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "extractor_version": 5,
+      "excerpt_sha256": "2f2f472ec837aebe11d6031b67999e9394ecd6e818e698a9a9f0f7f6bbfc3aef",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79 Alteration of property interests / subsection (1)"
+    },
+    {
+      "id": "family_property_spousal_just_equitable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) prohibits an order unless the court is satisfied it is just and equitable in all the circumstances. This is a necessary condition.",
+      "boolean_inputs": [
+        "justAndEquitable"
+      ],
+      "formula": {
+        "var": "justAndEquitable"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "extractor_version": 5,
+      "excerpt_sha256": "2f2f472ec837aebe11d6031b67999e9394ecd6e818e698a9a9f0f7f6bbfc3aef",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79 Alteration of property interests / subsection (2)"
+    },
+    {
+      "id": "family_property_spousal_identify",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (3)(a) requires identification of existing legal and equitable property rights and interests and existing liabilities.",
+      "boolean_inputs": [
+        "rightsIdentified",
+        "liabilitiesIdentified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rightsIdentified"
+          },
+          {
+            "var": "liabilitiesIdentified"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "extractor_version": 5,
+      "excerpt_sha256": "2f2f472ec837aebe11d6031b67999e9394ecd6e818e698a9a9f0f7f6bbfc3aef",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79 Alteration of property interests / subsection (3)"
+    },
+    {
+      "id": "family_property_spousal_ordinary_factors_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (3)(b) requires consideration of subsections (4) and (5), except for the purpose of making an order concerning ownership of a companion animal.",
+      "boolean_inputs": [
+        "propertyProceedings",
+        "companionAnimalOwnership"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "propertyProceedings"
+          },
+          {
+            "not": {
+              "var": "companionAnimalOwnership"
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "extractor_version": 5,
+      "excerpt_sha256": "2f2f472ec837aebe11d6031b67999e9394ecd6e818e698a9a9f0f7f6bbfc3aef",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79 Alteration of property interests / subsection (3)"
+    },
+    {
+      "id": "family_property_spousal_contribution_factors",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) lists financial and non-financial contributions, family welfare, family violence affecting contributions, earning capacity, other orders and child support. Flags denote relevant matters within each paragraph. The provision includes indirect contributions and property no longer held.",
+      "boolean_inputs": [
+        "financial",
+        "nonFinancial",
+        "familyWelfare",
+        "violenceImpact",
+        "earningEffect",
+        "otherOrder",
+        "childSupport"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "financial"
+          },
+          {
+            "var": "nonFinancial"
+          },
+          {
+            "var": "familyWelfare"
+          },
+          {
+            "var": "violenceImpact"
+          },
+          {
+            "var": "earningEffect"
+          },
+          {
+            "var": "otherOrder"
+          },
+          {
+            "var": "childSupport"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "extractor_version": 5,
+      "excerpt_sha256": "2f2f472ec837aebe11d6031b67999e9394ecd6e818e698a9a9f0f7f6bbfc3aef",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79 Alteration of property interests / subsection (4)"
+    },
+    {
+      "id": "family_property_spousal_future_personal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) includes family violence, age and health, resources and capacity, material intentional or reckless wastage, liabilities, care and housing of children under 18, necessary commitments and other support. Flags denote relevant matters.",
+      "boolean_inputs": [
+        "violenceImpact",
+        "ageHealth",
+        "resourcesCapacity",
+        "materialWastage",
+        "liabilities",
+        "childCareHousing",
+        "necessaryCommitments",
+        "otherSupport"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "violenceImpact"
+          },
+          {
+            "var": "ageHealth"
+          },
+          {
+            "var": "resourcesCapacity"
+          },
+          {
+            "var": "materialWastage"
+          },
+          {
+            "var": "liabilities"
+          },
+          {
+            "var": "childCareHousing"
+          },
+          {
+            "var": "necessaryCommitments"
+          },
+          {
+            "var": "otherSupport"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "extractor_version": 5,
+      "excerpt_sha256": "2f2f472ec837aebe11d6031b67999e9394ecd6e818e698a9a9f0f7f6bbfc3aef",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79 Alteration of property interests / subsection (5)"
+    },
+    {
+      "id": "family_property_spousal_future_financial",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) includes pension eligibility and rate, reasonable living standard, education or income opportunities, creditor recovery, contributions to the other party and duration affecting earning capacity. Rate presupposes eligibility. Living standard applies if separated or divorced.",
+      "boolean_inputs": [
+        "pensionEligibility",
+        "pensionRate",
+        "livingStandard",
+        "educationIncome",
+        "creditorRecovery",
+        "contributionToOther",
+        "durationImpact"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "pensionEligibility"
+          },
+          {
+            "var": "pensionRate"
+          },
+          {
+            "var": "livingStandard"
+          },
+          {
+            "var": "educationIncome"
+          },
+          {
+            "var": "creditorRecovery"
+          },
+          {
+            "var": "contributionToOther"
+          },
+          {
+            "var": "durationImpact"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "extractor_version": 5,
+      "excerpt_sha256": "2f2f472ec837aebe11d6031b67999e9394ecd6e818e698a9a9f0f7f6bbfc3aef",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79 Alteration of property interests / subsection (5)"
+    },
+    {
+      "id": "family_property_spousal_future_relationship",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) includes parenting, cohabitation finances, specified related orders or declarations, child support, binding agreements and other circumstances the court considers justice requires. Flags refer to the specific relationships and orders described in the provision.",
+      "boolean_inputs": [
+        "parentRole",
+        "cohabitationFinances",
+        "relatedOrders",
+        "childSupport",
+        "bindingAgreement",
+        "relatedAgreement",
+        "otherJustice"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "parentRole"
+          },
+          {
+            "var": "cohabitationFinances"
+          },
+          {
+            "var": "relatedOrders"
+          },
+          {
+            "var": "childSupport"
+          },
+          {
+            "var": "bindingAgreement"
+          },
+          {
+            "var": "relatedAgreement"
+          },
+          {
+            "var": "otherJustice"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "extractor_version": 5,
+      "excerpt_sha256": "2f2f472ec837aebe11d6031b67999e9394ecd6e818e698a9a9f0f7f6bbfc3aef",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79 Alteration of property interests / subsection (5)"
+    },
+    {
+      "id": "family_property_spousal_animal_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (6) limits ownership orders for companion animals to one party or one joined person, transfer to another consenting person, or sale. Each flag denotes the complete permitted kind of order.",
+      "boolean_inputs": [
+        "singleEligibleOwner",
+        "transferToConsentingPerson",
+        "sale"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "singleEligibleOwner"
+          },
+          {
+            "var": "transferToConsentingPerson"
+          },
+          {
+            "var": "sale"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "extractor_version": 5,
+      "excerpt_sha256": "2f2f472ec837aebe11d6031b67999e9394ecd6e818e698a9a9f0f7f6bbfc3aef",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79 Alteration of property interests / subsection (6)"
+    },
+    {
+      "id": "family_property_spousal_animal_factors",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (7) lists acquisition, ownership or possession, care and cost, family violence, cruelty or abuse, attachment, independent future care and other matters justice requires. Flags denote relevant considerations.",
+      "boolean_inputs": [
+        "acquisition",
+        "ownershipPossession",
+        "careAndCost",
+        "familyViolence",
+        "crueltyOrAbuse",
+        "attachment",
+        "futureCareAbility",
+        "otherJustice"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "acquisition"
+          },
+          {
+            "var": "ownershipPossession"
+          },
+          {
+            "var": "careAndCost"
+          },
+          {
+            "var": "familyViolence"
+          },
+          {
+            "var": "crueltyOrAbuse"
+          },
+          {
+            "var": "attachment"
+          },
+          {
+            "var": "futureCareAbility"
+          },
+          {
+            "var": "otherJustice"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79",
+      "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+      "extractor_version": 5,
+      "excerpt_sha256": "2f2f472ec837aebe11d6031b67999e9394ecd6e818e698a9a9f0f7f6bbfc3aef",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79 Alteration of property interests / subsection (7)"
+    },
+    {
+      "id": "family_property_spousal_miscarriage",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(a) covers miscarriage of justice from fraud, duress, suppression including non-disclosure, false evidence or another circumstance.",
+      "boolean_inputs": [
+        "miscarriageOfJustice"
+      ],
+      "formula": {
+        "var": "miscarriageOfJustice"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79A",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79A Setting aside of orders altering property interests / subsection (1)"
+    },
+    {
+      "id": "family_property_spousal_impracticable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(b) concerns impracticability of carrying out all or part of the order in circumstances arising since it was made.",
+      "boolean_inputs": [
+        "postOrderCircumstances",
+        "impracticableWholeOrPart"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "postOrderCircumstances"
+          },
+          {
+            "var": "impracticableWholeOrPart"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79A",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79A Setting aside of orders altering property interests / subsection (1)"
+    },
+    {
+      "id": "family_property_spousal_default",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(c) requires default and that variation or substitution is just and equitable in the resulting circumstances.",
+      "boolean_inputs": [
+        "default",
+        "justEquitableAfterDefault"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "default"
+          },
+          {
+            "var": "justEquitableAfterDefault"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79A",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79A Setting aside of orders altering property interests / subsection (1)"
+    },
+    {
+      "id": "family_property_spousal_hardship",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(d) concerns exceptional circumstances since the order relating to a child’s care, welfare and development. Hardship must result without variation or substitution. Applicant hardship requires caring responsibility.",
+      "boolean_inputs": [
+        "exceptionalChildCircumstances",
+        "childHardship",
+        "caringResponsibility",
+        "applicantHardship"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "exceptionalChildCircumstances"
+          },
+          {
+            "or": [
+              {
+                "var": "childHardship"
+              },
+              {
+                "and": [
+                  {
+                    "var": "caringResponsibility"
+                  },
+                  {
+                    "var": "applicantHardship"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79A",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79A Setting aside of orders altering property interests / subsection (1)"
+    },
+    {
+      "id": "family_property_spousal_proceeds",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(e) covers a proceeds of crime order against a party or covering relevant property.",
+      "boolean_inputs": [
+        "qualifyingProceedsOrder"
+      ],
+      "formula": {
+        "var": "qualifyingProceedsOrder"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79A",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79A Setting aside of orders altering property interests / subsection (1)"
+    },
+    {
+      "id": "family_property_spousal_discretion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On application by an affected person, subsection (1) permits discretionary variation or setting aside on a listed ground and appropriate substitution. No ground compels relief.",
+      "boolean_inputs": [
+        "affectedApplicant",
+        "miscarriage",
+        "impracticable",
+        "default",
+        "hardship",
+        "proceeds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "affectedApplicant"
+          },
+          {
+            "or": [
+              {
+                "var": "miscarriage"
+              },
+              {
+                "var": "impracticable"
+              },
+              {
+                "var": "default"
+              },
+              {
+                "var": "hardship"
+              },
+              {
+                "var": "proceeds"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79A",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79A Setting aside of orders altering property interests / subsection (1)"
+    },
+    {
+      "id": "family_property_spousal_consent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The consent route requires an affected applicant and consent of all parties to the original proceedings. Substitution remains discretionary.",
+      "boolean_inputs": [
+        "affectedApplicant",
+        "allPartiesConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "affectedApplicant"
+          },
+          {
+            "var": "allPartiesConsent"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79A",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79A Setting aside of orders altering property interests / subsection (1A)"
+    },
+    {
+      "id": "family_property_spousal_caring",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Caring responsibility includes a parent with whom the child lives, or a parenting order for residence or parental responsibility.",
+      "boolean_inputs": [
+        "parentChildLivesWith",
+        "parentingOrderLives",
+        "parentingOrderResponsibility"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "parentChildLivesWith"
+          },
+          {
+            "var": "parentingOrderLives"
+          },
+          {
+            "var": "parentingOrderResponsibility"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79A",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79A Setting aside of orders altering property interests / subsection (1AA)"
+    },
+    {
+      "id": "family_property_spousal_death",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Proceedings may continue by or against the legal personal representative after death. Variation or replacement requires both counterfactual exercise and continuing appropriateness.",
+      "boolean_inputs": [
+        "deathBeforeCompletion",
+        "wouldHaveExercised",
+        "stillAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deathBeforeCompletion"
+          },
+          {
+            "var": "wouldHaveExercised"
+          },
+          {
+            "var": "stillAppropriate"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79A",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79A Setting aside of orders altering property interests / subsection (1C)"
+    },
+    {
+      "id": "family_property_spousal_estate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A varied or replacement order may be enforced on behalf of or against the deceased party’s estate after death.",
+      "boolean_inputs": [
+        "orderVariedOrMadeUnderSection"
+      ],
+      "formula": {
+        "var": "orderVariedOrMadeUnderSection"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79A",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79A Setting aside of orders altering property interests / subsection (1B)"
+    },
+    {
+      "id": "family_property_spousal_protection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Identifies failure to meet the duties to consider interests and make proper protection orders for a bona fide purchaser or other interested person.",
+      "boolean_inputs": [
+        "interestedPerson",
+        "regardToInterests",
+        "properProtectionOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interestedPerson"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "regardToInterests"
+                },
+                {
+                  "var": "properProtectionOrder"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79A",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79A Setting aside of orders altering property interests / subsection (2)"
+    },
+    {
+      "id": "family_property_spousal_creditor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A creditor of a party is affected if the order may prevent recovery of the debt.",
+      "boolean_inputs": [
+        "partyCreditor",
+        "recoveryMayFailBecauseOfOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partyCreditor"
+          },
+          {
+            "var": "recoveryMayFailBecauseOfOrder"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79A",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79A Setting aside of orders altering property interests / subsection (4)"
+    },
+    {
+      "id": "family_property_spousal_bankruptcy_trustee",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A bankruptcy trustee is deemed affected for a party-property order where bankruptcy existed at or arose after the order.",
+      "boolean_inputs": [
+        "partyPropertyOrder",
+        "bankruptAtOrAfterOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partyPropertyOrder"
+          },
+          {
+            "var": "bankruptAtOrAfterOrder"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79A",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79A Setting aside of orders altering property interests / subsection (5)"
+    },
+    {
+      "id": "family_property_spousal_vested_trustee",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A bankruptcy trustee is deemed affected where the order concerns the bankrupt party’s vested bankruptcy property.",
+      "boolean_inputs": [
+        "bankrupt",
+        "vestedPropertyOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bankrupt"
+          },
+          {
+            "var": "vestedPropertyOrder"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79A",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79A Setting aside of orders altering property interests / subsection (6)"
+    },
+    {
+      "id": "family_property_spousal_insolvency_trustee",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The trustee of a personal insolvency agreement is deemed affected when qualifying debtor status exists at or arises after the party-property order.",
+      "boolean_inputs": [
+        "partyPropertyOrder",
+        "debtorAtOrAfterOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partyPropertyOrder"
+          },
+          {
+            "var": "debtorAtOrAfterOrder"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "79A",
+      "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+      "extractor_version": 5,
+      "excerpt_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79A Setting aside of orders altering property interests / subsection (7)"
+    },
+    {
+      "id": "family_property_spousal_payment_forms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) permits lump sums, periodic sums and specified property transfers or settlements for maintenance. Flags denote kinds of order within the court’s existing powers.",
+      "boolean_inputs": [
+        "lumpSum",
+        "periodicSum",
+        "propertyMaintenance"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "lumpSum"
+          },
+          {
+            "var": "periodicSum"
+          },
+          {
+            "var": "propertyMaintenance"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "80",
+      "provision_key": "v3:19018ba8a39e259cd9cf249ec855d1ef3b264f8b8087291206ea86c7158b9707",
+      "extractor_version": 5,
+      "excerpt_sha256": "0cd1ad9881a11d8eb3791f0f742d7161a17f6371948cd8ab9a3c44bb7e891e87",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 80 General powers of court / subsection (1)"
+    },
+    {
+      "id": "family_property_spousal_implementation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) permits security, necessary instruments and acts, trustee appointment or removal, and specified payment arrangements.",
+      "boolean_inputs": [
+        "security",
+        "necessaryInstrument",
+        "trusteeAppointment",
+        "paymentRecipient"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "security"
+          },
+          {
+            "var": "necessaryInstrument"
+          },
+          {
+            "var": "trusteeAppointment"
+          },
+          {
+            "var": "paymentRecipient"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "80",
+      "provision_key": "v3:19018ba8a39e259cd9cf249ec855d1ef3b264f8b8087291206ea86c7158b9707",
+      "extractor_version": 5,
+      "excerpt_sha256": "0cd1ad9881a11d8eb3791f0f742d7161a17f6371948cd8ab9a3c44bb7e891e87",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 80 General powers of court / subsection (1)"
+    },
+    {
+      "id": "family_property_spousal_other_forms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) includes duration, conditions, consent, other orders necessary for justice and timing subject to the Act and rules.",
+      "boolean_inputs": [
+        "duration",
+        "terms",
+        "consent",
+        "necessaryJustice",
+        "timingSubjectToAct"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "duration"
+          },
+          {
+            "var": "terms"
+          },
+          {
+            "var": "consent"
+          },
+          {
+            "var": "necessaryJustice"
+          },
+          {
+            "var": "timingSubjectToAct"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "80",
+      "provision_key": "v3:19018ba8a39e259cd9cf249ec855d1ef3b264f8b8087291206ea86c7158b9707",
+      "extractor_version": 5,
+      "excerpt_sha256": "0cd1ad9881a11d8eb3791f0f742d7161a17f6371948cd8ab9a3c44bb7e891e87",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 80 General powers of court / subsection (1)"
+    },
+    {
+      "id": "family_property_spousal_subsequent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A prior maintenance order does not itself prevent a subsequent maintenance order. Other requirements remain applicable.",
+      "boolean_inputs": [
+        "priorMaintenanceOrder"
+      ],
+      "formula": {
+        "var": "priorMaintenanceOrder"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "80",
+      "provision_key": "v3:19018ba8a39e259cd9cf249ec855d1ef3b264f8b8087291206ea86c7158b9707",
+      "extractor_version": 5,
+      "excerpt_sha256": "0cd1ad9881a11d8eb3791f0f742d7161a17f6371948cd8ab9a3c44bb7e891e87",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 80 General powers of court / subsection (2)"
+    },
+    {
+      "id": "family_property_spousal_bankrupt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may direct an order of the relevant implementation kind to the bankrupt when the bankruptcy trustee is a party.",
+      "boolean_inputs": [
+        "bankruptcyTrusteeParty",
+        "necessaryInstrumentOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bankruptcyTrusteeParty"
+          },
+          {
+            "var": "necessaryInstrumentOrder"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "80",
+      "provision_key": "v3:19018ba8a39e259cd9cf249ec855d1ef3b264f8b8087291206ea86c7158b9707",
+      "extractor_version": 5,
+      "excerpt_sha256": "0cd1ad9881a11d8eb3791f0f742d7161a17f6371948cd8ab9a3c44bb7e891e87",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 80 General powers of court / subsection (4)"
+    },
+    {
+      "id": "family_property_spousal_debtor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may direct an order of the relevant implementation kind to the debtor when the agreement trustee is a party.",
+      "boolean_inputs": [
+        "agreementTrusteeParty",
+        "necessaryInstrumentOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementTrusteeParty"
+          },
+          {
+            "var": "necessaryInstrumentOrder"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "80",
+      "provision_key": "v3:19018ba8a39e259cd9cf249ec855d1ef3b264f8b8087291206ea86c7158b9707",
+      "extractor_version": 5,
+      "excerpt_sha256": "0cd1ad9881a11d8eb3791f0f742d7161a17f6371948cd8ab9a3c44bb7e891e87",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 80 General powers of court / subsection (5)"
+    },
+    {
+      "id": "family_property_spousal_final_relations",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 81 requires, as far as practicable, orders finally determining financial relations and avoiding further proceedings. Proceedings under section 78 and maintenance during marriage are excluded.",
+      "boolean_inputs": [
+        "partProceedings",
+        "section78",
+        "maintenanceDuringMarriage"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partProceedings"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "section78"
+                },
+                {
+                  "var": "maintenanceDuringMarriage"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "81",
+      "provision_key": "v3:5d62b4c6dad493f6d886240c2c8d8adf700a8a7483873df29a600f7cc5fbf1d7",
+      "extractor_version": 5,
+      "excerpt_sha256": "64681a2201241b3b22a7d05d696aee23ab1fcc65f1b9b1de6cd0662ab7a39878",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 81 Duty of court to end financial relations"
+    },
+    {
+      "id": "family_property_defacto_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) permits appropriate orders altering party or bankruptcy trustee interests, including substitution or transfer. Subsection (6) limits companion-animal orders. The breakdown, section 90SB and 90SK findings are supplied. The just and equitable requirement and discretion remain separate.",
+      "boolean_inputs": [
+        "propertyProceedings",
+        "partiesProperty",
+        "vestedBankruptcyProperty",
+        "animalLimitsMet",
+        "afterBreakdown",
+        "threshold90SB",
+        "geography90SK"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "propertyProceedings"
+          },
+          {
+            "or": [
+              {
+                "var": "partiesProperty"
+              },
+              {
+                "var": "vestedBankruptcyProperty"
+              }
+            ]
+          },
+          {
+            "var": "animalLimitsMet"
+          },
+          {
+            "var": "afterBreakdown"
+          },
+          {
+            "var": "threshold90SB"
+          },
+          {
+            "var": "geography90SK"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SM",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7e6de2465e42c52f8dbd8dd8f247ae5aafad9f42bfce3cea81791cdc6f32fa6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SM Alteration of property interests / subsection (1)"
+    },
+    {
+      "id": "family_property_defacto_just_equitable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) prohibits an order unless the court is satisfied it is just and equitable in all the circumstances. This is a necessary condition.",
+      "boolean_inputs": [
+        "justAndEquitable"
+      ],
+      "formula": {
+        "var": "justAndEquitable"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SM",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7e6de2465e42c52f8dbd8dd8f247ae5aafad9f42bfce3cea81791cdc6f32fa6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SM Alteration of property interests / subsection (2)"
+    },
+    {
+      "id": "family_property_defacto_identify",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (3)(a) requires identification of existing legal and equitable property rights and interests and existing liabilities.",
+      "boolean_inputs": [
+        "rightsIdentified",
+        "liabilitiesIdentified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rightsIdentified"
+          },
+          {
+            "var": "liabilitiesIdentified"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SM",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7e6de2465e42c52f8dbd8dd8f247ae5aafad9f42bfce3cea81791cdc6f32fa6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SM Alteration of property interests / subsection (3)"
+    },
+    {
+      "id": "family_property_defacto_ordinary_factors_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (3)(b) requires consideration of subsections (4) and (5), except for the purpose of making an order concerning ownership of a companion animal.",
+      "boolean_inputs": [
+        "propertyProceedings",
+        "companionAnimalOwnership"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "propertyProceedings"
+          },
+          {
+            "not": {
+              "var": "companionAnimalOwnership"
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SM",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7e6de2465e42c52f8dbd8dd8f247ae5aafad9f42bfce3cea81791cdc6f32fa6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SM Alteration of property interests / subsection (3)"
+    },
+    {
+      "id": "family_property_defacto_contribution_factors",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) lists financial and non-financial contributions, family welfare, family violence affecting contributions, earning capacity, other orders and child support. Flags denote relevant matters within each paragraph. The provision includes indirect contributions and property no longer held.",
+      "boolean_inputs": [
+        "financial",
+        "nonFinancial",
+        "familyWelfare",
+        "violenceImpact",
+        "earningEffect",
+        "otherOrder",
+        "childSupport"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "financial"
+          },
+          {
+            "var": "nonFinancial"
+          },
+          {
+            "var": "familyWelfare"
+          },
+          {
+            "var": "violenceImpact"
+          },
+          {
+            "var": "earningEffect"
+          },
+          {
+            "var": "otherOrder"
+          },
+          {
+            "var": "childSupport"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SM",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7e6de2465e42c52f8dbd8dd8f247ae5aafad9f42bfce3cea81791cdc6f32fa6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SM Alteration of property interests / subsection (4)"
+    },
+    {
+      "id": "family_property_defacto_future_personal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) includes family violence, age and health, resources and capacity, material intentional or reckless wastage, liabilities, care and housing of children under 18, necessary commitments and other support. Flags denote relevant matters.",
+      "boolean_inputs": [
+        "violenceImpact",
+        "ageHealth",
+        "resourcesCapacity",
+        "materialWastage",
+        "liabilities",
+        "childCareHousing",
+        "necessaryCommitments",
+        "otherSupport"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "violenceImpact"
+          },
+          {
+            "var": "ageHealth"
+          },
+          {
+            "var": "resourcesCapacity"
+          },
+          {
+            "var": "materialWastage"
+          },
+          {
+            "var": "liabilities"
+          },
+          {
+            "var": "childCareHousing"
+          },
+          {
+            "var": "necessaryCommitments"
+          },
+          {
+            "var": "otherSupport"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SM",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7e6de2465e42c52f8dbd8dd8f247ae5aafad9f42bfce3cea81791cdc6f32fa6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SM Alteration of property interests / subsection (5)"
+    },
+    {
+      "id": "family_property_defacto_future_financial",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) includes pension eligibility and rate, reasonable living standard, education or income opportunities, creditor recovery, contributions to the other party and duration affecting earning capacity. Rate presupposes eligibility.",
+      "boolean_inputs": [
+        "pensionEligibility",
+        "pensionRate",
+        "livingStandard",
+        "educationIncome",
+        "creditorRecovery",
+        "contributionToOther",
+        "durationImpact"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "pensionEligibility"
+          },
+          {
+            "var": "pensionRate"
+          },
+          {
+            "var": "livingStandard"
+          },
+          {
+            "var": "educationIncome"
+          },
+          {
+            "var": "creditorRecovery"
+          },
+          {
+            "var": "contributionToOther"
+          },
+          {
+            "var": "durationImpact"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SM",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7e6de2465e42c52f8dbd8dd8f247ae5aafad9f42bfce3cea81791cdc6f32fa6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SM Alteration of property interests / subsection (5)"
+    },
+    {
+      "id": "family_property_defacto_future_relationship",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) includes parenting, cohabitation finances, specified related orders or declarations, child support, binding agreements and other circumstances the court considers justice requires. Flags refer to the specific relationships and orders described in the provision.",
+      "boolean_inputs": [
+        "parentRole",
+        "cohabitationFinances",
+        "relatedOrders",
+        "childSupport",
+        "bindingAgreement",
+        "relatedAgreement",
+        "otherJustice"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "parentRole"
+          },
+          {
+            "var": "cohabitationFinances"
+          },
+          {
+            "var": "relatedOrders"
+          },
+          {
+            "var": "childSupport"
+          },
+          {
+            "var": "bindingAgreement"
+          },
+          {
+            "var": "relatedAgreement"
+          },
+          {
+            "var": "otherJustice"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SM",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7e6de2465e42c52f8dbd8dd8f247ae5aafad9f42bfce3cea81791cdc6f32fa6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SM Alteration of property interests / subsection (5)"
+    },
+    {
+      "id": "family_property_defacto_animal_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (6) limits ownership orders for companion animals to one party or one joined person, transfer to another consenting person, or sale. Each flag denotes the complete permitted kind of order.",
+      "boolean_inputs": [
+        "singleEligibleOwner",
+        "transferToConsentingPerson",
+        "sale"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "singleEligibleOwner"
+          },
+          {
+            "var": "transferToConsentingPerson"
+          },
+          {
+            "var": "sale"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SM",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7e6de2465e42c52f8dbd8dd8f247ae5aafad9f42bfce3cea81791cdc6f32fa6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SM Alteration of property interests / subsection (6)"
+    },
+    {
+      "id": "family_property_defacto_animal_factors",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (7) lists acquisition, ownership or possession, care and cost, family violence, cruelty or abuse, attachment, independent future care and other matters justice requires. Flags denote relevant considerations.",
+      "boolean_inputs": [
+        "acquisition",
+        "ownershipPossession",
+        "careAndCost",
+        "familyViolence",
+        "crueltyOrAbuse",
+        "attachment",
+        "futureCareAbility",
+        "otherJustice"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "acquisition"
+          },
+          {
+            "var": "ownershipPossession"
+          },
+          {
+            "var": "careAndCost"
+          },
+          {
+            "var": "familyViolence"
+          },
+          {
+            "var": "crueltyOrAbuse"
+          },
+          {
+            "var": "attachment"
+          },
+          {
+            "var": "futureCareAbility"
+          },
+          {
+            "var": "otherJustice"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SM",
+      "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+      "extractor_version": 5,
+      "excerpt_sha256": "c7e6de2465e42c52f8dbd8dd8f247ae5aafad9f42bfce3cea81791cdc6f32fa6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SM Alteration of property interests / subsection (7)"
+    },
+    {
+      "id": "family_property_defacto_miscarriage",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(a) covers miscarriage of justice from fraud, duress, suppression including non-disclosure, false evidence or another circumstance.",
+      "boolean_inputs": [
+        "miscarriageOfJustice"
+      ],
+      "formula": {
+        "var": "miscarriageOfJustice"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SN",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "extractor_version": 5,
+      "excerpt_sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SN Varying and setting aside orders altering property interests / subsection (1)"
+    },
+    {
+      "id": "family_property_defacto_impracticable",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(b) concerns impracticability of carrying out all or part of the order in circumstances arising since it was made.",
+      "boolean_inputs": [
+        "postOrderCircumstances",
+        "impracticableWholeOrPart"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "postOrderCircumstances"
+          },
+          {
+            "var": "impracticableWholeOrPart"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SN",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "extractor_version": 5,
+      "excerpt_sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SN Varying and setting aside orders altering property interests / subsection (1)"
+    },
+    {
+      "id": "family_property_defacto_default",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(c) requires default and that variation or substitution is just and equitable in the resulting circumstances.",
+      "boolean_inputs": [
+        "default",
+        "justEquitableAfterDefault"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "default"
+          },
+          {
+            "var": "justEquitableAfterDefault"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SN",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "extractor_version": 5,
+      "excerpt_sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SN Varying and setting aside orders altering property interests / subsection (1)"
+    },
+    {
+      "id": "family_property_defacto_hardship",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(d) concerns exceptional circumstances since the order relating to a child’s care, welfare and development. Hardship must result without variation or substitution. Applicant hardship requires caring responsibility.",
+      "boolean_inputs": [
+        "exceptionalChildCircumstances",
+        "childHardship",
+        "caringResponsibility",
+        "applicantHardship"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "exceptionalChildCircumstances"
+          },
+          {
+            "or": [
+              {
+                "var": "childHardship"
+              },
+              {
+                "and": [
+                  {
+                    "var": "caringResponsibility"
+                  },
+                  {
+                    "var": "applicantHardship"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SN",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "extractor_version": 5,
+      "excerpt_sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SN Varying and setting aside orders altering property interests / subsection (1)"
+    },
+    {
+      "id": "family_property_defacto_proceeds",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(e) covers a proceeds of crime order against a party or covering relevant property.",
+      "boolean_inputs": [
+        "qualifyingProceedsOrder"
+      ],
+      "formula": {
+        "var": "qualifyingProceedsOrder"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SN",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "extractor_version": 5,
+      "excerpt_sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SN Varying and setting aside orders altering property interests / subsection (1)"
+    },
+    {
+      "id": "family_property_defacto_discretion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On application by an affected person, subsection (1) permits discretionary variation or setting aside on a listed ground and appropriate substitution. No ground compels relief.",
+      "boolean_inputs": [
+        "affectedApplicant",
+        "miscarriage",
+        "impracticable",
+        "default",
+        "hardship",
+        "proceeds"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "affectedApplicant"
+          },
+          {
+            "or": [
+              {
+                "var": "miscarriage"
+              },
+              {
+                "var": "impracticable"
+              },
+              {
+                "var": "default"
+              },
+              {
+                "var": "hardship"
+              },
+              {
+                "var": "proceeds"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SN",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "extractor_version": 5,
+      "excerpt_sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SN Varying and setting aside orders altering property interests / subsection (1)"
+    },
+    {
+      "id": "family_property_defacto_consent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The consent route requires an affected applicant and consent of all parties to the original proceedings. Substitution remains discretionary.",
+      "boolean_inputs": [
+        "affectedApplicant",
+        "allPartiesConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "affectedApplicant"
+          },
+          {
+            "var": "allPartiesConsent"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SN",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "extractor_version": 5,
+      "excerpt_sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SN Varying and setting aside orders altering property interests / subsection (2)"
+    },
+    {
+      "id": "family_property_defacto_caring",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Caring responsibility includes a parent with whom the child lives, or a parenting order for residence or parental responsibility.",
+      "boolean_inputs": [
+        "parentChildLivesWith",
+        "parentingOrderLives",
+        "parentingOrderResponsibility"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "parentChildLivesWith"
+          },
+          {
+            "var": "parentingOrderLives"
+          },
+          {
+            "var": "parentingOrderResponsibility"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SN",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "extractor_version": 5,
+      "excerpt_sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SN Varying and setting aside orders altering property interests / subsection (3)"
+    },
+    {
+      "id": "family_property_defacto_death",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Proceedings may continue by or against the legal personal representative after death. Variation or replacement requires both counterfactual exercise and continuing appropriateness.",
+      "boolean_inputs": [
+        "deathBeforeCompletion",
+        "wouldHaveExercised",
+        "stillAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "deathBeforeCompletion"
+          },
+          {
+            "var": "wouldHaveExercised"
+          },
+          {
+            "var": "stillAppropriate"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SN",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "extractor_version": 5,
+      "excerpt_sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SN Varying and setting aside orders altering property interests / subsection (5)"
+    },
+    {
+      "id": "family_property_defacto_estate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A varied or replacement order may be enforced on behalf of or against the deceased party’s estate after death.",
+      "boolean_inputs": [
+        "orderVariedOrMadeUnderSection"
+      ],
+      "formula": {
+        "var": "orderVariedOrMadeUnderSection"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SN",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "extractor_version": 5,
+      "excerpt_sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SN Varying and setting aside orders altering property interests / subsection (4)"
+    },
+    {
+      "id": "family_property_defacto_protection",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Identifies failure to meet the duties to consider interests and make proper protection orders for a bona fide purchaser or other interested person.",
+      "boolean_inputs": [
+        "interestedPerson",
+        "regardToInterests",
+        "properProtectionOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interestedPerson"
+          },
+          {
+            "not": {
+              "and": [
+                {
+                  "var": "regardToInterests"
+                },
+                {
+                  "var": "properProtectionOrder"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SN",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "extractor_version": 5,
+      "excerpt_sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SN Varying and setting aside orders altering property interests / subsection (6)"
+    },
+    {
+      "id": "family_property_defacto_creditor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A creditor of a party is affected if the order may prevent recovery of the debt.",
+      "boolean_inputs": [
+        "partyCreditor",
+        "recoveryMayFailBecauseOfOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partyCreditor"
+          },
+          {
+            "var": "recoveryMayFailBecauseOfOrder"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SN",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "extractor_version": 5,
+      "excerpt_sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SN Varying and setting aside orders altering property interests / subsection (7)"
+    },
+    {
+      "id": "family_property_defacto_bankruptcy_trustee",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A bankruptcy trustee is deemed affected for a party-property order where bankruptcy existed at or arose after the order.",
+      "boolean_inputs": [
+        "partyPropertyOrder",
+        "bankruptAtOrAfterOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partyPropertyOrder"
+          },
+          {
+            "var": "bankruptAtOrAfterOrder"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SN",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "extractor_version": 5,
+      "excerpt_sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SN Varying and setting aside orders altering property interests / subsection (8)"
+    },
+    {
+      "id": "family_property_defacto_vested_trustee",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A bankruptcy trustee is deemed affected where the order concerns the bankrupt party’s vested bankruptcy property.",
+      "boolean_inputs": [
+        "bankrupt",
+        "vestedPropertyOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bankrupt"
+          },
+          {
+            "var": "vestedPropertyOrder"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SN",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "extractor_version": 5,
+      "excerpt_sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SN Varying and setting aside orders altering property interests / subsection (9)"
+    },
+    {
+      "id": "family_property_defacto_insolvency_trustee",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The trustee of a personal insolvency agreement is deemed affected when qualifying debtor status exists at or arises after the party-property order.",
+      "boolean_inputs": [
+        "partyPropertyOrder",
+        "debtorAtOrAfterOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "partyPropertyOrder"
+          },
+          {
+            "var": "debtorAtOrAfterOrder"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SN",
+      "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+      "extractor_version": 5,
+      "excerpt_sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SN Varying and setting aside orders altering property interests / subsection (10)"
+    },
+    {
+      "id": "family_property_defacto_notice_rules",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 90SO permits rules to specify circumstances where an applicant or party must notify a non-party. The applicable rules supply the actual notice obligation.",
+      "boolean_inputs": [
+        "rulesSpecify",
+        "applicantOrParty",
+        "nonParty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "rulesSpecify"
+          },
+          {
+            "var": "applicantOrParty"
+          },
+          {
+            "var": "nonParty"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SO",
+      "provision_key": "v3:858fc65731de9151c7ed81f7e5bab8c169d96cbc168bc901957341c268a0ff44",
+      "extractor_version": 5,
+      "excerpt_sha256": "40d306208cb74c98c9704217bc99b8c720a4483d4fea01c471ec47add090235c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision D — Notification of application / section 90SO Notifying third parties about application"
+    },
+    {
+      "id": "family_property_defacto_payment_forms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) permits lump sums, periodic sums and specified property transfers or settlements for maintenance. Flags denote kinds of order within the court’s existing powers.",
+      "boolean_inputs": [
+        "lumpSum",
+        "periodicSum",
+        "propertyMaintenance"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "lumpSum"
+          },
+          {
+            "var": "periodicSum"
+          },
+          {
+            "var": "propertyMaintenance"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SS",
+      "provision_key": "v3:3f1a356073b03a661ceef5a7362581c381269565e40f74a76c92c9b088e4713e",
+      "extractor_version": 5,
+      "excerpt_sha256": "709a4e10ac19efd99cace3d83757a2c0efc9999123d0a773b1db126391740053",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision E — Court powers / section 90SS General powers of court / subsection (1)"
+    },
+    {
+      "id": "family_property_defacto_implementation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) permits security, necessary instruments and acts, trustee appointment or removal, and specified payment arrangements.",
+      "boolean_inputs": [
+        "security",
+        "necessaryInstrument",
+        "trusteeAppointment",
+        "paymentRecipient"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "security"
+          },
+          {
+            "var": "necessaryInstrument"
+          },
+          {
+            "var": "trusteeAppointment"
+          },
+          {
+            "var": "paymentRecipient"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SS",
+      "provision_key": "v3:3f1a356073b03a661ceef5a7362581c381269565e40f74a76c92c9b088e4713e",
+      "extractor_version": 5,
+      "excerpt_sha256": "709a4e10ac19efd99cace3d83757a2c0efc9999123d0a773b1db126391740053",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision E — Court powers / section 90SS General powers of court / subsection (1)"
+    },
+    {
+      "id": "family_property_defacto_other_forms",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) includes duration, conditions, consent, other orders necessary for justice and timing subject to the Act and rules.",
+      "boolean_inputs": [
+        "duration",
+        "terms",
+        "consent",
+        "necessaryJustice",
+        "timingSubjectToAct"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "duration"
+          },
+          {
+            "var": "terms"
+          },
+          {
+            "var": "consent"
+          },
+          {
+            "var": "necessaryJustice"
+          },
+          {
+            "var": "timingSubjectToAct"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SS",
+      "provision_key": "v3:3f1a356073b03a661ceef5a7362581c381269565e40f74a76c92c9b088e4713e",
+      "extractor_version": 5,
+      "excerpt_sha256": "709a4e10ac19efd99cace3d83757a2c0efc9999123d0a773b1db126391740053",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision E — Court powers / section 90SS General powers of court / subsection (1)"
+    },
+    {
+      "id": "family_property_defacto_subsequent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A prior maintenance order does not itself prevent a subsequent maintenance order. Other requirements remain applicable.",
+      "boolean_inputs": [
+        "priorMaintenanceOrder"
+      ],
+      "formula": {
+        "var": "priorMaintenanceOrder"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SS",
+      "provision_key": "v3:3f1a356073b03a661ceef5a7362581c381269565e40f74a76c92c9b088e4713e",
+      "extractor_version": 5,
+      "excerpt_sha256": "709a4e10ac19efd99cace3d83757a2c0efc9999123d0a773b1db126391740053",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision E — Court powers / section 90SS General powers of court / subsection (3)"
+    },
+    {
+      "id": "family_property_defacto_bankrupt",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may direct an order of the relevant implementation kind to the bankrupt when the bankruptcy trustee is a party.",
+      "boolean_inputs": [
+        "bankruptcyTrusteeParty",
+        "necessaryInstrumentOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bankruptcyTrusteeParty"
+          },
+          {
+            "var": "necessaryInstrumentOrder"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SS",
+      "provision_key": "v3:3f1a356073b03a661ceef5a7362581c381269565e40f74a76c92c9b088e4713e",
+      "extractor_version": 5,
+      "excerpt_sha256": "709a4e10ac19efd99cace3d83757a2c0efc9999123d0a773b1db126391740053",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision E — Court powers / section 90SS General powers of court / subsection (6)"
+    },
+    {
+      "id": "family_property_defacto_debtor",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may direct an order of the relevant implementation kind to the debtor when the agreement trustee is a party.",
+      "boolean_inputs": [
+        "agreementTrusteeParty",
+        "necessaryInstrumentOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementTrusteeParty"
+          },
+          {
+            "var": "necessaryInstrumentOrder"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SS",
+      "provision_key": "v3:3f1a356073b03a661ceef5a7362581c381269565e40f74a76c92c9b088e4713e",
+      "extractor_version": 5,
+      "excerpt_sha256": "709a4e10ac19efd99cace3d83757a2c0efc9999123d0a773b1db126391740053",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision E — Court powers / section 90SS General powers of court / subsection (7)"
+    },
+    {
+      "id": "family_property_defacto_third_party_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) subjects the general powers to section 90AF(3) as applied by 90TA. A covered order must comply.",
+      "boolean_inputs": [
+        "coveredBy90AF",
+        "compliant90AF"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredBy90AF"
+          },
+          {
+            "not": {
+              "var": "compliant90AF"
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SS",
+      "provision_key": "v3:3f1a356073b03a661ceef5a7362581c381269565e40f74a76c92c9b088e4713e",
+      "extractor_version": 5,
+      "excerpt_sha256": "709a4e10ac19efd99cace3d83757a2c0efc9999123d0a773b1db126391740053",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision E — Court powers / section 90SS General powers of court / subsection (2)"
+    },
+    {
+      "id": "family_property_defacto_injunction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (5) permits interlocutory or decree-enforcement injunctions where just or convenient, on appropriate terms.",
+      "boolean_inputs": [
+        "interlocutoryOrEnforcement",
+        "justOrConvenient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interlocutoryOrEnforcement"
+          },
+          {
+            "var": "justOrConvenient"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SS",
+      "provision_key": "v3:3f1a356073b03a661ceef5a7362581c381269565e40f74a76c92c9b088e4713e",
+      "extractor_version": 5,
+      "excerpt_sha256": "709a4e10ac19efd99cace3d83757a2c0efc9999123d0a773b1db126391740053",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision E — Court powers / section 90SS General powers of court / subsection (5)"
+    },
+    {
+      "id": "family_property_defacto_bankrupt_injunction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (9) permits an interlocutory restraint on the bankruptcy trustee declaring and distributing dividends on the other party’s application.",
+      "boolean_inputs": [
+        "bankrupt",
+        "otherPartyApplication",
+        "interlocutory"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bankrupt"
+          },
+          {
+            "var": "otherPartyApplication"
+          },
+          {
+            "var": "interlocutory"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SS",
+      "provision_key": "v3:3f1a356073b03a661ceef5a7362581c381269565e40f74a76c92c9b088e4713e",
+      "extractor_version": 5,
+      "excerpt_sha256": "709a4e10ac19efd99cace3d83757a2c0efc9999123d0a773b1db126391740053",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision E — Court powers / section 90SS General powers of court / subsection (9)"
+    },
+    {
+      "id": "family_property_defacto_debtor_injunction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (10) permits an interlocutory restraint on the agreement trustee disposing of property subject to the agreement on the other party’s application.",
+      "boolean_inputs": [
+        "debtor",
+        "otherPartyApplication",
+        "interlocutory"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "debtor"
+          },
+          {
+            "var": "otherPartyApplication"
+          },
+          {
+            "var": "interlocutory"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SS",
+      "provision_key": "v3:3f1a356073b03a661ceef5a7362581c381269565e40f74a76c92c9b088e4713e",
+      "extractor_version": 5,
+      "excerpt_sha256": "709a4e10ac19efd99cace3d83757a2c0efc9999123d0a773b1db126391740053",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision E — Court powers / section 90SS General powers of court / subsection (10)"
+    },
+    {
+      "id": "family_property_defacto_final_relations",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 90ST requires, as far as practicable, orders finally determining financial relations and avoiding further proceedings. Section 90SL proceedings are excluded.",
+      "boolean_inputs": [
+        "divisionProceedings",
+        "section90SL"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divisionProceedings"
+          },
+          {
+            "not": {
+              "var": "section90SL"
+            }
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90ST",
+      "provision_key": "v3:e3fb60a9652feda9ff0e0e2fb1f246fcd53dfc409d6046dc2eb9d4e8db75a7fc",
+      "extractor_version": 5,
+      "excerpt_sha256": "5c160de221e2968a17e27e177ecd7c49fc8e10e53601d3aafc8f4243d5f09d5d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision E — Court powers / section 90ST Duty of court to end financial relations"
     }
   ]
 }

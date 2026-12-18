@@ -33987,6 +33987,335 @@
               "sha256": "a5ac73de4e7f4356780772468eae63d82465684fea17f69ef2a0ad8ff435b4e7"
             }
           }
+        },
+        "79": {
+          "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+          "text_sha256": "2f2f472ec837aebe11d6031b67999e9394ecd6e818e698a9a9f0f7f6bbfc3aef",
+          "passages": {
+            "79": {
+              "start": 0,
+              "end": 9714,
+              "sha256": "2f2f472ec837aebe11d6031b67999e9394ecd6e818e698a9a9f0f7f6bbfc3aef"
+            },
+            "79(1)": {
+              "start": 78,
+              "end": 1066,
+              "sha256": "388f5951c9cec89c0ddd2b51a7116cdeaf9aea7eacbe091fdea3490669b0865e"
+            },
+            "79(2)": {
+              "start": 1066,
+              "end": 1221,
+              "sha256": "89dfc1c3d1d49f4be6579c4de7ed18e9803b0bf2b40b250a4261a166c4a4894c"
+            },
+            "79(3)": {
+              "start": 1221,
+              "end": 2075,
+              "sha256": "700c0730a4d2686638a7a2a17f8ecf2c9aa4ba6a3f5fb4986005a261517e3b92"
+            },
+            "79(4)": {
+              "start": 2075,
+              "end": 4073,
+              "sha256": "3b3bdf3f04398e638dcfc4437e9687d0079bfb1ec4773149280a824e237f9f39"
+            },
+            "79(5)": {
+              "start": 4073,
+              "end": 8036,
+              "sha256": "54b487e6da9b17c13b0744fcad5dbd6460117e4d63e0aaf065bb40e168b2dab5"
+            },
+            "79(6)": {
+              "start": 8036,
+              "end": 8697,
+              "sha256": "c0e66a3cf837b507ac29528707169c7d9164127f2be42cd89f53c148a61397e6"
+            },
+            "79(7)": {
+              "start": 8697,
+              "end": 9714,
+              "sha256": "9562e1f52e394ef5b31fcbf38f9d2535cb0a603b73294ac743406d34815a16d4"
+            }
+          }
+        },
+        "79A": {
+          "provision_key": "v3:460b0541dd5c1c6c0cdc427b928973fee5e22fd90068d1b72ca6c48aedd38a6c",
+          "text_sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20",
+          "passages": {
+            "79A": {
+              "start": 0,
+              "end": 5690,
+              "sha256": "d69f712ebacb5c8525f73ceb01b44dda24c496f93ecc827fe6f1e4e2b2ee5d20"
+            },
+            "79A(1)": {
+              "start": 56,
+              "end": 1721,
+              "sha256": "f87ed6f6dbdfb6d14207df35bd6e6e832ca7347e6bbee1e61e861e5c8893add2"
+            },
+            "79A(1A)": {
+              "start": 1721,
+              "end": 2096,
+              "sha256": "98f6172ca9578dce33c3b67bf7731f22932c2325356cbb35d03a760795617408"
+            },
+            "79A(1AA)": {
+              "start": 2096,
+              "end": 2402,
+              "sha256": "8f1f8bf1580e1e73e25df819ae04622296beb7008943dcd5e7d99e97e5703aa9"
+            },
+            "79A(1B)": {
+              "start": 2402,
+              "end": 2642,
+              "sha256": "5249c664125d37d2ef38cf6018ca295ca071a5dc9b41e6787205a58dc1fd7eb5"
+            },
+            "79A(1C)": {
+              "start": 2642,
+              "end": 3675,
+              "sha256": "3dd2ed4be5c6707f6db5903c6da5b45d70acd29d419be2073b57d067eb777111"
+            },
+            "79A(2)": {
+              "start": 3675,
+              "end": 3897,
+              "sha256": "7c8edbb2aed91e275a07eec0d61be55b9a4ca6b5f98983bb594bba3bfa8b5e73"
+            },
+            "79A(4)": {
+              "start": 4062,
+              "end": 4344,
+              "sha256": "bfb7f9afadab46b35163f7707c32e396da834138a195cadd9a4c85995dc20185"
+            },
+            "79A(5)": {
+              "start": 4344,
+              "end": 4812,
+              "sha256": "69aabcc06032371774134e278b1f741ed0e6704e294c0157eece6cf923d3171d"
+            },
+            "79A(6)": {
+              "start": 4812,
+              "end": 5135,
+              "sha256": "6dcfe08834f297d3709bac07b2c9566284d4b75454201fbea9aa625aa776d4ff"
+            },
+            "79A(7)": {
+              "start": 5135,
+              "end": 5690,
+              "sha256": "0d08efcb2e47bb13c5094bbf50ca4f4ca673a7902c25f6dc22fed23ed7a97051"
+            }
+          }
+        },
+        "80": {
+          "provision_key": "v3:19018ba8a39e259cd9cf249ec855d1ef3b264f8b8087291206ea86c7158b9707",
+          "text_sha256": "0cd1ad9881a11d8eb3791f0f742d7161a17f6371948cd8ab9a3c44bb7e891e87",
+          "passages": {
+            "80": {
+              "start": 0,
+              "end": 2521,
+              "sha256": "0cd1ad9881a11d8eb3791f0f742d7161a17f6371948cd8ab9a3c44bb7e891e87"
+            },
+            "80(1)": {
+              "start": 27,
+              "end": 1542,
+              "sha256": "ec784db41822d303476e198d3066c9eb77f940744790b3fc64074deeb5c08c4e"
+            },
+            "80(2)": {
+              "start": 1542,
+              "end": 1809,
+              "sha256": "45f022636897a6a64bab22a69b995915c762b5d9212ce1334324a50d92211a4a"
+            },
+            "80(4)": {
+              "start": 2114,
+              "end": 2264,
+              "sha256": "d73d680dd72439f6c6f2ee4e5489a4aa26db1076df07707b7c3878bd843571f1"
+            },
+            "80(5)": {
+              "start": 2264,
+              "end": 2463,
+              "sha256": "04cf48e12d16d7b5a70d166ff8745c8876108d877bebe35527d87e0092143bbb"
+            }
+          }
+        },
+        "81": {
+          "provision_key": "v3:5d62b4c6dad493f6d886240c2c8d8adf700a8a7483873df29a600f7cc5fbf1d7",
+          "text_sha256": "64681a2201241b3b22a7d05d696aee23ab1fcc65f1b9b1de6cd0662ab7a39878",
+          "passages": {
+            "81": {
+              "start": 0,
+              "end": 395,
+              "sha256": "64681a2201241b3b22a7d05d696aee23ab1fcc65f1b9b1de6cd0662ab7a39878"
+            }
+          }
+        },
+        "90SM": {
+          "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+          "text_sha256": "c7e6de2465e42c52f8dbd8dd8f247ae5aafad9f42bfce3cea81791cdc6f32fa6",
+          "passages": {
+            "90SM": {
+              "start": 0,
+              "end": 11395,
+              "sha256": "c7e6de2465e42c52f8dbd8dd8f247ae5aafad9f42bfce3cea81791cdc6f32fa6"
+            },
+            "90SM(1)": {
+              "start": 80,
+              "end": 1416,
+              "sha256": "2e088826582c16ce1b49d976f9f12bc1c903725d36e0919320b7bdecc01ad811"
+            },
+            "90SM(2)": {
+              "start": 1416,
+              "end": 1571,
+              "sha256": "89dfc1c3d1d49f4be6579c4de7ed18e9803b0bf2b40b250a4261a166c4a4894c"
+            },
+            "90SM(3)": {
+              "start": 1571,
+              "end": 2451,
+              "sha256": "aab167ef955640a25b1ccbfac00f0fd7e010f1a56647c87d1d62428fbbf0f505"
+            },
+            "90SM(4)": {
+              "start": 2451,
+              "end": 4705,
+              "sha256": "e98061138f9e423f4121013af0a6d50b9faec0c77c14d186963fe814ba883ba3"
+            },
+            "90SM(5)": {
+              "start": 4705,
+              "end": 9691,
+              "sha256": "981ace310b9267c425a71a3e6f702e5c5504646464cb18dfa8f20503da8823a2"
+            },
+            "90SM(6)": {
+              "start": 9691,
+              "end": 10365,
+              "sha256": "d516ed2216a8c6e5e6f616cfdea238638a309c483e6ac160fcdf6966090a89c5"
+            },
+            "90SM(7)": {
+              "start": 10365,
+              "end": 11395,
+              "sha256": "587d42140434a7de273b1b3c7784d1af7ab55af3954c61828f12c1b421bab907"
+            }
+          }
+        },
+        "90SN": {
+          "provision_key": "v3:c28635f0fc357e31e125c1ae75a498d75f367708df25792146fecc8ee072ef20",
+          "text_sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f",
+          "passages": {
+            "90SN": {
+              "start": 0,
+              "end": 5745,
+              "sha256": "c25b440454ae12d77689c581c3226691bd9c08aa1d7df407a71b08c5366bbb6f"
+            },
+            "90SN(1)": {
+              "start": 66,
+              "end": 1832,
+              "sha256": "57052368bc73d979910f527d9d8ecc7159efe4b123ea2217b30a219a82299d19"
+            },
+            "90SN(2)": {
+              "start": 1832,
+              "end": 2210,
+              "sha256": "b0432eb5d7ec788ef278c2792c48ef6c550581c9287aaec6ea8f32bd244b8881"
+            },
+            "90SN(3)": {
+              "start": 2210,
+              "end": 2514,
+              "sha256": "af2c8b2b9b2436089d9d9ed74a58bf673990f57fdf2aecdea4b49dabde5b244c"
+            },
+            "90SN(4)": {
+              "start": 2514,
+              "end": 2777,
+              "sha256": "da124c74421683317544d4cb1a307055b043a5c91dee812267a4d1f4fb9ce82f"
+            },
+            "90SN(5)": {
+              "start": 2777,
+              "end": 3825,
+              "sha256": "a82e43bf61d093202679787d72e8b754b0830361d73cf7c4344f819b87c8f15d"
+            },
+            "90SN(6)": {
+              "start": 3825,
+              "end": 4043,
+              "sha256": "eff44747dec9e6ff91130fc6deb97c1d8a96e8c4619d4236b9722cae6b2da5c1"
+            },
+            "90SN(7)": {
+              "start": 4043,
+              "end": 4327,
+              "sha256": "96cef197e5bb865ef0fdfc85f38c3b16652f5c6de1f26a707274da058f603d5c"
+            },
+            "90SN(8)": {
+              "start": 4327,
+              "end": 4823,
+              "sha256": "eee3341b9752800ed10449e60dea676ec5e2c0550caa3bf58b727ec1d15c503e"
+            },
+            "90SN(9)": {
+              "start": 4823,
+              "end": 5161,
+              "sha256": "1fff210ce11a59c96f328965d469ae8f2abee7f4c33c9d14e604f75b385b4fb6"
+            },
+            "90SN(10)": {
+              "start": 5161,
+              "end": 5745,
+              "sha256": "472252196cc3cbed0fd1c4ddd9a8f2ccf36b58137dc1dd3e5db280f0b772cca5"
+            }
+          }
+        },
+        "90SO": {
+          "provision_key": "v3:858fc65731de9151c7ed81f7e5bab8c169d96cbc168bc901957341c268a0ff44",
+          "text_sha256": "40d306208cb74c98c9704217bc99b8c720a4483d4fea01c471ec47add090235c",
+          "passages": {
+            "90SO": {
+              "start": 0,
+              "end": 529,
+              "sha256": "40d306208cb74c98c9704217bc99b8c720a4483d4fea01c471ec47add090235c"
+            }
+          }
+        },
+        "90SS": {
+          "provision_key": "v3:3f1a356073b03a661ceef5a7362581c381269565e40f74a76c92c9b088e4713e",
+          "text_sha256": "709a4e10ac19efd99cace3d83757a2c0efc9999123d0a773b1db126391740053",
+          "passages": {
+            "90SS": {
+              "start": 0,
+              "end": 4359,
+              "sha256": "709a4e10ac19efd99cace3d83757a2c0efc9999123d0a773b1db126391740053"
+            },
+            "90SS(1)": {
+              "start": 44,
+              "end": 1867,
+              "sha256": "1db696ef37517668b167a49efd345940eae0259675af6151b73c186d800537ba"
+            },
+            "90SS(2)": {
+              "start": 1867,
+              "end": 2191,
+              "sha256": "332bea3aa2d41f552e14a2cfe819307c397e80188bb4cdcff6f2e7218f11cba0"
+            },
+            "90SS(3)": {
+              "start": 2191,
+              "end": 2474,
+              "sha256": "16c707a8db950752954e4e0657b1631b66033f20335d4f725d19d062e77d3b52"
+            },
+            "90SS(5)": {
+              "start": 2808,
+              "end": 3194,
+              "sha256": "22dded55160c3311138612ad1b87c897b5fab8cb0cac376d3e2f028666fe799f"
+            },
+            "90SS(6)": {
+              "start": 3194,
+              "end": 3344,
+              "sha256": "936027f603c9c46a91ef173aa6e969e4e3feb5c16be8114d430e5e0d85d9e6e9"
+            },
+            "90SS(7)": {
+              "start": 3344,
+              "end": 3543,
+              "sha256": "257ae1c72bbba3bbbdad69b8ee8e2c6c0386e0959781485232a9c214c9cc5298"
+            },
+            "90SS(9)": {
+              "start": 3602,
+              "end": 3916,
+              "sha256": "74199b931285f28f2c173feaed5a8ffac355c5d67c5c0747a864c1ef58caab8b"
+            },
+            "90SS(10)": {
+              "start": 3916,
+              "end": 4292,
+              "sha256": "15cc2df87a28f72766efdaed620b7bb747b2fceeb8a7b07809926b16d484b9b2"
+            }
+          }
+        },
+        "90ST": {
+          "provision_key": "v3:e3fb60a9652feda9ff0e0e2fb1f246fcd53dfc409d6046dc2eb9d4e8db75a7fc",
+          "text_sha256": "5c160de221e2968a17e27e177ecd7c49fc8e10e53601d3aafc8f4243d5f09d5d",
+          "passages": {
+            "90ST": {
+              "start": 0,
+              "end": 327,
+              "sha256": "5c160de221e2968a17e27e177ecd7c49fc8e10e53601d3aafc8f4243d5f09d5d"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -34593,6 +34922,279 @@
         "family_defacto_consequential_power": [
           "90SL",
           "90SL(2)"
+        ],
+        "family_property_spousal_scope": [
+          "79",
+          "79(1)"
+        ],
+        "family_property_spousal_just_equitable": [
+          "79",
+          "79(2)"
+        ],
+        "family_property_spousal_identify": [
+          "79",
+          "79(3)"
+        ],
+        "family_property_spousal_ordinary_factors_required": [
+          "79",
+          "79(3)"
+        ],
+        "family_property_spousal_contribution_factors": [
+          "79",
+          "79(4)"
+        ],
+        "family_property_spousal_future_personal": [
+          "79",
+          "79(5)"
+        ],
+        "family_property_spousal_future_financial": [
+          "79",
+          "79(5)"
+        ],
+        "family_property_spousal_future_relationship": [
+          "79",
+          "79(5)"
+        ],
+        "family_property_spousal_animal_order": [
+          "79",
+          "79(6)"
+        ],
+        "family_property_spousal_animal_factors": [
+          "79",
+          "79(7)"
+        ],
+        "family_property_spousal_miscarriage": [
+          "79A",
+          "79A(1)"
+        ],
+        "family_property_spousal_impracticable": [
+          "79A",
+          "79A(1)"
+        ],
+        "family_property_spousal_default": [
+          "79A",
+          "79A(1)"
+        ],
+        "family_property_spousal_hardship": [
+          "79A",
+          "79A(1)"
+        ],
+        "family_property_spousal_proceeds": [
+          "79A",
+          "79A(1)"
+        ],
+        "family_property_spousal_discretion": [
+          "79A",
+          "79A(1)"
+        ],
+        "family_property_spousal_consent": [
+          "79A",
+          "79A(1A)"
+        ],
+        "family_property_spousal_caring": [
+          "79A",
+          "79A(1AA)"
+        ],
+        "family_property_spousal_death": [
+          "79A",
+          "79A(1C)"
+        ],
+        "family_property_spousal_estate": [
+          "79A",
+          "79A(1B)"
+        ],
+        "family_property_spousal_protection": [
+          "79A",
+          "79A(2)"
+        ],
+        "family_property_spousal_creditor": [
+          "79A",
+          "79A(4)"
+        ],
+        "family_property_spousal_bankruptcy_trustee": [
+          "79A",
+          "79A(5)"
+        ],
+        "family_property_spousal_vested_trustee": [
+          "79A",
+          "79A(6)"
+        ],
+        "family_property_spousal_insolvency_trustee": [
+          "79A",
+          "79A(7)"
+        ],
+        "family_property_spousal_payment_forms": [
+          "80",
+          "80(1)"
+        ],
+        "family_property_spousal_implementation": [
+          "80",
+          "80(1)"
+        ],
+        "family_property_spousal_other_forms": [
+          "80",
+          "80(1)"
+        ],
+        "family_property_spousal_subsequent": [
+          "80",
+          "80(2)"
+        ],
+        "family_property_spousal_bankrupt": [
+          "80",
+          "80(4)"
+        ],
+        "family_property_spousal_debtor": [
+          "80",
+          "80(5)"
+        ],
+        "family_property_spousal_final_relations": [
+          "81"
+        ],
+        "family_property_defacto_scope": [
+          "90SM",
+          "90SM(1)"
+        ],
+        "family_property_defacto_just_equitable": [
+          "90SM",
+          "90SM(2)"
+        ],
+        "family_property_defacto_identify": [
+          "90SM",
+          "90SM(3)"
+        ],
+        "family_property_defacto_ordinary_factors_required": [
+          "90SM",
+          "90SM(3)"
+        ],
+        "family_property_defacto_contribution_factors": [
+          "90SM",
+          "90SM(4)"
+        ],
+        "family_property_defacto_future_personal": [
+          "90SM",
+          "90SM(5)"
+        ],
+        "family_property_defacto_future_financial": [
+          "90SM",
+          "90SM(5)"
+        ],
+        "family_property_defacto_future_relationship": [
+          "90SM",
+          "90SM(5)"
+        ],
+        "family_property_defacto_animal_order": [
+          "90SM",
+          "90SM(6)"
+        ],
+        "family_property_defacto_animal_factors": [
+          "90SM",
+          "90SM(7)"
+        ],
+        "family_property_defacto_miscarriage": [
+          "90SN",
+          "90SN(1)"
+        ],
+        "family_property_defacto_impracticable": [
+          "90SN",
+          "90SN(1)"
+        ],
+        "family_property_defacto_default": [
+          "90SN",
+          "90SN(1)"
+        ],
+        "family_property_defacto_hardship": [
+          "90SN",
+          "90SN(1)"
+        ],
+        "family_property_defacto_proceeds": [
+          "90SN",
+          "90SN(1)"
+        ],
+        "family_property_defacto_discretion": [
+          "90SN",
+          "90SN(1)"
+        ],
+        "family_property_defacto_consent": [
+          "90SN",
+          "90SN(2)"
+        ],
+        "family_property_defacto_caring": [
+          "90SN",
+          "90SN(3)"
+        ],
+        "family_property_defacto_death": [
+          "90SN",
+          "90SN(5)"
+        ],
+        "family_property_defacto_estate": [
+          "90SN",
+          "90SN(4)"
+        ],
+        "family_property_defacto_protection": [
+          "90SN",
+          "90SN(6)"
+        ],
+        "family_property_defacto_creditor": [
+          "90SN",
+          "90SN(7)"
+        ],
+        "family_property_defacto_bankruptcy_trustee": [
+          "90SN",
+          "90SN(8)"
+        ],
+        "family_property_defacto_vested_trustee": [
+          "90SN",
+          "90SN(9)"
+        ],
+        "family_property_defacto_insolvency_trustee": [
+          "90SN",
+          "90SN(10)"
+        ],
+        "family_property_defacto_notice_rules": [
+          "90SO"
+        ],
+        "family_property_defacto_payment_forms": [
+          "90SS",
+          "90SS(1)"
+        ],
+        "family_property_defacto_implementation": [
+          "90SS",
+          "90SS(1)"
+        ],
+        "family_property_defacto_other_forms": [
+          "90SS",
+          "90SS(1)"
+        ],
+        "family_property_defacto_subsequent": [
+          "90SS",
+          "90SS(3)"
+        ],
+        "family_property_defacto_bankrupt": [
+          "90SS",
+          "90SS(6)"
+        ],
+        "family_property_defacto_debtor": [
+          "90SS",
+          "90SS(7)"
+        ],
+        "family_property_defacto_third_party_limit": [
+          "90SS",
+          "90SS(2)"
+        ],
+        "family_property_defacto_injunction": [
+          "90SS",
+          "90SS(5)"
+        ],
+        "family_property_defacto_bankrupt_injunction": [
+          "90SS",
+          "90SS(9)"
+        ],
+        "family_property_defacto_debtor_injunction": [
+          "90SS",
+          "90SS(10)"
+        ],
+        "family_property_defacto_final_relations": [
+          "90ST"
         ]
       }
     },

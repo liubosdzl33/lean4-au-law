@@ -1,0 +1,143 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:26:14.489336+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "79",
+  "provision_key": "v3:2c690c4c6a2627e895cf3d4d4224d989eaf4c53ed4c8ce2552407f8ba1902345",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 79 Alteration of property interests",
+  "extractor_version": 5,
+  "provision_sha256": "2f2f472ec837aebe11d6031b67999e9394ecd6e818e698a9a9f0f7f6bbfc3aef",
+  "focus": "7",
+  "focus_span": {
+    "start": 8697,
+    "end": 9714,
+    "sha256": "9562e1f52e394ef5b31fcbf38f9d2535cb0a603b73294ac743406d34815a16d4"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What considerations apply to companion animal ownership under subsection 79(7)?",
+  "usage": {
+    "elapsed_ms": 3772.8,
+    "prompt_sha256": "1e3f593d40c30be7c44980520cb8cbc0aac82e5a5b1b6dbbccb8ba8b4dbf6a7c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 523,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 298,
+    "load_duration_ns": 145937929
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3772.8,
+        "prompt_sha256": "1e3f593d40c30be7c44980520cb8cbc0aac82e5a5b1b6dbbccb8ba8b4dbf6a7c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 523,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 298,
+        "load_duration_ns": 145937929
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "companion_animal_ownership",
+    "meaning": "true means the court considers the companion animal's ownership in the context of property interests under section 79(7) of the Family Law Act 1975",
+    "inputs": [
+      "circumstances_acquired",
+      "ownership_possession",
+      "care_maintenance",
+      "family_violence",
+      "cruelty_abuse",
+      "attachment",
+      "future_care_ability",
+      "other_circumstances"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "circumstances_acquired",
+          "value": true
+        },
+        {
+          "input": "ownership_possession",
+          "value": true
+        },
+        {
+          "input": "care_maintenance",
+          "value": true
+        },
+        {
+          "input": "family_violence",
+          "value": true
+        },
+        {
+          "input": "cruelty_abuse",
+          "value": true
+        },
+        {
+          "input": "attachment",
+          "value": true
+        },
+        {
+          "input": "future_care_ability",
+          "value": true
+        },
+        {
+          "input": "other_circumstances",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the court's discretion is not modeled",
+      "the relative weight of each factor is not modeled",
+      "the interaction between factors is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "circumstances_acquired"
+      },
+      {
+        "var": "ownership_possession"
+      },
+      {
+        "var": "care_maintenance"
+      },
+      {
+        "var": "family_violence"
+      },
+      {
+        "var": "cruelty_abuse"
+      },
+      {
+        "var": "attachment"
+      },
+      {
+        "var": "future_care_ability"
+      },
+      {
+        "var": "other_circumstances"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 8697,
+    "end": 8932,
+    "sha256": "1b15d917761057cc75d1816e7e9ecf469ca51d4c7b6d010cecda272229471e50"
+  },
+  "truth_table_rows": 256,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

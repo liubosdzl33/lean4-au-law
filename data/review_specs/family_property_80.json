@@ -1,0 +1,199 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "80",
+  "provision_key": "v3:19018ba8a39e259cd9cf249ec855d1ef3b264f8b8087291206ea86c7158b9707",
+  "provision_sha256": "0cd1ad9881a11d8eb3791f0f742d7161a17f6371948cd8ab9a3c44bb7e891e87",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "80": {
+      "start": 0,
+      "end": 2521,
+      "sha256": "0cd1ad9881a11d8eb3791f0f742d7161a17f6371948cd8ab9a3c44bb7e891e87"
+    },
+    "80(1)": {
+      "start": 27,
+      "end": 1542,
+      "sha256": "ec784db41822d303476e198d3066c9eb77f940744790b3fc64074deeb5c08c4e"
+    },
+    "80(2)": {
+      "start": 1542,
+      "end": 1809,
+      "sha256": "45f022636897a6a64bab22a69b995915c762b5d9212ce1334324a50d92211a4a"
+    },
+    "80(4)": {
+      "start": 2114,
+      "end": 2264,
+      "sha256": "d73d680dd72439f6c6f2ee4e5489a4aa26db1076df07707b7c3878bd843571f1"
+    },
+    "80(5)": {
+      "start": 2264,
+      "end": 2463,
+      "sha256": "04cf48e12d16d7b5a70d166ff8745c8876108d877bebe35527d87e0092143bbb"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_property_spousal_payment_forms",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "lumpSum",
+        "periodicSum",
+        "propertyMaintenance"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "lumpSum"
+          },
+          {
+            "var": "periodicSum"
+          },
+          {
+            "var": "propertyMaintenance"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) permits lump sums, periodic sums and specified property transfers or settlements for maintenance. Flags denote kinds of order within the court’s existing powers.",
+      "passage_ids": [
+        "80",
+        "80(1)"
+      ]
+    },
+    {
+      "id": "family_property_spousal_implementation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "security",
+        "necessaryInstrument",
+        "trusteeAppointment",
+        "paymentRecipient"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "security"
+          },
+          {
+            "var": "necessaryInstrument"
+          },
+          {
+            "var": "trusteeAppointment"
+          },
+          {
+            "var": "paymentRecipient"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) permits security, necessary instruments and acts, trustee appointment or removal, and specified payment arrangements.",
+      "passage_ids": [
+        "80",
+        "80(1)"
+      ]
+    },
+    {
+      "id": "family_property_spousal_other_forms",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "duration",
+        "terms",
+        "consent",
+        "necessaryJustice",
+        "timingSubjectToAct"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "duration"
+          },
+          {
+            "var": "terms"
+          },
+          {
+            "var": "consent"
+          },
+          {
+            "var": "necessaryJustice"
+          },
+          {
+            "var": "timingSubjectToAct"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) includes duration, conditions, consent, other orders necessary for justice and timing subject to the Act and rules.",
+      "passage_ids": [
+        "80",
+        "80(1)"
+      ]
+    },
+    {
+      "id": "family_property_spousal_subsequent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "priorMaintenanceOrder"
+      ],
+      "formula": {
+        "var": "priorMaintenanceOrder"
+      },
+      "review_note": "A prior maintenance order does not itself prevent a subsequent maintenance order. Other requirements remain applicable.",
+      "passage_ids": [
+        "80",
+        "80(2)"
+      ]
+    },
+    {
+      "id": "family_property_spousal_bankrupt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "bankruptcyTrusteeParty",
+        "necessaryInstrumentOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "bankruptcyTrusteeParty"
+          },
+          {
+            "var": "necessaryInstrumentOrder"
+          }
+        ]
+      },
+      "review_note": "The court may direct an order of the relevant implementation kind to the bankrupt when the bankruptcy trustee is a party.",
+      "passage_ids": [
+        "80",
+        "80(4)"
+      ]
+    },
+    {
+      "id": "family_property_spousal_debtor",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "agreementTrusteeParty",
+        "necessaryInstrumentOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "agreementTrusteeParty"
+          },
+          {
+            "var": "necessaryInstrumentOrder"
+          }
+        ]
+      },
+      "review_note": "The court may direct an order of the relevant implementation kind to the debtor when the agreement trustee is a party.",
+      "passage_ids": [
+        "80",
+        "80(5)"
+      ]
+    }
+  ]
+}

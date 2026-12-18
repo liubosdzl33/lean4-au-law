@@ -1,0 +1,162 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:28:24.153982+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90SM",
+  "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SM Alteration of property interests",
+  "extractor_version": 5,
+  "provision_sha256": "c7e6de2465e42c52f8dbd8dd8f247ae5aafad9f42bfce3cea81791cdc6f32fa6",
+  "focus": "6",
+  "focus_span": {
+    "start": 9691,
+    "end": 10365,
+    "sha256": "d516ed2216a8c6e5e6f616cfdea238638a309c483e6ac160fcdf6966090a89c5"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Which orders concerning ownership of a companion animal are permitted under subsection 90SM(6)?",
+  "usage": {
+    "elapsed_ms": 2756.78,
+    "prompt_sha256": "e07dfbf665d480c5bd3cfef855afba560608c31c6ca1eb703fcf8745fa7f964c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 477,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 246,
+    "load_duration_ns": 132540245
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2756.78,
+        "prompt_sha256": "e07dfbf665d480c5bd3cfef855afba560608c31c6ca1eb703fcf8745fa7f964c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 477,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 246,
+        "load_duration_ns": 132540245
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "ownership_order_permitted",
+    "meaning": "true means the court may make an order under subsection 90SM(6) regarding ownership of a companion animal",
+    "inputs": [
+      "property_settlement_proceedings",
+      "companion_animal",
+      "one_party_ownership",
+      "another_person_consent",
+      "sale_order"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "property_settlement_proceedings",
+          "value": true
+        },
+        {
+          "input": "companion_animal",
+          "value": true
+        },
+        {
+          "input": "one_party_ownership",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "property_settlement_proceedings",
+          "value": true
+        },
+        {
+          "input": "companion_animal",
+          "value": true
+        },
+        {
+          "input": "another_person_consent",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "property_settlement_proceedings",
+          "value": true
+        },
+        {
+          "input": "companion_animal",
+          "value": true
+        },
+        {
+          "input": "sale_order",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4",
+    "limitations": [
+      "court_may_not_make_other_orders",
+      "definition_of_companion_animal"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "property_settlement_proceedings"
+          },
+          {
+            "var": "companion_animal"
+          },
+          {
+            "var": "one_party_ownership"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "property_settlement_proceedings"
+          },
+          {
+            "var": "companion_animal"
+          },
+          {
+            "var": "another_person_consent"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "property_settlement_proceedings"
+          },
+          {
+            "var": "companion_animal"
+          },
+          {
+            "var": "sale_order"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 9691,
+    "end": 10193,
+    "sha256": "44847f2afeced5d40ae79052dc76aef34b5ab48028fc9486377e81d269408383"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "family-law-act-1975",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "extractor_version": 5,
+  "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+  "focus": "4",
+  "focus_sha256": "e98061138f9e423f4121013af0a6d50b9faec0c77c14d186963fe814ba883ba3",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2989.07,
+        "prompt_sha256": "e6f11b7019fbeddf9bdaf4e3e695b1161c27234cdb0780e7892c5ec5971ce2b9",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 836,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 267,
+        "load_duration_ns": 134270373
+      },
+      "validation_error": "evidence span must contain 8\u20132000 characters"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2683.47,
+        "prompt_sha256": "ce2689a496bde87a526c5a87501d38f1e40b0cb38eccdd619943eae6038d0ad2",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1091,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 230,
+        "load_duration_ns": 139774590
+      },
+      "validation_error": "evidence span must contain 8\u20132000 characters"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3458.86,
+        "prompt_sha256": "b91452b9c55ddd2acea269e980656a815d32b69c35afe9bcf10e15678d3ac346",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 1092,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 229,
+        "load_duration_ns": 145018054
+      },
+      "validation_error": "evidence span must contain 8\u20132000 characters"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:27:20.362186+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "80",
+  "provision_key": "v3:19018ba8a39e259cd9cf249ec855d1ef3b264f8b8087291206ea86c7158b9707",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 80 General powers of court",
+  "extractor_version": 5,
+  "provision_sha256": "0cd1ad9881a11d8eb3791f0f742d7161a17f6371948cd8ab9a3c44bb7e891e87",
+  "focus": "2",
+  "focus_span": {
+    "start": 1542,
+    "end": 1809,
+    "sha256": "45f022636897a6a64bab22a69b995915c762b5d9212ce1334324a50d92211a4a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Does a maintenance order prevent a subsequent order under subsection 80(2)?",
+  "usage": {
+    "elapsed_ms": 1899.79,
+    "prompt_sha256": "01f2dfe5f1dba2c9d2fb64afe9c680c0b5dea1fa991a1045038ed619de40e1ba",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 343,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 174,
+    "load_duration_ns": 131397787
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1899.79,
+        "prompt_sha256": "01f2dfe5f1dba2c9d2fb64afe9c680c0b5dea1fa991a1045038ed619de40e1ba",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 343,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 174,
+        "load_duration_ns": 131397787
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "maintenance_order_prevents_subsequent_order",
+    "meaning": "true means a maintenance order under subsection 80(2) prevents a subsequent order",
+    "inputs": [
+      "order_made_under_80_2",
+      "subsequent_order_possible"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "order_made_under_80_2",
+          "value": true
+        },
+        {
+          "input": "subsequent_order_possible",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific nature of the maintenance order",
+      "does not model the court's discretion in making subsequent orders",
+      "does not model the conditions under which a subsequent order may or may not be made"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "order_made_under_80_2"
+      },
+      {
+        "not": {
+          "var": "subsequent_order_possible"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1542,
+    "end": 1808,
+    "sha256": "e00bc64ffa1b9efc18c8a560b2b23463766330ed9585981925078669ee783c9e"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

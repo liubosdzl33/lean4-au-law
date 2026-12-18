@@ -11,9 +11,16 @@ Australian legislation.
 
 
 The [configured interaction audit](rule_conflict_checks.json) passes all
-1,126 checks. Of these, 180 have expected overlapping routes or effects.
+1,146 checks. Of these, 184 have expected overlapping routes or effects.
 Overlap may indicate a statutory override or distinct effects. It does not
 establish a contradiction. This audit does not cover every Australian law.
+
+## Family property and variation
+
+Twenty additional scenarios cover property jurisdiction, companion-animal
+orders, variation, creditor participation and third-party restrictions.
+Four scenarios expect overlaps between distinct effects or alternative routes.
+The [property guide](../docs/FAMILY_PROPERTY.md) describes the assumptions.
 
 ## FOI conditional exemptions
 

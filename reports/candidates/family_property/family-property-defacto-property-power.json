@@ -1,0 +1,164 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:27:51.643112+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90SM",
+  "provision_key": "v3:95f0fc3d9e3c3bbdb9956effcc9dec4d963abfa44fe8ee6cb0334ae503302e3a",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SM Alteration of property interests",
+  "extractor_version": 5,
+  "provision_sha256": "c7e6de2465e42c52f8dbd8dd8f247ae5aafad9f42bfce3cea81791cdc6f32fa6",
+  "focus": "1",
+  "focus_span": {
+    "start": 80,
+    "end": 1416,
+    "sha256": "2e088826582c16ce1b49d976f9f12bc1c903725d36e0919320b7bdecc01ad811"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may the court alter property interests under subsection 90SM(1)?",
+  "usage": {
+    "elapsed_ms": 4163.85,
+    "prompt_sha256": "370cc1057dec9f50c35c444d2768e59b17d420403e699d722244f7b72ad7a767",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 945,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 293,
+    "load_duration_ns": 137214989
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3285.72,
+        "prompt_sha256": "9221d016af96551c252da2c14263693e7fcd384af84f14e6eb6fd67eee911683",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 645,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 282,
+        "load_duration_ns": 129738280
+      },
+      "validation_error": "evidence must be supplied line IDs"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 4163.85,
+        "prompt_sha256": "370cc1057dec9f50c35c444d2768e59b17d420403e699d722244f7b72ad7a767",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 945,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 293,
+        "load_duration_ns": 137214989
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "court_alter_property_interests",
+    "meaning": "the court may alter property interests under subsection 90SM(1)",
+    "inputs": [
+      "proceedings_after_breakdown",
+      "de_facto_property",
+      "bankruptcy_property",
+      "settlement_order",
+      "geographical_requirement",
+      "court_satisfied",
+      "child_of_de_facto"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "proceedings_after_breakdown",
+          "value": true
+        },
+        {
+          "input": "de_facto_property",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "bankruptcy_property",
+          "value": true
+        },
+        {
+          "input": "settlement_order",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "geographical_requirement",
+          "value": true
+        },
+        {
+          "input": "court_satisfied",
+          "value": true
+        },
+        {
+          "input": "child_of_de_facto",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L11",
+    "limitations": [
+      "the court must be satisfied of at least one of the matters in section 90SB",
+      "the geographical requirement in section 90SK must be satisfied",
+      "subsections (6) relates to property that is a companion animal",
+      "unmodeled: the court's discretion to make an order as it considers appropriate, the nature of the property interests being altered, the specific matters in section 90SB, and the definition of a child of a de facto relationship"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "proceedings_after_breakdown"
+          },
+          {
+            "var": "de_facto_property"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "bankruptcy_property"
+          },
+          {
+            "var": "settlement_order"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "geographical_requirement"
+          },
+          {
+            "var": "court_satisfied"
+          },
+          {
+            "var": "child_of_de_facto"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 80,
+    "end": 1279,
+    "sha256": "3e8b3c1a4c2c631ccc8fe7306156b343297d7453e46eb7e3da1cceae69a6444d"
+  },
+  "truth_table_rows": 128,
+  "true_rows": 65,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

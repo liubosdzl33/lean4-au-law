@@ -3340,6 +3340,540 @@ theorem constitution_51_xxxix_depends_on_powerVestedInListedInstitution :
 theorem constitution_51_xxxix_rejecting_assignment :
     constitution_51_xxxix false false = false := rfl
 
+/- Reviewed on 2026-12-18. Exclusive power covers the Commonwealth seat of government and places acquired for public purposes.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 52 Exclusive powers of the Parliament. / subsection (i).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 55ee8ba91fb46e9ab1910691e8926ebef79a30965f2ddd82efc256c85ec56452. -/
+def constitution_52_seat (seatOfGovernment publicPlaceAcquired : Bool) : Bool :=
+  (seatOfGovernment || publicPlaceAcquired)
+theorem constitution_52_seat_satisfying_assignment :
+    constitution_52_seat false true = true := rfl
+theorem constitution_52_seat_depends_on_seatOfGovernment :
+    (constitution_52_seat false false = false) ∧
+      constitution_52_seat true false = true := by constructor <;> rfl
+theorem constitution_52_seat_depends_on_publicPlaceAcquired :
+    (constitution_52_seat false false = false) ∧
+      constitution_52_seat false true = true := by constructor <;> rfl
+theorem constitution_52_seat_rejecting_assignment :
+    constitution_52_seat false false = false := rfl
+
+/- Reviewed on 2026-12-18. Exclusive power covers matters relating to a public-service department whose control the Constitution transferred to the Commonwealth Executive.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 52 Exclusive powers of the Parliament. / subsection (ii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 55ee8ba91fb46e9ab1910691e8926ebef79a30965f2ddd82efc256c85ec56452. -/
+def constitution_52_service (departmentControlTransferredByConstitution : Bool) : Bool :=
+  departmentControlTransferredByConstitution
+theorem constitution_52_service_satisfying_assignment :
+    constitution_52_service true = true := rfl
+theorem constitution_52_service_depends_on_departmentControlTransferredByConstitution :
+    (constitution_52_service false = false) ∧
+      constitution_52_service true = true := by constructor <;> rfl
+theorem constitution_52_service_rejecting_assignment :
+    constitution_52_service false = false := rfl
+
+/- Reviewed on 2026-12-18. Other matters declared by the Constitution to be within the exclusive power of Parliament.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 52 Exclusive powers of the Parliament. / subsection (iii).
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 55ee8ba91fb46e9ab1910691e8926ebef79a30965f2ddd82efc256c85ec56452. -/
+def constitution_52_other (otherwiseDeclaredExclusive : Bool) : Bool :=
+  otherwiseDeclaredExclusive
+theorem constitution_52_other_satisfying_assignment :
+    constitution_52_other true = true := rfl
+theorem constitution_52_other_depends_on_otherwiseDeclaredExclusive :
+    (constitution_52_other false = false) ∧
+      constitution_52_other true = true := by constructor <;> rfl
+theorem constitution_52_other_rejecting_assignment :
+    constitution_52_other false = false := rfl
+
+/- Reviewed on 2026-12-18. A proposed appropriation or taxation law cannot originate in the Senate. Fines and specified fees alone do not give that character.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 53 Powers of the Houses in respect of legislation..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 52a04761a178f068b938bd669c9fd3b1084e1128ed98cf9b0178251d63f01474. -/
+def constitution_53_origin (appropriationOrTax onlyFinesOrFees : Bool) : Bool :=
+  (appropriationOrTax && (!onlyFinesOrFees))
+theorem constitution_53_origin_satisfying_assignment :
+    constitution_53_origin true false = true := rfl
+theorem constitution_53_origin_depends_on_appropriationOrTax :
+    (constitution_53_origin false false = false) ∧
+      constitution_53_origin true false = true := by constructor <;> rfl
+theorem constitution_53_origin_depends_on_onlyFinesOrFees :
+    (constitution_53_origin true false = true) ∧
+      constitution_53_origin true true = false := by constructor <;> rfl
+theorem constitution_53_origin_rejecting_assignment :
+    constitution_53_origin false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Senate cannot amend taxation or ordinary annual appropriation bills, or any bill to increase a proposed charge or burden on the people.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 53 Powers of the Houses in respect of legislation..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 52a04761a178f068b938bd669c9fd3b1084e1128ed98cf9b0178251d63f01474. -/
+def constitution_53_amend (imposesTax ordinaryAnnualAppropriation increasesPeopleBurden : Bool) : Bool :=
+  ((!imposesTax) && (!ordinaryAnnualAppropriation) && (!increasesPeopleBurden))
+theorem constitution_53_amend_satisfying_assignment :
+    constitution_53_amend false false false = true := rfl
+theorem constitution_53_amend_depends_on_imposesTax :
+    (constitution_53_amend false false false = true) ∧
+      constitution_53_amend true false false = false := by constructor <;> rfl
+theorem constitution_53_amend_depends_on_ordinaryAnnualAppropriation :
+    (constitution_53_amend false false false = true) ∧
+      constitution_53_amend false true false = false := by constructor <;> rfl
+theorem constitution_53_amend_depends_on_increasesPeopleBurden :
+    (constitution_53_amend false false false = true) ∧
+      constitution_53_amend false false true = false := by constructor <;> rfl
+theorem constitution_53_amend_rejecting_assignment :
+    constitution_53_amend false false true = false := rfl
+
+/- Reviewed on 2026-12-18. The Senate may return a bill it cannot amend with a message requesting omissions or amendments.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 53 Powers of the Houses in respect of legislation..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 52a04761a178f068b938bd669c9fd3b1084e1128ed98cf9b0178251d63f01474. -/
+def constitution_53_request (cannotAmend messageRequestsChange : Bool) : Bool :=
+  (cannotAmend && messageRequestsChange)
+theorem constitution_53_request_satisfying_assignment :
+    constitution_53_request true true = true := rfl
+theorem constitution_53_request_depends_on_cannotAmend :
+    (constitution_53_request false true = false) ∧
+      constitution_53_request true true = true := by constructor <;> rfl
+theorem constitution_53_request_depends_on_messageRequestsChange :
+    (constitution_53_request true false = false) ∧
+      constitution_53_request true true = true := by constructor <;> rfl
+theorem constitution_53_request_rejecting_assignment :
+    constitution_53_request false false = false := rfl
+
+/- Reviewed on 2026-12-18. The House may make requested omissions or amendments, with or without modifications.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 53 Powers of the Houses in respect of legislation..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 52a04761a178f068b938bd669c9fd3b1084e1128ed98cf9b0178251d63f01474. -/
+def constitution_53_house_request (requestReceived houseThinksFit : Bool) : Bool :=
+  (requestReceived && houseThinksFit)
+theorem constitution_53_house_request_satisfying_assignment :
+    constitution_53_house_request true true = true := rfl
+theorem constitution_53_house_request_depends_on_requestReceived :
+    (constitution_53_house_request false true = false) ∧
+      constitution_53_house_request true true = true := by constructor <;> rfl
+theorem constitution_53_house_request_depends_on_houseThinksFit :
+    (constitution_53_house_request true false = false) ∧
+      constitution_53_house_request true true = true := by constructor <;> rfl
+theorem constitution_53_house_request_rejecting_assignment :
+    constitution_53_house_request false false = false := rfl
+
+/- Reviewed on 2026-12-18. Except as provided in section 53 the Senate has equal power in respect of proposed laws.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 53 Powers of the Houses in respect of legislation..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 52a04761a178f068b938bd669c9fd3b1084e1128ed98cf9b0178251d63f01474. -/
+def constitution_53_equal (outsideSectionException : Bool) : Bool :=
+  outsideSectionException
+theorem constitution_53_equal_satisfying_assignment :
+    constitution_53_equal true = true := rfl
+theorem constitution_53_equal_depends_on_outsideSectionException :
+    (constitution_53_equal false = false) ∧
+      constitution_53_equal true = true := by constructor <;> rfl
+theorem constitution_53_equal_rejecting_assignment :
+    constitution_53_equal false = false := rfl
+
+/- Reviewed on 2026-12-18. A proposed ordinary annual services appropriation law must deal only with that appropriation.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 54 Appropriation Bills..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 296f9d0bd608b703b135c4158ef7173413c982b9ab4f0f1304edfd687eeb85e8. -/
+def constitution_54_complies (ordinaryAnnualAppropriation onlySuchAppropriation : Bool) : Bool :=
+  ((!ordinaryAnnualAppropriation) || onlySuchAppropriation)
+theorem constitution_54_complies_satisfying_assignment :
+    constitution_54_complies false false = true := rfl
+theorem constitution_54_complies_depends_on_ordinaryAnnualAppropriation :
+    (constitution_54_complies false false = true) ∧
+      constitution_54_complies true false = false := by constructor <;> rfl
+theorem constitution_54_complies_depends_on_onlySuchAppropriation :
+    (constitution_54_complies true false = false) ∧
+      constitution_54_complies true true = true := by constructor <;> rfl
+theorem constitution_54_complies_rejecting_assignment :
+    constitution_54_complies true false = false := rfl
+
+/- Reviewed on 2026-12-18. A law imposing taxation shall deal only with the imposition of taxation.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 55 Tax Bill..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 812e8e95ec9e119c401cf39b794abb3e5a6512c25e02a16502d6c4f7a363e633. -/
+def constitution_55_scope (imposesTax onlyTaxImposition : Bool) : Bool :=
+  ((!imposesTax) || onlyTaxImposition)
+theorem constitution_55_scope_satisfying_assignment :
+    constitution_55_scope false false = true := rfl
+theorem constitution_55_scope_depends_on_imposesTax :
+    (constitution_55_scope false false = true) ∧
+      constitution_55_scope true false = false := by constructor <;> rfl
+theorem constitution_55_scope_depends_on_onlyTaxImposition :
+    (constitution_55_scope true false = false) ∧
+      constitution_55_scope true true = true := by constructor <;> rfl
+theorem constitution_55_scope_rejecting_assignment :
+    constitution_55_scope true false = false := rfl
+
+/- Reviewed on 2026-12-18. A non-tax provision in a law imposing taxation has no effect.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 55 Tax Bill..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 812e8e95ec9e119c401cf39b794abb3e5a6512c25e02a16502d6c4f7a363e633. -/
+def constitution_55_provision (imposesTax provisionDealsWithTax : Bool) : Bool :=
+  ((!imposesTax) || provisionDealsWithTax)
+theorem constitution_55_provision_satisfying_assignment :
+    constitution_55_provision false false = true := rfl
+theorem constitution_55_provision_depends_on_imposesTax :
+    (constitution_55_provision false false = true) ∧
+      constitution_55_provision true false = false := by constructor <;> rfl
+theorem constitution_55_provision_depends_on_provisionDealsWithTax :
+    (constitution_55_provision true false = false) ∧
+      constitution_55_provision true true = true := by constructor <;> rfl
+theorem constitution_55_provision_rejecting_assignment :
+    constitution_55_provision true false = false := rfl
+
+/- Reviewed on 2026-12-18. Tax laws deal with one subject, except customs and excise laws which deal only with their respective duties.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 55 Tax Bill..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 812e8e95ec9e119c401cf39b794abb3e5a6512c25e02a16502d6c4f7a363e633. -/
+def constitution_55_subject (imposesTax customs excise oneTaxSubject onlyCustoms onlyExcise : Bool) : Bool :=
+  ((!imposesTax) || ((customs || excise || oneTaxSubject) && ((!customs) || onlyCustoms) && ((!excise) || onlyExcise)))
+theorem constitution_55_subject_satisfying_assignment :
+    constitution_55_subject false false false false false false = true := rfl
+theorem constitution_55_subject_depends_on_imposesTax :
+    (constitution_55_subject false false false false false false = true) ∧
+      constitution_55_subject true false false false false false = false := by constructor <;> rfl
+theorem constitution_55_subject_depends_on_customs :
+    (constitution_55_subject true false false false true false = false) ∧
+      constitution_55_subject true true false false true false = true := by constructor <;> rfl
+theorem constitution_55_subject_depends_on_excise :
+    (constitution_55_subject true false false false false true = false) ∧
+      constitution_55_subject true false true false false true = true := by constructor <;> rfl
+theorem constitution_55_subject_depends_on_oneTaxSubject :
+    (constitution_55_subject true false false false false false = false) ∧
+      constitution_55_subject true false false true false false = true := by constructor <;> rfl
+theorem constitution_55_subject_depends_on_onlyCustoms :
+    (constitution_55_subject true true false false false false = false) ∧
+      constitution_55_subject true true false false true false = true := by constructor <;> rfl
+theorem constitution_55_subject_depends_on_onlyExcise :
+    (constitution_55_subject true false true false false false = false) ∧
+      constitution_55_subject true false true false false true = true := by constructor <;> rfl
+theorem constitution_55_subject_rejecting_assignment :
+    constitution_55_subject true false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A vote, resolution or proposed law appropriating revenue or money cannot pass without the Governor-General’s message recommending the purpose to the originating House in the same session.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 56 Recommendation of money votes..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 91ca5eea2336f614ecf44814631bbaa5f6b2202bd10f9c7645897e38b9d9fcee. -/
+def constitution_56_recommend (appropriation sameSession purposeRecommended byGovernorGeneral toOriginHouse : Bool) : Bool :=
+  ((!appropriation) || (sameSession && purposeRecommended && byGovernorGeneral && toOriginHouse))
+theorem constitution_56_recommend_satisfying_assignment :
+    constitution_56_recommend false false false false false = true := rfl
+theorem constitution_56_recommend_depends_on_appropriation :
+    (constitution_56_recommend false false false false false = true) ∧
+      constitution_56_recommend true false false false false = false := by constructor <;> rfl
+theorem constitution_56_recommend_depends_on_sameSession :
+    (constitution_56_recommend true false true true true = false) ∧
+      constitution_56_recommend true true true true true = true := by constructor <;> rfl
+theorem constitution_56_recommend_depends_on_purposeRecommended :
+    (constitution_56_recommend true true false true true = false) ∧
+      constitution_56_recommend true true true true true = true := by constructor <;> rfl
+theorem constitution_56_recommend_depends_on_byGovernorGeneral :
+    (constitution_56_recommend true true true false true = false) ∧
+      constitution_56_recommend true true true true true = true := by constructor <;> rfl
+theorem constitution_56_recommend_depends_on_toOriginHouse :
+    (constitution_56_recommend true true true true false = false) ∧
+      constitution_56_recommend true true true true true = true := by constructor <;> rfl
+theorem constitution_56_recommend_rejecting_assignment :
+    constitution_56_recommend true false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Senate rejection, failure to pass, or amendments unacceptable to the House are the specified obstruction.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 57 Disagreement between the Houses..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 20884f9d54b4cfc98b2660e7ed9be72b9e84b2e2987fa52c37cb739a6d8c73ee. -/
+def constitution_57_obstruction (rejects failsToPass disputedAmendments : Bool) : Bool :=
+  (rejects || failsToPass || disputedAmendments)
+theorem constitution_57_obstruction_satisfying_assignment :
+    constitution_57_obstruction false false true = true := rfl
+theorem constitution_57_obstruction_depends_on_rejects :
+    (constitution_57_obstruction false false false = false) ∧
+      constitution_57_obstruction true false false = true := by constructor <;> rfl
+theorem constitution_57_obstruction_depends_on_failsToPass :
+    (constitution_57_obstruction false false false = false) ∧
+      constitution_57_obstruction false true false = true := by constructor <;> rfl
+theorem constitution_57_obstruction_depends_on_disputedAmendments :
+    (constitution_57_obstruction false false false = false) ∧
+      constitution_57_obstruction false false true = true := by constructor <;> rfl
+theorem constitution_57_obstruction_rejecting_assignment :
+    constitution_57_obstruction false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The House passes the proposed law and the Senate obstructs it.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 57 Disagreement between the Houses..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 20884f9d54b4cfc98b2660e7ed9be72b9e84b2e2987fa52c37cb739a6d8c73ee. -/
+def constitution_57_first (housePassed senateObstruction : Bool) : Bool :=
+  (housePassed && senateObstruction)
+theorem constitution_57_first_satisfying_assignment :
+    constitution_57_first true true = true := rfl
+theorem constitution_57_first_depends_on_housePassed :
+    (constitution_57_first false true = false) ∧
+      constitution_57_first true true = true := by constructor <;> rfl
+theorem constitution_57_first_depends_on_senateObstruction :
+    (constitution_57_first true false = false) ∧
+      constitution_57_first true true = true := by constructor <;> rfl
+theorem constitution_57_first_rejecting_assignment :
+    constitution_57_first false false = false := rfl
+
+/- Reviewed on 2026-12-18. After three months, in the same or next session, the House again passes the same law with only Senate-made, suggested or agreed amendments, and the Senate again obstructs.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 57 Disagreement between the Houses..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 20884f9d54b4cfc98b2660e7ed9be72b9e84b2e2987fa52c37cb739a6d8c73ee. -/
+def constitution_57_second (threeMonthInterval sameOrNextSession sameLaw permittedAmendments housePassed senateObstruction : Bool) : Bool :=
+  (threeMonthInterval && sameOrNextSession && sameLaw && permittedAmendments && housePassed && senateObstruction)
+theorem constitution_57_second_satisfying_assignment :
+    constitution_57_second true true true true true true = true := rfl
+theorem constitution_57_second_depends_on_threeMonthInterval :
+    (constitution_57_second false true true true true true = false) ∧
+      constitution_57_second true true true true true true = true := by constructor <;> rfl
+theorem constitution_57_second_depends_on_sameOrNextSession :
+    (constitution_57_second true false true true true true = false) ∧
+      constitution_57_second true true true true true true = true := by constructor <;> rfl
+theorem constitution_57_second_depends_on_sameLaw :
+    (constitution_57_second true true false true true true = false) ∧
+      constitution_57_second true true true true true true = true := by constructor <;> rfl
+theorem constitution_57_second_depends_on_permittedAmendments :
+    (constitution_57_second true true true false true true = false) ∧
+      constitution_57_second true true true true true true = true := by constructor <;> rfl
+theorem constitution_57_second_depends_on_housePassed :
+    (constitution_57_second true true true true false true = false) ∧
+      constitution_57_second true true true true true true = true := by constructor <;> rfl
+theorem constitution_57_second_depends_on_senateObstruction :
+    (constitution_57_second true true true true true false = false) ∧
+      constitution_57_second true true true true true true = true := by constructor <;> rfl
+theorem constitution_57_second_rejecting_assignment :
+    constitution_57_second false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Governor-General may dissolve both Houses simultaneously after the two stages, except within six months before expiry by effluxion of time.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 57 Disagreement between the Houses..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 20884f9d54b4cfc98b2660e7ed9be72b9e84b2e2987fa52c37cb739a6d8c73ee. -/
+def constitution_57_dissolve (firstStage secondStage withinSixMonthsBeforeExpiry : Bool) : Bool :=
+  (firstStage && secondStage && (!withinSixMonthsBeforeExpiry))
+theorem constitution_57_dissolve_satisfying_assignment :
+    constitution_57_dissolve true true false = true := rfl
+theorem constitution_57_dissolve_depends_on_firstStage :
+    (constitution_57_dissolve false true false = false) ∧
+      constitution_57_dissolve true true false = true := by constructor <;> rfl
+theorem constitution_57_dissolve_depends_on_secondStage :
+    (constitution_57_dissolve true false false = false) ∧
+      constitution_57_dissolve true true false = true := by constructor <;> rfl
+theorem constitution_57_dissolve_depends_on_withinSixMonthsBeforeExpiry :
+    (constitution_57_dissolve true true false = true) ∧
+      constitution_57_dissolve true true true = false := by constructor <;> rfl
+theorem constitution_57_dissolve_rejecting_assignment :
+    constitution_57_dissolve false false false = false := rfl
+
+/- Reviewed on 2026-12-18. After such dissolution, renewed House passage and Senate obstruction allow the Governor-General to convene a joint sitting.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 57 Disagreement between the Houses..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 20884f9d54b4cfc98b2660e7ed9be72b9e84b2e2987fa52c37cb739a6d8c73ee. -/
+def constitution_57_joint (suchDissolution housePassedAgain sameLaw permittedAmendments senateObstruction : Bool) : Bool :=
+  (suchDissolution && housePassedAgain && sameLaw && permittedAmendments && senateObstruction)
+theorem constitution_57_joint_satisfying_assignment :
+    constitution_57_joint true true true true true = true := rfl
+theorem constitution_57_joint_depends_on_suchDissolution :
+    (constitution_57_joint false true true true true = false) ∧
+      constitution_57_joint true true true true true = true := by constructor <;> rfl
+theorem constitution_57_joint_depends_on_housePassedAgain :
+    (constitution_57_joint true false true true true = false) ∧
+      constitution_57_joint true true true true true = true := by constructor <;> rfl
+theorem constitution_57_joint_depends_on_sameLaw :
+    (constitution_57_joint true true false true true = false) ∧
+      constitution_57_joint true true true true true = true := by constructor <;> rfl
+theorem constitution_57_joint_depends_on_permittedAmendments :
+    (constitution_57_joint true true true false true = false) ∧
+      constitution_57_joint true true true true true = true := by constructor <;> rfl
+theorem constitution_57_joint_depends_on_senateObstruction :
+    (constitution_57_joint true true true true false = false) ∧
+      constitution_57_joint true true true true true = true := by constructor <;> rfl
+theorem constitution_57_joint_rejecting_assignment :
+    constitution_57_joint false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. At a joint sitting an amendment or the proposed law must be affirmed by an absolute majority of the total membership of both Houses.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 57 Disagreement between the Houses..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 20884f9d54b4cfc98b2660e7ed9be72b9e84b2e2987fa52c37cb739a6d8c73ee. -/
+def constitution_57_absolute (absoluteMajorityTotalMembers : Bool) : Bool :=
+  absoluteMajorityTotalMembers
+theorem constitution_57_absolute_satisfying_assignment :
+    constitution_57_absolute true = true := rfl
+theorem constitution_57_absolute_depends_on_absoluteMajorityTotalMembers :
+    (constitution_57_absolute false = false) ∧
+      constitution_57_absolute true = true := by constructor <;> rfl
+theorem constitution_57_absolute_rejecting_assignment :
+    constitution_57_absolute false = false := rfl
+
+/- Reviewed on 2026-12-18. The interval before the second House passage is three months.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 57 Disagreement between the Houses..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 20884f9d54b4cfc98b2660e7ed9be72b9e84b2e2987fa52c37cb739a6d8c73ee. -/
+/-- The source amount is expressed in months. -/
+def constitution_57_interval : Nat := 3
+theorem constitution_57_interval_equals_3 : constitution_57_interval = 3 := rfl
+
+/- Reviewed on 2026-12-18. A simultaneous dissolution cannot occur within six months of expiry by effluxion of time.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 57 Disagreement between the Houses..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 20884f9d54b4cfc98b2660e7ed9be72b9e84b2e2987fa52c37cb739a6d8c73ee. -/
+/-- The source amount is expressed in months. -/
+def constitution_57_exclusion : Nat := 6
+theorem constitution_57_exclusion_equals_6 : constitution_57_exclusion = 6 := rfl
+
+/- Reviewed on 2026-12-18. On presentation of a law passed by both Houses, the Governor-General declares assent, withholding or reservation, subject to the Constitution.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 58 Royal assent to Bills..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 99b38a252e805bb8e432c1581d0a2b98456a3f8019658a7ce1bce415601def57. -/
+def constitution_58_declare (passedBoth presented subjectToConstitution : Bool) : Bool :=
+  (passedBoth && presented && subjectToConstitution)
+theorem constitution_58_declare_satisfying_assignment :
+    constitution_58_declare true true true = true := rfl
+theorem constitution_58_declare_depends_on_passedBoth :
+    (constitution_58_declare false true true = false) ∧
+      constitution_58_declare true true true = true := by constructor <;> rfl
+theorem constitution_58_declare_depends_on_presented :
+    (constitution_58_declare true false true = false) ∧
+      constitution_58_declare true true true = true := by constructor <;> rfl
+theorem constitution_58_declare_depends_on_subjectToConstitution :
+    (constitution_58_declare true true false = false) ∧
+      constitution_58_declare true true true = true := by constructor <;> rfl
+theorem constitution_58_declare_rejecting_assignment :
+    constitution_58_declare false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Houses may deal with a recommendation.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 58 Royal assent to Bills..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 99b38a252e805bb8e432c1581d0a2b98456a3f8019658a7ce1bce415601def57. -/
+def constitution_58_deal (recommendation : Bool) : Bool :=
+  recommendation
+theorem constitution_58_deal_satisfying_assignment :
+    constitution_58_deal true = true := rfl
+theorem constitution_58_deal_depends_on_recommendation :
+    (constitution_58_deal false = false) ∧
+      constitution_58_deal true = true := by constructor <;> rfl
+theorem constitution_58_deal_rejecting_assignment :
+    constitution_58_deal false = false := rfl
+
+/- Reviewed on 2026-12-18. The Queen may disallow a law within one year of the Governor-General’s assent.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 59 Disallowance by the Queen..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 4f4f01e21f7156d9e21c109420361499c74328eadb99ee2de00ab5a5bdc443ce. -/
+def constitution_59_disallow (withinOneYearFromAssent disallowed : Bool) : Bool :=
+  (withinOneYearFromAssent && disallowed)
+theorem constitution_59_disallow_satisfying_assignment :
+    constitution_59_disallow true true = true := rfl
+theorem constitution_59_disallow_depends_on_withinOneYearFromAssent :
+    (constitution_59_disallow false true = false) ∧
+      constitution_59_disallow true true = true := by constructor <;> rfl
+theorem constitution_59_disallow_depends_on_disallowed :
+    (constitution_59_disallow true false = false) ∧
+      constitution_59_disallow true true = true := by constructor <;> rfl
+theorem constitution_59_disallow_rejecting_assignment :
+    constitution_59_disallow false false = false := rfl
+
+/- Reviewed on 2026-12-18. Disallowance annuls the law from the day the Governor-General makes it known to each House by speech or message, or by proclamation.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 59 Disallowance by the Queen..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 4f4f01e21f7156d9e21c109420361499c74328eadb99ee2de00ab5a5bdc443ce. -/
+def constitution_59_notice (disallowed speechOrMessageEachHouse proclamation : Bool) : Bool :=
+  (disallowed && (speechOrMessageEachHouse || proclamation))
+theorem constitution_59_notice_satisfying_assignment :
+    constitution_59_notice true false true = true := rfl
+theorem constitution_59_notice_depends_on_disallowed :
+    (constitution_59_notice false false true = false) ∧
+      constitution_59_notice true false true = true := by constructor <;> rfl
+theorem constitution_59_notice_depends_on_speechOrMessageEachHouse :
+    (constitution_59_notice true false false = false) ∧
+      constitution_59_notice true true false = true := by constructor <;> rfl
+theorem constitution_59_notice_depends_on_proclamation :
+    (constitution_59_notice true false false = false) ∧
+      constitution_59_notice true false true = true := by constructor <;> rfl
+theorem constitution_59_notice_rejecting_assignment :
+    constitution_59_notice false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The disallowance period runs one year from assent.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 59 Disallowance by the Queen..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 4f4f01e21f7156d9e21c109420361499c74328eadb99ee2de00ab5a5bdc443ce. -/
+/-- The source amount is expressed in years. -/
+def constitution_59_years : Nat := 1
+theorem constitution_59_years_equals_1 : constitution_59_years = 1 := rfl
+
+/- Reviewed on 2026-12-18. A reserved law has no force unless and until the Governor-General makes known receipt of assent by the specified means within two years of presentation.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 60 Signification of Queen’s pleasure on Bills reserved..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 63b6964f7c1d504cd2daf922df1a28dcedcc895623f8f3fe568d3c54c1131a56. -/
+def constitution_60_force (reserved receivedAssent withinTwoYears speechOrMessageEachHouse proclamation : Bool) : Bool :=
+  (reserved && receivedAssent && withinTwoYears && (speechOrMessageEachHouse || proclamation))
+theorem constitution_60_force_satisfying_assignment :
+    constitution_60_force true true true false true = true := rfl
+theorem constitution_60_force_depends_on_reserved :
+    (constitution_60_force false true true false true = false) ∧
+      constitution_60_force true true true false true = true := by constructor <;> rfl
+theorem constitution_60_force_depends_on_receivedAssent :
+    (constitution_60_force true false true false true = false) ∧
+      constitution_60_force true true true false true = true := by constructor <;> rfl
+theorem constitution_60_force_depends_on_withinTwoYears :
+    (constitution_60_force true true false false true = false) ∧
+      constitution_60_force true true true false true = true := by constructor <;> rfl
+theorem constitution_60_force_depends_on_speechOrMessageEachHouse :
+    (constitution_60_force true true true false false = false) ∧
+      constitution_60_force true true true true false = true := by constructor <;> rfl
+theorem constitution_60_force_depends_on_proclamation :
+    (constitution_60_force true true true false false = false) ∧
+      constitution_60_force true true true false true = true := by constructor <;> rfl
+theorem constitution_60_force_rejecting_assignment :
+    constitution_60_force false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The period runs two years from presentation for assent.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 60 Signification of Queen’s pleasure on Bills reserved..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 63b6964f7c1d504cd2daf922df1a28dcedcc895623f8f3fe568d3c54c1131a56. -/
+/-- The source amount is expressed in years. -/
+def constitution_60_years : Nat := 2
+theorem constitution_60_years_equals_2 : constitution_60_years = 2 := rfl
+
+/- Reviewed on 2026-12-18. The Governor-General may return the law to its House of origin with recommended amendments.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 58 Royal assent to Bills..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 99b38a252e805bb8e432c1581d0a2b98456a3f8019658a7ce1bce415601def57. -/
+def constitution_58_return (presented : Bool) : Bool :=
+  presented
+theorem constitution_58_return_satisfying_assignment :
+    constitution_58_return true = true := rfl
+theorem constitution_58_return_depends_on_presented :
+    (constitution_58_return false = false) ∧
+      constitution_58_return true = true := by constructor <;> rfl
+theorem constitution_58_return_rejecting_assignment :
+    constitution_58_return false = false := rfl
+
 def constitution_legislative_power_truth_table : List Bool :=
   (booleanAssignments 1).map (fun inputs =>
     match inputs with
@@ -5223,5 +5757,305 @@ theorem constitution_51_xxxix_input_assignments_are_distinct : (booleanAssignmen
 theorem constitution_51_xxxix_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem constitution_51_xxxix_truth_table_true_count : booleanTrueCount constitution_51_xxxix_truth_table = 1 := by decide
 theorem constitution_51_xxxix_truth_table_false_count : booleanFalseCount constitution_51_xxxix_truth_table = 3 := by decide
+
+def constitution_52_seat_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [seatOfGovernment, publicPlaceAcquired] =>
+        constitution_52_seat seatOfGovernment publicPlaceAcquired
+    | _ => false)
+theorem constitution_52_seat_truth_table_row_count : constitution_52_seat_truth_table.length = 4 := by simp [constitution_52_seat_truth_table, booleanAssignments_length]
+theorem constitution_52_seat_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_52_seat_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_52_seat_truth_table_true_count : booleanTrueCount constitution_52_seat_truth_table = 3 := by decide
+theorem constitution_52_seat_truth_table_false_count : booleanFalseCount constitution_52_seat_truth_table = 1 := by decide
+
+def constitution_52_service_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [departmentControlTransferredByConstitution] =>
+        constitution_52_service departmentControlTransferredByConstitution
+    | _ => false)
+theorem constitution_52_service_truth_table_row_count : constitution_52_service_truth_table.length = 2 := by simp [constitution_52_service_truth_table, booleanAssignments_length]
+theorem constitution_52_service_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_52_service_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_52_service_truth_table_true_count : booleanTrueCount constitution_52_service_truth_table = 1 := by decide
+theorem constitution_52_service_truth_table_false_count : booleanFalseCount constitution_52_service_truth_table = 1 := by decide
+
+def constitution_52_other_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [otherwiseDeclaredExclusive] =>
+        constitution_52_other otherwiseDeclaredExclusive
+    | _ => false)
+theorem constitution_52_other_truth_table_row_count : constitution_52_other_truth_table.length = 2 := by simp [constitution_52_other_truth_table, booleanAssignments_length]
+theorem constitution_52_other_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_52_other_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_52_other_truth_table_true_count : booleanTrueCount constitution_52_other_truth_table = 1 := by decide
+theorem constitution_52_other_truth_table_false_count : booleanFalseCount constitution_52_other_truth_table = 1 := by decide
+
+def constitution_53_origin_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [appropriationOrTax, onlyFinesOrFees] =>
+        constitution_53_origin appropriationOrTax onlyFinesOrFees
+    | _ => false)
+theorem constitution_53_origin_truth_table_row_count : constitution_53_origin_truth_table.length = 4 := by simp [constitution_53_origin_truth_table, booleanAssignments_length]
+theorem constitution_53_origin_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_53_origin_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_53_origin_truth_table_true_count : booleanTrueCount constitution_53_origin_truth_table = 1 := by decide
+theorem constitution_53_origin_truth_table_false_count : booleanFalseCount constitution_53_origin_truth_table = 3 := by decide
+
+def constitution_53_amend_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [imposesTax, ordinaryAnnualAppropriation, increasesPeopleBurden] =>
+        constitution_53_amend imposesTax ordinaryAnnualAppropriation increasesPeopleBurden
+    | _ => false)
+theorem constitution_53_amend_truth_table_row_count : constitution_53_amend_truth_table.length = 8 := by simp [constitution_53_amend_truth_table, booleanAssignments_length]
+theorem constitution_53_amend_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_53_amend_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_53_amend_truth_table_true_count : booleanTrueCount constitution_53_amend_truth_table = 1 := by decide
+theorem constitution_53_amend_truth_table_false_count : booleanFalseCount constitution_53_amend_truth_table = 7 := by decide
+
+def constitution_53_request_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [cannotAmend, messageRequestsChange] =>
+        constitution_53_request cannotAmend messageRequestsChange
+    | _ => false)
+theorem constitution_53_request_truth_table_row_count : constitution_53_request_truth_table.length = 4 := by simp [constitution_53_request_truth_table, booleanAssignments_length]
+theorem constitution_53_request_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_53_request_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_53_request_truth_table_true_count : booleanTrueCount constitution_53_request_truth_table = 1 := by decide
+theorem constitution_53_request_truth_table_false_count : booleanFalseCount constitution_53_request_truth_table = 3 := by decide
+
+def constitution_53_house_request_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [requestReceived, houseThinksFit] =>
+        constitution_53_house_request requestReceived houseThinksFit
+    | _ => false)
+theorem constitution_53_house_request_truth_table_row_count : constitution_53_house_request_truth_table.length = 4 := by simp [constitution_53_house_request_truth_table, booleanAssignments_length]
+theorem constitution_53_house_request_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_53_house_request_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_53_house_request_truth_table_true_count : booleanTrueCount constitution_53_house_request_truth_table = 1 := by decide
+theorem constitution_53_house_request_truth_table_false_count : booleanFalseCount constitution_53_house_request_truth_table = 3 := by decide
+
+def constitution_53_equal_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [outsideSectionException] =>
+        constitution_53_equal outsideSectionException
+    | _ => false)
+theorem constitution_53_equal_truth_table_row_count : constitution_53_equal_truth_table.length = 2 := by simp [constitution_53_equal_truth_table, booleanAssignments_length]
+theorem constitution_53_equal_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_53_equal_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_53_equal_truth_table_true_count : booleanTrueCount constitution_53_equal_truth_table = 1 := by decide
+theorem constitution_53_equal_truth_table_false_count : booleanFalseCount constitution_53_equal_truth_table = 1 := by decide
+
+def constitution_54_complies_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ordinaryAnnualAppropriation, onlySuchAppropriation] =>
+        constitution_54_complies ordinaryAnnualAppropriation onlySuchAppropriation
+    | _ => false)
+theorem constitution_54_complies_truth_table_row_count : constitution_54_complies_truth_table.length = 4 := by simp [constitution_54_complies_truth_table, booleanAssignments_length]
+theorem constitution_54_complies_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_54_complies_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_54_complies_truth_table_true_count : booleanTrueCount constitution_54_complies_truth_table = 3 := by decide
+theorem constitution_54_complies_truth_table_false_count : booleanFalseCount constitution_54_complies_truth_table = 1 := by decide
+
+def constitution_55_scope_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [imposesTax, onlyTaxImposition] =>
+        constitution_55_scope imposesTax onlyTaxImposition
+    | _ => false)
+theorem constitution_55_scope_truth_table_row_count : constitution_55_scope_truth_table.length = 4 := by simp [constitution_55_scope_truth_table, booleanAssignments_length]
+theorem constitution_55_scope_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_55_scope_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_55_scope_truth_table_true_count : booleanTrueCount constitution_55_scope_truth_table = 3 := by decide
+theorem constitution_55_scope_truth_table_false_count : booleanFalseCount constitution_55_scope_truth_table = 1 := by decide
+
+def constitution_55_provision_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [imposesTax, provisionDealsWithTax] =>
+        constitution_55_provision imposesTax provisionDealsWithTax
+    | _ => false)
+theorem constitution_55_provision_truth_table_row_count : constitution_55_provision_truth_table.length = 4 := by simp [constitution_55_provision_truth_table, booleanAssignments_length]
+theorem constitution_55_provision_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_55_provision_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_55_provision_truth_table_true_count : booleanTrueCount constitution_55_provision_truth_table = 3 := by decide
+theorem constitution_55_provision_truth_table_false_count : booleanFalseCount constitution_55_provision_truth_table = 1 := by decide
+
+def constitution_55_subject_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [imposesTax, customs, excise, oneTaxSubject, onlyCustoms, onlyExcise] =>
+        constitution_55_subject imposesTax customs excise oneTaxSubject onlyCustoms onlyExcise
+    | _ => false)
+theorem constitution_55_subject_truth_table_row_count : constitution_55_subject_truth_table.length = 64 := by simp [constitution_55_subject_truth_table, booleanAssignments_length]
+theorem constitution_55_subject_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem constitution_55_subject_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem constitution_55_subject_truth_table_true_count : booleanTrueCount constitution_55_subject_truth_table = 46 := by decide
+theorem constitution_55_subject_truth_table_false_count : booleanFalseCount constitution_55_subject_truth_table = 18 := by decide
+
+def constitution_56_recommend_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [appropriation, sameSession, purposeRecommended, byGovernorGeneral, toOriginHouse] =>
+        constitution_56_recommend appropriation sameSession purposeRecommended byGovernorGeneral toOriginHouse
+    | _ => false)
+theorem constitution_56_recommend_truth_table_row_count : constitution_56_recommend_truth_table.length = 32 := by simp [constitution_56_recommend_truth_table, booleanAssignments_length]
+theorem constitution_56_recommend_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem constitution_56_recommend_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem constitution_56_recommend_truth_table_true_count : booleanTrueCount constitution_56_recommend_truth_table = 17 := by decide
+theorem constitution_56_recommend_truth_table_false_count : booleanFalseCount constitution_56_recommend_truth_table = 15 := by decide
+
+def constitution_57_obstruction_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [rejects, failsToPass, disputedAmendments] =>
+        constitution_57_obstruction rejects failsToPass disputedAmendments
+    | _ => false)
+theorem constitution_57_obstruction_truth_table_row_count : constitution_57_obstruction_truth_table.length = 8 := by simp [constitution_57_obstruction_truth_table, booleanAssignments_length]
+theorem constitution_57_obstruction_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_57_obstruction_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_57_obstruction_truth_table_true_count : booleanTrueCount constitution_57_obstruction_truth_table = 7 := by decide
+theorem constitution_57_obstruction_truth_table_false_count : booleanFalseCount constitution_57_obstruction_truth_table = 1 := by decide
+
+def constitution_57_first_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [housePassed, senateObstruction] =>
+        constitution_57_first housePassed senateObstruction
+    | _ => false)
+theorem constitution_57_first_truth_table_row_count : constitution_57_first_truth_table.length = 4 := by simp [constitution_57_first_truth_table, booleanAssignments_length]
+theorem constitution_57_first_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_57_first_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_57_first_truth_table_true_count : booleanTrueCount constitution_57_first_truth_table = 1 := by decide
+theorem constitution_57_first_truth_table_false_count : booleanFalseCount constitution_57_first_truth_table = 3 := by decide
+
+def constitution_57_second_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [threeMonthInterval, sameOrNextSession, sameLaw, permittedAmendments, housePassed, senateObstruction] =>
+        constitution_57_second threeMonthInterval sameOrNextSession sameLaw permittedAmendments housePassed senateObstruction
+    | _ => false)
+theorem constitution_57_second_truth_table_row_count : constitution_57_second_truth_table.length = 64 := by simp [constitution_57_second_truth_table, booleanAssignments_length]
+theorem constitution_57_second_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem constitution_57_second_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem constitution_57_second_truth_table_true_count : booleanTrueCount constitution_57_second_truth_table = 1 := by decide
+theorem constitution_57_second_truth_table_false_count : booleanFalseCount constitution_57_second_truth_table = 63 := by decide
+
+def constitution_57_dissolve_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [firstStage, secondStage, withinSixMonthsBeforeExpiry] =>
+        constitution_57_dissolve firstStage secondStage withinSixMonthsBeforeExpiry
+    | _ => false)
+theorem constitution_57_dissolve_truth_table_row_count : constitution_57_dissolve_truth_table.length = 8 := by simp [constitution_57_dissolve_truth_table, booleanAssignments_length]
+theorem constitution_57_dissolve_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_57_dissolve_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_57_dissolve_truth_table_true_count : booleanTrueCount constitution_57_dissolve_truth_table = 1 := by decide
+theorem constitution_57_dissolve_truth_table_false_count : booleanFalseCount constitution_57_dissolve_truth_table = 7 := by decide
+
+def constitution_57_joint_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [suchDissolution, housePassedAgain, sameLaw, permittedAmendments, senateObstruction] =>
+        constitution_57_joint suchDissolution housePassedAgain sameLaw permittedAmendments senateObstruction
+    | _ => false)
+theorem constitution_57_joint_truth_table_row_count : constitution_57_joint_truth_table.length = 32 := by simp [constitution_57_joint_truth_table, booleanAssignments_length]
+theorem constitution_57_joint_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem constitution_57_joint_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem constitution_57_joint_truth_table_true_count : booleanTrueCount constitution_57_joint_truth_table = 1 := by decide
+theorem constitution_57_joint_truth_table_false_count : booleanFalseCount constitution_57_joint_truth_table = 31 := by decide
+
+def constitution_57_absolute_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [absoluteMajorityTotalMembers] =>
+        constitution_57_absolute absoluteMajorityTotalMembers
+    | _ => false)
+theorem constitution_57_absolute_truth_table_row_count : constitution_57_absolute_truth_table.length = 2 := by simp [constitution_57_absolute_truth_table, booleanAssignments_length]
+theorem constitution_57_absolute_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_57_absolute_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_57_absolute_truth_table_true_count : booleanTrueCount constitution_57_absolute_truth_table = 1 := by decide
+theorem constitution_57_absolute_truth_table_false_count : booleanFalseCount constitution_57_absolute_truth_table = 1 := by decide
+
+def constitution_58_declare_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [passedBoth, presented, subjectToConstitution] =>
+        constitution_58_declare passedBoth presented subjectToConstitution
+    | _ => false)
+theorem constitution_58_declare_truth_table_row_count : constitution_58_declare_truth_table.length = 8 := by simp [constitution_58_declare_truth_table, booleanAssignments_length]
+theorem constitution_58_declare_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_58_declare_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_58_declare_truth_table_true_count : booleanTrueCount constitution_58_declare_truth_table = 1 := by decide
+theorem constitution_58_declare_truth_table_false_count : booleanFalseCount constitution_58_declare_truth_table = 7 := by decide
+
+def constitution_58_deal_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [recommendation] =>
+        constitution_58_deal recommendation
+    | _ => false)
+theorem constitution_58_deal_truth_table_row_count : constitution_58_deal_truth_table.length = 2 := by simp [constitution_58_deal_truth_table, booleanAssignments_length]
+theorem constitution_58_deal_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_58_deal_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_58_deal_truth_table_true_count : booleanTrueCount constitution_58_deal_truth_table = 1 := by decide
+theorem constitution_58_deal_truth_table_false_count : booleanFalseCount constitution_58_deal_truth_table = 1 := by decide
+
+def constitution_59_disallow_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [withinOneYearFromAssent, disallowed] =>
+        constitution_59_disallow withinOneYearFromAssent disallowed
+    | _ => false)
+theorem constitution_59_disallow_truth_table_row_count : constitution_59_disallow_truth_table.length = 4 := by simp [constitution_59_disallow_truth_table, booleanAssignments_length]
+theorem constitution_59_disallow_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_59_disallow_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_59_disallow_truth_table_true_count : booleanTrueCount constitution_59_disallow_truth_table = 1 := by decide
+theorem constitution_59_disallow_truth_table_false_count : booleanFalseCount constitution_59_disallow_truth_table = 3 := by decide
+
+def constitution_59_notice_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [disallowed, speechOrMessageEachHouse, proclamation] =>
+        constitution_59_notice disallowed speechOrMessageEachHouse proclamation
+    | _ => false)
+theorem constitution_59_notice_truth_table_row_count : constitution_59_notice_truth_table.length = 8 := by simp [constitution_59_notice_truth_table, booleanAssignments_length]
+theorem constitution_59_notice_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_59_notice_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_59_notice_truth_table_true_count : booleanTrueCount constitution_59_notice_truth_table = 3 := by decide
+theorem constitution_59_notice_truth_table_false_count : booleanFalseCount constitution_59_notice_truth_table = 5 := by decide
+
+def constitution_60_force_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [reserved, receivedAssent, withinTwoYears, speechOrMessageEachHouse, proclamation] =>
+        constitution_60_force reserved receivedAssent withinTwoYears speechOrMessageEachHouse proclamation
+    | _ => false)
+theorem constitution_60_force_truth_table_row_count : constitution_60_force_truth_table.length = 32 := by simp [constitution_60_force_truth_table, booleanAssignments_length]
+theorem constitution_60_force_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem constitution_60_force_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem constitution_60_force_truth_table_true_count : booleanTrueCount constitution_60_force_truth_table = 3 := by decide
+theorem constitution_60_force_truth_table_false_count : booleanFalseCount constitution_60_force_truth_table = 29 := by decide
+
+def constitution_58_return_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [presented] =>
+        constitution_58_return presented
+    | _ => false)
+theorem constitution_58_return_truth_table_row_count : constitution_58_return_truth_table.length = 2 := by simp [constitution_58_return_truth_table, booleanAssignments_length]
+theorem constitution_58_return_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_58_return_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_58_return_truth_table_true_count : booleanTrueCount constitution_58_return_truth_table = 1 := by decide
+theorem constitution_58_return_truth_table_false_count : booleanFalseCount constitution_58_return_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

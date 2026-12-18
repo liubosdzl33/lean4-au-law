@@ -1,0 +1,59 @@
+{
+  "model_sha256": "f0334de88913a5084dfe355cf7eeb03ec11bbd52fb3f8d18b5bfa89f5baa9e14",
+  "spec_sha256": {
+    "52": "2171c0d3222ce93aa595bf4733d5924ec8b8764d0df7b859a2eb87813689bcd4",
+    "53": "acfdc11c27ad541bc04af527eebb58257430b0f9496dbd9c744a806a8ed97dfe",
+    "54": "0754e54365c083e7d9887f364504b1c02cb77d6420bce2f1a8dd2f979c8b4688",
+    "55": "2dcbc0a99b71dd8ddcfd748dfc30eff04d6940cb756b2de7b64c49c1b1b31669",
+    "56": "0354a3697ae0766a6d83bf457eaeb27ab5829f5bb14c1ce9fdf2962d4f22f659",
+    "57": "1a41fa9e9569e0b2cbbed885dfedd94a3f177fb9147fab08d330b382ee826ce0",
+    "58": "58ec28319c245ce0b44b190dacf8e2b0ba6ee34ede1e84d0f5d05312ce8509a1",
+    "59": "b922c1487c698da58d7c77714181bdc60e05008f1c56a241256150fa8cc75cfe",
+    "60": "f83366f6f2e77ebab9eb3ac310b00e34e20d55edb8b0c16a62d4d43b8d921ddd"
+  },
+  "draft_sha256": "2b3085ad9e396faf80dd4787c301c353f5cf06e656a6caa9258a7df37cf52155",
+  "checks": {
+    "seat52": 4,
+    "origin53": 4,
+    "request53": 4,
+    "houseRequest53": 4,
+    "appropriation54": 4,
+    "scope55": 4,
+    "provision55": 4,
+    "service52": 2,
+    "other52": 2,
+    "equal53": 2,
+    "return58": 2,
+    "recommendation58": 2,
+    "amend53": 8,
+    "declare58": 8,
+    "subject55": 64,
+    "recommend56": 32,
+    "first57": 8,
+    "second57": 256,
+    "dissolve57": 128,
+    "joint57": 64,
+    "absolute57": 168,
+    "passage57": 216,
+    "annul59": 32,
+    "reserved60": 32
+  },
+  "draft_review": {
+    "52": "Exclusive powers cover the seat and acquired public places, transferred public-service departments and other constitutionally declared exclusive matters.",
+    "53": "The Senate's origination and amendment limits are distinct from its power to request changes.",
+    "54": "Ordinary annual services appropriation bills must deal only with that appropriation.",
+    "55": "Tax laws deal only with taxation. Non-tax provisions have no effect. Customs and excise have separate subject limits.",
+    "56": "An appropriation requires a same-session recommendation of its purpose by Governor-General message to the originating House.",
+    "57": "The two obstruction stages, three-month interval, six-month exclusion, subsequent joint sitting and absolute-majority votes are distinct.",
+    "58": "The Governor-General declares assent, withholding or reservation subject to the Constitution and may return a presented law to its origin House.",
+    "59": "The one-year deadline applies to disallowance. Annulment begins on the day the disallowance is made known by the specified means.",
+    "60": "A reserved law requires notice of received assent within two years of presentation by the specified means."
+  },
+  "usage": {
+    "prompt_tokens": 3942,
+    "generated_tokens": 1646,
+    "load_duration_ns": 1195885665,
+    "total_duration_ns": 17909577416
+  },
+  "limits": "Calendar boundaries and legal classifications are supplied. Finite checks do not establish legal correctness."
+}

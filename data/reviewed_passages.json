@@ -36792,6 +36792,109 @@
               "sha256": "afb749aed01df341742be37be0a6bf91ab4ba60495228fc65ad5aea483cd2388"
             }
           }
+        },
+        "52": {
+          "provision_key": "v3:787aa33f27c79ca1b000c7338e59a372747d185167903b1aff0fd7c5fbf55a53",
+          "text_sha256": "55ee8ba91fb46e9ab1910691e8926ebef79a30965f2ddd82efc256c85ec56452",
+          "passages": {
+            "52": {
+              "start": 0,
+              "end": 590,
+              "sha256": "55ee8ba91fb46e9ab1910691e8926ebef79a30965f2ddd82efc256c85ec56452"
+            },
+            "52(i)": {
+              "start": 205,
+              "end": 318,
+              "sha256": "230958d79708d438330b9fc7044bc259a4e589fb889c83d50e0c43f968e5632c"
+            },
+            "52(ii)": {
+              "start": 319,
+              "end": 487,
+              "sha256": "06b050f13ca78d301bceffa67090dccbf849efc93e780a7444ec5d7a0e7fe47e"
+            },
+            "52(iii)": {
+              "start": 488,
+              "end": 590,
+              "sha256": "d9aeddba70a29496e04a396700d82ed5e497174e51de38187dda684e22ef71d7"
+            }
+          }
+        },
+        "53": {
+          "provision_key": "v3:8f8cd38902393876e4d26533f21361ca06ec995cc4bb5d76d5b81163d55555f3",
+          "text_sha256": "52a04761a178f068b938bd669c9fd3b1084e1128ed98cf9b0178251d63f01474",
+          "passages": {
+            "53": {
+              "start": 0,
+              "end": 1214,
+              "sha256": "52a04761a178f068b938bd669c9fd3b1084e1128ed98cf9b0178251d63f01474"
+            }
+          }
+        },
+        "54": {
+          "provision_key": "v3:39f024314dafd1f27e0d34d89b53f2e2c0a5e68671464184ca36d82f7b887438",
+          "text_sha256": "296f9d0bd608b703b135c4158ef7173413c982b9ab4f0f1304edfd687eeb85e8",
+          "passages": {
+            "54": {
+              "start": 0,
+              "end": 170,
+              "sha256": "296f9d0bd608b703b135c4158ef7173413c982b9ab4f0f1304edfd687eeb85e8"
+            }
+          }
+        },
+        "55": {
+          "provision_key": "v3:8b52034b650c7b2a737531082eaf4c892cd9fa594ddccf75c9c7c2dc638047b9",
+          "text_sha256": "812e8e95ec9e119c401cf39b794abb3e5a6512c25e02a16502d6c4f7a363e633",
+          "passages": {
+            "55": {
+              "start": 0,
+              "end": 437,
+              "sha256": "812e8e95ec9e119c401cf39b794abb3e5a6512c25e02a16502d6c4f7a363e633"
+            }
+          }
+        },
+        "56": {
+          "provision_key": "v3:765a90faed55b14d6acd68cab122d7e6a096717c830d0b18e5cd6244edcdeeeb",
+          "text_sha256": "91ca5eea2336f614ecf44814631bbaa5f6b2202bd10f9c7645897e38b9d9fcee",
+          "passages": {
+            "56": {
+              "start": 0,
+              "end": 296,
+              "sha256": "91ca5eea2336f614ecf44814631bbaa5f6b2202bd10f9c7645897e38b9d9fcee"
+            }
+          }
+        },
+        "58": {
+          "provision_key": "v3:c496cc14855788bba281126180368970e6abbe8f4ae834e5e14b2c5ca1f751e8",
+          "text_sha256": "99b38a252e805bb8e432c1581d0a2b98456a3f8019658a7ce1bce415601def57",
+          "passages": {
+            "58": {
+              "start": 0,
+              "end": 606,
+              "sha256": "99b38a252e805bb8e432c1581d0a2b98456a3f8019658a7ce1bce415601def57"
+            }
+          }
+        },
+        "59": {
+          "provision_key": "v3:089b93098726586ec55c77347d526c802ef6db5ccb4a5153247cc9b5ea9e0ac8",
+          "text_sha256": "4f4f01e21f7156d9e21c109420361499c74328eadb99ee2de00ab5a5bdc443ce",
+          "passages": {
+            "59": {
+              "start": 0,
+              "end": 334,
+              "sha256": "4f4f01e21f7156d9e21c109420361499c74328eadb99ee2de00ab5a5bdc443ce"
+            }
+          }
+        },
+        "60": {
+          "provision_key": "v3:abc5d386960dd579018f8961ad7a42f3e4d3c60a0cda7a9cc93a3f85ca2aa0ff",
+          "text_sha256": "63b6964f7c1d504cd2daf922df1a28dcedcc895623f8f3fe568d3c54c1131a56",
+          "passages": {
+            "60": {
+              "start": 0,
+              "end": 407,
+              "sha256": "63b6964f7c1d504cd2daf922df1a28dcedcc895623f8f3fe568d3c54c1131a56"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -37391,6 +37494,93 @@
         ],
         "constitution_51_xxxix": [
           "51(xxxix)"
+        ],
+        "constitution_52_seat": [
+          "52(i)"
+        ],
+        "constitution_52_service": [
+          "52(ii)"
+        ],
+        "constitution_52_other": [
+          "52(iii)"
+        ],
+        "constitution_53_origin": [
+          "53"
+        ],
+        "constitution_53_amend": [
+          "53"
+        ],
+        "constitution_53_request": [
+          "53"
+        ],
+        "constitution_53_house_request": [
+          "53"
+        ],
+        "constitution_53_equal": [
+          "53"
+        ],
+        "constitution_54_complies": [
+          "54"
+        ],
+        "constitution_55_scope": [
+          "55"
+        ],
+        "constitution_55_provision": [
+          "55"
+        ],
+        "constitution_55_subject": [
+          "55"
+        ],
+        "constitution_56_recommend": [
+          "56"
+        ],
+        "constitution_57_obstruction": [
+          "57"
+        ],
+        "constitution_57_first": [
+          "57"
+        ],
+        "constitution_57_second": [
+          "57"
+        ],
+        "constitution_57_dissolve": [
+          "57"
+        ],
+        "constitution_57_joint": [
+          "57"
+        ],
+        "constitution_57_absolute": [
+          "57"
+        ],
+        "constitution_57_interval": [
+          "57"
+        ],
+        "constitution_57_exclusion": [
+          "57"
+        ],
+        "constitution_58_declare": [
+          "58"
+        ],
+        "constitution_58_deal": [
+          "58"
+        ],
+        "constitution_59_disallow": [
+          "59"
+        ],
+        "constitution_59_notice": [
+          "59"
+        ],
+        "constitution_59_years": [
+          "59"
+        ],
+        "constitution_60_force": [
+          "60"
+        ],
+        "constitution_60_years": [
+          "60"
+        ],
+        "constitution_58_return": [
+          "58"
         ]
       }
     },

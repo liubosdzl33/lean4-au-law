@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "b067d4094412c37537c61715d1c8e1717b5b1390cbd97a5d9bd65961d9e67606",
+  "scenarios_sha256": "60cb16fa96a8f4324fcbd34cf1cbf8a43f111f4bacb7a3f902dd034679043530",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -24147,6 +24147,234 @@
           "source_key": "commonwealth-of-australia-constitution-act",
           "provision": "51",
           "sha256": "f925110978d837ede3368fb88f2ac1efd523426693ff5f0fb658f5211fb695ba"
+        }
+      ]
+    },
+    {
+      "id": "constitution-senate-origin-fees",
+      "interpretation": "Fines and specified fees alone do not restrict Senate origination.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_53_origin",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "53",
+          "sha256": "f8fe646e1a7c3f3791666d160becd3e8b8fc46491ff75036495d90edb60db80c"
+        }
+      ]
+    },
+    {
+      "id": "constitution-senate-amend-tax",
+      "interpretation": "The Senate cannot amend a taxation bill.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_53_amend",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "53",
+          "sha256": "b0801966494b3d44282cdb2da5b17d252703dd955815babc5ebc73f7fa22236b"
+        }
+      ]
+    },
+    {
+      "id": "constitution-senate-amend-burden",
+      "interpretation": "An amendment increasing a proposed charge or burden is barred.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_53_amend",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "53",
+          "sha256": "b0801966494b3d44282cdb2da5b17d252703dd955815babc5ebc73f7fa22236b"
+        }
+      ]
+    },
+    {
+      "id": "constitution-appropriation-only",
+      "interpretation": "An ordinary annual appropriation bill must deal only with that appropriation.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_54_complies",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "54",
+          "sha256": "35974498736f4a6751dd03b526346b736d49f7b2f30954f6c33bf2aa56426298"
+        }
+      ]
+    },
+    {
+      "id": "constitution-tax-provision-effect",
+      "interpretation": "A non-tax provision in a tax-imposing law has no effect.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_55_provision",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "55",
+          "sha256": "26d62fd105aed12c769ce6097862a865110d2cfc99426150ce2ebc938ffeb48b"
+        }
+      ]
+    },
+    {
+      "id": "constitution-money-recommendation",
+      "interpretation": "The recommendation must be in the same session.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 17,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_56_recommend",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "56",
+          "sha256": "902b594eb13a676963cfc6ff8e2a51f78afc0dd8aea93dec19f69cbe37f7b7b6"
+        }
+      ]
+    },
+    {
+      "id": "constitution-double-dissolution-window",
+      "interpretation": "A simultaneous dissolution is barred within the six months before expiry by time.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_57_dissolve",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "57",
+          "sha256": "64808104b160d2d4ecb8f83c1bdf58aea36fad5083afe00d443b244472f9f148"
+        }
+      ]
+    },
+    {
+      "id": "constitution-double-dissolution-stages",
+      "interpretation": "Both obstruction stages are required.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_57_dissolve",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "57",
+          "sha256": "64808104b160d2d4ecb8f83c1bdf58aea36fad5083afe00d443b244472f9f148"
+        }
+      ]
+    },
+    {
+      "id": "constitution-57-joint-after-dissolution",
+      "interpretation": "A joint sitting requires the specified prior dissolution.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_57_joint",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "57",
+          "sha256": "e666a2e2698e08e7db14f8dadf383b7807ca46edf80568f8e677e93de5aa8aaa"
+        }
+      ]
+    },
+    {
+      "id": "constitution-assent-subject",
+      "interpretation": "The declaration is subject to the Constitution.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_58_declare",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "58",
+          "sha256": "d991958ff6dfe77c515bc70731aa8f96544a1726182a315fcec671502df6198e"
+        }
+      ]
+    },
+    {
+      "id": "constitution-disallowance-time",
+      "interpretation": "Disallowance must occur within one year of assent.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_59_disallow",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "59",
+          "sha256": "7a68df32103673d4c2e08c61339613c90a86ac795b46bca83f3aa96c517f0da3"
+        }
+      ]
+    },
+    {
+      "id": "constitution-reserved-assent-notice",
+      "interpretation": "A reserved law requires timely notification of assent.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 3,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_60_force",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "60",
+          "sha256": "c17d1cfcfd9c19838e8f9c7e7204591d0470a4944674dbb8d0699e6fb5d17ecb"
         }
       ]
     }

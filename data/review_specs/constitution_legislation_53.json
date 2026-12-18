@@ -1,0 +1,138 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "53",
+  "provision_key": "v3:8f8cd38902393876e4d26533f21361ca06ec995cc4bb5d76d5b81163d55555f3",
+  "provision_sha256": "52a04761a178f068b938bd669c9fd3b1084e1128ed98cf9b0178251d63f01474",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "53": {
+      "start": 0,
+      "end": 1214,
+      "sha256": "52a04761a178f068b938bd669c9fd3b1084e1128ed98cf9b0178251d63f01474"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_53_origin",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "appropriationOrTax",
+        "onlyFinesOrFees"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appropriationOrTax"
+          },
+          {
+            "not": {
+              "var": "onlyFinesOrFees"
+            }
+          }
+        ]
+      },
+      "review_note": "A proposed appropriation or taxation law cannot originate in the Senate. Fines and specified fees alone do not give that character.",
+      "passage_ids": [
+        "53"
+      ]
+    },
+    {
+      "id": "constitution_53_amend",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "imposesTax",
+        "ordinaryAnnualAppropriation",
+        "increasesPeopleBurden"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "imposesTax"
+            }
+          },
+          {
+            "not": {
+              "var": "ordinaryAnnualAppropriation"
+            }
+          },
+          {
+            "not": {
+              "var": "increasesPeopleBurden"
+            }
+          }
+        ]
+      },
+      "review_note": "The Senate cannot amend taxation or ordinary annual appropriation bills, or any bill to increase a proposed charge or burden on the people.",
+      "passage_ids": [
+        "53"
+      ]
+    },
+    {
+      "id": "constitution_53_request",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "cannotAmend",
+        "messageRequestsChange"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "cannotAmend"
+          },
+          {
+            "var": "messageRequestsChange"
+          }
+        ]
+      },
+      "review_note": "The Senate may return a bill it cannot amend with a message requesting omissions or amendments.",
+      "passage_ids": [
+        "53"
+      ]
+    },
+    {
+      "id": "constitution_53_house_request",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "requestReceived",
+        "houseThinksFit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestReceived"
+          },
+          {
+            "var": "houseThinksFit"
+          }
+        ]
+      },
+      "review_note": "The House may make requested omissions or amendments, with or without modifications.",
+      "passage_ids": [
+        "53"
+      ]
+    },
+    {
+      "id": "constitution_53_equal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "outsideSectionException"
+      ],
+      "formula": {
+        "var": "outsideSectionException"
+      },
+      "review_note": "Except as provided in section 53 the Senate has equal power in respect of proposed laws.",
+      "passage_ids": [
+        "53"
+      ]
+    }
+  ]
+}

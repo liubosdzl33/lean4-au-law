@@ -40488,6 +40488,399 @@
       },
       "expect": "disjoint",
       "interpretation": "All directly concerned States must request or concur."
+    },
+    {
+      "id": "constitution-senate-origin-fees",
+      "variables": [
+        "financial",
+        "fees"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_53_origin",
+          "inputs": {
+            "appropriationOrTax": {
+              "var": "financial"
+            },
+            "onlyFinesOrFees": {
+              "var": "fees"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "fees"
+      },
+      "expect": "disjoint",
+      "interpretation": "Fines and specified fees alone do not restrict Senate origination."
+    },
+    {
+      "id": "constitution-senate-amend-tax",
+      "variables": [
+        "tax",
+        "annual",
+        "burden"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_53_amend",
+          "inputs": {
+            "imposesTax": {
+              "var": "tax"
+            },
+            "ordinaryAnnualAppropriation": {
+              "var": "annual"
+            },
+            "increasesPeopleBurden": {
+              "var": "burden"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "tax"
+      },
+      "expect": "disjoint",
+      "interpretation": "The Senate cannot amend a taxation bill."
+    },
+    {
+      "id": "constitution-senate-amend-burden",
+      "variables": [
+        "tax",
+        "annual",
+        "burden"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_53_amend",
+          "inputs": {
+            "imposesTax": {
+              "var": "tax"
+            },
+            "ordinaryAnnualAppropriation": {
+              "var": "annual"
+            },
+            "increasesPeopleBurden": {
+              "var": "burden"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "burden"
+      },
+      "expect": "disjoint",
+      "interpretation": "An amendment increasing a proposed charge or burden is barred."
+    },
+    {
+      "id": "constitution-appropriation-only",
+      "variables": [
+        "annual",
+        "only"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_54_complies",
+          "inputs": {
+            "ordinaryAnnualAppropriation": {
+              "var": "annual"
+            },
+            "onlySuchAppropriation": {
+              "var": "only"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "annual"
+          },
+          {
+            "not": {
+              "var": "only"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "An ordinary annual appropriation bill must deal only with that appropriation."
+    },
+    {
+      "id": "constitution-tax-provision-effect",
+      "variables": [
+        "tax",
+        "provision"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_55_provision",
+          "inputs": {
+            "imposesTax": {
+              "var": "tax"
+            },
+            "provisionDealsWithTax": {
+              "var": "provision"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "tax"
+          },
+          {
+            "not": {
+              "var": "provision"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A non-tax provision in a tax-imposing law has no effect."
+    },
+    {
+      "id": "constitution-money-recommendation",
+      "variables": [
+        "appropriation",
+        "session",
+        "purpose",
+        "gg",
+        "origin"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_56_recommend",
+          "inputs": {
+            "appropriation": {
+              "var": "appropriation"
+            },
+            "sameSession": {
+              "var": "session"
+            },
+            "purposeRecommended": {
+              "var": "purpose"
+            },
+            "byGovernorGeneral": {
+              "var": "gg"
+            },
+            "toOriginHouse": {
+              "var": "origin"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "appropriation"
+          },
+          {
+            "not": {
+              "var": "session"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The recommendation must be in the same session."
+    },
+    {
+      "id": "constitution-double-dissolution-window",
+      "variables": [
+        "first",
+        "second",
+        "window"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_57_dissolve",
+          "inputs": {
+            "firstStage": {
+              "var": "first"
+            },
+            "secondStage": {
+              "var": "second"
+            },
+            "withinSixMonthsBeforeExpiry": {
+              "var": "window"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "window"
+      },
+      "expect": "disjoint",
+      "interpretation": "A simultaneous dissolution is barred within the six months before expiry by time."
+    },
+    {
+      "id": "constitution-double-dissolution-stages",
+      "variables": [
+        "first",
+        "second",
+        "window"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_57_dissolve",
+          "inputs": {
+            "firstStage": {
+              "var": "first"
+            },
+            "secondStage": {
+              "var": "second"
+            },
+            "withinSixMonthsBeforeExpiry": {
+              "var": "window"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "second"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Both obstruction stages are required."
+    },
+    {
+      "id": "constitution-57-joint-after-dissolution",
+      "variables": [
+        "dissolution",
+        "passed",
+        "same",
+        "amendments",
+        "obstruction"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_57_joint",
+          "inputs": {
+            "suchDissolution": {
+              "var": "dissolution"
+            },
+            "housePassedAgain": {
+              "var": "passed"
+            },
+            "sameLaw": {
+              "var": "same"
+            },
+            "permittedAmendments": {
+              "var": "amendments"
+            },
+            "senateObstruction": {
+              "var": "obstruction"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "dissolution"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A joint sitting requires the specified prior dissolution."
+    },
+    {
+      "id": "constitution-assent-subject",
+      "variables": [
+        "both",
+        "presented",
+        "subject"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_58_declare",
+          "inputs": {
+            "passedBoth": {
+              "var": "both"
+            },
+            "presented": {
+              "var": "presented"
+            },
+            "subjectToConstitution": {
+              "var": "subject"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "subject"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The declaration is subject to the Constitution."
+    },
+    {
+      "id": "constitution-disallowance-time",
+      "variables": [
+        "timely",
+        "disallowed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_59_disallow",
+          "inputs": {
+            "withinOneYearFromAssent": {
+              "var": "timely"
+            },
+            "disallowed": {
+              "var": "disallowed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "timely"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Disallowance must occur within one year of assent."
+    },
+    {
+      "id": "constitution-reserved-assent-notice",
+      "variables": [
+        "reserved",
+        "assent",
+        "timely",
+        "speech",
+        "proclamation"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_60_force",
+          "inputs": {
+            "reserved": {
+              "var": "reserved"
+            },
+            "receivedAssent": {
+              "var": "assent"
+            },
+            "withinTwoYears": {
+              "var": "timely"
+            },
+            "speechOrMessageEachHouse": {
+              "var": "speech"
+            },
+            "proclamation": {
+              "var": "proclamation"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "timely"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A reserved law requires timely notification of assent."
     }
   ]
 }

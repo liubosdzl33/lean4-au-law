@@ -550,3 +550,5 @@ import LeanAuLaw.Commonwealth.ConstitutionHouseElections
 import LeanAuLaw.Commonwealth.ConstitutionMembership
 
 import LeanAuLaw.Commonwealth.ConstitutionPowers
+
+import LeanAuLaw.Commonwealth.ConstitutionLegislation

@@ -1,0 +1,84 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "59",
+  "provision_key": "v3:089b93098726586ec55c77347d526c802ef6db5ccb4a5153247cc9b5ea9e0ac8",
+  "provision_sha256": "4f4f01e21f7156d9e21c109420361499c74328eadb99ee2de00ab5a5bdc443ce",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "59": {
+      "start": 0,
+      "end": 334,
+      "sha256": "4f4f01e21f7156d9e21c109420361499c74328eadb99ee2de00ab5a5bdc443ce"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_59_disallow",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "withinOneYearFromAssent",
+        "disallowed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinOneYearFromAssent"
+          },
+          {
+            "var": "disallowed"
+          }
+        ]
+      },
+      "review_note": "The Queen may disallow a law within one year of the Governor-General’s assent.",
+      "passage_ids": [
+        "59"
+      ]
+    },
+    {
+      "id": "constitution_59_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "disallowed",
+        "speechOrMessageEachHouse",
+        "proclamation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disallowed"
+          },
+          {
+            "or": [
+              {
+                "var": "speechOrMessageEachHouse"
+              },
+              {
+                "var": "proclamation"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Disallowance annuls the law from the day the Governor-General makes it known to each House by speech or message, or by proclamation.",
+      "passage_ids": [
+        "59"
+      ]
+    },
+    {
+      "id": "constitution_59_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 1,
+      "unit": "years",
+      "review_note": "The disallowance period runs one year from assent.",
+      "passage_ids": [
+        "59"
+      ]
+    }
+  ]
+}

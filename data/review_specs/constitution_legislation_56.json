@@ -1,0 +1,60 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "56",
+  "provision_key": "v3:765a90faed55b14d6acd68cab122d7e6a096717c830d0b18e5cd6244edcdeeeb",
+  "provision_sha256": "91ca5eea2336f614ecf44814631bbaa5f6b2202bd10f9c7645897e38b9d9fcee",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "56": {
+      "start": 0,
+      "end": 296,
+      "sha256": "91ca5eea2336f614ecf44814631bbaa5f6b2202bd10f9c7645897e38b9d9fcee"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_56_recommend",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "appropriation",
+        "sameSession",
+        "purposeRecommended",
+        "byGovernorGeneral",
+        "toOriginHouse"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "appropriation"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "sameSession"
+              },
+              {
+                "var": "purposeRecommended"
+              },
+              {
+                "var": "byGovernorGeneral"
+              },
+              {
+                "var": "toOriginHouse"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A vote, resolution or proposed law appropriating revenue or money cannot pass without the Governor-General’s message recommending the purpose to the originating House in the same session.",
+      "passage_ids": [
+        "56"
+      ]
+    }
+  ]
+}

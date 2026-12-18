@@ -1,0 +1,76 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "58",
+  "provision_key": "v3:c496cc14855788bba281126180368970e6abbe8f4ae834e5e14b2c5ca1f751e8",
+  "provision_sha256": "99b38a252e805bb8e432c1581d0a2b98456a3f8019658a7ce1bce415601def57",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "58": {
+      "start": 0,
+      "end": 606,
+      "sha256": "99b38a252e805bb8e432c1581d0a2b98456a3f8019658a7ce1bce415601def57"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_58_declare",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "passedBoth",
+        "presented",
+        "subjectToConstitution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "passedBoth"
+          },
+          {
+            "var": "presented"
+          },
+          {
+            "var": "subjectToConstitution"
+          }
+        ]
+      },
+      "review_note": "On presentation of a law passed by both Houses, the Governor-General declares assent, withholding or reservation, subject to the Constitution.",
+      "passage_ids": [
+        "58"
+      ]
+    },
+    {
+      "id": "constitution_58_return",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "presented"
+      ],
+      "formula": {
+        "var": "presented"
+      },
+      "review_note": "The Governor-General may return the law to its House of origin with recommended amendments.",
+      "passage_ids": [
+        "58"
+      ]
+    },
+    {
+      "id": "constitution_58_deal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "recommendation"
+      ],
+      "formula": {
+        "var": "recommendation"
+      },
+      "review_note": "The Houses may deal with a recommendation.",
+      "passage_ids": [
+        "58"
+      ]
+    }
+  ]
+}

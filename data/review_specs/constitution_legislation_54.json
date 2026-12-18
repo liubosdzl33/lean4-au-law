@@ -1,0 +1,44 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "54",
+  "provision_key": "v3:39f024314dafd1f27e0d34d89b53f2e2c0a5e68671464184ca36d82f7b887438",
+  "provision_sha256": "296f9d0bd608b703b135c4158ef7173413c982b9ab4f0f1304edfd687eeb85e8",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "54": {
+      "start": 0,
+      "end": 170,
+      "sha256": "296f9d0bd608b703b135c4158ef7173413c982b9ab4f0f1304edfd687eeb85e8"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_54_complies",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "ordinaryAnnualAppropriation",
+        "onlySuchAppropriation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "ordinaryAnnualAppropriation"
+            }
+          },
+          {
+            "var": "onlySuchAppropriation"
+          }
+        ]
+      },
+      "review_note": "A proposed ordinary annual services appropriation law must deal only with that appropriation.",
+      "passage_ids": [
+        "54"
+      ]
+    }
+  ]
+}

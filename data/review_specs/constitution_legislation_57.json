@@ -1,0 +1,209 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "57",
+  "provision_key": "v3:b38e1a76a247d6dbb734f4498b275b1fa15a58bac99e0eb4fb1c3c5230aed351",
+  "provision_sha256": "20884f9d54b4cfc98b2660e7ed9be72b9e84b2e2987fa52c37cb739a6d8c73ee",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "57": {
+      "start": 0,
+      "end": 1996,
+      "sha256": "20884f9d54b4cfc98b2660e7ed9be72b9e84b2e2987fa52c37cb739a6d8c73ee"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_57_obstruction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "rejects",
+        "failsToPass",
+        "disputedAmendments"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "rejects"
+          },
+          {
+            "var": "failsToPass"
+          },
+          {
+            "var": "disputedAmendments"
+          }
+        ]
+      },
+      "review_note": "Senate rejection, failure to pass, or amendments unacceptable to the House are the specified obstruction.",
+      "passage_ids": [
+        "57"
+      ]
+    },
+    {
+      "id": "constitution_57_first",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "housePassed",
+        "senateObstruction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "housePassed"
+          },
+          {
+            "var": "senateObstruction"
+          }
+        ]
+      },
+      "review_note": "The House passes the proposed law and the Senate obstructs it.",
+      "passage_ids": [
+        "57"
+      ]
+    },
+    {
+      "id": "constitution_57_second",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "threeMonthInterval",
+        "sameOrNextSession",
+        "sameLaw",
+        "permittedAmendments",
+        "housePassed",
+        "senateObstruction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "threeMonthInterval"
+          },
+          {
+            "var": "sameOrNextSession"
+          },
+          {
+            "var": "sameLaw"
+          },
+          {
+            "var": "permittedAmendments"
+          },
+          {
+            "var": "housePassed"
+          },
+          {
+            "var": "senateObstruction"
+          }
+        ]
+      },
+      "review_note": "After three months, in the same or next session, the House again passes the same law with only Senate-made, suggested or agreed amendments, and the Senate again obstructs.",
+      "passage_ids": [
+        "57"
+      ]
+    },
+    {
+      "id": "constitution_57_dissolve",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "firstStage",
+        "secondStage",
+        "withinSixMonthsBeforeExpiry"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "firstStage"
+          },
+          {
+            "var": "secondStage"
+          },
+          {
+            "not": {
+              "var": "withinSixMonthsBeforeExpiry"
+            }
+          }
+        ]
+      },
+      "review_note": "The Governor-General may dissolve both Houses simultaneously after the two stages, except within six months before expiry by effluxion of time.",
+      "passage_ids": [
+        "57"
+      ]
+    },
+    {
+      "id": "constitution_57_joint",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "suchDissolution",
+        "housePassedAgain",
+        "sameLaw",
+        "permittedAmendments",
+        "senateObstruction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "suchDissolution"
+          },
+          {
+            "var": "housePassedAgain"
+          },
+          {
+            "var": "sameLaw"
+          },
+          {
+            "var": "permittedAmendments"
+          },
+          {
+            "var": "senateObstruction"
+          }
+        ]
+      },
+      "review_note": "After such dissolution, renewed House passage and Senate obstruction allow the Governor-General to convene a joint sitting.",
+      "passage_ids": [
+        "57"
+      ]
+    },
+    {
+      "id": "constitution_57_absolute",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "absoluteMajorityTotalMembers"
+      ],
+      "formula": {
+        "var": "absoluteMajorityTotalMembers"
+      },
+      "review_note": "At a joint sitting an amendment or the proposed law must be affirmed by an absolute majority of the total membership of both Houses.",
+      "passage_ids": [
+        "57"
+      ]
+    },
+    {
+      "id": "constitution_57_interval",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 3,
+      "unit": "months",
+      "review_note": "The interval before the second House passage is three months.",
+      "passage_ids": [
+        "57"
+      ]
+    },
+    {
+      "id": "constitution_57_exclusion",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 6,
+      "unit": "months",
+      "review_note": "A simultaneous dissolution cannot occur within six months of expiry by effluxion of time.",
+      "passage_ids": [
+        "57"
+      ]
+    }
+  ]
+}

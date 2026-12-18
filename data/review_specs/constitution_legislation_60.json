@@ -1,0 +1,69 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "60",
+  "provision_key": "v3:abc5d386960dd579018f8961ad7a42f3e4d3c60a0cda7a9cc93a3f85ca2aa0ff",
+  "provision_sha256": "63b6964f7c1d504cd2daf922df1a28dcedcc895623f8f3fe568d3c54c1131a56",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "60": {
+      "start": 0,
+      "end": 407,
+      "sha256": "63b6964f7c1d504cd2daf922df1a28dcedcc895623f8f3fe568d3c54c1131a56"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_60_force",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "reserved",
+        "receivedAssent",
+        "withinTwoYears",
+        "speechOrMessageEachHouse",
+        "proclamation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reserved"
+          },
+          {
+            "var": "receivedAssent"
+          },
+          {
+            "var": "withinTwoYears"
+          },
+          {
+            "or": [
+              {
+                "var": "speechOrMessageEachHouse"
+              },
+              {
+                "var": "proclamation"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A reserved law has no force unless and until the Governor-General makes known receipt of assent by the specified means within two years of presentation.",
+      "passage_ids": [
+        "60"
+      ]
+    },
+    {
+      "id": "constitution_60_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 2,
+      "unit": "years",
+      "review_note": "The period runs two years from presentation for assent.",
+      "passage_ids": [
+        "60"
+      ]
+    }
+  ]
+}

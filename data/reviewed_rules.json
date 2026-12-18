@@ -187073,6 +187073,810 @@
       "excerpt_sha256": "aa6fdbc31c5c9416fd524706a943b782212aeffa254311296bf56aa932f82929",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 51 Legislative powers of the Parliament. / subsection (xxxix)"
+    },
+    {
+      "id": "constitution_52_seat",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exclusive power covers the Commonwealth seat of government and places acquired for public purposes.",
+      "boolean_inputs": [
+        "seatOfGovernment",
+        "publicPlaceAcquired"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "seatOfGovernment"
+          },
+          {
+            "var": "publicPlaceAcquired"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "52",
+      "provision_key": "v3:787aa33f27c79ca1b000c7338e59a372747d185167903b1aff0fd7c5fbf55a53",
+      "extractor_version": 5,
+      "excerpt_sha256": "55ee8ba91fb46e9ab1910691e8926ebef79a30965f2ddd82efc256c85ec56452",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 52 Exclusive powers of the Parliament. / subsection (i)"
+    },
+    {
+      "id": "constitution_52_service",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exclusive power covers matters relating to a public-service department whose control the Constitution transferred to the Commonwealth Executive.",
+      "boolean_inputs": [
+        "departmentControlTransferredByConstitution"
+      ],
+      "formula": {
+        "var": "departmentControlTransferredByConstitution"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "52",
+      "provision_key": "v3:787aa33f27c79ca1b000c7338e59a372747d185167903b1aff0fd7c5fbf55a53",
+      "extractor_version": 5,
+      "excerpt_sha256": "55ee8ba91fb46e9ab1910691e8926ebef79a30965f2ddd82efc256c85ec56452",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 52 Exclusive powers of the Parliament. / subsection (ii)"
+    },
+    {
+      "id": "constitution_52_other",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other matters declared by the Constitution to be within the exclusive power of Parliament.",
+      "boolean_inputs": [
+        "otherwiseDeclaredExclusive"
+      ],
+      "formula": {
+        "var": "otherwiseDeclaredExclusive"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "52",
+      "provision_key": "v3:787aa33f27c79ca1b000c7338e59a372747d185167903b1aff0fd7c5fbf55a53",
+      "extractor_version": 5,
+      "excerpt_sha256": "55ee8ba91fb46e9ab1910691e8926ebef79a30965f2ddd82efc256c85ec56452",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 52 Exclusive powers of the Parliament. / subsection (iii)"
+    },
+    {
+      "id": "constitution_53_origin",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A proposed appropriation or taxation law cannot originate in the Senate. Fines and specified fees alone do not give that character.",
+      "boolean_inputs": [
+        "appropriationOrTax",
+        "onlyFinesOrFees"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "appropriationOrTax"
+          },
+          {
+            "not": {
+              "var": "onlyFinesOrFees"
+            }
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "53",
+      "provision_key": "v3:8f8cd38902393876e4d26533f21361ca06ec995cc4bb5d76d5b81163d55555f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "52a04761a178f068b938bd669c9fd3b1084e1128ed98cf9b0178251d63f01474",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 53 Powers of the Houses in respect of legislation."
+    },
+    {
+      "id": "constitution_53_amend",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Senate cannot amend taxation or ordinary annual appropriation bills, or any bill to increase a proposed charge or burden on the people.",
+      "boolean_inputs": [
+        "imposesTax",
+        "ordinaryAnnualAppropriation",
+        "increasesPeopleBurden"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "imposesTax"
+            }
+          },
+          {
+            "not": {
+              "var": "ordinaryAnnualAppropriation"
+            }
+          },
+          {
+            "not": {
+              "var": "increasesPeopleBurden"
+            }
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "53",
+      "provision_key": "v3:8f8cd38902393876e4d26533f21361ca06ec995cc4bb5d76d5b81163d55555f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "52a04761a178f068b938bd669c9fd3b1084e1128ed98cf9b0178251d63f01474",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 53 Powers of the Houses in respect of legislation."
+    },
+    {
+      "id": "constitution_53_request",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Senate may return a bill it cannot amend with a message requesting omissions or amendments.",
+      "boolean_inputs": [
+        "cannotAmend",
+        "messageRequestsChange"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "cannotAmend"
+          },
+          {
+            "var": "messageRequestsChange"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "53",
+      "provision_key": "v3:8f8cd38902393876e4d26533f21361ca06ec995cc4bb5d76d5b81163d55555f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "52a04761a178f068b938bd669c9fd3b1084e1128ed98cf9b0178251d63f01474",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 53 Powers of the Houses in respect of legislation."
+    },
+    {
+      "id": "constitution_53_house_request",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The House may make requested omissions or amendments, with or without modifications.",
+      "boolean_inputs": [
+        "requestReceived",
+        "houseThinksFit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requestReceived"
+          },
+          {
+            "var": "houseThinksFit"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "53",
+      "provision_key": "v3:8f8cd38902393876e4d26533f21361ca06ec995cc4bb5d76d5b81163d55555f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "52a04761a178f068b938bd669c9fd3b1084e1128ed98cf9b0178251d63f01474",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 53 Powers of the Houses in respect of legislation."
+    },
+    {
+      "id": "constitution_53_equal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Except as provided in section 53 the Senate has equal power in respect of proposed laws.",
+      "boolean_inputs": [
+        "outsideSectionException"
+      ],
+      "formula": {
+        "var": "outsideSectionException"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "53",
+      "provision_key": "v3:8f8cd38902393876e4d26533f21361ca06ec995cc4bb5d76d5b81163d55555f3",
+      "extractor_version": 5,
+      "excerpt_sha256": "52a04761a178f068b938bd669c9fd3b1084e1128ed98cf9b0178251d63f01474",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 53 Powers of the Houses in respect of legislation."
+    },
+    {
+      "id": "constitution_54_complies",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A proposed ordinary annual services appropriation law must deal only with that appropriation.",
+      "boolean_inputs": [
+        "ordinaryAnnualAppropriation",
+        "onlySuchAppropriation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "ordinaryAnnualAppropriation"
+            }
+          },
+          {
+            "var": "onlySuchAppropriation"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "54",
+      "provision_key": "v3:39f024314dafd1f27e0d34d89b53f2e2c0a5e68671464184ca36d82f7b887438",
+      "extractor_version": 5,
+      "excerpt_sha256": "296f9d0bd608b703b135c4158ef7173413c982b9ab4f0f1304edfd687eeb85e8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 54 Appropriation Bills."
+    },
+    {
+      "id": "constitution_55_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A law imposing taxation shall deal only with the imposition of taxation.",
+      "boolean_inputs": [
+        "imposesTax",
+        "onlyTaxImposition"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "imposesTax"
+            }
+          },
+          {
+            "var": "onlyTaxImposition"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "55",
+      "provision_key": "v3:8b52034b650c7b2a737531082eaf4c892cd9fa594ddccf75c9c7c2dc638047b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "812e8e95ec9e119c401cf39b794abb3e5a6512c25e02a16502d6c4f7a363e633",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 55 Tax Bill."
+    },
+    {
+      "id": "constitution_55_provision",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A non-tax provision in a law imposing taxation has no effect.",
+      "boolean_inputs": [
+        "imposesTax",
+        "provisionDealsWithTax"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "imposesTax"
+            }
+          },
+          {
+            "var": "provisionDealsWithTax"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "55",
+      "provision_key": "v3:8b52034b650c7b2a737531082eaf4c892cd9fa594ddccf75c9c7c2dc638047b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "812e8e95ec9e119c401cf39b794abb3e5a6512c25e02a16502d6c4f7a363e633",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 55 Tax Bill."
+    },
+    {
+      "id": "constitution_55_subject",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Tax laws deal with one subject, except customs and excise laws which deal only with their respective duties.",
+      "boolean_inputs": [
+        "imposesTax",
+        "customs",
+        "excise",
+        "oneTaxSubject",
+        "onlyCustoms",
+        "onlyExcise"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "imposesTax"
+            }
+          },
+          {
+            "and": [
+              {
+                "or": [
+                  {
+                    "var": "customs"
+                  },
+                  {
+                    "var": "excise"
+                  },
+                  {
+                    "var": "oneTaxSubject"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "customs"
+                    }
+                  },
+                  {
+                    "var": "onlyCustoms"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "excise"
+                    }
+                  },
+                  {
+                    "var": "onlyExcise"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "55",
+      "provision_key": "v3:8b52034b650c7b2a737531082eaf4c892cd9fa594ddccf75c9c7c2dc638047b9",
+      "extractor_version": 5,
+      "excerpt_sha256": "812e8e95ec9e119c401cf39b794abb3e5a6512c25e02a16502d6c4f7a363e633",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 55 Tax Bill."
+    },
+    {
+      "id": "constitution_56_recommend",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A vote, resolution or proposed law appropriating revenue or money cannot pass without the Governor-General’s message recommending the purpose to the originating House in the same session.",
+      "boolean_inputs": [
+        "appropriation",
+        "sameSession",
+        "purposeRecommended",
+        "byGovernorGeneral",
+        "toOriginHouse"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "appropriation"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "sameSession"
+              },
+              {
+                "var": "purposeRecommended"
+              },
+              {
+                "var": "byGovernorGeneral"
+              },
+              {
+                "var": "toOriginHouse"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "56",
+      "provision_key": "v3:765a90faed55b14d6acd68cab122d7e6a096717c830d0b18e5cd6244edcdeeeb",
+      "extractor_version": 5,
+      "excerpt_sha256": "91ca5eea2336f614ecf44814631bbaa5f6b2202bd10f9c7645897e38b9d9fcee",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 56 Recommendation of money votes."
+    },
+    {
+      "id": "constitution_57_obstruction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Senate rejection, failure to pass, or amendments unacceptable to the House are the specified obstruction.",
+      "boolean_inputs": [
+        "rejects",
+        "failsToPass",
+        "disputedAmendments"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "rejects"
+          },
+          {
+            "var": "failsToPass"
+          },
+          {
+            "var": "disputedAmendments"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "57",
+      "provision_key": "v3:b38e1a76a247d6dbb734f4498b275b1fa15a58bac99e0eb4fb1c3c5230aed351",
+      "extractor_version": 5,
+      "excerpt_sha256": "20884f9d54b4cfc98b2660e7ed9be72b9e84b2e2987fa52c37cb739a6d8c73ee",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 57 Disagreement between the Houses."
+    },
+    {
+      "id": "constitution_57_first",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The House passes the proposed law and the Senate obstructs it.",
+      "boolean_inputs": [
+        "housePassed",
+        "senateObstruction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "housePassed"
+          },
+          {
+            "var": "senateObstruction"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "57",
+      "provision_key": "v3:b38e1a76a247d6dbb734f4498b275b1fa15a58bac99e0eb4fb1c3c5230aed351",
+      "extractor_version": 5,
+      "excerpt_sha256": "20884f9d54b4cfc98b2660e7ed9be72b9e84b2e2987fa52c37cb739a6d8c73ee",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 57 Disagreement between the Houses."
+    },
+    {
+      "id": "constitution_57_second",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After three months, in the same or next session, the House again passes the same law with only Senate-made, suggested or agreed amendments, and the Senate again obstructs.",
+      "boolean_inputs": [
+        "threeMonthInterval",
+        "sameOrNextSession",
+        "sameLaw",
+        "permittedAmendments",
+        "housePassed",
+        "senateObstruction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "threeMonthInterval"
+          },
+          {
+            "var": "sameOrNextSession"
+          },
+          {
+            "var": "sameLaw"
+          },
+          {
+            "var": "permittedAmendments"
+          },
+          {
+            "var": "housePassed"
+          },
+          {
+            "var": "senateObstruction"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "57",
+      "provision_key": "v3:b38e1a76a247d6dbb734f4498b275b1fa15a58bac99e0eb4fb1c3c5230aed351",
+      "extractor_version": 5,
+      "excerpt_sha256": "20884f9d54b4cfc98b2660e7ed9be72b9e84b2e2987fa52c37cb739a6d8c73ee",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 57 Disagreement between the Houses."
+    },
+    {
+      "id": "constitution_57_dissolve",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Governor-General may dissolve both Houses simultaneously after the two stages, except within six months before expiry by effluxion of time.",
+      "boolean_inputs": [
+        "firstStage",
+        "secondStage",
+        "withinSixMonthsBeforeExpiry"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "firstStage"
+          },
+          {
+            "var": "secondStage"
+          },
+          {
+            "not": {
+              "var": "withinSixMonthsBeforeExpiry"
+            }
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "57",
+      "provision_key": "v3:b38e1a76a247d6dbb734f4498b275b1fa15a58bac99e0eb4fb1c3c5230aed351",
+      "extractor_version": 5,
+      "excerpt_sha256": "20884f9d54b4cfc98b2660e7ed9be72b9e84b2e2987fa52c37cb739a6d8c73ee",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 57 Disagreement between the Houses."
+    },
+    {
+      "id": "constitution_57_joint",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After such dissolution, renewed House passage and Senate obstruction allow the Governor-General to convene a joint sitting.",
+      "boolean_inputs": [
+        "suchDissolution",
+        "housePassedAgain",
+        "sameLaw",
+        "permittedAmendments",
+        "senateObstruction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "suchDissolution"
+          },
+          {
+            "var": "housePassedAgain"
+          },
+          {
+            "var": "sameLaw"
+          },
+          {
+            "var": "permittedAmendments"
+          },
+          {
+            "var": "senateObstruction"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "57",
+      "provision_key": "v3:b38e1a76a247d6dbb734f4498b275b1fa15a58bac99e0eb4fb1c3c5230aed351",
+      "extractor_version": 5,
+      "excerpt_sha256": "20884f9d54b4cfc98b2660e7ed9be72b9e84b2e2987fa52c37cb739a6d8c73ee",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 57 Disagreement between the Houses."
+    },
+    {
+      "id": "constitution_57_absolute",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "At a joint sitting an amendment or the proposed law must be affirmed by an absolute majority of the total membership of both Houses.",
+      "boolean_inputs": [
+        "absoluteMajorityTotalMembers"
+      ],
+      "formula": {
+        "var": "absoluteMajorityTotalMembers"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "57",
+      "provision_key": "v3:b38e1a76a247d6dbb734f4498b275b1fa15a58bac99e0eb4fb1c3c5230aed351",
+      "extractor_version": 5,
+      "excerpt_sha256": "20884f9d54b4cfc98b2660e7ed9be72b9e84b2e2987fa52c37cb739a6d8c73ee",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 57 Disagreement between the Houses."
+    },
+    {
+      "id": "constitution_57_interval",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The interval before the second House passage is three months.",
+      "unit": "months",
+      "value": 3,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "57",
+      "provision_key": "v3:b38e1a76a247d6dbb734f4498b275b1fa15a58bac99e0eb4fb1c3c5230aed351",
+      "extractor_version": 5,
+      "excerpt_sha256": "20884f9d54b4cfc98b2660e7ed9be72b9e84b2e2987fa52c37cb739a6d8c73ee",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 57 Disagreement between the Houses."
+    },
+    {
+      "id": "constitution_57_exclusion",
+      "kind": "reviewed_natural_constant",
+      "review_note": "A simultaneous dissolution cannot occur within six months of expiry by effluxion of time.",
+      "unit": "months",
+      "value": 6,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "57",
+      "provision_key": "v3:b38e1a76a247d6dbb734f4498b275b1fa15a58bac99e0eb4fb1c3c5230aed351",
+      "extractor_version": 5,
+      "excerpt_sha256": "20884f9d54b4cfc98b2660e7ed9be72b9e84b2e2987fa52c37cb739a6d8c73ee",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 57 Disagreement between the Houses."
+    },
+    {
+      "id": "constitution_58_declare",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On presentation of a law passed by both Houses, the Governor-General declares assent, withholding or reservation, subject to the Constitution.",
+      "boolean_inputs": [
+        "passedBoth",
+        "presented",
+        "subjectToConstitution"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "passedBoth"
+          },
+          {
+            "var": "presented"
+          },
+          {
+            "var": "subjectToConstitution"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "58",
+      "provision_key": "v3:c496cc14855788bba281126180368970e6abbe8f4ae834e5e14b2c5ca1f751e8",
+      "extractor_version": 5,
+      "excerpt_sha256": "99b38a252e805bb8e432c1581d0a2b98456a3f8019658a7ce1bce415601def57",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 58 Royal assent to Bills."
+    },
+    {
+      "id": "constitution_58_deal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Houses may deal with a recommendation.",
+      "boolean_inputs": [
+        "recommendation"
+      ],
+      "formula": {
+        "var": "recommendation"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "58",
+      "provision_key": "v3:c496cc14855788bba281126180368970e6abbe8f4ae834e5e14b2c5ca1f751e8",
+      "extractor_version": 5,
+      "excerpt_sha256": "99b38a252e805bb8e432c1581d0a2b98456a3f8019658a7ce1bce415601def57",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 58 Royal assent to Bills."
+    },
+    {
+      "id": "constitution_59_disallow",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Queen may disallow a law within one year of the Governor-General’s assent.",
+      "boolean_inputs": [
+        "withinOneYearFromAssent",
+        "disallowed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinOneYearFromAssent"
+          },
+          {
+            "var": "disallowed"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "59",
+      "provision_key": "v3:089b93098726586ec55c77347d526c802ef6db5ccb4a5153247cc9b5ea9e0ac8",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f4f01e21f7156d9e21c109420361499c74328eadb99ee2de00ab5a5bdc443ce",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 59 Disallowance by the Queen."
+    },
+    {
+      "id": "constitution_59_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disallowance annuls the law from the day the Governor-General makes it known to each House by speech or message, or by proclamation.",
+      "boolean_inputs": [
+        "disallowed",
+        "speechOrMessageEachHouse",
+        "proclamation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disallowed"
+          },
+          {
+            "or": [
+              {
+                "var": "speechOrMessageEachHouse"
+              },
+              {
+                "var": "proclamation"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "59",
+      "provision_key": "v3:089b93098726586ec55c77347d526c802ef6db5ccb4a5153247cc9b5ea9e0ac8",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f4f01e21f7156d9e21c109420361499c74328eadb99ee2de00ab5a5bdc443ce",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 59 Disallowance by the Queen."
+    },
+    {
+      "id": "constitution_59_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The disallowance period runs one year from assent.",
+      "unit": "years",
+      "value": 1,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "59",
+      "provision_key": "v3:089b93098726586ec55c77347d526c802ef6db5ccb4a5153247cc9b5ea9e0ac8",
+      "extractor_version": 5,
+      "excerpt_sha256": "4f4f01e21f7156d9e21c109420361499c74328eadb99ee2de00ab5a5bdc443ce",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 59 Disallowance by the Queen."
+    },
+    {
+      "id": "constitution_60_force",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A reserved law has no force unless and until the Governor-General makes known receipt of assent by the specified means within two years of presentation.",
+      "boolean_inputs": [
+        "reserved",
+        "receivedAssent",
+        "withinTwoYears",
+        "speechOrMessageEachHouse",
+        "proclamation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reserved"
+          },
+          {
+            "var": "receivedAssent"
+          },
+          {
+            "var": "withinTwoYears"
+          },
+          {
+            "or": [
+              {
+                "var": "speechOrMessageEachHouse"
+              },
+              {
+                "var": "proclamation"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "60",
+      "provision_key": "v3:abc5d386960dd579018f8961ad7a42f3e4d3c60a0cda7a9cc93a3f85ca2aa0ff",
+      "extractor_version": 5,
+      "excerpt_sha256": "63b6964f7c1d504cd2daf922df1a28dcedcc895623f8f3fe568d3c54c1131a56",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 60 Signification of Queen’s pleasure on Bills reserved."
+    },
+    {
+      "id": "constitution_60_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The period runs two years from presentation for assent.",
+      "unit": "years",
+      "value": 2,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "60",
+      "provision_key": "v3:abc5d386960dd579018f8961ad7a42f3e4d3c60a0cda7a9cc93a3f85ca2aa0ff",
+      "extractor_version": 5,
+      "excerpt_sha256": "63b6964f7c1d504cd2daf922df1a28dcedcc895623f8f3fe568d3c54c1131a56",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 60 Signification of Queen’s pleasure on Bills reserved."
+    },
+    {
+      "id": "constitution_58_return",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Governor-General may return the law to its House of origin with recommended amendments.",
+      "boolean_inputs": [
+        "presented"
+      ],
+      "formula": {
+        "var": "presented"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "58",
+      "provision_key": "v3:c496cc14855788bba281126180368970e6abbe8f4ae834e5e14b2c5ca1f751e8",
+      "extractor_version": 5,
+      "excerpt_sha256": "99b38a252e805bb8e432c1581d0a2b98456a3f8019658a7ce1bce415601def57",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part V. — Powers of the Parliament. / section 58 Royal assent to Bills."
     }
   ]
 }

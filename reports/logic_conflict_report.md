@@ -5323,3 +5323,11 @@ on taxation, bounties, State banking and insurance, corporations, medical
 services, property, railways, industrial disputes and State referrals. A
 separate listed benefit can coexist with the medical civil-conscription limit.
 These checks cover configured interactions only.
+
+## Constitution legislative procedure
+
+The [legislative procedure model](../docs/CONSTITUTION_LEGISLATION.md) adds sections
+52–60. The [interaction checks](rule_conflict_checks.json) screen Senate
+origination and amendment limits, appropriation and tax conditions, the
+double-dissolution exclusion, joint-sitting prerequisites and assent notices.
+These checks cover configured interactions only.

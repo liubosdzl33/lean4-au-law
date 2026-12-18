@@ -1,0 +1,87 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "52",
+  "provision_key": "v3:787aa33f27c79ca1b000c7338e59a372747d185167903b1aff0fd7c5fbf55a53",
+  "provision_sha256": "55ee8ba91fb46e9ab1910691e8926ebef79a30965f2ddd82efc256c85ec56452",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "52": {
+      "start": 0,
+      "end": 590,
+      "sha256": "55ee8ba91fb46e9ab1910691e8926ebef79a30965f2ddd82efc256c85ec56452"
+    },
+    "52(i)": {
+      "start": 205,
+      "end": 318,
+      "sha256": "230958d79708d438330b9fc7044bc259a4e589fb889c83d50e0c43f968e5632c"
+    },
+    "52(ii)": {
+      "start": 319,
+      "end": 487,
+      "sha256": "06b050f13ca78d301bceffa67090dccbf849efc93e780a7444ec5d7a0e7fe47e"
+    },
+    "52(iii)": {
+      "start": 488,
+      "end": 590,
+      "sha256": "d9aeddba70a29496e04a396700d82ed5e497174e51de38187dda684e22ef71d7"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_52_seat",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "i",
+      "boolean_inputs": [
+        "seatOfGovernment",
+        "publicPlaceAcquired"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "seatOfGovernment"
+          },
+          {
+            "var": "publicPlaceAcquired"
+          }
+        ]
+      },
+      "review_note": "Exclusive power covers the Commonwealth seat of government and places acquired for public purposes.",
+      "passage_ids": [
+        "52(i)"
+      ]
+    },
+    {
+      "id": "constitution_52_service",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "ii",
+      "boolean_inputs": [
+        "departmentControlTransferredByConstitution"
+      ],
+      "formula": {
+        "var": "departmentControlTransferredByConstitution"
+      },
+      "review_note": "Exclusive power covers matters relating to a public-service department whose control the Constitution transferred to the Commonwealth Executive.",
+      "passage_ids": [
+        "52(ii)"
+      ]
+    },
+    {
+      "id": "constitution_52_other",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "iii",
+      "boolean_inputs": [
+        "otherwiseDeclaredExclusive"
+      ],
+      "formula": {
+        "var": "otherwiseDeclaredExclusive"
+      },
+      "review_note": "Other matters declared by the Constitution to be within the exclusive power of Parliament.",
+      "passage_ids": [
+        "52(iii)"
+      ]
+    }
+  ]
+}

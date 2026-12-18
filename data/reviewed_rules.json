@@ -182111,6 +182111,1076 @@
       "excerpt_sha256": "cafa86747f0c50907dc0365d523a74167191d058998bdda621da384d2520d092",
       "reviewed_on": "2026-12-18",
       "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 125 Notification of interests to ASIC"
+    },
+    {
+      "id": "asic_126_defence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A defence is established if the person was unaware, when required to consider the matter, of a fact or thing obliging compliance with section 125.",
+      "boolean_inputs": [
+        "prosecution125",
+        "established",
+        "unawareWhenRequired",
+        "factObligedCompliance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prosecution125"
+          },
+          {
+            "var": "established"
+          },
+          {
+            "var": "unawareWhenRequired"
+          },
+          {
+            "var": "factObligedCompliance"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "126",
+      "provision_key": "v3:52f5442bc091adb596aa22aad7a1f1214d0fa392e4eebd06897b2d75c6fd659c",
+      "extractor_version": 5,
+      "excerpt_sha256": "459a30eba2447cbf12fbbdbcce405b762378543fb7a7cf588170808f5320985d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 126 Defence"
+    },
+    {
+      "id": "asic_127_protect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must take all reasonable measures against unauthorised use or disclosure of the specified information.",
+      "boolean_inputs": [
+        "confidentCorporateFunction",
+        "protectedInformation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "confidentCorporateFunction"
+          },
+          {
+            "var": "protectedInformation"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (1)"
+    },
+    {
+      "id": "asic_127_summary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Summaries or statistics are authorised if information relating to any particular person cannot be found out.",
+      "boolean_inputs": [
+        "summaryOrStatistics",
+        "identifiablePerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "summaryOrStatistics"
+          },
+          {
+            "not": {
+              "var": "identifiablePerson"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (1A)"
+    },
+    {
+      "id": "asic_127_law",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disclosure required or permitted by Commonwealth law or prescribed State or Territory law is authorised.",
+      "boolean_inputs": [
+        "requiredOrPermitted",
+        "qualifyingLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "requiredOrPermitted"
+          },
+          {
+            "var": "qualifyingLaw"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (2)"
+    },
+    {
+      "id": "asic_127_recipient",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disclosure to a listed recipient is authorised, with the specified advice purpose where required.",
+      "boolean_inputs": [
+        "listedRecipient",
+        "ministerAdviceIfRequired"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedRecipient"
+          },
+          {
+            "var": "ministerAdviceIfRequired"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (2A)"
+    },
+    {
+      "id": "asic_127_royal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disclosure to a Royal Commission is authorised.",
+      "boolean_inputs": [
+        "royalCommission"
+      ],
+      "formula": {
+        "var": "royalCommission"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (2B)"
+    },
+    {
+      "id": "asic_127_royal_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Chairperson may impose conditions on a subsection 2B disclosure.",
+      "boolean_inputs": [
+        "royalDisclosure"
+      ],
+      "formula": {
+        "var": "royalDisclosure"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (2C)"
+    },
+    {
+      "id": "asic_127_audit_disclose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Chairperson must be satisfied of all three matters and authorise the discloser; disclosure is to a specified officer or committee.",
+      "boolean_inputs": [
+        "chairSatisfiedAcquisition",
+        "chairSatisfiedContent",
+        "chairSatisfiedManagement",
+        "authorisedPerson",
+        "qualifiedRecipient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chairSatisfiedAcquisition"
+          },
+          {
+            "var": "chairSatisfiedContent"
+          },
+          {
+            "var": "chairSatisfiedManagement"
+          },
+          {
+            "var": "authorisedPerson"
+          },
+          {
+            "var": "qualifiedRecipient"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (2D)"
+    },
+    {
+      "id": "asic_127_audit_acquisition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The four acquisition routes are the audit requirements, compliance assessment, specified alleged contraventions or a related investigation.",
+      "boolean_inputs": [
+        "auditRequirements",
+        "complianceAssessment",
+        "allegedContravention",
+        "investigation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "auditRequirements"
+          },
+          {
+            "var": "complianceAssessment"
+          },
+          {
+            "var": "allegedContravention"
+          },
+          {
+            "var": "investigation"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (2E)"
+    },
+    {
+      "id": "asic_127_audit_contravention",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The second contravention route requires the jurisdiction, audit and corporate nexus conditions.",
+      "boolean_inputs": [
+        "auditRequirementsAlleged",
+        "lawInJurisdiction",
+        "auditRelated",
+        "corporateAffairs",
+        "fraudDishonestyRelatedBody"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "auditRequirementsAlleged"
+          },
+          {
+            "and": [
+              {
+                "var": "lawInJurisdiction"
+              },
+              {
+                "var": "auditRelated"
+              },
+              {
+                "or": [
+                  {
+                    "var": "corporateAffairs"
+                  },
+                  {
+                    "var": "fraudDishonestyRelatedBody"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (2E)"
+    },
+    {
+      "id": "asic_127_audit_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disclosure about the conduct of the specified audit by an Australian auditor requires notice at least seven days beforehand.",
+      "boolean_inputs": [
+        "auditConductAustralianAuditor",
+        "notifiedInTime"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "auditConductAustralianAuditor"
+            }
+          },
+          {
+            "var": "notifiedInTime"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (2F)"
+    },
+    {
+      "id": "asic_127_audit_copy",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If disclosure is only to a senior manager, promptly provide a copy to directors and the audit committee.",
+      "boolean_inputs": [
+        "onlySeniorManager",
+        "copyToDirectors",
+        "copyToAuditCommittee",
+        "asSoonAsPossible"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "onlySeniorManager"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "copyToDirectors"
+              },
+              {
+                "var": "copyToAuditCommittee"
+              },
+              {
+                "var": "asSoonAsPossible"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (2G)"
+    },
+    {
+      "id": "asic_127_internal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disclosure for covered ASIC functions or for assisting a delegate is authorised.",
+      "boolean_inputs": [
+        "coveredRole",
+        "performingFunctions",
+        "assistingDelegate"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "coveredRole"
+              },
+              {
+                "var": "performingFunctions"
+              }
+            ]
+          },
+          {
+            "var": "assistingDelegate"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (3)"
+    },
+    {
+      "id": "asic_127_passport",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disclosure to assist the specified passport-fund regulators under the memorandum is authorised.",
+      "boolean_inputs": [
+        "homeOrHostRegulator",
+        "passportFund",
+        "underMOC"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "homeOrHostRegulator"
+          },
+          {
+            "var": "passportFund"
+          },
+          {
+            "var": "underMOC"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (3AA)"
+    },
+    {
+      "id": "asic_127_consent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Use or disclosure in accordance with the provider’s consent is authorised.",
+      "boolean_inputs": [
+        "providerConsent",
+        "withinConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "providerConsent"
+          },
+          {
+            "var": "withinConsent"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (3A)"
+    },
+    {
+      "id": "asic_127_agency",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disclosure by an authorised person to a listed body is authorised if the Chairperson is satisfied it will assist its specified functions.",
+      "boolean_inputs": [
+        "chairSatisfiedAssists",
+        "eligibleRecipient",
+        "authorisedPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "chairSatisfiedAssists"
+          },
+          {
+            "var": "eligibleRecipient"
+          },
+          {
+            "var": "authorisedPerson"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4)"
+    },
+    {
+      "id": "asic_127_agency_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Chairperson may impose conditions on disclosure under subsection 4.",
+      "boolean_inputs": [
+        "disclosureUnder4"
+      ],
+      "formula": {
+        "var": "disclosureUnder4"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4A)"
+    },
+    {
+      "id": "asic_127_corporate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disclosure to a specified body corporate requires the Chairperson’s satisfaction about the listed purposes and an authorised discloser.",
+      "boolean_inputs": [
+        "specifiedBody",
+        "chairSatisfiedPurpose",
+        "authorisedPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedBody"
+          },
+          {
+            "var": "chairSatisfiedPurpose"
+          },
+          {
+            "var": "authorisedPerson"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4B)"
+    },
+    {
+      "id": "asic_127_specify_body",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Regulations may specify a body only if it meets one of the three categories.",
+      "boolean_inputs": [
+        "marketSupervision",
+        "csLicensee",
+        "tradeRepository"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "marketSupervision"
+          },
+          {
+            "var": "csLicensee"
+          },
+          {
+            "var": "tradeRepository"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4C)"
+    },
+    {
+      "id": "asic_127_corporate_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Chairperson may impose conditions on the body and its officers, employees and agents.",
+      "boolean_inputs": [
+        "disclosureUnder4B"
+      ],
+      "formula": {
+        "var": "disclosureUnder4B"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4D)"
+    },
+    {
+      "id": "asic_127_condition_failure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Intentional or reckless failure to comply with a subsection 4D condition is prohibited.",
+      "boolean_inputs": [
+        "conditionUnder4D",
+        "failed",
+        "intentionallyOrRecklessly"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "conditionUnder4D"
+          },
+          {
+            "var": "failed"
+          },
+          {
+            "var": "intentionallyOrRecklessly"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4E)"
+    },
+    {
+      "id": "asic_127_disciplinary_disclose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A disciplinary body or member must not disclose the information to another person.",
+      "boolean_inputs": [
+        "disclosedToDisciplinaryBody",
+        "disclosureToOther"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disclosedToDisciplinaryBody"
+          },
+          {
+            "var": "disclosureToOther"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4EA)"
+    },
+    {
+      "id": "asic_127_disciplinary_use",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Use is confined to deciding on or taking disciplinary or other action.",
+      "boolean_inputs": [
+        "disclosedToDisciplinaryBody",
+        "outsideDisciplinaryPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disclosedToDisciplinaryBody"
+          },
+          {
+            "var": "outsideDisciplinaryPurpose"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4EA)"
+    },
+    {
+      "id": "asic_127_liquidator_disclose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A prescribed liquidator body or member must not disclose to another person.",
+      "boolean_inputs": [
+        "disclosedToPrescribedBody",
+        "disclosureToOther"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disclosedToPrescribedBody"
+          },
+          {
+            "var": "disclosureToOther"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4EB)"
+    },
+    {
+      "id": "asic_127_liquidator_use",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Use is confined to prescribed functions concerning registered liquidators.",
+      "boolean_inputs": [
+        "disclosedToPrescribedBody",
+        "outsidePrescribedFunctions"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disclosedToPrescribedBody"
+          },
+          {
+            "var": "outsidePrescribedFunctions"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4EB)"
+    },
+    {
+      "id": "asic_127_corporate_disclose",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The body or its officers, employees or agents must not intentionally or recklessly disclose to outsiders, subject to subsection 4FA.",
+      "boolean_inputs": [
+        "coveredCorporatePerson",
+        "intentionallyOrRecklessly",
+        "outsideDisclosure"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredCorporatePerson"
+          },
+          {
+            "var": "intentionallyOrRecklessly"
+          },
+          {
+            "var": "outsideDisclosure"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4F)"
+    },
+    {
+      "id": "asic_127_corporate_use",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The body or its officers, employees or agents must not intentionally or recklessly use the information, subject to subsection 4FA.",
+      "boolean_inputs": [
+        "coveredCorporatePerson",
+        "intentionallyOrRecklessly",
+        "use"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredCorporatePerson"
+          },
+          {
+            "var": "intentionallyOrRecklessly"
+          },
+          {
+            "var": "use"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4F)"
+    },
+    {
+      "id": "asic_127_corporate_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Written Chairperson consent or use for the specified statutory purposes limits subsection 4F to the relevant extent.",
+      "boolean_inputs": [
+        "writtenChairConsent",
+        "qualifyingUse"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "writtenChairConsent"
+          },
+          {
+            "var": "qualifyingUse"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4FA)"
+    },
+    {
+      "id": "asic_127_delegate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Chairperson may delegate the listed powers to a member or staff member.",
+      "boolean_inputs": [
+        "listedChairPower",
+        "memberOrStaff"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "listedChairPower"
+          },
+          {
+            "var": "memberOrStaff"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (5)"
+    },
+    {
+      "id": "asic_127_regulations",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Regulations may specify authorised uses and disclosures.",
+      "boolean_inputs": [
+        "specifiedByRegulations"
+      ],
+      "formula": {
+        "var": "specifiedByRegulations"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (5A)"
+    },
+    {
+      "id": "asic_127_nonexhaustive",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed routes do not limit each other or other authorised uses or disclosures.",
+      "boolean_inputs": [
+        "otherwiseAuthorised"
+      ],
+      "formula": {
+        "var": "otherwiseAuthorised"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (6)"
+    },
+    {
+      "id": "asic_127_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence requires the specified officer, conduct, FAR protected material and acquisition or access in the course of duties.",
+      "boolean_inputs": [
+        "officer",
+        "intentionalOrReckless",
+        "directOrIndirect",
+        "farProtectedMaterial",
+        "acquiredInDuties"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "officer"
+          },
+          {
+            "var": "intentionalOrReckless"
+          },
+          {
+            "var": "directOrIndirect"
+          },
+          {
+            "var": "farProtectedMaterial"
+          },
+          {
+            "var": "acquiredInDuties"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (7)"
+    },
+    {
+      "id": "asic_127_offence_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 7 does not apply to an authorised disclosure.",
+      "boolean_inputs": [
+        "authorisedDisclosure"
+      ],
+      "formula": {
+        "var": "authorisedDisclosure"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (7A)"
+    },
+    {
+      "id": "asic_127_foi",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The specified FAR protected document is exempt for FOI Act section 38.",
+      "boolean_inputs": [
+        "protectedDocument",
+        "farPurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "protectedDocument"
+          },
+          {
+            "var": "farPurpose"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (8)"
+    },
+    {
+      "id": "asic_127_protected",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Protected information concerns the specified regulated, related or customer affairs for section 12A, excluding information lawfully public from other sources.",
+      "boolean_inputs": [
+        "function12A",
+        "regulatedBody",
+        "relatedBody",
+        "customer",
+        "publicOtherSource"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "function12A"
+          },
+          {
+            "or": [
+              {
+                "var": "regulatedBody"
+              },
+              {
+                "var": "relatedBody"
+              },
+              {
+                "var": "customer"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "publicOtherSource"
+            }
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (9)"
+    },
+    {
+      "id": "asic_127_notice_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The Australian auditor must be notified at least seven days before the specified disclosure.",
+      "unit": "days",
+      "value": 7,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (2F)"
+    },
+    {
+      "id": "asic_127_condition_penalty",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Subsection 4E states a penalty of two years imprisonment.",
+      "unit": "years_imprisonment",
+      "value": 2,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4E)"
+    },
+    {
+      "id": "asic_127_disciplinary_penalty",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Subsection 4EA states a penalty of two years imprisonment.",
+      "unit": "years_imprisonment",
+      "value": 2,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4EA)"
+    },
+    {
+      "id": "asic_127_liquidator_penalty",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Subsection 4EB states a penalty of two years imprisonment.",
+      "unit": "years_imprisonment",
+      "value": 2,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4EB)"
+    },
+    {
+      "id": "asic_127_corporate_penalty",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Subsection 4F states a penalty of two years imprisonment.",
+      "unit": "years_imprisonment",
+      "value": 2,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4F)"
+    },
+    {
+      "id": "asic_127_penalty",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Subsection 7 states a penalty of two years imprisonment.",
+      "unit": "years_imprisonment",
+      "value": 2,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "127",
+      "provision_key": "v3:7cfed830a5463ed9556fb6a15dbd16fdbfbf8399490d860a6c99ae6490f26366",
+      "extractor_version": 5,
+      "excerpt_sha256": "cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (7)"
     }
   ]
 }

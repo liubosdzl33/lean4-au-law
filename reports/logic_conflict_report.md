@@ -5267,3 +5267,11 @@ and 125. The [interaction checks](rule_conflict_checks.json) screen written
 instruments, pecuniary interests, product identification, relationship
 expectations, notice timing and intentional or reckless failure. These checks
 cover configured interactions only.
+
+## ASIC confidentiality
+
+The [confidentiality model](../docs/ASIC_CONFIDENTIALITY.md) adds sections 126–127.
+The [interaction checks](rule_conflict_checks.json) screen awareness, protected
+information, audit notice, corporate restrictions and the authorised-disclosure
+exception. The audit and FAR overlaps represent separate restrictions on
+otherwise applicable routes. These checks cover configured interactions only.

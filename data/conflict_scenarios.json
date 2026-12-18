@@ -38079,6 +38079,326 @@
       },
       "expect": "disjoint",
       "interpretation": "The prohibited failure must be intentional or reckless."
+    },
+    {
+      "id": "asic-defence-awareness",
+      "variables": [
+        "prosecution",
+        "established",
+        "unaware",
+        "fact"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_126_defence",
+          "inputs": {
+            "prosecution125": {
+              "var": "prosecution"
+            },
+            "established": {
+              "var": "established"
+            },
+            "unawareWhenRequired": {
+              "var": "unaware"
+            },
+            "factObligedCompliance": {
+              "var": "fact"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "unaware"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The defence requires unawareness at the relevant time."
+    },
+    {
+      "id": "asic-summary-identification",
+      "variables": [
+        "summary",
+        "identifiable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_127_summary",
+          "inputs": {
+            "summaryOrStatistics": {
+              "var": "summary"
+            },
+            "identifiablePerson": {
+              "var": "identifiable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "identifiable"
+      },
+      "expect": "disjoint",
+      "interpretation": "Summary disclosure cannot reveal information relating to a particular person."
+    },
+    {
+      "id": "asic-protected-public",
+      "variables": [
+        "function",
+        "body",
+        "related",
+        "customer",
+        "public"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_127_protected",
+          "inputs": {
+            "function12A": {
+              "var": "function"
+            },
+            "regulatedBody": {
+              "var": "body"
+            },
+            "relatedBody": {
+              "var": "related"
+            },
+            "customer": {
+              "var": "customer"
+            },
+            "publicOtherSource": {
+              "var": "public"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "public"
+      },
+      "expect": "disjoint",
+      "interpretation": "Information lawfully public from other sources is excluded from the protected definition."
+    },
+    {
+      "id": "asic-audit-notice",
+      "variables": [
+        "audit",
+        "notified"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_127_audit_notice",
+          "inputs": {
+            "auditConductAustralianAuditor": {
+              "var": "audit"
+            },
+            "notifiedInTime": {
+              "var": "notified"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "audit"
+          },
+          {
+            "not": {
+              "var": "notified"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The specified audit conduct disclosure requires timely notice."
+    },
+    {
+      "id": "asic-audit-route-override",
+      "variables": [
+        "acquisition",
+        "content",
+        "management",
+        "person",
+        "recipient",
+        "audit",
+        "notified"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_127_audit_disclose",
+          "inputs": {
+            "chairSatisfiedAcquisition": {
+              "var": "acquisition"
+            },
+            "chairSatisfiedContent": {
+              "var": "content"
+            },
+            "chairSatisfiedManagement": {
+              "var": "management"
+            },
+            "authorisedPerson": {
+              "var": "person"
+            },
+            "qualifiedRecipient": {
+              "var": "recipient"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "audit"
+          },
+          {
+            "not": {
+              "var": "notified"
+            }
+          }
+        ]
+      },
+      "expect": "overlap",
+      "interpretation": "A subsection 2D route can meet its conditions while subsection 2F separately bars disclosure."
+    },
+    {
+      "id": "asic-corporate-restriction",
+      "variables": [
+        "covered",
+        "intent",
+        "action"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_127_corporate_disclose",
+          "inputs": {
+            "coveredCorporatePerson": {
+              "var": "covered"
+            },
+            "intentionallyOrRecklessly": {
+              "var": "intent"
+            },
+            "outsideDisclosure": {
+              "var": "action"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "intent"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The subsection 4F prohibition requires intent or recklessness."
+    },
+    {
+      "id": "asic-corporate-specification",
+      "variables": [
+        "market",
+        "cs",
+        "trade"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_127_specify_body",
+          "inputs": {
+            "marketSupervision": {
+              "var": "market"
+            },
+            "csLicensee": {
+              "var": "cs"
+            },
+            "tradeRepository": {
+              "var": "trade"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "market"
+            }
+          },
+          {
+            "not": {
+              "var": "cs"
+            }
+          },
+          {
+            "not": {
+              "var": "trade"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A body can be specified only within the listed classes."
+    },
+    {
+      "id": "asic-far-authorised-exception",
+      "variables": [
+        "officer",
+        "intent",
+        "direct",
+        "material",
+        "duties",
+        "authorised"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_127_offence",
+          "inputs": {
+            "officer": {
+              "var": "officer"
+            },
+            "intentionalOrReckless": {
+              "var": "intent"
+            },
+            "directOrIndirect": {
+              "var": "direct"
+            },
+            "farProtectedMaterial": {
+              "var": "material"
+            },
+            "acquiredInDuties": {
+              "var": "duties"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "authorised"
+      },
+      "expect": "overlap",
+      "interpretation": "The section 127(7A) authorised-disclosure exception overrides the prima facie offence conditions."
+    },
+    {
+      "id": "asic-delegation-chair-power",
+      "variables": [
+        "power",
+        "member"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_127_delegate",
+          "inputs": {
+            "listedChairPower": {
+              "var": "power"
+            },
+            "memberOrStaff": {
+              "var": "member"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "member"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Delegation requires a member or staff recipient."
     }
   ]
 }

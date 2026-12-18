@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "a2b80f5295ed26d7283480f9720fa68cfabd29f503f596c19bbdadf871efa55f",
+  "scenarios_sha256": "e1cbc1e52f053db8af920a10cdf359bd51a4afb61e1f3fa890a26dfd4ddf43a8",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -22735,6 +22735,196 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "125",
           "sha256": "50fe481ff04e8ffa1bd8b5a1f71a8fcbb7c43c68315446295df8174b23227305"
+        }
+      ]
+    },
+    {
+      "id": "asic-defence-awareness",
+      "interpretation": "The defence requires unawareness at the relevant time.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_126_defence",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "126",
+          "sha256": "6303120adea9fdce0ada3cea49664e83d0cbf069b2e2107d1197645b47685614"
+        }
+      ]
+    },
+    {
+      "id": "asic-summary-identification",
+      "interpretation": "Summary disclosure cannot reveal information relating to a particular person.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_127_summary",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "127",
+          "sha256": "2fc45cd5684e060f8786fc6b991937242ec9b0acfa49704d56f8b8b7fbc351b6"
+        }
+      ]
+    },
+    {
+      "id": "asic-protected-public",
+      "interpretation": "Information lawfully public from other sources is excluded from the protected definition.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 7,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_127_protected",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "127",
+          "sha256": "646d218446680ffecb3adbf53de40c8d7931b2b5fab59dcaffea91a878e5ea17"
+        }
+      ]
+    },
+    {
+      "id": "asic-audit-notice",
+      "interpretation": "The specified audit conduct disclosure requires timely notice.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 3,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_127_audit_notice",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "127",
+          "sha256": "f4569bfe19badc11c43e9c8f5ed17e5c1eabd8692c1c2302e23e2ddae5610260"
+        }
+      ]
+    },
+    {
+      "id": "asic-audit-route-override",
+      "interpretation": "A subsection 2D route can meet its conditions while subsection 2F separately bars disclosure.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 4,
+      "barred": 32,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "acquisition": true,
+          "content": true,
+          "management": true,
+          "person": true,
+          "recipient": true,
+          "audit": true,
+          "notified": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_127_audit_disclose",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "127",
+          "sha256": "a3558831df0b73593b352cc28ed56b3037cbf1673b0fd039617208690557e77f"
+        }
+      ]
+    },
+    {
+      "id": "asic-corporate-restriction",
+      "interpretation": "The subsection 4F prohibition requires intent or recklessness.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_127_corporate_disclose",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "127",
+          "sha256": "25c39c960b76340f70dcd501ef7ddf3770076939655938017429256c7a6c8e06"
+        }
+      ]
+    },
+    {
+      "id": "asic-corporate-specification",
+      "interpretation": "A body can be specified only within the listed classes.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 7,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_127_specify_body",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "127",
+          "sha256": "645becab08830a1f64254b725eba2051304d73b52298ce9006d2d7be46a141b6"
+        }
+      ]
+    },
+    {
+      "id": "asic-far-authorised-exception",
+      "interpretation": "The section 127(7A) authorised-disclosure exception overrides the prima facie offence conditions.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 2,
+      "barred": 32,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "officer": true,
+          "intent": true,
+          "direct": true,
+          "material": true,
+          "duties": true,
+          "authorised": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_127_offence",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "127",
+          "sha256": "64afc9aa3030bd8ae95ac2a62d2b24980054e73d997b89d00f99d5747fb485fc"
+        }
+      ]
+    },
+    {
+      "id": "asic-delegation-chair-power",
+      "interpretation": "Delegation requires a member or staff recipient.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_127_delegate",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "127",
+          "sha256": "4a4f381f0a3cf045b5cd09674b3fc3f103b254a536f08aee99515e9f0256884a"
         }
       ]
     }

@@ -15763,6 +15763,747 @@ theorem asic_125_failure_rejecting_assignment :
 def asic_125_penalty : Nat := 1
 theorem asic_125_penalty_equals_1 : asic_125_penalty = 1 := rfl
 
+/- Reviewed on 2026-12-18. A defence is established if the person was unaware, when required to consider the matter, of a fact or thing obliging compliance with section 125.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 1 — Disclosure of interests / section 126 Defence.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 459a30eba2447cbf12fbbdbcce405b762378543fb7a7cf588170808f5320985d. -/
+def asic_126_defence (prosecution125 established unawareWhenRequired factObligedCompliance : Bool) : Bool :=
+  (prosecution125 && established && unawareWhenRequired && factObligedCompliance)
+theorem asic_126_defence_satisfying_assignment :
+    asic_126_defence true true true true = true := rfl
+theorem asic_126_defence_depends_on_prosecution125 :
+    (asic_126_defence false true true true = false) ∧
+      asic_126_defence true true true true = true := by constructor <;> rfl
+theorem asic_126_defence_depends_on_established :
+    (asic_126_defence true false true true = false) ∧
+      asic_126_defence true true true true = true := by constructor <;> rfl
+theorem asic_126_defence_depends_on_unawareWhenRequired :
+    (asic_126_defence true true false true = false) ∧
+      asic_126_defence true true true true = true := by constructor <;> rfl
+theorem asic_126_defence_depends_on_factObligedCompliance :
+    (asic_126_defence true true true false = false) ∧
+      asic_126_defence true true true true = true := by constructor <;> rfl
+theorem asic_126_defence_rejecting_assignment :
+    asic_126_defence false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC must take all reasonable measures against unauthorised use or disclosure of the specified information.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_protect (confidentCorporateFunction protectedInformation : Bool) : Bool :=
+  (confidentCorporateFunction || protectedInformation)
+theorem asic_127_protect_satisfying_assignment :
+    asic_127_protect false true = true := rfl
+theorem asic_127_protect_depends_on_confidentCorporateFunction :
+    (asic_127_protect false false = false) ∧
+      asic_127_protect true false = true := by constructor <;> rfl
+theorem asic_127_protect_depends_on_protectedInformation :
+    (asic_127_protect false false = false) ∧
+      asic_127_protect false true = true := by constructor <;> rfl
+theorem asic_127_protect_rejecting_assignment :
+    asic_127_protect false false = false := rfl
+
+/- Reviewed on 2026-12-18. Summaries or statistics are authorised if information relating to any particular person cannot be found out.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_summary (summaryOrStatistics identifiablePerson : Bool) : Bool :=
+  (summaryOrStatistics && (!identifiablePerson))
+theorem asic_127_summary_satisfying_assignment :
+    asic_127_summary true false = true := rfl
+theorem asic_127_summary_depends_on_summaryOrStatistics :
+    (asic_127_summary false false = false) ∧
+      asic_127_summary true false = true := by constructor <;> rfl
+theorem asic_127_summary_depends_on_identifiablePerson :
+    (asic_127_summary true false = true) ∧
+      asic_127_summary true true = false := by constructor <;> rfl
+theorem asic_127_summary_rejecting_assignment :
+    asic_127_summary false false = false := rfl
+
+/- Reviewed on 2026-12-18. Disclosure required or permitted by Commonwealth law or prescribed State or Territory law is authorised.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_law (requiredOrPermitted qualifyingLaw : Bool) : Bool :=
+  (requiredOrPermitted && qualifyingLaw)
+theorem asic_127_law_satisfying_assignment :
+    asic_127_law true true = true := rfl
+theorem asic_127_law_depends_on_requiredOrPermitted :
+    (asic_127_law false true = false) ∧
+      asic_127_law true true = true := by constructor <;> rfl
+theorem asic_127_law_depends_on_qualifyingLaw :
+    (asic_127_law true false = false) ∧
+      asic_127_law true true = true := by constructor <;> rfl
+theorem asic_127_law_rejecting_assignment :
+    asic_127_law false false = false := rfl
+
+/- Reviewed on 2026-12-18. Disclosure to a listed recipient is authorised, with the specified advice purpose where required.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (2A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_recipient (listedRecipient ministerAdviceIfRequired : Bool) : Bool :=
+  (listedRecipient && ministerAdviceIfRequired)
+theorem asic_127_recipient_satisfying_assignment :
+    asic_127_recipient true true = true := rfl
+theorem asic_127_recipient_depends_on_listedRecipient :
+    (asic_127_recipient false true = false) ∧
+      asic_127_recipient true true = true := by constructor <;> rfl
+theorem asic_127_recipient_depends_on_ministerAdviceIfRequired :
+    (asic_127_recipient true false = false) ∧
+      asic_127_recipient true true = true := by constructor <;> rfl
+theorem asic_127_recipient_rejecting_assignment :
+    asic_127_recipient false false = false := rfl
+
+/- Reviewed on 2026-12-18. Disclosure to a Royal Commission is authorised.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (2B).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_royal (royalCommission : Bool) : Bool :=
+  royalCommission
+theorem asic_127_royal_satisfying_assignment :
+    asic_127_royal true = true := rfl
+theorem asic_127_royal_depends_on_royalCommission :
+    (asic_127_royal false = false) ∧
+      asic_127_royal true = true := by constructor <;> rfl
+theorem asic_127_royal_rejecting_assignment :
+    asic_127_royal false = false := rfl
+
+/- Reviewed on 2026-12-18. The Chairperson may impose conditions on a subsection 2B disclosure.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (2C).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_royal_conditions (royalDisclosure : Bool) : Bool :=
+  royalDisclosure
+theorem asic_127_royal_conditions_satisfying_assignment :
+    asic_127_royal_conditions true = true := rfl
+theorem asic_127_royal_conditions_depends_on_royalDisclosure :
+    (asic_127_royal_conditions false = false) ∧
+      asic_127_royal_conditions true = true := by constructor <;> rfl
+theorem asic_127_royal_conditions_rejecting_assignment :
+    asic_127_royal_conditions false = false := rfl
+
+/- Reviewed on 2026-12-18. The Chairperson must be satisfied of all three matters and authorise the discloser; disclosure is to a specified officer or committee.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (2D).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_audit_disclose (chairSatisfiedAcquisition chairSatisfiedContent chairSatisfiedManagement authorisedPerson qualifiedRecipient : Bool) : Bool :=
+  (chairSatisfiedAcquisition && chairSatisfiedContent && chairSatisfiedManagement && authorisedPerson && qualifiedRecipient)
+theorem asic_127_audit_disclose_satisfying_assignment :
+    asic_127_audit_disclose true true true true true = true := rfl
+theorem asic_127_audit_disclose_depends_on_chairSatisfiedAcquisition :
+    (asic_127_audit_disclose false true true true true = false) ∧
+      asic_127_audit_disclose true true true true true = true := by constructor <;> rfl
+theorem asic_127_audit_disclose_depends_on_chairSatisfiedContent :
+    (asic_127_audit_disclose true false true true true = false) ∧
+      asic_127_audit_disclose true true true true true = true := by constructor <;> rfl
+theorem asic_127_audit_disclose_depends_on_chairSatisfiedManagement :
+    (asic_127_audit_disclose true true false true true = false) ∧
+      asic_127_audit_disclose true true true true true = true := by constructor <;> rfl
+theorem asic_127_audit_disclose_depends_on_authorisedPerson :
+    (asic_127_audit_disclose true true true false true = false) ∧
+      asic_127_audit_disclose true true true true true = true := by constructor <;> rfl
+theorem asic_127_audit_disclose_depends_on_qualifiedRecipient :
+    (asic_127_audit_disclose true true true true false = false) ∧
+      asic_127_audit_disclose true true true true true = true := by constructor <;> rfl
+theorem asic_127_audit_disclose_rejecting_assignment :
+    asic_127_audit_disclose false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The four acquisition routes are the audit requirements, compliance assessment, specified alleged contraventions or a related investigation.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (2E).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_audit_acquisition (auditRequirements complianceAssessment allegedContravention investigation : Bool) : Bool :=
+  (auditRequirements || complianceAssessment || allegedContravention || investigation)
+theorem asic_127_audit_acquisition_satisfying_assignment :
+    asic_127_audit_acquisition false false false true = true := rfl
+theorem asic_127_audit_acquisition_depends_on_auditRequirements :
+    (asic_127_audit_acquisition false false false false = false) ∧
+      asic_127_audit_acquisition true false false false = true := by constructor <;> rfl
+theorem asic_127_audit_acquisition_depends_on_complianceAssessment :
+    (asic_127_audit_acquisition false false false false = false) ∧
+      asic_127_audit_acquisition false true false false = true := by constructor <;> rfl
+theorem asic_127_audit_acquisition_depends_on_allegedContravention :
+    (asic_127_audit_acquisition false false false false = false) ∧
+      asic_127_audit_acquisition false false true false = true := by constructor <;> rfl
+theorem asic_127_audit_acquisition_depends_on_investigation :
+    (asic_127_audit_acquisition false false false false = false) ∧
+      asic_127_audit_acquisition false false false true = true := by constructor <;> rfl
+theorem asic_127_audit_acquisition_rejecting_assignment :
+    asic_127_audit_acquisition false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The second contravention route requires the jurisdiction, audit and corporate nexus conditions.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (2E).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_audit_contravention (auditRequirementsAlleged lawInJurisdiction auditRelated corporateAffairs fraudDishonestyRelatedBody : Bool) : Bool :=
+  (auditRequirementsAlleged || (lawInJurisdiction && auditRelated && (corporateAffairs || fraudDishonestyRelatedBody)))
+theorem asic_127_audit_contravention_satisfying_assignment :
+    asic_127_audit_contravention false true true false true = true := rfl
+theorem asic_127_audit_contravention_depends_on_auditRequirementsAlleged :
+    (asic_127_audit_contravention false false false false false = false) ∧
+      asic_127_audit_contravention true false false false false = true := by constructor <;> rfl
+theorem asic_127_audit_contravention_depends_on_lawInJurisdiction :
+    (asic_127_audit_contravention false false true false true = false) ∧
+      asic_127_audit_contravention false true true false true = true := by constructor <;> rfl
+theorem asic_127_audit_contravention_depends_on_auditRelated :
+    (asic_127_audit_contravention false true false false true = false) ∧
+      asic_127_audit_contravention false true true false true = true := by constructor <;> rfl
+theorem asic_127_audit_contravention_depends_on_corporateAffairs :
+    (asic_127_audit_contravention false true true false false = false) ∧
+      asic_127_audit_contravention false true true true false = true := by constructor <;> rfl
+theorem asic_127_audit_contravention_depends_on_fraudDishonestyRelatedBody :
+    (asic_127_audit_contravention false true true false false = false) ∧
+      asic_127_audit_contravention false true true false true = true := by constructor <;> rfl
+theorem asic_127_audit_contravention_rejecting_assignment :
+    asic_127_audit_contravention false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Disclosure about the conduct of the specified audit by an Australian auditor requires notice at least seven days beforehand.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (2F).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_audit_notice (auditConductAustralianAuditor notifiedInTime : Bool) : Bool :=
+  ((!auditConductAustralianAuditor) || notifiedInTime)
+theorem asic_127_audit_notice_satisfying_assignment :
+    asic_127_audit_notice false false = true := rfl
+theorem asic_127_audit_notice_depends_on_auditConductAustralianAuditor :
+    (asic_127_audit_notice false false = true) ∧
+      asic_127_audit_notice true false = false := by constructor <;> rfl
+theorem asic_127_audit_notice_depends_on_notifiedInTime :
+    (asic_127_audit_notice true false = false) ∧
+      asic_127_audit_notice true true = true := by constructor <;> rfl
+theorem asic_127_audit_notice_rejecting_assignment :
+    asic_127_audit_notice true false = false := rfl
+
+/- Reviewed on 2026-12-18. If disclosure is only to a senior manager, promptly provide a copy to directors and the audit committee.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (2G).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_audit_copy (onlySeniorManager copyToDirectors copyToAuditCommittee asSoonAsPossible : Bool) : Bool :=
+  ((!onlySeniorManager) || (copyToDirectors && copyToAuditCommittee && asSoonAsPossible))
+theorem asic_127_audit_copy_satisfying_assignment :
+    asic_127_audit_copy false false false false = true := rfl
+theorem asic_127_audit_copy_depends_on_onlySeniorManager :
+    (asic_127_audit_copy false false false false = true) ∧
+      asic_127_audit_copy true false false false = false := by constructor <;> rfl
+theorem asic_127_audit_copy_depends_on_copyToDirectors :
+    (asic_127_audit_copy true false true true = false) ∧
+      asic_127_audit_copy true true true true = true := by constructor <;> rfl
+theorem asic_127_audit_copy_depends_on_copyToAuditCommittee :
+    (asic_127_audit_copy true true false true = false) ∧
+      asic_127_audit_copy true true true true = true := by constructor <;> rfl
+theorem asic_127_audit_copy_depends_on_asSoonAsPossible :
+    (asic_127_audit_copy true true true false = false) ∧
+      asic_127_audit_copy true true true true = true := by constructor <;> rfl
+theorem asic_127_audit_copy_rejecting_assignment :
+    asic_127_audit_copy true false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Disclosure for covered ASIC functions or for assisting a delegate is authorised.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_internal (coveredRole performingFunctions assistingDelegate : Bool) : Bool :=
+  ((coveredRole && performingFunctions) || assistingDelegate)
+theorem asic_127_internal_satisfying_assignment :
+    asic_127_internal false false true = true := rfl
+theorem asic_127_internal_depends_on_coveredRole :
+    (asic_127_internal false true false = false) ∧
+      asic_127_internal true true false = true := by constructor <;> rfl
+theorem asic_127_internal_depends_on_performingFunctions :
+    (asic_127_internal true false false = false) ∧
+      asic_127_internal true true false = true := by constructor <;> rfl
+theorem asic_127_internal_depends_on_assistingDelegate :
+    (asic_127_internal false false false = false) ∧
+      asic_127_internal false false true = true := by constructor <;> rfl
+theorem asic_127_internal_rejecting_assignment :
+    asic_127_internal false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Disclosure to assist the specified passport-fund regulators under the memorandum is authorised.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (3AA).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_passport (homeOrHostRegulator passportFund underMOC : Bool) : Bool :=
+  (homeOrHostRegulator && passportFund && underMOC)
+theorem asic_127_passport_satisfying_assignment :
+    asic_127_passport true true true = true := rfl
+theorem asic_127_passport_depends_on_homeOrHostRegulator :
+    (asic_127_passport false true true = false) ∧
+      asic_127_passport true true true = true := by constructor <;> rfl
+theorem asic_127_passport_depends_on_passportFund :
+    (asic_127_passport true false true = false) ∧
+      asic_127_passport true true true = true := by constructor <;> rfl
+theorem asic_127_passport_depends_on_underMOC :
+    (asic_127_passport true true false = false) ∧
+      asic_127_passport true true true = true := by constructor <;> rfl
+theorem asic_127_passport_rejecting_assignment :
+    asic_127_passport false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Use or disclosure in accordance with the provider’s consent is authorised.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (3A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_consent (providerConsent withinConsent : Bool) : Bool :=
+  (providerConsent && withinConsent)
+theorem asic_127_consent_satisfying_assignment :
+    asic_127_consent true true = true := rfl
+theorem asic_127_consent_depends_on_providerConsent :
+    (asic_127_consent false true = false) ∧
+      asic_127_consent true true = true := by constructor <;> rfl
+theorem asic_127_consent_depends_on_withinConsent :
+    (asic_127_consent true false = false) ∧
+      asic_127_consent true true = true := by constructor <;> rfl
+theorem asic_127_consent_rejecting_assignment :
+    asic_127_consent false false = false := rfl
+
+/- Reviewed on 2026-12-18. Disclosure by an authorised person to a listed body is authorised if the Chairperson is satisfied it will assist its specified functions.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_agency (chairSatisfiedAssists eligibleRecipient authorisedPerson : Bool) : Bool :=
+  (chairSatisfiedAssists && eligibleRecipient && authorisedPerson)
+theorem asic_127_agency_satisfying_assignment :
+    asic_127_agency true true true = true := rfl
+theorem asic_127_agency_depends_on_chairSatisfiedAssists :
+    (asic_127_agency false true true = false) ∧
+      asic_127_agency true true true = true := by constructor <;> rfl
+theorem asic_127_agency_depends_on_eligibleRecipient :
+    (asic_127_agency true false true = false) ∧
+      asic_127_agency true true true = true := by constructor <;> rfl
+theorem asic_127_agency_depends_on_authorisedPerson :
+    (asic_127_agency true true false = false) ∧
+      asic_127_agency true true true = true := by constructor <;> rfl
+theorem asic_127_agency_rejecting_assignment :
+    asic_127_agency false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Chairperson may impose conditions on disclosure under subsection 4.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_agency_conditions (disclosureUnder4 : Bool) : Bool :=
+  disclosureUnder4
+theorem asic_127_agency_conditions_satisfying_assignment :
+    asic_127_agency_conditions true = true := rfl
+theorem asic_127_agency_conditions_depends_on_disclosureUnder4 :
+    (asic_127_agency_conditions false = false) ∧
+      asic_127_agency_conditions true = true := by constructor <;> rfl
+theorem asic_127_agency_conditions_rejecting_assignment :
+    asic_127_agency_conditions false = false := rfl
+
+/- Reviewed on 2026-12-18. Disclosure to a specified body corporate requires the Chairperson’s satisfaction about the listed purposes and an authorised discloser.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4B).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_corporate (specifiedBody chairSatisfiedPurpose authorisedPerson : Bool) : Bool :=
+  (specifiedBody && chairSatisfiedPurpose && authorisedPerson)
+theorem asic_127_corporate_satisfying_assignment :
+    asic_127_corporate true true true = true := rfl
+theorem asic_127_corporate_depends_on_specifiedBody :
+    (asic_127_corporate false true true = false) ∧
+      asic_127_corporate true true true = true := by constructor <;> rfl
+theorem asic_127_corporate_depends_on_chairSatisfiedPurpose :
+    (asic_127_corporate true false true = false) ∧
+      asic_127_corporate true true true = true := by constructor <;> rfl
+theorem asic_127_corporate_depends_on_authorisedPerson :
+    (asic_127_corporate true true false = false) ∧
+      asic_127_corporate true true true = true := by constructor <;> rfl
+theorem asic_127_corporate_rejecting_assignment :
+    asic_127_corporate false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Regulations may specify a body only if it meets one of the three categories.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4C).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_specify_body (marketSupervision csLicensee tradeRepository : Bool) : Bool :=
+  (marketSupervision || csLicensee || tradeRepository)
+theorem asic_127_specify_body_satisfying_assignment :
+    asic_127_specify_body false false true = true := rfl
+theorem asic_127_specify_body_depends_on_marketSupervision :
+    (asic_127_specify_body false false false = false) ∧
+      asic_127_specify_body true false false = true := by constructor <;> rfl
+theorem asic_127_specify_body_depends_on_csLicensee :
+    (asic_127_specify_body false false false = false) ∧
+      asic_127_specify_body false true false = true := by constructor <;> rfl
+theorem asic_127_specify_body_depends_on_tradeRepository :
+    (asic_127_specify_body false false false = false) ∧
+      asic_127_specify_body false false true = true := by constructor <;> rfl
+theorem asic_127_specify_body_rejecting_assignment :
+    asic_127_specify_body false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Chairperson may impose conditions on the body and its officers, employees and agents.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4D).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_corporate_conditions (disclosureUnder4B : Bool) : Bool :=
+  disclosureUnder4B
+theorem asic_127_corporate_conditions_satisfying_assignment :
+    asic_127_corporate_conditions true = true := rfl
+theorem asic_127_corporate_conditions_depends_on_disclosureUnder4B :
+    (asic_127_corporate_conditions false = false) ∧
+      asic_127_corporate_conditions true = true := by constructor <;> rfl
+theorem asic_127_corporate_conditions_rejecting_assignment :
+    asic_127_corporate_conditions false = false := rfl
+
+/- Reviewed on 2026-12-18. Intentional or reckless failure to comply with a subsection 4D condition is prohibited.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4E).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_condition_failure (conditionUnder4D failed intentionallyOrRecklessly : Bool) : Bool :=
+  (conditionUnder4D && failed && intentionallyOrRecklessly)
+theorem asic_127_condition_failure_satisfying_assignment :
+    asic_127_condition_failure true true true = true := rfl
+theorem asic_127_condition_failure_depends_on_conditionUnder4D :
+    (asic_127_condition_failure false true true = false) ∧
+      asic_127_condition_failure true true true = true := by constructor <;> rfl
+theorem asic_127_condition_failure_depends_on_failed :
+    (asic_127_condition_failure true false true = false) ∧
+      asic_127_condition_failure true true true = true := by constructor <;> rfl
+theorem asic_127_condition_failure_depends_on_intentionallyOrRecklessly :
+    (asic_127_condition_failure true true false = false) ∧
+      asic_127_condition_failure true true true = true := by constructor <;> rfl
+theorem asic_127_condition_failure_rejecting_assignment :
+    asic_127_condition_failure false false false = false := rfl
+
+/- Reviewed on 2026-12-18. A disciplinary body or member must not disclose the information to another person.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4EA).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_disciplinary_disclose (disclosedToDisciplinaryBody disclosureToOther : Bool) : Bool :=
+  (disclosedToDisciplinaryBody && disclosureToOther)
+theorem asic_127_disciplinary_disclose_satisfying_assignment :
+    asic_127_disciplinary_disclose true true = true := rfl
+theorem asic_127_disciplinary_disclose_depends_on_disclosedToDisciplinaryBody :
+    (asic_127_disciplinary_disclose false true = false) ∧
+      asic_127_disciplinary_disclose true true = true := by constructor <;> rfl
+theorem asic_127_disciplinary_disclose_depends_on_disclosureToOther :
+    (asic_127_disciplinary_disclose true false = false) ∧
+      asic_127_disciplinary_disclose true true = true := by constructor <;> rfl
+theorem asic_127_disciplinary_disclose_rejecting_assignment :
+    asic_127_disciplinary_disclose false false = false := rfl
+
+/- Reviewed on 2026-12-18. Use is confined to deciding on or taking disciplinary or other action.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4EA).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_disciplinary_use (disclosedToDisciplinaryBody outsideDisciplinaryPurpose : Bool) : Bool :=
+  (disclosedToDisciplinaryBody && outsideDisciplinaryPurpose)
+theorem asic_127_disciplinary_use_satisfying_assignment :
+    asic_127_disciplinary_use true true = true := rfl
+theorem asic_127_disciplinary_use_depends_on_disclosedToDisciplinaryBody :
+    (asic_127_disciplinary_use false true = false) ∧
+      asic_127_disciplinary_use true true = true := by constructor <;> rfl
+theorem asic_127_disciplinary_use_depends_on_outsideDisciplinaryPurpose :
+    (asic_127_disciplinary_use true false = false) ∧
+      asic_127_disciplinary_use true true = true := by constructor <;> rfl
+theorem asic_127_disciplinary_use_rejecting_assignment :
+    asic_127_disciplinary_use false false = false := rfl
+
+/- Reviewed on 2026-12-18. A prescribed liquidator body or member must not disclose to another person.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4EB).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_liquidator_disclose (disclosedToPrescribedBody disclosureToOther : Bool) : Bool :=
+  (disclosedToPrescribedBody && disclosureToOther)
+theorem asic_127_liquidator_disclose_satisfying_assignment :
+    asic_127_liquidator_disclose true true = true := rfl
+theorem asic_127_liquidator_disclose_depends_on_disclosedToPrescribedBody :
+    (asic_127_liquidator_disclose false true = false) ∧
+      asic_127_liquidator_disclose true true = true := by constructor <;> rfl
+theorem asic_127_liquidator_disclose_depends_on_disclosureToOther :
+    (asic_127_liquidator_disclose true false = false) ∧
+      asic_127_liquidator_disclose true true = true := by constructor <;> rfl
+theorem asic_127_liquidator_disclose_rejecting_assignment :
+    asic_127_liquidator_disclose false false = false := rfl
+
+/- Reviewed on 2026-12-18. Use is confined to prescribed functions concerning registered liquidators.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4EB).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_liquidator_use (disclosedToPrescribedBody outsidePrescribedFunctions : Bool) : Bool :=
+  (disclosedToPrescribedBody && outsidePrescribedFunctions)
+theorem asic_127_liquidator_use_satisfying_assignment :
+    asic_127_liquidator_use true true = true := rfl
+theorem asic_127_liquidator_use_depends_on_disclosedToPrescribedBody :
+    (asic_127_liquidator_use false true = false) ∧
+      asic_127_liquidator_use true true = true := by constructor <;> rfl
+theorem asic_127_liquidator_use_depends_on_outsidePrescribedFunctions :
+    (asic_127_liquidator_use true false = false) ∧
+      asic_127_liquidator_use true true = true := by constructor <;> rfl
+theorem asic_127_liquidator_use_rejecting_assignment :
+    asic_127_liquidator_use false false = false := rfl
+
+/- Reviewed on 2026-12-18. The body or its officers, employees or agents must not intentionally or recklessly disclose to outsiders, subject to subsection 4FA.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4F).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_corporate_disclose (coveredCorporatePerson intentionallyOrRecklessly outsideDisclosure : Bool) : Bool :=
+  (coveredCorporatePerson && intentionallyOrRecklessly && outsideDisclosure)
+theorem asic_127_corporate_disclose_satisfying_assignment :
+    asic_127_corporate_disclose true true true = true := rfl
+theorem asic_127_corporate_disclose_depends_on_coveredCorporatePerson :
+    (asic_127_corporate_disclose false true true = false) ∧
+      asic_127_corporate_disclose true true true = true := by constructor <;> rfl
+theorem asic_127_corporate_disclose_depends_on_intentionallyOrRecklessly :
+    (asic_127_corporate_disclose true false true = false) ∧
+      asic_127_corporate_disclose true true true = true := by constructor <;> rfl
+theorem asic_127_corporate_disclose_depends_on_outsideDisclosure :
+    (asic_127_corporate_disclose true true false = false) ∧
+      asic_127_corporate_disclose true true true = true := by constructor <;> rfl
+theorem asic_127_corporate_disclose_rejecting_assignment :
+    asic_127_corporate_disclose false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The body or its officers, employees or agents must not intentionally or recklessly use the information, subject to subsection 4FA.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4F).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_corporate_use (coveredCorporatePerson intentionallyOrRecklessly use : Bool) : Bool :=
+  (coveredCorporatePerson && intentionallyOrRecklessly && use)
+theorem asic_127_corporate_use_satisfying_assignment :
+    asic_127_corporate_use true true true = true := rfl
+theorem asic_127_corporate_use_depends_on_coveredCorporatePerson :
+    (asic_127_corporate_use false true true = false) ∧
+      asic_127_corporate_use true true true = true := by constructor <;> rfl
+theorem asic_127_corporate_use_depends_on_intentionallyOrRecklessly :
+    (asic_127_corporate_use true false true = false) ∧
+      asic_127_corporate_use true true true = true := by constructor <;> rfl
+theorem asic_127_corporate_use_depends_on_use :
+    (asic_127_corporate_use true true false = false) ∧
+      asic_127_corporate_use true true true = true := by constructor <;> rfl
+theorem asic_127_corporate_use_rejecting_assignment :
+    asic_127_corporate_use false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Written Chairperson consent or use for the specified statutory purposes limits subsection 4F to the relevant extent.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4FA).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_corporate_exception (writtenChairConsent qualifyingUse : Bool) : Bool :=
+  (writtenChairConsent || qualifyingUse)
+theorem asic_127_corporate_exception_satisfying_assignment :
+    asic_127_corporate_exception false true = true := rfl
+theorem asic_127_corporate_exception_depends_on_writtenChairConsent :
+    (asic_127_corporate_exception false false = false) ∧
+      asic_127_corporate_exception true false = true := by constructor <;> rfl
+theorem asic_127_corporate_exception_depends_on_qualifyingUse :
+    (asic_127_corporate_exception false false = false) ∧
+      asic_127_corporate_exception false true = true := by constructor <;> rfl
+theorem asic_127_corporate_exception_rejecting_assignment :
+    asic_127_corporate_exception false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Chairperson may delegate the listed powers to a member or staff member.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_delegate (listedChairPower memberOrStaff : Bool) : Bool :=
+  (listedChairPower && memberOrStaff)
+theorem asic_127_delegate_satisfying_assignment :
+    asic_127_delegate true true = true := rfl
+theorem asic_127_delegate_depends_on_listedChairPower :
+    (asic_127_delegate false true = false) ∧
+      asic_127_delegate true true = true := by constructor <;> rfl
+theorem asic_127_delegate_depends_on_memberOrStaff :
+    (asic_127_delegate true false = false) ∧
+      asic_127_delegate true true = true := by constructor <;> rfl
+theorem asic_127_delegate_rejecting_assignment :
+    asic_127_delegate false false = false := rfl
+
+/- Reviewed on 2026-12-18. Regulations may specify authorised uses and disclosures.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (5A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_regulations (specifiedByRegulations : Bool) : Bool :=
+  specifiedByRegulations
+theorem asic_127_regulations_satisfying_assignment :
+    asic_127_regulations true = true := rfl
+theorem asic_127_regulations_depends_on_specifiedByRegulations :
+    (asic_127_regulations false = false) ∧
+      asic_127_regulations true = true := by constructor <;> rfl
+theorem asic_127_regulations_rejecting_assignment :
+    asic_127_regulations false = false := rfl
+
+/- Reviewed on 2026-12-18. The listed routes do not limit each other or other authorised uses or disclosures.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_nonexhaustive (otherwiseAuthorised : Bool) : Bool :=
+  otherwiseAuthorised
+theorem asic_127_nonexhaustive_satisfying_assignment :
+    asic_127_nonexhaustive true = true := rfl
+theorem asic_127_nonexhaustive_depends_on_otherwiseAuthorised :
+    (asic_127_nonexhaustive false = false) ∧
+      asic_127_nonexhaustive true = true := by constructor <;> rfl
+theorem asic_127_nonexhaustive_rejecting_assignment :
+    asic_127_nonexhaustive false = false := rfl
+
+/- Reviewed on 2026-12-18. The offence requires the specified officer, conduct, FAR protected material and acquisition or access in the course of duties.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_offence (officer intentionalOrReckless directOrIndirect farProtectedMaterial acquiredInDuties : Bool) : Bool :=
+  (officer && intentionalOrReckless && directOrIndirect && farProtectedMaterial && acquiredInDuties)
+theorem asic_127_offence_satisfying_assignment :
+    asic_127_offence true true true true true = true := rfl
+theorem asic_127_offence_depends_on_officer :
+    (asic_127_offence false true true true true = false) ∧
+      asic_127_offence true true true true true = true := by constructor <;> rfl
+theorem asic_127_offence_depends_on_intentionalOrReckless :
+    (asic_127_offence true false true true true = false) ∧
+      asic_127_offence true true true true true = true := by constructor <;> rfl
+theorem asic_127_offence_depends_on_directOrIndirect :
+    (asic_127_offence true true false true true = false) ∧
+      asic_127_offence true true true true true = true := by constructor <;> rfl
+theorem asic_127_offence_depends_on_farProtectedMaterial :
+    (asic_127_offence true true true false true = false) ∧
+      asic_127_offence true true true true true = true := by constructor <;> rfl
+theorem asic_127_offence_depends_on_acquiredInDuties :
+    (asic_127_offence true true true true false = false) ∧
+      asic_127_offence true true true true true = true := by constructor <;> rfl
+theorem asic_127_offence_rejecting_assignment :
+    asic_127_offence false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 7 does not apply to an authorised disclosure.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (7A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_offence_exception (authorisedDisclosure : Bool) : Bool :=
+  authorisedDisclosure
+theorem asic_127_offence_exception_satisfying_assignment :
+    asic_127_offence_exception true = true := rfl
+theorem asic_127_offence_exception_depends_on_authorisedDisclosure :
+    (asic_127_offence_exception false = false) ∧
+      asic_127_offence_exception true = true := by constructor <;> rfl
+theorem asic_127_offence_exception_rejecting_assignment :
+    asic_127_offence_exception false = false := rfl
+
+/- Reviewed on 2026-12-18. The specified FAR protected document is exempt for FOI Act section 38.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_foi (protectedDocument farPurpose : Bool) : Bool :=
+  (protectedDocument && farPurpose)
+theorem asic_127_foi_satisfying_assignment :
+    asic_127_foi true true = true := rfl
+theorem asic_127_foi_depends_on_protectedDocument :
+    (asic_127_foi false true = false) ∧
+      asic_127_foi true true = true := by constructor <;> rfl
+theorem asic_127_foi_depends_on_farPurpose :
+    (asic_127_foi true false = false) ∧
+      asic_127_foi true true = true := by constructor <;> rfl
+theorem asic_127_foi_rejecting_assignment :
+    asic_127_foi false false = false := rfl
+
+/- Reviewed on 2026-12-18. Protected information concerns the specified regulated, related or customer affairs for section 12A, excluding information lawfully public from other sources.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (9).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+def asic_127_protected (function12A regulatedBody relatedBody customer publicOtherSource : Bool) : Bool :=
+  (function12A && (regulatedBody || relatedBody || customer) && (!publicOtherSource))
+theorem asic_127_protected_satisfying_assignment :
+    asic_127_protected true false false true false = true := rfl
+theorem asic_127_protected_depends_on_function12A :
+    (asic_127_protected false false false true false = false) ∧
+      asic_127_protected true false false true false = true := by constructor <;> rfl
+theorem asic_127_protected_depends_on_regulatedBody :
+    (asic_127_protected true false false false false = false) ∧
+      asic_127_protected true true false false false = true := by constructor <;> rfl
+theorem asic_127_protected_depends_on_relatedBody :
+    (asic_127_protected true false false false false = false) ∧
+      asic_127_protected true false true false false = true := by constructor <;> rfl
+theorem asic_127_protected_depends_on_customer :
+    (asic_127_protected true false false false false = false) ∧
+      asic_127_protected true false false true false = true := by constructor <;> rfl
+theorem asic_127_protected_depends_on_publicOtherSource :
+    (asic_127_protected true false false true false = true) ∧
+      asic_127_protected true false false true true = false := by constructor <;> rfl
+theorem asic_127_protected_rejecting_assignment :
+    asic_127_protected false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Australian auditor must be notified at least seven days before the specified disclosure.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (2F).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+/-- The source amount is expressed in days. -/
+def asic_127_notice_days : Nat := 7
+theorem asic_127_notice_days_equals_7 : asic_127_notice_days = 7 := rfl
+
+/- Reviewed on 2026-12-18. Subsection 4E states a penalty of two years imprisonment.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4E).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+/-- The source amount is expressed in years_imprisonment. -/
+def asic_127_condition_penalty : Nat := 2
+theorem asic_127_condition_penalty_equals_2 : asic_127_condition_penalty = 2 := rfl
+
+/- Reviewed on 2026-12-18. Subsection 4EA states a penalty of two years imprisonment.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4EA).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+/-- The source amount is expressed in years_imprisonment. -/
+def asic_127_disciplinary_penalty : Nat := 2
+theorem asic_127_disciplinary_penalty_equals_2 : asic_127_disciplinary_penalty = 2 := rfl
+
+/- Reviewed on 2026-12-18. Subsection 4EB states a penalty of two years imprisonment.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4EB).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+/-- The source amount is expressed in years_imprisonment. -/
+def asic_127_liquidator_penalty : Nat := 2
+theorem asic_127_liquidator_penalty_equals_2 : asic_127_liquidator_penalty = 2 := rfl
+
+/- Reviewed on 2026-12-18. Subsection 4F states a penalty of two years imprisonment.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (4F).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+/-- The source amount is expressed in years_imprisonment. -/
+def asic_127_corporate_penalty : Nat := 2
+theorem asic_127_corporate_penalty_equals_2 : asic_127_corporate_penalty = 2 := rfl
+
+/- Reviewed on 2026-12-18. Subsection 7 states a penalty of two years imprisonment.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 7 — Preventing conflicts of interest and misuse of information / Division 2 — Confidentiality / section 127 Confidentiality / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: cbc650ccc9c6fb671f05a6ba7f2957f366d70fb668914396ee521c63bc6d61e5. -/
+/-- The source amount is expressed in years_imprisonment. -/
+def asic_127_penalty : Nat := 2
+theorem asic_127_penalty_equals_2 : asic_127_penalty = 2 := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -24654,5 +25395,425 @@ theorem asic_125_failure_input_assignments_are_distinct : (booleanAssignments 3)
 theorem asic_125_failure_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem asic_125_failure_truth_table_true_count : booleanTrueCount asic_125_failure_truth_table = 1 := by decide
 theorem asic_125_failure_truth_table_false_count : booleanFalseCount asic_125_failure_truth_table = 7 := by decide
+
+def asic_126_defence_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [prosecution125, established, unawareWhenRequired, factObligedCompliance] =>
+        asic_126_defence prosecution125 established unawareWhenRequired factObligedCompliance
+    | _ => false)
+theorem asic_126_defence_truth_table_row_count : asic_126_defence_truth_table.length = 16 := by simp [asic_126_defence_truth_table, booleanAssignments_length]
+theorem asic_126_defence_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_126_defence_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_126_defence_truth_table_true_count : booleanTrueCount asic_126_defence_truth_table = 1 := by decide
+theorem asic_126_defence_truth_table_false_count : booleanFalseCount asic_126_defence_truth_table = 15 := by decide
+
+def asic_127_protect_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [confidentCorporateFunction, protectedInformation] =>
+        asic_127_protect confidentCorporateFunction protectedInformation
+    | _ => false)
+theorem asic_127_protect_truth_table_row_count : asic_127_protect_truth_table.length = 4 := by simp [asic_127_protect_truth_table, booleanAssignments_length]
+theorem asic_127_protect_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_127_protect_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_127_protect_truth_table_true_count : booleanTrueCount asic_127_protect_truth_table = 3 := by decide
+theorem asic_127_protect_truth_table_false_count : booleanFalseCount asic_127_protect_truth_table = 1 := by decide
+
+def asic_127_summary_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [summaryOrStatistics, identifiablePerson] =>
+        asic_127_summary summaryOrStatistics identifiablePerson
+    | _ => false)
+theorem asic_127_summary_truth_table_row_count : asic_127_summary_truth_table.length = 4 := by simp [asic_127_summary_truth_table, booleanAssignments_length]
+theorem asic_127_summary_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_127_summary_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_127_summary_truth_table_true_count : booleanTrueCount asic_127_summary_truth_table = 1 := by decide
+theorem asic_127_summary_truth_table_false_count : booleanFalseCount asic_127_summary_truth_table = 3 := by decide
+
+def asic_127_law_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [requiredOrPermitted, qualifyingLaw] =>
+        asic_127_law requiredOrPermitted qualifyingLaw
+    | _ => false)
+theorem asic_127_law_truth_table_row_count : asic_127_law_truth_table.length = 4 := by simp [asic_127_law_truth_table, booleanAssignments_length]
+theorem asic_127_law_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_127_law_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_127_law_truth_table_true_count : booleanTrueCount asic_127_law_truth_table = 1 := by decide
+theorem asic_127_law_truth_table_false_count : booleanFalseCount asic_127_law_truth_table = 3 := by decide
+
+def asic_127_recipient_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [listedRecipient, ministerAdviceIfRequired] =>
+        asic_127_recipient listedRecipient ministerAdviceIfRequired
+    | _ => false)
+theorem asic_127_recipient_truth_table_row_count : asic_127_recipient_truth_table.length = 4 := by simp [asic_127_recipient_truth_table, booleanAssignments_length]
+theorem asic_127_recipient_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_127_recipient_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_127_recipient_truth_table_true_count : booleanTrueCount asic_127_recipient_truth_table = 1 := by decide
+theorem asic_127_recipient_truth_table_false_count : booleanFalseCount asic_127_recipient_truth_table = 3 := by decide
+
+def asic_127_royal_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [royalCommission] =>
+        asic_127_royal royalCommission
+    | _ => false)
+theorem asic_127_royal_truth_table_row_count : asic_127_royal_truth_table.length = 2 := by simp [asic_127_royal_truth_table, booleanAssignments_length]
+theorem asic_127_royal_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_127_royal_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_127_royal_truth_table_true_count : booleanTrueCount asic_127_royal_truth_table = 1 := by decide
+theorem asic_127_royal_truth_table_false_count : booleanFalseCount asic_127_royal_truth_table = 1 := by decide
+
+def asic_127_royal_conditions_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [royalDisclosure] =>
+        asic_127_royal_conditions royalDisclosure
+    | _ => false)
+theorem asic_127_royal_conditions_truth_table_row_count : asic_127_royal_conditions_truth_table.length = 2 := by simp [asic_127_royal_conditions_truth_table, booleanAssignments_length]
+theorem asic_127_royal_conditions_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_127_royal_conditions_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_127_royal_conditions_truth_table_true_count : booleanTrueCount asic_127_royal_conditions_truth_table = 1 := by decide
+theorem asic_127_royal_conditions_truth_table_false_count : booleanFalseCount asic_127_royal_conditions_truth_table = 1 := by decide
+
+def asic_127_audit_disclose_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [chairSatisfiedAcquisition, chairSatisfiedContent, chairSatisfiedManagement, authorisedPerson, qualifiedRecipient] =>
+        asic_127_audit_disclose chairSatisfiedAcquisition chairSatisfiedContent chairSatisfiedManagement authorisedPerson qualifiedRecipient
+    | _ => false)
+theorem asic_127_audit_disclose_truth_table_row_count : asic_127_audit_disclose_truth_table.length = 32 := by simp [asic_127_audit_disclose_truth_table, booleanAssignments_length]
+theorem asic_127_audit_disclose_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_127_audit_disclose_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_127_audit_disclose_truth_table_true_count : booleanTrueCount asic_127_audit_disclose_truth_table = 1 := by decide
+theorem asic_127_audit_disclose_truth_table_false_count : booleanFalseCount asic_127_audit_disclose_truth_table = 31 := by decide
+
+def asic_127_audit_acquisition_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [auditRequirements, complianceAssessment, allegedContravention, investigation] =>
+        asic_127_audit_acquisition auditRequirements complianceAssessment allegedContravention investigation
+    | _ => false)
+theorem asic_127_audit_acquisition_truth_table_row_count : asic_127_audit_acquisition_truth_table.length = 16 := by simp [asic_127_audit_acquisition_truth_table, booleanAssignments_length]
+theorem asic_127_audit_acquisition_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_127_audit_acquisition_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_127_audit_acquisition_truth_table_true_count : booleanTrueCount asic_127_audit_acquisition_truth_table = 15 := by decide
+theorem asic_127_audit_acquisition_truth_table_false_count : booleanFalseCount asic_127_audit_acquisition_truth_table = 1 := by decide
+
+def asic_127_audit_contravention_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [auditRequirementsAlleged, lawInJurisdiction, auditRelated, corporateAffairs, fraudDishonestyRelatedBody] =>
+        asic_127_audit_contravention auditRequirementsAlleged lawInJurisdiction auditRelated corporateAffairs fraudDishonestyRelatedBody
+    | _ => false)
+theorem asic_127_audit_contravention_truth_table_row_count : asic_127_audit_contravention_truth_table.length = 32 := by simp [asic_127_audit_contravention_truth_table, booleanAssignments_length]
+theorem asic_127_audit_contravention_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_127_audit_contravention_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_127_audit_contravention_truth_table_true_count : booleanTrueCount asic_127_audit_contravention_truth_table = 19 := by decide
+theorem asic_127_audit_contravention_truth_table_false_count : booleanFalseCount asic_127_audit_contravention_truth_table = 13 := by decide
+
+def asic_127_audit_notice_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [auditConductAustralianAuditor, notifiedInTime] =>
+        asic_127_audit_notice auditConductAustralianAuditor notifiedInTime
+    | _ => false)
+theorem asic_127_audit_notice_truth_table_row_count : asic_127_audit_notice_truth_table.length = 4 := by simp [asic_127_audit_notice_truth_table, booleanAssignments_length]
+theorem asic_127_audit_notice_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_127_audit_notice_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_127_audit_notice_truth_table_true_count : booleanTrueCount asic_127_audit_notice_truth_table = 3 := by decide
+theorem asic_127_audit_notice_truth_table_false_count : booleanFalseCount asic_127_audit_notice_truth_table = 1 := by decide
+
+def asic_127_audit_copy_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [onlySeniorManager, copyToDirectors, copyToAuditCommittee, asSoonAsPossible] =>
+        asic_127_audit_copy onlySeniorManager copyToDirectors copyToAuditCommittee asSoonAsPossible
+    | _ => false)
+theorem asic_127_audit_copy_truth_table_row_count : asic_127_audit_copy_truth_table.length = 16 := by simp [asic_127_audit_copy_truth_table, booleanAssignments_length]
+theorem asic_127_audit_copy_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_127_audit_copy_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_127_audit_copy_truth_table_true_count : booleanTrueCount asic_127_audit_copy_truth_table = 9 := by decide
+theorem asic_127_audit_copy_truth_table_false_count : booleanFalseCount asic_127_audit_copy_truth_table = 7 := by decide
+
+def asic_127_internal_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [coveredRole, performingFunctions, assistingDelegate] =>
+        asic_127_internal coveredRole performingFunctions assistingDelegate
+    | _ => false)
+theorem asic_127_internal_truth_table_row_count : asic_127_internal_truth_table.length = 8 := by simp [asic_127_internal_truth_table, booleanAssignments_length]
+theorem asic_127_internal_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_127_internal_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_127_internal_truth_table_true_count : booleanTrueCount asic_127_internal_truth_table = 5 := by decide
+theorem asic_127_internal_truth_table_false_count : booleanFalseCount asic_127_internal_truth_table = 3 := by decide
+
+def asic_127_passport_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [homeOrHostRegulator, passportFund, underMOC] =>
+        asic_127_passport homeOrHostRegulator passportFund underMOC
+    | _ => false)
+theorem asic_127_passport_truth_table_row_count : asic_127_passport_truth_table.length = 8 := by simp [asic_127_passport_truth_table, booleanAssignments_length]
+theorem asic_127_passport_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_127_passport_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_127_passport_truth_table_true_count : booleanTrueCount asic_127_passport_truth_table = 1 := by decide
+theorem asic_127_passport_truth_table_false_count : booleanFalseCount asic_127_passport_truth_table = 7 := by decide
+
+def asic_127_consent_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [providerConsent, withinConsent] =>
+        asic_127_consent providerConsent withinConsent
+    | _ => false)
+theorem asic_127_consent_truth_table_row_count : asic_127_consent_truth_table.length = 4 := by simp [asic_127_consent_truth_table, booleanAssignments_length]
+theorem asic_127_consent_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_127_consent_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_127_consent_truth_table_true_count : booleanTrueCount asic_127_consent_truth_table = 1 := by decide
+theorem asic_127_consent_truth_table_false_count : booleanFalseCount asic_127_consent_truth_table = 3 := by decide
+
+def asic_127_agency_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [chairSatisfiedAssists, eligibleRecipient, authorisedPerson] =>
+        asic_127_agency chairSatisfiedAssists eligibleRecipient authorisedPerson
+    | _ => false)
+theorem asic_127_agency_truth_table_row_count : asic_127_agency_truth_table.length = 8 := by simp [asic_127_agency_truth_table, booleanAssignments_length]
+theorem asic_127_agency_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_127_agency_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_127_agency_truth_table_true_count : booleanTrueCount asic_127_agency_truth_table = 1 := by decide
+theorem asic_127_agency_truth_table_false_count : booleanFalseCount asic_127_agency_truth_table = 7 := by decide
+
+def asic_127_agency_conditions_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [disclosureUnder4] =>
+        asic_127_agency_conditions disclosureUnder4
+    | _ => false)
+theorem asic_127_agency_conditions_truth_table_row_count : asic_127_agency_conditions_truth_table.length = 2 := by simp [asic_127_agency_conditions_truth_table, booleanAssignments_length]
+theorem asic_127_agency_conditions_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_127_agency_conditions_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_127_agency_conditions_truth_table_true_count : booleanTrueCount asic_127_agency_conditions_truth_table = 1 := by decide
+theorem asic_127_agency_conditions_truth_table_false_count : booleanFalseCount asic_127_agency_conditions_truth_table = 1 := by decide
+
+def asic_127_corporate_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [specifiedBody, chairSatisfiedPurpose, authorisedPerson] =>
+        asic_127_corporate specifiedBody chairSatisfiedPurpose authorisedPerson
+    | _ => false)
+theorem asic_127_corporate_truth_table_row_count : asic_127_corporate_truth_table.length = 8 := by simp [asic_127_corporate_truth_table, booleanAssignments_length]
+theorem asic_127_corporate_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_127_corporate_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_127_corporate_truth_table_true_count : booleanTrueCount asic_127_corporate_truth_table = 1 := by decide
+theorem asic_127_corporate_truth_table_false_count : booleanFalseCount asic_127_corporate_truth_table = 7 := by decide
+
+def asic_127_specify_body_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [marketSupervision, csLicensee, tradeRepository] =>
+        asic_127_specify_body marketSupervision csLicensee tradeRepository
+    | _ => false)
+theorem asic_127_specify_body_truth_table_row_count : asic_127_specify_body_truth_table.length = 8 := by simp [asic_127_specify_body_truth_table, booleanAssignments_length]
+theorem asic_127_specify_body_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_127_specify_body_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_127_specify_body_truth_table_true_count : booleanTrueCount asic_127_specify_body_truth_table = 7 := by decide
+theorem asic_127_specify_body_truth_table_false_count : booleanFalseCount asic_127_specify_body_truth_table = 1 := by decide
+
+def asic_127_corporate_conditions_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [disclosureUnder4B] =>
+        asic_127_corporate_conditions disclosureUnder4B
+    | _ => false)
+theorem asic_127_corporate_conditions_truth_table_row_count : asic_127_corporate_conditions_truth_table.length = 2 := by simp [asic_127_corporate_conditions_truth_table, booleanAssignments_length]
+theorem asic_127_corporate_conditions_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_127_corporate_conditions_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_127_corporate_conditions_truth_table_true_count : booleanTrueCount asic_127_corporate_conditions_truth_table = 1 := by decide
+theorem asic_127_corporate_conditions_truth_table_false_count : booleanFalseCount asic_127_corporate_conditions_truth_table = 1 := by decide
+
+def asic_127_condition_failure_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [conditionUnder4D, failed, intentionallyOrRecklessly] =>
+        asic_127_condition_failure conditionUnder4D failed intentionallyOrRecklessly
+    | _ => false)
+theorem asic_127_condition_failure_truth_table_row_count : asic_127_condition_failure_truth_table.length = 8 := by simp [asic_127_condition_failure_truth_table, booleanAssignments_length]
+theorem asic_127_condition_failure_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_127_condition_failure_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_127_condition_failure_truth_table_true_count : booleanTrueCount asic_127_condition_failure_truth_table = 1 := by decide
+theorem asic_127_condition_failure_truth_table_false_count : booleanFalseCount asic_127_condition_failure_truth_table = 7 := by decide
+
+def asic_127_disciplinary_disclose_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [disclosedToDisciplinaryBody, disclosureToOther] =>
+        asic_127_disciplinary_disclose disclosedToDisciplinaryBody disclosureToOther
+    | _ => false)
+theorem asic_127_disciplinary_disclose_truth_table_row_count : asic_127_disciplinary_disclose_truth_table.length = 4 := by simp [asic_127_disciplinary_disclose_truth_table, booleanAssignments_length]
+theorem asic_127_disciplinary_disclose_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_127_disciplinary_disclose_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_127_disciplinary_disclose_truth_table_true_count : booleanTrueCount asic_127_disciplinary_disclose_truth_table = 1 := by decide
+theorem asic_127_disciplinary_disclose_truth_table_false_count : booleanFalseCount asic_127_disciplinary_disclose_truth_table = 3 := by decide
+
+def asic_127_disciplinary_use_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [disclosedToDisciplinaryBody, outsideDisciplinaryPurpose] =>
+        asic_127_disciplinary_use disclosedToDisciplinaryBody outsideDisciplinaryPurpose
+    | _ => false)
+theorem asic_127_disciplinary_use_truth_table_row_count : asic_127_disciplinary_use_truth_table.length = 4 := by simp [asic_127_disciplinary_use_truth_table, booleanAssignments_length]
+theorem asic_127_disciplinary_use_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_127_disciplinary_use_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_127_disciplinary_use_truth_table_true_count : booleanTrueCount asic_127_disciplinary_use_truth_table = 1 := by decide
+theorem asic_127_disciplinary_use_truth_table_false_count : booleanFalseCount asic_127_disciplinary_use_truth_table = 3 := by decide
+
+def asic_127_liquidator_disclose_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [disclosedToPrescribedBody, disclosureToOther] =>
+        asic_127_liquidator_disclose disclosedToPrescribedBody disclosureToOther
+    | _ => false)
+theorem asic_127_liquidator_disclose_truth_table_row_count : asic_127_liquidator_disclose_truth_table.length = 4 := by simp [asic_127_liquidator_disclose_truth_table, booleanAssignments_length]
+theorem asic_127_liquidator_disclose_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_127_liquidator_disclose_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_127_liquidator_disclose_truth_table_true_count : booleanTrueCount asic_127_liquidator_disclose_truth_table = 1 := by decide
+theorem asic_127_liquidator_disclose_truth_table_false_count : booleanFalseCount asic_127_liquidator_disclose_truth_table = 3 := by decide
+
+def asic_127_liquidator_use_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [disclosedToPrescribedBody, outsidePrescribedFunctions] =>
+        asic_127_liquidator_use disclosedToPrescribedBody outsidePrescribedFunctions
+    | _ => false)
+theorem asic_127_liquidator_use_truth_table_row_count : asic_127_liquidator_use_truth_table.length = 4 := by simp [asic_127_liquidator_use_truth_table, booleanAssignments_length]
+theorem asic_127_liquidator_use_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_127_liquidator_use_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_127_liquidator_use_truth_table_true_count : booleanTrueCount asic_127_liquidator_use_truth_table = 1 := by decide
+theorem asic_127_liquidator_use_truth_table_false_count : booleanFalseCount asic_127_liquidator_use_truth_table = 3 := by decide
+
+def asic_127_corporate_disclose_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [coveredCorporatePerson, intentionallyOrRecklessly, outsideDisclosure] =>
+        asic_127_corporate_disclose coveredCorporatePerson intentionallyOrRecklessly outsideDisclosure
+    | _ => false)
+theorem asic_127_corporate_disclose_truth_table_row_count : asic_127_corporate_disclose_truth_table.length = 8 := by simp [asic_127_corporate_disclose_truth_table, booleanAssignments_length]
+theorem asic_127_corporate_disclose_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_127_corporate_disclose_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_127_corporate_disclose_truth_table_true_count : booleanTrueCount asic_127_corporate_disclose_truth_table = 1 := by decide
+theorem asic_127_corporate_disclose_truth_table_false_count : booleanFalseCount asic_127_corporate_disclose_truth_table = 7 := by decide
+
+def asic_127_corporate_use_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [coveredCorporatePerson, intentionallyOrRecklessly, use] =>
+        asic_127_corporate_use coveredCorporatePerson intentionallyOrRecklessly use
+    | _ => false)
+theorem asic_127_corporate_use_truth_table_row_count : asic_127_corporate_use_truth_table.length = 8 := by simp [asic_127_corporate_use_truth_table, booleanAssignments_length]
+theorem asic_127_corporate_use_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_127_corporate_use_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_127_corporate_use_truth_table_true_count : booleanTrueCount asic_127_corporate_use_truth_table = 1 := by decide
+theorem asic_127_corporate_use_truth_table_false_count : booleanFalseCount asic_127_corporate_use_truth_table = 7 := by decide
+
+def asic_127_corporate_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [writtenChairConsent, qualifyingUse] =>
+        asic_127_corporate_exception writtenChairConsent qualifyingUse
+    | _ => false)
+theorem asic_127_corporate_exception_truth_table_row_count : asic_127_corporate_exception_truth_table.length = 4 := by simp [asic_127_corporate_exception_truth_table, booleanAssignments_length]
+theorem asic_127_corporate_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_127_corporate_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_127_corporate_exception_truth_table_true_count : booleanTrueCount asic_127_corporate_exception_truth_table = 3 := by decide
+theorem asic_127_corporate_exception_truth_table_false_count : booleanFalseCount asic_127_corporate_exception_truth_table = 1 := by decide
+
+def asic_127_delegate_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [listedChairPower, memberOrStaff] =>
+        asic_127_delegate listedChairPower memberOrStaff
+    | _ => false)
+theorem asic_127_delegate_truth_table_row_count : asic_127_delegate_truth_table.length = 4 := by simp [asic_127_delegate_truth_table, booleanAssignments_length]
+theorem asic_127_delegate_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_127_delegate_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_127_delegate_truth_table_true_count : booleanTrueCount asic_127_delegate_truth_table = 1 := by decide
+theorem asic_127_delegate_truth_table_false_count : booleanFalseCount asic_127_delegate_truth_table = 3 := by decide
+
+def asic_127_regulations_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [specifiedByRegulations] =>
+        asic_127_regulations specifiedByRegulations
+    | _ => false)
+theorem asic_127_regulations_truth_table_row_count : asic_127_regulations_truth_table.length = 2 := by simp [asic_127_regulations_truth_table, booleanAssignments_length]
+theorem asic_127_regulations_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_127_regulations_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_127_regulations_truth_table_true_count : booleanTrueCount asic_127_regulations_truth_table = 1 := by decide
+theorem asic_127_regulations_truth_table_false_count : booleanFalseCount asic_127_regulations_truth_table = 1 := by decide
+
+def asic_127_nonexhaustive_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [otherwiseAuthorised] =>
+        asic_127_nonexhaustive otherwiseAuthorised
+    | _ => false)
+theorem asic_127_nonexhaustive_truth_table_row_count : asic_127_nonexhaustive_truth_table.length = 2 := by simp [asic_127_nonexhaustive_truth_table, booleanAssignments_length]
+theorem asic_127_nonexhaustive_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_127_nonexhaustive_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_127_nonexhaustive_truth_table_true_count : booleanTrueCount asic_127_nonexhaustive_truth_table = 1 := by decide
+theorem asic_127_nonexhaustive_truth_table_false_count : booleanFalseCount asic_127_nonexhaustive_truth_table = 1 := by decide
+
+def asic_127_offence_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [officer, intentionalOrReckless, directOrIndirect, farProtectedMaterial, acquiredInDuties] =>
+        asic_127_offence officer intentionalOrReckless directOrIndirect farProtectedMaterial acquiredInDuties
+    | _ => false)
+theorem asic_127_offence_truth_table_row_count : asic_127_offence_truth_table.length = 32 := by simp [asic_127_offence_truth_table, booleanAssignments_length]
+theorem asic_127_offence_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_127_offence_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_127_offence_truth_table_true_count : booleanTrueCount asic_127_offence_truth_table = 1 := by decide
+theorem asic_127_offence_truth_table_false_count : booleanFalseCount asic_127_offence_truth_table = 31 := by decide
+
+def asic_127_offence_exception_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [authorisedDisclosure] =>
+        asic_127_offence_exception authorisedDisclosure
+    | _ => false)
+theorem asic_127_offence_exception_truth_table_row_count : asic_127_offence_exception_truth_table.length = 2 := by simp [asic_127_offence_exception_truth_table, booleanAssignments_length]
+theorem asic_127_offence_exception_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_127_offence_exception_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_127_offence_exception_truth_table_true_count : booleanTrueCount asic_127_offence_exception_truth_table = 1 := by decide
+theorem asic_127_offence_exception_truth_table_false_count : booleanFalseCount asic_127_offence_exception_truth_table = 1 := by decide
+
+def asic_127_foi_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [protectedDocument, farPurpose] =>
+        asic_127_foi protectedDocument farPurpose
+    | _ => false)
+theorem asic_127_foi_truth_table_row_count : asic_127_foi_truth_table.length = 4 := by simp [asic_127_foi_truth_table, booleanAssignments_length]
+theorem asic_127_foi_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_127_foi_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_127_foi_truth_table_true_count : booleanTrueCount asic_127_foi_truth_table = 1 := by decide
+theorem asic_127_foi_truth_table_false_count : booleanFalseCount asic_127_foi_truth_table = 3 := by decide
+
+def asic_127_protected_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [function12A, regulatedBody, relatedBody, customer, publicOtherSource] =>
+        asic_127_protected function12A regulatedBody relatedBody customer publicOtherSource
+    | _ => false)
+theorem asic_127_protected_truth_table_row_count : asic_127_protected_truth_table.length = 32 := by simp [asic_127_protected_truth_table, booleanAssignments_length]
+theorem asic_127_protected_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_127_protected_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_127_protected_truth_table_true_count : booleanTrueCount asic_127_protected_truth_table = 7 := by decide
+theorem asic_127_protected_truth_table_false_count : booleanFalseCount asic_127_protected_truth_table = 25 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

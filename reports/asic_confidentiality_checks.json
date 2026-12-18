@@ -1,0 +1,91 @@
+{
+  "model_sha256": "de71e9a1f349a5c7c886000e973a196dbd048a739fa5922cffde524abbb11b06",
+  "spec_sha256": {
+    "126": "2010eed77fc8e2bbb233cb2be6fd7c0bcc0f1076642595fa8e9386f038b52c14",
+    "127": "f183352bfe1af7ae6b3726960a1eab15e79b4fbafd14f01ae2f9f4f04927b432"
+  },
+  "draft_sha256": "692dedc90f920e45c7a20d26d7b42285bd33f6e5b9a03b23158dcf91b8c9db20",
+  "checks": [
+    {
+      "scenario": "defence126",
+      "assignments": 16
+    },
+    {
+      "scenario": "auditNoticeFlags",
+      "assignments": 16
+    },
+    {
+      "scenario": "followup127",
+      "assignments": 16
+    },
+    {
+      "scenario": "audit2D",
+      "assignments": 48
+    },
+    {
+      "scenario": "summaryFlags",
+      "assignments": 16
+    },
+    {
+      "scenario": "notice2F",
+      "assignments": 16
+    },
+    {
+      "scenario": "protected127",
+      "assignments": 32
+    },
+    {
+      "scenario": "contravention2E",
+      "assignments": 32
+    },
+    {
+      "scenario": "recipient2A",
+      "assignments": 32
+    },
+    {
+      "scenario": "agency4",
+      "assignments": 68
+    },
+    {
+      "scenario": "disclose4F",
+      "assignments": 32
+    },
+    {
+      "scenario": "use4F",
+      "assignments": 16
+    },
+    {
+      "scenario": "useException4FA",
+      "assignments": 32
+    },
+    {
+      "scenario": "onward4E",
+      "assignments": 32
+    },
+    {
+      "scenario": "offence7",
+      "assignments": 512
+    },
+    {
+      "scenario": "penalty7",
+      "assignments": 1
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "126",
+      "note": "The defence concerns an established lack of awareness when the person was required to consider the matter."
+    },
+    {
+      "provision": "127",
+      "note": "The draft compresses distinct authorisation, notice, onward-use, offence, exception and definition provisions. The model separates these routes and limitations."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4017,
+    "generated_tokens": 322,
+    "load_duration_ns": 279073344,
+    "total_duration_ns": 4451291558
+  },
+  "limits": "Legal classifications and authorisations are supplied. Other authorised routes may exist. Finite checks do not establish legal correctness."
+}

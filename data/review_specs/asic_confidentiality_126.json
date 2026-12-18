@@ -1,0 +1,50 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "126",
+  "provision_key": "v3:52f5442bc091adb596aa22aad7a1f1214d0fa392e4eebd06897b2d75c6fd659c",
+  "provision_sha256": "459a30eba2447cbf12fbbdbcce405b762378543fb7a7cf588170808f5320985d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "126": {
+      "start": 0,
+      "end": 302,
+      "sha256": "459a30eba2447cbf12fbbdbcce405b762378543fb7a7cf588170808f5320985d"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_126_defence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "prosecution125",
+        "established",
+        "unawareWhenRequired",
+        "factObligedCompliance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prosecution125"
+          },
+          {
+            "var": "established"
+          },
+          {
+            "var": "unawareWhenRequired"
+          },
+          {
+            "var": "factObligedCompliance"
+          }
+        ]
+      },
+      "review_note": "A defence is established if the person was unaware, when required to consider the matter, of a fact or thing obliging compliance with section 125.",
+      "passage_ids": [
+        "126"
+      ]
+    }
+  ]
+}

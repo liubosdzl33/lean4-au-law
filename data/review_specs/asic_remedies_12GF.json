@@ -1,0 +1,147 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GF",
+  "provision_key": "v3:b997cd65a5a12982676040f044ed475a942f43928118ed510360ade7c859ce2a",
+  "provision_sha256": "200b05df6a6005d8524c25120aaa1905d91afad145d3cb5bfcfcd0370020b7cc",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GF": {
+      "start": 0,
+      "end": 1797,
+      "sha256": "200b05df6a6005d8524c25120aaa1905d91afad145d3cb5bfcfcd0370020b7cc"
+    },
+    "12GF(1)": {
+      "start": 25,
+      "end": 419,
+      "sha256": "31ae8984731b8e9b7cf9bcf378bfd1793ae8676506c64970ec246719b6c843f3"
+    },
+    "12GF(1A)": {
+      "start": 420,
+      "end": 691,
+      "sha256": "6dd264e8eb13c1f9f91015afe7aced7e1d81e8b4d100b71626239502b77a4ccb"
+    },
+    "12GF(1B)": {
+      "start": 692,
+      "end": 1650,
+      "sha256": "c449adb8e1a471515d5fcac38e9aac774e772cb3d2e14042ab1fbad1e3774a4d"
+    },
+    "12GF(2)": {
+      "start": 1651,
+      "end": 1797,
+      "sha256": "6af5e07742c37cff7b9fcb9ea394d4dc47aa21837d2df408fa8541b517014b94"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gf_action",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "lossOrDamage",
+        "causedByOtherConduct",
+        "contraventionOfCoveredSubdivision",
+        "defendantContravener",
+        "defendantInvolved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lossOrDamage"
+          },
+          {
+            "var": "causedByOtherConduct"
+          },
+          {
+            "var": "contraventionOfCoveredSubdivision"
+          },
+          {
+            "or": [
+              {
+                "var": "defendantContravener"
+              },
+              {
+                "var": "defendantInvolved"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Loss or damage caused by contravening conduct may be recovered from the contravener or an involved person, subject to section 12GNA.",
+      "passage_ids": [
+        "12GF(1)"
+      ]
+    },
+    {
+      "id": "asic_12gf_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1A",
+      "boolean_inputs": [
+        "section12GNALimitsRecovery"
+      ],
+      "formula": {
+        "var": "section12GNALimitsRecovery"
+      },
+      "review_note": "Subsection (1) is subject to section 12GNA. The effect of that provision is determined separately.",
+      "passage_ids": [
+        "12GF(1A)"
+      ]
+    },
+    {
+      "id": "asic_12gf_reduction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1B",
+      "boolean_inputs": [
+        "claimUnder1",
+        "economicOrProperty",
+        "defendant12DA",
+        "claimantPartialCareFailure",
+        "conductPartial",
+        "noIntent",
+        "noFraud"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "claimUnder1"
+          },
+          {
+            "var": "economicOrProperty"
+          },
+          {
+            "var": "defendant12DA"
+          },
+          {
+            "var": "claimantPartialCareFailure"
+          },
+          {
+            "var": "conductPartial"
+          },
+          {
+            "var": "noIntent"
+          },
+          {
+            "var": "noFraud"
+          }
+        ]
+      },
+      "review_note": "For the specified 12DA claim, damages are reduced to the just and equitable extent having regard to the claimant’s share of responsibility.",
+      "passage_ids": [
+        "12GF(1B)"
+      ]
+    },
+    {
+      "id": "asic_12gf_action_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 6,
+      "unit": "years",
+      "review_note": "An action under subsection (1) may be commenced within six years after the day the cause of action accrued.",
+      "passage_ids": [
+        "12GF(2)"
+      ]
+    }
+  ]
+}

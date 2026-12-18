@@ -1,0 +1,83 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GG",
+  "provision_key": "v3:5a19c223d5621200f2eb76f32fc5914017050f90f50b53f920311a975e5052ec",
+  "provision_sha256": "7b2564dbc9ccb56a9c208a9ffd3d92a24799594678ad89a8c3ead60c5616e233",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GG": {
+      "start": 0,
+      "end": 689,
+      "sha256": "7b2564dbc9ccb56a9c208a9ffd3d92a24799594678ad89a8c3ead60c5616e233"
+    },
+    "12GG(1)": {
+      "start": 43,
+      "end": 569,
+      "sha256": "11fa568f3fc7aa49e727441c306544d2f19718476b0bbe217381a7eb33c233c4"
+    },
+    "12GG(2)": {
+      "start": 570,
+      "end": 689,
+      "sha256": "d962a9b701131b040d24e5a0798607a8046569201e0b77178166b69bf328614f"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gg_evidence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "specifiedTargetProceeding",
+        "findingByCourt",
+        "specifiedSourceProceeding",
+        "samePersonFoundContravenedOrInvolved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedTargetProceeding"
+          },
+          {
+            "var": "findingByCourt"
+          },
+          {
+            "var": "specifiedSourceProceeding"
+          },
+          {
+            "var": "samePersonFoundContravenedOrInvolved"
+          }
+        ]
+      },
+      "review_note": "A court finding of fact in the specified source proceedings is prima facie evidence of that fact in the specified target proceedings.",
+      "passage_ids": [
+        "12GG(1)"
+      ]
+    },
+    {
+      "id": "asic_12gg_seal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "documentUnderCourtSeal",
+        "findingAppears"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "documentUnderCourtSeal"
+          },
+          {
+            "var": "findingAppears"
+          }
+        ]
+      },
+      "review_note": "The finding may be proved by producing a document under the seal of the court from which it appears.",
+      "passage_ids": [
+        "12GG(2)"
+      ]
+    }
+  ]
+}

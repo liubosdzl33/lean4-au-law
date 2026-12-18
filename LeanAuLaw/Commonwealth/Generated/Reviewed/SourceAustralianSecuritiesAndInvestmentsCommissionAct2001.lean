@@ -2665,6 +2665,363 @@ theorem asic_12gca_preserve_depends_on_preferenceGiven :
 theorem asic_12gca_preserve_rejecting_assignment :
     asic_12gca_preserve false = false := rfl
 
+/- Reviewed on 2026-12-18. On application by the Minister, ASIC or any other person, the Court may grant appropriate terms on satisfaction of actual or proposed conduct of a listed kind.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GD Injunctions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f550bf09513e533fb1a8fa8dc3b2c95fdb66b58487b9913a4b9def46356dda42. -/
+def asic_12gd_injunction (application courtSatisfied coveredDivision contravenes attempts aids induces knowinglyConcerned conspires : Bool) : Bool :=
+  (application && courtSatisfied && coveredDivision && (contravenes || attempts || aids || induces || knowinglyConcerned || conspires))
+theorem asic_12gd_injunction_satisfying_assignment :
+    asic_12gd_injunction true true true false false false false false true = true := rfl
+theorem asic_12gd_injunction_depends_on_application :
+    (asic_12gd_injunction false true true false false false false false true = false) ∧
+      asic_12gd_injunction true true true false false false false false true = true := by constructor <;> rfl
+theorem asic_12gd_injunction_depends_on_courtSatisfied :
+    (asic_12gd_injunction true false true false false false false false true = false) ∧
+      asic_12gd_injunction true true true false false false false false true = true := by constructor <;> rfl
+theorem asic_12gd_injunction_depends_on_coveredDivision :
+    (asic_12gd_injunction true true false false false false false false true = false) ∧
+      asic_12gd_injunction true true true false false false false false true = true := by constructor <;> rfl
+theorem asic_12gd_injunction_depends_on_contravenes :
+    (asic_12gd_injunction true true true false false false false false false = false) ∧
+      asic_12gd_injunction true true true true false false false false false = true := by constructor <;> rfl
+theorem asic_12gd_injunction_depends_on_attempts :
+    (asic_12gd_injunction true true true false false false false false false = false) ∧
+      asic_12gd_injunction true true true false true false false false false = true := by constructor <;> rfl
+theorem asic_12gd_injunction_depends_on_aids :
+    (asic_12gd_injunction true true true false false false false false false = false) ∧
+      asic_12gd_injunction true true true false false true false false false = true := by constructor <;> rfl
+theorem asic_12gd_injunction_depends_on_induces :
+    (asic_12gd_injunction true true true false false false false false false = false) ∧
+      asic_12gd_injunction true true true false false false true false false = true := by constructor <;> rfl
+theorem asic_12gd_injunction_depends_on_knowinglyConcerned :
+    (asic_12gd_injunction true true true false false false false false false = false) ∧
+      asic_12gd_injunction true true true false false false false true false = true := by constructor <;> rfl
+theorem asic_12gd_injunction_depends_on_conspires :
+    (asic_12gd_injunction true true true false false false false false false = false) ∧
+      asic_12gd_injunction true true true false false false false false true = true := by constructor <;> rfl
+theorem asic_12gd_injunction_rejecting_assignment :
+    asic_12gd_injunction false false false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Court may grant by consent on an application even without satisfaction of subsection (1) conduct.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GD Injunctions / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f550bf09513e533fb1a8fa8dc3b2c95fdb66b58487b9913a4b9def46356dda42. -/
+def asic_12gd_consent (application allPartiesConsent courtAppropriate : Bool) : Bool :=
+  (application && allPartiesConsent && courtAppropriate)
+theorem asic_12gd_consent_satisfying_assignment :
+    asic_12gd_consent true true true = true := rfl
+theorem asic_12gd_consent_depends_on_application :
+    (asic_12gd_consent false true true = false) ∧
+      asic_12gd_consent true true true = true := by constructor <;> rfl
+theorem asic_12gd_consent_depends_on_allPartiesConsent :
+    (asic_12gd_consent true false true = false) ∧
+      asic_12gd_consent true true true = true := by constructor <;> rfl
+theorem asic_12gd_consent_depends_on_courtAppropriate :
+    (asic_12gd_consent true true false = false) ∧
+      asic_12gd_consent true true true = true := by constructor <;> rfl
+theorem asic_12gd_consent_rejecting_assignment :
+    asic_12gd_consent false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Court may grant an interim injunction pending determination if it considers this desirable.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GD Injunctions / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f550bf09513e533fb1a8fa8dc3b2c95fdb66b58487b9913a4b9def46356dda42. -/
+def asic_12gd_interim (pendingSubsection1Application courtConsidersDesirable : Bool) : Bool :=
+  (pendingSubsection1Application && courtConsidersDesirable)
+theorem asic_12gd_interim_satisfying_assignment :
+    asic_12gd_interim true true = true := rfl
+theorem asic_12gd_interim_depends_on_pendingSubsection1Application :
+    (asic_12gd_interim false true = false) ∧
+      asic_12gd_interim true true = true := by constructor <;> rfl
+theorem asic_12gd_interim_depends_on_courtConsidersDesirable :
+    (asic_12gd_interim true false = false) ∧
+      asic_12gd_interim true true = true := by constructor <;> rfl
+theorem asic_12gd_interim_rejecting_assignment :
+    asic_12gd_interim false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Court may rescind or vary an injunction granted under subsection (1) or (3).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GD Injunctions / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f550bf09513e533fb1a8fa8dc3b2c95fdb66b58487b9913a4b9def46356dda42. -/
+def asic_12gd_vary (grantedUnder1Or3 : Bool) : Bool :=
+  grantedUnder1Or3
+theorem asic_12gd_vary_satisfying_assignment :
+    asic_12gd_vary true = true := rfl
+theorem asic_12gd_vary_depends_on_grantedUnder1Or3 :
+    (asic_12gd_vary false = false) ∧
+      asic_12gd_vary true = true := by constructor <;> rfl
+theorem asic_12gd_vary_rejecting_assignment :
+    asic_12gd_vary false = false := rfl
+
+/- Reviewed on 2026-12-18. Prior conduct, intention to repeat and imminent substantial damage are not necessary conditions for the restraint power.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GD Injunctions / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f550bf09513e533fb1a8fa8dc3b2c95fdb66b58487b9913a4b9def46356dda42. -/
+def asic_12gd_restrain (powerOtherwiseAvailable : Bool) : Bool :=
+  powerOtherwiseAvailable
+theorem asic_12gd_restrain_satisfying_assignment :
+    asic_12gd_restrain true = true := rfl
+theorem asic_12gd_restrain_depends_on_powerOtherwiseAvailable :
+    (asic_12gd_restrain false = false) ∧
+      asic_12gd_restrain true = true := by constructor <;> rfl
+theorem asic_12gd_restrain_rejecting_assignment :
+    asic_12gd_restrain false = false := rfl
+
+/- Reviewed on 2026-12-18. Prior failure, intention to repeat failure and imminent substantial damage are not necessary conditions for the mandatory-act power.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GD Injunctions / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f550bf09513e533fb1a8fa8dc3b2c95fdb66b58487b9913a4b9def46356dda42. -/
+def asic_12gd_require (powerOtherwiseAvailable : Bool) : Bool :=
+  powerOtherwiseAvailable
+theorem asic_12gd_require_satisfying_assignment :
+    asic_12gd_require true = true := rfl
+theorem asic_12gd_require_depends_on_powerOtherwiseAvailable :
+    (asic_12gd_require false = false) ∧
+      asic_12gd_require true = true := by constructor <;> rfl
+theorem asic_12gd_require_rejecting_assignment :
+    asic_12gd_require false = false := rfl
+
+/- Reviewed on 2026-12-18. For a Minister or ASIC application the Court must not require an undertaking as to damages as a condition of an interim injunction.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GD Injunctions / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f550bf09513e533fb1a8fa8dc3b2c95fdb66b58487b9913a4b9def46356dda42. -/
+def asic_12gd_no_undertaking (ministerOrASICApplication interimConditionDamagesUndertaking : Bool) : Bool :=
+  (ministerOrASICApplication && interimConditionDamagesUndertaking)
+theorem asic_12gd_no_undertaking_satisfying_assignment :
+    asic_12gd_no_undertaking true true = true := rfl
+theorem asic_12gd_no_undertaking_depends_on_ministerOrASICApplication :
+    (asic_12gd_no_undertaking false true = false) ∧
+      asic_12gd_no_undertaking true true = true := by constructor <;> rfl
+theorem asic_12gd_no_undertaking_depends_on_interimConditionDamagesUndertaking :
+    (asic_12gd_no_undertaking true false = false) ∧
+      asic_12gd_no_undertaking true true = true := by constructor <;> rfl
+theorem asic_12gd_no_undertaking_rejecting_assignment :
+    asic_12gd_no_undertaking false false = false := rfl
+
+/- Reviewed on 2026-12-18. Outside subsection (7), the Court must accept the Minister’s undertaking in the specified circumstances and require no further undertaking.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GD Injunctions / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: f550bf09513e533fb1a8fa8dc3b2c95fdb66b58487b9913a4b9def46356dda42. -/
+def asic_12gd_accept_undertaking (subsection7Applies wouldRequireDamagesOrCosts ministerGivesUndertaking : Bool) : Bool :=
+  ((!subsection7Applies) && wouldRequireDamagesOrCosts && ministerGivesUndertaking)
+theorem asic_12gd_accept_undertaking_satisfying_assignment :
+    asic_12gd_accept_undertaking false true true = true := rfl
+theorem asic_12gd_accept_undertaking_depends_on_subsection7Applies :
+    (asic_12gd_accept_undertaking false true true = true) ∧
+      asic_12gd_accept_undertaking true true true = false := by constructor <;> rfl
+theorem asic_12gd_accept_undertaking_depends_on_wouldRequireDamagesOrCosts :
+    (asic_12gd_accept_undertaking false false true = false) ∧
+      asic_12gd_accept_undertaking false true true = true := by constructor <;> rfl
+theorem asic_12gd_accept_undertaking_depends_on_ministerGivesUndertaking :
+    (asic_12gd_accept_undertaking false true false = false) ∧
+      asic_12gd_accept_undertaking false true true = true := by constructor <;> rfl
+theorem asic_12gd_accept_undertaking_rejecting_assignment :
+    asic_12gd_accept_undertaking false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The consumer may recover the value of the commission from the provider for the specified add-on risk product and vehicle or credit connection.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GFA Recovering commissions that exceed a cap under section 12DMC / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2704382344a959562244e5360584a192459dbd9eadc5e86f70aa74f54aba6379. -/
+def asic_12gfa_consumer (commissionProvided financialServiceAddOn motorSaleOrLongLease connectedCredit contravenes12DMC : Bool) : Bool :=
+  (commissionProvided && financialServiceAddOn && (motorSaleOrLongLease || connectedCredit) && contravenes12DMC)
+theorem asic_12gfa_consumer_satisfying_assignment :
+    asic_12gfa_consumer true true false true true = true := rfl
+theorem asic_12gfa_consumer_depends_on_commissionProvided :
+    (asic_12gfa_consumer false true false true true = false) ∧
+      asic_12gfa_consumer true true false true true = true := by constructor <;> rfl
+theorem asic_12gfa_consumer_depends_on_financialServiceAddOn :
+    (asic_12gfa_consumer true false false true true = false) ∧
+      asic_12gfa_consumer true true false true true = true := by constructor <;> rfl
+theorem asic_12gfa_consumer_depends_on_motorSaleOrLongLease :
+    (asic_12gfa_consumer true true false false true = false) ∧
+      asic_12gfa_consumer true true true false true = true := by constructor <;> rfl
+theorem asic_12gfa_consumer_depends_on_connectedCredit :
+    (asic_12gfa_consumer true true false false true = false) ∧
+      asic_12gfa_consumer true true false true true = true := by constructor <;> rfl
+theorem asic_12gfa_consumer_depends_on_contravenes12DMC :
+    (asic_12gfa_consumer true true false true false = false) ∧
+      asic_12gfa_consumer true true false true true = true := by constructor <;> rfl
+theorem asic_12gfa_consumer_rejecting_assignment :
+    asic_12gfa_consumer false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The consumer may recover from the dealer for the specified warranty-related commission. Value is determined under 12DMC(5)–(7).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GFA Recovering commissions that exceed a cap under section 12DMC / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2704382344a959562244e5360584a192459dbd9eadc5e86f70aa74f54aba6379. -/
+def asic_12gfa_dealer (dealerReceivesCommission financialServiceAddOnToDealer dealerWarranty vehicleSaleOrLongLease contravenes12DMC : Bool) : Bool :=
+  (dealerReceivesCommission && financialServiceAddOnToDealer && dealerWarranty && vehicleSaleOrLongLease && contravenes12DMC)
+theorem asic_12gfa_dealer_satisfying_assignment :
+    asic_12gfa_dealer true true true true true = true := rfl
+theorem asic_12gfa_dealer_depends_on_dealerReceivesCommission :
+    (asic_12gfa_dealer false true true true true = false) ∧
+      asic_12gfa_dealer true true true true true = true := by constructor <;> rfl
+theorem asic_12gfa_dealer_depends_on_financialServiceAddOnToDealer :
+    (asic_12gfa_dealer true false true true true = false) ∧
+      asic_12gfa_dealer true true true true true = true := by constructor <;> rfl
+theorem asic_12gfa_dealer_depends_on_dealerWarranty :
+    (asic_12gfa_dealer true true false true true = false) ∧
+      asic_12gfa_dealer true true true true true = true := by constructor <;> rfl
+theorem asic_12gfa_dealer_depends_on_vehicleSaleOrLongLease :
+    (asic_12gfa_dealer true true true false true = false) ∧
+      asic_12gfa_dealer true true true true true = true := by constructor <;> rfl
+theorem asic_12gfa_dealer_depends_on_contravenes12DMC :
+    (asic_12gfa_dealer true true true true false = false) ∧
+      asic_12gfa_dealer true true true true true = true := by constructor <;> rfl
+theorem asic_12gfa_dealer_rejecting_assignment :
+    asic_12gfa_dealer false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 12GFA does not affect the other person’s right to recover loss or damage under 12GF.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GFA Recovering commissions that exceed a cap under section 12DMC / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2704382344a959562244e5360584a192459dbd9eadc5e86f70aa74f54aba6379. -/
+def asic_12gfa_preserves (otherPersonHas12GFRight : Bool) : Bool :=
+  otherPersonHas12GFRight
+theorem asic_12gfa_preserves_satisfying_assignment :
+    asic_12gfa_preserves true = true := rfl
+theorem asic_12gfa_preserves_depends_on_otherPersonHas12GFRight :
+    (asic_12gfa_preserves false = false) ∧
+      asic_12gfa_preserves true = true := by constructor <;> rfl
+theorem asic_12gfa_preserves_rejecting_assignment :
+    asic_12gfa_preserves false = false := rfl
+
+/- Reviewed on 2026-12-18. A court finding of fact in the specified source proceedings is prima facie evidence of that fact in the specified target proceedings.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GG Finding in proceedings to be evidence / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 7b2564dbc9ccb56a9c208a9ffd3d92a24799594678ad89a8c3ead60c5616e233. -/
+def asic_12gg_evidence (specifiedTargetProceeding findingByCourt specifiedSourceProceeding samePersonFoundContravenedOrInvolved : Bool) : Bool :=
+  (specifiedTargetProceeding && findingByCourt && specifiedSourceProceeding && samePersonFoundContravenedOrInvolved)
+theorem asic_12gg_evidence_satisfying_assignment :
+    asic_12gg_evidence true true true true = true := rfl
+theorem asic_12gg_evidence_depends_on_specifiedTargetProceeding :
+    (asic_12gg_evidence false true true true = false) ∧
+      asic_12gg_evidence true true true true = true := by constructor <;> rfl
+theorem asic_12gg_evidence_depends_on_findingByCourt :
+    (asic_12gg_evidence true false true true = false) ∧
+      asic_12gg_evidence true true true true = true := by constructor <;> rfl
+theorem asic_12gg_evidence_depends_on_specifiedSourceProceeding :
+    (asic_12gg_evidence true true false true = false) ∧
+      asic_12gg_evidence true true true true = true := by constructor <;> rfl
+theorem asic_12gg_evidence_depends_on_samePersonFoundContravenedOrInvolved :
+    (asic_12gg_evidence true true true false = false) ∧
+      asic_12gg_evidence true true true true = true := by constructor <;> rfl
+theorem asic_12gg_evidence_rejecting_assignment :
+    asic_12gg_evidence false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The finding may be proved by producing a document under the seal of the court from which it appears.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GG Finding in proceedings to be evidence / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 7b2564dbc9ccb56a9c208a9ffd3d92a24799594678ad89a8c3ead60c5616e233. -/
+def asic_12gg_seal (documentUnderCourtSeal findingAppears : Bool) : Bool :=
+  (documentUnderCourtSeal && findingAppears)
+theorem asic_12gg_seal_satisfying_assignment :
+    asic_12gg_seal true true = true := rfl
+theorem asic_12gg_seal_depends_on_documentUnderCourtSeal :
+    (asic_12gg_seal false true = false) ∧
+      asic_12gg_seal true true = true := by constructor <;> rfl
+theorem asic_12gg_seal_depends_on_findingAppears :
+    (asic_12gg_seal true false = false) ∧
+      asic_12gg_seal true true = true := by constructor <;> rfl
+theorem asic_12gg_seal_rejecting_assignment :
+    asic_12gg_seal false false = false := rfl
+
+/- Reviewed on 2026-12-18. Loss or damage caused by contravening conduct may be recovered from the contravener or an involved person, subject to section 12GNA.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GF Actions for damages / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 200b05df6a6005d8524c25120aaa1905d91afad145d3cb5bfcfcd0370020b7cc. -/
+def asic_12gf_action (lossOrDamage causedByOtherConduct contraventionOfCoveredSubdivision defendantContravener defendantInvolved : Bool) : Bool :=
+  (lossOrDamage && causedByOtherConduct && contraventionOfCoveredSubdivision && (defendantContravener || defendantInvolved))
+theorem asic_12gf_action_satisfying_assignment :
+    asic_12gf_action true true true false true = true := rfl
+theorem asic_12gf_action_depends_on_lossOrDamage :
+    (asic_12gf_action false true true false true = false) ∧
+      asic_12gf_action true true true false true = true := by constructor <;> rfl
+theorem asic_12gf_action_depends_on_causedByOtherConduct :
+    (asic_12gf_action true false true false true = false) ∧
+      asic_12gf_action true true true false true = true := by constructor <;> rfl
+theorem asic_12gf_action_depends_on_contraventionOfCoveredSubdivision :
+    (asic_12gf_action true true false false true = false) ∧
+      asic_12gf_action true true true false true = true := by constructor <;> rfl
+theorem asic_12gf_action_depends_on_defendantContravener :
+    (asic_12gf_action true true true false false = false) ∧
+      asic_12gf_action true true true true false = true := by constructor <;> rfl
+theorem asic_12gf_action_depends_on_defendantInvolved :
+    (asic_12gf_action true true true false false = false) ∧
+      asic_12gf_action true true true false true = true := by constructor <;> rfl
+theorem asic_12gf_action_rejecting_assignment :
+    asic_12gf_action false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) is subject to section 12GNA. The effect of that provision is determined separately.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GF Actions for damages / subsection (1A).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 200b05df6a6005d8524c25120aaa1905d91afad145d3cb5bfcfcd0370020b7cc. -/
+def asic_12gf_limit (section12GNALimitsRecovery : Bool) : Bool :=
+  section12GNALimitsRecovery
+theorem asic_12gf_limit_satisfying_assignment :
+    asic_12gf_limit true = true := rfl
+theorem asic_12gf_limit_depends_on_section12GNALimitsRecovery :
+    (asic_12gf_limit false = false) ∧
+      asic_12gf_limit true = true := by constructor <;> rfl
+theorem asic_12gf_limit_rejecting_assignment :
+    asic_12gf_limit false = false := rfl
+
+/- Reviewed on 2026-12-18. For the specified 12DA claim, damages are reduced to the just and equitable extent having regard to the claimant’s share of responsibility.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GF Actions for damages / subsection (1B).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 200b05df6a6005d8524c25120aaa1905d91afad145d3cb5bfcfcd0370020b7cc. -/
+def asic_12gf_reduction (claimUnder1 economicOrProperty defendant12DA claimantPartialCareFailure conductPartial noIntent noFraud : Bool) : Bool :=
+  (claimUnder1 && economicOrProperty && defendant12DA && claimantPartialCareFailure && conductPartial && noIntent && noFraud)
+theorem asic_12gf_reduction_satisfying_assignment :
+    asic_12gf_reduction true true true true true true true = true := rfl
+theorem asic_12gf_reduction_depends_on_claimUnder1 :
+    (asic_12gf_reduction false true true true true true true = false) ∧
+      asic_12gf_reduction true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gf_reduction_depends_on_economicOrProperty :
+    (asic_12gf_reduction true false true true true true true = false) ∧
+      asic_12gf_reduction true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gf_reduction_depends_on_defendant12DA :
+    (asic_12gf_reduction true true false true true true true = false) ∧
+      asic_12gf_reduction true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gf_reduction_depends_on_claimantPartialCareFailure :
+    (asic_12gf_reduction true true true false true true true = false) ∧
+      asic_12gf_reduction true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gf_reduction_depends_on_conductPartial :
+    (asic_12gf_reduction true true true true false true true = false) ∧
+      asic_12gf_reduction true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gf_reduction_depends_on_noIntent :
+    (asic_12gf_reduction true true true true true false true = false) ∧
+      asic_12gf_reduction true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gf_reduction_depends_on_noFraud :
+    (asic_12gf_reduction true true true true true true false = false) ∧
+      asic_12gf_reduction true true true true true true true = true := by constructor <;> rfl
+theorem asic_12gf_reduction_rejecting_assignment :
+    asic_12gf_reduction false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An action under subsection (1) may be commenced within six years after the day the cause of action accrued.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GF Actions for damages / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 200b05df6a6005d8524c25120aaa1905d91afad145d3cb5bfcfcd0370020b7cc. -/
+/-- The source amount is expressed in years. -/
+def asic_12gf_action_years : Nat := 6
+theorem asic_12gf_action_years_equals_6 : asic_12gf_action_years = 6 := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -4128,5 +4485,197 @@ theorem asic_12gca_preserve_input_assignments_are_distinct : (booleanAssignments
 theorem asic_12gca_preserve_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem asic_12gca_preserve_truth_table_true_count : booleanTrueCount asic_12gca_preserve_truth_table = 1 := by decide
 theorem asic_12gca_preserve_truth_table_false_count : booleanFalseCount asic_12gca_preserve_truth_table = 1 := by decide
+
+def asic_12gd_injunction_truth_table : List Bool :=
+  (booleanAssignments 9).map (fun inputs =>
+    match inputs with
+    | [application, courtSatisfied, coveredDivision, contravenes, attempts, aids, induces, knowinglyConcerned, conspires] =>
+        asic_12gd_injunction application courtSatisfied coveredDivision contravenes attempts aids induces knowinglyConcerned conspires
+    | _ => false)
+theorem asic_12gd_injunction_truth_table_row_count : asic_12gd_injunction_truth_table.length = 512 := by simp [asic_12gd_injunction_truth_table, booleanAssignments_length]
+theorem asic_12gd_injunction_input_assignments_are_distinct : (booleanAssignments 9).Nodup := booleanAssignments_nodup 9
+theorem asic_12gd_injunction_input_rows_have_expected_width : (booleanAssignments 9).all (fun row => row.length == 9) = true := booleanAssignments_width_all 9
+theorem asic_12gd_injunction_truth_table_true_count : booleanTrueCount asic_12gd_injunction_truth_table = 63 := by decide
+theorem asic_12gd_injunction_truth_table_false_count : booleanFalseCount asic_12gd_injunction_truth_table = 449 := by decide
+
+def asic_12gd_consent_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [application, allPartiesConsent, courtAppropriate] =>
+        asic_12gd_consent application allPartiesConsent courtAppropriate
+    | _ => false)
+theorem asic_12gd_consent_truth_table_row_count : asic_12gd_consent_truth_table.length = 8 := by simp [asic_12gd_consent_truth_table, booleanAssignments_length]
+theorem asic_12gd_consent_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gd_consent_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gd_consent_truth_table_true_count : booleanTrueCount asic_12gd_consent_truth_table = 1 := by decide
+theorem asic_12gd_consent_truth_table_false_count : booleanFalseCount asic_12gd_consent_truth_table = 7 := by decide
+
+def asic_12gd_interim_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [pendingSubsection1Application, courtConsidersDesirable] =>
+        asic_12gd_interim pendingSubsection1Application courtConsidersDesirable
+    | _ => false)
+theorem asic_12gd_interim_truth_table_row_count : asic_12gd_interim_truth_table.length = 4 := by simp [asic_12gd_interim_truth_table, booleanAssignments_length]
+theorem asic_12gd_interim_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gd_interim_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gd_interim_truth_table_true_count : booleanTrueCount asic_12gd_interim_truth_table = 1 := by decide
+theorem asic_12gd_interim_truth_table_false_count : booleanFalseCount asic_12gd_interim_truth_table = 3 := by decide
+
+def asic_12gd_vary_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [grantedUnder1Or3] =>
+        asic_12gd_vary grantedUnder1Or3
+    | _ => false)
+theorem asic_12gd_vary_truth_table_row_count : asic_12gd_vary_truth_table.length = 2 := by simp [asic_12gd_vary_truth_table, booleanAssignments_length]
+theorem asic_12gd_vary_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gd_vary_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gd_vary_truth_table_true_count : booleanTrueCount asic_12gd_vary_truth_table = 1 := by decide
+theorem asic_12gd_vary_truth_table_false_count : booleanFalseCount asic_12gd_vary_truth_table = 1 := by decide
+
+def asic_12gd_restrain_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [powerOtherwiseAvailable] =>
+        asic_12gd_restrain powerOtherwiseAvailable
+    | _ => false)
+theorem asic_12gd_restrain_truth_table_row_count : asic_12gd_restrain_truth_table.length = 2 := by simp [asic_12gd_restrain_truth_table, booleanAssignments_length]
+theorem asic_12gd_restrain_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gd_restrain_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gd_restrain_truth_table_true_count : booleanTrueCount asic_12gd_restrain_truth_table = 1 := by decide
+theorem asic_12gd_restrain_truth_table_false_count : booleanFalseCount asic_12gd_restrain_truth_table = 1 := by decide
+
+def asic_12gd_require_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [powerOtherwiseAvailable] =>
+        asic_12gd_require powerOtherwiseAvailable
+    | _ => false)
+theorem asic_12gd_require_truth_table_row_count : asic_12gd_require_truth_table.length = 2 := by simp [asic_12gd_require_truth_table, booleanAssignments_length]
+theorem asic_12gd_require_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gd_require_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gd_require_truth_table_true_count : booleanTrueCount asic_12gd_require_truth_table = 1 := by decide
+theorem asic_12gd_require_truth_table_false_count : booleanFalseCount asic_12gd_require_truth_table = 1 := by decide
+
+def asic_12gd_no_undertaking_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ministerOrASICApplication, interimConditionDamagesUndertaking] =>
+        asic_12gd_no_undertaking ministerOrASICApplication interimConditionDamagesUndertaking
+    | _ => false)
+theorem asic_12gd_no_undertaking_truth_table_row_count : asic_12gd_no_undertaking_truth_table.length = 4 := by simp [asic_12gd_no_undertaking_truth_table, booleanAssignments_length]
+theorem asic_12gd_no_undertaking_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gd_no_undertaking_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gd_no_undertaking_truth_table_true_count : booleanTrueCount asic_12gd_no_undertaking_truth_table = 1 := by decide
+theorem asic_12gd_no_undertaking_truth_table_false_count : booleanFalseCount asic_12gd_no_undertaking_truth_table = 3 := by decide
+
+def asic_12gd_accept_undertaking_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [subsection7Applies, wouldRequireDamagesOrCosts, ministerGivesUndertaking] =>
+        asic_12gd_accept_undertaking subsection7Applies wouldRequireDamagesOrCosts ministerGivesUndertaking
+    | _ => false)
+theorem asic_12gd_accept_undertaking_truth_table_row_count : asic_12gd_accept_undertaking_truth_table.length = 8 := by simp [asic_12gd_accept_undertaking_truth_table, booleanAssignments_length]
+theorem asic_12gd_accept_undertaking_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_12gd_accept_undertaking_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_12gd_accept_undertaking_truth_table_true_count : booleanTrueCount asic_12gd_accept_undertaking_truth_table = 1 := by decide
+theorem asic_12gd_accept_undertaking_truth_table_false_count : booleanFalseCount asic_12gd_accept_undertaking_truth_table = 7 := by decide
+
+def asic_12gfa_consumer_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [commissionProvided, financialServiceAddOn, motorSaleOrLongLease, connectedCredit, contravenes12DMC] =>
+        asic_12gfa_consumer commissionProvided financialServiceAddOn motorSaleOrLongLease connectedCredit contravenes12DMC
+    | _ => false)
+theorem asic_12gfa_consumer_truth_table_row_count : asic_12gfa_consumer_truth_table.length = 32 := by simp [asic_12gfa_consumer_truth_table, booleanAssignments_length]
+theorem asic_12gfa_consumer_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_12gfa_consumer_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_12gfa_consumer_truth_table_true_count : booleanTrueCount asic_12gfa_consumer_truth_table = 3 := by decide
+theorem asic_12gfa_consumer_truth_table_false_count : booleanFalseCount asic_12gfa_consumer_truth_table = 29 := by decide
+
+def asic_12gfa_dealer_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [dealerReceivesCommission, financialServiceAddOnToDealer, dealerWarranty, vehicleSaleOrLongLease, contravenes12DMC] =>
+        asic_12gfa_dealer dealerReceivesCommission financialServiceAddOnToDealer dealerWarranty vehicleSaleOrLongLease contravenes12DMC
+    | _ => false)
+theorem asic_12gfa_dealer_truth_table_row_count : asic_12gfa_dealer_truth_table.length = 32 := by simp [asic_12gfa_dealer_truth_table, booleanAssignments_length]
+theorem asic_12gfa_dealer_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_12gfa_dealer_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_12gfa_dealer_truth_table_true_count : booleanTrueCount asic_12gfa_dealer_truth_table = 1 := by decide
+theorem asic_12gfa_dealer_truth_table_false_count : booleanFalseCount asic_12gfa_dealer_truth_table = 31 := by decide
+
+def asic_12gfa_preserves_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [otherPersonHas12GFRight] =>
+        asic_12gfa_preserves otherPersonHas12GFRight
+    | _ => false)
+theorem asic_12gfa_preserves_truth_table_row_count : asic_12gfa_preserves_truth_table.length = 2 := by simp [asic_12gfa_preserves_truth_table, booleanAssignments_length]
+theorem asic_12gfa_preserves_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gfa_preserves_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gfa_preserves_truth_table_true_count : booleanTrueCount asic_12gfa_preserves_truth_table = 1 := by decide
+theorem asic_12gfa_preserves_truth_table_false_count : booleanFalseCount asic_12gfa_preserves_truth_table = 1 := by decide
+
+def asic_12gg_evidence_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [specifiedTargetProceeding, findingByCourt, specifiedSourceProceeding, samePersonFoundContravenedOrInvolved] =>
+        asic_12gg_evidence specifiedTargetProceeding findingByCourt specifiedSourceProceeding samePersonFoundContravenedOrInvolved
+    | _ => false)
+theorem asic_12gg_evidence_truth_table_row_count : asic_12gg_evidence_truth_table.length = 16 := by simp [asic_12gg_evidence_truth_table, booleanAssignments_length]
+theorem asic_12gg_evidence_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_12gg_evidence_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_12gg_evidence_truth_table_true_count : booleanTrueCount asic_12gg_evidence_truth_table = 1 := by decide
+theorem asic_12gg_evidence_truth_table_false_count : booleanFalseCount asic_12gg_evidence_truth_table = 15 := by decide
+
+def asic_12gg_seal_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [documentUnderCourtSeal, findingAppears] =>
+        asic_12gg_seal documentUnderCourtSeal findingAppears
+    | _ => false)
+theorem asic_12gg_seal_truth_table_row_count : asic_12gg_seal_truth_table.length = 4 := by simp [asic_12gg_seal_truth_table, booleanAssignments_length]
+theorem asic_12gg_seal_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_12gg_seal_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_12gg_seal_truth_table_true_count : booleanTrueCount asic_12gg_seal_truth_table = 1 := by decide
+theorem asic_12gg_seal_truth_table_false_count : booleanFalseCount asic_12gg_seal_truth_table = 3 := by decide
+
+def asic_12gf_action_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [lossOrDamage, causedByOtherConduct, contraventionOfCoveredSubdivision, defendantContravener, defendantInvolved] =>
+        asic_12gf_action lossOrDamage causedByOtherConduct contraventionOfCoveredSubdivision defendantContravener defendantInvolved
+    | _ => false)
+theorem asic_12gf_action_truth_table_row_count : asic_12gf_action_truth_table.length = 32 := by simp [asic_12gf_action_truth_table, booleanAssignments_length]
+theorem asic_12gf_action_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_12gf_action_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_12gf_action_truth_table_true_count : booleanTrueCount asic_12gf_action_truth_table = 3 := by decide
+theorem asic_12gf_action_truth_table_false_count : booleanFalseCount asic_12gf_action_truth_table = 29 := by decide
+
+def asic_12gf_limit_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [section12GNALimitsRecovery] =>
+        asic_12gf_limit section12GNALimitsRecovery
+    | _ => false)
+theorem asic_12gf_limit_truth_table_row_count : asic_12gf_limit_truth_table.length = 2 := by simp [asic_12gf_limit_truth_table, booleanAssignments_length]
+theorem asic_12gf_limit_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_12gf_limit_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_12gf_limit_truth_table_true_count : booleanTrueCount asic_12gf_limit_truth_table = 1 := by decide
+theorem asic_12gf_limit_truth_table_false_count : booleanFalseCount asic_12gf_limit_truth_table = 1 := by decide
+
+def asic_12gf_reduction_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [claimUnder1, economicOrProperty, defendant12DA, claimantPartialCareFailure, conductPartial, noIntent, noFraud] =>
+        asic_12gf_reduction claimUnder1 economicOrProperty defendant12DA claimantPartialCareFailure conductPartial noIntent noFraud
+    | _ => false)
+theorem asic_12gf_reduction_truth_table_row_count : asic_12gf_reduction_truth_table.length = 128 := by simp [asic_12gf_reduction_truth_table, booleanAssignments_length]
+theorem asic_12gf_reduction_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem asic_12gf_reduction_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem asic_12gf_reduction_truth_table_true_count : booleanTrueCount asic_12gf_reduction_truth_table = 1 := by decide
+theorem asic_12gf_reduction_truth_table_false_count : booleanFalseCount asic_12gf_reduction_truth_table = 127 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

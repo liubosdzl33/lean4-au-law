@@ -1,0 +1,123 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GFA",
+  "provision_key": "v3:a84378d0a67c588e69f5a541ce0d487771cb731a36c267baa673c29a7b504e43",
+  "provision_sha256": "2704382344a959562244e5360584a192459dbd9eadc5e86f70aa74f54aba6379",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GFA": {
+      "start": 0,
+      "end": 1500,
+      "sha256": "2704382344a959562244e5360584a192459dbd9eadc5e86f70aa74f54aba6379"
+    },
+    "12GFA(1)": {
+      "start": 67,
+      "end": 736,
+      "sha256": "b3fb3490ccf3b6b4c8987c89c7e2918c23f2a65738c8d2bfe1c6972ae07596b5"
+    },
+    "12GFA(2)": {
+      "start": 737,
+      "end": 1396,
+      "sha256": "296bb955ed95ec1b77fac6f4002268b3db2f9062baab3692b91bba45f9601fa3"
+    },
+    "12GFA(3)": {
+      "start": 1397,
+      "end": 1500,
+      "sha256": "0dcba3ee9f730053fb16cef470cdff66eb412ec3d0256a4767a9fe858e157bf0"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gfa_consumer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "commissionProvided",
+        "financialServiceAddOn",
+        "motorSaleOrLongLease",
+        "connectedCredit",
+        "contravenes12DMC"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "commissionProvided"
+          },
+          {
+            "var": "financialServiceAddOn"
+          },
+          {
+            "or": [
+              {
+                "var": "motorSaleOrLongLease"
+              },
+              {
+                "var": "connectedCredit"
+              }
+            ]
+          },
+          {
+            "var": "contravenes12DMC"
+          }
+        ]
+      },
+      "review_note": "The consumer may recover the value of the commission from the provider for the specified add-on risk product and vehicle or credit connection.",
+      "passage_ids": [
+        "12GFA(1)"
+      ]
+    },
+    {
+      "id": "asic_12gfa_dealer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "dealerReceivesCommission",
+        "financialServiceAddOnToDealer",
+        "dealerWarranty",
+        "vehicleSaleOrLongLease",
+        "contravenes12DMC"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "dealerReceivesCommission"
+          },
+          {
+            "var": "financialServiceAddOnToDealer"
+          },
+          {
+            "var": "dealerWarranty"
+          },
+          {
+            "var": "vehicleSaleOrLongLease"
+          },
+          {
+            "var": "contravenes12DMC"
+          }
+        ]
+      },
+      "review_note": "The consumer may recover from the dealer for the specified warranty-related commission. Value is determined under 12DMC(5)–(7).",
+      "passage_ids": [
+        "12GFA(2)"
+      ]
+    },
+    {
+      "id": "asic_12gfa_preserves",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "otherPersonHas12GFRight"
+      ],
+      "formula": {
+        "var": "otherPersonHas12GFRight"
+      },
+      "review_note": "Section 12GFA does not affect the other person’s right to recover loss or damage under 12GF.",
+      "passage_ids": [
+        "12GFA(3)"
+      ]
+    }
+  ]
+}

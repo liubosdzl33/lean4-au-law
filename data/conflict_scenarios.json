@@ -30644,6 +30644,206 @@
       },
       "expect": "disjoint",
       "interpretation": "An indemnity is void under this provision only to the extent it contravenes subsection (1)."
+    },
+    {
+      "id": "asic-12gd-consent-without-satisfaction",
+      "variables": [
+        "application",
+        "consent",
+        "appropriate",
+        "satisfied",
+        "covered",
+        "contravene",
+        "attempt",
+        "aid",
+        "induce",
+        "concerned",
+        "conspire"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gd_consent",
+          "inputs": {
+            "application": {
+              "var": "application"
+            },
+            "allPartiesConsent": {
+              "var": "consent"
+            },
+            "courtAppropriate": {
+              "var": "appropriate"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "satisfied"
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Consent injunctions may be granted without subsection (1) satisfaction."
+    },
+    {
+      "id": "asic-12gd-undertaking-routes",
+      "variables": [
+        "publicApplicant",
+        "interimDamagesCondition",
+        "s7",
+        "require",
+        "gives"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_12gd_no_undertaking",
+              "inputs": {
+                "ministerOrASICApplication": {
+                  "var": "publicApplicant"
+                },
+                "interimConditionDamagesUndertaking": {
+                  "var": "interimDamagesCondition"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "rule": {
+                "id": "asic_12gd_accept_undertaking",
+                "inputs": {
+                  "subsection7Applies": {
+                    "var": "s7"
+                  },
+                  "wouldRequireDamagesOrCosts": {
+                    "var": "require"
+                  },
+                  "ministerGivesUndertaking": {
+                    "var": "gives"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12gd_accept_undertaking",
+          "inputs": {
+            "subsection7Applies": {
+              "var": "s7"
+            },
+            "wouldRequireDamagesOrCosts": {
+              "var": "require"
+            },
+            "ministerGivesUndertaking": {
+              "var": "gives"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The screened undertaking routes are separate when subsection (7) applies."
+    },
+    {
+      "id": "asic-12gf-no-reduction-intent",
+      "variables": [
+        "claim",
+        "economic",
+        "da",
+        "care",
+        "partial",
+        "intent",
+        "fraud"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gf_reduction",
+          "inputs": {
+            "claimUnder1": {
+              "var": "claim"
+            },
+            "economicOrProperty": {
+              "var": "economic"
+            },
+            "defendant12DA": {
+              "var": "da"
+            },
+            "claimantPartialCareFailure": {
+              "var": "care"
+            },
+            "conductPartial": {
+              "var": "partial"
+            },
+            "noIntent": {
+              "not": {
+                "var": "intent"
+              }
+            },
+            "noFraud": {
+              "not": {
+                "var": "fraud"
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "intent"
+      },
+      "expect": "disjoint",
+      "interpretation": "Intent to cause the loss excludes the subsection (1B) reduction."
+    },
+    {
+      "id": "asic-12gf-no-reduction-fraud",
+      "variables": [
+        "claim",
+        "economic",
+        "da",
+        "care",
+        "partial",
+        "intent",
+        "fraud"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gf_reduction",
+          "inputs": {
+            "claimUnder1": {
+              "var": "claim"
+            },
+            "economicOrProperty": {
+              "var": "economic"
+            },
+            "defendant12DA": {
+              "var": "da"
+            },
+            "claimantPartialCareFailure": {
+              "var": "care"
+            },
+            "conductPartial": {
+              "var": "partial"
+            },
+            "noIntent": {
+              "not": {
+                "var": "intent"
+              }
+            },
+            "noFraud": {
+              "not": {
+                "var": "fraud"
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "fraud"
+      },
+      "expect": "disjoint",
+      "interpretation": "Fraudulent causation excludes the subsection (1B) reduction."
     }
   ]
 }

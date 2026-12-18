@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "5e502ce7ef6d7bf609708420aaaa2b87fe027adbfac38e4c944c2cab99faefe7",
+  "scenarios_sha256": "56232dd0c7321f06bed5d0f11905f14b318afacdf054b2420edfaf78ae947ec9",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -18319,6 +18319,154 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "12GBD",
           "sha256": "3e93de93b722468d6f3624fa8854d5be80ecd1eb3532b6c46732aeba8a2e1efc"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gd-consent-without-satisfaction",
+      "interpretation": "Consent injunctions may be granted without subsection (1) satisfaction.",
+      "expect": "overlap",
+      "assignments": 2048,
+      "enabled": 256,
+      "barred": 1024,
+      "overlap": 128,
+      "witnesses": [
+        {
+          "application": true,
+          "consent": true,
+          "appropriate": true,
+          "satisfied": false,
+          "covered": false,
+          "contravene": false,
+          "attempt": false,
+          "aid": false,
+          "induce": false,
+          "concerned": false,
+          "conspire": false
+        },
+        {
+          "application": true,
+          "consent": true,
+          "appropriate": true,
+          "satisfied": false,
+          "covered": false,
+          "contravene": false,
+          "attempt": false,
+          "aid": false,
+          "induce": false,
+          "concerned": false,
+          "conspire": true
+        },
+        {
+          "application": true,
+          "consent": true,
+          "appropriate": true,
+          "satisfied": false,
+          "covered": false,
+          "contravene": false,
+          "attempt": false,
+          "aid": false,
+          "induce": false,
+          "concerned": true,
+          "conspire": false
+        },
+        {
+          "application": true,
+          "consent": true,
+          "appropriate": true,
+          "satisfied": false,
+          "covered": false,
+          "contravene": false,
+          "attempt": false,
+          "aid": false,
+          "induce": false,
+          "concerned": true,
+          "conspire": true
+        },
+        {
+          "application": true,
+          "consent": true,
+          "appropriate": true,
+          "satisfied": false,
+          "covered": false,
+          "contravene": false,
+          "attempt": false,
+          "aid": false,
+          "induce": true,
+          "concerned": false,
+          "conspire": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gd_consent",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GD",
+          "sha256": "b93f6e7951b7248ed6c895dfa99fd7f723881d5aa01f8c53632e245e00d3e9fd"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gd-undertaking-routes",
+      "interpretation": "The screened undertaking routes are separate when subsection (7) applies.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 7,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gd_accept_undertaking",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GD",
+          "sha256": "3f17040c9901ea9f4194895100bee48dbdf07fe382496074704342da373a4e54"
+        },
+        {
+          "id": "asic_12gd_no_undertaking",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GD",
+          "sha256": "6386ade9007485cb51bfa0a40cded966ce9bd17bb8c245ebd434f75fee486cb4"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gf-no-reduction-intent",
+      "interpretation": "Intent to cause the loss excludes the subsection (1B) reduction.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 1,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gf_reduction",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GF",
+          "sha256": "13ac9c48314ef36e3ccfd6eeb48de3e2ed8112a9c8cbab464e5a69f65eb6199a"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gf-no-reduction-fraud",
+      "interpretation": "Fraudulent causation excludes the subsection (1B) reduction.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 1,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gf_reduction",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GF",
+          "sha256": "13ac9c48314ef36e3ccfd6eeb48de3e2ed8112a9c8cbab464e5a69f65eb6199a"
         }
       ]
     }

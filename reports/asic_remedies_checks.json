@@ -1,0 +1,109 @@
+{
+  "model_sha256": "0083d3040420c911ba5bbf4933e0af4f39ca510603b8c8455799c2eed69246fd",
+  "spec_sha256": {
+    "12GD": "b61296c58d0b76966cb05ef85b1d4b14c9dd5cc8b9bedb688cbacdce758acf5d",
+    "12GF": "3de1aa728047d8317269df54d4c6847a6120510f38e73efd66a47685fb6bc1e7",
+    "12GFA": "b9044e27f03aeb97d70d9bdefef676c3d9de9b45db87178aba3f2e6a457a4e03",
+    "12GG": "12167c54aa8f64bd711a489a080763fbf000b98bdde8268ed8a03eec0f02318c"
+  },
+  "draft_sha256": "701dc5db7e41e2aabe751906f8b051e7b849eab0ee92f68abfdaf93b8dd9d535",
+  "checks": [
+    {
+      "scenario": "injunction",
+      "assignments": 1024
+    },
+    {
+      "scenario": "consent",
+      "assignments": 8
+    },
+    {
+      "scenario": "undertaking",
+      "assignments": 8
+    },
+    {
+      "scenario": "interim",
+      "assignments": 4
+    },
+    {
+      "scenario": "no-damages-undertaking",
+      "assignments": 4
+    },
+    {
+      "scenario": "mayVary",
+      "assignments": 2
+    },
+    {
+      "scenario": "restraintPower",
+      "assignments": 2
+    },
+    {
+      "scenario": "mandatoryPower",
+      "assignments": 2
+    },
+    {
+      "scenario": "section12GNALimitsRecovery",
+      "assignments": 2
+    },
+    {
+      "scenario": "otherDamagesRightPreserved",
+      "assignments": 2
+    },
+    {
+      "scenario": "damages-action",
+      "assignments": 4096
+    },
+    {
+      "scenario": "care-reduction",
+      "assignments": 4096
+    },
+    {
+      "scenario": "court-reduction-amount",
+      "assignments": 3
+    },
+    {
+      "scenario": "consumer-commission",
+      "assignments": 32
+    },
+    {
+      "scenario": "dealer-commission",
+      "assignments": 32
+    },
+    {
+      "scenario": "prima-facie",
+      "assignments": 224
+    },
+    {
+      "scenario": "sealed-document",
+      "assignments": 4
+    },
+    {
+      "scenario": "action-time",
+      "assignments": 4
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "12GD",
+      "note": "The draft omits consent, interim and variation powers and the undertaking rules."
+    },
+    {
+      "provision": "12GF",
+      "note": "The draft omits the six-year period, involved defendants and the specific conditions for the 12DA reduction."
+    },
+    {
+      "provision": "12GFA",
+      "note": "The draft omits the separate dealer and warranty route and the statutory valuation reference."
+    },
+    {
+      "provision": "12GG",
+      "note": "The draft omits the sealed-document proof route and overstates the connection to unconscionable conduct."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3045,
+    "generated_tokens": 624,
+    "load_duration_ns": 542470141,
+    "total_duration_ns": 7466693586
+  },
+  "limits": "Legal findings, court discretion, valuation and other statutory limits are supplied."
+}

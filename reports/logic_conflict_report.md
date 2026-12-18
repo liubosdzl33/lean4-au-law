@@ -5026,3 +5026,13 @@ cancellation of the order. The screened execution route excludes
 cancellation. An indemnity is void under section 12GBD only to the extent
 it contravenes the prohibition. The compensation duties depend on the
 court's assessment of the specified orders and fine.
+
+## ASIC remedies
+
+The [remedies model](../docs/ASIC_REMEDIES.md) adds sections 12GD, 12GF,
+12GFA and 12GG. The [interaction checks](rule_conflict_checks.json)
+show that consent can support an injunction without subsection (1)
+satisfaction. They distinguish the public-applicant undertaking restriction
+from the Minister's undertaking route and exclude intentional or fraudulent
+causation from the specified 12DA damages reduction. Other limits on recovery
+require separate assessment.

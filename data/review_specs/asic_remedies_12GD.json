@@ -1,0 +1,261 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GD",
+  "provision_key": "v3:d50ea22215680baabc2412c91643741314c7b7dd22efaed9909de1a7400611f7",
+  "provision_sha256": "f550bf09513e533fb1a8fa8dc3b2c95fdb66b58487b9913a4b9def46356dda42",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GD": {
+      "start": 0,
+      "end": 3014,
+      "sha256": "f550bf09513e533fb1a8fa8dc3b2c95fdb66b58487b9913a4b9def46356dda42"
+    },
+    "12GD(1)": {
+      "start": 17,
+      "end": 822,
+      "sha256": "66ba5d577d3921378d4a8f2cf9938c6ac5e37b32524ca68b835fc9e1c3a0723d"
+    },
+    "12GD(2)": {
+      "start": 823,
+      "end": 1171,
+      "sha256": "37113fb02e7205873cab19c7ee7b3a3f56d5c9c7fcb70acd6fc734380a692ba0"
+    },
+    "12GD(3)": {
+      "start": 1172,
+      "end": 1336,
+      "sha256": "7eab9e8af91407adbdcecbcf4ff6828b3416a256f7dec3d511c2a7badf047f39"
+    },
+    "12GD(4)": {
+      "start": 1337,
+      "end": 1421,
+      "sha256": "7ddaa743ee06662b841607c60718439074a71fa517da97b919f00a51fd9d5259"
+    },
+    "12GD(5)": {
+      "start": 1422,
+      "end": 1904,
+      "sha256": "5097d8a5c8e673fe6e97d203170a76458e153501c2c8c405e9573dc9d7a501dc"
+    },
+    "12GD(6)": {
+      "start": 1905,
+      "end": 2417,
+      "sha256": "f212b9ab6d33e04a6ff00608bcee8e57d811f8160d8b40d19735ea8df804ff8c"
+    },
+    "12GD(7)": {
+      "start": 2418,
+      "end": 2682,
+      "sha256": "09c7020cd6cadc03f9cfadbbcbafecddd41f2c9ef69765d4566de4dfbf6cba1d"
+    },
+    "12GD(8)": {
+      "start": 2683,
+      "end": 3014,
+      "sha256": "b09912af22d6615c3e85528944ae2d0224823ec5d11795b79bd66e5a8c7254c5"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gd_injunction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "application",
+        "courtSatisfied",
+        "coveredDivision",
+        "contravenes",
+        "attempts",
+        "aids",
+        "induces",
+        "knowinglyConcerned",
+        "conspires"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "application"
+          },
+          {
+            "var": "courtSatisfied"
+          },
+          {
+            "var": "coveredDivision"
+          },
+          {
+            "or": [
+              {
+                "var": "contravenes"
+              },
+              {
+                "var": "attempts"
+              },
+              {
+                "var": "aids"
+              },
+              {
+                "var": "induces"
+              },
+              {
+                "var": "knowinglyConcerned"
+              },
+              {
+                "var": "conspires"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "On application by the Minister, ASIC or any other person, the Court may grant appropriate terms on satisfaction of actual or proposed conduct of a listed kind.",
+      "passage_ids": [
+        "12GD(1)"
+      ]
+    },
+    {
+      "id": "asic_12gd_consent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "application",
+        "allPartiesConsent",
+        "courtAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "application"
+          },
+          {
+            "var": "allPartiesConsent"
+          },
+          {
+            "var": "courtAppropriate"
+          }
+        ]
+      },
+      "review_note": "The Court may grant by consent on an application even without satisfaction of subsection (1) conduct.",
+      "passage_ids": [
+        "12GD(2)"
+      ]
+    },
+    {
+      "id": "asic_12gd_interim",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "pendingSubsection1Application",
+        "courtConsidersDesirable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pendingSubsection1Application"
+          },
+          {
+            "var": "courtConsidersDesirable"
+          }
+        ]
+      },
+      "review_note": "The Court may grant an interim injunction pending determination if it considers this desirable.",
+      "passage_ids": [
+        "12GD(3)"
+      ]
+    },
+    {
+      "id": "asic_12gd_vary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "grantedUnder1Or3"
+      ],
+      "formula": {
+        "var": "grantedUnder1Or3"
+      },
+      "review_note": "The Court may rescind or vary an injunction granted under subsection (1) or (3).",
+      "passage_ids": [
+        "12GD(4)"
+      ]
+    },
+    {
+      "id": "asic_12gd_restrain",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "powerOtherwiseAvailable"
+      ],
+      "formula": {
+        "var": "powerOtherwiseAvailable"
+      },
+      "review_note": "Prior conduct, intention to repeat and imminent substantial damage are not necessary conditions for the restraint power.",
+      "passage_ids": [
+        "12GD(5)"
+      ]
+    },
+    {
+      "id": "asic_12gd_require",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "powerOtherwiseAvailable"
+      ],
+      "formula": {
+        "var": "powerOtherwiseAvailable"
+      },
+      "review_note": "Prior failure, intention to repeat failure and imminent substantial damage are not necessary conditions for the mandatory-act power.",
+      "passage_ids": [
+        "12GD(6)"
+      ]
+    },
+    {
+      "id": "asic_12gd_no_undertaking",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "ministerOrASICApplication",
+        "interimConditionDamagesUndertaking"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "ministerOrASICApplication"
+          },
+          {
+            "var": "interimConditionDamagesUndertaking"
+          }
+        ]
+      },
+      "review_note": "For a Minister or ASIC application the Court must not require an undertaking as to damages as a condition of an interim injunction.",
+      "passage_ids": [
+        "12GD(7)"
+      ]
+    },
+    {
+      "id": "asic_12gd_accept_undertaking",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "subsection7Applies",
+        "wouldRequireDamagesOrCosts",
+        "ministerGivesUndertaking"
+      ],
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "subsection7Applies"
+            }
+          },
+          {
+            "var": "wouldRequireDamagesOrCosts"
+          },
+          {
+            "var": "ministerGivesUndertaking"
+          }
+        ]
+      },
+      "review_note": "Outside subsection (7), the Court must accept the Minister’s undertaking in the specified circumstances and require no further undertaking.",
+      "passage_ids": [
+        "12GD(8)"
+      ]
+    }
+  ]
+}

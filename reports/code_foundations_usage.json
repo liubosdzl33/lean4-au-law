@@ -1,0 +1,307 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/code_foundations_checkpoint.json",
+      "sha256": "15b0f6eb20cf9ef8a607879a8426e0f5d8c4182f27f23b98777e0d9c0f98afaa",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "code-foundation-code-offences",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1523.22,
+                "prompt_sha256": "cb41acc01c380040fc136466eafb1d14054caf816d621314f5c7819f1760eb38",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 335,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 130,
+                "load_duration_ns": 138154883,
+                "input_vocabulary": [
+                  "offence_against_code"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "code-foundation-other-offences",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1737.13,
+                "prompt_sha256": "369cc248a71bb0e57f0803dd1347ed3185f233b2d8b4f67b9a03163ed9df1589",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 382,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 160,
+                "load_duration_ns": 129071797,
+                "input_vocabulary": [
+                  "other_offence",
+                  "on_or_after15_december2001"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "code-foundation-section116",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1191.49,
+                "prompt_sha256": "961a73f23cbea358307bfb06f32f83f78762fa36930b53632291bbb28a3241a6",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 350,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 99,
+                "load_duration_ns": 137918354,
+                "input_vocabulary": [
+                  "offence"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "code-foundation-intoxication-scope",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1921.72,
+                "prompt_sha256": "60fc1fe1b6bf337f9b59b6891c62495a1989b8a3be3c47ebd3712196cbb8e589",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 423,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 180,
+                "load_duration_ns": 129612381,
+                "input_vocabulary": [
+                  "offence",
+                  "specified426",
+                  "specified427",
+                  "division8"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "code-foundation-interpretation",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2073.99,
+                "prompt_sha256": "56cb2fec5f6e2aa0ef17bab71847d99f2a9cfa2f3e8776c167e7bf187ab04f5e",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 418,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 183,
+                "load_duration_ns": 134750977,
+                "input_vocabulary": [
+                  "interpreting_specified",
+                  "other_chapter_provision"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "code-foundation-elements",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1392.33,
+                "prompt_sha256": "682ca3d1d876aa4760e25dc68f353e373361cc918ee2cccbfc831b4414a06b37",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 367,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 112,
+                "load_duration_ns": 142768307,
+                "input_vocabulary": [
+                  "physical_element",
+                  "fault_element"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "code-foundation-no-fault",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1525.65,
+                "prompt_sha256": "5666f6e750f29319a63a04e3323f246a0e599dfc624cbc8419f275ce6fcb89f0",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 363,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 125,
+                "load_duration_ns": 138420191,
+                "input_vocabulary": [
+                  "law_provides_no_fault",
+                  "physical_element"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "code-foundation-different-fault",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1524.03,
+                "prompt_sha256": "031998064f2e825769aabc6a6a6e3b498c8d99032ffbf093c130c11021e87a22",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 355,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 130,
+                "load_duration_ns": 134222099,
+                "input_vocabulary": [
+                  "law_provides_different_faults",
+                  "different_physical_elements"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "code-foundation-physical-proof",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1550.07,
+                "prompt_sha256": "0e74ce1fb2a283a66529166ce74038eeaba4f4d8a52a2227f04a2ee9c6baedde",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 467,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 136,
+                "load_duration_ns": 133382274,
+                "input_vocabulary": [
+                  "relevant_physical_element",
+                  "physical_proved"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "code-foundation-fault-required",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1836.73,
+                "prompt_sha256": "1b4098cd5f6e9ae8a2c4f45ca16b1832e23bbe81f3c41b5eeab7ba74fbe3f452",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 472,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 144,
+                "load_duration_ns": 136415583,
+                "input_vocabulary": [
+                  "relevant_physical_element",
+                  "fault_required"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "code-foundation-element-proof",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2731.88,
+                "prompt_sha256": "2d0de768a97050fdebb4b1cfe7f53000418d4ddbaee23b95a914cd02b1af2d3b",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 493,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 259,
+                "load_duration_ns": 129960443,
+                "input_vocabulary": [
+                  "relevant_physical_element",
+                  "physical_proved",
+                  "fault_required",
+                  "one_fault_proved"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "code-foundation-missing-fault",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1958.03,
+                "prompt_sha256": "3bd3b27a10ae77a8665dc24ccf4dbf8b16b553cc683fd990222febf9342a14f4",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 481,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 175,
+                "load_duration_ns": 140810263,
+                "input_vocabulary": [
+                  "relevant_physical_element",
+                  "fault_required",
+                  "one_fault_proved"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 12,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 4906,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 1833,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 20966.27,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

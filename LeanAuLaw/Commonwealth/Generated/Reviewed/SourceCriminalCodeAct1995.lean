@@ -10876,6 +10876,231 @@ theorem code_impairment_delusion_limit_depends_on_delusionCausedByImpairment :
 theorem code_impairment_delusion_limit_rejecting_assignment :
     code_impairment_delusion_limit false false = false := rfl
 
+/- Reviewed on 2026-12-18. Chapter 2 applies to offences against the Code.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.1 — Purpose and application / Division 2 / section 2.2 Application / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 6949082a5fa225afa8d75cdbe22ac41349a5da4e3a769263ab97e1201203bc66. -/
+def code_foundation_code_offences (offenceAgainstCode : Bool) : Bool :=
+  offenceAgainstCode
+theorem code_foundation_code_offences_satisfying_assignment :
+    code_foundation_code_offences true = true := rfl
+theorem code_foundation_code_offences_depends_on_offenceAgainstCode :
+    (code_foundation_code_offences false = false) ∧
+      code_foundation_code_offences true = true := by constructor <;> rfl
+theorem code_foundation_code_offences_rejecting_assignment :
+    code_foundation_code_offences false = false := rfl
+
+/- Reviewed on 2026-12-18. Subject to section 2.3, Chapter 2 applies to other offences on and after 15 December 2001.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.1 — Purpose and application / Division 2 / section 2.2 Application / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 6949082a5fa225afa8d75cdbe22ac41349a5da4e3a769263ab97e1201203bc66. -/
+def code_foundation_other_offences (otherOffence onOrAfter15December2001 : Bool) : Bool :=
+  (otherOffence && onOrAfter15December2001)
+theorem code_foundation_other_offences_satisfying_assignment :
+    code_foundation_other_offences true true = true := rfl
+theorem code_foundation_other_offences_depends_on_otherOffence :
+    (code_foundation_other_offences false true = false) ∧
+      code_foundation_other_offences true true = true := by constructor <;> rfl
+theorem code_foundation_other_offences_depends_on_onOrAfter15December2001 :
+    (code_foundation_other_offences true false = false) ∧
+      code_foundation_other_offences true true = true := by constructor <;> rfl
+theorem code_foundation_other_offences_rejecting_assignment :
+    code_foundation_other_offences false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 11.6 applies to all offences. The rule does not determine the content of section 11.6.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.1 — Purpose and application / Division 2 / section 2.2 Application / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 6949082a5fa225afa8d75cdbe22ac41349a5da4e3a769263ab97e1201203bc66. -/
+def code_foundation_section116 (offence : Bool) : Bool :=
+  offence
+theorem code_foundation_section116_satisfying_assignment :
+    code_foundation_section116 true = true := rfl
+theorem code_foundation_section116_depends_on_offence :
+    (code_foundation_section116 false = false) ∧
+      code_foundation_section116 true = true := by constructor <;> rfl
+theorem code_foundation_section116_rejecting_assignment :
+    code_foundation_section116 false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections 4.2(6) and (7) and Division 8 apply to all offences.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.1 — Purpose and application / Division 2 / section 2.3 Application of provisions relating to intoxication.
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 027ea59d8d0b4c13b6b0f0d840ea180b409d76e45ab8138f350800f5f186c587. -/
+def code_foundation_intoxication_scope (offence specified426 specified427 division8 : Bool) : Bool :=
+  (offence && (specified426 || specified427 || division8))
+theorem code_foundation_intoxication_scope_satisfying_assignment :
+    code_foundation_intoxication_scope true false false true = true := rfl
+theorem code_foundation_intoxication_scope_depends_on_offence :
+    (code_foundation_intoxication_scope false false false true = false) ∧
+      code_foundation_intoxication_scope true false false true = true := by constructor <;> rfl
+theorem code_foundation_intoxication_scope_depends_on_specified426 :
+    (code_foundation_intoxication_scope true false false false = false) ∧
+      code_foundation_intoxication_scope true true false false = true := by constructor <;> rfl
+theorem code_foundation_intoxication_scope_depends_on_specified427 :
+    (code_foundation_intoxication_scope true false false false = false) ∧
+      code_foundation_intoxication_scope true false true false = true := by constructor <;> rfl
+theorem code_foundation_intoxication_scope_depends_on_division8 :
+    (code_foundation_intoxication_scope true false false false = false) ∧
+      code_foundation_intoxication_scope true false false true = true := by constructor <;> rfl
+theorem code_foundation_intoxication_scope_rejecting_assignment :
+    code_foundation_intoxication_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Other Chapter 2 provisions may be considered when interpreting the specified provisions, whether or not they apply to the offence.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.1 — Purpose and application / Division 2 / section 2.3 Application of provisions relating to intoxication.
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 027ea59d8d0b4c13b6b0f0d840ea180b409d76e45ab8138f350800f5f186c587. -/
+def code_foundation_interpretation (interpretingSpecified otherChapterProvision : Bool) : Bool :=
+  (interpretingSpecified && otherChapterProvision)
+theorem code_foundation_interpretation_satisfying_assignment :
+    code_foundation_interpretation true true = true := rfl
+theorem code_foundation_interpretation_depends_on_interpretingSpecified :
+    (code_foundation_interpretation false true = false) ∧
+      code_foundation_interpretation true true = true := by constructor <;> rfl
+theorem code_foundation_interpretation_depends_on_otherChapterProvision :
+    (code_foundation_interpretation true false = false) ∧
+      code_foundation_interpretation true true = true := by constructor <;> rfl
+theorem code_foundation_interpretation_rejecting_assignment :
+    code_foundation_interpretation false false = false := rfl
+
+/- Reviewed on 2026-12-18. An offence consists of physical and fault elements, subject to the offence-creating law in subsections (2) and (3). The inputs classify elements, rather than requiring fault for every element.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 3 — General / section 3.1 Elements / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: ad87c578468c166ae12ac33e0a59633663a7626a46fdcc0c19414b08d97d6028. -/
+def code_foundation_elements (physicalElement faultElement : Bool) : Bool :=
+  (physicalElement || faultElement)
+theorem code_foundation_elements_satisfying_assignment :
+    code_foundation_elements false true = true := rfl
+theorem code_foundation_elements_depends_on_physicalElement :
+    (code_foundation_elements false false = false) ∧
+      code_foundation_elements true false = true := by constructor <;> rfl
+theorem code_foundation_elements_depends_on_faultElement :
+    (code_foundation_elements false false = false) ∧
+      code_foundation_elements false true = true := by constructor <;> rfl
+theorem code_foundation_elements_rejecting_assignment :
+    code_foundation_elements false false = false := rfl
+
+/- Reviewed on 2026-12-18. The offence-creating law may provide that one or more physical elements have no fault element.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 3 — General / section 3.1 Elements / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: ad87c578468c166ae12ac33e0a59633663a7626a46fdcc0c19414b08d97d6028. -/
+def code_foundation_no_fault (lawProvidesNoFault physicalElement : Bool) : Bool :=
+  (lawProvidesNoFault && physicalElement)
+theorem code_foundation_no_fault_satisfying_assignment :
+    code_foundation_no_fault true true = true := rfl
+theorem code_foundation_no_fault_depends_on_lawProvidesNoFault :
+    (code_foundation_no_fault false true = false) ∧
+      code_foundation_no_fault true true = true := by constructor <;> rfl
+theorem code_foundation_no_fault_depends_on_physicalElement :
+    (code_foundation_no_fault true false = false) ∧
+      code_foundation_no_fault true true = true := by constructor <;> rfl
+theorem code_foundation_no_fault_rejecting_assignment :
+    code_foundation_no_fault false false = false := rfl
+
+/- Reviewed on 2026-12-18. The offence-creating law may provide different fault elements for different physical elements.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 3 — General / section 3.1 Elements / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: ad87c578468c166ae12ac33e0a59633663a7626a46fdcc0c19414b08d97d6028. -/
+def code_foundation_different_fault (lawProvidesDifferentFaults differentPhysicalElements : Bool) : Bool :=
+  (lawProvidesDifferentFaults && differentPhysicalElements)
+theorem code_foundation_different_fault_satisfying_assignment :
+    code_foundation_different_fault true true = true := rfl
+theorem code_foundation_different_fault_depends_on_lawProvidesDifferentFaults :
+    (code_foundation_different_fault false true = false) ∧
+      code_foundation_different_fault true true = true := by constructor <;> rfl
+theorem code_foundation_different_fault_depends_on_differentPhysicalElements :
+    (code_foundation_different_fault true false = false) ∧
+      code_foundation_different_fault true true = true := by constructor <;> rfl
+theorem code_foundation_different_fault_rejecting_assignment :
+    code_foundation_different_fault false false = false := rfl
+
+/- Reviewed on 2026-12-18. Each physical element relevant to establishing guilt under the offence law must be proved.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 3 — General / section 3.2 Establishing guilt in respect of offences.
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 860c4a002fbdab661241c1d7420ca26ec81ed61201a9802b60946e688f7aba6e. -/
+def code_foundation_physical_proof (relevantPhysicalElement physicalProved : Bool) : Bool :=
+  (relevantPhysicalElement && physicalProved)
+theorem code_foundation_physical_proof_satisfying_assignment :
+    code_foundation_physical_proof true true = true := rfl
+theorem code_foundation_physical_proof_depends_on_relevantPhysicalElement :
+    (code_foundation_physical_proof false true = false) ∧
+      code_foundation_physical_proof true true = true := by constructor <;> rfl
+theorem code_foundation_physical_proof_depends_on_physicalProved :
+    (code_foundation_physical_proof true false = false) ∧
+      code_foundation_physical_proof true true = true := by constructor <;> rfl
+theorem code_foundation_physical_proof_rejecting_assignment :
+    code_foundation_physical_proof false false = false := rfl
+
+/- Reviewed on 2026-12-18. For each relevant physical element for which a fault element is required, one such fault element must be proved.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 3 — General / section 3.2 Establishing guilt in respect of offences.
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 860c4a002fbdab661241c1d7420ca26ec81ed61201a9802b60946e688f7aba6e. -/
+def code_foundation_fault_required (relevantPhysicalElement faultRequired : Bool) : Bool :=
+  (relevantPhysicalElement && faultRequired)
+theorem code_foundation_fault_required_satisfying_assignment :
+    code_foundation_fault_required true true = true := rfl
+theorem code_foundation_fault_required_depends_on_relevantPhysicalElement :
+    (code_foundation_fault_required false true = false) ∧
+      code_foundation_fault_required true true = true := by constructor <;> rfl
+theorem code_foundation_fault_required_depends_on_faultRequired :
+    (code_foundation_fault_required true false = false) ∧
+      code_foundation_fault_required true true = true := by constructor <;> rfl
+theorem code_foundation_fault_required_rejecting_assignment :
+    code_foundation_fault_required false false = false := rfl
+
+/- Reviewed on 2026-12-18. For the supplied element, the proof requirement is met when it is irrelevant or its physical element and any required fault are proved. This is not a complete guilt determination.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 3 — General / section 3.2 Establishing guilt in respect of offences.
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 860c4a002fbdab661241c1d7420ca26ec81ed61201a9802b60946e688f7aba6e. -/
+def code_foundation_element_proof (relevantPhysicalElement physicalProved faultRequired oneFaultProved : Bool) : Bool :=
+  ((!relevantPhysicalElement) || (physicalProved && ((!faultRequired) || oneFaultProved)))
+theorem code_foundation_element_proof_satisfying_assignment :
+    code_foundation_element_proof false false false false = true := rfl
+theorem code_foundation_element_proof_depends_on_relevantPhysicalElement :
+    (code_foundation_element_proof false false false false = true) ∧
+      code_foundation_element_proof true false false false = false := by constructor <;> rfl
+theorem code_foundation_element_proof_depends_on_physicalProved :
+    (code_foundation_element_proof true false false false = false) ∧
+      code_foundation_element_proof true true false false = true := by constructor <;> rfl
+theorem code_foundation_element_proof_depends_on_faultRequired :
+    (code_foundation_element_proof true true false false = true) ∧
+      code_foundation_element_proof true true true false = false := by constructor <;> rfl
+theorem code_foundation_element_proof_depends_on_oneFaultProved :
+    (code_foundation_element_proof true true true false = false) ∧
+      code_foundation_element_proof true true true true = true := by constructor <;> rfl
+theorem code_foundation_element_proof_rejecting_assignment :
+    code_foundation_element_proof true false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Failure to prove a required fault element for a relevant physical element leaves the section 3.2(b) requirement unmet.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 3 — General / section 3.2 Establishing guilt in respect of offences.
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 860c4a002fbdab661241c1d7420ca26ec81ed61201a9802b60946e688f7aba6e. -/
+def code_foundation_missing_fault (relevantPhysicalElement faultRequired oneFaultProved : Bool) : Bool :=
+  ((relevantPhysicalElement && faultRequired) && (!oneFaultProved))
+theorem code_foundation_missing_fault_satisfying_assignment :
+    code_foundation_missing_fault true true false = true := rfl
+theorem code_foundation_missing_fault_depends_on_relevantPhysicalElement :
+    (code_foundation_missing_fault false true false = false) ∧
+      code_foundation_missing_fault true true false = true := by constructor <;> rfl
+theorem code_foundation_missing_fault_depends_on_faultRequired :
+    (code_foundation_missing_fault true false false = false) ∧
+      code_foundation_missing_fault true true false = true := by constructor <;> rfl
+theorem code_foundation_missing_fault_depends_on_oneFaultProved :
+    (code_foundation_missing_fault true true false = true) ∧
+      code_foundation_missing_fault true true true = false := by constructor <;> rfl
+theorem code_foundation_missing_fault_rejecting_assignment :
+    code_foundation_missing_fault false false false = false := rfl
+
 def criminal_code_act_1995_s4_1_physical_element_category_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -16215,5 +16440,149 @@ theorem code_impairment_delusion_limit_input_assignments_are_distinct : (boolean
 theorem code_impairment_delusion_limit_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem code_impairment_delusion_limit_truth_table_true_count : booleanTrueCount code_impairment_delusion_limit_truth_table = 1 := by decide
 theorem code_impairment_delusion_limit_truth_table_false_count : booleanFalseCount code_impairment_delusion_limit_truth_table = 3 := by decide
+
+def code_foundation_code_offences_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offenceAgainstCode] =>
+        code_foundation_code_offences offenceAgainstCode
+    | _ => false)
+theorem code_foundation_code_offences_truth_table_row_count : code_foundation_code_offences_truth_table.length = 2 := by simp [code_foundation_code_offences_truth_table, booleanAssignments_length]
+theorem code_foundation_code_offences_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem code_foundation_code_offences_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem code_foundation_code_offences_truth_table_true_count : booleanTrueCount code_foundation_code_offences_truth_table = 1 := by decide
+theorem code_foundation_code_offences_truth_table_false_count : booleanFalseCount code_foundation_code_offences_truth_table = 1 := by decide
+
+def code_foundation_other_offences_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [otherOffence, onOrAfter15December2001] =>
+        code_foundation_other_offences otherOffence onOrAfter15December2001
+    | _ => false)
+theorem code_foundation_other_offences_truth_table_row_count : code_foundation_other_offences_truth_table.length = 4 := by simp [code_foundation_other_offences_truth_table, booleanAssignments_length]
+theorem code_foundation_other_offences_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem code_foundation_other_offences_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem code_foundation_other_offences_truth_table_true_count : booleanTrueCount code_foundation_other_offences_truth_table = 1 := by decide
+theorem code_foundation_other_offences_truth_table_false_count : booleanFalseCount code_foundation_other_offences_truth_table = 3 := by decide
+
+def code_foundation_section116_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [offence] =>
+        code_foundation_section116 offence
+    | _ => false)
+theorem code_foundation_section116_truth_table_row_count : code_foundation_section116_truth_table.length = 2 := by simp [code_foundation_section116_truth_table, booleanAssignments_length]
+theorem code_foundation_section116_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem code_foundation_section116_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem code_foundation_section116_truth_table_true_count : booleanTrueCount code_foundation_section116_truth_table = 1 := by decide
+theorem code_foundation_section116_truth_table_false_count : booleanFalseCount code_foundation_section116_truth_table = 1 := by decide
+
+def code_foundation_intoxication_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [offence, specified426, specified427, division8] =>
+        code_foundation_intoxication_scope offence specified426 specified427 division8
+    | _ => false)
+theorem code_foundation_intoxication_scope_truth_table_row_count : code_foundation_intoxication_scope_truth_table.length = 16 := by simp [code_foundation_intoxication_scope_truth_table, booleanAssignments_length]
+theorem code_foundation_intoxication_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem code_foundation_intoxication_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem code_foundation_intoxication_scope_truth_table_true_count : booleanTrueCount code_foundation_intoxication_scope_truth_table = 7 := by decide
+theorem code_foundation_intoxication_scope_truth_table_false_count : booleanFalseCount code_foundation_intoxication_scope_truth_table = 9 := by decide
+
+def code_foundation_interpretation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [interpretingSpecified, otherChapterProvision] =>
+        code_foundation_interpretation interpretingSpecified otherChapterProvision
+    | _ => false)
+theorem code_foundation_interpretation_truth_table_row_count : code_foundation_interpretation_truth_table.length = 4 := by simp [code_foundation_interpretation_truth_table, booleanAssignments_length]
+theorem code_foundation_interpretation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem code_foundation_interpretation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem code_foundation_interpretation_truth_table_true_count : booleanTrueCount code_foundation_interpretation_truth_table = 1 := by decide
+theorem code_foundation_interpretation_truth_table_false_count : booleanFalseCount code_foundation_interpretation_truth_table = 3 := by decide
+
+def code_foundation_elements_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [physicalElement, faultElement] =>
+        code_foundation_elements physicalElement faultElement
+    | _ => false)
+theorem code_foundation_elements_truth_table_row_count : code_foundation_elements_truth_table.length = 4 := by simp [code_foundation_elements_truth_table, booleanAssignments_length]
+theorem code_foundation_elements_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem code_foundation_elements_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem code_foundation_elements_truth_table_true_count : booleanTrueCount code_foundation_elements_truth_table = 3 := by decide
+theorem code_foundation_elements_truth_table_false_count : booleanFalseCount code_foundation_elements_truth_table = 1 := by decide
+
+def code_foundation_no_fault_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [lawProvidesNoFault, physicalElement] =>
+        code_foundation_no_fault lawProvidesNoFault physicalElement
+    | _ => false)
+theorem code_foundation_no_fault_truth_table_row_count : code_foundation_no_fault_truth_table.length = 4 := by simp [code_foundation_no_fault_truth_table, booleanAssignments_length]
+theorem code_foundation_no_fault_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem code_foundation_no_fault_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem code_foundation_no_fault_truth_table_true_count : booleanTrueCount code_foundation_no_fault_truth_table = 1 := by decide
+theorem code_foundation_no_fault_truth_table_false_count : booleanFalseCount code_foundation_no_fault_truth_table = 3 := by decide
+
+def code_foundation_different_fault_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [lawProvidesDifferentFaults, differentPhysicalElements] =>
+        code_foundation_different_fault lawProvidesDifferentFaults differentPhysicalElements
+    | _ => false)
+theorem code_foundation_different_fault_truth_table_row_count : code_foundation_different_fault_truth_table.length = 4 := by simp [code_foundation_different_fault_truth_table, booleanAssignments_length]
+theorem code_foundation_different_fault_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem code_foundation_different_fault_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem code_foundation_different_fault_truth_table_true_count : booleanTrueCount code_foundation_different_fault_truth_table = 1 := by decide
+theorem code_foundation_different_fault_truth_table_false_count : booleanFalseCount code_foundation_different_fault_truth_table = 3 := by decide
+
+def code_foundation_physical_proof_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [relevantPhysicalElement, physicalProved] =>
+        code_foundation_physical_proof relevantPhysicalElement physicalProved
+    | _ => false)
+theorem code_foundation_physical_proof_truth_table_row_count : code_foundation_physical_proof_truth_table.length = 4 := by simp [code_foundation_physical_proof_truth_table, booleanAssignments_length]
+theorem code_foundation_physical_proof_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem code_foundation_physical_proof_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem code_foundation_physical_proof_truth_table_true_count : booleanTrueCount code_foundation_physical_proof_truth_table = 1 := by decide
+theorem code_foundation_physical_proof_truth_table_false_count : booleanFalseCount code_foundation_physical_proof_truth_table = 3 := by decide
+
+def code_foundation_fault_required_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [relevantPhysicalElement, faultRequired] =>
+        code_foundation_fault_required relevantPhysicalElement faultRequired
+    | _ => false)
+theorem code_foundation_fault_required_truth_table_row_count : code_foundation_fault_required_truth_table.length = 4 := by simp [code_foundation_fault_required_truth_table, booleanAssignments_length]
+theorem code_foundation_fault_required_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem code_foundation_fault_required_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem code_foundation_fault_required_truth_table_true_count : booleanTrueCount code_foundation_fault_required_truth_table = 1 := by decide
+theorem code_foundation_fault_required_truth_table_false_count : booleanFalseCount code_foundation_fault_required_truth_table = 3 := by decide
+
+def code_foundation_element_proof_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [relevantPhysicalElement, physicalProved, faultRequired, oneFaultProved] =>
+        code_foundation_element_proof relevantPhysicalElement physicalProved faultRequired oneFaultProved
+    | _ => false)
+theorem code_foundation_element_proof_truth_table_row_count : code_foundation_element_proof_truth_table.length = 16 := by simp [code_foundation_element_proof_truth_table, booleanAssignments_length]
+theorem code_foundation_element_proof_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem code_foundation_element_proof_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem code_foundation_element_proof_truth_table_true_count : booleanTrueCount code_foundation_element_proof_truth_table = 11 := by decide
+theorem code_foundation_element_proof_truth_table_false_count : booleanFalseCount code_foundation_element_proof_truth_table = 5 := by decide
+
+def code_foundation_missing_fault_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [relevantPhysicalElement, faultRequired, oneFaultProved] =>
+        code_foundation_missing_fault relevantPhysicalElement faultRequired oneFaultProved
+    | _ => false)
+theorem code_foundation_missing_fault_truth_table_row_count : code_foundation_missing_fault_truth_table.length = 8 := by simp [code_foundation_missing_fault_truth_table, booleanAssignments_length]
+theorem code_foundation_missing_fault_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem code_foundation_missing_fault_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem code_foundation_missing_fault_truth_table_true_count : booleanTrueCount code_foundation_missing_fault_truth_table = 1 := by decide
+theorem code_foundation_missing_fault_truth_table_false_count : booleanFalseCount code_foundation_missing_fault_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

@@ -1,0 +1,165 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:17:09.793325+00:00",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "provision": "3.2",
+  "provision_key": "v3:ba40e57189df41d2a771a563decb82960d77d224dc335fbee68f97e673316195",
+  "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 3 — General / section 3.2 Establishing guilt in respect of offences",
+  "extractor_version": 5,
+  "provision_sha256": "860c4a002fbdab661241c1d7420ca26ec81ed61201a9802b60946e688f7aba6e",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 506,
+    "sha256": "860c4a002fbdab661241c1d7420ca26ec81ed61201a9802b60946e688f7aba6e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. For the supplied element, the proof requirement is met when it is irrelevant or its physical element and any required fault are proved. This is not a complete guilt determination. Name the rule code_foundation_element_proof.",
+  "usage": {
+    "elapsed_ms": 2731.88,
+    "prompt_sha256": "2d0de768a97050fdebb4b1cfe7f53000418d4ddbaee23b95a914cd02b1af2d3b",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 493,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 259,
+    "load_duration_ns": 129960443,
+    "input_vocabulary": [
+      "relevant_physical_element",
+      "physical_proved",
+      "fault_required",
+      "one_fault_proved"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2731.88,
+        "prompt_sha256": "2d0de768a97050fdebb4b1cfe7f53000418d4ddbaee23b95a914cd02b1af2d3b",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 493,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 259,
+        "load_duration_ns": 129960443,
+        "input_vocabulary": [
+          "relevant_physical_element",
+          "physical_proved",
+          "fault_required",
+          "one_fault_proved"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "code_foundation_element_proof",
+    "meaning": "true means the proof requirement is met when it is irrelevant or its physical element and any required fault are proved",
+    "inputs": [
+      "relevant_physical_element",
+      "physical_proved",
+      "fault_required",
+      "one_fault_proved"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "relevant_physical_element",
+          "value": false
+        },
+        {
+          "input": "physical_proved",
+          "value": true
+        },
+        {
+          "input": "fault_required",
+          "value": false
+        },
+        {
+          "input": "one_fault_proved",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "relevant_physical_element",
+          "value": true
+        },
+        {
+          "input": "physical_proved",
+          "value": true
+        },
+        {
+          "input": "fault_required",
+          "value": true
+        },
+        {
+          "input": "one_fault_proved",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3, L4",
+    "limitations": [
+      "does not model the full guilt determination process",
+      "does not model the interaction with criminal responsibility or jurisdiction",
+      "does not model the specific fault elements for each physical element"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "not": {
+              "var": "relevant_physical_element"
+            }
+          },
+          {
+            "var": "physical_proved"
+          },
+          {
+            "not": {
+              "var": "fault_required"
+            }
+          },
+          {
+            "var": "one_fault_proved"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "relevant_physical_element"
+          },
+          {
+            "var": "physical_proved"
+          },
+          {
+            "var": "fault_required"
+          },
+          {
+            "var": "one_fault_proved"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 142,
+    "end": 397,
+    "sha256": "26ea8bf9f0f1aa14f50ef9d3236eebcb4eeaac79b327bfbea195a76e9f931dea"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 2,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:16:36.879552+00:00",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "provision": "2.3",
+  "provision_key": "v3:8f3d5dce6b5418897f9cd6bc63ce975ac8107b3f223fb4827c45ce5095734cde",
+  "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.1 — Purpose and application / Division 2 / section 2.3 Application of provisions relating to intoxication",
+  "extractor_version": 5,
+  "provision_sha256": "027ea59d8d0b4c13b6b0f0d840ea180b409d76e45ab8138f350800f5f186c587",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 325,
+    "sha256": "027ea59d8d0b4c13b6b0f0d840ea180b409d76e45ab8138f350800f5f186c587"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Other Chapter 2 provisions may be considered when interpreting the specified provisions, whether or not they apply to the offence. Name the rule code_foundation_interpretation.",
+  "usage": {
+    "elapsed_ms": 2073.99,
+    "prompt_sha256": "56cb2fec5f6e2aa0ef17bab71847d99f2a9cfa2f3e8776c167e7bf187ab04f5e",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 418,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 183,
+    "load_duration_ns": 134750977,
+    "input_vocabulary": [
+      "interpreting_specified",
+      "other_chapter_provision"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2073.99,
+        "prompt_sha256": "56cb2fec5f6e2aa0ef17bab71847d99f2a9cfa2f3e8776c167e7bf187ab04f5e",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 418,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 183,
+        "load_duration_ns": 134750977,
+        "input_vocabulary": [
+          "interpreting_specified",
+          "other_chapter_provision"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "code_foundation_interpretation",
+    "meaning": "true means other chapter provisions may be considered when interpreting specified provisions, regardless of applicability to the offence",
+    "inputs": [
+      "interpreting_specified",
+      "other_chapter_provision"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "interpreting_specified",
+          "value": true
+        },
+        {
+          "input": "other_chapter_provision",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "does not model the specific conditions under which other provisions apply",
+      "does not model the exclusions or limitations on the use of other provisions",
+      "does not model the distinction between applicability and interpretive use"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "interpreting_specified"
+      },
+      {
+        "var": "other_chapter_provision"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 325,
+    "sha256": "027ea59d8d0b4c13b6b0f0d840ea180b409d76e45ab8138f350800f5f186c587"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

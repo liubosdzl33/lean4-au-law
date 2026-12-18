@@ -1,0 +1,90 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:16:56.908870+00:00",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "provision": "3.1",
+  "provision_key": "v3:18fb48066339e36f6bee86659f3d1308353701161c9b68c0e19a8d394cb0042b",
+  "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 3 — General / section 3.1 Elements",
+  "extractor_version": 5,
+  "provision_sha256": "ad87c578468c166ae12ac33e0a59633663a7626a46fdcc0c19414b08d97d6028",
+  "focus": "3",
+  "focus_span": {
+    "start": 202,
+    "end": 308,
+    "sha256": "204b6cc5e5620a5a3e5912c6fa84bfffe589444dc5b883b4e47ee5887f8d8a90"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The offence-creating law may provide different fault elements for different physical elements. Name the rule code_foundation_different_fault.",
+  "usage": {
+    "elapsed_ms": 1524.03,
+    "prompt_sha256": "031998064f2e825769aabc6a6a6e3b498c8d99032ffbf093c130c11021e87a22",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 355,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 130,
+    "load_duration_ns": 134222099,
+    "input_vocabulary": [
+      "law_provides_different_faults",
+      "different_physical_elements"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1524.03,
+        "prompt_sha256": "031998064f2e825769aabc6a6a6e3b498c8d99032ffbf093c130c11021e87a22",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 355,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 130,
+        "load_duration_ns": 134222099,
+        "input_vocabulary": [
+          "law_provides_different_faults",
+          "different_physical_elements"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "code_foundation_different_fault",
+    "meaning": "true means the law provides different fault elements for different physical elements",
+    "inputs": [
+      "law_provides_different_faults"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "law_provides_different_faults",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "different_physical_elements is not modeled as a separate condition",
+      "no explicit mention of fault elements in the source text beyond the general statement"
+    ]
+  },
+  "formula": {
+    "var": "law_provides_different_faults"
+  },
+  "evidence_span": {
+    "start": 202,
+    "end": 308,
+    "sha256": "204b6cc5e5620a5a3e5912c6fa84bfffe589444dc5b883b4e47ee5887f8d8a90"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

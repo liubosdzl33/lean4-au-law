@@ -208136,6 +208136,344 @@
       "excerpt_sha256": "047b89fee272d00984a4859cae4e02dc4e037f45bc21c2660a100ccb47765f40",
       "reviewed_on": "2026-12-18",
       "locator": "Part X — Criminal jurisdiction / Division 3 — Appeals / section 77 No other appeal"
+    },
+    {
+      "id": "code_foundation_code_offences",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Chapter 2 applies to offences against the Code.",
+      "boolean_inputs": [
+        "offenceAgainstCode"
+      ],
+      "formula": {
+        "var": "offenceAgainstCode"
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "2.2",
+      "provision_key": "v3:7d0f5a3e54e12dfda182c39d462fcf0f19b3cae1d55cef0aed025e00e359ce8b",
+      "extractor_version": 5,
+      "excerpt_sha256": "6949082a5fa225afa8d75cdbe22ac41349a5da4e3a769263ab97e1201203bc66",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.1 — Purpose and application / Division 2 / section 2.2 Application / subsection (1)"
+    },
+    {
+      "id": "code_foundation_other_offences",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subject to section 2.3, Chapter 2 applies to other offences on and after 15 December 2001.",
+      "boolean_inputs": [
+        "otherOffence",
+        "onOrAfter15December2001"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherOffence"
+          },
+          {
+            "var": "onOrAfter15December2001"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "2.2",
+      "provision_key": "v3:7d0f5a3e54e12dfda182c39d462fcf0f19b3cae1d55cef0aed025e00e359ce8b",
+      "extractor_version": 5,
+      "excerpt_sha256": "6949082a5fa225afa8d75cdbe22ac41349a5da4e3a769263ab97e1201203bc66",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.1 — Purpose and application / Division 2 / section 2.2 Application / subsection (2)"
+    },
+    {
+      "id": "code_foundation_section116",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 11.6 applies to all offences. The rule does not determine the content of section 11.6.",
+      "boolean_inputs": [
+        "offence"
+      ],
+      "formula": {
+        "var": "offence"
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "2.2",
+      "provision_key": "v3:7d0f5a3e54e12dfda182c39d462fcf0f19b3cae1d55cef0aed025e00e359ce8b",
+      "extractor_version": 5,
+      "excerpt_sha256": "6949082a5fa225afa8d75cdbe22ac41349a5da4e3a769263ab97e1201203bc66",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.1 — Purpose and application / Division 2 / section 2.2 Application / subsection (3)"
+    },
+    {
+      "id": "code_foundation_intoxication_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections 4.2(6) and (7) and Division 8 apply to all offences.",
+      "boolean_inputs": [
+        "offence",
+        "specified426",
+        "specified427",
+        "division8"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence"
+          },
+          {
+            "or": [
+              {
+                "var": "specified426"
+              },
+              {
+                "var": "specified427"
+              },
+              {
+                "var": "division8"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "2.3",
+      "provision_key": "v3:8f3d5dce6b5418897f9cd6bc63ce975ac8107b3f223fb4827c45ce5095734cde",
+      "extractor_version": 5,
+      "excerpt_sha256": "027ea59d8d0b4c13b6b0f0d840ea180b409d76e45ab8138f350800f5f186c587",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.1 — Purpose and application / Division 2 / section 2.3 Application of provisions relating to intoxication"
+    },
+    {
+      "id": "code_foundation_interpretation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other Chapter 2 provisions may be considered when interpreting the specified provisions, whether or not they apply to the offence.",
+      "boolean_inputs": [
+        "interpretingSpecified",
+        "otherChapterProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interpretingSpecified"
+          },
+          {
+            "var": "otherChapterProvision"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "2.3",
+      "provision_key": "v3:8f3d5dce6b5418897f9cd6bc63ce975ac8107b3f223fb4827c45ce5095734cde",
+      "extractor_version": 5,
+      "excerpt_sha256": "027ea59d8d0b4c13b6b0f0d840ea180b409d76e45ab8138f350800f5f186c587",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.1 — Purpose and application / Division 2 / section 2.3 Application of provisions relating to intoxication"
+    },
+    {
+      "id": "code_foundation_elements",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An offence consists of physical and fault elements, subject to the offence-creating law in subsections (2) and (3). The inputs classify elements, rather than requiring fault for every element.",
+      "boolean_inputs": [
+        "physicalElement",
+        "faultElement"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "physicalElement"
+          },
+          {
+            "var": "faultElement"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "3.1",
+      "provision_key": "v3:18fb48066339e36f6bee86659f3d1308353701161c9b68c0e19a8d394cb0042b",
+      "extractor_version": 5,
+      "excerpt_sha256": "ad87c578468c166ae12ac33e0a59633663a7626a46fdcc0c19414b08d97d6028",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 3 — General / section 3.1 Elements / subsection (1)"
+    },
+    {
+      "id": "code_foundation_no_fault",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence-creating law may provide that one or more physical elements have no fault element.",
+      "boolean_inputs": [
+        "lawProvidesNoFault",
+        "physicalElement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lawProvidesNoFault"
+          },
+          {
+            "var": "physicalElement"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "3.1",
+      "provision_key": "v3:18fb48066339e36f6bee86659f3d1308353701161c9b68c0e19a8d394cb0042b",
+      "extractor_version": 5,
+      "excerpt_sha256": "ad87c578468c166ae12ac33e0a59633663a7626a46fdcc0c19414b08d97d6028",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 3 — General / section 3.1 Elements / subsection (2)"
+    },
+    {
+      "id": "code_foundation_different_fault",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence-creating law may provide different fault elements for different physical elements.",
+      "boolean_inputs": [
+        "lawProvidesDifferentFaults",
+        "differentPhysicalElements"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lawProvidesDifferentFaults"
+          },
+          {
+            "var": "differentPhysicalElements"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "3.1",
+      "provision_key": "v3:18fb48066339e36f6bee86659f3d1308353701161c9b68c0e19a8d394cb0042b",
+      "extractor_version": 5,
+      "excerpt_sha256": "ad87c578468c166ae12ac33e0a59633663a7626a46fdcc0c19414b08d97d6028",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 3 — General / section 3.1 Elements / subsection (3)"
+    },
+    {
+      "id": "code_foundation_physical_proof",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Each physical element relevant to establishing guilt under the offence law must be proved.",
+      "boolean_inputs": [
+        "relevantPhysicalElement",
+        "physicalProved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantPhysicalElement"
+          },
+          {
+            "var": "physicalProved"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "3.2",
+      "provision_key": "v3:ba40e57189df41d2a771a563decb82960d77d224dc335fbee68f97e673316195",
+      "extractor_version": 5,
+      "excerpt_sha256": "860c4a002fbdab661241c1d7420ca26ec81ed61201a9802b60946e688f7aba6e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 3 — General / section 3.2 Establishing guilt in respect of offences"
+    },
+    {
+      "id": "code_foundation_fault_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For each relevant physical element for which a fault element is required, one such fault element must be proved.",
+      "boolean_inputs": [
+        "relevantPhysicalElement",
+        "faultRequired"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantPhysicalElement"
+          },
+          {
+            "var": "faultRequired"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "3.2",
+      "provision_key": "v3:ba40e57189df41d2a771a563decb82960d77d224dc335fbee68f97e673316195",
+      "extractor_version": 5,
+      "excerpt_sha256": "860c4a002fbdab661241c1d7420ca26ec81ed61201a9802b60946e688f7aba6e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 3 — General / section 3.2 Establishing guilt in respect of offences"
+    },
+    {
+      "id": "code_foundation_element_proof",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the supplied element, the proof requirement is met when it is irrelevant or its physical element and any required fault are proved. This is not a complete guilt determination.",
+      "boolean_inputs": [
+        "relevantPhysicalElement",
+        "physicalProved",
+        "faultRequired",
+        "oneFaultProved"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "relevantPhysicalElement"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "physicalProved"
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "faultRequired"
+                    }
+                  },
+                  {
+                    "var": "oneFaultProved"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "3.2",
+      "provision_key": "v3:ba40e57189df41d2a771a563decb82960d77d224dc335fbee68f97e673316195",
+      "extractor_version": 5,
+      "excerpt_sha256": "860c4a002fbdab661241c1d7420ca26ec81ed61201a9802b60946e688f7aba6e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 3 — General / section 3.2 Establishing guilt in respect of offences"
+    },
+    {
+      "id": "code_foundation_missing_fault",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Failure to prove a required fault element for a relevant physical element leaves the section 3.2(b) requirement unmet.",
+      "boolean_inputs": [
+        "relevantPhysicalElement",
+        "faultRequired",
+        "oneFaultProved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "relevantPhysicalElement"
+              },
+              {
+                "var": "faultRequired"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "oneFaultProved"
+            }
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "3.2",
+      "provision_key": "v3:ba40e57189df41d2a771a563decb82960d77d224dc335fbee68f97e673316195",
+      "extractor_version": 5,
+      "excerpt_sha256": "860c4a002fbdab661241c1d7420ca26ec81ed61201a9802b60946e688f7aba6e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 3 — General / section 3.2 Establishing guilt in respect of offences"
     }
   ]
 }

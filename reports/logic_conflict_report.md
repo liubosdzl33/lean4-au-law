@@ -11,7 +11,7 @@ Australian legislation.
 
 
 The [configured interaction audit](rule_conflict_checks.json) passes all
-1,234 checks. Of these, 203 have expected overlapping routes or effects.
+1,242 checks. Of these, 206 have expected overlapping routes or effects.
 Overlap may indicate a statutory override or distinct effects. It does not
 establish a contradiction. This audit does not cover every Australian law.
 
@@ -5520,3 +5520,9 @@ The [review model](../docs/JUDICIARY_REVIEW.md) adds fourteen configured
 checks for reservation modes, counsel timing, venue, evidence grounds,
 certificate effects and special leave. Two scenarios expect overlap
 between separate powers or procedural stages.
+
+## Criminal Code foundations
+
+The [foundation model](../docs/CODE_FOUNDATIONS.md) adds eight checks for
+chapter scope, intoxication provisions and element proof. Three scenarios
+expect overlap between separate scopes or permissions.

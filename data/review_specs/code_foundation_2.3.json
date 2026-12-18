@@ -1,0 +1,77 @@
+{
+  "source_key": "criminal-code-act-1995",
+  "version_id": "C2026C00550",
+  "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+  "provision": "2.3",
+  "provision_key": "v3:8f3d5dce6b5418897f9cd6bc63ce975ac8107b3f223fb4827c45ce5095734cde",
+  "provision_sha256": "027ea59d8d0b4c13b6b0f0d840ea180b409d76e45ab8138f350800f5f186c587",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "2.3": {
+      "start": 0,
+      "end": 325,
+      "sha256": "027ea59d8d0b4c13b6b0f0d840ea180b409d76e45ab8138f350800f5f186c587"
+    }
+  },
+  "rules": [
+    {
+      "id": "code_foundation_intoxication_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "offence",
+        "specified426",
+        "specified427",
+        "division8"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "offence"
+          },
+          {
+            "or": [
+              {
+                "var": "specified426"
+              },
+              {
+                "var": "specified427"
+              },
+              {
+                "var": "division8"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsections 4.2(6) and (7) and Division 8 apply to all offences.",
+      "passage_ids": [
+        "2.3"
+      ]
+    },
+    {
+      "id": "code_foundation_interpretation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "interpretingSpecified",
+        "otherChapterProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "interpretingSpecified"
+          },
+          {
+            "var": "otherChapterProvision"
+          }
+        ]
+      },
+      "review_note": "Other Chapter 2 provisions may be considered when interpreting the specified provisions, whether or not they apply to the offence.",
+      "passage_ids": [
+        "2.3"
+      ]
+    }
+  ]
+}

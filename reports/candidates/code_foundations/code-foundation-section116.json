@@ -1,0 +1,88 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:16:28.318605+00:00",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "provision": "2.2",
+  "provision_key": "v3:7d0f5a3e54e12dfda182c39d462fcf0f19b3cae1d55cef0aed025e00e359ce8b",
+  "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.1 — Purpose and application / Division 2 / section 2.2 Application",
+  "extractor_version": 5,
+  "provision_sha256": "6949082a5fa225afa8d75cdbe22ac41349a5da4e3a769263ab97e1201203bc66",
+  "focus": "3",
+  "focus_span": {
+    "start": 178,
+    "end": 219,
+    "sha256": "e73f96d061c56271f803bf9113c1fe3adb3451f4d3462f47537a38657606f45f"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 11.6 applies to all offences. The rule does not determine the content of section 11.6. Name the rule code_foundation_section116.",
+  "usage": {
+    "elapsed_ms": 1191.49,
+    "prompt_sha256": "961a73f23cbea358307bfb06f32f83f78762fa36930b53632291bbb28a3241a6",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 350,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 99,
+    "load_duration_ns": 137918354,
+    "input_vocabulary": [
+      "offence"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1191.49,
+        "prompt_sha256": "961a73f23cbea358307bfb06f32f83f78762fa36930b53632291bbb28a3241a6",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 350,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 99,
+        "load_duration_ns": 137918354,
+        "input_vocabulary": [
+          "offence"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "code_foundation_section116",
+    "meaning": "true means section 11.6 applies to all offences",
+    "inputs": [
+      "offence"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "offence",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the content of section 11.6 is not determined by this rule",
+      "the application of section 11.6 is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "offence"
+  },
+  "evidence_span": {
+    "start": 178,
+    "end": 219,
+    "sha256": "e73f96d061c56271f803bf9113c1fe3adb3451f4d3462f47537a38657606f45f"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

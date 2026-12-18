@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "9de5392e978441d4e33beeaf39d5a1db87c86e87075a704cb4370f92ae2d9b1d",
+  "scenarios_sha256": "3a313f9b6b9bda4b677fe33f90170fde5b82e6b80b199b21628366461cb4c4e0",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -30424,6 +30424,200 @@
           "source_key": "judiciary-act-1903",
           "provision": "77",
           "sha256": "7dd78efd0f734796e22cb217aedeb016ce5abb7a62f48ab3a1c84f0597eaf851"
+        }
+      ]
+    },
+    {
+      "id": "code-foundation-offence-classes",
+      "interpretation": "An offence against the Code is distinct from an other offence for section 2.2.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 2,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_foundation_code_offences",
+          "source_key": "criminal-code-act-1995",
+          "provision": "2.2",
+          "sha256": "c3496bbd886fd421c916b06e7d440d9279b5b7e5e0de90516cd6995ce22be915"
+        },
+        {
+          "id": "code_foundation_other_offences",
+          "source_key": "criminal-code-act-1995",
+          "provision": "2.2",
+          "sha256": "b177bf03311e20fd44e0f766045733c7dd5c05eb1af53dad2bdc05cbde966fc5"
+        }
+      ]
+    },
+    {
+      "id": "code-foundation-special-before-date",
+      "interpretation": "A specified intoxication provision may apply even where the general chapter does not.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 4,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "code": false,
+          "date": false,
+          "specified": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_foundation_code_offences",
+          "source_key": "criminal-code-act-1995",
+          "provision": "2.2",
+          "sha256": "c3496bbd886fd421c916b06e7d440d9279b5b7e5e0de90516cd6995ce22be915"
+        },
+        {
+          "id": "code_foundation_intoxication_scope",
+          "source_key": "criminal-code-act-1995",
+          "provision": "2.3",
+          "sha256": "e8995324537d2e31f2fd21f3e94da1b1a3955b1314b1ce139aef120d722388ab"
+        },
+        {
+          "id": "code_foundation_other_offences",
+          "source_key": "criminal-code-act-1995",
+          "provision": "2.2",
+          "sha256": "b177bf03311e20fd44e0f766045733c7dd5c05eb1af53dad2bdc05cbde966fc5"
+        }
+      ]
+    },
+    {
+      "id": "code-foundation-interpretation-outside-scope",
+      "interpretation": "Other Chapter 2 provisions may be considered for the specified interpretation even if they do not apply.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "interpreting": true,
+          "other": true,
+          "applies": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_foundation_interpretation",
+          "source_key": "criminal-code-act-1995",
+          "provision": "2.3",
+          "sha256": "18f1d70c8acab5984d11282bd7747c0a0d85f7fb20f6fec5801632cbbca2549f"
+        }
+      ]
+    },
+    {
+      "id": "code-foundation-missing-fault",
+      "interpretation": "An unproved required fault prevents satisfaction for a relevant element.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 11,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_foundation_element_proof",
+          "source_key": "criminal-code-act-1995",
+          "provision": "3.2",
+          "sha256": "edcba3851df2ca232e98099f848a4f9bcb2dc61e791a0bc614431d11765501bf"
+        },
+        {
+          "id": "code_foundation_missing_fault",
+          "source_key": "criminal-code-act-1995",
+          "provision": "3.2",
+          "sha256": "b044f00c217c949c78c0dafb0a0b324cb3d3a0e8330ee5f068c76b2ef8aa5cd5"
+        }
+      ]
+    },
+    {
+      "id": "code-foundation-physical-proof",
+      "interpretation": "A relevant physical element must be proved even where no fault is required.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 11,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_foundation_element_proof",
+          "source_key": "criminal-code-act-1995",
+          "provision": "3.2",
+          "sha256": "edcba3851df2ca232e98099f848a4f9bcb2dc61e791a0bc614431d11765501bf"
+        }
+      ]
+    },
+    {
+      "id": "code-foundation-fault-scope",
+      "interpretation": "The section 3.2(b) requirement concerns a relevant physical element.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_foundation_fault_required",
+          "source_key": "criminal-code-act-1995",
+          "provision": "3.2",
+          "sha256": "c5b04a1b51a1808816bf7176b9e485cd1a6ebf723efb30082775ce40f5fdb00e"
+        }
+      ]
+    },
+    {
+      "id": "code-foundation-no-fault-route",
+      "interpretation": "A no-fault provision and a fault requirement for another element may coexist.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 2,
+      "barred": 4,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "law": true,
+          "physical": true,
+          "required": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_foundation_no_fault",
+          "source_key": "criminal-code-act-1995",
+          "provision": "3.1",
+          "sha256": "1d27a49374dc18446baaf94c25946ce4a0c20543622092882067c2034828808d"
+        }
+      ]
+    },
+    {
+      "id": "code-foundation-different-faults",
+      "interpretation": "The selected permission concerns different physical elements.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_foundation_different_fault",
+          "source_key": "criminal-code-act-1995",
+          "provision": "3.1",
+          "sha256": "b12556b62a9c1c916625d5aba65d5daa7740d5892e97e690088c3d526cd262cb"
         }
       ]
     }

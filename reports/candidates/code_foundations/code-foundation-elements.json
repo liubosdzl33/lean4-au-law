@@ -1,0 +1,101 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:16:49.431002+00:00",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "provision": "3.1",
+  "provision_key": "v3:18fb48066339e36f6bee86659f3d1308353701161c9b68c0e19a8d394cb0042b",
+  "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 3 — General / section 3.1 Elements",
+  "extractor_version": 5,
+  "provision_sha256": "ad87c578468c166ae12ac33e0a59633663a7626a46fdcc0c19414b08d97d6028",
+  "focus": "1",
+  "focus_span": {
+    "start": 13,
+    "end": 78,
+    "sha256": "fd0398c5b63eb3b30867bcb32ffb93dc6157b0558df9d6638eae802b1e85ec8c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. An offence consists of physical and fault elements, subject to the offence-creating law in subsections (2) and (3). The inputs classify elements, rather than requiring fault for every element. Name the rule code_foundation_elements.",
+  "usage": {
+    "elapsed_ms": 1392.33,
+    "prompt_sha256": "682ca3d1d876aa4760e25dc68f353e373361cc918ee2cccbfc831b4414a06b37",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 367,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 112,
+    "load_duration_ns": 142768307,
+    "input_vocabulary": [
+      "physical_element",
+      "fault_element"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1392.33,
+        "prompt_sha256": "682ca3d1d876aa4760e25dc68f353e373361cc918ee2cccbfc831b4414a06b37",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 367,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 112,
+        "load_duration_ns": 142768307,
+        "input_vocabulary": [
+          "physical_element",
+          "fault_element"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "code_foundation_elements",
+    "meaning": "true means both physical_element and fault_element are present",
+    "inputs": [
+      "physical_element",
+      "fault_element"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "physical_element",
+          "value": true
+        },
+        {
+          "input": "fault_element",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific requirements of subsections (2) and (3)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "physical_element"
+      },
+      {
+        "var": "fault_element"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 13,
+    "end": 77,
+    "sha256": "77d63f3277716ddf2ecf65c1f51a9c334361169f4b180d1b01855d90aa125d32"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

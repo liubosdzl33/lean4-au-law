@@ -1,0 +1,151 @@
+{
+  "jobs": [
+    {
+      "name": "code-foundation-code-offences",
+      "source_key": "criminal-code-act-1995",
+      "provision_key": "v3:7d0f5a3e54e12dfda182c39d462fcf0f19b3cae1d55cef0aed025e00e359ce8b",
+      "focus": "1",
+      "task": "Propose this gate for review. Chapter 2 applies to offences against the Code. Name the rule code_foundation_code_offences.",
+      "input_vocabulary": [
+        "offence_against_code"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "code-foundation-other-offences",
+      "source_key": "criminal-code-act-1995",
+      "provision_key": "v3:7d0f5a3e54e12dfda182c39d462fcf0f19b3cae1d55cef0aed025e00e359ce8b",
+      "focus": "2",
+      "task": "Propose this gate for review. Subject to section 2.3, Chapter 2 applies to other offences on and after 15 December 2001. Name the rule code_foundation_other_offences.",
+      "input_vocabulary": [
+        "other_offence",
+        "on_or_after15_december2001"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "code-foundation-section116",
+      "source_key": "criminal-code-act-1995",
+      "provision_key": "v3:7d0f5a3e54e12dfda182c39d462fcf0f19b3cae1d55cef0aed025e00e359ce8b",
+      "focus": "3",
+      "task": "Propose this gate for review. Section 11.6 applies to all offences. The rule does not determine the content of section 11.6. Name the rule code_foundation_section116.",
+      "input_vocabulary": [
+        "offence"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "code-foundation-intoxication-scope",
+      "source_key": "criminal-code-act-1995",
+      "provision_key": "v3:8f3d5dce6b5418897f9cd6bc63ce975ac8107b3f223fb4827c45ce5095734cde",
+      "focus": "",
+      "task": "Propose this gate for review. Subsections 4.2(6) and (7) and Division 8 apply to all offences. Name the rule code_foundation_intoxication_scope.",
+      "input_vocabulary": [
+        "offence",
+        "specified426",
+        "specified427",
+        "division8"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "code-foundation-interpretation",
+      "source_key": "criminal-code-act-1995",
+      "provision_key": "v3:8f3d5dce6b5418897f9cd6bc63ce975ac8107b3f223fb4827c45ce5095734cde",
+      "focus": "",
+      "task": "Propose this gate for review. Other Chapter 2 provisions may be considered when interpreting the specified provisions, whether or not they apply to the offence. Name the rule code_foundation_interpretation.",
+      "input_vocabulary": [
+        "interpreting_specified",
+        "other_chapter_provision"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "code-foundation-elements",
+      "source_key": "criminal-code-act-1995",
+      "provision_key": "v3:18fb48066339e36f6bee86659f3d1308353701161c9b68c0e19a8d394cb0042b",
+      "focus": "1",
+      "task": "Propose this gate for review. An offence consists of physical and fault elements, subject to the offence-creating law in subsections (2) and (3). The inputs classify elements, rather than requiring fault for every element. Name the rule code_foundation_elements.",
+      "input_vocabulary": [
+        "physical_element",
+        "fault_element"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "code-foundation-no-fault",
+      "source_key": "criminal-code-act-1995",
+      "provision_key": "v3:18fb48066339e36f6bee86659f3d1308353701161c9b68c0e19a8d394cb0042b",
+      "focus": "2",
+      "task": "Propose this gate for review. The offence-creating law may provide that one or more physical elements have no fault element. Name the rule code_foundation_no_fault.",
+      "input_vocabulary": [
+        "law_provides_no_fault",
+        "physical_element"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "code-foundation-different-fault",
+      "source_key": "criminal-code-act-1995",
+      "provision_key": "v3:18fb48066339e36f6bee86659f3d1308353701161c9b68c0e19a8d394cb0042b",
+      "focus": "3",
+      "task": "Propose this gate for review. The offence-creating law may provide different fault elements for different physical elements. Name the rule code_foundation_different_fault.",
+      "input_vocabulary": [
+        "law_provides_different_faults",
+        "different_physical_elements"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "code-foundation-physical-proof",
+      "source_key": "criminal-code-act-1995",
+      "provision_key": "v3:ba40e57189df41d2a771a563decb82960d77d224dc335fbee68f97e673316195",
+      "focus": "",
+      "task": "Propose this gate for review. Each physical element relevant to establishing guilt under the offence law must be proved. Name the rule code_foundation_physical_proof.",
+      "input_vocabulary": [
+        "relevant_physical_element",
+        "physical_proved"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "code-foundation-fault-required",
+      "source_key": "criminal-code-act-1995",
+      "provision_key": "v3:ba40e57189df41d2a771a563decb82960d77d224dc335fbee68f97e673316195",
+      "focus": "",
+      "task": "Propose this gate for review. For each relevant physical element for which a fault element is required, one such fault element must be proved. Name the rule code_foundation_fault_required.",
+      "input_vocabulary": [
+        "relevant_physical_element",
+        "fault_required"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "code-foundation-element-proof",
+      "source_key": "criminal-code-act-1995",
+      "provision_key": "v3:ba40e57189df41d2a771a563decb82960d77d224dc335fbee68f97e673316195",
+      "focus": "",
+      "task": "Propose this gate for review. For the supplied element, the proof requirement is met when it is irrelevant or its physical element and any required fault are proved. This is not a complete guilt determination. Name the rule code_foundation_element_proof.",
+      "input_vocabulary": [
+        "relevant_physical_element",
+        "physical_proved",
+        "fault_required",
+        "one_fault_proved"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "code-foundation-missing-fault",
+      "source_key": "criminal-code-act-1995",
+      "provision_key": "v3:ba40e57189df41d2a771a563decb82960d77d224dc335fbee68f97e673316195",
+      "focus": "",
+      "task": "Propose this gate for review. Failure to prove a required fault element for a relevant physical element leaves the section 3.2(b) requirement unmet. Name the rule code_foundation_missing_fault.",
+      "input_vocabulary": [
+        "relevant_physical_element",
+        "fault_required",
+        "one_fault_proved"
+      ],
+      "constrain_evidence": true
+    }
+  ]
+}

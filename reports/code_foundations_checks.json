@@ -1,0 +1,30 @@
+{
+  "specs_sha256": {
+    "code_foundation_2.2.json": "fa5788a3e09f16fc073aa195fae777fbd0597661c487fe5c3699a1e171659153",
+    "code_foundation_2.3.json": "d05be7293fa8798ca252c372f4829642e9a02c75306c318f2af8e660061c900d",
+    "code_foundation_3.1.json": "da346edc4b47c3956834938ae104788bca3637a81309133c8bc31d36bd942373",
+    "code_foundation_3.2.json": "7362cc345ad5323a966f493d016a0f100edb110660ada2fea470f4030aad9d46"
+  },
+  "cases": {
+    "code_offences": 2,
+    "section116": 2,
+    "physical_proof": 4,
+    "fault_required": 4,
+    "no_fault": 4,
+    "different_fault": 4,
+    "interpretation": 4,
+    "elements": 4,
+    "other_offences": 4,
+    "intoxication_scope": 16,
+    "element_proof": 16,
+    "missing_fault": 8,
+    "chapterApplies": 8,
+    "intoxicationProvisionApplies": 16,
+    "elementRequirement": 48,
+    "mistake92": 3,
+    "elementsProved": 4
+  },
+  "generated_sha256": "d0f8e792fe95b9392f996878c7b7458a170bea40dbe980000c590cb24ca5585f",
+  "composition_sha256": "87453558825ffc51d3b0bd90e82702deb3a9beb76d250994d79f889b7c509c69",
+  "limits": "Proof findings, relevant elements and liability classifications are supplied. The list must be complete. These checks do not establish guilt."
+}

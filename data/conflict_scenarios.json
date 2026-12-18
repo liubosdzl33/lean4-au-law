@@ -50195,6 +50195,290 @@
       },
       "expect": "disjoint",
       "interpretation": "The preceding appeal routes are excepted from this bar."
+    },
+    {
+      "id": "code-foundation-offence-classes",
+      "variables": [
+        "code",
+        "date"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "code_foundation_code_offences",
+          "inputs": {
+            "offenceAgainstCode": {
+              "var": "code"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "code_foundation_other_offences",
+          "inputs": {
+            "otherOffence": {
+              "not": {
+                "var": "code"
+              }
+            },
+            "onOrAfter15December2001": {
+              "var": "date"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An offence against the Code is distinct from an other offence for section 2.2."
+    },
+    {
+      "id": "code-foundation-special-before-date",
+      "variables": [
+        "code",
+        "date",
+        "specified"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "code_foundation_intoxication_scope",
+          "inputs": {
+            "offence": true,
+            "specified426": {
+              "var": "specified"
+            },
+            "specified427": false,
+            "division8": false
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "or": [
+            {
+              "rule": {
+                "id": "code_foundation_code_offences",
+                "inputs": {
+                  "offenceAgainstCode": {
+                    "var": "code"
+                  }
+                }
+              }
+            },
+            {
+              "rule": {
+                "id": "code_foundation_other_offences",
+                "inputs": {
+                  "otherOffence": {
+                    "not": {
+                      "var": "code"
+                    }
+                  },
+                  "onOrAfter15December2001": {
+                    "var": "date"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A specified intoxication provision may apply even where the general chapter does not."
+    },
+    {
+      "id": "code-foundation-interpretation-outside-scope",
+      "variables": [
+        "interpreting",
+        "other",
+        "applies"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "code_foundation_interpretation",
+          "inputs": {
+            "interpretingSpecified": {
+              "var": "interpreting"
+            },
+            "otherChapterProvision": {
+              "var": "other"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "applies"
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Other Chapter 2 provisions may be considered for the specified interpretation even if they do not apply."
+    },
+    {
+      "id": "code-foundation-missing-fault",
+      "variables": [
+        "relevant",
+        "physical",
+        "required",
+        "fault"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "code_foundation_element_proof",
+          "inputs": {
+            "relevantPhysicalElement": {
+              "var": "relevant"
+            },
+            "physicalProved": {
+              "var": "physical"
+            },
+            "faultRequired": {
+              "var": "required"
+            },
+            "oneFaultProved": {
+              "var": "fault"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "code_foundation_missing_fault",
+          "inputs": {
+            "relevantPhysicalElement": {
+              "var": "relevant"
+            },
+            "faultRequired": {
+              "var": "required"
+            },
+            "oneFaultProved": {
+              "var": "fault"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An unproved required fault prevents satisfaction for a relevant element."
+    },
+    {
+      "id": "code-foundation-physical-proof",
+      "variables": [
+        "relevant",
+        "physical",
+        "required",
+        "fault"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "code_foundation_element_proof",
+          "inputs": {
+            "relevantPhysicalElement": {
+              "var": "relevant"
+            },
+            "physicalProved": {
+              "var": "physical"
+            },
+            "faultRequired": {
+              "var": "required"
+            },
+            "oneFaultProved": {
+              "var": "fault"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "relevant"
+          },
+          {
+            "not": {
+              "var": "physical"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A relevant physical element must be proved even where no fault is required."
+    },
+    {
+      "id": "code-foundation-fault-scope",
+      "variables": [
+        "relevant",
+        "required"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "code_foundation_fault_required",
+          "inputs": {
+            "relevantPhysicalElement": {
+              "var": "relevant"
+            },
+            "faultRequired": {
+              "var": "required"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "relevant"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 3.2(b) requirement concerns a relevant physical element."
+    },
+    {
+      "id": "code-foundation-no-fault-route",
+      "variables": [
+        "law",
+        "physical",
+        "required"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "code_foundation_no_fault",
+          "inputs": {
+            "lawProvidesNoFault": {
+              "var": "law"
+            },
+            "physicalElement": {
+              "var": "physical"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "required"
+      },
+      "expect": "overlap",
+      "interpretation": "A no-fault provision and a fault requirement for another element may coexist."
+    },
+    {
+      "id": "code-foundation-different-faults",
+      "variables": [
+        "law",
+        "different"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "code_foundation_different_fault",
+          "inputs": {
+            "lawProvidesDifferentFaults": {
+              "var": "law"
+            },
+            "differentPhysicalElements": {
+              "var": "different"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "different"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The selected permission concerns different physical elements."
     }
   ]
 }

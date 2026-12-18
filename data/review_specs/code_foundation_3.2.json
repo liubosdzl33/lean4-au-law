@@ -1,0 +1,155 @@
+{
+  "source_key": "criminal-code-act-1995",
+  "version_id": "C2026C00550",
+  "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+  "provision": "3.2",
+  "provision_key": "v3:ba40e57189df41d2a771a563decb82960d77d224dc335fbee68f97e673316195",
+  "provision_sha256": "860c4a002fbdab661241c1d7420ca26ec81ed61201a9802b60946e688f7aba6e",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "3.2": {
+      "start": 0,
+      "end": 506,
+      "sha256": "860c4a002fbdab661241c1d7420ca26ec81ed61201a9802b60946e688f7aba6e"
+    },
+    "3.2(a)": {
+      "start": 142,
+      "end": 262,
+      "sha256": "1088e388c03e0c6f3c13ba2af31967aaf5a579862db90c506b9e7552bee79960"
+    },
+    "3.2(b)": {
+      "start": 262,
+      "end": 506,
+      "sha256": "3361527344ae0e15e3015a413a30774e2eb09f40f20ba4b51fd140f0f5a9b9e3"
+    }
+  },
+  "rules": [
+    {
+      "id": "code_foundation_physical_proof",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "relevantPhysicalElement",
+        "physicalProved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantPhysicalElement"
+          },
+          {
+            "var": "physicalProved"
+          }
+        ]
+      },
+      "review_note": "Each physical element relevant to establishing guilt under the offence law must be proved.",
+      "passage_ids": [
+        "3.2",
+        "3.2(a)"
+      ]
+    },
+    {
+      "id": "code_foundation_fault_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "relevantPhysicalElement",
+        "faultRequired"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantPhysicalElement"
+          },
+          {
+            "var": "faultRequired"
+          }
+        ]
+      },
+      "review_note": "For each relevant physical element for which a fault element is required, one such fault element must be proved.",
+      "passage_ids": [
+        "3.2",
+        "3.2(b)"
+      ]
+    },
+    {
+      "id": "code_foundation_element_proof",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "relevantPhysicalElement",
+        "physicalProved",
+        "faultRequired",
+        "oneFaultProved"
+      ],
+      "formula": {
+        "or": [
+          {
+            "not": {
+              "var": "relevantPhysicalElement"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "physicalProved"
+              },
+              {
+                "or": [
+                  {
+                    "not": {
+                      "var": "faultRequired"
+                    }
+                  },
+                  {
+                    "var": "oneFaultProved"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For the supplied element, the proof requirement is met when it is irrelevant or its physical element and any required fault are proved. This is not a complete guilt determination.",
+      "passage_ids": [
+        "3.2",
+        "3.2(b)"
+      ]
+    },
+    {
+      "id": "code_foundation_missing_fault",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "relevantPhysicalElement",
+        "faultRequired",
+        "oneFaultProved"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "relevantPhysicalElement"
+              },
+              {
+                "var": "faultRequired"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "oneFaultProved"
+            }
+          }
+        ]
+      },
+      "review_note": "Failure to prove a required fault element for a relevant physical element leaves the section 3.2(b) requirement unmet.",
+      "passage_ids": [
+        "3.2",
+        "3.2(b)"
+      ]
+    }
+  ]
+}

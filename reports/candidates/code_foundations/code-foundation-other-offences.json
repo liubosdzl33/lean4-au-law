@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:16:20.572629+00:00",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "provision": "2.2",
+  "provision_key": "v3:7d0f5a3e54e12dfda182c39d462fcf0f19b3cae1d55cef0aed025e00e359ce8b",
+  "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.1 — Purpose and application / Division 2 / section 2.2 Application",
+  "extractor_version": 5,
+  "provision_sha256": "6949082a5fa225afa8d75cdbe22ac41349a5da4e3a769263ab97e1201203bc66",
+  "focus": "2",
+  "focus_span": {
+    "start": 76,
+    "end": 178,
+    "sha256": "c96f481ea3b0c717bd3da8b1f91f578d18dc47a8323a07185bf3e72be9617518"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subject to section 2.3, Chapter 2 applies to other offences on and after 15 December 2001. Name the rule code_foundation_other_offences.",
+  "usage": {
+    "elapsed_ms": 1737.13,
+    "prompt_sha256": "369cc248a71bb0e57f0803dd1347ed3185f233b2d8b4f67b9a03163ed9df1589",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 382,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 160,
+    "load_duration_ns": 129071797,
+    "input_vocabulary": [
+      "other_offence",
+      "on_or_after15_december2001"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1737.13,
+        "prompt_sha256": "369cc248a71bb0e57f0803dd1347ed3185f233b2d8b4f67b9a03163ed9df1589",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 382,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 160,
+        "load_duration_ns": 129071797,
+        "input_vocabulary": [
+          "other_offence",
+          "on_or_after15_december2001"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "code_foundation_other_offences",
+    "meaning": "true means the rule applies to other offences on and after 15 December 2001",
+    "inputs": [
+      "other_offence",
+      "on_or_after15_december2001"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "other_offence",
+          "value": true
+        },
+        {
+          "input": "on_or_after15_december2001",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "Does not model the exception in section 2.3",
+      "Does not model the scope of 'other offences'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "other_offence"
+      },
+      {
+        "var": "on_or_after15_december2001"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 76,
+    "end": 177,
+    "sha256": "50febb0b668668a9e6b883169d94d8e078ecaeb60d095051d61cc1da7a0e541e"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

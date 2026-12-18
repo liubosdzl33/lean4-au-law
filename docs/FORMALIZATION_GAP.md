@@ -6,8 +6,8 @@ hashes and matches section text hashes and labels. For version 5 rules it also
 requires the provision key.
 
 The current manifest contains 25 Commonwealth sources and 25,386 extracted
-heading candidates. **1,717** have at least one matching rule and **23,669**
-have none. All **6,493** ledger rules match a heading. These counts describe
+heading candidates. **1,735** have at least one matching rule and **23,651**
+have none. All **6,576** ledger rules match a heading. These counts describe
 the parser and the ledger. A heading with a rule can still contain many
 unmodeled conditions. The figures do not measure the proportion of Australian
 law verified in Lean.
@@ -228,3 +228,9 @@ and statutory priority.
 The [review model](JUDICIARY_REVIEW.md) adds 37 rules for sections 69, 70A
 and 71–77. Its 386 finite cases and fourteen configured interactions cover
 selected reservation, judgment, evidence and appeal screens.
+
+## Criminal Code foundations
+
+The [foundation model](CODE_FOUNDATIONS.md) adds twelve rules for sections
+2.2–3.2. Its 151 finite cases and eight configured interactions cover chapter
+scope, intoxication provisions and element-proof requirements.

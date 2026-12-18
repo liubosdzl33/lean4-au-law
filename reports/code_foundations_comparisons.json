@@ -1,0 +1,584 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-code-offences.json",
+      "candidate_sha256": "4d0070484cb65448cb537ce9adf06345aa2c439ae68528234ee78b71ef853358",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "provision_key": "v3:7d0f5a3e54e12dfda182c39d462fcf0f19b3cae1d55cef0aed025e00e359ce8b",
+      "reviewed_rule": "code_foundation_code_offences",
+      "reviewed_formula_sha256": "00ee0d822e16fbf5b209fb2f2ff11548aa93a732af6c76313b43f82c3caaadcd",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-other-offences.json",
+      "candidate_sha256": "8de502fd65d785b8459402b7992baa18055d1a00309d00882cb06506b05c8ed7",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "provision_key": "v3:7d0f5a3e54e12dfda182c39d462fcf0f19b3cae1d55cef0aed025e00e359ce8b",
+      "reviewed_rule": "code_foundation_other_offences",
+      "reviewed_formula_sha256": "4c85d57c3be42976087ff3c18e636ee83d3f34baa15890e1699ed9aff8bcbf0b",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-section116.json",
+      "candidate_sha256": "70bdf855d541d82bf89e063543a35cd6055a4e1235c3f3b76b9d34adcbc7d2fe",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "provision_key": "v3:7d0f5a3e54e12dfda182c39d462fcf0f19b3cae1d55cef0aed025e00e359ce8b",
+      "reviewed_rule": "code_foundation_section116",
+      "reviewed_formula_sha256": "64e224edab0511446e1e547fe6877bcdc6eb08830a83dde48fc04e7e544e26e5",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-intoxication-scope.json",
+      "candidate_sha256": "fd0ff950a57d9fb3b820d2588412fb9227ca7f85c6b41774c5f245888da007d4",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "provision_key": "v3:8f3d5dce6b5418897f9cd6bc63ce975ac8107b3f223fb4827c45ce5095734cde",
+      "reviewed_rule": "code_foundation_intoxication_scope",
+      "reviewed_formula_sha256": "61fc408bb0930ba97088ecdeef5bed40baa4d25378640d3aec8bd760d98734f2",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review.",
+      "assignments": 16,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "division8": false,
+            "offence": true,
+            "specified426": false,
+            "specified427": true
+          },
+          "candidate_inputs": {
+            "offence": true,
+            "specified426": false,
+            "specified427": true,
+            "division8": false
+          },
+          "reviewed_inputs": {
+            "offence": true,
+            "specified426": false,
+            "specified427": true,
+            "division8": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "division8": false,
+            "offence": true,
+            "specified426": true,
+            "specified427": false
+          },
+          "candidate_inputs": {
+            "offence": true,
+            "specified426": true,
+            "specified427": false,
+            "division8": false
+          },
+          "reviewed_inputs": {
+            "offence": true,
+            "specified426": true,
+            "specified427": false,
+            "division8": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "division8": false,
+            "offence": true,
+            "specified426": true,
+            "specified427": true
+          },
+          "candidate_inputs": {
+            "offence": true,
+            "specified426": true,
+            "specified427": true,
+            "division8": false
+          },
+          "reviewed_inputs": {
+            "offence": true,
+            "specified426": true,
+            "specified427": true,
+            "division8": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "division8": true,
+            "offence": true,
+            "specified426": false,
+            "specified427": false
+          },
+          "candidate_inputs": {
+            "offence": true,
+            "specified426": false,
+            "specified427": false,
+            "division8": true
+          },
+          "reviewed_inputs": {
+            "offence": true,
+            "specified426": false,
+            "specified427": false,
+            "division8": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "division8": true,
+            "offence": true,
+            "specified426": false,
+            "specified427": true
+          },
+          "candidate_inputs": {
+            "offence": true,
+            "specified426": false,
+            "specified427": true,
+            "division8": true
+          },
+          "reviewed_inputs": {
+            "offence": true,
+            "specified426": false,
+            "specified427": true,
+            "division8": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "division8": true,
+            "offence": true,
+            "specified426": true,
+            "specified427": false
+          },
+          "candidate_inputs": {
+            "offence": true,
+            "specified426": true,
+            "specified427": false,
+            "division8": true
+          },
+          "reviewed_inputs": {
+            "offence": true,
+            "specified426": true,
+            "specified427": false,
+            "division8": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-interpretation.json",
+      "candidate_sha256": "567605e9e166c96fd0a77dad7a9a043fe0c33b6a5ae4c0680eb357f2bc51854c",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "provision_key": "v3:8f3d5dce6b5418897f9cd6bc63ce975ac8107b3f223fb4827c45ce5095734cde",
+      "reviewed_rule": "code_foundation_interpretation",
+      "reviewed_formula_sha256": "1869af097341f4013c66aa1b8e58d2036de1da0a886a1ba432b82aec127a10cf",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-elements.json",
+      "candidate_sha256": "bc0c186d7425f308143110b39f94185a92162212d05843322cbce0d04104eba2",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "provision_key": "v3:18fb48066339e36f6bee86659f3d1308353701161c9b68c0e19a8d394cb0042b",
+      "reviewed_rule": "code_foundation_elements",
+      "reviewed_formula_sha256": "eec78723aab97f808fd4d2c263160c802b732cd531712cbb43fe5ac9346c7ab7",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "fault_element": false,
+            "physical_element": true
+          },
+          "candidate_inputs": {
+            "physical_element": true,
+            "fault_element": false
+          },
+          "reviewed_inputs": {
+            "physicalElement": true,
+            "faultElement": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "fault_element": true,
+            "physical_element": false
+          },
+          "candidate_inputs": {
+            "physical_element": false,
+            "fault_element": true
+          },
+          "reviewed_inputs": {
+            "physicalElement": false,
+            "faultElement": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-no-fault.json",
+      "candidate_sha256": "3d85b1da31c9c1e4df9bdf6c9cbf914c15b708c98d7b7c0230e514228d45ea08",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "provision_key": "v3:18fb48066339e36f6bee86659f3d1308353701161c9b68c0e19a8d394cb0042b",
+      "reviewed_rule": "code_foundation_no_fault",
+      "reviewed_formula_sha256": "c509479ce629a45ba4e714c24f7b7530b9c1fa097712042a02f41f47274f0768",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "law_provides_no_fault": true,
+            "physical_element": false
+          },
+          "candidate_inputs": {
+            "law_provides_no_fault": true
+          },
+          "reviewed_inputs": {
+            "lawProvidesNoFault": true,
+            "physicalElement": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-different-fault.json",
+      "candidate_sha256": "dc0919c5a71ff99234a6b6f35fa06380d5f9a547614c52ebc6712a361df36549",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "provision_key": "v3:18fb48066339e36f6bee86659f3d1308353701161c9b68c0e19a8d394cb0042b",
+      "reviewed_rule": "code_foundation_different_fault",
+      "reviewed_formula_sha256": "e676059102abb0631f4adc9739f11112c500151d121bf68abc05f5e1d0db4835",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "different_physical_elements": false,
+            "law_provides_different_faults": true
+          },
+          "candidate_inputs": {
+            "law_provides_different_faults": true
+          },
+          "reviewed_inputs": {
+            "lawProvidesDifferentFaults": true,
+            "differentPhysicalElements": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-physical-proof.json",
+      "candidate_sha256": "b33341c9743e78e9ee6810ccab4a6ac9e4d59407b0e14c6a67234396e8265e46",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "provision_key": "v3:ba40e57189df41d2a771a563decb82960d77d224dc335fbee68f97e673316195",
+      "reviewed_rule": "code_foundation_physical_proof",
+      "reviewed_formula_sha256": "c33a478c5714dbbbdda40dcd2ded94d5d6dab787e6519683e6db248b7dfee0d4",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-fault-required.json",
+      "candidate_sha256": "e7401a858309e1ab586c94e5f210dbd82867fe2291a7ec6da7b69019fe0f128d",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "provision_key": "v3:ba40e57189df41d2a771a563decb82960d77d224dc335fbee68f97e673316195",
+      "reviewed_rule": "code_foundation_fault_required",
+      "reviewed_formula_sha256": "f55a0c20303c9d5ac26e0432c72e34baa3833d6a20b7ff58303e73bb39f3505e",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-element-proof.json",
+      "candidate_sha256": "12103d3cd89065c2fdf0d61f2623928f8bdb28a899836d8b8c48370bc30ddc79",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "provision_key": "v3:ba40e57189df41d2a771a563decb82960d77d224dc335fbee68f97e673316195",
+      "reviewed_rule": "code_foundation_element_proof",
+      "reviewed_formula_sha256": "9efa472628da87072093e077fd716557c316e9a2fa3da108b407d210eedb7c4c",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review.",
+      "assignments": 16,
+      "differences": 9,
+      "counterexamples": [
+        {
+          "assignment": {
+            "fault_required": false,
+            "one_fault_proved": false,
+            "physical_proved": false,
+            "relevant_physical_element": false
+          },
+          "candidate_inputs": {
+            "relevant_physical_element": false,
+            "physical_proved": false,
+            "fault_required": false,
+            "one_fault_proved": false
+          },
+          "reviewed_inputs": {
+            "relevantPhysicalElement": false,
+            "physicalProved": false,
+            "faultRequired": false,
+            "oneFaultProved": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "fault_required": false,
+            "one_fault_proved": false,
+            "physical_proved": true,
+            "relevant_physical_element": false
+          },
+          "candidate_inputs": {
+            "relevant_physical_element": false,
+            "physical_proved": true,
+            "fault_required": false,
+            "one_fault_proved": false
+          },
+          "reviewed_inputs": {
+            "relevantPhysicalElement": false,
+            "physicalProved": true,
+            "faultRequired": false,
+            "oneFaultProved": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "fault_required": false,
+            "one_fault_proved": false,
+            "physical_proved": true,
+            "relevant_physical_element": true
+          },
+          "candidate_inputs": {
+            "relevant_physical_element": true,
+            "physical_proved": true,
+            "fault_required": false,
+            "one_fault_proved": false
+          },
+          "reviewed_inputs": {
+            "relevantPhysicalElement": true,
+            "physicalProved": true,
+            "faultRequired": false,
+            "oneFaultProved": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "fault_required": false,
+            "one_fault_proved": true,
+            "physical_proved": false,
+            "relevant_physical_element": false
+          },
+          "candidate_inputs": {
+            "relevant_physical_element": false,
+            "physical_proved": false,
+            "fault_required": false,
+            "one_fault_proved": true
+          },
+          "reviewed_inputs": {
+            "relevantPhysicalElement": false,
+            "physicalProved": false,
+            "faultRequired": false,
+            "oneFaultProved": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "fault_required": false,
+            "one_fault_proved": true,
+            "physical_proved": true,
+            "relevant_physical_element": true
+          },
+          "candidate_inputs": {
+            "relevant_physical_element": true,
+            "physical_proved": true,
+            "fault_required": false,
+            "one_fault_proved": true
+          },
+          "reviewed_inputs": {
+            "relevantPhysicalElement": true,
+            "physicalProved": true,
+            "faultRequired": false,
+            "oneFaultProved": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "fault_required": true,
+            "one_fault_proved": false,
+            "physical_proved": false,
+            "relevant_physical_element": false
+          },
+          "candidate_inputs": {
+            "relevant_physical_element": false,
+            "physical_proved": false,
+            "fault_required": true,
+            "one_fault_proved": false
+          },
+          "reviewed_inputs": {
+            "relevantPhysicalElement": false,
+            "physicalProved": false,
+            "faultRequired": true,
+            "oneFaultProved": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "fault_required": true,
+            "one_fault_proved": false,
+            "physical_proved": true,
+            "relevant_physical_element": false
+          },
+          "candidate_inputs": {
+            "relevant_physical_element": false,
+            "physical_proved": true,
+            "fault_required": true,
+            "one_fault_proved": false
+          },
+          "reviewed_inputs": {
+            "relevantPhysicalElement": false,
+            "physicalProved": true,
+            "faultRequired": true,
+            "oneFaultProved": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "fault_required": true,
+            "one_fault_proved": true,
+            "physical_proved": false,
+            "relevant_physical_element": false
+          },
+          "candidate_inputs": {
+            "relevant_physical_element": false,
+            "physical_proved": false,
+            "fault_required": true,
+            "one_fault_proved": true
+          },
+          "reviewed_inputs": {
+            "relevantPhysicalElement": false,
+            "physicalProved": false,
+            "faultRequired": true,
+            "oneFaultProved": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "fault_required": true,
+            "one_fault_proved": true,
+            "physical_proved": true,
+            "relevant_physical_element": false
+          },
+          "candidate_inputs": {
+            "relevant_physical_element": false,
+            "physical_proved": true,
+            "fault_required": true,
+            "one_fault_proved": true
+          },
+          "reviewed_inputs": {
+            "relevantPhysicalElement": false,
+            "physicalProved": true,
+            "faultRequired": true,
+            "oneFaultProved": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-missing-fault.json",
+      "candidate_sha256": "e5b19c4890c96a32a5df88b98fab4f9b6d438e61664e44ca24fed4732480428c",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "provision_key": "v3:ba40e57189df41d2a771a563decb82960d77d224dc335fbee68f97e673316195",
+      "reviewed_rule": "code_foundation_missing_fault",
+      "reviewed_formula_sha256": "18eac0537cde3636c80d61051b2d6db11ca31fcbd3eaf2bf120995e77e6d33d2",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "8c2f7b5ffd9f96d77b8e893335d7f377057901f6589d7b720b44f02debf243c7"
+}

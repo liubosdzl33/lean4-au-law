@@ -1,0 +1,89 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:16:15.101193+00:00",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "provision": "2.2",
+  "provision_key": "v3:7d0f5a3e54e12dfda182c39d462fcf0f19b3cae1d55cef0aed025e00e359ce8b",
+  "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.1 — Purpose and application / Division 2 / section 2.2 Application",
+  "extractor_version": 5,
+  "provision_sha256": "6949082a5fa225afa8d75cdbe22ac41349a5da4e3a769263ab97e1201203bc66",
+  "focus": "1",
+  "focus_span": {
+    "start": 16,
+    "end": 76,
+    "sha256": "9c566b3e7660f0261347dfa2c30c606dcb36afa2891bc34aef3b06bd02217b84"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Chapter 2 applies to offences against the Code. Name the rule code_foundation_code_offences.",
+  "usage": {
+    "elapsed_ms": 1523.22,
+    "prompt_sha256": "cb41acc01c380040fc136466eafb1d14054caf816d621314f5c7819f1760eb38",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 335,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 130,
+    "load_duration_ns": 138154883,
+    "input_vocabulary": [
+      "offence_against_code"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1523.22,
+        "prompt_sha256": "cb41acc01c380040fc136466eafb1d14054caf816d621314f5c7819f1760eb38",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 335,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 130,
+        "load_duration_ns": 138154883,
+        "input_vocabulary": [
+          "offence_against_code"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "code_foundation_code_offences",
+    "meaning": "true means the Chapter applies to all offences against the Code",
+    "inputs": [
+      "offence_against_code"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "offence_against_code",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "Does not model the specific nature of the offence",
+      "Does not model the legal consequences of the offence",
+      "Does not model the jurisdictional scope of the Chapter"
+    ]
+  },
+  "formula": {
+    "var": "offence_against_code"
+  },
+  "evidence_span": {
+    "start": 16,
+    "end": 75,
+    "sha256": "46b5c66591322bd65ddae659b586bea9513f5ee75b13d68a129d7f73a63855a3"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

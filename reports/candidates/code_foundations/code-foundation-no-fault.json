@@ -1,0 +1,90 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:16:53.289055+00:00",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "provision": "3.1",
+  "provision_key": "v3:18fb48066339e36f6bee86659f3d1308353701161c9b68c0e19a8d394cb0042b",
+  "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 3 — General / section 3.1 Elements",
+  "extractor_version": 5,
+  "provision_sha256": "ad87c578468c166ae12ac33e0a59633663a7626a46fdcc0c19414b08d97d6028",
+  "focus": "2",
+  "focus_span": {
+    "start": 78,
+    "end": 202,
+    "sha256": "48b1a3c0f173e61c125de383b1260763fee4adc79310d1b0338f25c2100d9b9a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The offence-creating law may provide that one or more physical elements have no fault element. Name the rule code_foundation_no_fault.",
+  "usage": {
+    "elapsed_ms": 1525.65,
+    "prompt_sha256": "5666f6e750f29319a63a04e3323f246a0e599dfc624cbc8419f275ce6fcb89f0",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 363,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 125,
+    "load_duration_ns": 138420191,
+    "input_vocabulary": [
+      "law_provides_no_fault",
+      "physical_element"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1525.65,
+        "prompt_sha256": "5666f6e750f29319a63a04e3323f246a0e599dfc624cbc8419f275ce6fcb89f0",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 363,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 125,
+        "load_duration_ns": 138420191,
+        "input_vocabulary": [
+          "law_provides_no_fault",
+          "physical_element"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "code_foundation_no_fault",
+    "meaning": "true means the law provides that there is no fault element for one or more physical elements",
+    "inputs": [
+      "law_provides_no_fault"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "law_provides_no_fault",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "physical_element is not modeled",
+      "the relationship between physical elements and fault is not explicitly modeled"
+    ]
+  },
+  "formula": {
+    "var": "law_provides_no_fault"
+  },
+  "evidence_span": {
+    "start": 78,
+    "end": 201,
+    "sha256": "d52ecec9b544157f506f82b7308220f7eae349232837c85a8d8755bcb09f0bed"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

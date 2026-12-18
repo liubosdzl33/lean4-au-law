@@ -1,0 +1,319 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-code-offences.json",
+      "reviewed_rule": "code_foundation_code_offences",
+      "variables": [
+        "offence_against_code"
+      ],
+      "candidate_bindings": {
+        "offence_against_code": {
+          "var": "offence_against_code"
+        }
+      },
+      "reviewed_bindings": {
+        "offenceAgainstCode": {
+          "var": "offence_against_code"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-other-offences.json",
+      "reviewed_rule": "code_foundation_other_offences",
+      "variables": [
+        "on_or_after15_december2001",
+        "other_offence"
+      ],
+      "candidate_bindings": {
+        "other_offence": {
+          "var": "other_offence"
+        },
+        "on_or_after15_december2001": {
+          "var": "on_or_after15_december2001"
+        }
+      },
+      "reviewed_bindings": {
+        "otherOffence": {
+          "var": "other_offence"
+        },
+        "onOrAfter15December2001": {
+          "var": "on_or_after15_december2001"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-section116.json",
+      "reviewed_rule": "code_foundation_section116",
+      "variables": [
+        "offence"
+      ],
+      "candidate_bindings": {
+        "offence": {
+          "var": "offence"
+        }
+      },
+      "reviewed_bindings": {
+        "offence": {
+          "var": "offence"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-intoxication-scope.json",
+      "reviewed_rule": "code_foundation_intoxication_scope",
+      "variables": [
+        "division8",
+        "offence",
+        "specified426",
+        "specified427"
+      ],
+      "candidate_bindings": {
+        "offence": {
+          "var": "offence"
+        },
+        "specified426": {
+          "var": "specified426"
+        },
+        "specified427": {
+          "var": "specified427"
+        },
+        "division8": {
+          "var": "division8"
+        }
+      },
+      "reviewed_bindings": {
+        "offence": {
+          "var": "offence"
+        },
+        "specified426": {
+          "var": "specified426"
+        },
+        "specified427": {
+          "var": "specified427"
+        },
+        "division8": {
+          "var": "division8"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-interpretation.json",
+      "reviewed_rule": "code_foundation_interpretation",
+      "variables": [
+        "interpreting_specified",
+        "other_chapter_provision"
+      ],
+      "candidate_bindings": {
+        "interpreting_specified": {
+          "var": "interpreting_specified"
+        },
+        "other_chapter_provision": {
+          "var": "other_chapter_provision"
+        }
+      },
+      "reviewed_bindings": {
+        "interpretingSpecified": {
+          "var": "interpreting_specified"
+        },
+        "otherChapterProvision": {
+          "var": "other_chapter_provision"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-elements.json",
+      "reviewed_rule": "code_foundation_elements",
+      "variables": [
+        "fault_element",
+        "physical_element"
+      ],
+      "candidate_bindings": {
+        "physical_element": {
+          "var": "physical_element"
+        },
+        "fault_element": {
+          "var": "fault_element"
+        }
+      },
+      "reviewed_bindings": {
+        "physicalElement": {
+          "var": "physical_element"
+        },
+        "faultElement": {
+          "var": "fault_element"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-no-fault.json",
+      "reviewed_rule": "code_foundation_no_fault",
+      "variables": [
+        "law_provides_no_fault",
+        "physical_element"
+      ],
+      "candidate_bindings": {
+        "law_provides_no_fault": {
+          "var": "law_provides_no_fault"
+        }
+      },
+      "reviewed_bindings": {
+        "lawProvidesNoFault": {
+          "var": "law_provides_no_fault"
+        },
+        "physicalElement": {
+          "var": "physical_element"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-different-fault.json",
+      "reviewed_rule": "code_foundation_different_fault",
+      "variables": [
+        "different_physical_elements",
+        "law_provides_different_faults"
+      ],
+      "candidate_bindings": {
+        "law_provides_different_faults": {
+          "var": "law_provides_different_faults"
+        }
+      },
+      "reviewed_bindings": {
+        "lawProvidesDifferentFaults": {
+          "var": "law_provides_different_faults"
+        },
+        "differentPhysicalElements": {
+          "var": "different_physical_elements"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-physical-proof.json",
+      "reviewed_rule": "code_foundation_physical_proof",
+      "variables": [
+        "physical_proved",
+        "relevant_physical_element"
+      ],
+      "candidate_bindings": {
+        "relevant_physical_element": {
+          "var": "relevant_physical_element"
+        },
+        "physical_proved": {
+          "var": "physical_proved"
+        }
+      },
+      "reviewed_bindings": {
+        "relevantPhysicalElement": {
+          "var": "relevant_physical_element"
+        },
+        "physicalProved": {
+          "var": "physical_proved"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-fault-required.json",
+      "reviewed_rule": "code_foundation_fault_required",
+      "variables": [
+        "fault_required",
+        "relevant_physical_element"
+      ],
+      "candidate_bindings": {
+        "relevant_physical_element": {
+          "var": "relevant_physical_element"
+        },
+        "fault_required": {
+          "var": "fault_required"
+        }
+      },
+      "reviewed_bindings": {
+        "relevantPhysicalElement": {
+          "var": "relevant_physical_element"
+        },
+        "faultRequired": {
+          "var": "fault_required"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-element-proof.json",
+      "reviewed_rule": "code_foundation_element_proof",
+      "variables": [
+        "fault_required",
+        "one_fault_proved",
+        "physical_proved",
+        "relevant_physical_element"
+      ],
+      "candidate_bindings": {
+        "relevant_physical_element": {
+          "var": "relevant_physical_element"
+        },
+        "physical_proved": {
+          "var": "physical_proved"
+        },
+        "fault_required": {
+          "var": "fault_required"
+        },
+        "one_fault_proved": {
+          "var": "one_fault_proved"
+        }
+      },
+      "reviewed_bindings": {
+        "relevantPhysicalElement": {
+          "var": "relevant_physical_element"
+        },
+        "physicalProved": {
+          "var": "physical_proved"
+        },
+        "faultRequired": {
+          "var": "fault_required"
+        },
+        "oneFaultProved": {
+          "var": "one_fault_proved"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/code_foundations/code-foundation-missing-fault.json",
+      "reviewed_rule": "code_foundation_missing_fault",
+      "variables": [
+        "fault_required",
+        "one_fault_proved",
+        "relevant_physical_element"
+      ],
+      "candidate_bindings": {
+        "relevant_physical_element": {
+          "var": "relevant_physical_element"
+        },
+        "fault_required": {
+          "var": "fault_required"
+        },
+        "one_fault_proved": {
+          "var": "one_fault_proved"
+        }
+      },
+      "reviewed_bindings": {
+        "relevantPhysicalElement": {
+          "var": "relevant_physical_element"
+        },
+        "faultRequired": {
+          "var": "fault_required"
+        },
+        "oneFaultProved": {
+          "var": "one_fault_proved"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The draft answers the requested gate; its legal meaning still requires review."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "source_key": "criminal-code-act-1995",
+  "version_id": "C2026C00550",
+  "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+  "provision": "2.2",
+  "provision_key": "v3:7d0f5a3e54e12dfda182c39d462fcf0f19b3cae1d55cef0aed025e00e359ce8b",
+  "provision_sha256": "6949082a5fa225afa8d75cdbe22ac41349a5da4e3a769263ab97e1201203bc66",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "2.2": {
+      "start": 0,
+      "end": 219,
+      "sha256": "6949082a5fa225afa8d75cdbe22ac41349a5da4e3a769263ab97e1201203bc66"
+    },
+    "2.2(1)": {
+      "start": 16,
+      "end": 76,
+      "sha256": "9c566b3e7660f0261347dfa2c30c606dcb36afa2891bc34aef3b06bd02217b84"
+    },
+    "2.2(2)": {
+      "start": 76,
+      "end": 178,
+      "sha256": "c96f481ea3b0c717bd3da8b1f91f578d18dc47a8323a07185bf3e72be9617518"
+    },
+    "2.2(3)": {
+      "start": 178,
+      "end": 219,
+      "sha256": "e73f96d061c56271f803bf9113c1fe3adb3451f4d3462f47537a38657606f45f"
+    }
+  },
+  "rules": [
+    {
+      "id": "code_foundation_code_offences",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "offenceAgainstCode"
+      ],
+      "formula": {
+        "var": "offenceAgainstCode"
+      },
+      "review_note": "Chapter 2 applies to offences against the Code.",
+      "passage_ids": [
+        "2.2",
+        "2.2(1)"
+      ]
+    },
+    {
+      "id": "code_foundation_other_offences",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "otherOffence",
+        "onOrAfter15December2001"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "otherOffence"
+          },
+          {
+            "var": "onOrAfter15December2001"
+          }
+        ]
+      },
+      "review_note": "Subject to section 2.3, Chapter 2 applies to other offences on and after 15 December 2001.",
+      "passage_ids": [
+        "2.2",
+        "2.2(2)"
+      ]
+    },
+    {
+      "id": "code_foundation_section116",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "offence"
+      ],
+      "formula": {
+        "var": "offence"
+      },
+      "review_note": "Section 11.6 applies to all offences. The rule does not determine the content of section 11.6.",
+      "passage_ids": [
+        "2.2",
+        "2.2(3)"
+      ]
+    }
+  ]
+}

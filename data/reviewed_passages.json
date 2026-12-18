@@ -36113,6 +36113,90 @@
               "sha256": "39a2f587b4c4eda6285108aabb2eaf4c146b716d39bd2b11ed0b5f0d28e12a21"
             }
           }
+        },
+        "2.2": {
+          "provision_key": "v3:7d0f5a3e54e12dfda182c39d462fcf0f19b3cae1d55cef0aed025e00e359ce8b",
+          "text_sha256": "6949082a5fa225afa8d75cdbe22ac41349a5da4e3a769263ab97e1201203bc66",
+          "passages": {
+            "2.2": {
+              "start": 0,
+              "end": 219,
+              "sha256": "6949082a5fa225afa8d75cdbe22ac41349a5da4e3a769263ab97e1201203bc66"
+            },
+            "2.2(1)": {
+              "start": 16,
+              "end": 76,
+              "sha256": "9c566b3e7660f0261347dfa2c30c606dcb36afa2891bc34aef3b06bd02217b84"
+            },
+            "2.2(2)": {
+              "start": 76,
+              "end": 178,
+              "sha256": "c96f481ea3b0c717bd3da8b1f91f578d18dc47a8323a07185bf3e72be9617518"
+            },
+            "2.2(3)": {
+              "start": 178,
+              "end": 219,
+              "sha256": "e73f96d061c56271f803bf9113c1fe3adb3451f4d3462f47537a38657606f45f"
+            }
+          }
+        },
+        "2.3": {
+          "provision_key": "v3:8f3d5dce6b5418897f9cd6bc63ce975ac8107b3f223fb4827c45ce5095734cde",
+          "text_sha256": "027ea59d8d0b4c13b6b0f0d840ea180b409d76e45ab8138f350800f5f186c587",
+          "passages": {
+            "2.3": {
+              "start": 0,
+              "end": 325,
+              "sha256": "027ea59d8d0b4c13b6b0f0d840ea180b409d76e45ab8138f350800f5f186c587"
+            }
+          }
+        },
+        "3.1": {
+          "provision_key": "v3:18fb48066339e36f6bee86659f3d1308353701161c9b68c0e19a8d394cb0042b",
+          "text_sha256": "ad87c578468c166ae12ac33e0a59633663a7626a46fdcc0c19414b08d97d6028",
+          "passages": {
+            "3.1": {
+              "start": 0,
+              "end": 308,
+              "sha256": "ad87c578468c166ae12ac33e0a59633663a7626a46fdcc0c19414b08d97d6028"
+            },
+            "3.1(1)": {
+              "start": 13,
+              "end": 78,
+              "sha256": "fd0398c5b63eb3b30867bcb32ffb93dc6157b0558df9d6638eae802b1e85ec8c"
+            },
+            "3.1(2)": {
+              "start": 78,
+              "end": 202,
+              "sha256": "48b1a3c0f173e61c125de383b1260763fee4adc79310d1b0338f25c2100d9b9a"
+            },
+            "3.1(3)": {
+              "start": 202,
+              "end": 308,
+              "sha256": "204b6cc5e5620a5a3e5912c6fa84bfffe589444dc5b883b4e47ee5887f8d8a90"
+            }
+          }
+        },
+        "3.2": {
+          "provision_key": "v3:ba40e57189df41d2a771a563decb82960d77d224dc335fbee68f97e673316195",
+          "text_sha256": "860c4a002fbdab661241c1d7420ca26ec81ed61201a9802b60946e688f7aba6e",
+          "passages": {
+            "3.2": {
+              "start": 0,
+              "end": 506,
+              "sha256": "860c4a002fbdab661241c1d7420ca26ec81ed61201a9802b60946e688f7aba6e"
+            },
+            "3.2(a)": {
+              "start": 142,
+              "end": 262,
+              "sha256": "1088e388c03e0c6f3c13ba2af31967aaf5a579862db90c506b9e7552bee79960"
+            },
+            "3.2(b)": {
+              "start": 262,
+              "end": 506,
+              "sha256": "3361527344ae0e15e3015a413a30774e2eb09f40f20ba4b51fd140f0f5a9b9e3"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -36184,6 +36268,52 @@
         ],
         "code_impairment_delusion_limit": [
           "7.3(7)"
+        ],
+        "code_foundation_code_offences": [
+          "2.2",
+          "2.2(1)"
+        ],
+        "code_foundation_other_offences": [
+          "2.2",
+          "2.2(2)"
+        ],
+        "code_foundation_section116": [
+          "2.2",
+          "2.2(3)"
+        ],
+        "code_foundation_intoxication_scope": [
+          "2.3"
+        ],
+        "code_foundation_interpretation": [
+          "2.3"
+        ],
+        "code_foundation_elements": [
+          "3.1",
+          "3.1(1)"
+        ],
+        "code_foundation_no_fault": [
+          "3.1",
+          "3.1(2)"
+        ],
+        "code_foundation_different_fault": [
+          "3.1",
+          "3.1(3)"
+        ],
+        "code_foundation_physical_proof": [
+          "3.2",
+          "3.2(a)"
+        ],
+        "code_foundation_fault_required": [
+          "3.2",
+          "3.2(b)"
+        ],
+        "code_foundation_element_proof": [
+          "3.2",
+          "3.2(b)"
+        ],
+        "code_foundation_missing_fault": [
+          "3.2",
+          "3.2(b)"
         ]
       }
     },

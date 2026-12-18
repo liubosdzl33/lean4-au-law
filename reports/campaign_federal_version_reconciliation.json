@@ -2,11 +2,11 @@
   "snapshot_sha256": "ba8fd1dc598488154b2e4feb5fbf17487b592284aaa4a1295d849c3e1ec2516c",
   "snapshot_date": "2026-12-17",
   "inventory_records": 51724,
-  "campaign_pins": 31,
+  "campaign_pins": 33,
   "status_counts": {
     "date_only_match_unconfirmed": 2,
     "different_version": 5,
-    "registered_version_match": 24
+    "registered_version_match": 26
   },
   "duplicate_series": {
     "C2004A00818": [
@@ -41,6 +41,19 @@
         {
           "register_id": "C2026C00117",
           "start": "2026-03-28T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "administrative-review-tribunal-act-2024",
+      "series_id": "C2024A00040",
+      "pinned_version": "C2026C00529",
+      "pinned_date": "2026-11-27",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00529",
+          "start": "2026-11-27T00:00:00"
         }
       ]
     },
@@ -392,6 +405,19 @@
         {
           "register_id": "F2025C00323",
           "start": "2025-03-04T00:00:00"
+        }
+      ]
+    },
+    {
+      "source_key": "ombudsman-act-1976",
+      "series_id": "C2004A01611",
+      "pinned_version": "C2026C00475",
+      "pinned_date": "2026-10-17",
+      "status": "registered_version_match",
+      "inventory_versions": [
+        {
+          "register_id": "C2026C00475",
+          "start": "2026-10-17T00:00:00"
         }
       ]
     },

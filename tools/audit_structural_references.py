@@ -56,10 +56,41 @@ def audit(source, provisions):
             "examples": dict(sorted(examples.items()))}
 
 
+def check_artifacts():
+    """Check committed metadata and totals without requiring source EPUBs."""
+    manifest = ROOT / "data/manifest_structural_corpus.json"
+    sources = json.loads(manifest.read_text())["sources"]
+    structure = json.loads((ROOT / "reports/structural_corpus.json").read_text())
+    report = json.loads(OUT.read_text())
+    manifest_hash = sha256(manifest.read_bytes()).hexdigest()
+    if report["manifest_sha256"] != manifest_hash or structure["manifest_sha256"] != manifest_hash:
+        raise ValueError("reference audit manifest hash differs")
+    if report["extractor_version"] != structure["extractor_version"]:
+        raise ValueError("reference audit extractor differs")
+    totals = Counter()
+    for source, row, indexed in zip(sources, report["sources"], structure["sources"], strict=True):
+        identity = (source["key"], source["version_id"], source["sha256"])
+        if identity != (row["source_key"], row["version_id"], row["source_sha256"]) or identity != (
+                indexed["source_key"], indexed["version_id"], indexed["source_sha256"]):
+            raise ValueError("reference audit source identity differs")
+        if (sum(row["counts"].values()) != indexed["reference_candidates"] or
+                row["counts"].get("one_local_label", 0) != indexed["local_label_candidates"]):
+            raise ValueError(f"reference audit counts differ: {source['key']}")
+        totals.update(row["counts"])
+    if dict(totals) != report["counts"]:
+        raise ValueError("reference audit totals differ")
+    print(f"PASS: {sum(totals.values())} reference candidates across {len(sources)} pinned sources")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument("--check-artifacts", action="store_true", help="check committed metadata without source cache")
     args = parser.parse_args()
+    if args.check_artifacts:
+        check_artifacts()
+        return
     manifest = ROOT / "data/manifest_structural_corpus.json"
     sources = json.loads(manifest.read_text())["sources"]
     rows = [audit(s, load_provisions(s, 5)) for s in sources]

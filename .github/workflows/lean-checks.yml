@@ -59,6 +59,7 @@ jobs:
         run: |
           python3 tools/build_structural_manifest.py --check
           python3 tools/build_structural_corpus.py --check-artifacts
+          python3 tools/audit_structural_references.py --check-artifacts
           python3 tools/build_sa_structural_corpus.py --check-artifacts
           python3 tools/build_layout_structural_corpus.py --check-artifacts
           lake env lean --run examples/CheckStateStructuralCorpus.lean

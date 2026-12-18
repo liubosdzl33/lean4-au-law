@@ -1,7 +1,7 @@
 # Source structure and reference candidates
 
 The [structural corpus](../LeanAuLaw/Commonwealth/StructuralCorpus.lean)
-contains extracted heading records for 31 pinned versions of 29 Commonwealth
+contains extracted heading records for 33 pinned versions of 31 Commonwealth
 instruments from the reviewed and campaign manifests. Each record carries its source identity, label,
 title, locator, normalized passage hash and character count. Each instrument
 carries its version, official URL and source hash. The
@@ -21,9 +21,9 @@ The corpus also stores lexical citation candidates with one matching label
 in the same instrument. Each candidate records its origin and target
 indices, spelling and normalized-text offset. The
 [reference audit](../reports/structural_reference_audit.json) classifies all
-77,024 recognized citation candidates. It finds 24,540 with one local label,
-1,309 with multiple local labels, 8,977 without a local label, 5,661
-qualified references and 36,537 relative, plural or subdivision references.
+78,092 recognized citation candidates. It finds 25,141 with one local label,
+1,309 with multiple local labels, 8,985 without a local label, 5,724
+qualified references and 36,933 relative, plural or subdivision references.
 A matching label does not establish the intended instrument or subdivision.
 
 ## Reproduce the checks
@@ -33,19 +33,25 @@ export PYTHONPATH=.
 lake build
 python3 tools/build_structural_manifest.py --check
 python3 tools/build_structural_corpus.py --check-artifacts
+python3 tools/audit_structural_references.py --check-artifacts
 lake env lean --run examples/CheckStructuralCorpus.lean
 lake env lean examples/StructuralLookup.lean
 ```
 
 The artifact check verifies module hashes, source pins, counts and index
 bounds. The Lean runner checks target-label agreement for each stored
-candidate. To re-extract and compare with the cached official source bytes,
+candidate. The reference artifact check compares committed identities and
+counts with the structural corpus. To re-extract and compare with the cached official source bytes,
 run the following commands on a machine with the pinned source cache.
 
 ```sh
 python3 tools/build_structural_corpus.py --check
 python3 tools/audit_structural_references.py --check
 ```
+
+After adding a campaign manifest, regenerate the structural manifest, corpus,
+reference audit, law index and federal inventory reconciliation before running
+their checks. The reconciliation uses the tracked dated inventory snapshot.
 
 ## Limits and attribution
 

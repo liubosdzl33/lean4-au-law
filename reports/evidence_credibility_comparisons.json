@@ -1,0 +1,55 @@
+{
+  "drafts_sha256": "3c7e5d7d06bd10d857e30e14e19d17138ab7ab83035653a997a3110f3d55f83f",
+  "model_sha256": "e98684907cefc9e1c8eb3e60262a8871df01e39f96c8cb5c24619063992891e2",
+  "checks_sha256": "6e25de8ec4a59f631cc8c1f55306848d69f4fc1f8e1ad9229d144118e1c87427",
+  "comparisons": [
+    {
+      "section": "108",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "prior_inconsistent_admitted": false,
+            "fabrication_or_suggestion": true,
+            "leave_granted": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "prior_inconsistent_admitted": true,
+            "fabrication_or_suggestion": false,
+            "leave_granted": true
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 478,
+        "generated_tokens": 210,
+        "elapsed_ms": 2795.98,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "108C",
+      "status": "compared",
+      "cases": 32,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 3,
+        "prompt_tokens": 2122,
+        "generated_tokens": 635,
+        "elapsed_ms": 7199.339999999999,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Section 108 uses the prior consistent statement route only. Section 108C uses supplied knowledge, opinion, credibility and leave findings. Drafts remain unreviewed."
+}

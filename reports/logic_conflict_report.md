@@ -5652,3 +5652,8 @@ Act's historical provisions from the scheduled Constitution.
 
 The [interaction review](evidence_tendency_conflicts.md) checks the
 relationship between the notice routes, court directions and prosecution use.
+
+## Credibility evidence
+
+The [credibility review](evidence_credibility_conflicts.md) checks leave
+exceptions alongside the remaining witness and non-witness restrictions.

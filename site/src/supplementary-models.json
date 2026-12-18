@@ -124,5 +124,12 @@
     "source_pins": "data/evidence_tendency_source.json",
     "model_path": "LeanAuLaw/Commonwealth/EvidenceTendency.lean",
     "label": "Evidence tendency and coincidence"
+  },
+  {
+    "source_key": "evidence-act-1995",
+    "version_id": "C2025C00340",
+    "source_pins": "data/evidence_credibility_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/EvidenceCredibility.lean",
+    "label": "Evidence credibility"
   }
 ]

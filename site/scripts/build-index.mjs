@@ -7,6 +7,8 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/EVIDENCE_CREDIBILITY.md': ['Legal models', 'Credibility evidence', 'Explore witness and non-witness credibility rules.'],
+  'reports/evidence_credibility_conflicts.md': ['Methods & evidence', 'Credibility interactions', 'Inspect leave exceptions and additional restrictions.'],
   'docs/EVIDENCE_TENDENCY.md': ['Legal models', 'Tendency and coincidence evidence', 'Explore notice, directions and prosecution-use screens.'],
   'reports/evidence_tendency_conflicts.md': ['Methods & evidence', 'Tendency evidence interactions', 'Inspect the distinction between admissibility and use.'],
   'docs/CONSTITUTION_FOUNDING.md': ['Legal models', 'Constitution founding provisions', 'Distinguish the Act from the scheduled Constitution.'],

@@ -13,8 +13,8 @@
     "url": "https://www.legislation.gov.au/C2004A00818/2026-12-04/2026-12-04/text/original/epub",
     "sha256": "9f03c718e610ef2062e50e0c0a82d3b3503d50eeeb656e21874abb5c80ef6942"
   },
-  "ledger_sha256": "2210d2e82ecbc1d9c8e687e0ed8f28dc52433294d7093f4dfa5bfd2578159a62",
-  "old_model_sha256": "ed8accd2d91e6caee27a0912f151a44a0226ba945dd174602abc7dfb89b9b206",
+  "ledger_sha256": "e9ff12396abfc27ca172469e651d7a84e3d635617ce3e649944be90f45f14b05",
+  "old_model_sha256": "4400fb1888d33e313e1ebaa11a527e8a03129f07209b6a41f27b2f329c7b78a5",
   "provisions": [
     {
       "provision": "530",
@@ -1443,6 +1443,271 @@
         "corp_market_strict_s205g",
         "corp_securities_notice_details_s205g",
         "corp_updated_market_notice_s205g"
+      ]
+    },
+    {
+      "provision": "208",
+      "extractor_version": 5,
+      "old_key": "v3:6fa231a9cff61832a9a3944769d8416ccc053ab7ec0f4f8f5d61ba3cec213219",
+      "new_key": "v3:5498539eff9a4d199feab5d0b7038321bca60019b3a62d20b8554123ea396103",
+      "old_text_sha256": "fb3b1804bf4ddfb64ed62e2ff85b8a61cb004b9e83312a53c51766c3040a66b0",
+      "new_text_sha256": "fb3b1804bf4ddfb64ed62e2ff85b8a61cb004b9e83312a53c51766c3040a66b0",
+      "text_identical": true,
+      "rule_ids": [
+        "corporate_benefit_approval",
+        "corporate_benefit_contract"
+      ]
+    },
+    {
+      "provision": "209",
+      "extractor_version": 5,
+      "old_key": "v3:166f89421131803943d7af50f45b3344a301b6ce09cecc31c675b358ebc019ed",
+      "new_key": "v3:38266ee89d6a49d26b5b65eba13c7be186fec1e62264b1d49100babf24ddd84d",
+      "old_text_sha256": "29845df390f02b20b58daec400db72870feaa40b820a10d62a35cbdebbedbd83",
+      "new_text_sha256": "29845df390f02b20b58daec400db72870feaa40b820a10d62a35cbdebbedbd83",
+      "text_identical": true,
+      "rule_ids": [
+        "corporate_benefit_dishonest_involvement",
+        "corporate_benefit_involvement",
+        "corporate_benefit_validity"
+      ]
+    },
+    {
+      "provision": "210",
+      "extractor_version": 5,
+      "old_key": "v3:837a8f7f3d1c6241b03c1de1460decd7a84b9a1c99545270514a9bea64b9625e",
+      "new_key": "v3:67d2ba8fd37ecc5975e5554f5dd06d480cc3dfc66c42b9ca100f6177aa336bc4",
+      "old_text_sha256": "b478defa696e259c549731c7c757334905282413b03c3ed6267ee463be609b7b",
+      "new_text_sha256": "b478defa696e259c549731c7c757334905282413b03c3ed6267ee463be609b7b",
+      "text_identical": true,
+      "rule_ids": [
+        "corporate_benefit_arms_length"
+      ]
+    },
+    {
+      "provision": "211",
+      "extractor_version": 5,
+      "old_key": "v3:3f9164e418829349182605cf2febc80a16c7b8e68f50f20dbebbdc75cc385f7b",
+      "new_key": "v3:884f10f7710834c91c3e082d9c02ec0eeb2e0d989fd53ab3defeeb91258eea48",
+      "old_text_sha256": "8b48a9bd08412594e4bbdc16c243e6f5f9b851ed386727fcf322f9582f402c71",
+      "new_text_sha256": "8b48a9bd08412594e4bbdc16c243e6f5f9b851ed386727fcf322f9582f402c71",
+      "text_identical": true,
+      "rule_ids": [
+        "corporate_benefit_cessation",
+        "corporate_benefit_expenses",
+        "corporate_benefit_remuneration",
+        "corporate_benefit_superannuation"
+      ]
+    },
+    {
+      "provision": "212",
+      "extractor_version": 5,
+      "old_key": "v3:bee41a9a5727470d5d1e479042183cd181504ac7e511b1be49ad0a6cad8c0cfa",
+      "new_key": "v3:6e82b22d26ae0e9f45bae0b1b14a17012bc3d0468ed9b51ca521b6ad0e9188e1",
+      "old_text_sha256": "30b6cb26c114898d5f141a66cbbb8e82afd4f096769cf7b990fd37e2ecb6a3a0",
+      "new_text_sha256": "30b6cb26c114898d5f141a66cbbb8e82afd4f096769cf7b990fd37e2ecb6a3a0",
+      "text_identical": true,
+      "rule_ids": [
+        "corporate_benefit_indemnity",
+        "corporate_benefit_legal_costs",
+        "corporate_benefit_reasonableness_time"
+      ]
+    },
+    {
+      "provision": "213",
+      "extractor_version": 5,
+      "old_key": "v3:26b75ced6c9b06db334050f181ca1ffbf6caa78014b16b9ebb689b421c10f7a6",
+      "new_key": "v3:7ce1bf84ecd3d6512efdfb216ef21c5e86d69ad283bb14d3d06209a65adbb6b1",
+      "old_text_sha256": "9f92dd6817d13cfba868de55a604c384391a62a661ba2ae2d7bf27093835c88c",
+      "new_text_sha256": "9f92dd6817d13cfba868de55a604c384391a62a661ba2ae2d7bf27093835c88c",
+      "text_identical": true,
+      "rule_ids": [
+        "corporate_benefit_aggregation",
+        "corporate_benefit_small_amount"
+      ]
+    },
+    {
+      "provision": "214",
+      "extractor_version": 5,
+      "old_key": "v3:1155117aab379110d87e2c3b90ba743240fa45cecfaa680e469855051d483e69",
+      "new_key": "v3:e8f43fde909caf612995c7faf278b518b6f02eaf2dd63687041a5e282fe65752",
+      "old_text_sha256": "a0e0e0bad28f17efe7bec1d96f94146c0730f729a81ed9d04c8467908956b5c6",
+      "new_text_sha256": "a0e0e0bad28f17efe7bec1d96f94146c0730f729a81ed9d04c8467908956b5c6",
+      "text_identical": true,
+      "rule_ids": [
+        "corporate_benefit_permitted_member",
+        "corporate_benefit_subsidiary_benefit"
+      ]
+    },
+    {
+      "provision": "215",
+      "extractor_version": 5,
+      "old_key": "v3:44956160e0ca783a336ff7337a499f12be5b1969d2e04f9f8267c1f98c996d62",
+      "new_key": "v3:1900ad7bbeb41bb7f5fa686c2da8ce4c07d0da147a7f1b5305dcf8f8c6e23e86",
+      "old_text_sha256": "6f5324624ffe1565e93498c04f589cb4e11345b9f5df1ef1aa7c1f5a1bb797f9",
+      "new_text_sha256": "6f5324624ffe1565e93498c04f589cb4e11345b9f5df1ef1aa7c1f5a1bb797f9",
+      "text_identical": true,
+      "rule_ids": [
+        "corporate_benefit_member_benefit"
+      ]
+    },
+    {
+      "provision": "216",
+      "extractor_version": 5,
+      "old_key": "v3:aecd794fa6cba82f3ce2399aeab7afd05ae574b8e8784776f95283d340c3de04",
+      "new_key": "v3:066b7060947756148a76c96206284b25ac3e566f85f10a960657435bf37d7ab5",
+      "old_text_sha256": "adacfb6e83c86a5dabc8c44da3964e2a29f332b5654126f5c47d22c516b344d9",
+      "new_text_sha256": "adacfb6e83c86a5dabc8c44da3964e2a29f332b5654126f5c47d22c516b344d9",
+      "text_identical": true,
+      "rule_ids": [
+        "corporate_benefit_court_order"
+      ]
+    },
+    {
+      "provision": "217",
+      "extractor_version": 5,
+      "old_key": "v3:08f060056be4ab7d7ab23897fdac0ab7e25230f9a179b7a73564ba4625b64122",
+      "new_key": "v3:e18b7672d8c367136badcb9de981d55dd595d073ed636b5fb92973f39b8a5570",
+      "old_text_sha256": "ba27ec7f417d3eb79682021fc111036688b565b14eef142f40ec3a692b786508",
+      "new_text_sha256": "ba27ec7f417d3eb79682021fc111036688b565b14eef142f40ec3a692b786508",
+      "text_identical": true,
+      "rule_ids": [
+        "corporate_approval_class"
+      ]
+    },
+    {
+      "provision": "218",
+      "extractor_version": 5,
+      "old_key": "v3:d95a46f6e90c998443b5f73556e96b42be3be5ef7904e0e4cda6b12c525202f1",
+      "new_key": "v3:b08f7bd94784cfe457c492f4d370d8b418db46ca9b758ee9baa4976efe64bb32",
+      "old_text_sha256": "b4139c49d469ca1eb1d95db7192796b4eaf74517d9be4f835e691d35b9a9de32",
+      "new_text_sha256": "b4139c49d469ca1eb1d95db7192796b4eaf74517d9be4f835e691d35b9a9de32",
+      "text_identical": true,
+      "rule_ids": [
+        "corporate_approval_lodgement",
+        "corporate_approval_short_period"
+      ]
+    },
+    {
+      "provision": "219",
+      "extractor_version": 5,
+      "old_key": "v3:2405a2e89d105ff11416c166b3d6dedfdf0e1bed919773514385d0d19cda27f9",
+      "new_key": "v3:d8ce1236e0f4ed9528a5116c41be5a8eb42778b387684e65b4335c78a5074eb0",
+      "old_text_sha256": "a1dbfe62d8939d4c9a1e478b7fe4e062072688645dd5123a7e21e02a23f6f2a0",
+      "new_text_sha256": "a1dbfe62d8939d4c9a1e478b7fe4e062072688645dd5123a7e21e02a23f6f2a0",
+      "text_identical": true,
+      "rule_ids": [
+        "corporate_approval_interest",
+        "corporate_approval_recommendation",
+        "corporate_approval_statement"
+      ]
+    },
+    {
+      "provision": "220",
+      "extractor_version": 5,
+      "old_key": "v3:656a12e2b4d5ded19c7e8566231313319001316d2d5c4a9e9b41f8302478fcbb",
+      "new_key": "v3:b9bc5c44839927c67d347e866b92b4810acd0a37b77dc207fcccf7a12f0c2980",
+      "old_text_sha256": "1c0e1734fe824963fb8b8fc8b146eea9b7dd8f8239492d46c1394610fa342f6c",
+      "new_text_sha256": "1c0e1734fe824963fb8b8fc8b146eea9b7dd8f8239492d46c1394610fa342f6c",
+      "text_identical": true,
+      "rule_ids": [
+        "corporate_approval_comments",
+        "corporate_approval_consult",
+        "corporate_approval_copy"
+      ]
+    },
+    {
+      "provision": "221",
+      "extractor_version": 5,
+      "old_key": "v3:2ffffa0af34180a511b9289f4218d4bd6c8baae153e2e73a6c96fa55d878b2e7",
+      "new_key": "v3:a3bba56a6fa8f98512c2a7f1c15d54f4d26937d78182f5bec19840950bd6ab88",
+      "old_text_sha256": "41b9d5285212697d082f1d81e0405b4895b568be4d4d2f6d1e3e1b12876541d3",
+      "new_text_sha256": "41b9d5285212697d082f1d81e0405b4895b568be4d4d2f6d1e3e1b12876541d3",
+      "text_identical": true,
+      "rule_ids": [
+        "corporate_approval_notice"
+      ]
+    },
+    {
+      "provision": "222",
+      "extractor_version": 5,
+      "old_key": "v3:b3749bc70a5f6172588a0c8cd1cfb36ed0453d95de5c077c96dd484a6177fbd7",
+      "new_key": "v3:657b6239a9d91a617c9e8b7abae38cd11941e94d85201e9ba3c053f55a91c48d",
+      "old_text_sha256": "41fdff99940c97fe533c2ed8a863adce158b0dab711c010f1eb0d9eba994e253",
+      "new_text_sha256": "41fdff99940c97fe533c2ed8a863adce158b0dab711c010f1eb0d9eba994e253",
+      "text_identical": true,
+      "rule_ids": [
+        "corporate_approval_other_material"
+      ]
+    },
+    {
+      "provision": "223",
+      "extractor_version": 5,
+      "old_key": "v3:cbf1fa09bf499b4325c6fd48d2b3426c7bf33b5886cdf4cabf4645d0be7f1eb7",
+      "new_key": "v3:c1c3694ab6c389c1ac0d5449d15fe4a6bb04a58cce43300ff02486e348cb43f3",
+      "old_text_sha256": "6b4353cb82c83ba2296401623013691dd63d6481ad72ae971a348983c97f76b0",
+      "new_text_sha256": "6b4353cb82c83ba2296401623013691dd63d6481ad72ae971a348983c97f76b0",
+      "text_identical": true,
+      "rule_ids": [
+        "corporate_approval_resolution"
+      ]
+    },
+    {
+      "provision": "224",
+      "extractor_version": 5,
+      "old_key": "v3:eab22552489f3e6fe84573d37151d5ef32e89e97b21ebe3f69864ace188b6c74",
+      "new_key": "v3:4edff992bdc401cd9df45c7f8e4f62a0e42dce94f222503cedb25f95fa6cfb84",
+      "old_text_sha256": "c36a87ef26a4893a6a4f2d402f50d111ea673ea8c1a66845e49446a838b75c4c",
+      "new_text_sha256": "c36a87ef26a4893a6a4f2d402f50d111ea673ea8c1a66845e49446a838b75c4c",
+      "text_identical": true,
+      "rule_ids": [
+        "corporate_approval_contravention",
+        "corporate_approval_declaration",
+        "corporate_approval_on_behalf",
+        "corporate_approval_proxy",
+        "corporate_approval_restriction",
+        "corporate_approval_validity"
+      ]
+    },
+    {
+      "provision": "225",
+      "extractor_version": 5,
+      "old_key": "v3:3ad0c18973c1928ac0e9ff17d6ae4ea4fc7209e8433cbe14ea8b87f8f6ebac03",
+      "new_key": "v3:702b70e45e2ea6e67fdd9be0a5c1b9ac8b4552793ac840b8d3c9be6c492ef5a1",
+      "old_text_sha256": "abe6b3ea11ff5ebf137b3ce20d4edbd75fa26c05b3952788247f99cbe4422543",
+      "new_text_sha256": "abe6b3ea11ff5ebf137b3ce20d4edbd75fa26c05b3952788247f99cbe4422543",
+      "text_identical": true,
+      "rule_ids": [
+        "corporate_approval_disregard",
+        "corporate_approval_in_person",
+        "corporate_approval_poll",
+        "corporate_approval_proxy_record",
+        "corporate_approval_retention",
+        "corporate_approval_strict_liability"
+      ]
+    },
+    {
+      "provision": "226",
+      "extractor_version": 5,
+      "old_key": "v3:a8eabceca4f16051dc5e6ef66d3eb264fb53df9ed65abf44db7d7e4b4eaf9089",
+      "new_key": "v3:f55dda84ffe0bc7fd5af89547aa7d6b770086fdf6c928877ca202c369927eb9c",
+      "old_text_sha256": "3d95aed2eccf64d174d5bb1ca994b32cba663b5b1d07e376e09159ffaba8247a",
+      "new_text_sha256": "3d95aed2eccf64d174d5bb1ca994b32cba663b5b1d07e376e09159ffaba8247a",
+      "text_identical": true,
+      "rule_ids": [
+        "corporate_approval_resolution_lodgement"
+      ]
+    },
+    {
+      "provision": "227",
+      "extractor_version": 5,
+      "old_key": "v3:f204509bcf09328516ddaed21ef98b472d47062093ee39dc9521f370bef73a1e",
+      "new_key": "v3:95350683fbe88493efedc0979cad23f0fe6663b6e98725dee3a420c682e42354",
+      "old_text_sha256": "ea9ae32b244ed596808b425b95c607cccab757b1500f8daab32d8c5eae7b869d",
+      "new_text_sha256": "ea9ae32b244ed596808b425b95c607cccab757b1500f8daab32d8c5eae7b869d",
+      "text_identical": true,
+      "rule_ids": [
+        "corporate_approval_court_declaration"
       ]
     },
     {

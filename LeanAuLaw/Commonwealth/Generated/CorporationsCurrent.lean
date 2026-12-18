@@ -436,6 +436,71 @@ abbrev corp_asic_strict_s205e := LeanAuLaw.Commonwealth.Generated.ReviewedRules.
 abbrev corp_company_distribution_s205f := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corp_company_distribution_s205f
 abbrev corp_director_information_s205f := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corp_director_information_s205f
 abbrev corp_director_information_strict_s205f := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corp_director_information_strict_s205f
+/- Section 208; extracted text fb3b1804bf4ddfb64ed62e2ff85b8a61cb004b9e83312a53c51766c3040a66b0. -/
+abbrev corporate_benefit_approval := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_benefit_approval
+abbrev corporate_benefit_contract := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_benefit_contract
+/- Section 209; extracted text 29845df390f02b20b58daec400db72870feaa40b820a10d62a35cbdebbedbd83. -/
+abbrev corporate_benefit_dishonest_involvement := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_benefit_dishonest_involvement
+abbrev corporate_benefit_involvement := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_benefit_involvement
+abbrev corporate_benefit_validity := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_benefit_validity
+/- Section 210; extracted text b478defa696e259c549731c7c757334905282413b03c3ed6267ee463be609b7b. -/
+abbrev corporate_benefit_arms_length := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_benefit_arms_length
+/- Section 211; extracted text 8b48a9bd08412594e4bbdc16c243e6f5f9b851ed386727fcf322f9582f402c71. -/
+abbrev corporate_benefit_cessation := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_benefit_cessation
+abbrev corporate_benefit_expenses := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_benefit_expenses
+abbrev corporate_benefit_remuneration := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_benefit_remuneration
+abbrev corporate_benefit_superannuation := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_benefit_superannuation
+/- Section 212; extracted text 30b6cb26c114898d5f141a66cbbb8e82afd4f096769cf7b990fd37e2ecb6a3a0. -/
+abbrev corporate_benefit_indemnity := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_benefit_indemnity
+abbrev corporate_benefit_legal_costs := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_benefit_legal_costs
+abbrev corporate_benefit_reasonableness_time := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_benefit_reasonableness_time
+/- Section 213; extracted text 9f92dd6817d13cfba868de55a604c384391a62a661ba2ae2d7bf27093835c88c. -/
+abbrev corporate_benefit_aggregation := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_benefit_aggregation
+abbrev corporate_benefit_small_amount := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_benefit_small_amount
+/- Section 214; extracted text a0e0e0bad28f17efe7bec1d96f94146c0730f729a81ed9d04c8467908956b5c6. -/
+abbrev corporate_benefit_permitted_member := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_benefit_permitted_member
+abbrev corporate_benefit_subsidiary_benefit := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_benefit_subsidiary_benefit
+/- Section 215; extracted text 6f5324624ffe1565e93498c04f589cb4e11345b9f5df1ef1aa7c1f5a1bb797f9. -/
+abbrev corporate_benefit_member_benefit := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_benefit_member_benefit
+/- Section 216; extracted text adacfb6e83c86a5dabc8c44da3964e2a29f332b5654126f5c47d22c516b344d9. -/
+abbrev corporate_benefit_court_order := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_benefit_court_order
+/- Section 217; extracted text ba27ec7f417d3eb79682021fc111036688b565b14eef142f40ec3a692b786508. -/
+abbrev corporate_approval_class := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_class
+/- Section 218; extracted text b4139c49d469ca1eb1d95db7192796b4eaf74517d9be4f835e691d35b9a9de32. -/
+abbrev corporate_approval_lodgement := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_lodgement
+abbrev corporate_approval_short_period := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_short_period
+/- Section 219; extracted text a1dbfe62d8939d4c9a1e478b7fe4e062072688645dd5123a7e21e02a23f6f2a0. -/
+abbrev corporate_approval_interest := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_interest
+abbrev corporate_approval_recommendation := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_recommendation
+abbrev corporate_approval_statement := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_statement
+/- Section 220; extracted text 1c0e1734fe824963fb8b8fc8b146eea9b7dd8f8239492d46c1394610fa342f6c. -/
+abbrev corporate_approval_comments := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_comments
+abbrev corporate_approval_consult := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_consult
+abbrev corporate_approval_copy := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_copy
+/- Section 221; extracted text 41b9d5285212697d082f1d81e0405b4895b568be4d4d2f6d1e3e1b12876541d3. -/
+abbrev corporate_approval_notice := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_notice
+/- Section 222; extracted text 41fdff99940c97fe533c2ed8a863adce158b0dab711c010f1eb0d9eba994e253. -/
+abbrev corporate_approval_other_material := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_other_material
+/- Section 223; extracted text 6b4353cb82c83ba2296401623013691dd63d6481ad72ae971a348983c97f76b0. -/
+abbrev corporate_approval_resolution := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_resolution
+/- Section 224; extracted text c36a87ef26a4893a6a4f2d402f50d111ea673ea8c1a66845e49446a838b75c4c. -/
+abbrev corporate_approval_contravention := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_contravention
+abbrev corporate_approval_declaration := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_declaration
+abbrev corporate_approval_on_behalf := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_on_behalf
+abbrev corporate_approval_proxy := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_proxy
+abbrev corporate_approval_restriction := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_restriction
+abbrev corporate_approval_validity := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_validity
+/- Section 225; extracted text abe6b3ea11ff5ebf137b3ce20d4edbd75fa26c05b3952788247f99cbe4422543. -/
+abbrev corporate_approval_disregard := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_disregard
+abbrev corporate_approval_in_person := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_in_person
+abbrev corporate_approval_poll := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_poll
+abbrev corporate_approval_proxy_record := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_proxy_record
+abbrev corporate_approval_retention := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_retention
+abbrev corporate_approval_strict_liability := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_strict_liability
+/- Section 226; extracted text 3d95aed2eccf64d174d5bb1ca994b32cba663b5b1d07e376e09159ffaba8247a. -/
+abbrev corporate_approval_resolution_lodgement := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_resolution_lodgement
+/- Section 227; extracted text ea9ae32b244ed596808b425b95c607cccab757b1500f8daab32d8c5eae7b869d. -/
+abbrev corporate_approval_court_declaration := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corporate_approval_court_declaration
 /- Section 232; extracted text 9f491773e830393f47d2bda32546cd456b11aefdf1bb132159cbfad0a23422bf. -/
 abbrev corp_oppression_grounds := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corp_oppression_grounds
 abbrev corp_oppression_subject := LeanAuLaw.Commonwealth.Generated.ReviewedRules.corp_oppression_subject

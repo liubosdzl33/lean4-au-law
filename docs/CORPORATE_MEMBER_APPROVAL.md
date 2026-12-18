@@ -51,3 +51,19 @@ lake env lean examples/CorporateMemberApproval.lean
 
 Add `--verify-source` to the first command to check the cached official
 source. Check commands do not call a model. Local drafts remain unreviewed.
+
+When adding Corporations Act rules, regenerate the
+[version bridge](../reports/corporations_version_bridge.json) using both
+cached compilations, then refresh the dependent checks.
+
+```sh
+python3 tools/build_corporations_version_bridge.py
+python3 tools/verify_corporations_current_changes.py
+python3 tools/build_comparison_review_index.py
+python3 tools/build_corporations_version_bridge.py --check
+python3 tools/verify_corporations_current_changes.py --check --verify-lean
+```
+
+Sections 217–227 have identical extracted text in the newer compilation.
+The bridge records text alignment only. Cross-references and legal context
+still require review.

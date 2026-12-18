@@ -11,6 +11,8 @@ on:
       - 'reports/luna_local_comparison.json'
       - 'reports/*.md'
       - 'data/law_index*.json'
+      - 'data/*_source.json'
+      - 'data/*_evidence.json'
       - 'data/affordable_housing_source.json'
       - 'data/competition_conduct_source.json'
       - 'data/gst_*_source.json'

@@ -34842,6 +34842,223 @@
       },
       "expect": "disjoint",
       "interpretation": "Reasonable excuse excludes subsection 65(1) to the relevant extent."
+    },
+    {
+      "id": "asic-66-excuse",
+      "variables": [
+        "direction",
+        "contravened",
+        "excuse"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_66_direction",
+          "inputs": {
+            "direction55": {
+              "var": "direction"
+            },
+            "contravened": {
+              "var": "contravened"
+            },
+            "reasonableExcuse": {
+              "var": "excuse"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "excuse"
+      },
+      "expect": "disjoint",
+      "interpretation": "A reasonable excuse excludes the direction contravention to that extent."
+    },
+    {
+      "id": "asic-67-defence",
+      "variables": [
+        "proved",
+        "neither"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_67_defence",
+          "inputs": {
+            "proved": {
+              "var": "proved"
+            },
+            "intendedNeither": {
+              "var": "neither"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "proved"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The defence requires proof of the absence of both specified intentions."
+    },
+    {
+      "id": "asic-68-prior-claim",
+      "variables": [
+        "scope",
+        "noncorp",
+        "before",
+        "claim",
+        "tendency",
+        "oral"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_68_claim",
+          "inputs": {
+            "withinScope": {
+              "var": "scope"
+            },
+            "nonCorporate": {
+              "var": "noncorp"
+            },
+            "before": {
+              "var": "before"
+            },
+            "claim": {
+              "var": "claim"
+            },
+            "actualTendency": {
+              "var": "tendency"
+            },
+            "oralOrSigning": {
+              "var": "oral"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "before"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Non-admissibility requires a claim before the statement or signature."
+    },
+    {
+      "id": "asic-68-falsity",
+      "variables": [
+        "claim",
+        "proceeding",
+        "falsity"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_68_exclusion",
+          "inputs": {
+            "qualifyingClaim": {
+              "var": "claim"
+            },
+            "criminalOrPenalty": {
+              "var": "proceeding"
+            },
+            "falsityException": {
+              "var": "falsity"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "falsity"
+      },
+      "expect": "disjoint",
+      "interpretation": "The non-admissibility rule excludes proceedings concerning the relevant falsity."
+    },
+    {
+      "id": "asic-69-consent",
+      "variables": [
+        "scope",
+        "consent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_69_refuse",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "appropriateConsent": {
+              "var": "consent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "consent"
+      },
+      "expect": "disjoint",
+      "interpretation": "The statutory right to refuse is subject to appropriate consent."
+    },
+    {
+      "id": "asic-70-excuse",
+      "variables": [
+        "satisfied",
+        "failed",
+        "excuse",
+        "part",
+        "division"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_70_scope",
+          "inputs": {
+            "asicSatisfied": {
+              "var": "satisfied"
+            },
+            "failed": {
+              "var": "failed"
+            },
+            "reasonableExcuse": {
+              "var": "excuse"
+            },
+            "underPart": {
+              "var": "part"
+            },
+            "division8": {
+              "var": "division"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "excuse"
+      },
+      "expect": "disjoint",
+      "interpretation": "The Court route requires failure without reasonable excuse."
+    },
+    {
+      "id": "asic-70-writing",
+      "variables": [
+        "scope",
+        "written"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_70_certify",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "written": {
+              "var": "written"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "written"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "ASIC certifies the failure to the Court in writing."
     }
   ]
 }

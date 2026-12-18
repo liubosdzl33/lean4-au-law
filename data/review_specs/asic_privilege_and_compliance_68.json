@@ -1,0 +1,129 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "68",
+  "provision_key": "v3:38bf39832b1552f9308164dd5469f8bfcfbd43722192728f471988e9f0a27321",
+  "provision_sha256": "9a08707c61f7d8fd8bba9b21388682518bcd3e2004fd34edf956fcfe50fb1bae",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "68": {
+      "start": 0,
+      "end": 1451,
+      "sha256": "9a08707c61f7d8fd8bba9b21388682518bcd3e2004fd34edf956fcfe50fb1bae"
+    },
+    "68(1)": {
+      "start": 24,
+      "end": 470,
+      "sha256": "7a798787f7ea0d0f039d9c613d9b7bfab7db20caa47ab09e060312734849eb9a"
+    },
+    "68(2)": {
+      "start": 471,
+      "end": 1014,
+      "sha256": "e644f3fe5647eca78af294fd2645fe8527d1a4f929ff93f9405747b494a48e4a"
+    },
+    "68(3)": {
+      "start": 1015,
+      "end": 1451,
+      "sha256": "12f522f09b2a65ab4772f000cb3ef627a2e838edca39df30ba01c34d87412d11"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_68_no_excuse",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "withinScope",
+        "requirement",
+        "incriminationOrPenalty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinScope"
+          },
+          {
+            "var": "requirement"
+          },
+          {
+            "var": "incriminationOrPenalty"
+          }
+        ]
+      },
+      "review_note": "The specified tendency is not a reasonable excuse for refusing information, signature or book production.",
+      "passage_ids": [
+        "68(1)"
+      ]
+    },
+    {
+      "id": "asic_68_claim",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "withinScope",
+        "nonCorporate",
+        "before",
+        "claim",
+        "actualTendency",
+        "oralOrSigning"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinScope"
+          },
+          {
+            "var": "nonCorporate"
+          },
+          {
+            "var": "before"
+          },
+          {
+            "var": "claim"
+          },
+          {
+            "var": "actualTendency"
+          },
+          {
+            "var": "oralOrSigning"
+          }
+        ]
+      },
+      "review_note": "The non-admissibility rule requires a prior claim by a non-corporate person and actual tendency concerning an oral statement or signature.",
+      "passage_ids": [
+        "68(2)"
+      ]
+    },
+    {
+      "id": "asic_68_exclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "qualifyingClaim",
+        "criminalOrPenalty",
+        "falsityException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "qualifyingClaim"
+          },
+          {
+            "var": "criminalOrPenalty"
+          },
+          {
+            "not": {
+              "var": "falsityException"
+            }
+          }
+        ]
+      },
+      "review_note": "The statement or fact of signing is inadmissible against the person in specified proceedings except proceedings concerning the relevant falsity.",
+      "passage_ids": [
+        "68(3)"
+      ]
+    }
+  ]
+}

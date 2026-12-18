@@ -1,0 +1,111 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "70",
+  "provision_key": "v3:982696c7e8b60fe7073239c77dfde7e43bef6e3c56048b8c39eb713933fa0535",
+  "provision_sha256": "3d1c2fa69b794a06538456d69fe3a6a851b5cefb6382edd6b5d3d58ac8c660d8",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "70": {
+      "start": 0,
+      "end": 426,
+      "sha256": "3d1c2fa69b794a06538456d69fe3a6a851b5cefb6382edd6b5d3d58ac8c660d8"
+    },
+    "70(1)": {
+      "start": 52,
+      "end": 228,
+      "sha256": "c6a39b735b6079302a44d7fd0dd327849e40c58951d38c65ff556dafaa17c19d"
+    },
+    "70(2)": {
+      "start": 229,
+      "end": 286,
+      "sha256": "28a104fb1888ab35dd57778132d91066a13186187c82909bd3e9c003ba6e365a"
+    },
+    "70(3)": {
+      "start": 287,
+      "end": 426,
+      "sha256": "96534274af36a27fe751c74d0967f02d952203f161d86c33095e01c53f19307a"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_70_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "asicSatisfied",
+        "failed",
+        "reasonableExcuse",
+        "underPart",
+        "division8"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicSatisfied"
+          },
+          {
+            "var": "failed"
+          },
+          {
+            "var": "underPart"
+          },
+          {
+            "not": {
+              "var": "reasonableExcuse"
+            }
+          },
+          {
+            "not": {
+              "var": "division8"
+            }
+          }
+        ]
+      },
+      "review_note": "The section applies on ASIC’s satisfaction of failure without reasonable excuse under the Part, excluding Division 8.",
+      "passage_ids": [
+        "70(1)"
+      ]
+    },
+    {
+      "id": "asic_70_certify",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sectionApplies",
+        "written"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "written"
+          }
+        ]
+      },
+      "review_note": "ASIC may certify the failure in writing to the Court.",
+      "passage_ids": [
+        "70(2)"
+      ]
+    },
+    {
+      "id": "asic_70_inquire",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "certified"
+      ],
+      "formula": {
+        "var": "certified"
+      },
+      "review_note": "On certification the Court may inquire and may order compliance as specified in the order.",
+      "passage_ids": [
+        "70(3)"
+      ]
+    }
+  ]
+}

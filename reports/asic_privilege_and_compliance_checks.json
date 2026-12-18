@@ -1,0 +1,82 @@
+{
+  "model_sha256": "cd6da8da21501301b72728accf8f09f029903a97ff858ff1dead2ebbb63efa19",
+  "spec_sha256": {
+    "66": "d345c7384cf9d751a52ab2a0c008c8764741077b41244bbec4085a962cb72552",
+    "67": "ed167452f1c1539f4e13f9c5d501ce6795264415d6a9ffe470cb369280e95b30",
+    "68": "0346ddf71ed64c02b0c074ff2eca315645c3a40ff6d457ab6d41556e3d6d484a",
+    "69": "138858c51929b1ecfe946ea09a1e5a35b97bdb867061ff7bbe44f1d5a1ab76c8",
+    "70": "ae7c5e84dae1ca0f877460ff071397289331760ad2605bfadfc2c7ae5467c1b6"
+  },
+  "draft_sha256": "0bf07e8eacbc767828f75875718b0738c2a281d934655c74798974c9c380487a",
+  "checks": [
+    {
+      "scenario": "contempt",
+      "assignments": 8
+    },
+    {
+      "scenario": "direction",
+      "assignments": 8
+    },
+    {
+      "scenario": "defence67",
+      "assignments": 8
+    },
+    {
+      "scenario": "removal",
+      "assignments": 32
+    },
+    {
+      "scenario": "court",
+      "assignments": 32
+    },
+    {
+      "scenario": "claim",
+      "assignments": 256
+    },
+    {
+      "scenario": "inadmissibility",
+      "assignments": 1024
+    },
+    {
+      "scenario": "refusal69",
+      "assignments": 16
+    },
+    {
+      "scenario": "notice69",
+      "assignments": 1024
+    },
+    {
+      "scenario": "penalties",
+      "assignments": 4
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "66",
+      "note": "The reasonable-excuse qualification applies to subsection (2), which is strict liability."
+    },
+    {
+      "provision": "67",
+      "note": "The defence requires proof of neither prohibited intention."
+    },
+    {
+      "provision": "68",
+      "note": "The draft omits the prior claim, non-corporate status and actual tendency required for non-admissibility."
+    },
+    {
+      "provision": "69",
+      "note": "The penalty relates to the notice obligation following refusal. Consent must come from the appropriate person or liquidator."
+    },
+    {
+      "provision": "70",
+      "note": "The Court's inquiry and compliance order remain discretionary after written certification."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2760,
+    "generated_tokens": 785,
+    "load_duration_ns": 648520999,
+    "total_duration_ns": 9712144664
+  },
+  "limits": "Privilege, tendency, purpose and reasonable excuse are supplied findings. These examples do not establish legal correctness."
+}

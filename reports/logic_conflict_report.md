@@ -5177,3 +5177,10 @@ The [protections model](../docs/ASIC_HEARING_PROTECTIONS.md) adds sections
 61–65. The [interaction checks](rule_conflict_checks.json) screen pending
 references, intent or recklessness, reasonable excuse, materiality and the
 false-information defence. These checks cover configured interactions only.
+
+## ASIC privilege and compliance
+
+The [privilege model](../docs/ASIC_PRIVILEGE_AND_COMPLIANCE.md) adds sections
+66–70. The [interaction checks](rule_conflict_checks.json) screen reasonable
+excuse, prior claims, falsity exceptions, consent and written certification.
+These checks cover configured interactions only.

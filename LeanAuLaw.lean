@@ -527,3 +527,4 @@ import LeanAuLaw.Commonwealth.ASICAuditDeficiencies
 import LeanAuLaw.Commonwealth.ASICHearings
 import LeanAuLaw.Commonwealth.ASICHearingProcedure
 import LeanAuLaw.Commonwealth.ASICHearingProtections
+import LeanAuLaw.Commonwealth.ASICPrivilegeAndCompliance

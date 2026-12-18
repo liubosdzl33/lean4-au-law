@@ -1,0 +1,156 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "66",
+  "provision_key": "v3:dc71b0ca89017ada50b6092b3821e29e89847f88b982e8b243e0f1ddc6b5e0f7",
+  "provision_sha256": "5fe331c7aca0e38430949e11aac67a36376d71bb8bcf6b96705f16409332f1cf",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "66": {
+      "start": 0,
+      "end": 861,
+      "sha256": "5fe331c7aca0e38430949e11aac67a36376d71bb8bcf6b96705f16409332f1cf"
+    },
+    "66(1)": {
+      "start": 20,
+      "end": 300,
+      "sha256": "62fea33268b0a55658b410bdd80f023fab20c2922550113ad57f6ffe36bfed5f"
+    },
+    "66(2)": {
+      "start": 301,
+      "end": 403,
+      "sha256": "441720792a425945591e4feb538e80de475c72957720868a218b0068cd9b2e4f"
+    },
+    "66(2A)": {
+      "start": 404,
+      "end": 630,
+      "sha256": "e37d6a3c8e6b0f29eddc0c7bf98d30c97b9c31ee424f45fa4c569d9a774ed1c7"
+    },
+    "66(2B)": {
+      "start": 631,
+      "end": 753,
+      "sha256": "6aa278b167739e15dd95ff98297dfdf97337e8461974b569f74731f29afd817d"
+    },
+    "66(3)": {
+      "start": 754,
+      "end": 861,
+      "sha256": "b93539d4a0c0cbac93ca86cc1c760f626e3820e06ffa65451c021e4042b870ff"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_66_contempt",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "conduct",
+        "obstructionOfAsicOrMember",
+        "disruption"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "conduct"
+          },
+          {
+            "or": [
+              {
+                "var": "obstructionOfAsicOrMember"
+              },
+              {
+                "var": "disruption"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Conduct must result in obstruction or hindering of ASIC or a member in functions or powers, or disruption of a hearing.",
+      "passage_ids": [
+        "66(1)"
+      ]
+    },
+    {
+      "id": "asic_66_direction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "direction55",
+        "contravened",
+        "reasonableExcuse"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "direction55"
+          },
+          {
+            "var": "contravened"
+          },
+          {
+            "not": {
+              "var": "reasonableExcuse"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection 2 does not apply to the extent of reasonable excuse under 2A.",
+      "passage_ids": [
+        "66(2)"
+      ]
+    },
+    {
+      "id": "asic_66_strict",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2B",
+      "boolean_inputs": [
+        "offenceUnder2"
+      ],
+      "formula": {
+        "var": "offenceUnder2"
+      },
+      "review_note": "The subsection 2 offence is strict liability.",
+      "passage_ids": [
+        "66(2B)"
+      ]
+    },
+    {
+      "id": "asic_66_summary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "offence1Or2"
+      ],
+      "formula": {
+        "var": "offence1Or2"
+      },
+      "review_note": "Offences constituted by contravention of subsection 1 or 2 are punishable on summary conviction.",
+      "passage_ids": [
+        "66(3)"
+      ]
+    },
+    {
+      "id": "asic_66_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 2,
+      "unit": "years",
+      "review_note": "The stated penalty for subsection 1 is two years imprisonment.",
+      "passage_ids": [
+        "66(1)"
+      ]
+    },
+    {
+      "id": "asic_66_units",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 120,
+      "unit": "penalty_units",
+      "review_note": "The stated penalty for subsection 2 is 120 penalty units.",
+      "passage_ids": [
+        "66(2)"
+      ]
+    }
+  ]
+}

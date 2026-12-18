@@ -1,0 +1,140 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "69",
+  "provision_key": "v3:b4c0c85447b3aab3c06bbcf08dba3af703e07f68c88a6d769edad6b81b27c33b",
+  "provision_sha256": "7b803186b2309de0460d4c3958efb64a181349c891a3fd2ee4e1219bf98b7787",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "69": {
+      "start": 0,
+      "end": 1418,
+      "sha256": "7b803186b2309de0460d4c3958efb64a181349c891a3fd2ee4e1219bf98b7787"
+    },
+    "69(1)": {
+      "start": 32,
+      "end": 414,
+      "sha256": "d8101644f2b5e83729976d6832b918763df95ff1ef72728757ae48350d5c64b6"
+    },
+    "69(2)": {
+      "start": 415,
+      "end": 791,
+      "sha256": "0864caed90fc74b2097f48cd5b1c5ceb0eb98fc7cf8eba16e3ef0100094ba249"
+    },
+    "69(3)": {
+      "start": 792,
+      "end": 1418,
+      "sha256": "67fd679b71e28417530ed47cec1e5890dc1a73d2d8573a29fa9122791c5e0ce6"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_69_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "withinScope",
+        "lawyer",
+        "requirement",
+        "privilegedCommunication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "withinScope"
+          },
+          {
+            "var": "lawyer"
+          },
+          {
+            "var": "requirement"
+          },
+          {
+            "var": "privilegedCommunication"
+          }
+        ]
+      },
+      "review_note": "The requirement concerns information or a book revealing a privileged communication made in the lawyer’s capacity.",
+      "passage_ids": [
+        "69(1)"
+      ]
+    },
+    {
+      "id": "asic_69_refuse",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sectionApplies",
+        "appropriateConsent"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "not": {
+              "var": "appropriateConsent"
+            }
+          }
+        ]
+      },
+      "review_note": "The lawyer may refuse unless the appropriate person or liquidator consents.",
+      "passage_ids": [
+        "69(2)"
+      ]
+    },
+    {
+      "id": "asic_69_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "refused",
+        "written",
+        "asSoonPracticable",
+        "knownNameAddressIncluded",
+        "writtenDocumentIdentified",
+        "bookIdentified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "refused"
+          },
+          {
+            "var": "written"
+          },
+          {
+            "var": "asSoonPracticable"
+          },
+          {
+            "var": "knownNameAddressIncluded"
+          },
+          {
+            "var": "writtenDocumentIdentified"
+          },
+          {
+            "var": "bookIdentified"
+          }
+        ]
+      },
+      "review_note": "A refusing lawyer must give written notice as soon as practicable, with the applicable identifying particulars.",
+      "passage_ids": [
+        "69(3)"
+      ]
+    },
+    {
+      "id": "asic_69_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": "3",
+      "value": 3,
+      "unit": "months",
+      "review_note": "The stated penalty for subsection 3 is three months imprisonment.",
+      "passage_ids": [
+        "69(3)"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "d21ddea91840edf00d7b41ee3b1b4d2bf1829f48a0116112de5cc49872be3007",
+  "scenarios_sha256": "03748164af72285e4a3b4dc39d71e14c12dbb0be428a9d9e004c00674b093437",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -20817,6 +20817,139 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "65",
           "sha256": "bf6d0de03237ab25c277439e2ac5b9d57a1e7406301bca978cf7bad87b6ae59e"
+        }
+      ]
+    },
+    {
+      "id": "asic-66-excuse",
+      "interpretation": "A reasonable excuse excludes the direction contravention to that extent.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_66_direction",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "66",
+          "sha256": "7740054ae595d77c39a5d9f2d8f20066b8940a13df66d4d2fdd50a9332978bf8"
+        }
+      ]
+    },
+    {
+      "id": "asic-67-defence",
+      "interpretation": "The defence requires proof of the absence of both specified intentions.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_67_defence",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "67",
+          "sha256": "6803af87a84a691515cb297e45eb6b677ae7873cde5106835702a63fcb633b0a"
+        }
+      ]
+    },
+    {
+      "id": "asic-68-prior-claim",
+      "interpretation": "Non-admissibility requires a claim before the statement or signature.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 1,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_68_claim",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "68",
+          "sha256": "05782a15b177953f686e8cc7056667a11585534a43a428bebdfc7ac5e8fc5b3c"
+        }
+      ]
+    },
+    {
+      "id": "asic-68-falsity",
+      "interpretation": "The non-admissibility rule excludes proceedings concerning the relevant falsity.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_68_exclusion",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "68",
+          "sha256": "6884d42e876a816405309fc407308b88b5a4efbd26b843b99342024cadcd4460"
+        }
+      ]
+    },
+    {
+      "id": "asic-69-consent",
+      "interpretation": "The statutory right to refuse is subject to appropriate consent.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_69_refuse",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "69",
+          "sha256": "c040d9b0c9e9d0a52f62b8bdff474ce7056e466dd48bf3fe047be8bc84eef537"
+        }
+      ]
+    },
+    {
+      "id": "asic-70-excuse",
+      "interpretation": "The Court route requires failure without reasonable excuse.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_70_scope",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "70",
+          "sha256": "5a9b6978883d17444e69d1753cefabc24dfeb765bef5ab1bdf8fd149a535f2d4"
+        }
+      ]
+    },
+    {
+      "id": "asic-70-writing",
+      "interpretation": "ASIC certifies the failure to the Court in writing.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_70_certify",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "70",
+          "sha256": "e107659c05eb42515c5fe8674fbd9c87b5536f320dc33e45d2c6d38ce3817c6d"
         }
       ]
     }

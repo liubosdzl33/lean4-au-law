@@ -1,0 +1,129 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "67",
+  "provision_key": "v3:f61bfe4cf5ef079a1e7c783cc88bf8b56f711fb363e654a7d94934392b4720ea",
+  "provision_sha256": "16366810a848803581d16d11446ff1fbc09d13aa23a50050e77d3800105817e2",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "67": {
+      "start": 0,
+      "end": 901,
+      "sha256": "16366810a848803581d16d11446ff1fbc09d13aa23a50050e77d3800105817e2"
+    },
+    "67(1)": {
+      "start": 46,
+      "end": 505,
+      "sha256": "d8831509b597c9213dd89f8359ffe5bd79b62eb854f42f24192a453236de2511"
+    },
+    "67(2)": {
+      "start": 506,
+      "end": 901,
+      "sha256": "1f701ce67f47824395ee1014392452581993949bc069a3ae8309c72a0492b40c"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_67_books",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "investigatingOrAbout",
+        "relatedBook",
+        "conduct",
+        "resultSpecified"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "investigatingOrAbout"
+          },
+          {
+            "var": "relatedBook"
+          },
+          {
+            "var": "conduct"
+          },
+          {
+            "var": "resultSpecified"
+          }
+        ]
+      },
+      "review_note": "The specified conduct must result in concealment, destruction, mutilation or alteration of a related book.",
+      "passage_ids": [
+        "67(1)"
+      ]
+    },
+    {
+      "id": "asic_67_remove",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "investigatingOrAbout",
+        "relatedBook",
+        "inStateOrTerritory",
+        "conduct",
+        "sentOutside"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "investigatingOrAbout"
+          },
+          {
+            "var": "relatedBook"
+          },
+          {
+            "var": "inStateOrTerritory"
+          },
+          {
+            "var": "conduct"
+          },
+          {
+            "var": "sentOutside"
+          }
+        ]
+      },
+      "review_note": "The separate route concerns a related book in a State or Territory taken or sent outside it or Australia.",
+      "passage_ids": [
+        "67(1)"
+      ]
+    },
+    {
+      "id": "asic_67_defence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "proved",
+        "intendedNeither"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proved"
+          },
+          {
+            "var": "intendedNeither"
+          }
+        ]
+      },
+      "review_note": "The defendant must prove neither of the specified prohibited intentions.",
+      "passage_ids": [
+        "67(2)"
+      ]
+    },
+    {
+      "id": "asic_67_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": "1",
+      "value": 5,
+      "unit": "years",
+      "review_note": "The stated penalty is five years imprisonment.",
+      "passage_ids": [
+        "67(1)"
+      ]
+    }
+  ]
+}

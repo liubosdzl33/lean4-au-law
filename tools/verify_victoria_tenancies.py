@@ -206,6 +206,14 @@ HEADINGS = {
     "127": "Duties relating to house rules",
     "128": "What if house rules are thought to be unreasonable?",
     "129": "Urgent repairs",
+    "130": "Application to Tribunal for urgent repairs",
+    "131": "Application to Director to investigate need for",
+    "131A": "Director may investigate rooming house without",
+    "132": "Application to Tribunal for non-urgent repairs",
+    "133": "What can the Tribunal order?",
+    "134": "Payment of rent into Rent Special Account",
+    "135": "Repair provisions not applicable to certain damage",
+    "136": "Access to room",
 }
 PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("51", "51A"), ("51A", "52"), ("52", "53"), ("53", "53A"),
@@ -259,6 +267,8 @@ PAIRS = [(str(n), str(n + 1)) for n in range(39, 51)] + [
     ("120AA", "120AAB"), ("120AAB", "120"), ("120", "120A"),
     ("120A", "121"), ("121", "122"),
     ("124", "125"), ("125", "126"), ("126", "127"), ("127", "128"), ("128", "129"),
+    ("129", "130"), ("130", "131"), ("131", "131A"), ("131A", "132"),
+    ("132", "133"), ("133", "134"), ("134", "135"), ("135", "136"),
 ]
 
 

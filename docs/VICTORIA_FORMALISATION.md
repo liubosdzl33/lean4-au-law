@@ -705,3 +705,35 @@ python3 tools/check_victoria_rooming_information.py --check --verify-lean
 python3 -m tools.compare_vic_rooming_information_drafts --check --verify-lean
 python3 -m tools.draft_victoria --source rooming-information --check
 ```
+
+## Rooming-house repairs
+
+[RoomingHouseRepairs](../LeanAuLaw/Victoria/RoomingHouseRepairs.lean) models
+selected rules in sections 129–135 of authorised version 115. The
+[source pins](../data/vic_rooming_repairs_source.json) bind each section to the
+official PDF in the [Victorian source manifest](../data/manifest_victoria.json).
+
+The model separates urgent self-repair, reimbursement, Tribunal applications,
+Director investigations, non-urgent repair orders and rent-account payments.
+Section 135 excludes damage caused by resident or visitor misuse or negligence
+from sections 131–134. It does not extend that exclusion to section 129.
+The model supplies no finding of urgency, breach, hardship or reasonableness.
+Calendar findings and prescribed amounts are inputs. Reimbursement amounts use
+a common unit including applicable GST.
+
+The [finite checks](../reports/vic_rooming_repairs_checks.json) cover 538
+assignments. The [draft comparisons](../reports/vic_rooming_repairs_comparisons.json)
+cover 46 assignments across six sections. Sections 132 and 134 remain
+unbound because the drafts omit or conflate important conditions. Several
+drafts use conjunctions where the reference screen uses alternatives.
+The [local draft record](../reports/vic_rooming_repairs_drafts.json) contains
+nine Qwen3 8B attempts, 10,395 prompt tokens and 1,797 generated tokens.
+These proposals remain unreviewed. The comparisons do not establish legal
+fidelity or resolve a real dispute.
+
+```sh
+lake build LeanAuLaw.Victoria.RoomingHouseRepairs
+python3 tools/check_victoria_rooming_repairs.py --check --verify-lean
+python3 -m tools.compare_vic_rooming_repairs_drafts --check --verify-lean
+python3 -m tools.draft_victoria --source rooming-repairs --check
+```

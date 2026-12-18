@@ -1,0 +1,227 @@
+{
+  "draft_sha256": "3722eae2aebad16a69e6b13c2211fdb398d4990193f3acb868d4dbf5d9130084",
+  "model_sha256": "de9f97425d3b04c803ecf9338060d689852add47cbbc6ea4251e6987e4f2e9d8",
+  "scope_pins_sha256": "54d24330b843596f4356beba16557e1e86e3337a7ab4b15bb9708b468677b1ef",
+  "limits": "Finite comparisons use supplied findings. Drafts remain unreviewed and do not establish legal fidelity.",
+  "comparisons": [
+    {
+      "section": "129",
+      "status": "compared",
+      "assignments": 16,
+      "differences": 4,
+      "examples": [
+        {
+          "findings": {
+            "steps": true,
+            "unable": true,
+            "noDanger": false,
+            "otherFacilities": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "steps": true,
+            "unable": true,
+            "noDanger": false,
+            "otherFacilities": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "steps": true,
+            "unable": true,
+            "noDanger": true,
+            "otherFacilities": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "steps": true,
+            "unable": true,
+            "noDanger": true,
+            "otherFacilities": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ],
+      "assumptions": "Assume urgent repairs, no resident-supplied item, and steps reasonably taken for immediate repair."
+    },
+    {
+      "section": "130",
+      "status": "compared",
+      "assignments": 8,
+      "differences": 6,
+      "examples": [
+        {
+          "findings": {
+            "cost": false,
+            "above": false,
+            "refusal": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "cost": false,
+            "above": true,
+            "refusal": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "cost": false,
+            "above": true,
+            "refusal": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "cost": true,
+            "above": false,
+            "refusal": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "cost": true,
+            "above": false,
+            "refusal": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "cost": true,
+            "above": true,
+            "refusal": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "assumptions": "Assume the repairs are urgent. The three statutory grounds are alternatives."
+    },
+    {
+      "section": "131",
+      "status": "compared",
+      "assignments": 4,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Assume non-urgent repairs, no s 135 exclusion, and the combined input means the period expired without repair."
+    },
+    {
+      "section": "131A",
+      "status": "compared",
+      "assignments": 8,
+      "differences": 2,
+      "examples": [
+        {
+          "findings": {
+            "appropriate": true,
+            "breach": false,
+            "failure": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "appropriate": true,
+            "breach": true,
+            "failure": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "assumptions": "Assume s 135 does not exclude the remedy. Breach concerns repair duties and failure concerns prescribed standards."
+    },
+    {
+      "section": "132",
+      "status": "unbound",
+      "reason": "The draft omits the 14-day period and whether the application seeks compliance with the report."
+    },
+    {
+      "section": "133",
+      "status": "compared",
+      "assignments": 2,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Assume s 135 does not apply and breach means the Tribunal is satisfied of the breach. The output is a power."
+    },
+    {
+      "section": "134",
+      "status": "unbound",
+      "reason": "The draft does not distinguish demonstrated hardship from hardship and uses a conjunction for the hardship conditions."
+    },
+    {
+      "section": "135",
+      "status": "compared",
+      "assignments": 8,
+      "differences": 5,
+      "examples": [
+        {
+          "findings": {
+            "misuse": false,
+            "negligence": true,
+            "visitor": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "misuse": false,
+            "negligence": true,
+            "visitor": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "misuse": true,
+            "negligence": false,
+            "visitor": false
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "misuse": true,
+            "negligence": false,
+            "visitor": true
+          },
+          "draft": false,
+          "reference": true
+        },
+        {
+          "findings": {
+            "misuse": true,
+            "negligence": true,
+            "visitor": false
+          },
+          "draft": false,
+          "reference": true
+        }
+      ],
+      "assumptions": "Assume the actor is the resident or visitor. The visitor input selects the actor, and the other inputs describe the cause."
+    }
+  ]
+}

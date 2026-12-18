@@ -692,3 +692,5 @@ import LeanAuLaw.Commonwealth.TaxGiftEducation
 import LeanAuLaw.Commonwealth.JobseekerPayability
 
 import LeanAuLaw.Victoria.RoomingHouseRulesAndInformation
+
+import LeanAuLaw.Victoria.RoomingHouseRepairs

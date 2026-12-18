@@ -1,0 +1,124 @@
+{
+  "model_sha256": "de9f97425d3b04c803ecf9338060d689852add47cbbc6ea4251e6987e4f2e9d8",
+  "scope_pins_sha256": "54d24330b843596f4356beba16557e1e86e3337a7ab4b15bb9708b468677b1ef",
+  "scope": "Selected sections 129–135. Findings, classifications, calendar calculations and amounts are supplied.",
+  "limits": "Finite checks do not decide actual disputes, establish legal fidelity or exhaust the Act.",
+  "checks": [
+    {
+      "scenario": "urgentSectionApplies",
+      "assignments": 8
+    },
+    {
+      "scenario": "selfRepairPermitted",
+      "assignments": 16
+    },
+    {
+      "scenario": "residentNoticeCompliant",
+      "assignments": 8
+    },
+    {
+      "scenario": "replacementPermitted",
+      "assignments": 32
+    },
+    {
+      "scenario": "urgentApplicationPermitted",
+      "assignments": 16
+    },
+    {
+      "scenario": "repairRemediesApply",
+      "assignments": 4
+    },
+    {
+      "scenario": "directorApplicationPermitted",
+      "assignments": 16
+    },
+    {
+      "scenario": "directorNegotiationPermitted",
+      "assignments": 4
+    },
+    {
+      "scenario": "writtenReportCompliant",
+      "assignments": 16
+    },
+    {
+      "scenario": "directorOwnInvestigationPermitted",
+      "assignments": 8
+    },
+    {
+      "scenario": "directorOwnNegotiationPermitted",
+      "assignments": 4
+    },
+    {
+      "scenario": "directorOwnReportCompliant",
+      "assignments": 16
+    },
+    {
+      "scenario": "tribunalNonUrgentApplicationPermitted",
+      "assignments": 64
+    },
+    {
+      "scenario": "reportApplicationCompliant",
+      "assignments": 4
+    },
+    {
+      "scenario": "section212ApplicationProhibited",
+      "assignments": 8
+    },
+    {
+      "scenario": "repairOrderPermitted",
+      "assignments": 4
+    },
+    {
+      "scenario": "repairOrderTermsCompliant",
+      "assignments": 128
+    },
+    {
+      "scenario": "rentAccountApplicationPermitted",
+      "assignments": 4
+    },
+    {
+      "scenario": "rentAccountOrderRequired",
+      "assignments": 16
+    },
+    {
+      "scenario": "earlyPaymentPermitted",
+      "assignments": 16
+    },
+    {
+      "scenario": "endPaymentRequired",
+      "assignments": 8
+    },
+    {
+      "scenario": "residentPaymentApplicationPermitted",
+      "assignments": 16
+    },
+    {
+      "scenario": "reimbursementTimely",
+      "assignments": 17
+    },
+    {
+      "scenario": "urgentHearingTimely",
+      "assignments": 17
+    },
+    {
+      "scenario": "nonUrgentHearingTimely",
+      "assignments": 17
+    },
+    {
+      "scenario": "reimbursementLiability",
+      "assignments": 20
+    },
+    {
+      "scenario": "section133Factors",
+      "assignments": 7
+    },
+    {
+      "scenario": "section134Evidence",
+      "assignments": 12
+    },
+    {
+      "scenario": "joint-exclusion",
+      "assignments": 32
+    }
+  ]
+}

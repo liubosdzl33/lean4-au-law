@@ -1,0 +1,72 @@
+{
+  "source_key": "judiciary-act-1903",
+  "version_id": "C2024C00864",
+  "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+  "provision": "38",
+  "provision_key": "v3:23221c6f075f034ff2bb6ff82fdf4024b93d0a36f15e97f79cd74d9b356adec3",
+  "provision_sha256": "2badf40b50a260defa024e4c6e68e7cbbb8837e20267f6fbadd3b20d1d7bf117",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "38": {
+      "start": 0,
+      "end": 1116,
+      "sha256": "2badf40b50a260defa024e4c6e68e7cbbb8837e20267f6fbadd3b20d1d7bf117"
+    }
+  },
+  "rules": [
+    {
+      "id": "judicial_removal_exclusive",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "treaty",
+        "stateSuit",
+        "commonwealthAgainstState",
+        "stateAgainstCommonwealth",
+        "officerWrit",
+        "section39B",
+        "section44"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "treaty"
+              },
+              {
+                "var": "stateSuit"
+              },
+              {
+                "var": "commonwealthAgainstState"
+              },
+              {
+                "var": "stateAgainstCommonwealth"
+              },
+              {
+                "var": "officerWrit"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "section39B"
+                },
+                {
+                  "var": "section44"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "High Court jurisdiction is exclusive of State courts for the listed matters, subject to sections 39B and 44. The flags denote the specified treaty, inter-State, Commonwealth–State and writ categories.",
+      "passage_ids": [
+        "38"
+      ]
+    }
+  ]
+}

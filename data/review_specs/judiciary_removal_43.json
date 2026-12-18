@@ -1,0 +1,121 @@
+{
+  "source_key": "judiciary-act-1903",
+  "version_id": "C2024C00864",
+  "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+  "provision": "43",
+  "provision_key": "v3:d89b9dfd1772f863a567a1df773465f8fb49c5abf52c9979518e3c97bc554ddf",
+  "provision_sha256": "1ca383d8d0828b3b65031ab2336e74755b639c7a8c171fc71240b041d235ebb4",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "43": {
+      "start": 0,
+      "end": 993,
+      "sha256": "1ca383d8d0828b3b65031ab2336e74755b639c7a8c171fc71240b041d235ebb4"
+    }
+  },
+  "rules": [
+    {
+      "id": "judicial_removal_property",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "removed",
+        "custodyOrPreservationOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "removed"
+          },
+          {
+            "var": "custodyOrPreservationOrder"
+          }
+        ]
+      },
+      "review_note": "Pre-removal custody or preservation orders continue until discharged or varied by the High Court.",
+      "passage_ids": [
+        "43"
+      ]
+    },
+    {
+      "id": "judicial_removal_attachment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "removed",
+        "attachmentOrSequestration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "removed"
+          },
+          {
+            "var": "attachmentOrSequestration"
+          }
+        ]
+      },
+      "review_note": "Pre-removal attachment or sequestration holds property to answer final judgment as in the original court.",
+      "passage_ids": [
+        "43"
+      ]
+    },
+    {
+      "id": "judicial_removal_security",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "removed",
+        "priorUndertakingOrSecurity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "removed"
+          },
+          {
+            "var": "priorUndertakingOrSecurity"
+          }
+        ]
+      },
+      "review_note": "Prior undertakings or security remain valid and effectual on removal.",
+      "passage_ids": [
+        "43"
+      ]
+    },
+    {
+      "id": "judicial_removal_orders",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "removed",
+        "priorOrderOrProceeding",
+        "highCourtOtherwiseOrders"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "removed"
+              },
+              {
+                "var": "priorOrderOrProceeding"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "highCourtOtherwiseOrders"
+            }
+          }
+        ]
+      },
+      "review_note": "Prior injunctions, orders and proceedings remain in force until the High Court otherwise orders.",
+      "passage_ids": [
+        "43"
+      ]
+    }
+  ]
+}

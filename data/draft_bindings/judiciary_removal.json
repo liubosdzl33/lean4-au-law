@@ -1,0 +1,479 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-38-exclusive.json",
+      "reviewed_rule": "judicial_removal_exclusive",
+      "variables": [
+        "cwState",
+        "state",
+        "stateCw",
+        "treaty",
+        "writ"
+      ],
+      "candidate_bindings": {
+        "treaty_direct": {
+          "var": "treaty"
+        },
+        "state_vs_state": {
+          "var": "state"
+        },
+        "commonwealth_vs_state": {
+          "var": "cwState"
+        },
+        "state_vs_commonwealth": {
+          "var": "stateCw"
+        },
+        "mandamus_prohibition": {
+          "var": "writ"
+        }
+      },
+      "reviewed_bindings": {
+        "treaty": {
+          "var": "treaty"
+        },
+        "stateSuit": {
+          "var": "state"
+        },
+        "commonwealthAgainstState": {
+          "var": "cwState"
+        },
+        "stateAgainstCommonwealth": {
+          "var": "stateCw"
+        },
+        "officerWrit": {
+          "var": "writ"
+        },
+        "section39B": false,
+        "section44": false
+      },
+      "assumptions": "Assume sections 39B and 44 do not qualify exclusivity. The five categories are alternatives."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-39-exclusive.json",
+      "reviewed_rule": "judicial_removal_exclusive_residual",
+      "variables": [
+        "exception",
+        "high",
+        "s38"
+      ],
+      "candidate_bindings": {
+        "jurisdiction_high_court": {
+          "var": "high"
+        },
+        "exclusive_state_courts": {
+          "var": "exception"
+        },
+        "covered_section_38": {
+          "var": "s38"
+        }
+      },
+      "reviewed_bindings": {
+        "highCourtJurisdiction": {
+          "var": "high"
+        },
+        "exclusiveUnder38": {
+          "var": "s38"
+        },
+        "exceptionIn39": {
+          "var": "exception"
+        }
+      },
+      "assumptions": "Interpret the draft exclusive-State-courts flag as an exception under section 39."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-39-investment.json",
+      "reviewed_rule": "judicial_removal_investment",
+      "variables": [
+        "conferable",
+        "limits",
+        "original",
+        "stateLaw"
+      ],
+      "candidate_bindings": {
+        "state_court_has_original_jurisdiction": {
+          "var": "limits"
+        },
+        "high_court_has_original_jurisdiction": {
+          "var": "original"
+        },
+        "original_jurisdiction_can_be_conferred": {
+          "var": "conferable"
+        },
+        "state_law_does_not_prohibit_appeal": {
+          "var": "stateLaw"
+        }
+      },
+      "reviewed_bindings": {
+        "withinStateCourtLimits": {
+          "var": "limits"
+        },
+        "highCourtOriginalOrConferable": {
+          "or": [
+            {
+              "var": "original"
+            },
+            {
+              "var": "conferable"
+            }
+          ]
+        },
+        "section38Matter": false
+      },
+      "assumptions": "Assume a non-section-38 matter. State law prohibiting an appeal does not determine investment."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-39a-special.json",
+      "reviewed_rule": "judicial_removal_special_leave_condition",
+      "variables": [
+        "applicable",
+        "inconsistent",
+        "invested"
+      ],
+      "candidate_bindings": {
+        "jurisdiction_invested_by_act": {
+          "var": "invested"
+        },
+        "jurisdiction_not_inconsistent_with_act": {
+          "not": {
+            "var": "inconsistent"
+          }
+        },
+        "jurisdiction_applies_to_other_investments": {
+          "var": "applicable"
+        }
+      },
+      "reviewed_bindings": {
+        "stateCourtFederalInvestment": {
+          "var": "invested"
+        },
+        "canApply": {
+          "var": "applicable"
+        },
+        "inconsistentInvestingAct": {
+          "var": "inconsistent"
+        }
+      },
+      "assumptions": "The applicability flag concerns paragraph 39(2)(c), and inconsistency concerns the investing Act."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-40-attorney.json",
+      "reviewed_rule": "judicial_removal_as_of_course",
+      "variables": [
+        "ag",
+        "scope"
+      ],
+      "candidate_bindings": {
+        "attorney_general_application": {
+          "var": "ag"
+        }
+      },
+      "reviewed_bindings": {
+        "scope": {
+          "var": "scope"
+        },
+        "attorneyGeneralApplication": {
+          "var": "ag"
+        }
+      },
+      "assumptions": "The draft omits the constitutional, forum and timing scope. Scope is supplied separately."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-40-party.json",
+      "reviewed_rule": "judicial_removal_party_discretion",
+      "variables": [
+        "before",
+        "cause",
+        "forum",
+        "party"
+      ],
+      "candidate_bindings": {
+        "application_by_party": {
+          "var": "party"
+        },
+        "sufficient_cause_shown": {
+          "var": "cause"
+        },
+        "not_high_court": {
+          "var": "forum"
+        },
+        "not_final_judgment": {
+          "var": "before"
+        }
+      },
+      "reviewed_bindings": {
+        "scope": {
+          "and": [
+            {
+              "var": "forum"
+            },
+            {
+              "var": "before"
+            }
+          ]
+        },
+        "partyApplies": {
+          "var": "party"
+        },
+        "sufficientCause": {
+          "var": "cause"
+        }
+      },
+      "assumptions": "Assume a constitutional matter. Forum means a qualifying court and before means before final judgment."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-40-general.json",
+      "reviewed_rule": "judicial_removal_general_removal",
+      "variables": [
+        "ag",
+        "before",
+        "consentOrAppropriate",
+        "federal",
+        "party",
+        "state"
+      ],
+      "candidate_bindings": {
+        "cause_pending_federal_court": {
+          "var": "federal"
+        },
+        "cause_pending_state_court": {
+          "var": "state"
+        },
+        "application_party": {
+          "var": "party"
+        },
+        "application_attorney_general": {
+          "var": "ag"
+        }
+      },
+      "reviewed_bindings": {
+        "scope": {
+          "and": [
+            {
+              "or": [
+                {
+                  "var": "federal"
+                },
+                {
+                  "var": "state"
+                }
+              ]
+            },
+            {
+              "var": "before"
+            }
+          ]
+        },
+        "authorisedApplication": {
+          "or": [
+            {
+              "var": "party"
+            },
+            {
+              "var": "ag"
+            }
+          ]
+        },
+        "consentOrAppropriate": {
+          "var": "consentOrAppropriate"
+        }
+      },
+      "assumptions": "Assume federal and state flags denote the qualifying forums. Timing and consent or appropriateness remain separate."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal_retry/judiciary-removal-40-all-consent.json",
+      "reviewed_rule": "judicial_removal_consent_or_appropriate",
+      "variables": [
+        "appropriate",
+        "consent"
+      ],
+      "candidate_bindings": {
+        "parties_consent_given": {
+          "var": "consent"
+        }
+      },
+      "reviewed_bindings": {
+        "allPartiesConsent": {
+          "var": "consent"
+        },
+        "courtAppropriateHavingRegardToCircumstances": {
+          "var": "appropriate"
+        }
+      },
+      "assumptions": "All-party consent is one route. The Court may alternatively find removal appropriate."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-40-documents.json",
+      "reviewed_rule": "judicial_removal_transmit_part",
+      "variables": [
+        "part"
+      ],
+      "candidate_bindings": {
+        "part_removed": {
+          "var": "part"
+        }
+      },
+      "reviewed_bindings": {
+        "removedUnder1Or2": true,
+        "wholeCause": {
+          "not": {
+            "var": "part"
+          }
+        }
+      },
+      "assumptions": "Assume a removal order. The draft part flag identifies a partial removal."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-42-mandatory.json",
+      "reviewed_rule": "judicial_removal_remit_required",
+      "variables": [
+        "jurisdiction",
+        "removed"
+      ],
+      "candidate_bindings": {
+        "jurisdiction_exists": {
+          "not": {
+            "var": "jurisdiction"
+          }
+        },
+        "cause_removed": {
+          "var": "removed"
+        }
+      },
+      "reviewed_bindings": {
+        "removedUnder40": {
+          "var": "removed"
+        },
+        "hasOriginalJurisdiction": {
+          "var": "jurisdiction"
+        }
+      },
+      "assumptions": "Jurisdiction means original jurisdiction, including under section 40(3)."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-43-orders.json",
+      "reviewed_rule": "judicial_removal_orders",
+      "variables": [
+        "otherwise",
+        "prior"
+      ],
+      "candidate_bindings": {
+        "injunction_exists_before_removal": {
+          "var": "prior"
+        },
+        "high_court_orders_change": {
+          "var": "otherwise"
+        }
+      },
+      "reviewed_bindings": {
+        "removed": true,
+        "priorOrderOrProceeding": {
+          "var": "prior"
+        },
+        "highCourtOtherwiseOrders": {
+          "var": "otherwise"
+        }
+      },
+      "assumptions": "Assume removal and a prior injunction. The High Court may otherwise order."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-44-commonwealth.json",
+      "reviewed_rule": "judicial_removal_commonwealth",
+      "variables": [
+        "application",
+        "party",
+        "pending"
+      ],
+      "candidate_bindings": {
+        "commonwealth_party": {
+          "var": "party"
+        },
+        "matter_pending": {
+          "var": "pending"
+        },
+        "application_made": {
+          "var": "application"
+        },
+        "high_court_may_remit": true
+      },
+      "reviewed_bindings": {
+        "pendingHighCourt": {
+          "var": "pending"
+        },
+        "commonwealthParty": {
+          "var": "party"
+        },
+        "applicationOrOwnMotion": {
+          "var": "application"
+        }
+      },
+      "assumptions": "Assume the Court considers remittal appropriate. The statutory power is discretionary."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-44-general.json",
+      "reviewed_rule": "judicial_removal_general",
+      "variables": [
+        "application",
+        "jurisdiction",
+        "notS2",
+        "pending"
+      ],
+      "candidate_bindings": {
+        "matter_not_excluded": {
+          "var": "notS2"
+        },
+        "matter_pending": {
+          "var": "pending"
+        },
+        "jurisdiction_exists": {
+          "var": "jurisdiction"
+        },
+        "application_or_motion": {
+          "var": "application"
+        }
+      },
+      "reviewed_bindings": {
+        "pendingHighCourt": {
+          "var": "pending"
+        },
+        "subsection2Matter": {
+          "not": {
+            "var": "notS2"
+          }
+        },
+        "receivingCourtHasJurisdiction": {
+          "var": "jurisdiction"
+        },
+        "applicationOrOwnMotion": {
+          "var": "application"
+        }
+      },
+      "assumptions": "The receiving court must have jurisdiction over the subject matter and parties."
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-44-jurisdiction.json",
+      "reviewed_rule": "judicial_removal_receiving_jurisdiction",
+      "variables": [
+        "jurisdiction",
+        "noDirections",
+        "remitted"
+      ],
+      "candidate_bindings": {
+        "remittal_by_high_court": {
+          "var": "remitted"
+        },
+        "court_has_jurisdiction": {
+          "var": "jurisdiction"
+        },
+        "no_directions_from_high_court": {
+          "var": "noDirections"
+        }
+      },
+      "reviewed_bindings": {
+        "remittedUnder2Or2A": {
+          "var": "remitted"
+        }
+      },
+      "assumptions": "Assume remittal under subsection (2) or (2A). Existing jurisdiction and absence of directions are not prerequisites to the statutory conferral."
+    }
+  ]
+}

@@ -6,8 +6,8 @@ hashes and matches section text hashes and labels. For version 5 rules it also
 requires the provision key.
 
 The current manifest contains 25 Commonwealth sources and 25,386 extracted
-heading candidates. **1,706** have at least one matching rule and **23,680**
-have none. All **6,442** ledger rules match a heading. These counts describe
+heading candidates. **1,714** have at least one matching rule and **23,672**
+have none. All **6,472** ledger rules match a heading. These counts describe
 the parser and the ledger. A heading with a rule can still contain many
 unmodeled conditions. The figures do not measure the proportion of Australian
 law verified in Lean.
@@ -202,3 +202,10 @@ cover grounds, standing, selected orders and lodgement.
 The [derivative proceedings model](CORPORATE_DERIVATIVE_PROCEEDINGS.md) adds
 29 rules across sections 236–242. Its 1,492 finite cases and 13 configured
 interactions cover leave, presumption, substitution and court powers.
+
+
+## Judiciary Act removal and remittal
+
+The [jurisdiction model](JUDICIARY_REMOVAL.md) adds 30 rules across eight
+headings. Its 944 finite cases and 13 configured interactions cover
+investment, removal, remittal and continuing orders.

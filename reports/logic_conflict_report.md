@@ -11,7 +11,7 @@ Australian legislation.
 
 
 The [configured interaction audit](rule_conflict_checks.json) passes all
-1,183 checks. Of these, 194 have expected overlapping routes or effects.
+1,196 checks. Of these, 195 have expected overlapping routes or effects.
 Overlap may indicate a statutory override or distinct effects. It does not
 establish a contradiction. This audit does not cover every Australian law.
 
@@ -5492,3 +5492,10 @@ The [derivative model](../docs/CORPORATE_DERIVATIVE_PROCEEDINGS.md) adds
 ratification and disposal. Some overlaps represent separate effects or
 missing findings in a partial screen. The checks do not resolve judicial
 discretion or establish a contradiction in the Act.
+
+
+## Judiciary Act removal and remittal
+
+The [jurisdiction model](../docs/JUDICIARY_REMOVAL.md) adds 13 configured
+checks for exclusivity exceptions, investment, removal, transmission and
+remittal. The checks distinguish mandatory and discretionary routes.

@@ -1,0 +1,1484 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-38-exclusive.json",
+      "candidate_sha256": "d3647e3dc40b6fe5c9ff9d8e25bc9b25b421a4ea7ea8a5a00d1faced7177ebe8",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:23221c6f075f034ff2bb6ff82fdf4024b93d0a36f15e97f79cd74d9b356adec3",
+      "reviewed_rule": "judicial_removal_exclusive",
+      "reviewed_formula_sha256": "4d87fbf9765955b3606d40dc755baf820c2960c5dd3c4b568a243cdbc9d4ff50",
+      "assumptions": "Assume sections 39B and 44 do not qualify exclusivity. The five categories are alternatives.",
+      "assignments": 32,
+      "differences": 30,
+      "counterexamples": [
+        {
+          "assignment": {
+            "cwState": false,
+            "state": false,
+            "stateCw": false,
+            "treaty": false,
+            "writ": true
+          },
+          "candidate_inputs": {
+            "treaty_direct": false,
+            "state_vs_state": false,
+            "commonwealth_vs_state": false,
+            "state_vs_commonwealth": false,
+            "mandamus_prohibition": true
+          },
+          "reviewed_inputs": {
+            "treaty": false,
+            "stateSuit": false,
+            "commonwealthAgainstState": false,
+            "stateAgainstCommonwealth": false,
+            "officerWrit": true,
+            "section39B": false,
+            "section44": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "cwState": false,
+            "state": false,
+            "stateCw": false,
+            "treaty": true,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_direct": true,
+            "state_vs_state": false,
+            "commonwealth_vs_state": false,
+            "state_vs_commonwealth": false,
+            "mandamus_prohibition": false
+          },
+          "reviewed_inputs": {
+            "treaty": true,
+            "stateSuit": false,
+            "commonwealthAgainstState": false,
+            "stateAgainstCommonwealth": false,
+            "officerWrit": false,
+            "section39B": false,
+            "section44": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "cwState": false,
+            "state": false,
+            "stateCw": false,
+            "treaty": true,
+            "writ": true
+          },
+          "candidate_inputs": {
+            "treaty_direct": true,
+            "state_vs_state": false,
+            "commonwealth_vs_state": false,
+            "state_vs_commonwealth": false,
+            "mandamus_prohibition": true
+          },
+          "reviewed_inputs": {
+            "treaty": true,
+            "stateSuit": false,
+            "commonwealthAgainstState": false,
+            "stateAgainstCommonwealth": false,
+            "officerWrit": true,
+            "section39B": false,
+            "section44": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "cwState": false,
+            "state": false,
+            "stateCw": true,
+            "treaty": false,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_direct": false,
+            "state_vs_state": false,
+            "commonwealth_vs_state": false,
+            "state_vs_commonwealth": true,
+            "mandamus_prohibition": false
+          },
+          "reviewed_inputs": {
+            "treaty": false,
+            "stateSuit": false,
+            "commonwealthAgainstState": false,
+            "stateAgainstCommonwealth": true,
+            "officerWrit": false,
+            "section39B": false,
+            "section44": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "cwState": false,
+            "state": false,
+            "stateCw": true,
+            "treaty": false,
+            "writ": true
+          },
+          "candidate_inputs": {
+            "treaty_direct": false,
+            "state_vs_state": false,
+            "commonwealth_vs_state": false,
+            "state_vs_commonwealth": true,
+            "mandamus_prohibition": true
+          },
+          "reviewed_inputs": {
+            "treaty": false,
+            "stateSuit": false,
+            "commonwealthAgainstState": false,
+            "stateAgainstCommonwealth": true,
+            "officerWrit": true,
+            "section39B": false,
+            "section44": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "cwState": false,
+            "state": false,
+            "stateCw": true,
+            "treaty": true,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_direct": true,
+            "state_vs_state": false,
+            "commonwealth_vs_state": false,
+            "state_vs_commonwealth": true,
+            "mandamus_prohibition": false
+          },
+          "reviewed_inputs": {
+            "treaty": true,
+            "stateSuit": false,
+            "commonwealthAgainstState": false,
+            "stateAgainstCommonwealth": true,
+            "officerWrit": false,
+            "section39B": false,
+            "section44": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "cwState": false,
+            "state": false,
+            "stateCw": true,
+            "treaty": true,
+            "writ": true
+          },
+          "candidate_inputs": {
+            "treaty_direct": true,
+            "state_vs_state": false,
+            "commonwealth_vs_state": false,
+            "state_vs_commonwealth": true,
+            "mandamus_prohibition": true
+          },
+          "reviewed_inputs": {
+            "treaty": true,
+            "stateSuit": false,
+            "commonwealthAgainstState": false,
+            "stateAgainstCommonwealth": true,
+            "officerWrit": true,
+            "section39B": false,
+            "section44": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "cwState": false,
+            "state": true,
+            "stateCw": false,
+            "treaty": false,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_direct": false,
+            "state_vs_state": true,
+            "commonwealth_vs_state": false,
+            "state_vs_commonwealth": false,
+            "mandamus_prohibition": false
+          },
+          "reviewed_inputs": {
+            "treaty": false,
+            "stateSuit": true,
+            "commonwealthAgainstState": false,
+            "stateAgainstCommonwealth": false,
+            "officerWrit": false,
+            "section39B": false,
+            "section44": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "cwState": false,
+            "state": true,
+            "stateCw": false,
+            "treaty": false,
+            "writ": true
+          },
+          "candidate_inputs": {
+            "treaty_direct": false,
+            "state_vs_state": true,
+            "commonwealth_vs_state": false,
+            "state_vs_commonwealth": false,
+            "mandamus_prohibition": true
+          },
+          "reviewed_inputs": {
+            "treaty": false,
+            "stateSuit": true,
+            "commonwealthAgainstState": false,
+            "stateAgainstCommonwealth": false,
+            "officerWrit": true,
+            "section39B": false,
+            "section44": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "cwState": false,
+            "state": true,
+            "stateCw": false,
+            "treaty": true,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_direct": true,
+            "state_vs_state": true,
+            "commonwealth_vs_state": false,
+            "state_vs_commonwealth": false,
+            "mandamus_prohibition": false
+          },
+          "reviewed_inputs": {
+            "treaty": true,
+            "stateSuit": true,
+            "commonwealthAgainstState": false,
+            "stateAgainstCommonwealth": false,
+            "officerWrit": false,
+            "section39B": false,
+            "section44": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "cwState": false,
+            "state": true,
+            "stateCw": false,
+            "treaty": true,
+            "writ": true
+          },
+          "candidate_inputs": {
+            "treaty_direct": true,
+            "state_vs_state": true,
+            "commonwealth_vs_state": false,
+            "state_vs_commonwealth": false,
+            "mandamus_prohibition": true
+          },
+          "reviewed_inputs": {
+            "treaty": true,
+            "stateSuit": true,
+            "commonwealthAgainstState": false,
+            "stateAgainstCommonwealth": false,
+            "officerWrit": true,
+            "section39B": false,
+            "section44": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "cwState": false,
+            "state": true,
+            "stateCw": true,
+            "treaty": false,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_direct": false,
+            "state_vs_state": true,
+            "commonwealth_vs_state": false,
+            "state_vs_commonwealth": true,
+            "mandamus_prohibition": false
+          },
+          "reviewed_inputs": {
+            "treaty": false,
+            "stateSuit": true,
+            "commonwealthAgainstState": false,
+            "stateAgainstCommonwealth": true,
+            "officerWrit": false,
+            "section39B": false,
+            "section44": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "cwState": false,
+            "state": true,
+            "stateCw": true,
+            "treaty": false,
+            "writ": true
+          },
+          "candidate_inputs": {
+            "treaty_direct": false,
+            "state_vs_state": true,
+            "commonwealth_vs_state": false,
+            "state_vs_commonwealth": true,
+            "mandamus_prohibition": true
+          },
+          "reviewed_inputs": {
+            "treaty": false,
+            "stateSuit": true,
+            "commonwealthAgainstState": false,
+            "stateAgainstCommonwealth": true,
+            "officerWrit": true,
+            "section39B": false,
+            "section44": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "cwState": false,
+            "state": true,
+            "stateCw": true,
+            "treaty": true,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_direct": true,
+            "state_vs_state": true,
+            "commonwealth_vs_state": false,
+            "state_vs_commonwealth": true,
+            "mandamus_prohibition": false
+          },
+          "reviewed_inputs": {
+            "treaty": true,
+            "stateSuit": true,
+            "commonwealthAgainstState": false,
+            "stateAgainstCommonwealth": true,
+            "officerWrit": false,
+            "section39B": false,
+            "section44": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "cwState": false,
+            "state": true,
+            "stateCw": true,
+            "treaty": true,
+            "writ": true
+          },
+          "candidate_inputs": {
+            "treaty_direct": true,
+            "state_vs_state": true,
+            "commonwealth_vs_state": false,
+            "state_vs_commonwealth": true,
+            "mandamus_prohibition": true
+          },
+          "reviewed_inputs": {
+            "treaty": true,
+            "stateSuit": true,
+            "commonwealthAgainstState": false,
+            "stateAgainstCommonwealth": true,
+            "officerWrit": true,
+            "section39B": false,
+            "section44": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "cwState": true,
+            "state": false,
+            "stateCw": false,
+            "treaty": false,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_direct": false,
+            "state_vs_state": false,
+            "commonwealth_vs_state": true,
+            "state_vs_commonwealth": false,
+            "mandamus_prohibition": false
+          },
+          "reviewed_inputs": {
+            "treaty": false,
+            "stateSuit": false,
+            "commonwealthAgainstState": true,
+            "stateAgainstCommonwealth": false,
+            "officerWrit": false,
+            "section39B": false,
+            "section44": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "cwState": true,
+            "state": false,
+            "stateCw": false,
+            "treaty": false,
+            "writ": true
+          },
+          "candidate_inputs": {
+            "treaty_direct": false,
+            "state_vs_state": false,
+            "commonwealth_vs_state": true,
+            "state_vs_commonwealth": false,
+            "mandamus_prohibition": true
+          },
+          "reviewed_inputs": {
+            "treaty": false,
+            "stateSuit": false,
+            "commonwealthAgainstState": true,
+            "stateAgainstCommonwealth": false,
+            "officerWrit": true,
+            "section39B": false,
+            "section44": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "cwState": true,
+            "state": false,
+            "stateCw": false,
+            "treaty": true,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_direct": true,
+            "state_vs_state": false,
+            "commonwealth_vs_state": true,
+            "state_vs_commonwealth": false,
+            "mandamus_prohibition": false
+          },
+          "reviewed_inputs": {
+            "treaty": true,
+            "stateSuit": false,
+            "commonwealthAgainstState": true,
+            "stateAgainstCommonwealth": false,
+            "officerWrit": false,
+            "section39B": false,
+            "section44": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "cwState": true,
+            "state": false,
+            "stateCw": false,
+            "treaty": true,
+            "writ": true
+          },
+          "candidate_inputs": {
+            "treaty_direct": true,
+            "state_vs_state": false,
+            "commonwealth_vs_state": true,
+            "state_vs_commonwealth": false,
+            "mandamus_prohibition": true
+          },
+          "reviewed_inputs": {
+            "treaty": true,
+            "stateSuit": false,
+            "commonwealthAgainstState": true,
+            "stateAgainstCommonwealth": false,
+            "officerWrit": true,
+            "section39B": false,
+            "section44": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "cwState": true,
+            "state": false,
+            "stateCw": true,
+            "treaty": false,
+            "writ": false
+          },
+          "candidate_inputs": {
+            "treaty_direct": false,
+            "state_vs_state": false,
+            "commonwealth_vs_state": true,
+            "state_vs_commonwealth": true,
+            "mandamus_prohibition": false
+          },
+          "reviewed_inputs": {
+            "treaty": false,
+            "stateSuit": false,
+            "commonwealthAgainstState": true,
+            "stateAgainstCommonwealth": true,
+            "officerWrit": false,
+            "section39B": false,
+            "section44": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-39-exclusive.json",
+      "candidate_sha256": "bc000fc212df1fa6c008bdccd2fe5ce0b1318e618a9371d61759d6eecb2e3cc1",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:a34f7807c74d2eebef4ccf8a7f2bb28b173e291602e89682d14bfeaf401af9f6",
+      "reviewed_rule": "judicial_removal_exclusive_residual",
+      "reviewed_formula_sha256": "91e4d0a9cd003dd8d2d82f1760d5247e97d99866a4440956769c74934acae4c3",
+      "assumptions": "Interpret the draft exclusive-State-courts flag as an exception under section 39.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-39-investment.json",
+      "candidate_sha256": "ee0a0ead521522877653e792c5e61cb952c3c32bc5c39498d7809a434cc88fe5",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:a34f7807c74d2eebef4ccf8a7f2bb28b173e291602e89682d14bfeaf401af9f6",
+      "reviewed_rule": "judicial_removal_investment",
+      "reviewed_formula_sha256": "6635a89394b63f43b055c7f94e9c5f0765aa9062428b4c4675875d5744372c51",
+      "assumptions": "Assume a non-section-38 matter. State law prohibiting an appeal does not determine investment.",
+      "assignments": 16,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "assignment": {
+            "conferable": false,
+            "limits": false,
+            "original": false,
+            "stateLaw": true
+          },
+          "candidate_inputs": {
+            "state_court_has_original_jurisdiction": false,
+            "high_court_has_original_jurisdiction": false,
+            "original_jurisdiction_can_be_conferred": false,
+            "state_law_does_not_prohibit_appeal": true
+          },
+          "reviewed_inputs": {
+            "withinStateCourtLimits": false,
+            "highCourtOriginalOrConferable": false,
+            "section38Matter": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "conferable": false,
+            "limits": false,
+            "original": true,
+            "stateLaw": true
+          },
+          "candidate_inputs": {
+            "state_court_has_original_jurisdiction": false,
+            "high_court_has_original_jurisdiction": true,
+            "original_jurisdiction_can_be_conferred": false,
+            "state_law_does_not_prohibit_appeal": true
+          },
+          "reviewed_inputs": {
+            "withinStateCourtLimits": false,
+            "highCourtOriginalOrConferable": true,
+            "section38Matter": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "conferable": false,
+            "limits": true,
+            "original": false,
+            "stateLaw": true
+          },
+          "candidate_inputs": {
+            "state_court_has_original_jurisdiction": true,
+            "high_court_has_original_jurisdiction": false,
+            "original_jurisdiction_can_be_conferred": false,
+            "state_law_does_not_prohibit_appeal": true
+          },
+          "reviewed_inputs": {
+            "withinStateCourtLimits": true,
+            "highCourtOriginalOrConferable": false,
+            "section38Matter": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "conferable": false,
+            "limits": true,
+            "original": true,
+            "stateLaw": false
+          },
+          "candidate_inputs": {
+            "state_court_has_original_jurisdiction": true,
+            "high_court_has_original_jurisdiction": true,
+            "original_jurisdiction_can_be_conferred": false,
+            "state_law_does_not_prohibit_appeal": false
+          },
+          "reviewed_inputs": {
+            "withinStateCourtLimits": true,
+            "highCourtOriginalOrConferable": true,
+            "section38Matter": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "conferable": true,
+            "limits": false,
+            "original": false,
+            "stateLaw": true
+          },
+          "candidate_inputs": {
+            "state_court_has_original_jurisdiction": false,
+            "high_court_has_original_jurisdiction": false,
+            "original_jurisdiction_can_be_conferred": true,
+            "state_law_does_not_prohibit_appeal": true
+          },
+          "reviewed_inputs": {
+            "withinStateCourtLimits": false,
+            "highCourtOriginalOrConferable": true,
+            "section38Matter": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "conferable": true,
+            "limits": false,
+            "original": true,
+            "stateLaw": true
+          },
+          "candidate_inputs": {
+            "state_court_has_original_jurisdiction": false,
+            "high_court_has_original_jurisdiction": true,
+            "original_jurisdiction_can_be_conferred": true,
+            "state_law_does_not_prohibit_appeal": true
+          },
+          "reviewed_inputs": {
+            "withinStateCourtLimits": false,
+            "highCourtOriginalOrConferable": true,
+            "section38Matter": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "conferable": true,
+            "limits": true,
+            "original": false,
+            "stateLaw": false
+          },
+          "candidate_inputs": {
+            "state_court_has_original_jurisdiction": true,
+            "high_court_has_original_jurisdiction": false,
+            "original_jurisdiction_can_be_conferred": true,
+            "state_law_does_not_prohibit_appeal": false
+          },
+          "reviewed_inputs": {
+            "withinStateCourtLimits": true,
+            "highCourtOriginalOrConferable": true,
+            "section38Matter": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-39a-special.json",
+      "candidate_sha256": "b765e70933231c5d54794d60065a55a6bc8c92c610fd497c812be76f2952b818",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:7cb136f8be450cef88d5bd82db5f9811b8d571b1195e7fe3db6ca9c7c8c4b2a1",
+      "reviewed_rule": "judicial_removal_special_leave_condition",
+      "reviewed_formula_sha256": "368a2cca291f01323dc703a3f8d855cc65cf339aa1bd806a7b74996c6c15deb9",
+      "assumptions": "The applicability flag concerns paragraph 39(2)(c), and inconsistency concerns the investing Act.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-40-attorney.json",
+      "candidate_sha256": "3a9da69c269af9b1fc4c1a205fe008b00623e60f8e8f07402fa86c654f84177e",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+      "reviewed_rule": "judicial_removal_as_of_course",
+      "reviewed_formula_sha256": "2f2b2cd19f7b44858f9cbf040e5ba62c1ca29f7445f386da1c39600ff147b563",
+      "assumptions": "The draft omits the constitutional, forum and timing scope. Scope is supplied separately.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "ag": true,
+            "scope": false
+          },
+          "candidate_inputs": {
+            "attorney_general_application": true
+          },
+          "reviewed_inputs": {
+            "scope": false,
+            "attorneyGeneralApplication": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-40-party.json",
+      "candidate_sha256": "85dab48038aab0721c8dc4f08ec4e05e8de967d13b313ee24a84e468421b993e",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+      "reviewed_rule": "judicial_removal_party_discretion",
+      "reviewed_formula_sha256": "17e4a0903e881573390b280bdb22a00a034849cd243fd5b7e239c2b91fdb353d",
+      "assumptions": "Assume a constitutional matter. Forum means a qualifying court and before means before final judgment.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-40-general.json",
+      "candidate_sha256": "8cc8caa5691aafe26df25412ddb555e44966dd1220137d5aee0e007d17103b36",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+      "reviewed_rule": "judicial_removal_general_removal",
+      "reviewed_formula_sha256": "cc9f0d1c3af6fb516b586748ecacc42306094a418d703ffe0294ad3fc7352d79",
+      "assumptions": "Assume federal and state flags denote the qualifying forums. Timing and consent or appropriateness remain separate.",
+      "assignments": 64,
+      "differences": 27,
+      "counterexamples": [
+        {
+          "assignment": {
+            "ag": false,
+            "before": false,
+            "consentOrAppropriate": false,
+            "federal": true,
+            "party": false,
+            "state": true
+          },
+          "candidate_inputs": {
+            "cause_pending_federal_court": true,
+            "cause_pending_state_court": true,
+            "application_party": false,
+            "application_attorney_general": false
+          },
+          "reviewed_inputs": {
+            "scope": false,
+            "authorisedApplication": false,
+            "consentOrAppropriate": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "ag": false,
+            "before": false,
+            "consentOrAppropriate": false,
+            "federal": true,
+            "party": true,
+            "state": true
+          },
+          "candidate_inputs": {
+            "cause_pending_federal_court": true,
+            "cause_pending_state_court": true,
+            "application_party": true,
+            "application_attorney_general": false
+          },
+          "reviewed_inputs": {
+            "scope": false,
+            "authorisedApplication": true,
+            "consentOrAppropriate": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "ag": false,
+            "before": false,
+            "consentOrAppropriate": true,
+            "federal": true,
+            "party": false,
+            "state": true
+          },
+          "candidate_inputs": {
+            "cause_pending_federal_court": true,
+            "cause_pending_state_court": true,
+            "application_party": false,
+            "application_attorney_general": false
+          },
+          "reviewed_inputs": {
+            "scope": false,
+            "authorisedApplication": false,
+            "consentOrAppropriate": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "ag": false,
+            "before": false,
+            "consentOrAppropriate": true,
+            "federal": true,
+            "party": true,
+            "state": true
+          },
+          "candidate_inputs": {
+            "cause_pending_federal_court": true,
+            "cause_pending_state_court": true,
+            "application_party": true,
+            "application_attorney_general": false
+          },
+          "reviewed_inputs": {
+            "scope": false,
+            "authorisedApplication": true,
+            "consentOrAppropriate": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "ag": false,
+            "before": true,
+            "consentOrAppropriate": false,
+            "federal": true,
+            "party": false,
+            "state": true
+          },
+          "candidate_inputs": {
+            "cause_pending_federal_court": true,
+            "cause_pending_state_court": true,
+            "application_party": false,
+            "application_attorney_general": false
+          },
+          "reviewed_inputs": {
+            "scope": true,
+            "authorisedApplication": false,
+            "consentOrAppropriate": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "ag": false,
+            "before": true,
+            "consentOrAppropriate": false,
+            "federal": true,
+            "party": true,
+            "state": true
+          },
+          "candidate_inputs": {
+            "cause_pending_federal_court": true,
+            "cause_pending_state_court": true,
+            "application_party": true,
+            "application_attorney_general": false
+          },
+          "reviewed_inputs": {
+            "scope": true,
+            "authorisedApplication": true,
+            "consentOrAppropriate": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "ag": false,
+            "before": true,
+            "consentOrAppropriate": true,
+            "federal": false,
+            "party": true,
+            "state": true
+          },
+          "candidate_inputs": {
+            "cause_pending_federal_court": false,
+            "cause_pending_state_court": true,
+            "application_party": true,
+            "application_attorney_general": false
+          },
+          "reviewed_inputs": {
+            "scope": true,
+            "authorisedApplication": true,
+            "consentOrAppropriate": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "ag": false,
+            "before": true,
+            "consentOrAppropriate": true,
+            "federal": true,
+            "party": false,
+            "state": true
+          },
+          "candidate_inputs": {
+            "cause_pending_federal_court": true,
+            "cause_pending_state_court": true,
+            "application_party": false,
+            "application_attorney_general": false
+          },
+          "reviewed_inputs": {
+            "scope": true,
+            "authorisedApplication": false,
+            "consentOrAppropriate": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "ag": false,
+            "before": true,
+            "consentOrAppropriate": true,
+            "federal": true,
+            "party": true,
+            "state": false
+          },
+          "candidate_inputs": {
+            "cause_pending_federal_court": true,
+            "cause_pending_state_court": false,
+            "application_party": true,
+            "application_attorney_general": false
+          },
+          "reviewed_inputs": {
+            "scope": true,
+            "authorisedApplication": true,
+            "consentOrAppropriate": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "ag": true,
+            "before": false,
+            "consentOrAppropriate": false,
+            "federal": false,
+            "party": true,
+            "state": false
+          },
+          "candidate_inputs": {
+            "cause_pending_federal_court": false,
+            "cause_pending_state_court": false,
+            "application_party": true,
+            "application_attorney_general": true
+          },
+          "reviewed_inputs": {
+            "scope": false,
+            "authorisedApplication": true,
+            "consentOrAppropriate": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "ag": true,
+            "before": false,
+            "consentOrAppropriate": false,
+            "federal": false,
+            "party": true,
+            "state": true
+          },
+          "candidate_inputs": {
+            "cause_pending_federal_court": false,
+            "cause_pending_state_court": true,
+            "application_party": true,
+            "application_attorney_general": true
+          },
+          "reviewed_inputs": {
+            "scope": false,
+            "authorisedApplication": true,
+            "consentOrAppropriate": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "ag": true,
+            "before": false,
+            "consentOrAppropriate": false,
+            "federal": true,
+            "party": false,
+            "state": true
+          },
+          "candidate_inputs": {
+            "cause_pending_federal_court": true,
+            "cause_pending_state_court": true,
+            "application_party": false,
+            "application_attorney_general": true
+          },
+          "reviewed_inputs": {
+            "scope": false,
+            "authorisedApplication": true,
+            "consentOrAppropriate": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "ag": true,
+            "before": false,
+            "consentOrAppropriate": false,
+            "federal": true,
+            "party": true,
+            "state": false
+          },
+          "candidate_inputs": {
+            "cause_pending_federal_court": true,
+            "cause_pending_state_court": false,
+            "application_party": true,
+            "application_attorney_general": true
+          },
+          "reviewed_inputs": {
+            "scope": false,
+            "authorisedApplication": true,
+            "consentOrAppropriate": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "ag": true,
+            "before": false,
+            "consentOrAppropriate": false,
+            "federal": true,
+            "party": true,
+            "state": true
+          },
+          "candidate_inputs": {
+            "cause_pending_federal_court": true,
+            "cause_pending_state_court": true,
+            "application_party": true,
+            "application_attorney_general": true
+          },
+          "reviewed_inputs": {
+            "scope": false,
+            "authorisedApplication": true,
+            "consentOrAppropriate": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "ag": true,
+            "before": false,
+            "consentOrAppropriate": true,
+            "federal": false,
+            "party": true,
+            "state": false
+          },
+          "candidate_inputs": {
+            "cause_pending_federal_court": false,
+            "cause_pending_state_court": false,
+            "application_party": true,
+            "application_attorney_general": true
+          },
+          "reviewed_inputs": {
+            "scope": false,
+            "authorisedApplication": true,
+            "consentOrAppropriate": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "ag": true,
+            "before": false,
+            "consentOrAppropriate": true,
+            "federal": false,
+            "party": true,
+            "state": true
+          },
+          "candidate_inputs": {
+            "cause_pending_federal_court": false,
+            "cause_pending_state_court": true,
+            "application_party": true,
+            "application_attorney_general": true
+          },
+          "reviewed_inputs": {
+            "scope": false,
+            "authorisedApplication": true,
+            "consentOrAppropriate": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "ag": true,
+            "before": false,
+            "consentOrAppropriate": true,
+            "federal": true,
+            "party": false,
+            "state": true
+          },
+          "candidate_inputs": {
+            "cause_pending_federal_court": true,
+            "cause_pending_state_court": true,
+            "application_party": false,
+            "application_attorney_general": true
+          },
+          "reviewed_inputs": {
+            "scope": false,
+            "authorisedApplication": true,
+            "consentOrAppropriate": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "ag": true,
+            "before": false,
+            "consentOrAppropriate": true,
+            "federal": true,
+            "party": true,
+            "state": false
+          },
+          "candidate_inputs": {
+            "cause_pending_federal_court": true,
+            "cause_pending_state_court": false,
+            "application_party": true,
+            "application_attorney_general": true
+          },
+          "reviewed_inputs": {
+            "scope": false,
+            "authorisedApplication": true,
+            "consentOrAppropriate": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "ag": true,
+            "before": false,
+            "consentOrAppropriate": true,
+            "federal": true,
+            "party": true,
+            "state": true
+          },
+          "candidate_inputs": {
+            "cause_pending_federal_court": true,
+            "cause_pending_state_court": true,
+            "application_party": true,
+            "application_attorney_general": true
+          },
+          "reviewed_inputs": {
+            "scope": false,
+            "authorisedApplication": true,
+            "consentOrAppropriate": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "ag": true,
+            "before": true,
+            "consentOrAppropriate": false,
+            "federal": false,
+            "party": true,
+            "state": false
+          },
+          "candidate_inputs": {
+            "cause_pending_federal_court": false,
+            "cause_pending_state_court": false,
+            "application_party": true,
+            "application_attorney_general": true
+          },
+          "reviewed_inputs": {
+            "scope": false,
+            "authorisedApplication": true,
+            "consentOrAppropriate": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": true
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal_retry/judiciary-removal-40-all-consent.json",
+      "candidate_sha256": "c3b68843291e8b50a93084c16636355ba94a29274b7f3005c75909e5feaa0f0a",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+      "reviewed_rule": "judicial_removal_consent_or_appropriate",
+      "reviewed_formula_sha256": "e8902fa3d5cfae9ba8ba7ef8b7871afd0ac071ef9925d0988e26b12c5b16b744",
+      "assumptions": "All-party consent is one route. The Court may alternatively find removal appropriate.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "appropriate": true,
+            "consent": false
+          },
+          "candidate_inputs": {
+            "parties_consent_given": false
+          },
+          "reviewed_inputs": {
+            "allPartiesConsent": false,
+            "courtAppropriateHavingRegardToCircumstances": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-40-documents.json",
+      "candidate_sha256": "51c0740f65ca80e3b34140da03eb149aca1e5f26843e0e256e722d3d6d807f66",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+      "reviewed_rule": "judicial_removal_transmit_part",
+      "reviewed_formula_sha256": "c827a722965b60b8d247994ec2ee8128822a8d28e20f349c916d140988399899",
+      "assumptions": "Assume a removal order. The draft part flag identifies a partial removal.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-42-mandatory.json",
+      "candidate_sha256": "475be1e95fda367eb39ef502b7199c5bd0ec8c14f6f2b3cf6b2e12d8a93cf3fa",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:b56070bee4fc9604920d86c6a6d969e7d38e997dd0cb3e029d47ddc2c250520e",
+      "reviewed_rule": "judicial_removal_remit_required",
+      "reviewed_formula_sha256": "9f645cefd6b42578fbe78c7c33d7afe108c4e694a2103a3022896ef4ef857eaf",
+      "assumptions": "Jurisdiction means original jurisdiction, including under section 40(3).",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "jurisdiction": false,
+            "removed": true
+          },
+          "candidate_inputs": {
+            "jurisdiction_exists": true,
+            "cause_removed": true
+          },
+          "reviewed_inputs": {
+            "removedUnder40": true,
+            "hasOriginalJurisdiction": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "jurisdiction": true,
+            "removed": true
+          },
+          "candidate_inputs": {
+            "jurisdiction_exists": false,
+            "cause_removed": true
+          },
+          "reviewed_inputs": {
+            "removedUnder40": true,
+            "hasOriginalJurisdiction": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-43-orders.json",
+      "candidate_sha256": "d129b2c9bc8a76cd120609e3f6492d2aadd6e24f38adab36b6d10b2eef341734",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:d89b9dfd1772f863a567a1df773465f8fb49c5abf52c9979518e3c97bc554ddf",
+      "reviewed_rule": "judicial_removal_orders",
+      "reviewed_formula_sha256": "6aff0f7e577537383d724ec751294c9ea2446f4d7f5c170c62019a4bc6563a54",
+      "assumptions": "Assume removal and a prior injunction. The High Court may otherwise order.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-44-commonwealth.json",
+      "candidate_sha256": "3e479d494c5d7ba5b1f6c3b996f93594c8f28c5d9ee6b9acda984c8577300191",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:8f4d57f3074b4ff33062475a871e6fa34199ea4266b80066f07c8d7d9b2beaa9",
+      "reviewed_rule": "judicial_removal_commonwealth",
+      "reviewed_formula_sha256": "3cbecfbf07e1f19d063b5c261cd3d6f5589b4c1fb89710d8d038971ac19c1f97",
+      "assumptions": "Assume the Court considers remittal appropriate. The statutory power is discretionary.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-44-general.json",
+      "candidate_sha256": "5521324a6092854bdd5378a095a3826887fe4a64386fb2c4c20b41b19ee36115",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:8f4d57f3074b4ff33062475a871e6fa34199ea4266b80066f07c8d7d9b2beaa9",
+      "reviewed_rule": "judicial_removal_general",
+      "reviewed_formula_sha256": "2017e1ea414474925e4b2001767e19b08045c2a143d6b92e930aecf264f19040",
+      "assumptions": "The receiving court must have jurisdiction over the subject matter and parties.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/judiciary_removal/judiciary-removal-44-jurisdiction.json",
+      "candidate_sha256": "072d3f1175b5ef7afa3d283426004589f84466b39514afa8502a5c413eb26abb",
+      "source_key": "judiciary-act-1903",
+      "version_id": "C2024C00864",
+      "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+      "provision_key": "v3:8f4d57f3074b4ff33062475a871e6fa34199ea4266b80066f07c8d7d9b2beaa9",
+      "reviewed_rule": "judicial_removal_receiving_jurisdiction",
+      "reviewed_formula_sha256": "e3eab591ede1f0031fec62e9b21f8007f35c3633b707179d82569dc423a2c587",
+      "assumptions": "Assume remittal under subsection (2) or (2A). Existing jurisdiction and absence of directions are not prerequisites to the statutory conferral.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "jurisdiction": false,
+            "noDirections": false,
+            "remitted": true
+          },
+          "candidate_inputs": {
+            "remittal_by_high_court": true,
+            "court_has_jurisdiction": false,
+            "no_directions_from_high_court": false
+          },
+          "reviewed_inputs": {
+            "remittedUnder2Or2A": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "jurisdiction": false,
+            "noDirections": true,
+            "remitted": true
+          },
+          "candidate_inputs": {
+            "remittal_by_high_court": true,
+            "court_has_jurisdiction": false,
+            "no_directions_from_high_court": true
+          },
+          "reviewed_inputs": {
+            "remittedUnder2Or2A": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "jurisdiction": true,
+            "noDirections": false,
+            "remitted": true
+          },
+          "candidate_inputs": {
+            "remittal_by_high_court": true,
+            "court_has_jurisdiction": true,
+            "no_directions_from_high_court": false
+          },
+          "reviewed_inputs": {
+            "remittedUnder2Or2A": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "8e1fc43b9591ba52fdb5c03b3cb142bdf6d22caf703a7b2efad8280dadf6be0d"
+}

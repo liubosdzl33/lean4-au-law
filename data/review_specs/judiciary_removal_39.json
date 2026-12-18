@@ -1,0 +1,129 @@
+{
+  "source_key": "judiciary-act-1903",
+  "version_id": "C2024C00864",
+  "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+  "provision": "39",
+  "provision_key": "v3:a34f7807c74d2eebef4ccf8a7f2bb28b173e291602e89682d14bfeaf401af9f6",
+  "provision_sha256": "558dfa53899324c7ec1c6bb36c30533338accca9b9c970ca64eeb79e32d1bc8e",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "39": {
+      "start": 0,
+      "end": 1216,
+      "sha256": "558dfa53899324c7ec1c6bb36c30533338accca9b9c970ca64eeb79e32d1bc8e"
+    },
+    "39(1)": {
+      "start": 57,
+      "end": 308,
+      "sha256": "58bd9fb3cfc8907cf3a021c16be2ec0f489f04c8e3b1e3413631dcb1dd53f1a1"
+    },
+    "39(2)": {
+      "start": 308,
+      "end": 1216,
+      "sha256": "2a6943dbac820c8d160068a600eb9c97d839a80d1bdef83c58621eccc89550fe"
+    }
+  },
+  "rules": [
+    {
+      "id": "judicial_removal_exclusive_residual",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "highCourtJurisdiction",
+        "exclusiveUnder38",
+        "exceptionIn39"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "highCourtJurisdiction"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "exclusiveUnder38"
+                },
+                {
+                  "var": "exceptionIn39"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "High Court jurisdiction outside section 38 is exclusive of State courts except as provided in section 39.",
+      "passage_ids": [
+        "39",
+        "39(1)"
+      ]
+    },
+    {
+      "id": "judicial_removal_investment",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "withinStateCourtLimits",
+        "highCourtOriginalOrConferable",
+        "section38Matter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "withinStateCourtLimits"
+              },
+              {
+                "var": "highCourtOriginalOrConferable"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "section38Matter"
+            }
+          }
+        ]
+      },
+      "review_note": "State courts are invested within their jurisdictional limits in High Court original or conferable matters except section 38 matters. Subsection (2) imposes conditions.",
+      "passage_ids": [
+        "39",
+        "39(2)"
+      ]
+    },
+    {
+      "id": "judicial_removal_appeal_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "stateCourtDecision"
+      ],
+      "formula": {
+        "var": "stateCourtDecision"
+      },
+      "review_note": "Paragraph (2)(a) excludes appeals to the Privy Council from State court decisions, whether original or appellate.",
+      "passage_ids": [
+        "39",
+        "39(2)"
+      ]
+    },
+    {
+      "id": "judicial_removal_special_leave",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "stateCourtOrJudge"
+      ],
+      "formula": {
+        "var": "stateCourtOrJudge"
+      },
+      "review_note": "Paragraph (2)(c) permits High Court special leave despite State law prohibiting appeal.",
+      "passage_ids": [
+        "39",
+        "39(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "updated_at_utc": "2026-12-18T10:34:20.092529+00:00",
+  "jobs_sha256": "de0d19defb018ab0e2e243adaff6299c996745195102fa5825833f3053e452be",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "judiciary-removal-38-exclusive",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d3647e3dc40b6fe5c9ff9d8e25bc9b25b421a4ea7ea8a5a00d1faced7177ebe8"
+    },
+    {
+      "name": "judiciary-removal-39-exclusive",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "bc000fc212df1fa6c008bdccd2fe5ce0b1318e618a9371d61759d6eecb2e3cc1"
+    },
+    {
+      "name": "judiciary-removal-39-investment",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ee0a0ead521522877653e792c5e61cb952c3c32bc5c39498d7809a434cc88fe5"
+    },
+    {
+      "name": "judiciary-removal-39a-special",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b765e70933231c5d54794d60065a55a6bc8c92c610fd497c812be76f2952b818"
+    },
+    {
+      "name": "judiciary-removal-40-attorney",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3a9da69c269af9b1fc4c1a205fe008b00623e60f8e8f07402fa86c654f84177e"
+    },
+    {
+      "name": "judiciary-removal-40-party",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "85dab48038aab0721c8dc4f08ec4e05e8de967d13b313ee24a84e468421b993e"
+    },
+    {
+      "name": "judiciary-removal-40-general",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8cc8caa5691aafe26df25412ddb555e44966dd1220137d5aee0e007d17103b36"
+    },
+    {
+      "name": "judiciary-removal-40-consent",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: input does not affect the predicate: parties_consent\n",
+      "failure_report": "reports/candidates/judiciary_removal/judiciary-removal-40-consent.judiciary_removal_checkpoint.de0d19defb01.failure.json",
+      "failure_report_sha256": "b6429795784948bed3796f1c3487d021ee3d6f68f2d54f274acb1ac663820740"
+    },
+    {
+      "name": "judiciary-removal-40-documents",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "51c0740f65ca80e3b34140da03eb149aca1e5f26843e0e256e722d3d6d807f66"
+    },
+    {
+      "name": "judiciary-removal-41-directions",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a620f422cc8c5413ff486cbad287686f32e1189e073793eaf28d99c170be0006"
+    },
+    {
+      "name": "judiciary-removal-42-mandatory",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "475be1e95fda367eb39ef502b7199c5bd0ec8c14f6f2b3cf6b2e12d8a93cf3fa"
+    },
+    {
+      "name": "judiciary-removal-43-orders",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d129b2c9bc8a76cd120609e3f6492d2aadd6e24f38adab36b6d10b2eef341734"
+    },
+    {
+      "name": "judiciary-removal-44-general",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "5521324a6092854bdd5378a095a3826887fe4a64386fb2c4c20b41b19ee36115"
+    },
+    {
+      "name": "judiciary-removal-44-commonwealth",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3e479d494c5d7ba5b1f6c3b996f93594c8f28c5d9ee6b9acda984c8577300191"
+    },
+    {
+      "name": "judiciary-removal-44-jurisdiction",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "072d3f1175b5ef7afa3d283426004589f84466b39514afa8502a5c413eb26abb"
+    }
+  ]
+}

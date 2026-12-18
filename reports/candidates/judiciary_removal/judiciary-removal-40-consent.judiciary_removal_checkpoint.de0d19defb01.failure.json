@@ -1,0 +1,48 @@
+{
+  "status": "failed_validation",
+  "model": "qwen3:8b",
+  "source_key": "judiciary-act-1903",
+  "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+  "extractor_version": 5,
+  "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+  "focus": "4",
+  "focus_sha256": "8a1569245d25f25675407180500f64dc63153260b709b2bb7f4711c0c52b89db",
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1714.39,
+        "prompt_sha256": "cda68061da9663ac72662fee34b6b27a40fe57ab780b262d9cbce711f43ab4d1",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 360,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 158,
+        "load_duration_ns": 132016735
+      },
+      "validation_error": "input does not affect the predicate: parties_consent"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 1919.19,
+        "prompt_sha256": "97b4b0d8878f34a6ca0b363174cac3eed3e8ac3983f25078fe53923cda16033e",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 540,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 169,
+        "load_duration_ns": 126763578
+      },
+      "validation_error": "input does not affect the predicate: parties_consent"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2086.14,
+        "prompt_sha256": "c8d7e8917a61150e17bb6ba08d49ffd3e84580b93be64765ffea46d2e52cfeb7",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 537,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 169,
+        "load_duration_ns": 130896978
+      },
+      "validation_error": "input does not affect the predicate: parties_consent"
+    }
+  ]
+}

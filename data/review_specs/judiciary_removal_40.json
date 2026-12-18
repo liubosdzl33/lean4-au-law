@@ -1,0 +1,324 @@
+{
+  "source_key": "judiciary-act-1903",
+  "version_id": "C2024C00864",
+  "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+  "provision": "40",
+  "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+  "provision_sha256": "469b9416ec18f85155de2ef672ae74da3bc6a8fafc5ea06d6b1a0032c890c718",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "40": {
+      "start": 0,
+      "end": 2296,
+      "sha256": "469b9416ec18f85155de2ef672ae74da3bc6a8fafc5ea06d6b1a0032c890c718"
+    },
+    "40(1)": {
+      "start": 38,
+      "end": 742,
+      "sha256": "52a594f8dd06460fe7a3675e00c681567d8f6e96a9542bcfd136b3cc26e844a2"
+    },
+    "40(2)": {
+      "start": 742,
+      "end": 1291,
+      "sha256": "9476697de4e9d38216f14f9452fb7ef17f3799607c88e4e2efac3944749d9af0"
+    },
+    "40(3)": {
+      "start": 1291,
+      "end": 1579,
+      "sha256": "c6006ff55837eae3821e828c51b7eab1d7c4c30ec739aad4806301f9486f47a6"
+    },
+    "40(4)": {
+      "start": 1579,
+      "end": 1878,
+      "sha256": "8a1569245d25f25675407180500f64dc63153260b709b2bb7f4711c0c52b89db"
+    },
+    "40(5)": {
+      "start": 1878,
+      "end": 2296,
+      "sha256": "24526fba5cdf066f257c0c203d461b9c7cc3c2759594e05548768137793f7c6a"
+    }
+  },
+  "rules": [
+    {
+      "id": "judicial_removal_constitutional_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "constitutionalMatter",
+        "pendingFederalOtherThanHigh",
+        "pendingStateOrTerritory",
+        "beforeFinalJudgment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "constitutionalMatter"
+          },
+          {
+            "or": [
+              {
+                "var": "pendingFederalOtherThanHigh"
+              },
+              {
+                "var": "pendingStateOrTerritory"
+              }
+            ]
+          },
+          {
+            "var": "beforeFinalJudgment"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) concerns constitutional causes or parts pending in another federal court or a State or Territory court before final judgment.",
+      "passage_ids": [
+        "40",
+        "40(1)"
+      ]
+    },
+    {
+      "id": "judicial_removal_as_of_course",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "scope",
+        "attorneyGeneralApplication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "attorneyGeneralApplication"
+          }
+        ]
+      },
+      "review_note": "Within subsection (1), an application by or on behalf of the Commonwealth, a State, ACT or NT Attorney-General requires removal as of course.",
+      "passage_ids": [
+        "40",
+        "40(1)"
+      ]
+    },
+    {
+      "id": "judicial_removal_party_discretion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "scope",
+        "partyApplies",
+        "sufficientCause"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "partyApplies"
+          },
+          {
+            "var": "sufficientCause"
+          }
+        ]
+      },
+      "review_note": "A party may seek discretionary removal for sufficient cause on terms the Court thinks fit.",
+      "passage_ids": [
+        "40",
+        "40(1)"
+      ]
+    },
+    {
+      "id": "judicial_removal_general_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "pendingFederalOtherThanHighOrTerritory",
+        "pendingStateFederalJurisdiction",
+        "beforeFinalJudgment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "pendingFederalOtherThanHighOrTerritory"
+              },
+              {
+                "var": "pendingStateFederalJurisdiction"
+              }
+            ]
+          },
+          {
+            "var": "beforeFinalJudgment"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) covers causes in another federal or Territory court, or a State court exercising federal jurisdiction, before final judgment.",
+      "passage_ids": [
+        "40",
+        "40(2)"
+      ]
+    },
+    {
+      "id": "judicial_removal_application",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "partyApplies",
+        "commonwealthAGApplies"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "partyApplies"
+          },
+          {
+            "var": "commonwealthAGApplies"
+          }
+        ]
+      },
+      "review_note": "A party or the Commonwealth Attorney-General may apply under subsection (2).",
+      "passage_ids": [
+        "40",
+        "40(2)"
+      ]
+    },
+    {
+      "id": "judicial_removal_consent_or_appropriate",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "allPartiesConsent",
+        "courtAppropriateHavingRegardToCircumstances"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "allPartiesConsent"
+          },
+          {
+            "var": "courtAppropriateHavingRegardToCircumstances"
+          }
+        ]
+      },
+      "review_note": "An order under subsection (2) requires all parties’ consent or the Court’s appropriateness finding, including party and public interests.",
+      "passage_ids": [
+        "40",
+        "40(4)"
+      ]
+    },
+    {
+      "id": "judicial_removal_general_removal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "scope",
+        "authorisedApplication",
+        "consentOrAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "authorisedApplication"
+          },
+          {
+            "var": "consentOrAppropriate"
+          }
+        ]
+      },
+      "review_note": "Subsections (2) and (4) permit discretionary removal on an authorised application if scope and consent or appropriateness are established.",
+      "passage_ids": [
+        "40",
+        "40(2)"
+      ]
+    },
+    {
+      "id": "judicial_removal_jurisdiction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "removedUnder2",
+        "subjectToConstitution",
+        "jurisdictionOtherwiseConferred"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "removedUnder2"
+              },
+              {
+                "var": "subjectToConstitution"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "jurisdictionOtherwiseConferred"
+            }
+          }
+        ]
+      },
+      "review_note": "Subsection (3), subject to the Constitution, confers jurisdiction to the extent not otherwise conferred for a cause removed under subsection (2).",
+      "passage_ids": [
+        "40",
+        "40(3)"
+      ]
+    },
+    {
+      "id": "judicial_removal_transmit_whole",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "removedUnder1Or2",
+        "wholeCause"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "removedUnder1Or2"
+          },
+          {
+            "var": "wholeCause"
+          }
+        ]
+      },
+      "review_note": "For removal of a whole cause under subsection (1) or (2), the registrar or proper officer transmits the proceedings and filed documents.",
+      "passage_ids": [
+        "40",
+        "40(5)"
+      ]
+    },
+    {
+      "id": "judicial_removal_transmit_part",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "removedUnder1Or2",
+        "wholeCause"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "removedUnder1Or2"
+          },
+          {
+            "not": {
+              "var": "wholeCause"
+            }
+          }
+        ]
+      },
+      "review_note": "For removal of part only, the registrar or proper officer transmits certified copies of the proceedings and filed documents.",
+      "passage_ids": [
+        "40",
+        "40(5)"
+      ]
+    }
+  ]
+}

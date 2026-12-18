@@ -48218,6 +48218,595 @@
       },
       "expect": "overlap",
       "interpretation": "Ratification both leaves the leave route open and does not dictate the outcome."
+    },
+    {
+      "id": "judiciary-removal-review-exception",
+      "variables": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "review",
+        "remit"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_removal_exclusive",
+          "inputs": {
+            "treaty": {
+              "var": "a"
+            },
+            "stateSuit": {
+              "var": "b"
+            },
+            "commonwealthAgainstState": {
+              "var": "c"
+            },
+            "stateAgainstCommonwealth": {
+              "var": "d"
+            },
+            "officerWrit": {
+              "var": "e"
+            },
+            "section39B": {
+              "var": "review"
+            },
+            "section44": {
+              "var": "remit"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "review"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 38 exclusivity is subject to the section 39B exception."
+    },
+    {
+      "id": "judiciary-removal-remit-exception",
+      "variables": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "review",
+        "remit"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_removal_exclusive",
+          "inputs": {
+            "treaty": {
+              "var": "a"
+            },
+            "stateSuit": {
+              "var": "b"
+            },
+            "commonwealthAgainstState": {
+              "var": "c"
+            },
+            "stateAgainstCommonwealth": {
+              "var": "d"
+            },
+            "officerWrit": {
+              "var": "e"
+            },
+            "section39B": {
+              "var": "review"
+            },
+            "section44": {
+              "var": "remit"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "remit"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 38 exclusivity is subject to section 44."
+    },
+    {
+      "id": "judiciary-removal-investment",
+      "variables": [
+        "limits",
+        "original",
+        "s38"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_removal_investment",
+          "inputs": {
+            "withinStateCourtLimits": {
+              "var": "limits"
+            },
+            "highCourtOriginalOrConferable": {
+              "var": "original"
+            },
+            "section38Matter": {
+              "var": "s38"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "s38"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 39(2) excludes section 38 matters from its investment."
+    },
+    {
+      "id": "judiciary-removal-special-leave",
+      "variables": [
+        "investment",
+        "applicable",
+        "inconsistent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_removal_special_leave_condition",
+          "inputs": {
+            "stateCourtFederalInvestment": {
+              "var": "investment"
+            },
+            "canApply": {
+              "var": "applicable"
+            },
+            "inconsistentInvestingAct": {
+              "var": "inconsistent"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "inconsistent"
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 39A(1)(b) requires consistency with the investing Act."
+    },
+    {
+      "id": "judiciary-removal-final-judgment",
+      "variables": [
+        "constitutional",
+        "federal",
+        "state",
+        "before",
+        "ag"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_removal_as_of_course",
+          "inputs": {
+            "scope": {
+              "rule": {
+                "id": "judicial_removal_constitutional_scope",
+                "inputs": {
+                  "constitutionalMatter": {
+                    "var": "constitutional"
+                  },
+                  "pendingFederalOtherThanHigh": {
+                    "var": "federal"
+                  },
+                  "pendingStateOrTerritory": {
+                    "var": "state"
+                  },
+                  "beforeFinalJudgment": {
+                    "var": "before"
+                  }
+                }
+              }
+            },
+            "attorneyGeneralApplication": {
+              "var": "ag"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "before"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Constitutional removal requires proceedings before final judgment."
+    },
+    {
+      "id": "judiciary-removal-ag-and-party",
+      "variables": [
+        "constitutional",
+        "federal",
+        "state",
+        "before",
+        "ag",
+        "party",
+        "cause"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_removal_as_of_course",
+          "inputs": {
+            "scope": {
+              "rule": {
+                "id": "judicial_removal_constitutional_scope",
+                "inputs": {
+                  "constitutionalMatter": {
+                    "var": "constitutional"
+                  },
+                  "pendingFederalOtherThanHigh": {
+                    "var": "federal"
+                  },
+                  "pendingStateOrTerritory": {
+                    "var": "state"
+                  },
+                  "beforeFinalJudgment": {
+                    "var": "before"
+                  }
+                }
+              }
+            },
+            "attorneyGeneralApplication": {
+              "var": "ag"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "judicial_removal_party_discretion",
+          "inputs": {
+            "scope": {
+              "rule": {
+                "id": "judicial_removal_constitutional_scope",
+                "inputs": {
+                  "constitutionalMatter": {
+                    "var": "constitutional"
+                  },
+                  "pendingFederalOtherThanHigh": {
+                    "var": "federal"
+                  },
+                  "pendingStateOrTerritory": {
+                    "var": "state"
+                  },
+                  "beforeFinalJudgment": {
+                    "var": "before"
+                  }
+                }
+              }
+            },
+            "partyApplies": {
+              "var": "party"
+            },
+            "sufficientCause": {
+              "var": "cause"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "An Attorney-General application and a sufficient-cause party application may coexist."
+    },
+    {
+      "id": "judiciary-removal-consent",
+      "variables": [
+        "federal",
+        "state",
+        "before",
+        "party",
+        "ag",
+        "consent",
+        "appropriate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_removal_general_removal",
+          "inputs": {
+            "scope": {
+              "rule": {
+                "id": "judicial_removal_general_scope",
+                "inputs": {
+                  "pendingFederalOtherThanHighOrTerritory": {
+                    "var": "federal"
+                  },
+                  "pendingStateFederalJurisdiction": {
+                    "var": "state"
+                  },
+                  "beforeFinalJudgment": {
+                    "var": "before"
+                  }
+                }
+              }
+            },
+            "authorisedApplication": {
+              "rule": {
+                "id": "judicial_removal_application",
+                "inputs": {
+                  "partyApplies": {
+                    "var": "party"
+                  },
+                  "commonwealthAGApplies": {
+                    "var": "ag"
+                  }
+                }
+              }
+            },
+            "consentOrAppropriate": {
+              "rule": {
+                "id": "judicial_removal_consent_or_appropriate",
+                "inputs": {
+                  "allPartiesConsent": {
+                    "var": "consent"
+                  },
+                  "courtAppropriateHavingRegardToCircumstances": {
+                    "var": "appropriate"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "consent"
+            }
+          },
+          {
+            "not": {
+              "var": "appropriate"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 40(4) requires consent or the Court’s appropriateness finding."
+    },
+    {
+      "id": "judiciary-removal-application",
+      "variables": [
+        "federal",
+        "state",
+        "before",
+        "party",
+        "ag",
+        "consent",
+        "appropriate"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_removal_general_removal",
+          "inputs": {
+            "scope": {
+              "rule": {
+                "id": "judicial_removal_general_scope",
+                "inputs": {
+                  "pendingFederalOtherThanHighOrTerritory": {
+                    "var": "federal"
+                  },
+                  "pendingStateFederalJurisdiction": {
+                    "var": "state"
+                  },
+                  "beforeFinalJudgment": {
+                    "var": "before"
+                  }
+                }
+              }
+            },
+            "authorisedApplication": {
+              "rule": {
+                "id": "judicial_removal_application",
+                "inputs": {
+                  "partyApplies": {
+                    "var": "party"
+                  },
+                  "commonwealthAGApplies": {
+                    "var": "ag"
+                  }
+                }
+              }
+            },
+            "consentOrAppropriate": {
+              "rule": {
+                "id": "judicial_removal_consent_or_appropriate",
+                "inputs": {
+                  "allPartiesConsent": {
+                    "var": "consent"
+                  },
+                  "courtAppropriateHavingRegardToCircumstances": {
+                    "var": "appropriate"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "party"
+            }
+          },
+          {
+            "not": {
+              "var": "ag"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 40(2) requires a party or Commonwealth Attorney-General application."
+    },
+    {
+      "id": "judiciary-removal-transmission",
+      "variables": [
+        "removed",
+        "whole"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_removal_transmit_whole",
+          "inputs": {
+            "removedUnder1Or2": {
+              "var": "removed"
+            },
+            "wholeCause": {
+              "var": "whole"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "judicial_removal_transmit_part",
+          "inputs": {
+            "removedUnder1Or2": {
+              "var": "removed"
+            },
+            "wholeCause": {
+              "var": "whole"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Whole-cause and part-cause transmission use different document forms."
+    },
+    {
+      "id": "judiciary-removal-remit-no-jurisdiction",
+      "variables": [
+        "removed",
+        "jurisdiction"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_removal_remit_required",
+          "inputs": {
+            "removedUnder40": {
+              "var": "removed"
+            },
+            "hasOriginalJurisdiction": {
+              "var": "jurisdiction"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "jurisdiction"
+      },
+      "expect": "disjoint",
+      "interpretation": "Mandatory remittal for lack of original jurisdiction requires that finding."
+    },
+    {
+      "id": "judiciary-removal-prior-orders",
+      "variables": [
+        "removed",
+        "prior",
+        "varied"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_removal_orders",
+          "inputs": {
+            "removed": {
+              "var": "removed"
+            },
+            "priorOrderOrProceeding": {
+              "var": "prior"
+            },
+            "highCourtOtherwiseOrders": {
+              "var": "varied"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "varied"
+      },
+      "expect": "disjoint",
+      "interpretation": "Prior orders continue under section 43(d) until the High Court otherwise orders."
+    },
+    {
+      "id": "judiciary-removal-remit-routes",
+      "variables": [
+        "pending",
+        "s2",
+        "has",
+        "application"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_removal_general",
+          "inputs": {
+            "pendingHighCourt": {
+              "var": "pending"
+            },
+            "subsection2Matter": {
+              "var": "s2"
+            },
+            "receivingCourtHasJurisdiction": {
+              "var": "has"
+            },
+            "applicationOrOwnMotion": {
+              "var": "application"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "judicial_removal_specified",
+          "inputs": {
+            "pendingHighCourt": {
+              "var": "pending"
+            },
+            "section38abcd": {
+              "var": "s2"
+            },
+            "applicationOrOwnMotion": {
+              "var": "application"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 44(1) excludes matters within subsection (2)."
+    },
+    {
+      "id": "judiciary-removal-commonwealth-route",
+      "variables": [
+        "pending",
+        "common",
+        "application"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "judicial_removal_commonwealth",
+          "inputs": {
+            "pendingHighCourt": {
+              "var": "pending"
+            },
+            "commonwealthParty": {
+              "var": "common"
+            },
+            "applicationOrOwnMotion": {
+              "var": "application"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "common"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 44(2A) requires the Commonwealth or its representative as a party."
     }
   ]
 }

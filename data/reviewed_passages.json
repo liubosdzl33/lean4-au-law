@@ -42351,6 +42351,174 @@
               "sha256": "7d7bced99c66ac1e665052aa8a64cbf6bcb8818fd6d83e1b94eaba6876b5483f"
             }
           }
+        },
+        "38": {
+          "provision_key": "v3:23221c6f075f034ff2bb6ff82fdf4024b93d0a36f15e97f79cd74d9b356adec3",
+          "text_sha256": "2badf40b50a260defa024e4c6e68e7cbbb8837e20267f6fbadd3b20d1d7bf117",
+          "passages": {
+            "38": {
+              "start": 0,
+              "end": 1116,
+              "sha256": "2badf40b50a260defa024e4c6e68e7cbbb8837e20267f6fbadd3b20d1d7bf117"
+            }
+          }
+        },
+        "39": {
+          "provision_key": "v3:a34f7807c74d2eebef4ccf8a7f2bb28b173e291602e89682d14bfeaf401af9f6",
+          "text_sha256": "558dfa53899324c7ec1c6bb36c30533338accca9b9c970ca64eeb79e32d1bc8e",
+          "passages": {
+            "39": {
+              "start": 0,
+              "end": 1216,
+              "sha256": "558dfa53899324c7ec1c6bb36c30533338accca9b9c970ca64eeb79e32d1bc8e"
+            },
+            "39(1)": {
+              "start": 57,
+              "end": 308,
+              "sha256": "58bd9fb3cfc8907cf3a021c16be2ec0f489f04c8e3b1e3413631dcb1dd53f1a1"
+            },
+            "39(2)": {
+              "start": 308,
+              "end": 1216,
+              "sha256": "2a6943dbac820c8d160068a600eb9c97d839a80d1bdef83c58621eccc89550fe"
+            }
+          }
+        },
+        "39A": {
+          "provision_key": "v3:7cb136f8be450cef88d5bd82db5f9811b8d571b1195e7fe3db6ca9c7c8c4b2a1",
+          "text_sha256": "e1004345534fcd0504459cae11b5248ff2ebc53dce8baca91030d4c922b2e88e",
+          "passages": {
+            "39A": {
+              "start": 0,
+              "end": 1161,
+              "sha256": "e1004345534fcd0504459cae11b5248ff2ebc53dce8baca91030d4c922b2e88e"
+            },
+            "39A(1)": {
+              "start": 70,
+              "end": 894,
+              "sha256": "c86e23758fe512c98987d442a3aab9d11ef4ec6fa2aa3873079c72e714d92d19"
+            },
+            "39A(2)": {
+              "start": 894,
+              "end": 1161,
+              "sha256": "7cfbd12020e3301ea84d486b5b440c90fe27d262a4733e820ba6e6544b594923"
+            }
+          }
+        },
+        "40": {
+          "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+          "text_sha256": "469b9416ec18f85155de2ef672ae74da3bc6a8fafc5ea06d6b1a0032c890c718",
+          "passages": {
+            "40": {
+              "start": 0,
+              "end": 2296,
+              "sha256": "469b9416ec18f85155de2ef672ae74da3bc6a8fafc5ea06d6b1a0032c890c718"
+            },
+            "40(1)": {
+              "start": 38,
+              "end": 742,
+              "sha256": "52a594f8dd06460fe7a3675e00c681567d8f6e96a9542bcfd136b3cc26e844a2"
+            },
+            "40(2)": {
+              "start": 742,
+              "end": 1291,
+              "sha256": "9476697de4e9d38216f14f9452fb7ef17f3799607c88e4e2efac3944749d9af0"
+            },
+            "40(3)": {
+              "start": 1291,
+              "end": 1579,
+              "sha256": "c6006ff55837eae3821e828c51b7eab1d7c4c30ec739aad4806301f9486f47a6"
+            },
+            "40(4)": {
+              "start": 1579,
+              "end": 1878,
+              "sha256": "8a1569245d25f25675407180500f64dc63153260b709b2bb7f4711c0c52b89db"
+            },
+            "40(5)": {
+              "start": 1878,
+              "end": 2296,
+              "sha256": "24526fba5cdf066f257c0c203d461b9c7cc3c2759594e05548768137793f7c6a"
+            }
+          }
+        },
+        "41": {
+          "provision_key": "v3:dddf209940d15b64318b62a3e4d43e4b2b8fa8091f122c80c147409cdd3c6341",
+          "text_sha256": "26155c87bc77b699775b14a88a7b7d8fdabf7b4c7a01cd0643c35197e0ee3e6f",
+          "passages": {
+            "41": {
+              "start": 0,
+              "end": 202,
+              "sha256": "26155c87bc77b699775b14a88a7b7d8fdabf7b4c7a01cd0643c35197e0ee3e6f"
+            }
+          }
+        },
+        "42": {
+          "provision_key": "v3:b56070bee4fc9604920d86c6a6d969e7d38e997dd0cb3e029d47ddc2c250520e",
+          "text_sha256": "66e76cbace6946d9f80bdddcad2b0c1601836d3e4dff6307a46e4171881d164f",
+          "passages": {
+            "42": {
+              "start": 0,
+              "end": 705,
+              "sha256": "66e76cbace6946d9f80bdddcad2b0c1601836d3e4dff6307a46e4171881d164f"
+            },
+            "42(1)": {
+              "start": 22,
+              "end": 325,
+              "sha256": "f0d6c20f7b1c63f69fdc820743ab5f3dd0763c61394c6043e6bf5a79a0b50180"
+            },
+            "42(2)": {
+              "start": 325,
+              "end": 705,
+              "sha256": "871d6fd156d63b397b4c05455ffa3b265bd5f8a74108d17f35d0e7c80aaff555"
+            }
+          }
+        },
+        "43": {
+          "provision_key": "v3:d89b9dfd1772f863a567a1df773465f8fb49c5abf52c9979518e3c97bc554ddf",
+          "text_sha256": "1ca383d8d0828b3b65031ab2336e74755b639c7a8c171fc71240b041d235ebb4",
+          "passages": {
+            "43": {
+              "start": 0,
+              "end": 993,
+              "sha256": "1ca383d8d0828b3b65031ab2336e74755b639c7a8c171fc71240b041d235ebb4"
+            }
+          }
+        },
+        "44": {
+          "provision_key": "v3:8f4d57f3074b4ff33062475a871e6fa34199ea4266b80066f07c8d7d9b2beaa9",
+          "text_sha256": "1ccef99a9314d6b02334b5f7b8871d72721012ab5e20e462cfd2644ce2467c54",
+          "passages": {
+            "44": {
+              "start": 0,
+              "end": 1818,
+              "sha256": "1ccef99a9314d6b02334b5f7b8871d72721012ab5e20e462cfd2644ce2467c54"
+            },
+            "44(1)": {
+              "start": 53,
+              "end": 687,
+              "sha256": "0a8a75cb352c513b542ea143539e34d51a615cc0e7ef2942d4e8f3b39112175a"
+            },
+            "44(2)": {
+              "start": 687,
+              "end": 1000,
+              "sha256": "0fb261347c90309b3f7aa504cebb644b251b756a1b7abf5c45364080e252dc3e"
+            },
+            "44(2A)": {
+              "start": 1000,
+              "end": 1330,
+              "sha256": "35a77729c386d3700474c49cae6fd513c5f4f69dad75e06795325eff825c7bd9"
+            },
+            "44(3)": {
+              "start": 1330,
+              "end": 1711,
+              "sha256": "2af17ca3907f7225b33755cafbc4781708c80e58c094e2990ca82d8ee26b8c5f"
+            },
+            "44(4)": {
+              "start": 1711,
+              "end": 1818,
+              "sha256": "5f873ecbbb94c77990b9cb4bc7c8f7c8107e1a8094e95f9f2d99eede2027305f"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -42380,6 +42548,120 @@
         ],
         "judiciary_39b_officer_exclusion": [
           "39B(2)"
+        ],
+        "judicial_removal_exclusive": [
+          "38"
+        ],
+        "judicial_removal_exclusive_residual": [
+          "39",
+          "39(1)"
+        ],
+        "judicial_removal_investment": [
+          "39",
+          "39(2)"
+        ],
+        "judicial_removal_appeal_bar": [
+          "39",
+          "39(2)"
+        ],
+        "judicial_removal_special_leave": [
+          "39",
+          "39(2)"
+        ],
+        "judicial_removal_privy_condition": [
+          "39A",
+          "39A(1)"
+        ],
+        "judicial_removal_special_leave_condition": [
+          "39A",
+          "39A(1)"
+        ],
+        "judicial_removal_indictable_preserved": [
+          "39A",
+          "39A(2)"
+        ],
+        "judicial_removal_constitutional_scope": [
+          "40",
+          "40(1)"
+        ],
+        "judicial_removal_as_of_course": [
+          "40",
+          "40(1)"
+        ],
+        "judicial_removal_party_discretion": [
+          "40",
+          "40(1)"
+        ],
+        "judicial_removal_general_scope": [
+          "40",
+          "40(2)"
+        ],
+        "judicial_removal_application": [
+          "40",
+          "40(2)"
+        ],
+        "judicial_removal_consent_or_appropriate": [
+          "40",
+          "40(4)"
+        ],
+        "judicial_removal_general_removal": [
+          "40",
+          "40(2)"
+        ],
+        "judicial_removal_jurisdiction": [
+          "40",
+          "40(3)"
+        ],
+        "judicial_removal_transmit_whole": [
+          "40",
+          "40(5)"
+        ],
+        "judicial_removal_transmit_part": [
+          "40",
+          "40(5)"
+        ],
+        "judicial_removal_directions": [
+          "41"
+        ],
+        "judicial_removal_remit_discretion": [
+          "42",
+          "42(1)"
+        ],
+        "judicial_removal_remit_required": [
+          "42",
+          "42(2)"
+        ],
+        "judicial_removal_property": [
+          "43"
+        ],
+        "judicial_removal_attachment": [
+          "43"
+        ],
+        "judicial_removal_security": [
+          "43"
+        ],
+        "judicial_removal_orders": [
+          "43"
+        ],
+        "judicial_removal_general": [
+          "44",
+          "44(1)"
+        ],
+        "judicial_removal_specified": [
+          "44",
+          "44(2)"
+        ],
+        "judicial_removal_commonwealth": [
+          "44",
+          "44(2A)"
+        ],
+        "judicial_removal_receiving_jurisdiction": [
+          "44",
+          "44(3)"
+        ],
+        "judicial_removal_without_hearing": [
+          "44",
+          "44(4)"
         ]
       }
     },

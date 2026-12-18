@@ -1,0 +1,107 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:31:57.868321+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "39",
+  "provision_key": "v3:a34f7807c74d2eebef4ccf8a7f2bb28b173e291602e89682d14bfeaf401af9f6",
+  "locator": "Part VI — Exclusive and invested jurisdiction / section 39 Federal jurisdiction of State Courts in other matters",
+  "extractor_version": 5,
+  "provision_sha256": "558dfa53899324c7ec1c6bb36c30533338accca9b9c970ca64eeb79e32d1bc8e",
+  "focus": "1",
+  "focus_span": {
+    "start": 57,
+    "end": 308,
+    "sha256": "58bd9fb3cfc8907cf3a021c16be2ec0f489f04c8e3b1e3413631dcb1dd53f1a1"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What is the residual exclusivity rule? Name the rule judiciary_removal_39_exclusive.",
+  "usage": {
+    "elapsed_ms": 2006.6,
+    "prompt_sha256": "44c953d8686495d31ad150aa901443007165ada7dc93829d2ebd1dc00d7bcd67",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 342,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 194,
+    "load_duration_ns": 130904604
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2006.6,
+        "prompt_sha256": "44c953d8686495d31ad150aa901443007165ada7dc93829d2ebd1dc00d7bcd67",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 342,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 194,
+        "load_duration_ns": 130904604
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_removal_39_exclusive",
+    "meaning": "true means the High Court's jurisdiction is exclusive over State Courts in matters not covered by section 38",
+    "inputs": [
+      "jurisdiction_high_court",
+      "exclusive_state_courts",
+      "covered_section_38"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "jurisdiction_high_court",
+          "value": true
+        },
+        {
+          "input": "exclusive_state_courts",
+          "value": false
+        },
+        {
+          "input": "covered_section_38",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific exceptions provided in this section",
+      "does not model the interaction with other sections of the Act",
+      "does not model the definition of 'other matters'"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "jurisdiction_high_court"
+      },
+      {
+        "not": {
+          "var": "exclusive_state_courts"
+        }
+      },
+      {
+        "not": {
+          "var": "covered_section_38"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 57,
+    "end": 307,
+    "sha256": "82c86dab28b6e3c5699bb7d8725f1bfb38109eb6ab4fc8343488f141bcb7491f"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

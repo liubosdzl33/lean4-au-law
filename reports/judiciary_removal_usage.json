@@ -1,0 +1,363 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/judiciary_removal_checkpoint.json",
+      "sha256": "cd3530398e42f8bb2c3e50a38140f06bd067f02fbea955f1cb7ed37e1c85b188",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "judiciary-removal-38-exclusive",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2462.76,
+                "prompt_sha256": "5ac262474f675c82e61f887d4b10ef06c2e95077a5a729363f953ad08de872eb",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 553,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 218,
+                "load_duration_ns": 141833644
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-removal-39-exclusive",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2006.6,
+                "prompt_sha256": "44c953d8686495d31ad150aa901443007165ada7dc93829d2ebd1dc00d7bcd67",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 342,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 194,
+                "load_duration_ns": 130904604
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-removal-39-investment",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2583.72,
+                "prompt_sha256": "781d112fd05a4a302bf4dfd089ea90d6cd0487da323188749bd2030e3d0a56d2",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 475,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 240,
+                "load_duration_ns": 133674816
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-removal-39a-special",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2736.98,
+                "prompt_sha256": "e397cd19c4cfc97e8ebbddca4949fb48fa37e93ac774d3a66904933c0e0c8735",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 474,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 259,
+                "load_duration_ns": 138134071
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-removal-40-attorney",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1829.31,
+                "prompt_sha256": "903639f355ed03b57cd282b4293412776d13094c8b26ea17203041838ef1b9c1",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 432,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 162,
+                "load_duration_ns": 130296647
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-removal-40-party",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2448.63,
+                "prompt_sha256": "289bea01e456b5242e23c0770840253c174f3dbb9e8b760210f50569627adf46",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 432,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 230,
+                "load_duration_ns": 142196582
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-removal-40-general",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2369.91,
+                "prompt_sha256": "3f94cf754e4ffbaeadd5a8d9a4e66db1d2469bb856cf0fb4eb14bf1abe8feb2d",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 421,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 225,
+                "load_duration_ns": 134100745
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-removal-40-consent",
+          "status": "failed",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1714.39,
+                "prompt_sha256": "cda68061da9663ac72662fee34b6b27a40fe57ab780b262d9cbce711f43ab4d1",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 360,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 158,
+                "load_duration_ns": 132016735
+              },
+              "validation_error": "input does not affect the predicate: parties_consent"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 1919.19,
+                "prompt_sha256": "97b4b0d8878f34a6ca0b363174cac3eed3e8ac3983f25078fe53923cda16033e",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 540,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 169,
+                "load_duration_ns": 126763578
+              },
+              "validation_error": "input does not affect the predicate: parties_consent"
+            },
+            {
+              "usage": {
+                "elapsed_ms": 2086.14,
+                "prompt_sha256": "c8d7e8917a61150e17bb6ba08d49ffd3e84580b93be64765ffea46d2e52cfeb7",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 537,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 169,
+                "load_duration_ns": 130896978
+              },
+              "validation_error": "input does not affect the predicate: parties_consent"
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-removal-40-documents",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1541.4,
+                "prompt_sha256": "dedc1ed69c956161d3d16e1b90f7530fb6cb38aa399fc5c01ade6234d9439742",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 378,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 137,
+                "load_duration_ns": 129588500
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-removal-41-directions",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1509.56,
+                "prompt_sha256": "944def55ce95f004bff84167677da7b21b408e1d1623aa5e200bc9e0c9cbcbef",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 329,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 134,
+                "load_duration_ns": 139073180
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-removal-42-mandatory",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1733.94,
+                "prompt_sha256": "d045223ff1317bb919cea825118d55262b3e38d6c54cfa45470e2129559a18d6",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 372,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 160,
+                "load_duration_ns": 131761612
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-removal-43-orders",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1532.95,
+                "prompt_sha256": "a4ee024d183a056125b9ff724c15598bf27a098ae9437b0fc25fb92dbfc66439",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 515,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 129,
+                "load_duration_ns": 143266592
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-removal-44-general",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1965.88,
+                "prompt_sha256": "6efe9e30c8f8bce09a72b4931819383ec9b2629e046ae797edf5f8214fc6a7e3",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 433,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 176,
+                "load_duration_ns": 136766767
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-removal-44-commonwealth",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2446.1,
+                "prompt_sha256": "d788a4f0f9bb38568d006446ad64e63d3390eb6537a2e9326e477b5a732db64c",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 373,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 211,
+                "load_duration_ns": 131444368
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "judiciary-removal-44-jurisdiction",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2220.8,
+                "prompt_sha256": "b4a0a0068c44f4386be79247c70aacc745356151c388b45e0e2cee2bcd098d3e",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 398,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 209,
+                "load_duration_ns": 135414297
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    },
+    {
+      "checkpoint": "reports/judiciary_removal_retry_checkpoint.json",
+      "sha256": "6b847810d6517da7e178ec86384bf0a91594993299685427502242648647fece",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "judiciary-removal-40-all-consent",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1542.45,
+                "prompt_sha256": "19d18e5584caa36166f954dedd7dae28cb95c7c87625ff7e8945556a3d087a7f",
+                "prompt_variant": "boolean-refine-v1",
+                "prompt_tokens": 305,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 142,
+                "load_duration_ns": 130170340
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 18,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 7669,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 3322,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 36650.71,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

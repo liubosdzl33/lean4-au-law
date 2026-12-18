@@ -1,7 +1,7 @@
 {
-  "created_at_utc": "2026-12-18T10:22:22.258465+00:00",
+  "created_at_utc": "2026-12-18T10:35:33.648756+00:00",
   "matrix_sha256": "9e2a8ebecb0a3e375e22f1e3cda719f84a3b31a73ff47c63d89df7cfab94c1eb",
-  "ledger_sha256": "f2eae5e1be12644ba5e6adc0a32adc2394ab60dff18815374076a7e2e5f9dffe",
+  "ledger_sha256": "184b47ed289671a944443feba28e54e31f4b18000fba91919f99040e9085e88f",
   "luna_report_sha256": "0fd49d1d22c1198d4dda8aae880092adadb344e89866950a12ac190fe13b9deb",
   "shared_account_quota_observation": {
     "path": "reports/luna_usage_observation.json",
@@ -21,7 +21,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 428854,
-        "analysis_ms": 552.28,
+        "analysis_ms": 546.64,
         "heading_candidates": 68,
         "reference_candidates": 120,
         "sample_hash_matches": true
@@ -206,7 +206,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 537652,
-        "analysis_ms": 87.08,
+        "analysis_ms": 89.67,
         "heading_candidates": 150,
         "reference_candidates": 140,
         "sample_hash_matches": true
@@ -386,7 +386,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 317736,
-        "analysis_ms": 26.85,
+        "analysis_ms": 28.04,
         "heading_candidates": 59,
         "reference_candidates": 63,
         "sample_hash_matches": true
@@ -563,7 +563,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 228228,
-        "analysis_ms": 249.76,
+        "analysis_ms": 247.84,
         "heading_candidates": 374,
         "reference_candidates": 1022,
         "sample_hash_matches": true
@@ -741,7 +741,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 558401,
-        "analysis_ms": 738.84,
+        "analysis_ms": 714.54,
         "heading_candidates": 959,
         "reference_candidates": 2577,
         "sample_hash_matches": true
@@ -921,7 +921,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 919919,
-        "analysis_ms": 1720.7,
+        "analysis_ms": 1719.2,
         "heading_candidates": 2429,
         "reference_candidates": 4126,
         "sample_hash_matches": true
@@ -1105,7 +1105,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 2352711,
-        "analysis_ms": 2610.07,
+        "analysis_ms": 2620.33,
         "heading_candidates": 4355,
         "reference_candidates": 12282,
         "sample_hash_matches": true
@@ -1287,7 +1287,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 2257748,
-        "analysis_ms": 1010.84,
+        "analysis_ms": 1004.26,
         "heading_candidates": 1449,
         "reference_candidates": 5326,
         "sample_hash_matches": true
@@ -1466,7 +1466,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 808371,
-        "analysis_ms": 824.61,
+        "analysis_ms": 830.75,
         "heading_candidates": 1696,
         "reference_candidates": 3324,
         "sample_hash_matches": true
@@ -1647,7 +1647,7 @@
       "source_check": {
         "transport": "hash-verified local cache",
         "bytes": 4525077,
-        "analysis_ms": 4131.42,
+        "analysis_ms": 4130.9,
         "heading_candidates": 4653,
         "reference_candidates": 13224,
         "sample_hash_matches": true
@@ -1823,8 +1823,8 @@
         "build"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 0.505,
-      "output": "⚠ [347/619] Replayed LeanAuLaw.Commonwealth.YouthPaymentPeriods\nwarning: LeanAuLaw/Commonwealth/YouthPaymentPeriods.lean:54:61: This simp argument is unused:\n  h\n\nHint: Omit it from the simp argument list.\n  [apply] simp [participation, ssa_youth_participation_nonpayment]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n⚠ [433/619] Replayed LeanAuLaw.Commonwealth.MigrationDecisionTiming\nwarning: LeanAuLaw/Commonwealth/MigrationDecisionTiming.lean:76:5: Variable name `r` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _r\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n⚠ [646/784] Replayed LeanAuLaw.Commonwealth.FederalSentencing\nwarning: LeanAuLaw/Commonwealth/FederalSentencing.lean:109:42: Variable name `b` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _b\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nBuild completed successfully (784 jobs).\n"
+      "elapsed_seconds": 0.507,
+      "output": "⚠ [347/653] Replayed LeanAuLaw.Commonwealth.YouthPaymentPeriods\nwarning: LeanAuLaw/Commonwealth/YouthPaymentPeriods.lean:54:61: This simp argument is unused:\n  h\n\nHint: Omit it from the simp argument list.\n  [apply] simp [participation, ssa_youth_participation_nonpayment]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n⚠ [433/653] Replayed LeanAuLaw.Commonwealth.MigrationDecisionTiming\nwarning: LeanAuLaw/Commonwealth/MigrationDecisionTiming.lean:76:5: Variable name `r` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _r\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n⚠ [635/653] Replayed LeanAuLaw.Commonwealth.FederalSentencing\nwarning: LeanAuLaw/Commonwealth/FederalSentencing.lean:109:42: Variable name `b` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _b\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nBuild completed successfully (786 jobs).\n"
     },
     "axiom_audit": {
       "command": [
@@ -1832,8 +1832,8 @@
         "tools/audit_lean_axioms.py"
       ],
       "exit_code": 0,
-      "elapsed_seconds": 10.148,
-      "output": "Audited 63137 public theorem declarations across LeanAuLaw modules.\nAxiom dependencies:\n  Classical.choice: 6163 theorem(s)\n  Quot.sound: 12325 theorem(s)\n  propext: 31580 theorem(s)\nPASS: no sorry, native_decide, or unapproved project axiom dependency found.\n"
+      "elapsed_seconds": 10.123,
+      "output": "Audited 63422 public theorem declarations across LeanAuLaw modules.\nAxiom dependencies:\n  Classical.choice: 6193 theorem(s)\n  Quot.sound: 12385 theorem(s)\n  propext: 31732 theorem(s)\nPASS: no sorry, native_decide, or unapproved project axiom dependency found.\n"
     }
   },
   "limits": [

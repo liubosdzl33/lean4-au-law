@@ -1,0 +1,34 @@
+{
+  "source_key": "judiciary-act-1903",
+  "version_id": "C2024C00864",
+  "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+  "provision": "41",
+  "provision_key": "v3:dddf209940d15b64318b62a3e4d43e4b2b8fa8091f122c80c147409cdd3c6341",
+  "provision_sha256": "26155c87bc77b699775b14a88a7b7d8fdabf7b4c7a01cd0643c35197e0ee3e6f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "41": {
+      "start": 0,
+      "end": 202,
+      "sha256": "26155c87bc77b699775b14a88a7b7d8fdabf7b4c7a01cd0643c35197e0ee3e6f"
+    }
+  },
+  "rules": [
+    {
+      "id": "judicial_removal_directions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "removedUnder40"
+      ],
+      "formula": {
+        "var": "removedUnder40"
+      },
+      "review_note": "Further proceedings after removal under section 40 are as directed by the High Court.",
+      "passage_ids": [
+        "41"
+      ]
+    }
+  ]
+}

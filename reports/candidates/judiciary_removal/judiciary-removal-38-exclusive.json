@@ -1,0 +1,119 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:31:51.950354+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "38",
+  "provision_key": "v3:23221c6f075f034ff2bb6ff82fdf4024b93d0a36f15e97f79cd74d9b356adec3",
+  "locator": "Part VI — Exclusive and invested jurisdiction / section 38 Matters in which jurisdiction of High Court exclusive",
+  "extractor_version": 5,
+  "provision_sha256": "2badf40b50a260defa024e4c6e68e7cbbb8837e20267f6fbadd3b20d1d7bf117",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1116,
+    "sha256": "2badf40b50a260defa024e4c6e68e7cbbb8837e20267f6fbadd3b20d1d7bf117"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is High Court jurisdiction exclusive of State courts? Name the rule judiciary_removal_38_exclusive.",
+  "usage": {
+    "elapsed_ms": 2462.76,
+    "prompt_sha256": "5ac262474f675c82e61f887d4b10ef06c2e95077a5a729363f953ad08de872eb",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 553,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 218,
+    "load_duration_ns": 141833644
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2462.76,
+        "prompt_sha256": "5ac262474f675c82e61f887d4b10ef06c2e95077a5a729363f953ad08de872eb",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 553,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 218,
+        "load_duration_ns": 141833644
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_removal_38_exclusive",
+    "meaning": "true means High Court has exclusive jurisdiction",
+    "inputs": [
+      "treaty_direct",
+      "state_vs_state",
+      "commonwealth_vs_state",
+      "state_vs_commonwealth",
+      "mandamus_prohibition"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "treaty_direct",
+          "value": true
+        },
+        {
+          "input": "state_vs_state",
+          "value": true
+        },
+        {
+          "input": "commonwealth_vs_state",
+          "value": true
+        },
+        {
+          "input": "state_vs_commonwealth",
+          "value": true
+        },
+        {
+          "input": "mandamus_prohibition",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3, L4, L5, L6, L7",
+    "limitations": [
+      "jurisdiction_39B",
+      "jurisdiction_44",
+      "cross_vesting_act_1987"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "treaty_direct"
+      },
+      {
+        "var": "state_vs_state"
+      },
+      {
+        "var": "commonwealth_vs_state"
+      },
+      {
+        "var": "state_vs_commonwealth"
+      },
+      {
+        "var": "mandamus_prohibition"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 225,
+    "end": 862,
+    "sha256": "24f1d64c741071fd501d32e3e5857cc065e1f22324703986e4a5d9acf127cc2a"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

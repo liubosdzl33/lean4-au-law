@@ -1,0 +1,116 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:32:15.505868+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "39",
+  "provision_key": "v3:a34f7807c74d2eebef4ccf8a7f2bb28b173e291602e89682d14bfeaf401af9f6",
+  "locator": "Part VI — Exclusive and invested jurisdiction / section 39 Federal jurisdiction of State Courts in other matters",
+  "extractor_version": 5,
+  "provision_sha256": "558dfa53899324c7ec1c6bb36c30533338accca9b9c970ca64eeb79e32d1bc8e",
+  "focus": "2",
+  "focus_span": {
+    "start": 308,
+    "end": 1216,
+    "sha256": "2a6943dbac820c8d160068a600eb9c97d839a80d1bdef83c58621eccc89550fe"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Which State courts are invested with federal jurisdiction? Name the rule judiciary_removal_39_investment.",
+  "usage": {
+    "elapsed_ms": 2583.72,
+    "prompt_sha256": "781d112fd05a4a302bf4dfd089ea90d6cd0487da323188749bd2030e3d0a56d2",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 475,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 240,
+    "load_duration_ns": 133674816
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2583.72,
+        "prompt_sha256": "781d112fd05a4a302bf4dfd089ea90d6cd0487da323188749bd2030e3d0a56d2",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 475,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 240,
+        "load_duration_ns": 133674816
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_removal_39_investment",
+    "meaning": "true means the State court has federal jurisdiction in a matter where the High Court has original jurisdiction or original jurisdiction can be conferred upon it.",
+    "inputs": [
+      "state_court_has_original_jurisdiction",
+      "high_court_has_original_jurisdiction",
+      "original_jurisdiction_can_be_conferred",
+      "state_law_does_not_prohibit_appeal"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "state_court_has_original_jurisdiction",
+          "value": true
+        },
+        {
+          "input": "high_court_has_original_jurisdiction",
+          "value": true
+        },
+        {
+          "input": "original_jurisdiction_can_be_conferred",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "state_law_does_not_prohibit_appeal",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "state_law_prohibits_appeal",
+      "special_leave_to_appeal_not_granted"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "state_court_has_original_jurisdiction"
+          },
+          {
+            "var": "high_court_has_original_jurisdiction"
+          },
+          {
+            "var": "original_jurisdiction_can_be_conferred"
+          }
+        ]
+      },
+      {
+        "var": "state_law_does_not_prohibit_appeal"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 308,
+    "end": 728,
+    "sha256": "beab8610b174852aacb3c0eb9a78015c4bd5055f4909d74b55d49ab3285e3b02"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 9,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

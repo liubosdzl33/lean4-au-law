@@ -1,0 +1,71 @@
+{
+  "source_key": "judiciary-act-1903",
+  "version_id": "C2024C00864",
+  "source_sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163",
+  "provision": "42",
+  "provision_key": "v3:b56070bee4fc9604920d86c6a6d969e7d38e997dd0cb3e029d47ddc2c250520e",
+  "provision_sha256": "66e76cbace6946d9f80bdddcad2b0c1601836d3e4dff6307a46e4171881d164f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "42": {
+      "start": 0,
+      "end": 705,
+      "sha256": "66e76cbace6946d9f80bdddcad2b0c1601836d3e4dff6307a46e4171881d164f"
+    },
+    "42(1)": {
+      "start": 22,
+      "end": 325,
+      "sha256": "f0d6c20f7b1c63f69fdc820743ab5f3dd0763c61394c6043e6bf5a79a0b50180"
+    },
+    "42(2)": {
+      "start": 325,
+      "end": 705,
+      "sha256": "871d6fd156d63b397b4c05455ffa3b265bd5f8a74108d17f35d0e7c80aaff555"
+    }
+  },
+  "rules": [
+    {
+      "id": "judicial_removal_remit_discretion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "removedUnder40"
+      ],
+      "formula": {
+        "var": "removedUnder40"
+      },
+      "review_note": "The High Court may remit all or part of a cause removed under section 40 at any stage, with directions.",
+      "passage_ids": [
+        "42",
+        "42(1)"
+      ]
+    },
+    {
+      "id": "judicial_removal_remit_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "removedUnder40",
+        "hasOriginalJurisdiction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "removedUnder40"
+          },
+          {
+            "not": {
+              "var": "hasOriginalJurisdiction"
+            }
+          }
+        ]
+      },
+      "review_note": "If the High Court lacks original jurisdiction, it must proceed no further and remit to the originating court.",
+      "passage_ids": [
+        "42",
+        "42(2)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:32:24.087385+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "39A",
+  "provision_key": "v3:7cb136f8be450cef88d5bd82db5f9811b8d571b1195e7fe3db6ca9c7c8c4b2a1",
+  "locator": "Part VI — Exclusive and invested jurisdiction / section 39A Federal jurisdiction invested in State Courts by other provisions",
+  "extractor_version": 5,
+  "provision_sha256": "e1004345534fcd0504459cae11b5248ff2ebc53dce8baca91030d4c922b2e88e",
+  "focus": "1",
+  "focus_span": {
+    "start": 70,
+    "end": 894,
+    "sha256": "c86e23758fe512c98987d442a3aab9d11ef4ec6fa2aa3873079c72e714d92d19"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When does paragraph 39(2)(c) apply to other investments? Name the rule judiciary_removal_39a_special.",
+  "usage": {
+    "elapsed_ms": 2736.98,
+    "prompt_sha256": "e397cd19c4cfc97e8ebbddca4949fb48fa37e93ac774d3a66904933c0e0c8735",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 474,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 259,
+    "load_duration_ns": 138134071
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2736.98,
+        "prompt_sha256": "e397cd19c4cfc97e8ebbddca4949fb48fa37e93ac774d3a66904933c0e0c8735",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 474,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 259,
+        "load_duration_ns": 138134071
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_removal_39a_special",
+    "meaning": "true means the federal jurisdiction is invested subject to paragraph 39(2)(c) and is not inconsistent with a provision made by or under the Act by or under which the jurisdiction is invested",
+    "inputs": [
+      "jurisdiction_invested_by_act",
+      "jurisdiction_not_inconsistent_with_act",
+      "jurisdiction_applies_to_other_investments"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "jurisdiction_invested_by_act",
+          "value": true
+        },
+        {
+          "input": "jurisdiction_not_inconsistent_with_act",
+          "value": true
+        },
+        {
+          "input": "jurisdiction_applies_to_other_investments",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3",
+    "limitations": [
+      "the applicability of paragraph 39(2)(c) to other investments is not explicitly defined in the text",
+      "the interaction between paragraph 39(2)(c) and other provisions is not modeled",
+      "the condition of 'not inconsistent with a provision made by or under the Act' is not fully resolved"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "jurisdiction_invested_by_act"
+      },
+      {
+        "var": "jurisdiction_not_inconsistent_with_act"
+      },
+      {
+        "var": "jurisdiction_applies_to_other_investments"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 489,
+    "end": 778,
+    "sha256": "13d922948478198e758c68aa747e1626df754ef57016035cfb2ee031a7d8315f"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

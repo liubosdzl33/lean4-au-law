@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "judiciary-removal-40-all-consent",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+      "focus": "4(a)",
+      "task": "Identify the consent requirement in paragraph 40(4)(a). Name the rule judicial_removal_all_consent."
+    }
+  ]
+}

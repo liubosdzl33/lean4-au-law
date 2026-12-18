@@ -1,0 +1,109 @@
+{
+  "jobs": [
+    {
+      "name": "judiciary-removal-38-exclusive",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:23221c6f075f034ff2bb6ff82fdf4024b93d0a36f15e97f79cd74d9b356adec3",
+      "focus": "",
+      "task": "When is High Court jurisdiction exclusive of State courts? Name the rule judiciary_removal_38_exclusive."
+    },
+    {
+      "name": "judiciary-removal-39-exclusive",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:a34f7807c74d2eebef4ccf8a7f2bb28b173e291602e89682d14bfeaf401af9f6",
+      "focus": "1",
+      "task": "What is the residual exclusivity rule? Name the rule judiciary_removal_39_exclusive."
+    },
+    {
+      "name": "judiciary-removal-39-investment",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:a34f7807c74d2eebef4ccf8a7f2bb28b173e291602e89682d14bfeaf401af9f6",
+      "focus": "2",
+      "task": "Which State courts are invested with federal jurisdiction? Name the rule judiciary_removal_39_investment."
+    },
+    {
+      "name": "judiciary-removal-39a-special",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:7cb136f8be450cef88d5bd82db5f9811b8d571b1195e7fe3db6ca9c7c8c4b2a1",
+      "focus": "1",
+      "task": "When does paragraph 39(2)(c) apply to other investments? Name the rule judiciary_removal_39a_special."
+    },
+    {
+      "name": "judiciary-removal-40-attorney",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+      "focus": "1",
+      "task": "When must the High Court remove a constitutional cause? Name the rule judiciary_removal_40_attorney."
+    },
+    {
+      "name": "judiciary-removal-40-party",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+      "focus": "1",
+      "task": "When may a party seek removal of a constitutional cause? Name the rule judiciary_removal_40_party."
+    },
+    {
+      "name": "judiciary-removal-40-general",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+      "focus": "2",
+      "task": "When may the High Court remove a cause under subsection (2)? Name the rule judiciary_removal_40_general."
+    },
+    {
+      "name": "judiciary-removal-40-consent",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+      "focus": "4",
+      "task": "What is required for an order under subsection (2)? Name the rule judiciary_removal_40_consent."
+    },
+    {
+      "name": "judiciary-removal-40-documents",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+      "focus": "5",
+      "task": "What does the registrar transmit if only part is removed? Name the rule judiciary_removal_40_documents."
+    },
+    {
+      "name": "judiciary-removal-41-directions",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:dddf209940d15b64318b62a3e4d43e4b2b8fa8091f122c80c147409cdd3c6341",
+      "focus": "",
+      "task": "Who directs further proceedings after removal? Name the rule judiciary_removal_41_directions."
+    },
+    {
+      "name": "judiciary-removal-42-mandatory",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:b56070bee4fc9604920d86c6a6d969e7d38e997dd0cb3e029d47ddc2c250520e",
+      "focus": "2",
+      "task": "When must the High Court remit a removed cause? Name the rule judiciary_removal_42_mandatory."
+    },
+    {
+      "name": "judiciary-removal-43-orders",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:d89b9dfd1772f863a567a1df773465f8fb49c5abf52c9979518e3c97bc554ddf",
+      "focus": "",
+      "task": "What happens to existing injunctions after removal? Name the rule judiciary_removal_43_orders."
+    },
+    {
+      "name": "judiciary-removal-44-general",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:8f4d57f3074b4ff33062475a871e6fa34199ea4266b80066f07c8d7d9b2beaa9",
+      "focus": "1",
+      "task": "When can the High Court remit under subsection (1)? Name the rule judiciary_removal_44_general."
+    },
+    {
+      "name": "judiciary-removal-44-commonwealth",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:8f4d57f3074b4ff33062475a871e6fa34199ea4266b80066f07c8d7d9b2beaa9",
+      "focus": "2A",
+      "task": "Where may a Commonwealth party matter be remitted under subsection (2A)? Name the rule judiciary_removal_44_commonwealth."
+    },
+    {
+      "name": "judiciary-removal-44-jurisdiction",
+      "source_key": "judiciary-act-1903",
+      "provision_key": "v3:8f4d57f3074b4ff33062475a871e6fa34199ea4266b80066f07c8d7d9b2beaa9",
+      "focus": "3",
+      "task": "What jurisdiction does the receiving court have after remittal? Name the rule judiciary_removal_44_jurisdiction."
+    }
+  ]
+}

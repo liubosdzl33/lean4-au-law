@@ -1,0 +1,83 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:33:36.330632+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "40",
+  "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+  "locator": "Part VII — Removal of causes / section 40 Removal by order of the High Court",
+  "extractor_version": 5,
+  "provision_sha256": "469b9416ec18f85155de2ef672ae74da3bc6a8fafc5ea06d6b1a0032c890c718",
+  "focus": "5",
+  "focus_span": {
+    "start": 1878,
+    "end": 2296,
+    "sha256": "24526fba5cdf066f257c0c203d461b9c7cc3c2759594e05548768137793f7c6a"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What does the registrar transmit if only part is removed? Name the rule judiciary_removal_40_documents.",
+  "usage": {
+    "elapsed_ms": 1541.4,
+    "prompt_sha256": "dedc1ed69c956161d3d16e1b90f7530fb6cb38aa399fc5c01ade6234d9439742",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 378,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 137,
+    "load_duration_ns": 129588500
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1541.4,
+        "prompt_sha256": "dedc1ed69c956161d3d16e1b90f7530fb6cb38aa399fc5c01ade6234d9439742",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 378,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 137,
+        "load_duration_ns": 129588500
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_removal_40_documents",
+    "meaning": "true means the registrar transmits the required documents as specified",
+    "inputs": [
+      "part_removed"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "part_removed",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific content of 'such documents' is not modeled",
+      "the definition of 'cause' and 'part of a cause' is not modeled",
+      "the process of 'certified copy' is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "part_removed"
+  },
+  "evidence_span": {
+    "start": 1878,
+    "end": 2296,
+    "sha256": "24526fba5cdf066f257c0c203d461b9c7cc3c2759594e05548768137793f7c6a"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

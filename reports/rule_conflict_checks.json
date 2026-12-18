@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "5853ad606a4a20d25fe1b008ff07ece8ba96795dce1cb213bf0b8a7739f3b2c5",
+  "scenarios_sha256": "9c59e854e9719f270830ddbfb430ab79b8d520c7cc46e450691861fcad780643",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -29150,6 +29150,347 @@
           "source_key": "corporations-act-2001",
           "provision": "239",
           "sha256": "9998e2dffc23ba4247575504027dd177da9c87bc28bf031c3b9c9d3f1b2d41ef"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-removal-review-exception",
+      "interpretation": "Section 38 exclusivity is subject to the section 39B exception.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 31,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_removal_exclusive",
+          "source_key": "judiciary-act-1903",
+          "provision": "38",
+          "sha256": "4066651cfb86fedc042f7ab90c18430e064d9845e19ddff9c541e1b24296837f"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-removal-remit-exception",
+      "interpretation": "Section 38 exclusivity is subject to section 44.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 31,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_removal_exclusive",
+          "source_key": "judiciary-act-1903",
+          "provision": "38",
+          "sha256": "4066651cfb86fedc042f7ab90c18430e064d9845e19ddff9c541e1b24296837f"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-removal-investment",
+      "interpretation": "Section 39(2) excludes section 38 matters from its investment.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_removal_investment",
+          "source_key": "judiciary-act-1903",
+          "provision": "39",
+          "sha256": "b10ce87cf7f54f25bb1d8163126102cb45354e456d459ec83e2c9968975419df"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-removal-special-leave",
+      "interpretation": "Section 39A(1)(b) requires consistency with the investing Act.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_removal_special_leave_condition",
+          "source_key": "judiciary-act-1903",
+          "provision": "39A",
+          "sha256": "fb03726183ffb464734434ec088aac062697fddcb02266e863e8a715acccf460"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-removal-final-judgment",
+      "interpretation": "Constitutional removal requires proceedings before final judgment.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 3,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_removal_as_of_course",
+          "source_key": "judiciary-act-1903",
+          "provision": "40",
+          "sha256": "83e58fcd31bba97907798b9c0f6d4ab4167b228f4293488ee7db0b3d73f634de"
+        },
+        {
+          "id": "judicial_removal_constitutional_scope",
+          "source_key": "judiciary-act-1903",
+          "provision": "40",
+          "sha256": "a77d91468768d9247544992093e3cf08a03ea4b3e5a36a732277658eb411ada0"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-removal-ag-and-party",
+      "interpretation": "An Attorney-General application and a sufficient-cause party application may coexist.",
+      "expect": "overlap",
+      "assignments": 128,
+      "enabled": 12,
+      "barred": 6,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "constitutional": true,
+          "federal": false,
+          "state": true,
+          "before": true,
+          "ag": true,
+          "party": true,
+          "cause": true
+        },
+        {
+          "constitutional": true,
+          "federal": true,
+          "state": false,
+          "before": true,
+          "ag": true,
+          "party": true,
+          "cause": true
+        },
+        {
+          "constitutional": true,
+          "federal": true,
+          "state": true,
+          "before": true,
+          "ag": true,
+          "party": true,
+          "cause": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_removal_as_of_course",
+          "source_key": "judiciary-act-1903",
+          "provision": "40",
+          "sha256": "83e58fcd31bba97907798b9c0f6d4ab4167b228f4293488ee7db0b3d73f634de"
+        },
+        {
+          "id": "judicial_removal_constitutional_scope",
+          "source_key": "judiciary-act-1903",
+          "provision": "40",
+          "sha256": "a77d91468768d9247544992093e3cf08a03ea4b3e5a36a732277658eb411ada0"
+        },
+        {
+          "id": "judicial_removal_party_discretion",
+          "source_key": "judiciary-act-1903",
+          "provision": "40",
+          "sha256": "1b3d2fb7f8c2d227b78f174e5d4e396a36e91672883ef66ffd454cbbb93059a6"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-removal-consent",
+      "interpretation": "Section 40(4) requires consent or the Court’s appropriateness finding.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 27,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_removal_application",
+          "source_key": "judiciary-act-1903",
+          "provision": "40",
+          "sha256": "d826b3d5f218948f84b531144f75cd94301d5661eeac8e9192a1ed46a9c79467"
+        },
+        {
+          "id": "judicial_removal_consent_or_appropriate",
+          "source_key": "judiciary-act-1903",
+          "provision": "40",
+          "sha256": "dd2a1d139495814161f3316b9d1035b8425c70d0e95ec7d6aae66706aae67852"
+        },
+        {
+          "id": "judicial_removal_general_removal",
+          "source_key": "judiciary-act-1903",
+          "provision": "40",
+          "sha256": "0ffcd6cb448bca3ac82d4f13dc4c796f9b1e0bb2e04d408e5f795a83fa1893ff"
+        },
+        {
+          "id": "judicial_removal_general_scope",
+          "source_key": "judiciary-act-1903",
+          "provision": "40",
+          "sha256": "605ed4a766d4508093815a783e2ffaa9e57e668aca85f65bc9708f376098369b"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-removal-application",
+      "interpretation": "Section 40(2) requires a party or Commonwealth Attorney-General application.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 27,
+      "barred": 32,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_removal_application",
+          "source_key": "judiciary-act-1903",
+          "provision": "40",
+          "sha256": "d826b3d5f218948f84b531144f75cd94301d5661eeac8e9192a1ed46a9c79467"
+        },
+        {
+          "id": "judicial_removal_consent_or_appropriate",
+          "source_key": "judiciary-act-1903",
+          "provision": "40",
+          "sha256": "dd2a1d139495814161f3316b9d1035b8425c70d0e95ec7d6aae66706aae67852"
+        },
+        {
+          "id": "judicial_removal_general_removal",
+          "source_key": "judiciary-act-1903",
+          "provision": "40",
+          "sha256": "0ffcd6cb448bca3ac82d4f13dc4c796f9b1e0bb2e04d408e5f795a83fa1893ff"
+        },
+        {
+          "id": "judicial_removal_general_scope",
+          "source_key": "judiciary-act-1903",
+          "provision": "40",
+          "sha256": "605ed4a766d4508093815a783e2ffaa9e57e668aca85f65bc9708f376098369b"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-removal-transmission",
+      "interpretation": "Whole-cause and part-cause transmission use different document forms.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_removal_transmit_part",
+          "source_key": "judiciary-act-1903",
+          "provision": "40",
+          "sha256": "1b7c3b77792968af05849ddd447d2b8afd1dfe02e4f12dc5c96370a1feb7028a"
+        },
+        {
+          "id": "judicial_removal_transmit_whole",
+          "source_key": "judiciary-act-1903",
+          "provision": "40",
+          "sha256": "e1899a1f77366a2a0077cc2125299917def0a19380725b1c89f3e246fcd07cde"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-removal-remit-no-jurisdiction",
+      "interpretation": "Mandatory remittal for lack of original jurisdiction requires that finding.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_removal_remit_required",
+          "source_key": "judiciary-act-1903",
+          "provision": "42",
+          "sha256": "dd78b53f7b4dac6aa5e089a645fe419bd5decf67eb74c5ce4325283ceddf5047"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-removal-prior-orders",
+      "interpretation": "Prior orders continue under section 43(d) until the High Court otherwise orders.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_removal_orders",
+          "source_key": "judiciary-act-1903",
+          "provision": "43",
+          "sha256": "d5d8b17a592dc421414533439a71b3d3ddc044527efcceddc00b8e27a1daf324"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-removal-remit-routes",
+      "interpretation": "Section 44(1) excludes matters within subsection (2).",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_removal_general",
+          "source_key": "judiciary-act-1903",
+          "provision": "44",
+          "sha256": "f31851a2e3943d7405048684da0f4aaa7c36dfb45c05bb66c2de75f9a9faf4aa"
+        },
+        {
+          "id": "judicial_removal_specified",
+          "source_key": "judiciary-act-1903",
+          "provision": "44",
+          "sha256": "477215625ad79934ad0553a71bbc883809a0eded63a89cd692fb2f247a909e1c"
+        }
+      ]
+    },
+    {
+      "id": "judiciary-removal-commonwealth-route",
+      "interpretation": "Section 44(2A) requires the Commonwealth or its representative as a party.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "judicial_removal_commonwealth",
+          "source_key": "judiciary-act-1903",
+          "provision": "44",
+          "sha256": "afa4c73b29fa9f165e7b2e4b056841682515d6973983f2f2eff6ce0b4fbaa02c"
         }
       ]
     }

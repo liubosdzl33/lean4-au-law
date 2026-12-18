@@ -204564,6 +204564,856 @@
       "excerpt_sha256": "b0384dff0b870fc87f36904800a5744a80ddb8dc035a2fb769a6fae659259885",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2F — Members’ rights and remedies / Part 2F.1A — Proceedings on behalf of a company by members and others / section 242 Power of the Court to make costs orders"
+    },
+    {
+      "id": "judicial_removal_exclusive",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "High Court jurisdiction is exclusive of State courts for the listed matters, subject to sections 39B and 44. The flags denote the specified treaty, inter-State, Commonwealth–State and writ categories.",
+      "boolean_inputs": [
+        "treaty",
+        "stateSuit",
+        "commonwealthAgainstState",
+        "stateAgainstCommonwealth",
+        "officerWrit",
+        "section39B",
+        "section44"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "treaty"
+              },
+              {
+                "var": "stateSuit"
+              },
+              {
+                "var": "commonwealthAgainstState"
+              },
+              {
+                "var": "stateAgainstCommonwealth"
+              },
+              {
+                "var": "officerWrit"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "section39B"
+                },
+                {
+                  "var": "section44"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "38",
+      "provision_key": "v3:23221c6f075f034ff2bb6ff82fdf4024b93d0a36f15e97f79cd74d9b356adec3",
+      "extractor_version": 5,
+      "excerpt_sha256": "2badf40b50a260defa024e4c6e68e7cbbb8837e20267f6fbadd3b20d1d7bf117",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VI — Exclusive and invested jurisdiction / section 38 Matters in which jurisdiction of High Court exclusive"
+    },
+    {
+      "id": "judicial_removal_exclusive_residual",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "High Court jurisdiction outside section 38 is exclusive of State courts except as provided in section 39.",
+      "boolean_inputs": [
+        "highCourtJurisdiction",
+        "exclusiveUnder38",
+        "exceptionIn39"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "highCourtJurisdiction"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "exclusiveUnder38"
+                },
+                {
+                  "var": "exceptionIn39"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "39",
+      "provision_key": "v3:a34f7807c74d2eebef4ccf8a7f2bb28b173e291602e89682d14bfeaf401af9f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "558dfa53899324c7ec1c6bb36c30533338accca9b9c970ca64eeb79e32d1bc8e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VI — Exclusive and invested jurisdiction / section 39 Federal jurisdiction of State Courts in other matters / subsection (1)"
+    },
+    {
+      "id": "judicial_removal_investment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "State courts are invested within their jurisdictional limits in High Court original or conferable matters except section 38 matters. Subsection (2) imposes conditions.",
+      "boolean_inputs": [
+        "withinStateCourtLimits",
+        "highCourtOriginalOrConferable",
+        "section38Matter"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "withinStateCourtLimits"
+              },
+              {
+                "var": "highCourtOriginalOrConferable"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "section38Matter"
+            }
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "39",
+      "provision_key": "v3:a34f7807c74d2eebef4ccf8a7f2bb28b173e291602e89682d14bfeaf401af9f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "558dfa53899324c7ec1c6bb36c30533338accca9b9c970ca64eeb79e32d1bc8e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VI — Exclusive and invested jurisdiction / section 39 Federal jurisdiction of State Courts in other matters / subsection (2)"
+    },
+    {
+      "id": "judicial_removal_appeal_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(a) excludes appeals to the Privy Council from State court decisions, whether original or appellate.",
+      "boolean_inputs": [
+        "stateCourtDecision"
+      ],
+      "formula": {
+        "var": "stateCourtDecision"
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "39",
+      "provision_key": "v3:a34f7807c74d2eebef4ccf8a7f2bb28b173e291602e89682d14bfeaf401af9f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "558dfa53899324c7ec1c6bb36c30533338accca9b9c970ca64eeb79e32d1bc8e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VI — Exclusive and invested jurisdiction / section 39 Federal jurisdiction of State Courts in other matters / subsection (2)"
+    },
+    {
+      "id": "judicial_removal_special_leave",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (2)(c) permits High Court special leave despite State law prohibiting appeal.",
+      "boolean_inputs": [
+        "stateCourtOrJudge"
+      ],
+      "formula": {
+        "var": "stateCourtOrJudge"
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "39",
+      "provision_key": "v3:a34f7807c74d2eebef4ccf8a7f2bb28b173e291602e89682d14bfeaf401af9f6",
+      "extractor_version": 5,
+      "excerpt_sha256": "558dfa53899324c7ec1c6bb36c30533338accca9b9c970ca64eeb79e32d1bc8e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VI — Exclusive and invested jurisdiction / section 39 Federal jurisdiction of State Courts in other matters / subsection (2)"
+    },
+    {
+      "id": "judicial_removal_privy_condition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "State court federal investment by or under any Act is subject to paragraph 39(2)(a).",
+      "boolean_inputs": [
+        "stateCourtFederalInvestment"
+      ],
+      "formula": {
+        "var": "stateCourtFederalInvestment"
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "39A",
+      "provision_key": "v3:7cb136f8be450cef88d5bd82db5f9811b8d571b1195e7fe3db6ca9c7c8c4b2a1",
+      "extractor_version": 5,
+      "excerpt_sha256": "e1004345534fcd0504459cae11b5248ff2ebc53dce8baca91030d4c922b2e88e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VI — Exclusive and invested jurisdiction / section 39A Federal jurisdiction invested in State Courts by other provisions / subsection (1)"
+    },
+    {
+      "id": "judicial_removal_special_leave_condition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Paragraph (1)(b) applies paragraph 39(2)(c) so far as applicable and consistent with the investing Act.",
+      "boolean_inputs": [
+        "stateCourtFederalInvestment",
+        "canApply",
+        "inconsistentInvestingAct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "stateCourtFederalInvestment"
+              },
+              {
+                "var": "canApply"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "inconsistentInvestingAct"
+            }
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "39A",
+      "provision_key": "v3:7cb136f8be450cef88d5bd82db5f9811b8d571b1195e7fe3db6ca9c7c8c4b2a1",
+      "extractor_version": 5,
+      "excerpt_sha256": "e1004345534fcd0504459cae11b5248ff2ebc53dce8baca91030d4c922b2e88e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VI — Exclusive and invested jurisdiction / section 39A Federal jurisdiction invested in State Courts by other provisions / subsection (1)"
+    },
+    {
+      "id": "judicial_removal_indictable_preserved",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) preserves sections 72–77 in relation to indictable offences.",
+      "boolean_inputs": [
+        "indictableJurisdiction"
+      ],
+      "formula": {
+        "var": "indictableJurisdiction"
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "39A",
+      "provision_key": "v3:7cb136f8be450cef88d5bd82db5f9811b8d571b1195e7fe3db6ca9c7c8c4b2a1",
+      "extractor_version": 5,
+      "excerpt_sha256": "e1004345534fcd0504459cae11b5248ff2ebc53dce8baca91030d4c922b2e88e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VI — Exclusive and invested jurisdiction / section 39A Federal jurisdiction invested in State Courts by other provisions / subsection (2)"
+    },
+    {
+      "id": "judicial_removal_constitutional_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) concerns constitutional causes or parts pending in another federal court or a State or Territory court before final judgment.",
+      "boolean_inputs": [
+        "constitutionalMatter",
+        "pendingFederalOtherThanHigh",
+        "pendingStateOrTerritory",
+        "beforeFinalJudgment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "constitutionalMatter"
+          },
+          {
+            "or": [
+              {
+                "var": "pendingFederalOtherThanHigh"
+              },
+              {
+                "var": "pendingStateOrTerritory"
+              }
+            ]
+          },
+          {
+            "var": "beforeFinalJudgment"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "40",
+      "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+      "extractor_version": 5,
+      "excerpt_sha256": "469b9416ec18f85155de2ef672ae74da3bc6a8fafc5ea06d6b1a0032c890c718",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 40 Removal by order of the High Court / subsection (1)"
+    },
+    {
+      "id": "judicial_removal_as_of_course",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Within subsection (1), an application by or on behalf of the Commonwealth, a State, ACT or NT Attorney-General requires removal as of course.",
+      "boolean_inputs": [
+        "scope",
+        "attorneyGeneralApplication"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "attorneyGeneralApplication"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "40",
+      "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+      "extractor_version": 5,
+      "excerpt_sha256": "469b9416ec18f85155de2ef672ae74da3bc6a8fafc5ea06d6b1a0032c890c718",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 40 Removal by order of the High Court / subsection (1)"
+    },
+    {
+      "id": "judicial_removal_party_discretion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A party may seek discretionary removal for sufficient cause on terms the Court thinks fit.",
+      "boolean_inputs": [
+        "scope",
+        "partyApplies",
+        "sufficientCause"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "partyApplies"
+          },
+          {
+            "var": "sufficientCause"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "40",
+      "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+      "extractor_version": 5,
+      "excerpt_sha256": "469b9416ec18f85155de2ef672ae74da3bc6a8fafc5ea06d6b1a0032c890c718",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 40 Removal by order of the High Court / subsection (1)"
+    },
+    {
+      "id": "judicial_removal_general_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) covers causes in another federal or Territory court, or a State court exercising federal jurisdiction, before final judgment.",
+      "boolean_inputs": [
+        "pendingFederalOtherThanHighOrTerritory",
+        "pendingStateFederalJurisdiction",
+        "beforeFinalJudgment"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "pendingFederalOtherThanHighOrTerritory"
+              },
+              {
+                "var": "pendingStateFederalJurisdiction"
+              }
+            ]
+          },
+          {
+            "var": "beforeFinalJudgment"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "40",
+      "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+      "extractor_version": 5,
+      "excerpt_sha256": "469b9416ec18f85155de2ef672ae74da3bc6a8fafc5ea06d6b1a0032c890c718",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 40 Removal by order of the High Court / subsection (2)"
+    },
+    {
+      "id": "judicial_removal_application",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A party or the Commonwealth Attorney-General may apply under subsection (2).",
+      "boolean_inputs": [
+        "partyApplies",
+        "commonwealthAGApplies"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "partyApplies"
+          },
+          {
+            "var": "commonwealthAGApplies"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "40",
+      "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+      "extractor_version": 5,
+      "excerpt_sha256": "469b9416ec18f85155de2ef672ae74da3bc6a8fafc5ea06d6b1a0032c890c718",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 40 Removal by order of the High Court / subsection (2)"
+    },
+    {
+      "id": "judicial_removal_consent_or_appropriate",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order under subsection (2) requires all parties’ consent or the Court’s appropriateness finding, including party and public interests.",
+      "boolean_inputs": [
+        "allPartiesConsent",
+        "courtAppropriateHavingRegardToCircumstances"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "allPartiesConsent"
+          },
+          {
+            "var": "courtAppropriateHavingRegardToCircumstances"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "40",
+      "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+      "extractor_version": 5,
+      "excerpt_sha256": "469b9416ec18f85155de2ef672ae74da3bc6a8fafc5ea06d6b1a0032c890c718",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 40 Removal by order of the High Court / subsection (4)"
+    },
+    {
+      "id": "judicial_removal_general_removal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (2) and (4) permit discretionary removal on an authorised application if scope and consent or appropriateness are established.",
+      "boolean_inputs": [
+        "scope",
+        "authorisedApplication",
+        "consentOrAppropriate"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "scope"
+          },
+          {
+            "var": "authorisedApplication"
+          },
+          {
+            "var": "consentOrAppropriate"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "40",
+      "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+      "extractor_version": 5,
+      "excerpt_sha256": "469b9416ec18f85155de2ef672ae74da3bc6a8fafc5ea06d6b1a0032c890c718",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 40 Removal by order of the High Court / subsection (2)"
+    },
+    {
+      "id": "judicial_removal_jurisdiction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (3), subject to the Constitution, confers jurisdiction to the extent not otherwise conferred for a cause removed under subsection (2).",
+      "boolean_inputs": [
+        "removedUnder2",
+        "subjectToConstitution",
+        "jurisdictionOtherwiseConferred"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "removedUnder2"
+              },
+              {
+                "var": "subjectToConstitution"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "jurisdictionOtherwiseConferred"
+            }
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "40",
+      "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+      "extractor_version": 5,
+      "excerpt_sha256": "469b9416ec18f85155de2ef672ae74da3bc6a8fafc5ea06d6b1a0032c890c718",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 40 Removal by order of the High Court / subsection (3)"
+    },
+    {
+      "id": "judicial_removal_transmit_whole",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For removal of a whole cause under subsection (1) or (2), the registrar or proper officer transmits the proceedings and filed documents.",
+      "boolean_inputs": [
+        "removedUnder1Or2",
+        "wholeCause"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "removedUnder1Or2"
+          },
+          {
+            "var": "wholeCause"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "40",
+      "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+      "extractor_version": 5,
+      "excerpt_sha256": "469b9416ec18f85155de2ef672ae74da3bc6a8fafc5ea06d6b1a0032c890c718",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 40 Removal by order of the High Court / subsection (5)"
+    },
+    {
+      "id": "judicial_removal_transmit_part",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For removal of part only, the registrar or proper officer transmits certified copies of the proceedings and filed documents.",
+      "boolean_inputs": [
+        "removedUnder1Or2",
+        "wholeCause"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "removedUnder1Or2"
+          },
+          {
+            "not": {
+              "var": "wholeCause"
+            }
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "40",
+      "provision_key": "v3:14114e2bd3eb4315a8aeb28c803bbe2f96a0983632bcf210f2d630d6f4417507",
+      "extractor_version": 5,
+      "excerpt_sha256": "469b9416ec18f85155de2ef672ae74da3bc6a8fafc5ea06d6b1a0032c890c718",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 40 Removal by order of the High Court / subsection (5)"
+    },
+    {
+      "id": "judicial_removal_directions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Further proceedings after removal under section 40 are as directed by the High Court.",
+      "boolean_inputs": [
+        "removedUnder40"
+      ],
+      "formula": {
+        "var": "removedUnder40"
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "41",
+      "provision_key": "v3:dddf209940d15b64318b62a3e4d43e4b2b8fa8091f122c80c147409cdd3c6341",
+      "extractor_version": 5,
+      "excerpt_sha256": "26155c87bc77b699775b14a88a7b7d8fdabf7b4c7a01cd0643c35197e0ee3e6f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 41 Proceedings after removal"
+    },
+    {
+      "id": "judicial_removal_remit_discretion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The High Court may remit all or part of a cause removed under section 40 at any stage, with directions.",
+      "boolean_inputs": [
+        "removedUnder40"
+      ],
+      "formula": {
+        "var": "removedUnder40"
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "42",
+      "provision_key": "v3:b56070bee4fc9604920d86c6a6d969e7d38e997dd0cb3e029d47ddc2c250520e",
+      "extractor_version": 5,
+      "excerpt_sha256": "66e76cbace6946d9f80bdddcad2b0c1601836d3e4dff6307a46e4171881d164f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 42 Remittal of causes / subsection (1)"
+    },
+    {
+      "id": "judicial_removal_remit_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If the High Court lacks original jurisdiction, it must proceed no further and remit to the originating court.",
+      "boolean_inputs": [
+        "removedUnder40",
+        "hasOriginalJurisdiction"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "removedUnder40"
+          },
+          {
+            "not": {
+              "var": "hasOriginalJurisdiction"
+            }
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "42",
+      "provision_key": "v3:b56070bee4fc9604920d86c6a6d969e7d38e997dd0cb3e029d47ddc2c250520e",
+      "extractor_version": 5,
+      "excerpt_sha256": "66e76cbace6946d9f80bdddcad2b0c1601836d3e4dff6307a46e4171881d164f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 42 Remittal of causes / subsection (2)"
+    },
+    {
+      "id": "judicial_removal_property",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Pre-removal custody or preservation orders continue until discharged or varied by the High Court.",
+      "boolean_inputs": [
+        "removed",
+        "custodyOrPreservationOrder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "removed"
+          },
+          {
+            "var": "custodyOrPreservationOrder"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "43",
+      "provision_key": "v3:d89b9dfd1772f863a567a1df773465f8fb49c5abf52c9979518e3c97bc554ddf",
+      "extractor_version": 5,
+      "excerpt_sha256": "1ca383d8d0828b3b65031ab2336e74755b639c7a8c171fc71240b041d235ebb4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 43 Effect of interlocutory orders etc. before removal of cause"
+    },
+    {
+      "id": "judicial_removal_attachment",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Pre-removal attachment or sequestration holds property to answer final judgment as in the original court.",
+      "boolean_inputs": [
+        "removed",
+        "attachmentOrSequestration"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "removed"
+          },
+          {
+            "var": "attachmentOrSequestration"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "43",
+      "provision_key": "v3:d89b9dfd1772f863a567a1df773465f8fb49c5abf52c9979518e3c97bc554ddf",
+      "extractor_version": 5,
+      "excerpt_sha256": "1ca383d8d0828b3b65031ab2336e74755b639c7a8c171fc71240b041d235ebb4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 43 Effect of interlocutory orders etc. before removal of cause"
+    },
+    {
+      "id": "judicial_removal_security",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Prior undertakings or security remain valid and effectual on removal.",
+      "boolean_inputs": [
+        "removed",
+        "priorUndertakingOrSecurity"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "removed"
+          },
+          {
+            "var": "priorUndertakingOrSecurity"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "43",
+      "provision_key": "v3:d89b9dfd1772f863a567a1df773465f8fb49c5abf52c9979518e3c97bc554ddf",
+      "extractor_version": 5,
+      "excerpt_sha256": "1ca383d8d0828b3b65031ab2336e74755b639c7a8c171fc71240b041d235ebb4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 43 Effect of interlocutory orders etc. before removal of cause"
+    },
+    {
+      "id": "judicial_removal_orders",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Prior injunctions, orders and proceedings remain in force until the High Court otherwise orders.",
+      "boolean_inputs": [
+        "removed",
+        "priorOrderOrProceeding",
+        "highCourtOtherwiseOrders"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "removed"
+              },
+              {
+                "var": "priorOrderOrProceeding"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "highCourtOtherwiseOrders"
+            }
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "43",
+      "provision_key": "v3:d89b9dfd1772f863a567a1df773465f8fb49c5abf52c9979518e3c97bc554ddf",
+      "extractor_version": 5,
+      "excerpt_sha256": "1ca383d8d0828b3b65031ab2336e74755b639c7a8c171fc71240b041d235ebb4",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 43 Effect of interlocutory orders etc. before removal of cause"
+    },
+    {
+      "id": "judicial_removal_general",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) permits remittal to a federal, State or Territory court with subject-matter and party jurisdiction, excluding subsection (2) matters.",
+      "boolean_inputs": [
+        "pendingHighCourt",
+        "subsection2Matter",
+        "receivingCourtHasJurisdiction",
+        "applicationOrOwnMotion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pendingHighCourt"
+          },
+          {
+            "not": {
+              "var": "subsection2Matter"
+            }
+          },
+          {
+            "and": [
+              {
+                "var": "receivingCourtHasJurisdiction"
+              },
+              {
+                "var": "applicationOrOwnMotion"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "44",
+      "provision_key": "v3:8f4d57f3074b4ff33062475a871e6fa34199ea4266b80066f07c8d7d9b2beaa9",
+      "extractor_version": 5,
+      "excerpt_sha256": "1ccef99a9314d6b02334b5f7b8871d72721012ab5e20e462cfd2644ce2467c54",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 44 Remittal of matters by High Court to other courts / subsection (1)"
+    },
+    {
+      "id": "judicial_removal_specified",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) permits remittal of section 38(a)–(d) matters to the Federal Court or a State or Territory court.",
+      "boolean_inputs": [
+        "pendingHighCourt",
+        "section38abcd",
+        "applicationOrOwnMotion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pendingHighCourt"
+          },
+          {
+            "var": "section38abcd"
+          },
+          {
+            "var": "applicationOrOwnMotion"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "44",
+      "provision_key": "v3:8f4d57f3074b4ff33062475a871e6fa34199ea4266b80066f07c8d7d9b2beaa9",
+      "extractor_version": 5,
+      "excerpt_sha256": "1ccef99a9314d6b02334b5f7b8871d72721012ab5e20e462cfd2644ce2467c54",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 44 Remittal of matters by High Court to other courts / subsection (2)"
+    },
+    {
+      "id": "judicial_removal_commonwealth",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2A) permits remittal to the Federal Court where the Commonwealth or its representative is a party.",
+      "boolean_inputs": [
+        "pendingHighCourt",
+        "commonwealthParty",
+        "applicationOrOwnMotion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "pendingHighCourt"
+          },
+          {
+            "var": "commonwealthParty"
+          },
+          {
+            "var": "applicationOrOwnMotion"
+          }
+        ]
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "44",
+      "provision_key": "v3:8f4d57f3074b4ff33062475a871e6fa34199ea4266b80066f07c8d7d9b2beaa9",
+      "extractor_version": 5,
+      "excerpt_sha256": "1ccef99a9314d6b02334b5f7b8871d72721012ab5e20e462cfd2644ce2467c54",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 44 Remittal of matters by High Court to other courts / subsection (2A)"
+    },
+    {
+      "id": "judicial_removal_receiving_jurisdiction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The receiving court has jurisdiction on remittal under subsection (2) or (2A), subject to High Court directions.",
+      "boolean_inputs": [
+        "remittedUnder2Or2A"
+      ],
+      "formula": {
+        "var": "remittedUnder2Or2A"
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "44",
+      "provision_key": "v3:8f4d57f3074b4ff33062475a871e6fa34199ea4266b80066f07c8d7d9b2beaa9",
+      "extractor_version": 5,
+      "excerpt_sha256": "1ccef99a9314d6b02334b5f7b8871d72721012ab5e20e462cfd2644ce2467c54",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 44 Remittal of matters by High Court to other courts / subsection (3)"
+    },
+    {
+      "id": "judicial_removal_without_hearing",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The High Court may remit under this section without an oral hearing.",
+      "boolean_inputs": [
+        "remittalUnderSection"
+      ],
+      "formula": {
+        "var": "remittalUnderSection"
+      },
+      "source_key": "judiciary-act-1903",
+      "provision": "44",
+      "provision_key": "v3:8f4d57f3074b4ff33062475a871e6fa34199ea4266b80066f07c8d7d9b2beaa9",
+      "extractor_version": 5,
+      "excerpt_sha256": "1ccef99a9314d6b02334b5f7b8871d72721012ab5e20e462cfd2644ce2467c54",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VII — Removal of causes / section 44 Remittal of matters by High Court to other courts / subsection (4)"
     }
   ]
 }

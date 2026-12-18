@@ -1,0 +1,96 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T10:34:00.893612+00:00",
+  "source": {
+    "key": "judiciary-act-1903",
+    "title": "Judiciary Act 1903",
+    "version_id": "C2024C00864",
+    "url": "https://www.legislation.gov.au/C1903A00006/2024-12-11/2024-12-11/text/original/epub",
+    "sha256": "3666266ad49ac589f77c93fe8d79da1ebd3858c28b0765bc7b001f86deedd163"
+  },
+  "provision": "43",
+  "provision_key": "v3:d89b9dfd1772f863a567a1df773465f8fb49c5abf52c9979518e3c97bc554ddf",
+  "locator": "Part VII — Removal of causes / section 43 Effect of interlocutory orders etc. before removal of cause",
+  "extractor_version": 5,
+  "provision_sha256": "1ca383d8d0828b3b65031ab2336e74755b639c7a8c171fc71240b041d235ebb4",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 993,
+    "sha256": "1ca383d8d0828b3b65031ab2336e74755b639c7a8c171fc71240b041d235ebb4"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What happens to existing injunctions after removal? Name the rule judiciary_removal_43_orders.",
+  "usage": {
+    "elapsed_ms": 1532.95,
+    "prompt_sha256": "a4ee024d183a056125b9ff724c15598bf27a098ae9437b0fc25fb92dbfc66439",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 515,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 129,
+    "load_duration_ns": 143266592
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1532.95,
+        "prompt_sha256": "a4ee024d183a056125b9ff724c15598bf27a098ae9437b0fc25fb92dbfc66439",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 515,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 129,
+        "load_duration_ns": 143266592
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "judiciary_removal_43_orders",
+    "meaning": "existing injunctions remain in force until the High Court otherwise orders",
+    "inputs": [
+      "injunction_exists_before_removal",
+      "high_court_orders_change"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "injunction_exists_before_removal",
+          "value": true
+        },
+        {
+          "input": "high_court_orders_change",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L6",
+    "limitations": [
+      "the effect of the High Court's order is not modeled",
+      "the conditions under which an injunction may be varied are not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "injunction_exists_before_removal"
+      },
+      {
+        "not": {
+          "var": "high_court_orders_change"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 818,
+    "end": 993,
+    "sha256": "200fd6843ec9fb9edc34c2896f5016563e900055d394d7c0ac5434a78387a1e6"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

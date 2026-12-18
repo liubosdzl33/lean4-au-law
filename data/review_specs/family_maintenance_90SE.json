@@ -1,0 +1,259 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "90SE",
+  "provision_key": "v3:50a4f4471b7e5eeee971a60cc60b7987452077e00556dbd55d42429365c65a47",
+  "provision_sha256": "9686c22c7fd2d6143f513b8927a060dc3ce141d542911e30bff34fbd3a9cf259",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "90SE": {
+      "start": 0,
+      "end": 3370,
+      "sha256": "9686c22c7fd2d6143f513b8927a060dc3ce141d542911e30bff34fbd3a9cf259"
+    },
+    "90SE(1)": {
+      "start": 47,
+      "end": 411,
+      "sha256": "7b748c9c8c80c1397c9a144ff64538d12a84229275ab1a25888adb3289390a94"
+    },
+    "90SE(2)": {
+      "start": 411,
+      "end": 1212,
+      "sha256": "441a03592b2aeb774698b4123a9e3f3bc922284abd1e6f0e4254ec2d5f24a0c0"
+    },
+    "90SE(3)": {
+      "start": 1212,
+      "end": 1585,
+      "sha256": "8b122b450dda6dab708d329335de42482374642a70be78625f0596a2f886b300"
+    },
+    "90SE(4)": {
+      "start": 1585,
+      "end": 1713,
+      "sha256": "e76a2695ab9dc96706a4e7b05f20c667556d377d42ec54eb768e4236dd42d3ef"
+    },
+    "90SE(5)": {
+      "start": 1713,
+      "end": 2633,
+      "sha256": "635547223eb238f7c35051290770c25c1f04c747b265ae9607c8c07a721695c7"
+    },
+    "90SE(6)": {
+      "start": 2633,
+      "end": 2974,
+      "sha256": "f332d24e2122834e3fb1e4ac0931beefc8f8c2ea09209ccecddf062423356892"
+    },
+    "90SE(7)": {
+      "start": 2974,
+      "end": 3102,
+      "sha256": "209a9095feb4387a49aa56051d5c59aff0b38b80e9810ba79092ca23b690b21d"
+    },
+    "90SE(8)": {
+      "start": 3102,
+      "end": 3370,
+      "sha256": "76a377e1bb99d89f2bf83a454923355ca0149846753d8a3d74f82cc9e429d342"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_defacto_order_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "afterBreakdown",
+        "threshold90SB",
+        "geography90SD"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterBreakdown"
+          },
+          {
+            "var": "threshold90SB"
+          },
+          {
+            "var": "geography90SD"
+          }
+        ]
+      },
+      "review_note": "Subsection 90SE(1) permits a proper maintenance order after breakdown in accordance with the Division, subject to 90SB and 90SD. The court retains discretion.",
+      "passage_ids": [
+        "90SE",
+        "90SE(1)"
+      ]
+    },
+    {
+      "id": "family_defacto_bankruptcy_join",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "maintenanceApplication",
+        "insolvencyAtOrBeforeFinal",
+        "trusteeApplies",
+        "creditorsMayBeAffected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "maintenanceApplication"
+          },
+          {
+            "var": "insolvencyAtOrBeforeFinal"
+          },
+          {
+            "var": "trusteeApplies"
+          },
+          {
+            "var": "creditorsMayBeAffected"
+          }
+        ]
+      },
+      "review_note": "Joinder is mandatory when the application concerns maintenance between the parties, a party’s bankruptcy exists at application or arises before final determination, the relevant trustee applies and the court is satisfied creditors may be affected.",
+      "passage_ids": [
+        "90SE",
+        "90SE(2)"
+      ]
+    },
+    {
+      "id": "family_defacto_bankruptcy_submission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "trusteeParty",
+        "submissionAboutRelevantProperty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trusteeParty"
+          },
+          {
+            "var": "submissionAboutRelevantProperty"
+          }
+        ]
+      },
+      "review_note": "Where the relevant trustee is a party, a submission about vested bankruptcy property requires leave. This is a restriction on entitlement, not an automatic grant of leave.",
+      "passage_ids": [
+        "90SE",
+        "90SE(3)"
+      ]
+    },
+    {
+      "id": "family_defacto_bankruptcy_leave_necessary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "exceptionalCircumstances"
+      ],
+      "formula": {
+        "var": "exceptionalCircumstances"
+      },
+      "review_note": "Exceptional circumstances are necessary for leave. Their presence does not compel the court to grant leave.",
+      "passage_ids": [
+        "90SE",
+        "90SE(4)"
+      ]
+    },
+    {
+      "id": "family_defacto_insolvency_join",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "maintenanceApplication",
+        "insolvencyAtOrBeforeFinal",
+        "trusteeApplies",
+        "creditorsMayBeAffected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "maintenanceApplication"
+          },
+          {
+            "var": "insolvencyAtOrBeforeFinal"
+          },
+          {
+            "var": "trusteeApplies"
+          },
+          {
+            "var": "creditorsMayBeAffected"
+          }
+        ]
+      },
+      "review_note": "Joinder is mandatory when the application concerns maintenance between the parties, a party’s status as debtor under a personal insolvency agreement exists at application or arises before final determination, the relevant trustee applies and the court is satisfied creditors may be affected.",
+      "passage_ids": [
+        "90SE",
+        "90SE(5)"
+      ]
+    },
+    {
+      "id": "family_defacto_insolvency_submission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "trusteeParty",
+        "submissionAboutRelevantProperty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trusteeParty"
+          },
+          {
+            "var": "submissionAboutRelevantProperty"
+          }
+        ]
+      },
+      "review_note": "Where the relevant trustee is a party, a submission about property subject to the personal insolvency agreement requires leave. This is a restriction on entitlement, not an automatic grant of leave.",
+      "passage_ids": [
+        "90SE",
+        "90SE(6)"
+      ]
+    },
+    {
+      "id": "family_defacto_insolvency_leave_necessary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "exceptionalCircumstances"
+      ],
+      "formula": {
+        "var": "exceptionalCircumstances"
+      },
+      "review_note": "Exceptional circumstances are necessary for leave. Their presence does not compel the court to grant leave.",
+      "passage_ids": [
+        "90SE",
+        "90SE(7)"
+      ]
+    },
+    {
+      "id": "family_defacto_final",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "withdrawn",
+        "dismissed",
+        "nonInterimOrder"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "withdrawn"
+          },
+          {
+            "var": "dismissed"
+          },
+          {
+            "var": "nonInterimOrder"
+          }
+        ]
+      },
+      "review_note": "Subsection 90SE(8) defines final determination for trustee joinder. An interim order does not suffice.",
+      "passage_ids": [
+        "90SE",
+        "90SE(8)"
+      ]
+    }
+  ]
+}

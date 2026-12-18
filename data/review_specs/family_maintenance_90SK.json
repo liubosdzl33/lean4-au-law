@@ -1,0 +1,106 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "90SK",
+  "provision_key": "v3:b3d179ca069e47dd0dc32a00ed431c46538bf035fd55a1e5f5f2b4cbaf1a2e29",
+  "provision_sha256": "43cb0958fb23960d28e11c5b0c65286bc1fdc347f2e87fe1a1e6a25c51345d0b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "90SK": {
+      "start": 0,
+      "end": 2012,
+      "sha256": "43cb0958fb23960d28e11c5b0c65286bc1fdc347f2e87fe1a1e6a25c51345d0b"
+    },
+    "90SK(1)": {
+      "start": 30,
+      "end": 880,
+      "sha256": "477e29f66166acb82077e4562f708d484fab2421ba2022b9cd7a8b277ecbdfd0"
+    },
+    "90SK(4)": {
+      "start": 1540,
+      "end": 1747,
+      "sha256": "c7d9a5ec7cdf7291b2ab9071469115915e22cf3f29f0d3480cc6e39bdaa5b5a5"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_defacto_property_geo_ordinary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "residentAtApplication",
+        "bothResidentThird",
+        "substantialContributions",
+        "residentAtBreakdown",
+        "additionalRequirementDisapplied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "residentAtApplication"
+              },
+              {
+                "or": [
+                  {
+                    "var": "additionalRequirementDisapplied"
+                  },
+                  {
+                    "var": "bothResidentThird"
+                  },
+                  {
+                    "var": "substantialContributions"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "additionalRequirementDisapplied"
+                }
+              },
+              {
+                "var": "residentAtBreakdown"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsections (1) and (1A) provide application-time residence plus the one-third residence or substantial-contribution route, or both parties’ residence at breakdown. Participating jurisdictions are assessed at application time. The disapplication flag means an effective proclamation for this application under (3)–(5).",
+      "passage_ids": [
+        "90SK",
+        "90SK(1)"
+      ]
+    },
+    {
+      "id": "family_defacto_property_geo_revocation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "proclamationInForce",
+        "stateCeasesReferring"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proclamationInForce"
+          },
+          {
+            "var": "stateCeasesReferring"
+          }
+        ]
+      },
+      "review_note": "Subsection (4) revokes the proclamation when a State ceases to be a referring State. Subsection (5) preserves effects for earlier applications.",
+      "passage_ids": [
+        "90SK",
+        "90SK(4)"
+      ]
+    }
+  ]
+}

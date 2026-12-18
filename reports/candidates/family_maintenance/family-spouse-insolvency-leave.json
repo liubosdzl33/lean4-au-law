@@ -1,0 +1,82 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:01:08.635567+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "74",
+  "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 74 Power of court in spousal maintenance proceedings",
+  "extractor_version": 5,
+  "provision_sha256": "e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2",
+  "focus": "7",
+  "focus_span": {
+    "start": 2687,
+    "end": 2815,
+    "sha256": "209a9095feb4387a49aa56051d5c59aff0b38b80e9810ba79092ca23b690b21d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What limits leave under subsection 74(7)?",
+  "usage": {
+    "elapsed_ms": 1191.1,
+    "prompt_sha256": "cdfff57a8f256e7270f9c1cf73879d315a2c58a2f0295e49683ca61013e5ceaf",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 309,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 91,
+    "load_duration_ns": 139551258
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1191.1,
+        "prompt_sha256": "cdfff57a8f256e7270f9c1cf73879d315a2c58a2f0295e49683ca61013e5ceaf",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 309,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 91,
+        "load_duration_ns": 139551258
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "exceptional_circumstances",
+    "meaning": "true means the court is satisfied that there are exceptional circumstances",
+    "inputs": [
+      "exceptional_circumstances"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "exceptional_circumstances",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the court's satisfaction is not modeled",
+      "the definition of exceptional circumstances is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "exceptional_circumstances"
+  },
+  "evidence_span": {
+    "start": 2687,
+    "end": 2814,
+    "sha256": "248632de99ec35023aeb918ff8735bb46ac028396c363e0dc608a8f7192eca3a"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,77 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "78",
+  "provision_key": "v3:4f25b93a6f240a41431e74fd22e305f5f4d21cae02c7c360aace54347b9bdccf",
+  "provision_sha256": "b63b93a60b69e23f1597899c6b0a54c05c782074ebe2b3c78b9b7f916a4e339f",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "78": {
+      "start": 0,
+      "end": 472,
+      "sha256": "b63b93a60b69e23f1597899c6b0a54c05c782074ebe2b3c78b9b7f916a4e339f"
+    },
+    "78(1)": {
+      "start": 40,
+      "end": 254,
+      "sha256": "14d9d7865c3268e226979d352aee91cbe10eeb7c2064e5697ae7acc861b860bd"
+    },
+    "78(2)": {
+      "start": 254,
+      "end": 472,
+      "sha256": "b9e4701b664aefe8a7690813a558b4aac0ed90130fca4f8ba543dd5612ead2d0"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_spousal_declaration_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "proceedingsBetweenSpouses",
+        "existingPropertyRights"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceedingsBetweenSpouses"
+          },
+          {
+            "var": "existingPropertyRights"
+          }
+        ]
+      },
+      "review_note": "Subsection 78(1) permits a declaration of existing title or rights in property in proceedings between spouses.",
+      "passage_ids": [
+        "78",
+        "78(1)"
+      ]
+    },
+    {
+      "id": "family_spousal_consequential_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "declarationMade",
+        "orderGivesEffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "declarationMade"
+          },
+          {
+            "var": "orderGivesEffect"
+          }
+        ]
+      },
+      "review_note": "Subsection 78(2) permits consequential orders giving effect to the declaration, including sale, partition and possession.",
+      "passage_ids": [
+        "78",
+        "78(2)"
+      ]
+    }
+  ]
+}

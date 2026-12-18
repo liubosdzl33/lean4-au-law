@@ -1,0 +1,132 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:06:06.741558+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90SH",
+  "provision_key": "v3:96f19209f4f604e9dd9a4ba49994490ece1735fdbd86f7602e2194839f548859",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SH Specification in orders of payments etc. for maintenance purposes",
+  "extractor_version": 5,
+  "provision_sha256": "cf2ddf8cb7945c169508f01ce1892e305c32029db2257bc1415e43ec84ad0bc9",
+  "focus": "2",
+  "focus_span": {
+    "start": 921,
+    "end": 1423,
+    "sha256": "4a1d01d513003832c0cfbf40cad4c84ee03eb7ae9540f5ba1f997bee79be8cdf"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Under 90SH(2), when is the payment or transfer taken not to provide maintenance?",
+  "usage": {
+    "elapsed_ms": 2630.77,
+    "prompt_sha256": "ac7e9786da240788cc0f055287006edaa65a0ca78dbd91135fd0105037a7b6da",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 697,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 214,
+    "load_duration_ns": 130470807
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2893.61,
+        "prompt_sha256": "4f9b2d5e71b6c057ff3eaeb9b5ccdc4ecf45eab1607be0bea677bbfa202a9a3b",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 456,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 253,
+        "load_duration_ns": 130123442
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2630.77,
+        "prompt_sha256": "ac7e9786da240788cc0f055287006edaa65a0ca78dbd91135fd0105037a7b6da",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 697,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 214,
+        "load_duration_ns": 130470807
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "payment_or_transfer_not_for_maintenance",
+    "meaning": "true means the payment, transfer or settlement is not taken to make provision for maintenance",
+    "inputs": [
+      "order_kind_refers_to_1a",
+      "order_not_expressed_to_apply",
+      "order_expressed_to_not_comply_with_1d"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "order_kind_refers_to_1a",
+          "value": true
+        },
+        {
+          "input": "order_not_expressed_to_apply",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "order_kind_refers_to_1a",
+          "value": true
+        },
+        {
+          "input": "order_expressed_to_not_comply_with_1d",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3, L4, L5, L6",
+    "limitations": [
+      "does not model the content of paragraph (1)(a) or (1)(d)",
+      "does not model the nature of the de facto relationship",
+      "does not model the effect of the order on the party"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "order_kind_refers_to_1a"
+          },
+          {
+            "var": "order_not_expressed_to_apply"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "order_kind_refers_to_1a"
+          },
+          {
+            "var": "order_expressed_to_not_comply_with_1d"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 921,
+    "end": 1423,
+    "sha256": "4a1d01d513003832c0cfbf40cad4c84ee03eb7ae9540f5ba1f997bee79be8cdf"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

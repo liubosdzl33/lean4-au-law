@@ -1,0 +1,11 @@
+{
+  "jobs": [
+    {
+      "name": "family-defacto-specify-default",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:96f19209f4f604e9dd9a4ba49994490ece1735fdbd86f7602e2194839f548859",
+      "focus": "2",
+      "task": "Under 90SH(2), when is the payment or transfer taken not to provide maintenance?"
+    }
+  ]
+}

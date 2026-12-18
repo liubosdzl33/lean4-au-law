@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:03:58.029252+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90SF",
+  "provision_key": "v3:8cc199612d99c20856044db6e6ec3dc163de49744ee481e8fc15c165f8a99b11",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SF Matters to be taken into consideration in relation to maintenance",
+  "extractor_version": 5,
+  "provision_sha256": "09c3da424a9cf0b51eff463a0cff22133677440e8db3e58462d93c051c90810a",
+  "focus": "4",
+  "focus_span": {
+    "start": 5337,
+    "end": 5535,
+    "sha256": "100e9760832449869c793c11bad9770be9ba02f0e91bcf1d7fe7c0219ee84448"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What entitlement must the court disregard under subsection 90SF(4)?",
+  "usage": {
+    "elapsed_ms": 2159.47,
+    "prompt_sha256": "ef5e0ad02c8ada3cd8be697c9de759a45f225319f467b06999d7d4f234baa158",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 350,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 170,
+    "load_duration_ns": 135565281
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2159.47,
+        "prompt_sha256": "ef5e0ad02c8ada3cd8be697c9de759a45f225319f467b06999d7d4f234baa158",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 350,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 170,
+        "load_duration_ns": 135565281
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "court_disregard_entitlement",
+    "meaning": "true means the court must disregard the entitlement",
+    "inputs": [
+      "income_tested_pension",
+      "income_tested_allowance",
+      "income_tested_benefit"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "income_tested_pension",
+          "value": true
+        },
+        {
+          "input": "income_tested_allowance",
+          "value": true
+        },
+        {
+          "input": "income_tested_benefit",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does_not_include_other_types_of_entitlement",
+      "only_applies_to_maintenance_consideration",
+      "does_not_address_property_interests"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "income_tested_pension"
+      },
+      {
+        "var": "income_tested_allowance"
+      },
+      {
+        "var": "income_tested_benefit"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 5337,
+    "end": 5535,
+    "sha256": "100e9760832449869c793c11bad9770be9ba02f0e91bcf1d7fe7c0219ee84448"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -198629,6 +198629,1404 @@
       "excerpt_sha256": "4a1e344b2ad0d17b71b179c2f522d9f87bf35167a4c745928c6686903f8abf4d",
       "reviewed_on": "2026-12-18",
       "locator": "Part IV — Exempt documents / Division 3 — Public interest conditional exemptions / section 47J Public interest conditional exemptions—the economy"
+    },
+    {
+      "id": "family_spousal_liability_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 72(1) provides liability only to the extent reasonably able, having regard to relevant subsection 75(2) matters. The inability must arise for one of the listed reasons. Reasonable ability limits the extent of maintenance. Relevant statutory considerations remain to be assessed.",
+      "boolean_inputs": [
+        "reasonablyAble",
+        "unableAdequately",
+        "childCareUnder18",
+        "ageOrIncapacity",
+        "otherAdequateReason"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonablyAble"
+          },
+          {
+            "var": "unableAdequately"
+          },
+          {
+            "or": [
+              {
+                "var": "childCareUnder18"
+              },
+              {
+                "var": "ageOrIncapacity"
+              },
+              {
+                "var": "otherAdequateReason"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "72",
+      "provision_key": "v3:e33a586e995388d0ca4e93c28a23b796bf46bbc2b404e023970a35ad3d576f3a",
+      "extractor_version": 5,
+      "excerpt_sha256": "0925c3e83603c975cea57e7a540d92ce14e3af6b9cbbdd5a5cace6e590f433cb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 72 Right of spouse to maintenance / subsection (1)"
+    },
+    {
+      "id": "family_spousal_bankruptcy_transfer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 72(2) permits whole or partial satisfaction by transfer of vested bankruptcy property if the court orders the transfer under this Part.",
+      "boolean_inputs": [
+        "liability",
+        "bankrupt",
+        "courtOrdersTransfer",
+        "vestedProperty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "liability"
+          },
+          {
+            "var": "bankrupt"
+          },
+          {
+            "var": "courtOrdersTransfer"
+          },
+          {
+            "var": "vestedProperty"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "72",
+      "provision_key": "v3:e33a586e995388d0ca4e93c28a23b796bf46bbc2b404e023970a35ad3d576f3a",
+      "extractor_version": 5,
+      "excerpt_sha256": "0925c3e83603c975cea57e7a540d92ce14e3af6b9cbbdd5a5cace6e590f433cb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 72 Right of spouse to maintenance / subsection (2)"
+    },
+    {
+      "id": "family_spousal_order_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 74(1) permits a proper maintenance order in accordance with the Part. The court retains discretion.",
+      "boolean_inputs": [
+        "maintenanceProceedings",
+        "inAccordanceWithPart"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "maintenanceProceedings"
+          },
+          {
+            "var": "inAccordanceWithPart"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "74",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "extractor_version": 5,
+      "excerpt_sha256": "e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 74 Power of court in spousal maintenance proceedings / subsection (1)"
+    },
+    {
+      "id": "family_spousal_bankruptcy_join",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Joinder is mandatory when the application concerns maintenance between the parties, a party’s bankruptcy exists at application or arises before final determination, the relevant trustee applies and the court is satisfied creditors may be affected.",
+      "boolean_inputs": [
+        "maintenanceApplication",
+        "insolvencyAtOrBeforeFinal",
+        "trusteeApplies",
+        "creditorsMayBeAffected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "maintenanceApplication"
+          },
+          {
+            "var": "insolvencyAtOrBeforeFinal"
+          },
+          {
+            "var": "trusteeApplies"
+          },
+          {
+            "var": "creditorsMayBeAffected"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "74",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "extractor_version": 5,
+      "excerpt_sha256": "e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 74 Power of court in spousal maintenance proceedings / subsection (2)"
+    },
+    {
+      "id": "family_spousal_bankruptcy_submission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where the relevant trustee is a party, a submission about vested bankruptcy property requires leave. This is a restriction on entitlement, not an automatic grant of leave.",
+      "boolean_inputs": [
+        "trusteeParty",
+        "submissionAboutRelevantProperty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trusteeParty"
+          },
+          {
+            "var": "submissionAboutRelevantProperty"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "74",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "extractor_version": 5,
+      "excerpt_sha256": "e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 74 Power of court in spousal maintenance proceedings / subsection (3)"
+    },
+    {
+      "id": "family_spousal_bankruptcy_leave_necessary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exceptional circumstances are necessary for leave. Their presence does not compel the court to grant leave.",
+      "boolean_inputs": [
+        "exceptionalCircumstances"
+      ],
+      "formula": {
+        "var": "exceptionalCircumstances"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "74",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "extractor_version": 5,
+      "excerpt_sha256": "e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 74 Power of court in spousal maintenance proceedings / subsection (4)"
+    },
+    {
+      "id": "family_spousal_insolvency_join",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Joinder is mandatory when the application concerns maintenance between the parties, a party’s status as debtor under a personal insolvency agreement exists at application or arises before final determination, the relevant trustee applies and the court is satisfied creditors may be affected.",
+      "boolean_inputs": [
+        "maintenanceApplication",
+        "insolvencyAtOrBeforeFinal",
+        "trusteeApplies",
+        "creditorsMayBeAffected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "maintenanceApplication"
+          },
+          {
+            "var": "insolvencyAtOrBeforeFinal"
+          },
+          {
+            "var": "trusteeApplies"
+          },
+          {
+            "var": "creditorsMayBeAffected"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "74",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "extractor_version": 5,
+      "excerpt_sha256": "e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 74 Power of court in spousal maintenance proceedings / subsection (5)"
+    },
+    {
+      "id": "family_spousal_insolvency_submission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where the relevant trustee is a party, a submission about property subject to the personal insolvency agreement requires leave. This is a restriction on entitlement, not an automatic grant of leave.",
+      "boolean_inputs": [
+        "trusteeParty",
+        "submissionAboutRelevantProperty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trusteeParty"
+          },
+          {
+            "var": "submissionAboutRelevantProperty"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "74",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "extractor_version": 5,
+      "excerpt_sha256": "e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 74 Power of court in spousal maintenance proceedings / subsection (6)"
+    },
+    {
+      "id": "family_spousal_insolvency_leave_necessary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exceptional circumstances are necessary for leave. Their presence does not compel the court to grant leave.",
+      "boolean_inputs": [
+        "exceptionalCircumstances"
+      ],
+      "formula": {
+        "var": "exceptionalCircumstances"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "74",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "extractor_version": 5,
+      "excerpt_sha256": "e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 74 Power of court in spousal maintenance proceedings / subsection (7)"
+    },
+    {
+      "id": "family_spousal_final",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 74(8) defines final determination for the trustee joinder provisions. An interim order does not suffice.",
+      "boolean_inputs": [
+        "withdrawn",
+        "dismissed",
+        "nonInterimOrder"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "withdrawn"
+          },
+          {
+            "var": "dismissed"
+          },
+          {
+            "var": "nonInterimOrder"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "74",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "extractor_version": 5,
+      "excerpt_sha256": "e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 74 Power of court in spousal maintenance proceedings / subsection (8)"
+    },
+    {
+      "id": "family_spousal_personal_factors",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 75(2) lists family violence, age and health, resources and employment capacity, care and housing of children under 18, necessary commitments and other support responsibilities. Flags denote matters within the statutory descriptions.",
+      "boolean_inputs": [
+        "familyViolence",
+        "ageHealth",
+        "resourcesCapacity",
+        "childCareHousing",
+        "necessaryCommitments",
+        "otherSupport"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "familyViolence"
+          },
+          {
+            "var": "ageHealth"
+          },
+          {
+            "var": "resourcesCapacity"
+          },
+          {
+            "var": "childCareHousing"
+          },
+          {
+            "var": "necessaryCommitments"
+          },
+          {
+            "var": "otherSupport"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "75",
+      "provision_key": "v3:9ea137c2fb4b054d93372c4e47a6932d27c71caf2e450967b51cdc3120d3e499",
+      "extractor_version": 5,
+      "excerpt_sha256": "11047e6784b477f511a59752ff921442bad832d11986408d8f669414a2639194",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 75 Matters to be taken into consideration in relation to spousal maintenance / subsection (2)"
+    },
+    {
+      "id": "family_spousal_financial_factors",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 75(2) lists pension eligibility and rate subject to the income-tested entitlement exclusion, reasonable living standard, earning capacity increase, relevant creditor recovery, contributions and duration and earning-capacity impact. For spouses the living-standard factor applies where separated or divorced.",
+      "boolean_inputs": [
+        "eligiblePension",
+        "reasonableLivingStandard",
+        "earningCapacityIncrease",
+        "creditorRecovery",
+        "contribution",
+        "relationshipDurationImpact"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "eligiblePension"
+          },
+          {
+            "var": "reasonableLivingStandard"
+          },
+          {
+            "var": "earningCapacityIncrease"
+          },
+          {
+            "var": "creditorRecovery"
+          },
+          {
+            "var": "contribution"
+          },
+          {
+            "var": "relationshipDurationImpact"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "75",
+      "provision_key": "v3:9ea137c2fb4b054d93372c4e47a6932d27c71caf2e450967b51cdc3120d3e499",
+      "extractor_version": 5,
+      "excerpt_sha256": "11047e6784b477f511a59752ff921442bad832d11986408d8f669414a2639194",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 75 Matters to be taken into consideration in relation to spousal maintenance / subsection (2)"
+    },
+    {
+      "id": "family_spousal_other_factors",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 75(2) lists protection of the parenting role, cohabitation finances, specified property and related orders, child support, binding agreements and other matters the court considers justice requires. Flags denote only orders and agreements within the specified paragraphs.",
+      "boolean_inputs": [
+        "parentRole",
+        "cohabitationFinances",
+        "propertyOrders",
+        "relatedOrders",
+        "childSupport",
+        "bindingAgreements",
+        "otherJusticeMatter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "parentRole"
+          },
+          {
+            "var": "cohabitationFinances"
+          },
+          {
+            "var": "propertyOrders"
+          },
+          {
+            "var": "relatedOrders"
+          },
+          {
+            "var": "childSupport"
+          },
+          {
+            "var": "bindingAgreements"
+          },
+          {
+            "var": "otherJusticeMatter"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "75",
+      "provision_key": "v3:9ea137c2fb4b054d93372c4e47a6932d27c71caf2e450967b51cdc3120d3e499",
+      "extractor_version": 5,
+      "excerpt_sha256": "11047e6784b477f511a59752ff921442bad832d11986408d8f669414a2639194",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 75 Matters to be taken into consideration in relation to spousal maintenance / subsection (2)"
+    },
+    {
+      "id": "family_spousal_pension_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 75(3) requires disregarding the maintenance recipient’s entitlement to an income-tested pension, allowance or benefit.",
+      "boolean_inputs": [
+        "recipientEntitlement",
+        "incomeTested"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recipientEntitlement"
+          },
+          {
+            "var": "incomeTested"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "75",
+      "provision_key": "v3:9ea137c2fb4b054d93372c4e47a6932d27c71caf2e450967b51cdc3120d3e499",
+      "extractor_version": 5,
+      "excerpt_sha256": "11047e6784b477f511a59752ff921442bad832d11986408d8f669414a2639194",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 75 Matters to be taken into consideration in relation to spousal maintenance / subsection (3)"
+    },
+    {
+      "id": "family_spousal_urgent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may order reasonable periodic or other sums pending disposal where immediate financial need appears and immediate determination is impracticable. Jurisdiction and other applicable requirements remain external.",
+      "boolean_inputs": [
+        "maintenanceProceedings",
+        "immediateNeed",
+        "immediateDeterminationImpracticable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "maintenanceProceedings"
+          },
+          {
+            "var": "immediateNeed"
+          },
+          {
+            "var": "immediateDeterminationImpracticable"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "77",
+      "provision_key": "v3:7bcc9ebd829caa125a8b3c16503a9d48e320076daf96bc3754f7bd50362efa60",
+      "extractor_version": 5,
+      "excerpt_sha256": "38458dfd27f73b973e0d52dc79d81a65f5c11b9b63fe4bc9f7ef2efb93eb79bb",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 77 Urgent spousal maintenance cases"
+    },
+    {
+      "id": "family_spousal_specification_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order under the Act requiring a lump sum or property transfer or settlement for maintenance must identify this section and specify the attributable portion or value. The purpose may be one of several.",
+      "boolean_inputs": [
+        "actOrder",
+        "lumpSum",
+        "propertyTransferOrSettlement",
+        "maintenancePurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actOrder"
+          },
+          {
+            "or": [
+              {
+                "var": "lumpSum"
+              },
+              {
+                "var": "propertyTransferOrSettlement"
+              }
+            ]
+          },
+          {
+            "var": "maintenancePurpose"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "77A",
+      "provision_key": "v3:afd5f24bb70ea2c82b48ffecdfcd9cb0d26ad7bb859cbdb923faf33997022522",
+      "extractor_version": 5,
+      "excerpt_sha256": "bef64363ede659096f7ddb63dd2141b5bf4b68f53a88b0c582c5cc64c0761950",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 77A Specification in orders of payments etc. for spouse maintenance purposes / subsection (1)"
+    },
+    {
+      "id": "family_spousal_deemed_no_maintenance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For an order of the kind in subsection (1)(a), failure to express the section or specify the attributable portion causes the payment, transfer or settlement to be taken not to provide maintenance.",
+      "boolean_inputs": [
+        "kindOfOrder",
+        "expressedUnderSection",
+        "specifiesPortion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "kindOfOrder"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "expressedUnderSection"
+                }
+              },
+              {
+                "not": {
+                  "var": "specifiesPortion"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "77A",
+      "provision_key": "v3:afd5f24bb70ea2c82b48ffecdfcd9cb0d26ad7bb859cbdb923faf33997022522",
+      "extractor_version": 5,
+      "excerpt_sha256": "bef64363ede659096f7ddb63dd2141b5bf4b68f53a88b0c582c5cc64c0761950",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 77A Specification in orders of payments etc. for spouse maintenance purposes / subsection (2)"
+    },
+    {
+      "id": "family_spousal_declaration_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 78(1) permits a declaration of existing title or rights in property in proceedings between spouses.",
+      "boolean_inputs": [
+        "proceedingsBetweenSpouses",
+        "existingPropertyRights"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proceedingsBetweenSpouses"
+          },
+          {
+            "var": "existingPropertyRights"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "78",
+      "provision_key": "v3:4f25b93a6f240a41431e74fd22e305f5f4d21cae02c7c360aace54347b9bdccf",
+      "extractor_version": 5,
+      "excerpt_sha256": "b63b93a60b69e23f1597899c6b0a54c05c782074ebe2b3c78b9b7f916a4e339f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 78 Declaration of interests in property / subsection (1)"
+    },
+    {
+      "id": "family_spousal_consequential_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 78(2) permits consequential orders giving effect to the declaration, including sale, partition and possession.",
+      "boolean_inputs": [
+        "declarationMade",
+        "orderGivesEffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "declarationMade"
+          },
+          {
+            "var": "orderGivesEffect"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "78",
+      "provision_key": "v3:4f25b93a6f240a41431e74fd22e305f5f4d21cae02c7c360aace54347b9bdccf",
+      "extractor_version": 5,
+      "excerpt_sha256": "b63b93a60b69e23f1597899c6b0a54c05c782074ebe2b3c78b9b7f916a4e339f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 78 Declaration of interests in property / subsection (2)"
+    },
+    {
+      "id": "family_defacto_threshold",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 90SB requires at least one of the four alternatives. Contributions must be of the kind in 90SM(4)(a)–(c), made by the applicant, with serious injustice if no order or declaration is made. Registration must be under a prescribed State or Territory law.",
+      "boolean_inputs": [
+        "twoYears",
+        "childOfRelationship",
+        "substantialContributions",
+        "seriousInjustice",
+        "registered"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "twoYears"
+          },
+          {
+            "var": "childOfRelationship"
+          },
+          {
+            "and": [
+              {
+                "var": "substantialContributions"
+              },
+              {
+                "var": "seriousInjustice"
+              }
+            ]
+          },
+          {
+            "var": "registered"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SB",
+      "provision_key": "v3:522f609bdfc8afc692e649d4e506f6c996446b203344edf9d9ac3e3f8e791acd",
+      "extractor_version": 5,
+      "excerpt_sha256": "567eee34687fde4632c8b57aaab91bede14daadfa811aa8657eab3fcedad8c5d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision A — Application of Division / section 90SB When this Division applies—length of relationship etc."
+    },
+    {
+      "id": "family_defacto_maintenance_geo_ordinary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (1) and (1A) provide application-time residence plus the one-third residence or substantial-contribution route, or both parties’ residence at breakdown. Participating jurisdictions are assessed at application time. The disapplication flag means an effective proclamation for this application under (3)–(5).",
+      "boolean_inputs": [
+        "residentAtApplication",
+        "bothResidentThird",
+        "substantialContributions",
+        "residentAtBreakdown",
+        "additionalRequirementDisapplied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "residentAtApplication"
+              },
+              {
+                "or": [
+                  {
+                    "var": "additionalRequirementDisapplied"
+                  },
+                  {
+                    "var": "bothResidentThird"
+                  },
+                  {
+                    "var": "substantialContributions"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "additionalRequirementDisapplied"
+                }
+              },
+              {
+                "var": "residentAtBreakdown"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SD",
+      "provision_key": "v3:aba6da0e1a7c7f1054e49add5b3a0605c8229e6ded2ca2d412199ccedb78975b",
+      "extractor_version": 5,
+      "excerpt_sha256": "5edd0910a7b50733ff1b2528c55ca61a3e3735ba61d043763a6db1b2dff3e499",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SD Geographical requirement / subsection (1)"
+    },
+    {
+      "id": "family_defacto_maintenance_geo_revocation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) revokes the proclamation when a State ceases to be a referring State. Subsection (5) preserves effects for earlier applications.",
+      "boolean_inputs": [
+        "proclamationInForce",
+        "stateCeasesReferring"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proclamationInForce"
+          },
+          {
+            "var": "stateCeasesReferring"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SD",
+      "provision_key": "v3:aba6da0e1a7c7f1054e49add5b3a0605c8229e6ded2ca2d412199ccedb78975b",
+      "extractor_version": 5,
+      "excerpt_sha256": "5edd0910a7b50733ff1b2528c55ca61a3e3735ba61d043763a6db1b2dff3e499",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SD Geographical requirement / subsection (4)"
+    },
+    {
+      "id": "family_defacto_order_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 90SE(1) permits a proper maintenance order after breakdown in accordance with the Division, subject to 90SB and 90SD. The court retains discretion.",
+      "boolean_inputs": [
+        "afterBreakdown",
+        "threshold90SB",
+        "geography90SD"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterBreakdown"
+          },
+          {
+            "var": "threshold90SB"
+          },
+          {
+            "var": "geography90SD"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SE",
+      "provision_key": "v3:50a4f4471b7e5eeee971a60cc60b7987452077e00556dbd55d42429365c65a47",
+      "extractor_version": 5,
+      "excerpt_sha256": "9686c22c7fd2d6143f513b8927a060dc3ce141d542911e30bff34fbd3a9cf259",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SE Power of court in maintenance proceedings / subsection (1)"
+    },
+    {
+      "id": "family_defacto_bankruptcy_join",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Joinder is mandatory when the application concerns maintenance between the parties, a party’s bankruptcy exists at application or arises before final determination, the relevant trustee applies and the court is satisfied creditors may be affected.",
+      "boolean_inputs": [
+        "maintenanceApplication",
+        "insolvencyAtOrBeforeFinal",
+        "trusteeApplies",
+        "creditorsMayBeAffected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "maintenanceApplication"
+          },
+          {
+            "var": "insolvencyAtOrBeforeFinal"
+          },
+          {
+            "var": "trusteeApplies"
+          },
+          {
+            "var": "creditorsMayBeAffected"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SE",
+      "provision_key": "v3:50a4f4471b7e5eeee971a60cc60b7987452077e00556dbd55d42429365c65a47",
+      "extractor_version": 5,
+      "excerpt_sha256": "9686c22c7fd2d6143f513b8927a060dc3ce141d542911e30bff34fbd3a9cf259",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SE Power of court in maintenance proceedings / subsection (2)"
+    },
+    {
+      "id": "family_defacto_bankruptcy_submission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where the relevant trustee is a party, a submission about vested bankruptcy property requires leave. This is a restriction on entitlement, not an automatic grant of leave.",
+      "boolean_inputs": [
+        "trusteeParty",
+        "submissionAboutRelevantProperty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trusteeParty"
+          },
+          {
+            "var": "submissionAboutRelevantProperty"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SE",
+      "provision_key": "v3:50a4f4471b7e5eeee971a60cc60b7987452077e00556dbd55d42429365c65a47",
+      "extractor_version": 5,
+      "excerpt_sha256": "9686c22c7fd2d6143f513b8927a060dc3ce141d542911e30bff34fbd3a9cf259",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SE Power of court in maintenance proceedings / subsection (3)"
+    },
+    {
+      "id": "family_defacto_bankruptcy_leave_necessary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exceptional circumstances are necessary for leave. Their presence does not compel the court to grant leave.",
+      "boolean_inputs": [
+        "exceptionalCircumstances"
+      ],
+      "formula": {
+        "var": "exceptionalCircumstances"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SE",
+      "provision_key": "v3:50a4f4471b7e5eeee971a60cc60b7987452077e00556dbd55d42429365c65a47",
+      "extractor_version": 5,
+      "excerpt_sha256": "9686c22c7fd2d6143f513b8927a060dc3ce141d542911e30bff34fbd3a9cf259",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SE Power of court in maintenance proceedings / subsection (4)"
+    },
+    {
+      "id": "family_defacto_insolvency_join",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Joinder is mandatory when the application concerns maintenance between the parties, a party’s status as debtor under a personal insolvency agreement exists at application or arises before final determination, the relevant trustee applies and the court is satisfied creditors may be affected.",
+      "boolean_inputs": [
+        "maintenanceApplication",
+        "insolvencyAtOrBeforeFinal",
+        "trusteeApplies",
+        "creditorsMayBeAffected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "maintenanceApplication"
+          },
+          {
+            "var": "insolvencyAtOrBeforeFinal"
+          },
+          {
+            "var": "trusteeApplies"
+          },
+          {
+            "var": "creditorsMayBeAffected"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SE",
+      "provision_key": "v3:50a4f4471b7e5eeee971a60cc60b7987452077e00556dbd55d42429365c65a47",
+      "extractor_version": 5,
+      "excerpt_sha256": "9686c22c7fd2d6143f513b8927a060dc3ce141d542911e30bff34fbd3a9cf259",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SE Power of court in maintenance proceedings / subsection (5)"
+    },
+    {
+      "id": "family_defacto_insolvency_submission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Where the relevant trustee is a party, a submission about property subject to the personal insolvency agreement requires leave. This is a restriction on entitlement, not an automatic grant of leave.",
+      "boolean_inputs": [
+        "trusteeParty",
+        "submissionAboutRelevantProperty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trusteeParty"
+          },
+          {
+            "var": "submissionAboutRelevantProperty"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SE",
+      "provision_key": "v3:50a4f4471b7e5eeee971a60cc60b7987452077e00556dbd55d42429365c65a47",
+      "extractor_version": 5,
+      "excerpt_sha256": "9686c22c7fd2d6143f513b8927a060dc3ce141d542911e30bff34fbd3a9cf259",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SE Power of court in maintenance proceedings / subsection (6)"
+    },
+    {
+      "id": "family_defacto_insolvency_leave_necessary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Exceptional circumstances are necessary for leave. Their presence does not compel the court to grant leave.",
+      "boolean_inputs": [
+        "exceptionalCircumstances"
+      ],
+      "formula": {
+        "var": "exceptionalCircumstances"
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SE",
+      "provision_key": "v3:50a4f4471b7e5eeee971a60cc60b7987452077e00556dbd55d42429365c65a47",
+      "extractor_version": 5,
+      "excerpt_sha256": "9686c22c7fd2d6143f513b8927a060dc3ce141d542911e30bff34fbd3a9cf259",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SE Power of court in maintenance proceedings / subsection (7)"
+    },
+    {
+      "id": "family_defacto_final",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 90SE(8) defines final determination for trustee joinder. An interim order does not suffice.",
+      "boolean_inputs": [
+        "withdrawn",
+        "dismissed",
+        "nonInterimOrder"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "withdrawn"
+          },
+          {
+            "var": "dismissed"
+          },
+          {
+            "var": "nonInterimOrder"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SE",
+      "provision_key": "v3:50a4f4471b7e5eeee971a60cc60b7987452077e00556dbd55d42429365c65a47",
+      "extractor_version": 5,
+      "excerpt_sha256": "9686c22c7fd2d6143f513b8927a060dc3ce141d542911e30bff34fbd3a9cf259",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SE Power of court in maintenance proceedings / subsection (8)"
+    },
+    {
+      "id": "family_defacto_maintenance_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 90SF(1) applies the maintenance principle after the matters in 44(5)–(6), 90SB and 90SD are satisfied. The inability must arise for a listed reason. Ability limits the extent; relevant factors remain to be assessed.",
+      "boolean_inputs": [
+        "jurisdictionEstablished",
+        "reasonablyAble",
+        "unableAdequately",
+        "childCareUnder18",
+        "ageOrIncapacity",
+        "otherAdequateReason"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "jurisdictionEstablished"
+              },
+              {
+                "var": "reasonablyAble"
+              },
+              {
+                "var": "unableAdequately"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "childCareUnder18"
+              },
+              {
+                "var": "ageOrIncapacity"
+              },
+              {
+                "var": "otherAdequateReason"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SF",
+      "provision_key": "v3:8cc199612d99c20856044db6e6ec3dc163de49744ee481e8fc15c165f8a99b11",
+      "extractor_version": 5,
+      "excerpt_sha256": "09c3da424a9cf0b51eff463a0cff22133677440e8db3e58462d93c051c90810a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SF Matters to be taken into consideration in relation to maintenance / subsection (1)"
+    },
+    {
+      "id": "family_defacto_personal_factors",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 90SF(3) lists family violence, age and health, resources and employment capacity, care and housing of children under 18, necessary commitments and other support responsibilities. Flags denote matters within the statutory descriptions.",
+      "boolean_inputs": [
+        "familyViolence",
+        "ageHealth",
+        "resourcesCapacity",
+        "childCareHousing",
+        "necessaryCommitments",
+        "otherSupport"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "familyViolence"
+          },
+          {
+            "var": "ageHealth"
+          },
+          {
+            "var": "resourcesCapacity"
+          },
+          {
+            "var": "childCareHousing"
+          },
+          {
+            "var": "necessaryCommitments"
+          },
+          {
+            "var": "otherSupport"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SF",
+      "provision_key": "v3:8cc199612d99c20856044db6e6ec3dc163de49744ee481e8fc15c165f8a99b11",
+      "extractor_version": 5,
+      "excerpt_sha256": "09c3da424a9cf0b51eff463a0cff22133677440e8db3e58462d93c051c90810a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SF Matters to be taken into consideration in relation to maintenance / subsection (3)"
+    },
+    {
+      "id": "family_defacto_financial_factors",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 90SF(3) lists pension eligibility and rate subject to the income-tested entitlement exclusion, reasonable living standard, earning capacity increase, relevant creditor recovery, contributions and duration and earning-capacity impact. For spouses the living-standard factor applies where separated or divorced.",
+      "boolean_inputs": [
+        "eligiblePension",
+        "reasonableLivingStandard",
+        "earningCapacityIncrease",
+        "creditorRecovery",
+        "contribution",
+        "relationshipDurationImpact"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "eligiblePension"
+          },
+          {
+            "var": "reasonableLivingStandard"
+          },
+          {
+            "var": "earningCapacityIncrease"
+          },
+          {
+            "var": "creditorRecovery"
+          },
+          {
+            "var": "contribution"
+          },
+          {
+            "var": "relationshipDurationImpact"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SF",
+      "provision_key": "v3:8cc199612d99c20856044db6e6ec3dc163de49744ee481e8fc15c165f8a99b11",
+      "extractor_version": 5,
+      "excerpt_sha256": "09c3da424a9cf0b51eff463a0cff22133677440e8db3e58462d93c051c90810a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SF Matters to be taken into consideration in relation to maintenance / subsection (3)"
+    },
+    {
+      "id": "family_defacto_other_factors",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 90SF(3) lists protection of the parenting role, cohabitation finances, specified property and related orders, child support, binding agreements and other matters the court considers justice requires. Flags denote only orders and agreements within the specified paragraphs.",
+      "boolean_inputs": [
+        "parentRole",
+        "cohabitationFinances",
+        "propertyOrders",
+        "relatedOrders",
+        "childSupport",
+        "bindingAgreements",
+        "otherJusticeMatter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "parentRole"
+          },
+          {
+            "var": "cohabitationFinances"
+          },
+          {
+            "var": "propertyOrders"
+          },
+          {
+            "var": "relatedOrders"
+          },
+          {
+            "var": "childSupport"
+          },
+          {
+            "var": "bindingAgreements"
+          },
+          {
+            "var": "otherJusticeMatter"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SF",
+      "provision_key": "v3:8cc199612d99c20856044db6e6ec3dc163de49744ee481e8fc15c165f8a99b11",
+      "extractor_version": 5,
+      "excerpt_sha256": "09c3da424a9cf0b51eff463a0cff22133677440e8db3e58462d93c051c90810a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SF Matters to be taken into consideration in relation to maintenance / subsection (3)"
+    },
+    {
+      "id": "family_defacto_pension_disregard",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 90SF(4) requires disregarding the maintenance recipient’s entitlement to an income-tested pension, allowance or benefit.",
+      "boolean_inputs": [
+        "recipientEntitlement",
+        "incomeTested"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recipientEntitlement"
+          },
+          {
+            "var": "incomeTested"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SF",
+      "provision_key": "v3:8cc199612d99c20856044db6e6ec3dc163de49744ee481e8fc15c165f8a99b11",
+      "extractor_version": 5,
+      "excerpt_sha256": "09c3da424a9cf0b51eff463a0cff22133677440e8db3e58462d93c051c90810a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SF Matters to be taken into consideration in relation to maintenance / subsection (4)"
+    },
+    {
+      "id": "family_defacto_urgent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court may order reasonable periodic or other sums pending disposal where immediate financial need appears and immediate determination is impracticable. Jurisdiction and other applicable requirements remain external.",
+      "boolean_inputs": [
+        "maintenanceProceedings",
+        "immediateNeed",
+        "immediateDeterminationImpracticable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "maintenanceProceedings"
+          },
+          {
+            "var": "immediateNeed"
+          },
+          {
+            "var": "immediateDeterminationImpracticable"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SG",
+      "provision_key": "v3:4078235a724ee62d3bb765504dc72ca5c7e8ce9cfd34d359d446b755fc18a7cf",
+      "extractor_version": 5,
+      "excerpt_sha256": "e31e115c13b2f7cb2b6936e8b91415e9a5053411a6d13fd497c662c1595327d7",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SG Urgent maintenance cases"
+    },
+    {
+      "id": "family_defacto_specification_required",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order under the Act requiring a lump sum or property transfer or settlement for maintenance must identify this section and specify the attributable portion or value. The purpose may be one of several.",
+      "boolean_inputs": [
+        "actOrder",
+        "lumpSum",
+        "propertyTransferOrSettlement",
+        "maintenancePurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actOrder"
+          },
+          {
+            "or": [
+              {
+                "var": "lumpSum"
+              },
+              {
+                "var": "propertyTransferOrSettlement"
+              }
+            ]
+          },
+          {
+            "var": "maintenancePurpose"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SH",
+      "provision_key": "v3:96f19209f4f604e9dd9a4ba49994490ece1735fdbd86f7602e2194839f548859",
+      "extractor_version": 5,
+      "excerpt_sha256": "cf2ddf8cb7945c169508f01ce1892e305c32029db2257bc1415e43ec84ad0bc9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SH Specification in orders of payments etc. for maintenance purposes / subsection (1)"
+    },
+    {
+      "id": "family_defacto_deemed_no_maintenance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For an order of the kind in subsection (1)(a), failure to express the section or specify the attributable portion causes the payment, transfer or settlement to be taken not to provide maintenance.",
+      "boolean_inputs": [
+        "kindOfOrder",
+        "expressedUnderSection",
+        "specifiesPortion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "kindOfOrder"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "expressedUnderSection"
+                }
+              },
+              {
+                "not": {
+                  "var": "specifiesPortion"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SH",
+      "provision_key": "v3:96f19209f4f604e9dd9a4ba49994490ece1735fdbd86f7602e2194839f548859",
+      "extractor_version": 5,
+      "excerpt_sha256": "cf2ddf8cb7945c169508f01ce1892e305c32029db2257bc1415e43ec84ad0bc9",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SH Specification in orders of payments etc. for maintenance purposes / subsection (2)"
+    },
+    {
+      "id": "family_defacto_property_geo_ordinary",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (1) and (1A) provide application-time residence plus the one-third residence or substantial-contribution route, or both parties’ residence at breakdown. Participating jurisdictions are assessed at application time. The disapplication flag means an effective proclamation for this application under (3)–(5).",
+      "boolean_inputs": [
+        "residentAtApplication",
+        "bothResidentThird",
+        "substantialContributions",
+        "residentAtBreakdown",
+        "additionalRequirementDisapplied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "residentAtApplication"
+              },
+              {
+                "or": [
+                  {
+                    "var": "additionalRequirementDisapplied"
+                  },
+                  {
+                    "var": "bothResidentThird"
+                  },
+                  {
+                    "var": "substantialContributions"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "not": {
+                  "var": "additionalRequirementDisapplied"
+                }
+              },
+              {
+                "var": "residentAtBreakdown"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SK",
+      "provision_key": "v3:b3d179ca069e47dd0dc32a00ed431c46538bf035fd55a1e5f5f2b4cbaf1a2e29",
+      "extractor_version": 5,
+      "excerpt_sha256": "43cb0958fb23960d28e11c5b0c65286bc1fdc347f2e87fe1a1e6a25c51345d0b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SK Geographical requirement / subsection (1)"
+    },
+    {
+      "id": "family_defacto_property_geo_revocation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (4) revokes the proclamation when a State ceases to be a referring State. Subsection (5) preserves effects for earlier applications.",
+      "boolean_inputs": [
+        "proclamationInForce",
+        "stateCeasesReferring"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "proclamationInForce"
+          },
+          {
+            "var": "stateCeasesReferring"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SK",
+      "provision_key": "v3:b3d179ca069e47dd0dc32a00ed431c46538bf035fd55a1e5f5f2b4cbaf1a2e29",
+      "extractor_version": 5,
+      "excerpt_sha256": "43cb0958fb23960d28e11c5b0c65286bc1fdc347f2e87fe1a1e6a25c51345d0b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SK Geographical requirement / subsection (4)"
+    },
+    {
+      "id": "family_defacto_declaration_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 90SL(1) permits a declaration of existing title or rights after breakdown in proceedings between the parties, subject to 90SB and 90SK.",
+      "boolean_inputs": [
+        "afterBreakdown",
+        "betweenParties",
+        "existingPropertyRights",
+        "threshold90SB",
+        "geography90SK"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterBreakdown"
+          },
+          {
+            "var": "betweenParties"
+          },
+          {
+            "var": "existingPropertyRights"
+          },
+          {
+            "var": "threshold90SB"
+          },
+          {
+            "var": "geography90SK"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SL",
+      "provision_key": "v3:c7e780eb57469c40fe7a7223fd1a34c942cc2c1f7647a2220c770e18600575cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "bf5cf3a4878d1d20d1be5394f577b75572bef2d39e413cefb8c6eb071963b8aa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SL Declaration of interests in property / subsection (1)"
+    },
+    {
+      "id": "family_defacto_consequential_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection 90SL(2) permits consequential orders giving effect to the declaration, including sale, partition and possession.",
+      "boolean_inputs": [
+        "declarationMade",
+        "orderGivesEffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "declarationMade"
+          },
+          {
+            "var": "orderGivesEffect"
+          }
+        ]
+      },
+      "source_key": "family-law-act-1975",
+      "provision": "90SL",
+      "provision_key": "v3:c7e780eb57469c40fe7a7223fd1a34c942cc2c1f7647a2220c770e18600575cd",
+      "extractor_version": 5,
+      "excerpt_sha256": "bf5cf3a4878d1d20d1be5394f577b75572bef2d39e413cefb8c6eb071963b8aa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SL Declaration of interests in property / subsection (2)"
     }
   ]
 }

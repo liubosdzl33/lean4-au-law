@@ -1,0 +1,154 @@
+{
+  "updated_at_utc": "2026-12-18T09:05:32.633040+00:00",
+  "jobs_sha256": "544cf0f3c3f98075daefd53d66217848d049e9dbbc49276eaa32fae075fc205b",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "family-spouse-liability",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3e7dde93d5019131508344cde4eba0e870dc3081b631ad26ae99d085b0b79709"
+    },
+    {
+      "name": "family-spouse-bankruptcy",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f3ae5078ab0e39f6b3cfc00b118ce5a762cdaa384396a21330f73b3af16fecd2"
+    },
+    {
+      "name": "family-spouse-power",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "3e75fd45c710733e353ab12d9622394cb8db2b263e1e747c3981d808c4922fd6"
+    },
+    {
+      "name": "family-spouse-join-bankruptcy",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "d3f6e4fbe136a539d8c0024e9ae0bde83ff5337de331dc75fa5b046be50369c5"
+    },
+    {
+      "name": "family-spouse-submission",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "abac2d780392140f5d63b722ba92f689e0c0287872267aa55de12cbe42ef72b8"
+    },
+    {
+      "name": "family-spouse-leave",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "6f840e8b738ad7bf785540fb2cbdbdaffbc54ae88cf84e9554ede1238dc48d64"
+    },
+    {
+      "name": "family-spouse-join-insolvency",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "8ac4e3a2cbc37fc5af7e2f1dd6480fc10267f0c98b56664b06de81f9c0aa463b"
+    },
+    {
+      "name": "family-spouse-insolvency-submission",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "17c4fc015453bdc57302c55bbe6ad679cd4eda0d9a5dc2d123cd8ee0428a3693"
+    },
+    {
+      "name": "family-spouse-insolvency-leave",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "51c04bbefc43cb4a2c021e466c973a4fda8af1d60951df1099ddf2c13feee849"
+    },
+    {
+      "name": "family-spouse-final",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "f05ee4ed02fa712477f560e321ebe94367d0619c7808eb196ae8039ef7bcfc72"
+    },
+    {
+      "name": "family-spouse-pension",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "686d0d53ac120150e536ea3c510dd9a42a419c88e95d959a6dfc3212bb489900"
+    },
+    {
+      "name": "family-spouse-urgent",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b3c37609ebedb401efaf072a090b0cf9cb5f4091b11ab81671f34cce3fbaff4d"
+    },
+    {
+      "name": "family-spouse-specify",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "c65162922761150d3a274c69e286214a2f3265654f5bc7a280085960c049afd3"
+    },
+    {
+      "name": "family-spouse-specify-default",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "fa48f53403364607c925d262672bf13fb1b82b16f4a1cdc573465c9ac2c6243f"
+    },
+    {
+      "name": "family-spouse-declare",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7064d4a95a86a9026ec10d6237060f420fff3f33b1e80c31313f09a37956476e"
+    },
+    {
+      "name": "family-spouse-consequential",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ceb79a244181359db33634af77b2f8bad9078c6eb32736ffd2d98496273df0e5"
+    },
+    {
+      "name": "family-defacto-threshold",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "287b7d1226f8f1f3d4d0b8964bae10c918ae90bbd613eee87ba59058176776b6"
+    },
+    {
+      "name": "family-defacto-geography",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "da9d3e99cd45370bb6aa4440d6ef87a5fcd35ba5e6c847b86c3079337c1d674a"
+    },
+    {
+      "name": "family-defacto-power",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2ec7a797b937d6b11cddae86683913daf8b196534e0bac1024cc32cd56bc4d4e"
+    },
+    {
+      "name": "family-defacto-join-bankruptcy",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "bf61a072d35357e6d2155f36bd866dbff0b3fcd15e0917153106f1984a037c46"
+    },
+    {
+      "name": "family-defacto-join-insolvency",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "27c136c1b64ede546807fc75be8b6c54c44d4d584287d23fa393a6280b9242c6"
+    },
+    {
+      "name": "family-defacto-liability",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "920917d8d05e38ce271929e232392a14c580f707f43c2712b9657feaa416bc5e"
+    },
+    {
+      "name": "family-defacto-pension",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "694f4dce00dd61f5e6a226eee2e69805ce17fe14817f2653ba72a043d9e50aef"
+    },
+    {
+      "name": "family-defacto-urgent",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "e1dc5ec1cfbac24ed7e8127674eca4d5b575afa5a92cd859d167425acd0c0494"
+    },
+    {
+      "name": "family-defacto-specify",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "2bb84be94d1eeb4e5df43122fe49f860a237ccc1d530a825760e287acfedbaf9"
+    },
+    {
+      "name": "family-defacto-specify-default",
+      "status": "failed",
+      "error": "draft generation failed: Traceback (most recent call last):\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 444, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/home/pandaguo/lean-au-law/tools/propose_boolean_rule.py\", line 411, in main\n    raise ValueError(f\"no valid candidate after {len(attempts)} attempts: {feedback}\")\nValueError: no valid candidate after 3 attempts: inputs must be distinct short lowercase identifiers\n",
+      "failure_report": "reports/candidates/family_maintenance/family-defacto-specify-default.family_maintenance_checkpoint.544cf0f3c3f9.failure.json",
+      "failure_report_sha256": "b6273402429b1bb971c00a39dba174b8176bfe38e37f492d289ff7bf2f7d42d6"
+    },
+    {
+      "name": "family-defacto-property-geography",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "7735b36a7e21b4a57d62d328cd64dfd8b406b2598e5f72de66fe030339b98c93"
+    },
+    {
+      "name": "family-defacto-declare",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "403cfdc7c550ba557db5e552fa543a8cf07c7f30d5a54e44435c412591990fb5"
+    },
+    {
+      "name": "family-defacto-consequential",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4fb5b0724fa2479c0d03846d39b3e4edcaae70a3293a745ba8351a693b93a6db"
+    }
+  ]
+}

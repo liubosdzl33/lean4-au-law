@@ -1,0 +1,133 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:03:11.739102+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90SE",
+  "provision_key": "v3:50a4f4471b7e5eeee971a60cc60b7987452077e00556dbd55d42429365c65a47",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SE Power of court in maintenance proceedings",
+  "extractor_version": 5,
+  "provision_sha256": "9686c22c7fd2d6143f513b8927a060dc3ce141d542911e30bff34fbd3a9cf259",
+  "focus": "1",
+  "focus_span": {
+    "start": 47,
+    "end": 411,
+    "sha256": "7b748c9c8c80c1397c9a144ff64538d12a84229275ab1a25888adb3289390a94"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may the court order de facto maintenance under subsection 90SE(1)?",
+  "usage": {
+    "elapsed_ms": 2258.17,
+    "prompt_sha256": "f26e3919445fed75bc32bea899f7da488c90dbec768c47d9b0434d99bf56c8df",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 397,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 205,
+    "load_duration_ns": 129568026
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2258.17,
+        "prompt_sha256": "f26e3919445fed75bc32bea899f7da488c90dbec768c47d9b0434d99bf56c8df",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 397,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 205,
+        "load_duration_ns": 129568026
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "court_order_de_facto_maintenance",
+    "meaning": "true means the court may order de facto maintenance under subsection 90SE(1).",
+    "inputs": [
+      "relationship_breakdown",
+      "geographical_requirement_satisfied",
+      "section_90sb_matter_satisfied"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "relationship_breakdown",
+          "value": true
+        },
+        {
+          "input": "geographical_requirement_satisfied",
+          "value": true
+        },
+        {
+          "input": "section_90sb_matter_satisfied",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "relationship_breakdown",
+          "value": true
+        },
+        {
+          "input": "geographical_requirement_satisfied",
+          "value": true
+        },
+        {
+          "input": "section_90sb_matter_satisfied",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "the court's discretion is not modeled",
+      "the definition of 'proper order' is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "relationship_breakdown"
+          },
+          {
+            "var": "geographical_requirement_satisfied"
+          },
+          {
+            "var": "section_90sb_matter_satisfied"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "relationship_breakdown"
+          },
+          {
+            "var": "geographical_requirement_satisfied"
+          },
+          {
+            "var": "section_90sb_matter_satisfied"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 47,
+    "end": 410,
+    "sha256": "6f2ab79dffc926d0a714702d22eed0cc724b5761c770d815bcf988708ebdf79c"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

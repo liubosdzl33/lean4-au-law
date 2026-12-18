@@ -1,0 +1,89 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "90SL",
+  "provision_key": "v3:c7e780eb57469c40fe7a7223fd1a34c942cc2c1f7647a2220c770e18600575cd",
+  "provision_sha256": "bf5cf3a4878d1d20d1be5394f577b75572bef2d39e413cefb8c6eb071963b8aa",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "90SL": {
+      "start": 0,
+      "end": 703,
+      "sha256": "bf5cf3a4878d1d20d1be5394f577b75572bef2d39e413cefb8c6eb071963b8aa"
+    },
+    "90SL(1)": {
+      "start": 42,
+      "end": 488,
+      "sha256": "7b78b720e8cf1e46382d5dc5f221c7e3bfe24ebc9329e4015c4e642540234436"
+    },
+    "90SL(2)": {
+      "start": 488,
+      "end": 703,
+      "sha256": "a5ac73de4e7f4356780772468eae63d82465684fea17f69ef2a0ad8ff435b4e7"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_defacto_declaration_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "afterBreakdown",
+        "betweenParties",
+        "existingPropertyRights",
+        "threshold90SB",
+        "geography90SK"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterBreakdown"
+          },
+          {
+            "var": "betweenParties"
+          },
+          {
+            "var": "existingPropertyRights"
+          },
+          {
+            "var": "threshold90SB"
+          },
+          {
+            "var": "geography90SK"
+          }
+        ]
+      },
+      "review_note": "Subsection 90SL(1) permits a declaration of existing title or rights after breakdown in proceedings between the parties, subject to 90SB and 90SK.",
+      "passage_ids": [
+        "90SL",
+        "90SL(1)"
+      ]
+    },
+    {
+      "id": "family_defacto_consequential_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "declarationMade",
+        "orderGivesEffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "declarationMade"
+          },
+          {
+            "var": "orderGivesEffect"
+          }
+        ]
+      },
+      "review_note": "Subsection 90SL(2) permits consequential orders giving effect to the declaration, including sale, partition and possession.",
+      "passage_ids": [
+        "90SL",
+        "90SL(2)"
+      ]
+    }
+  ]
+}

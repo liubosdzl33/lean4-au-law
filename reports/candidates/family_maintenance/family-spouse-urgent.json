@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:01:39.465175+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "77",
+  "provision_key": "v3:7bcc9ebd829caa125a8b3c16503a9d48e320076daf96bc3754f7bd50362efa60",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 77 Urgent spousal maintenance cases",
+  "extractor_version": 5,
+  "provision_sha256": "38458dfd27f73b973e0d52dc79d81a65f5c11b9b63fe4bc9f7ef2efb93eb79bb",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 452,
+    "sha256": "38458dfd27f73b973e0d52dc79d81a65f5c11b9b63fe4bc9f7ef2efb93eb79bb"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may the court order urgent spousal maintenance under section 77?",
+  "usage": {
+    "elapsed_ms": 2592.99,
+    "prompt_sha256": "e2788db7094d7a1bb679545296af031962d12982ac4932a29ad1223f65bde350",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 382,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 213,
+    "load_duration_ns": 131633151
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2592.99,
+        "prompt_sha256": "e2788db7094d7a1bb679545296af031962d12982ac4932a29ad1223f65bde350",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 382,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 213,
+        "load_duration_ns": 131633151
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "urgent_spousal_maintenance",
+    "meaning": "true means the court may order payment of a periodic sum or other sums pending the disposal of proceedings",
+    "inputs": [
+      "immediate_need",
+      "not_practicable_to_determine_order",
+      "proceedings_with_respect_to_maintenance"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "immediate_need",
+          "value": true
+        },
+        {
+          "input": "not_practicable_to_determine_order",
+          "value": true
+        },
+        {
+          "input": "proceedings_with_respect_to_maintenance",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "the court's discretion in determining what is reasonable is not modeled",
+      "the definition of 'immediate need' is not explicitly defined in the text",
+      "the concept of 'not practicable to determine order' is not quantified"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "immediate_need"
+      },
+      {
+        "var": "not_practicable_to_determine_order"
+      },
+      {
+        "var": "proceedings_with_respect_to_maintenance"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 452,
+    "sha256": "38458dfd27f73b973e0d52dc79d81a65f5c11b9b63fe4bc9f7ef2efb93eb79bb"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

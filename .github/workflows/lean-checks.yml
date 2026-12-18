@@ -21,6 +21,12 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check family maintenance and property
+        run: |
+          python3 tools/check_family_maintenance.py --check --verify-lean
+          python3 tools/check_rule_conflicts.py --check
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/family_maintenance.json --output reports/family_maintenance_comparisons.json --check
+          python3 tools/audit_draft_usage.py --batch reports/family_maintenance_checkpoint.json,reports/candidates/family_maintenance --batch reports/family_maintenance_retry_checkpoint.json,reports/candidates/family_maintenance_retry --output reports/family_maintenance_usage.json --check
       - name: Run README example
         run: lake env lean examples/ReadCivilHearsay.lean
       - uses: actions/setup-node@v4

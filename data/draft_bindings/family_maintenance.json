@@ -1,0 +1,1086 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-liability.json",
+      "reviewed_rule": "family_spousal_liability_conditions",
+      "variables": [
+        "age",
+        "child",
+        "considered",
+        "other"
+      ],
+      "candidate_bindings": {
+        "care_child_under_18": {
+          "var": "child"
+        },
+        "age_or_incapacity": {
+          "var": "age"
+        },
+        "other_adequate_reason": {
+          "var": "other"
+        },
+        "relevant_matter_considered": {
+          "var": "considered"
+        }
+      },
+      "reviewed_bindings": {
+        "reasonablyAble": true,
+        "unableAdequately": true,
+        "childCareUnder18": {
+          "var": "child"
+        },
+        "ageOrIncapacity": {
+          "var": "age"
+        },
+        "otherAdequateReason": {
+          "var": "other"
+        }
+      },
+      "assumptions": "Assume reasonable ability and inadequate support. The draft treats consideration as a Boolean gate; the reviewed rule leaves assessment of relevant matters external."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-bankruptcy.json",
+      "reviewed_rule": "family_spousal_bankruptcy_transfer",
+      "variables": [
+        "bankrupt",
+        "liability",
+        "order",
+        "vested"
+      ],
+      "candidate_bindings": {
+        "court_order_made": {
+          "var": "order"
+        },
+        "property_vested": {
+          "var": "vested"
+        },
+        "bankruptcy_property_exists": {
+          "and": [
+            {
+              "var": "bankrupt"
+            },
+            {
+              "var": "vested"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "liability": {
+          "var": "liability"
+        },
+        "bankrupt": {
+          "var": "bankrupt"
+        },
+        "courtOrdersTransfer": {
+          "var": "order"
+        },
+        "vestedProperty": {
+          "var": "vested"
+        }
+      },
+      "assumptions": "Assume the order is under the relevant Part and concerns transfer. Liability is separately supplied."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-join-bankruptcy.json",
+      "reviewed_rule": "family_spousal_bankruptcy_join",
+      "variables": [
+        "application",
+        "atApplication",
+        "creditors",
+        "laterBeforeFinal",
+        "trustee"
+      ],
+      "candidate_bindings": {
+        "application_made": {
+          "var": "application"
+        },
+        "party_was_bankrupt": {
+          "var": "atApplication"
+        },
+        "party_became_bankrupt_after_application": {
+          "var": "laterBeforeFinal"
+        },
+        "trustee_applies_to_join": {
+          "var": "trustee"
+        },
+        "court_satisfied_interests_affected": {
+          "var": "creditors"
+        }
+      },
+      "reviewed_bindings": {
+        "maintenanceApplication": {
+          "var": "application"
+        },
+        "insolvencyAtOrBeforeFinal": {
+          "or": [
+            {
+              "var": "atApplication"
+            },
+            {
+              "var": "laterBeforeFinal"
+            }
+          ]
+        },
+        "trusteeApplies": {
+          "var": "trustee"
+        },
+        "creditorsMayBeAffected": {
+          "var": "creditors"
+        }
+      },
+      "assumptions": "Application concerns maintenance between spouses. Later bankruptcy means before final determination."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-submission.json",
+      "reviewed_rule": "family_spousal_bankruptcy_submission",
+      "variables": [
+        "maintenance",
+        "property",
+        "trustee"
+      ],
+      "candidate_bindings": {
+        "bankruptcy_trustee_is_party_to_proceedings": {
+          "var": "trustee"
+        },
+        "maintenance_of_party_to_marriage": {
+          "var": "maintenance"
+        }
+      },
+      "reviewed_bindings": {
+        "trusteeParty": {
+          "var": "trustee"
+        },
+        "submissionAboutRelevantProperty": {
+          "var": "property"
+        }
+      },
+      "assumptions": "Assume a bankrupt spouse is making the submission. Maintenance proceedings and connection to vested property are separate findings."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-leave.json",
+      "reviewed_rule": "family_spousal_bankruptcy_leave_necessary",
+      "variables": [
+        "exceptional"
+      ],
+      "candidate_bindings": {
+        "exceptional_circumstances": {
+          "var": "exceptional"
+        }
+      },
+      "reviewed_bindings": {
+        "exceptionalCircumstances": {
+          "var": "exceptional"
+        }
+      },
+      "assumptions": "Compare the necessary condition for leave, not a duty to grant it."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-join-insolvency.json",
+      "reviewed_rule": "family_spousal_insolvency_join",
+      "variables": [
+        "application",
+        "creditors",
+        "debtor",
+        "trustee"
+      ],
+      "candidate_bindings": {
+        "application_made": {
+          "var": "application"
+        },
+        "debtor_party_subject_to_insolvency": {
+          "var": "debtor"
+        },
+        "trustee_applies_to_join": {
+          "var": "trustee"
+        },
+        "court_satisfied_credits_affected": {
+          "var": "creditors"
+        }
+      },
+      "reviewed_bindings": {
+        "maintenanceApplication": {
+          "var": "application"
+        },
+        "insolvencyAtOrBeforeFinal": {
+          "var": "debtor"
+        },
+        "trusteeApplies": {
+          "var": "trustee"
+        },
+        "creditorsMayBeAffected": {
+          "var": "creditors"
+        }
+      },
+      "assumptions": "Debtor status means subject to an agreement at application or before final determination."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-insolvency-submission.json",
+      "reviewed_rule": "family_spousal_insolvency_submission",
+      "variables": [
+        "party",
+        "property",
+        "trustee"
+      ],
+      "candidate_bindings": {
+        "trustee_party": {
+          "var": "trustee"
+        },
+        "party_to_marriage": {
+          "var": "party"
+        },
+        "property_subject_to_agreement": {
+          "var": "property"
+        }
+      },
+      "reviewed_bindings": {
+        "trusteeParty": {
+          "var": "trustee"
+        },
+        "submissionAboutRelevantProperty": {
+          "var": "property"
+        }
+      },
+      "assumptions": "Assume the submitting person is the debtor spouse. The reviewed rule concerns property subject to the agreement."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-insolvency-leave.json",
+      "reviewed_rule": "family_spousal_insolvency_leave_necessary",
+      "variables": [
+        "exceptional"
+      ],
+      "candidate_bindings": {
+        "exceptional_circumstances": {
+          "var": "exceptional"
+        }
+      },
+      "reviewed_bindings": {
+        "exceptionalCircumstances": {
+          "var": "exceptional"
+        }
+      },
+      "assumptions": "Exceptional circumstances are necessary for leave."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-final.json",
+      "reviewed_rule": "family_spousal_final",
+      "variables": [
+        "nonInterim",
+        "order",
+        "withdrawnOrDismissed"
+      ],
+      "candidate_bindings": {
+        "application_is_withdrawn_or_dismissed": {
+          "var": "withdrawnOrDismissed"
+        },
+        "order_is_made_as_result": {
+          "var": "order"
+        }
+      },
+      "reviewed_bindings": {
+        "withdrawn": {
+          "var": "withdrawnOrDismissed"
+        },
+        "dismissed": false,
+        "nonInterimOrder": {
+          "and": [
+            {
+              "var": "order"
+            },
+            {
+              "var": "nonInterim"
+            }
+          ]
+        }
+      },
+      "assumptions": "The order results from the application. Non-interim status is a separate finding."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-pension.json",
+      "reviewed_rule": "family_spousal_pension_disregard",
+      "variables": [
+        "allowance",
+        "benefit",
+        "pension",
+        "recipient"
+      ],
+      "candidate_bindings": {
+        "income_tested_pension": {
+          "and": [
+            {
+              "var": "recipient"
+            },
+            {
+              "var": "pension"
+            }
+          ]
+        },
+        "income_tested_allowance": {
+          "and": [
+            {
+              "var": "recipient"
+            },
+            {
+              "var": "allowance"
+            }
+          ]
+        },
+        "income_tested_benefit": {
+          "and": [
+            {
+              "var": "recipient"
+            },
+            {
+              "var": "benefit"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "recipientEntitlement": {
+          "var": "recipient"
+        },
+        "incomeTested": {
+          "or": [
+            {
+              "var": "pension"
+            },
+            {
+              "var": "allowance"
+            },
+            {
+              "var": "benefit"
+            }
+          ]
+        }
+      },
+      "assumptions": "Each benefit category denotes an income-tested entitlement. Any one can engage the disregard."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-urgent.json",
+      "reviewed_rule": "family_spousal_urgent",
+      "variables": [
+        "impracticable",
+        "need",
+        "proceedings"
+      ],
+      "candidate_bindings": {
+        "immediate_need": {
+          "var": "need"
+        },
+        "not_practicable_to_determine_order": {
+          "var": "impracticable"
+        },
+        "proceedings_with_respect_to_maintenance": {
+          "var": "proceedings"
+        }
+      },
+      "reviewed_bindings": {
+        "maintenanceProceedings": {
+          "var": "proceedings"
+        },
+        "immediateNeed": {
+          "var": "need"
+        },
+        "immediateDeterminationImpracticable": {
+          "var": "impracticable"
+        }
+      },
+      "assumptions": "Need concerns immediate financial assistance and impracticability concerns immediate determination."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-specify.json",
+      "reviewed_rule": "family_spousal_specification_required",
+      "variables": [
+        "act",
+        "lump",
+        "property",
+        "purpose"
+      ],
+      "candidate_bindings": {
+        "order_made_under_act": {
+          "var": "act"
+        },
+        "payment_or_transfer": {
+          "or": [
+            {
+              "var": "lump"
+            },
+            {
+              "var": "property"
+            }
+          ]
+        },
+        "purpose_for_maintenance": {
+          "var": "purpose"
+        }
+      },
+      "reviewed_bindings": {
+        "actOrder": {
+          "var": "act"
+        },
+        "lumpSum": {
+          "var": "lump"
+        },
+        "propertyTransferOrSettlement": {
+          "var": "property"
+        },
+        "maintenancePurpose": {
+          "var": "purpose"
+        }
+      },
+      "assumptions": "Payment means a lump sum and property means transfer or settlement. Purpose includes one of several purposes."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-specify-default.json",
+      "reviewed_rule": "family_spousal_deemed_no_maintenance",
+      "variables": [
+        "expressed",
+        "kind",
+        "portion"
+      ],
+      "candidate_bindings": {
+        "order_not_expressed_to_apply": {
+          "not": {
+            "var": "expressed"
+          }
+        },
+        "order_expressed_to_apply_but_does_not_comply": {
+          "and": [
+            {
+              "var": "expressed"
+            },
+            {
+              "not": {
+                "var": "portion"
+              }
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "kindOfOrder": {
+          "var": "kind"
+        },
+        "expressedUnderSection": {
+          "var": "expressed"
+        },
+        "specifiesPortion": {
+          "var": "portion"
+        }
+      },
+      "assumptions": "Assume an order of the kind in 77A(1)(a). Portion means the attributable portion or value specified.",
+      "domain": {
+        "var": "kind"
+      }
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-declare.json",
+      "reviewed_rule": "family_spousal_declaration_power",
+      "variables": [
+        "proceedings",
+        "rights"
+      ],
+      "candidate_bindings": {
+        "proceeding_between_parties_to_marriage": {
+          "var": "proceedings"
+        },
+        "respect_to_existing_title_or_rights_in_property": {
+          "var": "rights"
+        }
+      },
+      "reviewed_bindings": {
+        "proceedingsBetweenSpouses": {
+          "var": "proceedings"
+        },
+        "existingPropertyRights": {
+          "var": "rights"
+        }
+      },
+      "assumptions": "Rights means existing title or rights in property."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-consequential.json",
+      "reviewed_rule": "family_spousal_consequential_power",
+      "variables": [
+        "declaration"
+      ],
+      "candidate_bindings": {
+        "declaration_made": {
+          "var": "declaration"
+        }
+      },
+      "reviewed_bindings": {
+        "declarationMade": {
+          "var": "declaration"
+        },
+        "orderGivesEffect": true
+      },
+      "assumptions": "Assume the proposed consequential order gives effect to the declaration."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-threshold.json",
+      "reviewed_rule": "family_defacto_threshold",
+      "variables": [
+        "child",
+        "contributions",
+        "justice",
+        "registered",
+        "years"
+      ],
+      "candidate_bindings": {
+        "period_at_least_2_years": {
+          "var": "years"
+        },
+        "child_of_de_facto_relationship": {
+          "var": "child"
+        },
+        "substantial_contributions_and_serious_injustice": {
+          "and": [
+            {
+              "var": "contributions"
+            },
+            {
+              "var": "justice"
+            }
+          ]
+        },
+        "relationship_registered": {
+          "var": "registered"
+        }
+      },
+      "reviewed_bindings": {
+        "twoYears": {
+          "var": "years"
+        },
+        "childOfRelationship": {
+          "var": "child"
+        },
+        "substantialContributions": {
+          "var": "contributions"
+        },
+        "seriousInjustice": {
+          "var": "justice"
+        },
+        "registered": {
+          "var": "registered"
+        }
+      },
+      "assumptions": "Contributions are substantial and of the statutory kind. Justice means serious injustice from refusal."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-geography.json",
+      "reviewed_rule": "family_defacto_maintenance_geo_ordinary",
+      "variables": [
+        "breakdown",
+        "contributions",
+        "disapplied",
+        "resident",
+        "third"
+      ],
+      "candidate_bindings": {
+        "participating_jurisdiction_at_application_time": {
+          "var": "resident"
+        },
+        "residence_during_de_facto_relationship": {
+          "var": "third"
+        },
+        "substantial_contributions": {
+          "var": "contributions"
+        }
+      },
+      "reviewed_bindings": {
+        "residentAtApplication": {
+          "var": "resident"
+        },
+        "bothResidentThird": {
+          "var": "third"
+        },
+        "substantialContributions": {
+          "var": "contributions"
+        },
+        "residentAtBreakdown": {
+          "var": "breakdown"
+        },
+        "additionalRequirementDisapplied": {
+          "var": "disapplied"
+        }
+      },
+      "assumptions": "Residence at application includes participation. Third denotes both parties\u2019 qualifying one-third residence. The draft omits breakdown and proclamation alternatives."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-power.json",
+      "reviewed_rule": "family_defacto_order_power",
+      "variables": [
+        "breakdown",
+        "geography",
+        "threshold"
+      ],
+      "candidate_bindings": {
+        "relationship_breakdown": {
+          "var": "breakdown"
+        },
+        "geographical_requirement_satisfied": {
+          "var": "geography"
+        },
+        "section_90sb_matter_satisfied": {
+          "var": "threshold"
+        }
+      },
+      "reviewed_bindings": {
+        "afterBreakdown": {
+          "var": "breakdown"
+        },
+        "threshold90SB": {
+          "var": "threshold"
+        },
+        "geography90SD": {
+          "var": "geography"
+        }
+      },
+      "assumptions": "Assume proceedings and the remaining Division requirements are satisfied. The result is discretionary power."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-join-bankruptcy.json",
+      "reviewed_rule": "family_defacto_bankruptcy_join",
+      "variables": [
+        "application",
+        "atApplication",
+        "creditors",
+        "laterBeforeFinal",
+        "trustee"
+      ],
+      "candidate_bindings": {
+        "application_made": {
+          "var": "application"
+        },
+        "party_bankrupt_at_application": {
+          "var": "atApplication"
+        },
+        "party_became_bankrupt_after_application": {
+          "var": "laterBeforeFinal"
+        },
+        "trustee_applies_to_join": {
+          "var": "trustee"
+        },
+        "court_satisfied_credits_affected": {
+          "var": "creditors"
+        }
+      },
+      "reviewed_bindings": {
+        "maintenanceApplication": {
+          "var": "application"
+        },
+        "insolvencyAtOrBeforeFinal": {
+          "or": [
+            {
+              "var": "atApplication"
+            },
+            {
+              "var": "laterBeforeFinal"
+            }
+          ]
+        },
+        "trusteeApplies": {
+          "var": "trustee"
+        },
+        "creditorsMayBeAffected": {
+          "var": "creditors"
+        }
+      },
+      "assumptions": "The application concerns maintenance between the parties. Later bankruptcy is before final determination."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-join-insolvency.json",
+      "reviewed_rule": "family_defacto_insolvency_join",
+      "variables": [
+        "application",
+        "creditors",
+        "debtor",
+        "trustee"
+      ],
+      "candidate_bindings": {
+        "application_made": {
+          "var": "application"
+        },
+        "debtor_party_insolvency": {
+          "var": "debtor"
+        },
+        "trustee_applies": {
+          "var": "trustee"
+        },
+        "court_satisfied": {
+          "var": "creditors"
+        }
+      },
+      "reviewed_bindings": {
+        "maintenanceApplication": {
+          "var": "application"
+        },
+        "insolvencyAtOrBeforeFinal": {
+          "var": "debtor"
+        },
+        "trusteeApplies": {
+          "var": "trustee"
+        },
+        "creditorsMayBeAffected": {
+          "var": "creditors"
+        }
+      },
+      "assumptions": "Debtor denotes qualifying insolvency agreement status at application or before final determination."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-liability.json",
+      "reviewed_rule": "family_defacto_maintenance_conditions",
+      "variables": [
+        "able",
+        "age",
+        "child",
+        "jurisdiction",
+        "other",
+        "unable"
+      ],
+      "candidate_bindings": {
+        "court_satisfied": {
+          "var": "jurisdiction"
+        },
+        "party_reasonably_able": {
+          "var": "able"
+        },
+        "second_party_unable_support": {
+          "var": "unable"
+        },
+        "child_care": {
+          "var": "child"
+        },
+        "age_or_incapacity": {
+          "var": "age"
+        },
+        "other_adequate_reason": {
+          "var": "other"
+        }
+      },
+      "reviewed_bindings": {
+        "jurisdictionEstablished": {
+          "var": "jurisdiction"
+        },
+        "reasonablyAble": {
+          "var": "able"
+        },
+        "unableAdequately": {
+          "var": "unable"
+        },
+        "childCareUnder18": {
+          "var": "child"
+        },
+        "ageOrIncapacity": {
+          "var": "age"
+        },
+        "otherAdequateReason": {
+          "var": "other"
+        }
+      },
+      "assumptions": "Jurisdiction includes section 44 and sections 90SB and 90SD. The inability must arise from one listed reason."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-pension.json",
+      "reviewed_rule": "family_defacto_pension_disregard",
+      "variables": [
+        "allowance",
+        "benefit",
+        "pension",
+        "recipient"
+      ],
+      "candidate_bindings": {
+        "income_tested_pension": {
+          "and": [
+            {
+              "var": "recipient"
+            },
+            {
+              "var": "pension"
+            }
+          ]
+        },
+        "income_tested_allowance": {
+          "and": [
+            {
+              "var": "recipient"
+            },
+            {
+              "var": "allowance"
+            }
+          ]
+        },
+        "income_tested_benefit": {
+          "and": [
+            {
+              "var": "recipient"
+            },
+            {
+              "var": "benefit"
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "recipientEntitlement": {
+          "var": "recipient"
+        },
+        "incomeTested": {
+          "or": [
+            {
+              "var": "pension"
+            },
+            {
+              "var": "allowance"
+            },
+            {
+              "var": "benefit"
+            }
+          ]
+        }
+      },
+      "assumptions": "Each benefit category denotes an income-tested entitlement. Any one can engage the disregard."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-urgent.json",
+      "reviewed_rule": "family_defacto_urgent",
+      "variables": [
+        "geography",
+        "impracticable",
+        "need",
+        "threshold"
+      ],
+      "candidate_bindings": {
+        "immediate_need": {
+          "var": "need"
+        },
+        "not_practicable_to_determine": {
+          "var": "impracticable"
+        },
+        "satisfied_geographical_requirement": {
+          "var": "geography"
+        },
+        "satisfied_at_least_one_matter": {
+          "var": "threshold"
+        }
+      },
+      "reviewed_bindings": {
+        "maintenanceProceedings": true,
+        "immediateNeed": {
+          "var": "need"
+        },
+        "immediateDeterminationImpracticable": {
+          "var": "impracticable"
+        }
+      },
+      "assumptions": "Assume proceedings within the Division and the section 90SB and 90SD jurisdiction gates are satisfied.",
+      "domain": {
+        "and": [
+          {
+            "var": "geography"
+          },
+          {
+            "var": "threshold"
+          }
+        ]
+      }
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-specify.json",
+      "reviewed_rule": "family_defacto_specification_required",
+      "variables": [
+        "act",
+        "lump",
+        "property",
+        "purpose"
+      ],
+      "candidate_bindings": {
+        "order_made_under_act": {
+          "var": "act"
+        },
+        "payment_or_transfer": {
+          "or": [
+            {
+              "var": "lump"
+            },
+            {
+              "var": "property"
+            }
+          ]
+        },
+        "purpose_for_maintenance": {
+          "var": "purpose"
+        }
+      },
+      "reviewed_bindings": {
+        "actOrder": {
+          "var": "act"
+        },
+        "lumpSum": {
+          "var": "lump"
+        },
+        "propertyTransferOrSettlement": {
+          "var": "property"
+        },
+        "maintenancePurpose": {
+          "var": "purpose"
+        }
+      },
+      "assumptions": "Payment means a lump sum and property means transfer or settlement. Maintenance purpose may be one of several."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance_retry/family-defacto-specify-default.json",
+      "reviewed_rule": "family_defacto_deemed_no_maintenance",
+      "variables": [
+        "expressed",
+        "kind",
+        "portion"
+      ],
+      "candidate_bindings": {
+        "order_kind_refers_to_1a": {
+          "var": "kind"
+        },
+        "order_not_expressed_to_apply": {
+          "not": {
+            "var": "expressed"
+          }
+        },
+        "order_expressed_to_not_comply_with_1d": {
+          "and": [
+            {
+              "var": "expressed"
+            },
+            {
+              "not": {
+                "var": "portion"
+              }
+            }
+          ]
+        }
+      },
+      "reviewed_bindings": {
+        "kindOfOrder": {
+          "var": "kind"
+        },
+        "expressedUnderSection": {
+          "var": "expressed"
+        },
+        "specifiesPortion": {
+          "var": "portion"
+        }
+      },
+      "assumptions": "Kind denotes an order under 90SH(1)(a); portion means the attributable portion or value."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-property-geography.json",
+      "reviewed_rule": "family_defacto_property_geo_ordinary",
+      "variables": [
+        "breakdown",
+        "contributions",
+        "resident",
+        "third"
+      ],
+      "candidate_bindings": {
+        "application_time_participating_jurisdiction": {
+          "var": "resident"
+        },
+        "residence_during_de_facto_relationship": {
+          "var": "third"
+        },
+        "substantial_contributions": {
+          "var": "contributions"
+        },
+        "alternative_condition_met": {
+          "var": "breakdown"
+        }
+      },
+      "reviewed_bindings": {
+        "residentAtApplication": {
+          "var": "resident"
+        },
+        "bothResidentThird": {
+          "var": "third"
+        },
+        "substantialContributions": {
+          "var": "contributions"
+        },
+        "residentAtBreakdown": {
+          "var": "breakdown"
+        },
+        "additionalRequirementDisapplied": false
+      },
+      "assumptions": "Assume no effective proclamation. Residence includes participating jurisdiction status at application; breakdown means both parties\u2019 qualifying residence."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-declare.json",
+      "reviewed_rule": "family_defacto_declaration_power",
+      "variables": [
+        "between",
+        "breakdown",
+        "geography",
+        "rights",
+        "threshold"
+      ],
+      "candidate_bindings": {
+        "proceedings_between_parties": {
+          "var": "between"
+        },
+        "breakdown_of_de_facto_relationship": {
+          "var": "breakdown"
+        },
+        "existing_title_or_rights": {
+          "var": "rights"
+        },
+        "geographical_requirement_satisfied": {
+          "var": "geography"
+        },
+        "court_satisfied_one_matter": {
+          "var": "threshold"
+        }
+      },
+      "reviewed_bindings": {
+        "afterBreakdown": {
+          "var": "breakdown"
+        },
+        "betweenParties": {
+          "var": "between"
+        },
+        "existingPropertyRights": {
+          "var": "rights"
+        },
+        "threshold90SB": {
+          "var": "threshold"
+        },
+        "geography90SK": {
+          "var": "geography"
+        }
+      },
+      "assumptions": "Rights means existing title or rights in property. Threshold and geography denote sections 90SB and 90SK."
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-consequential.json",
+      "reviewed_rule": "family_defacto_consequential_power",
+      "variables": [
+        "declaration",
+        "power"
+      ],
+      "candidate_bindings": {
+        "declaration_made": {
+          "var": "declaration"
+        },
+        "court_has_power": {
+          "var": "power"
+        }
+      },
+      "reviewed_bindings": {
+        "declarationMade": {
+          "var": "declaration"
+        },
+        "orderGivesEffect": true
+      },
+      "assumptions": "Assume the proposed consequential order gives effect to the declaration. The draft adds a court-power input."
+    }
+  ]
+}

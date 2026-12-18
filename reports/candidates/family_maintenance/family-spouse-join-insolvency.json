@@ -1,0 +1,111 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:01:00.966680+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "74",
+  "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 74 Power of court in spousal maintenance proceedings",
+  "extractor_version": 5,
+  "provision_sha256": "e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2",
+  "focus": "5",
+  "focus_span": {
+    "start": 1460,
+    "end": 2330,
+    "sha256": "494cc7aaa649656c78b4270a1c0c87b8ee194c9ea8f02853b099c3f308df7cf6"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must the trustee of a personal insolvency agreement be joined under subsection 74(5)?",
+  "usage": {
+    "elapsed_ms": 2524.99,
+    "prompt_sha256": "bc29c5acf52d3381a65786d884b1c41d7b22854c5e188a7f6795c2835bb87c93",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 501,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 235,
+    "load_duration_ns": 130896299
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2524.99,
+        "prompt_sha256": "bc29c5acf52d3381a65786d884b1c41d7b22854c5e188a7f6795c2835bb87c93",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 501,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 235,
+        "load_duration_ns": 130896299
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "must_join_trustee",
+    "meaning": "true means the trustee must be joined as a party to the proceedings",
+    "inputs": [
+      "application_made",
+      "debtor_party_subject_to_insolvency",
+      "trustee_applies_to_join",
+      "court_satisfied_credits_affected"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "application_made",
+          "value": true
+        },
+        {
+          "input": "debtor_party_subject_to_insolvency",
+          "value": true
+        },
+        {
+          "input": "trustee_applies_to_join",
+          "value": true
+        },
+        {
+          "input": "court_satisfied_credits_affected",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L4, L6, L7",
+    "limitations": [
+      "the condition of the debtor party being subject to a personal insolvency agreement is time-sensitive (at application or after)",
+      "the trustee's application to join is a required condition",
+      "the court's satisfaction is a discretionary condition based on creditor interests"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "application_made"
+      },
+      {
+        "var": "debtor_party_subject_to_insolvency"
+      },
+      {
+        "var": "trustee_applies_to_join"
+      },
+      {
+        "var": "court_satisfied_credits_affected"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1460,
+    "end": 2249,
+    "sha256": "8a25215bdc5bc9a56f38917f4795a18a6ecb4200326c3ed36a0e304b941cd223"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

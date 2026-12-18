@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:01:23.878496+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "75",
+  "provision_key": "v3:9ea137c2fb4b054d93372c4e47a6932d27c71caf2e450967b51cdc3120d3e499",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 75 Matters to be taken into consideration in relation to spousal maintenance",
+  "extractor_version": 5,
+  "provision_sha256": "11047e6784b477f511a59752ff921442bad832d11986408d8f669414a2639194",
+  "focus": "3",
+  "focus_span": {
+    "start": 3841,
+    "end": 4039,
+    "sha256": "7fa361783fb78299560d32ef949ceb5ef6b51ae2bbdbd72e217a8ff73ee64ad5"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What entitlement must the court disregard under subsection 75(3)?",
+  "usage": {
+    "elapsed_ms": 1756.9,
+    "prompt_sha256": "ca1c1a0745c132d2c5fde1ee48e042daa086736568834e55590e9085c44c7a8f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 328,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 165,
+    "load_duration_ns": 138486791
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1756.9,
+        "prompt_sha256": "ca1c1a0745c132d2c5fde1ee48e042daa086736568834e55590e9085c44c7a8f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 328,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 165,
+        "load_duration_ns": 138486791
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "disregard_income_tested_entitlement",
+    "meaning": "true means the court must disregard the entitlement",
+    "inputs": [
+      "income_tested_pension",
+      "income_tested_allowance",
+      "income_tested_benefit"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "income_tested_pension",
+          "value": true
+        },
+        {
+          "input": "income_tested_allowance",
+          "value": true
+        },
+        {
+          "input": "income_tested_benefit",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "does not model the specific party whose maintenance is under consideration",
+      "does not model the jurisdiction under section 74"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "income_tested_pension"
+      },
+      {
+        "var": "income_tested_allowance"
+      },
+      {
+        "var": "income_tested_benefit"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 3841,
+    "end": 4038,
+    "sha256": "0a2e66b781d0ac07b9390a3f78d0c2582c8fe772f1b6262e8f39ef0316b20b7b"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

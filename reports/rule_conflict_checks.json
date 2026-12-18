@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "a18cdec6b378f6f66dbdab8a7fecd063e53b6dce196adcc373e4d7bbc41579b1",
+  "scenarios_sha256": "ec527e0443b68163bb39d9c3cb3513ba3058ac845f2762bb1848a37bcc8b4c91",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -27030,6 +27030,503 @@
           "source_key": "freedom-of-information-act-1982",
           "provision": "47H",
           "sha256": "27192a06b0f90da1384fd1426410992b062c3e17efa16d8034c565bbd00d5759"
+        }
+      ]
+    },
+    {
+      "id": "family-maintenance-ability",
+      "interpretation": "Section 72(1) liability cannot arise without reasonable ability to maintain.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 7,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_spousal_liability_conditions",
+          "source_key": "family-law-act-1975",
+          "provision": "72",
+          "sha256": "4b0b03ba787cd885d86e3007e97e024e8d35ea17eb98600b6f3b4b75e93f0b17"
+        }
+      ]
+    },
+    {
+      "id": "family-maintenance-reason",
+      "interpretation": "The section 72(1) inability must arise for a listed reason.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 7,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_spousal_liability_conditions",
+          "source_key": "family-law-act-1975",
+          "provision": "72",
+          "sha256": "4b0b03ba787cd885d86e3007e97e024e8d35ea17eb98600b6f3b4b75e93f0b17"
+        }
+      ]
+    },
+    {
+      "id": "family-maintenance-spousal-join",
+      "interpretation": "Mandatory bankruptcy joinder requires a trustee application.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_spousal_bankruptcy_join",
+          "source_key": "family-law-act-1975",
+          "provision": "74",
+          "sha256": "f936927c0dc43bb0dd9fd604b730939b4d16c8306a32b0b30d038d8fdac9dd72"
+        }
+      ]
+    },
+    {
+      "id": "family-maintenance-spousal-leave",
+      "interpretation": "A submission with leave and a submission barred for lack of leave are distinct outcomes.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_spousal_bankruptcy_submission",
+          "source_key": "family-law-act-1975",
+          "provision": "74",
+          "sha256": "c7a6e776012fd6c1ffe99cc53f21e64bcc6ec027a4bb5c3d28d2614a20c74e36"
+        }
+      ]
+    },
+    {
+      "id": "family-maintenance-spousal-urgent",
+      "interpretation": "The urgent power requires immediate determination to be impracticable.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_spousal_urgent",
+          "source_key": "family-law-act-1975",
+          "provision": "77",
+          "sha256": "15da0b6f1e4f41ffab46e45241f79890b55794626713ae0d24be026e66dfdfab"
+        }
+      ]
+    },
+    {
+      "id": "family-maintenance-spousal-specification",
+      "interpretation": "An order requiring specification may be made without the required expression or allocation, triggering the statutory deeming rule.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 12,
+      "barred": 18,
+      "overlap": 9,
+      "witnesses": [
+        {
+          "act": true,
+          "lump": false,
+          "prop": true,
+          "purpose": true,
+          "express": false,
+          "portion": false
+        },
+        {
+          "act": true,
+          "lump": false,
+          "prop": true,
+          "purpose": true,
+          "express": false,
+          "portion": true
+        },
+        {
+          "act": true,
+          "lump": false,
+          "prop": true,
+          "purpose": true,
+          "express": true,
+          "portion": false
+        },
+        {
+          "act": true,
+          "lump": true,
+          "prop": false,
+          "purpose": true,
+          "express": false,
+          "portion": false
+        },
+        {
+          "act": true,
+          "lump": true,
+          "prop": false,
+          "purpose": true,
+          "express": false,
+          "portion": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_spousal_deemed_no_maintenance",
+          "source_key": "family-law-act-1975",
+          "provision": "77A",
+          "sha256": "89781998e26198fc8390b77940ccfa7e2ed619dc3506da44ce4e43fa911c6614"
+        },
+        {
+          "id": "family_spousal_specification_required",
+          "source_key": "family-law-act-1975",
+          "provision": "77A",
+          "sha256": "7608348814962a0e5964fe2ddba42247ced29163486ebc975501dcda96f80e72"
+        }
+      ]
+    },
+    {
+      "id": "family-maintenance-spousal-compliance",
+      "interpretation": "An order expressed under the section and specifying the attributable portion avoids the default deeming rule.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 18,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_spousal_deemed_no_maintenance",
+          "source_key": "family-law-act-1975",
+          "provision": "77A",
+          "sha256": "89781998e26198fc8390b77940ccfa7e2ed619dc3506da44ce4e43fa911c6614"
+        }
+      ]
+    },
+    {
+      "id": "family-maintenance-defacto-join",
+      "interpretation": "Mandatory bankruptcy joinder requires a trustee application.",
+      "expect": "disjoint",
+      "assignments": 16,
+      "enabled": 1,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_defacto_bankruptcy_join",
+          "source_key": "family-law-act-1975",
+          "provision": "90SE",
+          "sha256": "42de39820044c5161d628a5ebe9e36505c509700da93248b1cbaff90f6d83b7d"
+        }
+      ]
+    },
+    {
+      "id": "family-maintenance-defacto-leave",
+      "interpretation": "A submission with leave and a submission barred for lack of leave are distinct outcomes.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_defacto_bankruptcy_submission",
+          "source_key": "family-law-act-1975",
+          "provision": "90SE",
+          "sha256": "433b7577f05a5425cab3e7c6628fc72098f7a2958bdec1d31b142e5a2e39dc2e"
+        }
+      ]
+    },
+    {
+      "id": "family-maintenance-defacto-urgent",
+      "interpretation": "The urgent power requires immediate determination to be impracticable.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_defacto_urgent",
+          "source_key": "family-law-act-1975",
+          "provision": "90SG",
+          "sha256": "41f0e254fde2fbd562cc0ce710d35e4d52f3f14c7594164ec5d926dfa1a3dd1a"
+        }
+      ]
+    },
+    {
+      "id": "family-maintenance-defacto-specification",
+      "interpretation": "An order requiring specification may be made without the required expression or allocation, triggering the statutory deeming rule.",
+      "expect": "overlap",
+      "assignments": 64,
+      "enabled": 12,
+      "barred": 18,
+      "overlap": 9,
+      "witnesses": [
+        {
+          "act": true,
+          "lump": false,
+          "prop": true,
+          "purpose": true,
+          "express": false,
+          "portion": false
+        },
+        {
+          "act": true,
+          "lump": false,
+          "prop": true,
+          "purpose": true,
+          "express": false,
+          "portion": true
+        },
+        {
+          "act": true,
+          "lump": false,
+          "prop": true,
+          "purpose": true,
+          "express": true,
+          "portion": false
+        },
+        {
+          "act": true,
+          "lump": true,
+          "prop": false,
+          "purpose": true,
+          "express": false,
+          "portion": false
+        },
+        {
+          "act": true,
+          "lump": true,
+          "prop": false,
+          "purpose": true,
+          "express": false,
+          "portion": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_defacto_deemed_no_maintenance",
+          "source_key": "family-law-act-1975",
+          "provision": "90SH",
+          "sha256": "c3b65083ad41536027271b29d230533e245a189fd60b491fd033dc045f3a6a80"
+        },
+        {
+          "id": "family_defacto_specification_required",
+          "source_key": "family-law-act-1975",
+          "provision": "90SH",
+          "sha256": "3ae1562ab7f70a41093d24180441d78991eba8edbcb082da37b2777fa098b875"
+        }
+      ]
+    },
+    {
+      "id": "family-maintenance-defacto-compliance",
+      "interpretation": "An order expressed under the section and specifying the attributable portion avoids the default deeming rule.",
+      "expect": "disjoint",
+      "assignments": 64,
+      "enabled": 18,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_defacto_deemed_no_maintenance",
+          "source_key": "family-law-act-1975",
+          "provision": "90SH",
+          "sha256": "c3b65083ad41536027271b29d230533e245a189fd60b491fd033dc045f3a6a80"
+        }
+      ]
+    },
+    {
+      "id": "family-maintenance-urgent-and-ordinary",
+      "interpretation": "Urgent interim relief and the ordinary liability conditions may coexist. Their effects differ.",
+      "expect": "overlap",
+      "assignments": 256,
+      "enabled": 56,
+      "barred": 32,
+      "overlap": 7,
+      "witnesses": [
+        {
+          "able": true,
+          "unable": true,
+          "child": false,
+          "age": false,
+          "other": true,
+          "proceedings": true,
+          "need": true,
+          "impractical": true
+        },
+        {
+          "able": true,
+          "unable": true,
+          "child": false,
+          "age": true,
+          "other": false,
+          "proceedings": true,
+          "need": true,
+          "impractical": true
+        },
+        {
+          "able": true,
+          "unable": true,
+          "child": false,
+          "age": true,
+          "other": true,
+          "proceedings": true,
+          "need": true,
+          "impractical": true
+        },
+        {
+          "able": true,
+          "unable": true,
+          "child": true,
+          "age": false,
+          "other": false,
+          "proceedings": true,
+          "need": true,
+          "impractical": true
+        },
+        {
+          "able": true,
+          "unable": true,
+          "child": true,
+          "age": false,
+          "other": true,
+          "proceedings": true,
+          "need": true,
+          "impractical": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_spousal_liability_conditions",
+          "source_key": "family-law-act-1975",
+          "provision": "72",
+          "sha256": "4b0b03ba787cd885d86e3007e97e024e8d35ea17eb98600b6f3b4b75e93f0b17"
+        },
+        {
+          "id": "family_spousal_urgent",
+          "source_key": "family-law-act-1975",
+          "provision": "77",
+          "sha256": "15da0b6f1e4f41ffab46e45241f79890b55794626713ae0d24be026e66dfdfab"
+        }
+      ]
+    },
+    {
+      "id": "family-maintenance-contribution",
+      "interpretation": "Contributions alone do not satisfy the section 90SB contribution route.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 29,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_defacto_threshold",
+          "source_key": "family-law-act-1975",
+          "provision": "90SB",
+          "sha256": "e84d4a86e0c462ad6112f749412ab530ab09cfc450574936dfcdb138d7652f81"
+        }
+      ]
+    },
+    {
+      "id": "family-maintenance-geography",
+      "interpretation": "Disapplication of the additional geographical requirement does not remove application-time residence.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 19,
+      "barred": 8,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_defacto_maintenance_geo_ordinary",
+          "source_key": "family-law-act-1975",
+          "provision": "90SD",
+          "sha256": "280d5d9c1e4ac71cceb7220a05be21df419f8090241b13bea9684028e363977e"
+        }
+      ]
+    },
+    {
+      "id": "family-maintenance-jurisdictions",
+      "interpretation": "Sections 90SD and 90SK have parallel geographical conditions for different orders.",
+      "expect": "overlap",
+      "assignments": 32,
+      "enabled": 19,
+      "barred": 19,
+      "overlap": 19,
+      "witnesses": [
+        {
+          "resident": false,
+          "third": false,
+          "contribution": false,
+          "breakdown": true,
+          "disapplied": false
+        },
+        {
+          "resident": false,
+          "third": false,
+          "contribution": true,
+          "breakdown": true,
+          "disapplied": false
+        },
+        {
+          "resident": false,
+          "third": true,
+          "contribution": false,
+          "breakdown": true,
+          "disapplied": false
+        },
+        {
+          "resident": false,
+          "third": true,
+          "contribution": true,
+          "breakdown": true,
+          "disapplied": false
+        },
+        {
+          "resident": true,
+          "third": false,
+          "contribution": false,
+          "breakdown": false,
+          "disapplied": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "family_defacto_maintenance_geo_ordinary",
+          "source_key": "family-law-act-1975",
+          "provision": "90SD",
+          "sha256": "280d5d9c1e4ac71cceb7220a05be21df419f8090241b13bea9684028e363977e"
+        },
+        {
+          "id": "family_defacto_property_geo_ordinary",
+          "source_key": "family-law-act-1975",
+          "provision": "90SK",
+          "sha256": "2ca1109b3af1d55031e8aad130cce494d98519000f92953b2030ddf427c0eee8"
         }
       ]
     }

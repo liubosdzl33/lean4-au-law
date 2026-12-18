@@ -1,0 +1,133 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:01:52.487425+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "77A",
+  "provision_key": "v3:afd5f24bb70ea2c82b48ffecdfcd9cb0d26ad7bb859cbdb923faf33997022522",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 77A Specification in orders of payments etc. for spouse maintenance purposes",
+  "extractor_version": 5,
+  "provision_sha256": "bef64363ede659096f7ddb63dd2141b5bf4b68f53a88b0c582c5cc64c0761950",
+  "focus": "1",
+  "focus_span": {
+    "start": 77,
+    "end": 828,
+    "sha256": "d8288f22a85c25c78002f75ff12f9dc0c1488855fc9911d0f6a5e7cbff11dfd1"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must an order specify maintenance under subsection 77A(1)?",
+  "usage": {
+    "elapsed_ms": 2087.48,
+    "prompt_sha256": "07735e3dd93c0ab1de21b4c7cf3ae10c9b2bfaf67e052a759aa0b69c8aa87ec0",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 487,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 185,
+    "load_duration_ns": 131036301
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2087.48,
+        "prompt_sha256": "07735e3dd93c0ab1de21b4c7cf3ae10c9b2bfaf67e052a759aa0b69c8aa87ec0",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 487,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 185,
+        "load_duration_ns": 131036301
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "must_specify_maintenance",
+    "meaning": "true means the order must specify maintenance as per subsection 77A(1)",
+    "inputs": [
+      "order_made_under_act",
+      "payment_or_transfer",
+      "purpose_for_maintenance"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "order_made_under_act",
+          "value": true
+        },
+        {
+          "input": "payment_or_transfer",
+          "value": true
+        },
+        {
+          "input": "purpose_for_maintenance",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "order_made_under_act",
+          "value": true
+        },
+        {
+          "input": "payment_or_transfer",
+          "value": true
+        },
+        {
+          "input": "purpose_for_maintenance",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L3, L5",
+    "limitations": [
+      "the specific nature of the maintenance provision is not modeled",
+      "the court's discretion in expressing the order is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "order_made_under_act"
+          },
+          {
+            "var": "payment_or_transfer"
+          },
+          {
+            "var": "purpose_for_maintenance"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "order_made_under_act"
+          },
+          {
+            "var": "payment_or_transfer"
+          },
+          {
+            "var": "purpose_for_maintenance"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 77,
+    "end": 593,
+    "sha256": "5a8bd68f2caec39210d4a1be3b360ea7e9baf75c801d7f3567cce7fc8e201fff"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

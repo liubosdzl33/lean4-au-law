@@ -44759,6 +44759,776 @@
       },
       "expect": "overlap",
       "interpretation": "Sections 47H and 47J can independently apply to the same document."
+    },
+    {
+      "id": "family-maintenance-ability",
+      "variables": [
+        "able",
+        "unable",
+        "child",
+        "age",
+        "other"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_spousal_liability_conditions",
+          "inputs": {
+            "reasonablyAble": {
+              "var": "able"
+            },
+            "unableAdequately": {
+              "var": "unable"
+            },
+            "childCareUnder18": {
+              "var": "child"
+            },
+            "ageOrIncapacity": {
+              "var": "age"
+            },
+            "otherAdequateReason": {
+              "var": "other"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "able"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Section 72(1) liability cannot arise without reasonable ability to maintain."
+    },
+    {
+      "id": "family-maintenance-reason",
+      "variables": [
+        "able",
+        "unable",
+        "child",
+        "age",
+        "other"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_spousal_liability_conditions",
+          "inputs": {
+            "reasonablyAble": {
+              "var": "able"
+            },
+            "unableAdequately": {
+              "var": "unable"
+            },
+            "childCareUnder18": {
+              "var": "child"
+            },
+            "ageOrIncapacity": {
+              "var": "age"
+            },
+            "otherAdequateReason": {
+              "var": "other"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "or": [
+            {
+              "var": "child"
+            },
+            {
+              "var": "age"
+            },
+            {
+              "var": "other"
+            }
+          ]
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The section 72(1) inability must arise for a listed reason."
+    },
+    {
+      "id": "family-maintenance-spousal-join",
+      "variables": [
+        "app",
+        "insolv",
+        "trust",
+        "credit"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_spousal_bankruptcy_join",
+          "inputs": {
+            "maintenanceApplication": {
+              "var": "app"
+            },
+            "insolvencyAtOrBeforeFinal": {
+              "var": "insolv"
+            },
+            "trusteeApplies": {
+              "var": "trust"
+            },
+            "creditorsMayBeAffected": {
+              "var": "credit"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "trust"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Mandatory bankruptcy joinder requires a trustee application."
+    },
+    {
+      "id": "family-maintenance-spousal-leave",
+      "variables": [
+        "party",
+        "prop",
+        "leave"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "family_spousal_bankruptcy_submission",
+              "inputs": {
+                "trusteeParty": {
+                  "var": "party"
+                },
+                "submissionAboutRelevantProperty": {
+                  "var": "prop"
+                }
+              }
+            }
+          },
+          {
+            "var": "leave"
+          }
+        ]
+      },
+      "barred": {
+        "and": [
+          {
+            "rule": {
+              "id": "family_spousal_bankruptcy_submission",
+              "inputs": {
+                "trusteeParty": {
+                  "var": "party"
+                },
+                "submissionAboutRelevantProperty": {
+                  "var": "prop"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "var": "leave"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A submission with leave and a submission barred for lack of leave are distinct outcomes."
+    },
+    {
+      "id": "family-maintenance-spousal-urgent",
+      "variables": [
+        "proceedings",
+        "need",
+        "impractical"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_spousal_urgent",
+          "inputs": {
+            "maintenanceProceedings": {
+              "var": "proceedings"
+            },
+            "immediateNeed": {
+              "var": "need"
+            },
+            "immediateDeterminationImpracticable": {
+              "var": "impractical"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "impractical"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The urgent power requires immediate determination to be impracticable."
+    },
+    {
+      "id": "family-maintenance-spousal-specification",
+      "variables": [
+        "act",
+        "lump",
+        "prop",
+        "purpose",
+        "express",
+        "portion"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_spousal_specification_required",
+          "inputs": {
+            "actOrder": {
+              "var": "act"
+            },
+            "lumpSum": {
+              "var": "lump"
+            },
+            "propertyTransferOrSettlement": {
+              "var": "prop"
+            },
+            "maintenancePurpose": {
+              "var": "purpose"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "family_spousal_deemed_no_maintenance",
+          "inputs": {
+            "kindOfOrder": {
+              "and": [
+                {
+                  "var": "act"
+                },
+                {
+                  "or": [
+                    {
+                      "var": "lump"
+                    },
+                    {
+                      "var": "prop"
+                    }
+                  ]
+                }
+              ]
+            },
+            "expressedUnderSection": {
+              "var": "express"
+            },
+            "specifiesPortion": {
+              "var": "portion"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "An order requiring specification may be made without the required expression or allocation, triggering the statutory deeming rule."
+    },
+    {
+      "id": "family-maintenance-spousal-compliance",
+      "variables": [
+        "act",
+        "lump",
+        "prop",
+        "purpose",
+        "express",
+        "portion"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_spousal_deemed_no_maintenance",
+          "inputs": {
+            "kindOfOrder": {
+              "and": [
+                {
+                  "var": "act"
+                },
+                {
+                  "or": [
+                    {
+                      "var": "lump"
+                    },
+                    {
+                      "var": "prop"
+                    }
+                  ]
+                }
+              ]
+            },
+            "expressedUnderSection": {
+              "var": "express"
+            },
+            "specifiesPortion": {
+              "var": "portion"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "express"
+          },
+          {
+            "var": "portion"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "An order expressed under the section and specifying the attributable portion avoids the default deeming rule."
+    },
+    {
+      "id": "family-maintenance-defacto-join",
+      "variables": [
+        "app",
+        "insolv",
+        "trust",
+        "credit"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_defacto_bankruptcy_join",
+          "inputs": {
+            "maintenanceApplication": {
+              "var": "app"
+            },
+            "insolvencyAtOrBeforeFinal": {
+              "var": "insolv"
+            },
+            "trusteeApplies": {
+              "var": "trust"
+            },
+            "creditorsMayBeAffected": {
+              "var": "credit"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "trust"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Mandatory bankruptcy joinder requires a trustee application."
+    },
+    {
+      "id": "family-maintenance-defacto-leave",
+      "variables": [
+        "party",
+        "prop",
+        "leave"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "family_defacto_bankruptcy_submission",
+              "inputs": {
+                "trusteeParty": {
+                  "var": "party"
+                },
+                "submissionAboutRelevantProperty": {
+                  "var": "prop"
+                }
+              }
+            }
+          },
+          {
+            "var": "leave"
+          }
+        ]
+      },
+      "barred": {
+        "and": [
+          {
+            "rule": {
+              "id": "family_defacto_bankruptcy_submission",
+              "inputs": {
+                "trusteeParty": {
+                  "var": "party"
+                },
+                "submissionAboutRelevantProperty": {
+                  "var": "prop"
+                }
+              }
+            }
+          },
+          {
+            "not": {
+              "var": "leave"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "A submission with leave and a submission barred for lack of leave are distinct outcomes."
+    },
+    {
+      "id": "family-maintenance-defacto-urgent",
+      "variables": [
+        "proceedings",
+        "need",
+        "impractical"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_defacto_urgent",
+          "inputs": {
+            "maintenanceProceedings": {
+              "var": "proceedings"
+            },
+            "immediateNeed": {
+              "var": "need"
+            },
+            "immediateDeterminationImpracticable": {
+              "var": "impractical"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "impractical"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The urgent power requires immediate determination to be impracticable."
+    },
+    {
+      "id": "family-maintenance-defacto-specification",
+      "variables": [
+        "act",
+        "lump",
+        "prop",
+        "purpose",
+        "express",
+        "portion"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_defacto_specification_required",
+          "inputs": {
+            "actOrder": {
+              "var": "act"
+            },
+            "lumpSum": {
+              "var": "lump"
+            },
+            "propertyTransferOrSettlement": {
+              "var": "prop"
+            },
+            "maintenancePurpose": {
+              "var": "purpose"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "family_defacto_deemed_no_maintenance",
+          "inputs": {
+            "kindOfOrder": {
+              "and": [
+                {
+                  "var": "act"
+                },
+                {
+                  "or": [
+                    {
+                      "var": "lump"
+                    },
+                    {
+                      "var": "prop"
+                    }
+                  ]
+                }
+              ]
+            },
+            "expressedUnderSection": {
+              "var": "express"
+            },
+            "specifiesPortion": {
+              "var": "portion"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "An order requiring specification may be made without the required expression or allocation, triggering the statutory deeming rule."
+    },
+    {
+      "id": "family-maintenance-defacto-compliance",
+      "variables": [
+        "act",
+        "lump",
+        "prop",
+        "purpose",
+        "express",
+        "portion"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_defacto_deemed_no_maintenance",
+          "inputs": {
+            "kindOfOrder": {
+              "and": [
+                {
+                  "var": "act"
+                },
+                {
+                  "or": [
+                    {
+                      "var": "lump"
+                    },
+                    {
+                      "var": "prop"
+                    }
+                  ]
+                }
+              ]
+            },
+            "expressedUnderSection": {
+              "var": "express"
+            },
+            "specifiesPortion": {
+              "var": "portion"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "express"
+          },
+          {
+            "var": "portion"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "An order expressed under the section and specifying the attributable portion avoids the default deeming rule."
+    },
+    {
+      "id": "family-maintenance-urgent-and-ordinary",
+      "variables": [
+        "able",
+        "unable",
+        "child",
+        "age",
+        "other",
+        "proceedings",
+        "need",
+        "impractical"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_spousal_liability_conditions",
+          "inputs": {
+            "reasonablyAble": {
+              "var": "able"
+            },
+            "unableAdequately": {
+              "var": "unable"
+            },
+            "childCareUnder18": {
+              "var": "child"
+            },
+            "ageOrIncapacity": {
+              "var": "age"
+            },
+            "otherAdequateReason": {
+              "var": "other"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "family_spousal_urgent",
+          "inputs": {
+            "maintenanceProceedings": {
+              "var": "proceedings"
+            },
+            "immediateNeed": {
+              "var": "need"
+            },
+            "immediateDeterminationImpracticable": {
+              "var": "impractical"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Urgent interim relief and the ordinary liability conditions may coexist. Their effects differ."
+    },
+    {
+      "id": "family-maintenance-contribution",
+      "variables": [
+        "two",
+        "child",
+        "contrib",
+        "justice",
+        "reg"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_defacto_threshold",
+          "inputs": {
+            "twoYears": {
+              "var": "two"
+            },
+            "childOfRelationship": {
+              "var": "child"
+            },
+            "substantialContributions": {
+              "var": "contrib"
+            },
+            "seriousInjustice": {
+              "var": "justice"
+            },
+            "registered": {
+              "var": "reg"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "contrib"
+          },
+          {
+            "not": {
+              "var": "justice"
+            }
+          },
+          {
+            "not": {
+              "var": "two"
+            }
+          },
+          {
+            "not": {
+              "var": "child"
+            }
+          },
+          {
+            "not": {
+              "var": "reg"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Contributions alone do not satisfy the section 90SB contribution route."
+    },
+    {
+      "id": "family-maintenance-geography",
+      "variables": [
+        "resident",
+        "third",
+        "contribution",
+        "breakdown",
+        "disapplied"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_defacto_maintenance_geo_ordinary",
+          "inputs": {
+            "residentAtApplication": {
+              "var": "resident"
+            },
+            "bothResidentThird": {
+              "var": "third"
+            },
+            "substantialContributions": {
+              "var": "contribution"
+            },
+            "residentAtBreakdown": {
+              "var": "breakdown"
+            },
+            "additionalRequirementDisapplied": {
+              "var": "disapplied"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "resident"
+            }
+          },
+          {
+            "var": "disapplied"
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "Disapplication of the additional geographical requirement does not remove application-time residence."
+    },
+    {
+      "id": "family-maintenance-jurisdictions",
+      "variables": [
+        "resident",
+        "third",
+        "contribution",
+        "breakdown",
+        "disapplied"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "family_defacto_maintenance_geo_ordinary",
+          "inputs": {
+            "residentAtApplication": {
+              "var": "resident"
+            },
+            "bothResidentThird": {
+              "var": "third"
+            },
+            "substantialContributions": {
+              "var": "contribution"
+            },
+            "residentAtBreakdown": {
+              "var": "breakdown"
+            },
+            "additionalRequirementDisapplied": {
+              "var": "disapplied"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "family_defacto_property_geo_ordinary",
+          "inputs": {
+            "residentAtApplication": {
+              "var": "resident"
+            },
+            "bothResidentThird": {
+              "var": "third"
+            },
+            "substantialContributions": {
+              "var": "contribution"
+            },
+            "residentAtBreakdown": {
+              "var": "breakdown"
+            },
+            "additionalRequirementDisapplied": {
+              "var": "disapplied"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "Sections 90SD and 90SK have parallel geographical conditions for different orders."
     }
   ]
 }

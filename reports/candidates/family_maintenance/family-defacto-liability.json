@@ -1,0 +1,139 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:03:48.287307+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90SF",
+  "provision_key": "v3:8cc199612d99c20856044db6e6ec3dc163de49744ee481e8fc15c165f8a99b11",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SF Matters to be taken into consideration in relation to maintenance",
+  "extractor_version": 5,
+  "provision_sha256": "09c3da424a9cf0b51eff463a0cff22133677440e8db3e58462d93c051c90810a",
+  "focus": "1",
+  "focus_span": {
+    "start": 71,
+    "end": 854,
+    "sha256": "37e7578d105f7c4a583e02624bd2553a3e486f024a3011729d578c7a2e16d9f4"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What maintenance principle applies under subsection 90SF(1)?",
+  "usage": {
+    "elapsed_ms": 3363.56,
+    "prompt_sha256": "b587f7b814a25930e954381d1140e7bda5a704a3add2af5be8b78a9820370398",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 811,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 276,
+    "load_duration_ns": 265553613
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3855.11,
+        "prompt_sha256": "c69fa3f948593a32242065ee507a50ae2348fd144f175f202202363b3f00d500",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 519,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 302,
+        "load_duration_ns": 128911284
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['notice_given']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 3363.56,
+        "prompt_sha256": "b587f7b814a25930e954381d1140e7bda5a704a3add2af5be8b78a9820370398",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 811,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 276,
+        "load_duration_ns": 265553613
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "maintenance_principle_applies",
+    "meaning": "true means the court must apply the principle that a party to a de facto relationship must maintain the other party to the de facto relationship",
+    "inputs": [
+      "court_satisfied",
+      "party_reasonably_able",
+      "second_party_unable_support",
+      "child_care",
+      "age_or_incapacity",
+      "other_adequate_reason"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "court_satisfied",
+          "value": true
+        },
+        {
+          "input": "party_reasonably_able",
+          "value": true
+        },
+        {
+          "input": "second_party_unable_support",
+          "value": true
+        },
+        {
+          "input": "child_care",
+          "value": true
+        },
+        {
+          "input": "age_or_incapacity",
+          "value": true
+        },
+        {
+          "input": "other_adequate_reason",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6",
+    "limitations": [
+      "the principle does not apply if the second party is able to support themselves adequately",
+      "the principle is conditional on the court being satisfied of the matters in subsections 44(5) and (6) and sections 90SB and 90SD",
+      "the principle is not absolute and depends on the reasonableness of the first party's ability to maintain"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "court_satisfied"
+      },
+      {
+        "var": "party_reasonably_able"
+      },
+      {
+        "var": "second_party_unable_support"
+      },
+      {
+        "var": "child_care"
+      },
+      {
+        "var": "age_or_incapacity"
+      },
+      {
+        "var": "other_adequate_reason"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 71,
+    "end": 790,
+    "sha256": "3e8bf24f6e8393972d71afc25c0bc7380c62e5193a53320d44d3510a143a86ab"
+  },
+  "truth_table_rows": 64,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

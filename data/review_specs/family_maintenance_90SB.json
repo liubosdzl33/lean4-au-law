@@ -1,0 +1,58 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "90SB",
+  "provision_key": "v3:522f609bdfc8afc692e649d4e506f6c996446b203344edf9d9ac3e3f8e791acd",
+  "provision_sha256": "567eee34687fde4632c8b57aaab91bede14daadfa811aa8657eab3fcedad8c5d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "90SB": {
+      "start": 0,
+      "end": 836,
+      "sha256": "567eee34687fde4632c8b57aaab91bede14daadfa811aa8657eab3fcedad8c5d"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_defacto_threshold",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "twoYears",
+        "childOfRelationship",
+        "substantialContributions",
+        "seriousInjustice",
+        "registered"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "twoYears"
+          },
+          {
+            "var": "childOfRelationship"
+          },
+          {
+            "and": [
+              {
+                "var": "substantialContributions"
+              },
+              {
+                "var": "seriousInjustice"
+              }
+            ]
+          },
+          {
+            "var": "registered"
+          }
+        ]
+      },
+      "review_note": "Section 90SB requires at least one of the four alternatives. Contributions must be of the kind in 90SM(4)(a)–(c), made by the applicant, with serious injustice if no order or declaration is made. Registration must be under a prescribed State or Territory law.",
+      "passage_ids": [
+        "90SB"
+      ]
+    }
+  ]
+}

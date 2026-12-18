@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:05:32.619760+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90SL",
+  "provision_key": "v3:c7e780eb57469c40fe7a7223fd1a34c942cc2c1f7647a2220c770e18600575cd",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SL Declaration of interests in property",
+  "extractor_version": 5,
+  "provision_sha256": "bf5cf3a4878d1d20d1be5394f577b75572bef2d39e413cefb8c6eb071963b8aa",
+  "focus": "2",
+  "focus_span": {
+    "start": 488,
+    "end": 703,
+    "sha256": "a5ac73de4e7f4356780772468eae63d82465684fea17f69ef2a0ad8ff435b4e7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What consequential power does subsection 90SL(2) give?",
+  "usage": {
+    "elapsed_ms": 1688.31,
+    "prompt_sha256": "079726ba5c3c0dbdff89c222e5f9dd2db7a22dd30d23ab4aad4001ee408b2e40",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 353,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 112,
+    "load_duration_ns": 131093508
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1688.31,
+        "prompt_sha256": "079726ba5c3c0dbdff89c222e5f9dd2db7a22dd30d23ab4aad4001ee408b2e40",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 353,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 112,
+        "load_duration_ns": 131093508
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "consequential_orders_allowed",
+    "meaning": "true means the court may make consequential orders to give effect to the declaration",
+    "inputs": [
+      "declaration_made",
+      "court_has_power"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "declaration_made",
+          "value": true
+        },
+        {
+          "input": "court_has_power",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific nature of consequential orders is not modeled",
+      "the conditions under which the court may make such orders are not fully specified"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "declaration_made"
+      },
+      {
+        "var": "court_has_power"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 488,
+    "end": 703,
+    "sha256": "a5ac73de4e7f4356780772468eae63d82465684fea17f69ef2a0ad8ff435b4e7"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

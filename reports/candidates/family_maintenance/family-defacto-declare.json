@@ -1,0 +1,152 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:05:22.053408+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90SL",
+  "provision_key": "v3:c7e780eb57469c40fe7a7223fd1a34c942cc2c1f7647a2220c770e18600575cd",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SL Declaration of interests in property",
+  "extractor_version": 5,
+  "provision_sha256": "bf5cf3a4878d1d20d1be5394f577b75572bef2d39e413cefb8c6eb071963b8aa",
+  "focus": "1",
+  "focus_span": {
+    "start": 42,
+    "end": 488,
+    "sha256": "7b78b720e8cf1e46382d5dc5f221c7e3bfe24ebc9329e4015c4e642540234436"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may the court declare property interests under subsection 90SL(1)?",
+  "usage": {
+    "elapsed_ms": 2038.97,
+    "prompt_sha256": "745ff6bac344c5b8c158acfe8c5c86f62fdc81cd109a96619ac0c7100e6ad21c",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 648,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 194,
+    "load_duration_ns": 133017309
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2100.65,
+        "prompt_sha256": "5d463205573ea9f0926dfe58f834f1b79c2028a96126e006d551c3ed303ffdc3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 433,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 195,
+        "load_duration_ns": 136076688
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2450.92,
+        "prompt_sha256": "3c919b2dbd810f1e0fd73c79e5037115e52cc8d53c5fba4859c2f334686c9ec3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 647,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 192,
+        "load_duration_ns": 132819166
+      },
+      "validation_error": "unknown or repeated input, or non-Boolean literal"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2038.97,
+        "prompt_sha256": "745ff6bac344c5b8c158acfe8c5c86f62fdc81cd109a96619ac0c7100e6ad21c",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 648,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 194,
+        "load_duration_ns": 133017309
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "court_declare_property_interests",
+    "meaning": "the court may declare title or rights in property under subsection 90SL(1)",
+    "inputs": [
+      "proceedings_between_parties",
+      "breakdown_of_de_facto_relationship",
+      "existing_title_or_rights",
+      "geographical_requirement_satisfied",
+      "court_satisfied_one_matter"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "geographical_requirement_satisfied",
+          "value": true
+        },
+        {
+          "input": "court_satisfied_one_matter",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "proceedings_between_parties",
+          "value": true
+        },
+        {
+          "input": "breakdown_of_de_facto_relationship",
+          "value": true
+        },
+        {
+          "input": "existing_title_or_rights",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "court_satisfied_one_matter is not modeled",
+      "geographical_requirement_satisfied is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "geographical_requirement_satisfied"
+          },
+          {
+            "var": "court_satisfied_one_matter"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "proceedings_between_parties"
+          },
+          {
+            "var": "breakdown_of_de_facto_relationship"
+          },
+          {
+            "var": "existing_title_or_rights"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 236,
+    "end": 331,
+    "sha256": "b9c2381077529f7c8ecaf70c66fee74d678646d097c70203bc64987c5b4e1389"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 11,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

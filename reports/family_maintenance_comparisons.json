@@ -1,0 +1,1939 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-liability.json",
+      "candidate_sha256": "3e7dde93d5019131508344cde4eba0e870dc3081b631ad26ae99d085b0b79709",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:e33a586e995388d0ca4e93c28a23b796bf46bbc2b404e023970a35ad3d576f3a",
+      "reviewed_rule": "family_spousal_liability_conditions",
+      "reviewed_formula_sha256": "10800c25e757351bd879f32a3bf1c24cfe6e5035495b4692c69dd7b9bd6a01ce",
+      "assumptions": "Assume reasonable ability and inadequate support. The draft treats consideration as a Boolean gate; the reviewed rule leaves assessment of relevant matters external.",
+      "assignments": 16,
+      "differences": 7,
+      "counterexamples": [
+        {
+          "assignment": {
+            "age": false,
+            "child": false,
+            "considered": false,
+            "other": true
+          },
+          "candidate_inputs": {
+            "care_child_under_18": false,
+            "age_or_incapacity": false,
+            "other_adequate_reason": true,
+            "relevant_matter_considered": false
+          },
+          "reviewed_inputs": {
+            "reasonablyAble": true,
+            "unableAdequately": true,
+            "childCareUnder18": false,
+            "ageOrIncapacity": false,
+            "otherAdequateReason": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "age": false,
+            "child": true,
+            "considered": false,
+            "other": false
+          },
+          "candidate_inputs": {
+            "care_child_under_18": true,
+            "age_or_incapacity": false,
+            "other_adequate_reason": false,
+            "relevant_matter_considered": false
+          },
+          "reviewed_inputs": {
+            "reasonablyAble": true,
+            "unableAdequately": true,
+            "childCareUnder18": true,
+            "ageOrIncapacity": false,
+            "otherAdequateReason": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "age": false,
+            "child": true,
+            "considered": false,
+            "other": true
+          },
+          "candidate_inputs": {
+            "care_child_under_18": true,
+            "age_or_incapacity": false,
+            "other_adequate_reason": true,
+            "relevant_matter_considered": false
+          },
+          "reviewed_inputs": {
+            "reasonablyAble": true,
+            "unableAdequately": true,
+            "childCareUnder18": true,
+            "ageOrIncapacity": false,
+            "otherAdequateReason": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "age": false,
+            "child": true,
+            "considered": true,
+            "other": false
+          },
+          "candidate_inputs": {
+            "care_child_under_18": true,
+            "age_or_incapacity": false,
+            "other_adequate_reason": false,
+            "relevant_matter_considered": true
+          },
+          "reviewed_inputs": {
+            "reasonablyAble": true,
+            "unableAdequately": true,
+            "childCareUnder18": true,
+            "ageOrIncapacity": false,
+            "otherAdequateReason": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "age": true,
+            "child": false,
+            "considered": false,
+            "other": false
+          },
+          "candidate_inputs": {
+            "care_child_under_18": false,
+            "age_or_incapacity": true,
+            "other_adequate_reason": false,
+            "relevant_matter_considered": false
+          },
+          "reviewed_inputs": {
+            "reasonablyAble": true,
+            "unableAdequately": true,
+            "childCareUnder18": false,
+            "ageOrIncapacity": true,
+            "otherAdequateReason": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "age": true,
+            "child": false,
+            "considered": false,
+            "other": true
+          },
+          "candidate_inputs": {
+            "care_child_under_18": false,
+            "age_or_incapacity": true,
+            "other_adequate_reason": true,
+            "relevant_matter_considered": false
+          },
+          "reviewed_inputs": {
+            "reasonablyAble": true,
+            "unableAdequately": true,
+            "childCareUnder18": false,
+            "ageOrIncapacity": true,
+            "otherAdequateReason": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "age": true,
+            "child": false,
+            "considered": true,
+            "other": false
+          },
+          "candidate_inputs": {
+            "care_child_under_18": false,
+            "age_or_incapacity": true,
+            "other_adequate_reason": false,
+            "relevant_matter_considered": true
+          },
+          "reviewed_inputs": {
+            "reasonablyAble": true,
+            "unableAdequately": true,
+            "childCareUnder18": false,
+            "ageOrIncapacity": true,
+            "otherAdequateReason": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-bankruptcy.json",
+      "candidate_sha256": "f3ae5078ab0e39f6b3cfc00b118ce5a762cdaa384396a21330f73b3af16fecd2",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:e33a586e995388d0ca4e93c28a23b796bf46bbc2b404e023970a35ad3d576f3a",
+      "reviewed_rule": "family_spousal_bankruptcy_transfer",
+      "reviewed_formula_sha256": "834f03ca920495bffefe33c52c42ee749457b624f3b5d6fe5ba34b7f3a1abc4b",
+      "assumptions": "Assume the order is under the relevant Part and concerns transfer. Liability is separately supplied.",
+      "assignments": 16,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "bankrupt": true,
+            "liability": false,
+            "order": true,
+            "vested": true
+          },
+          "candidate_inputs": {
+            "court_order_made": true,
+            "property_vested": true,
+            "bankruptcy_property_exists": true
+          },
+          "reviewed_inputs": {
+            "liability": false,
+            "bankrupt": true,
+            "courtOrdersTransfer": true,
+            "vestedProperty": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-join-bankruptcy.json",
+      "candidate_sha256": "d3f6e4fbe136a539d8c0024e9ae0bde83ff5337de331dc75fa5b046be50369c5",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "reviewed_rule": "family_spousal_bankruptcy_join",
+      "reviewed_formula_sha256": "9fd326610e08fc639f204e4404101388470433259a89bc09abfd9badb7f1d503",
+      "assumptions": "Application concerns maintenance between spouses. Later bankruptcy means before final determination.",
+      "assignments": 32,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "application": true,
+            "atApplication": false,
+            "creditors": true,
+            "laterBeforeFinal": true,
+            "trustee": true
+          },
+          "candidate_inputs": {
+            "application_made": true,
+            "party_was_bankrupt": false,
+            "party_became_bankrupt_after_application": true,
+            "trustee_applies_to_join": true,
+            "court_satisfied_interests_affected": true
+          },
+          "reviewed_inputs": {
+            "maintenanceApplication": true,
+            "insolvencyAtOrBeforeFinal": true,
+            "trusteeApplies": true,
+            "creditorsMayBeAffected": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "application": true,
+            "atApplication": true,
+            "creditors": true,
+            "laterBeforeFinal": false,
+            "trustee": true
+          },
+          "candidate_inputs": {
+            "application_made": true,
+            "party_was_bankrupt": true,
+            "party_became_bankrupt_after_application": false,
+            "trustee_applies_to_join": true,
+            "court_satisfied_interests_affected": true
+          },
+          "reviewed_inputs": {
+            "maintenanceApplication": true,
+            "insolvencyAtOrBeforeFinal": true,
+            "trusteeApplies": true,
+            "creditorsMayBeAffected": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-submission.json",
+      "candidate_sha256": "abac2d780392140f5d63b722ba92f689e0c0287872267aa55de12cbe42ef72b8",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "reviewed_rule": "family_spousal_bankruptcy_submission",
+      "reviewed_formula_sha256": "bafa3c9fee2ea56f36e91b121cd48884a07d5df68e25aab8aa62b52d4589efef",
+      "assumptions": "Assume a bankrupt spouse is making the submission. Maintenance proceedings and connection to vested property are separate findings.",
+      "assignments": 8,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "maintenance": false,
+            "property": true,
+            "trustee": true
+          },
+          "candidate_inputs": {
+            "bankruptcy_trustee_is_party_to_proceedings": true,
+            "maintenance_of_party_to_marriage": false
+          },
+          "reviewed_inputs": {
+            "trusteeParty": true,
+            "submissionAboutRelevantProperty": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "maintenance": true,
+            "property": false,
+            "trustee": true
+          },
+          "candidate_inputs": {
+            "bankruptcy_trustee_is_party_to_proceedings": true,
+            "maintenance_of_party_to_marriage": true
+          },
+          "reviewed_inputs": {
+            "trusteeParty": true,
+            "submissionAboutRelevantProperty": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-leave.json",
+      "candidate_sha256": "6f840e8b738ad7bf785540fb2cbdbdaffbc54ae88cf84e9554ede1238dc48d64",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "reviewed_rule": "family_spousal_bankruptcy_leave_necessary",
+      "reviewed_formula_sha256": "08b3e7845fa6220e0d1580aaa9304ecdd964a2a12bfff7b15a4fac1a5551120a",
+      "assumptions": "Compare the necessary condition for leave, not a duty to grant it.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-join-insolvency.json",
+      "candidate_sha256": "8ac4e3a2cbc37fc5af7e2f1dd6480fc10267f0c98b56664b06de81f9c0aa463b",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "reviewed_rule": "family_spousal_insolvency_join",
+      "reviewed_formula_sha256": "9fd326610e08fc639f204e4404101388470433259a89bc09abfd9badb7f1d503",
+      "assumptions": "Debtor status means subject to an agreement at application or before final determination.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-insolvency-submission.json",
+      "candidate_sha256": "17c4fc015453bdc57302c55bbe6ad679cd4eda0d9a5dc2d123cd8ee0428a3693",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "reviewed_rule": "family_spousal_insolvency_submission",
+      "reviewed_formula_sha256": "bafa3c9fee2ea56f36e91b121cd48884a07d5df68e25aab8aa62b52d4589efef",
+      "assumptions": "Assume the submitting person is the debtor spouse. The reviewed rule concerns property subject to the agreement.",
+      "assignments": 8,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "party": false,
+            "property": true,
+            "trustee": true
+          },
+          "candidate_inputs": {
+            "trustee_party": true,
+            "party_to_marriage": false,
+            "property_subject_to_agreement": true
+          },
+          "reviewed_inputs": {
+            "trusteeParty": true,
+            "submissionAboutRelevantProperty": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-insolvency-leave.json",
+      "candidate_sha256": "51c04bbefc43cb4a2c021e466c973a4fda8af1d60951df1099ddf2c13feee849",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "reviewed_rule": "family_spousal_insolvency_leave_necessary",
+      "reviewed_formula_sha256": "08b3e7845fa6220e0d1580aaa9304ecdd964a2a12bfff7b15a4fac1a5551120a",
+      "assumptions": "Exceptional circumstances are necessary for leave.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-final.json",
+      "candidate_sha256": "f05ee4ed02fa712477f560e321ebe94367d0619c7808eb196ae8039ef7bcfc72",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "reviewed_rule": "family_spousal_final",
+      "reviewed_formula_sha256": "94e01c840a6436b6d5a1b59a994f7881495cb729f26636d36dc132a64be3ceaf",
+      "assumptions": "The order results from the application. Non-interim status is a separate finding.",
+      "assignments": 8,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "nonInterim": false,
+            "order": false,
+            "withdrawnOrDismissed": true
+          },
+          "candidate_inputs": {
+            "application_is_withdrawn_or_dismissed": true,
+            "order_is_made_as_result": false
+          },
+          "reviewed_inputs": {
+            "withdrawn": true,
+            "dismissed": false,
+            "nonInterimOrder": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nonInterim": true,
+            "order": false,
+            "withdrawnOrDismissed": true
+          },
+          "candidate_inputs": {
+            "application_is_withdrawn_or_dismissed": true,
+            "order_is_made_as_result": false
+          },
+          "reviewed_inputs": {
+            "withdrawn": true,
+            "dismissed": false,
+            "nonInterimOrder": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "nonInterim": true,
+            "order": true,
+            "withdrawnOrDismissed": false
+          },
+          "candidate_inputs": {
+            "application_is_withdrawn_or_dismissed": false,
+            "order_is_made_as_result": true
+          },
+          "reviewed_inputs": {
+            "withdrawn": false,
+            "dismissed": false,
+            "nonInterimOrder": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-pension.json",
+      "candidate_sha256": "686d0d53ac120150e536ea3c510dd9a42a419c88e95d959a6dfc3212bb489900",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:9ea137c2fb4b054d93372c4e47a6932d27c71caf2e450967b51cdc3120d3e499",
+      "reviewed_rule": "family_spousal_pension_disregard",
+      "reviewed_formula_sha256": "5e89bd8d80f9715609d923467a950313a9d56c2430834f8de2144158fbe8c1d4",
+      "assumptions": "Each benefit category denotes an income-tested entitlement. Any one can engage the disregard.",
+      "assignments": 16,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "allowance": false,
+            "benefit": false,
+            "pension": true,
+            "recipient": true
+          },
+          "candidate_inputs": {
+            "income_tested_pension": true,
+            "income_tested_allowance": false,
+            "income_tested_benefit": false
+          },
+          "reviewed_inputs": {
+            "recipientEntitlement": true,
+            "incomeTested": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": false,
+            "benefit": true,
+            "pension": false,
+            "recipient": true
+          },
+          "candidate_inputs": {
+            "income_tested_pension": false,
+            "income_tested_allowance": false,
+            "income_tested_benefit": true
+          },
+          "reviewed_inputs": {
+            "recipientEntitlement": true,
+            "incomeTested": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": false,
+            "benefit": true,
+            "pension": true,
+            "recipient": true
+          },
+          "candidate_inputs": {
+            "income_tested_pension": true,
+            "income_tested_allowance": false,
+            "income_tested_benefit": true
+          },
+          "reviewed_inputs": {
+            "recipientEntitlement": true,
+            "incomeTested": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": true,
+            "benefit": false,
+            "pension": false,
+            "recipient": true
+          },
+          "candidate_inputs": {
+            "income_tested_pension": false,
+            "income_tested_allowance": true,
+            "income_tested_benefit": false
+          },
+          "reviewed_inputs": {
+            "recipientEntitlement": true,
+            "incomeTested": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": true,
+            "benefit": false,
+            "pension": true,
+            "recipient": true
+          },
+          "candidate_inputs": {
+            "income_tested_pension": true,
+            "income_tested_allowance": true,
+            "income_tested_benefit": false
+          },
+          "reviewed_inputs": {
+            "recipientEntitlement": true,
+            "incomeTested": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": true,
+            "benefit": true,
+            "pension": false,
+            "recipient": true
+          },
+          "candidate_inputs": {
+            "income_tested_pension": false,
+            "income_tested_allowance": true,
+            "income_tested_benefit": true
+          },
+          "reviewed_inputs": {
+            "recipientEntitlement": true,
+            "incomeTested": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-urgent.json",
+      "candidate_sha256": "b3c37609ebedb401efaf072a090b0cf9cb5f4091b11ab81671f34cce3fbaff4d",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:7bcc9ebd829caa125a8b3c16503a9d48e320076daf96bc3754f7bd50362efa60",
+      "reviewed_rule": "family_spousal_urgent",
+      "reviewed_formula_sha256": "78c7381d3c88092b7e27c35a31e6a71f0c7435c071f4e84ac64cc6319d49cfb3",
+      "assumptions": "Need concerns immediate financial assistance and impracticability concerns immediate determination.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-specify.json",
+      "candidate_sha256": "c65162922761150d3a274c69e286214a2f3265654f5bc7a280085960c049afd3",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:afd5f24bb70ea2c82b48ffecdfcd9cb0d26ad7bb859cbdb923faf33997022522",
+      "reviewed_rule": "family_spousal_specification_required",
+      "reviewed_formula_sha256": "982c975eebca6d61851010d6b485f7efbeda8ba6c23694d399af232f809c399e",
+      "assumptions": "Payment means a lump sum and property means transfer or settlement. Purpose includes one of several purposes.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-specify-default.json",
+      "candidate_sha256": "fa48f53403364607c925d262672bf13fb1b82b16f4a1cdc573465c9ac2c6243f",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:afd5f24bb70ea2c82b48ffecdfcd9cb0d26ad7bb859cbdb923faf33997022522",
+      "reviewed_rule": "family_spousal_deemed_no_maintenance",
+      "reviewed_formula_sha256": "25c867533289587f696be82e06b522df087a8dee6bbe8121ed4e09775ce109c7",
+      "assumptions": "Assume an order of the kind in 77A(1)(a). Portion means the attributable portion or value specified.",
+      "assignments": 4,
+      "differences": 3,
+      "counterexamples": [
+        {
+          "assignment": {
+            "expressed": false,
+            "kind": true,
+            "portion": false
+          },
+          "candidate_inputs": {
+            "order_not_expressed_to_apply": true,
+            "order_expressed_to_apply_but_does_not_comply": false
+          },
+          "reviewed_inputs": {
+            "kindOfOrder": true,
+            "expressedUnderSection": false,
+            "specifiesPortion": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "expressed": false,
+            "kind": true,
+            "portion": true
+          },
+          "candidate_inputs": {
+            "order_not_expressed_to_apply": true,
+            "order_expressed_to_apply_but_does_not_comply": false
+          },
+          "reviewed_inputs": {
+            "kindOfOrder": true,
+            "expressedUnderSection": false,
+            "specifiesPortion": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "expressed": true,
+            "kind": true,
+            "portion": false
+          },
+          "candidate_inputs": {
+            "order_not_expressed_to_apply": false,
+            "order_expressed_to_apply_but_does_not_comply": true
+          },
+          "reviewed_inputs": {
+            "kindOfOrder": true,
+            "expressedUnderSection": true,
+            "specifiesPortion": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-declare.json",
+      "candidate_sha256": "7064d4a95a86a9026ec10d6237060f420fff3f33b1e80c31313f09a37956476e",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:4f25b93a6f240a41431e74fd22e305f5f4d21cae02c7c360aace54347b9bdccf",
+      "reviewed_rule": "family_spousal_declaration_power",
+      "reviewed_formula_sha256": "0ddc1f9dea5c2e2eb228050e7f51324cdc7a25f6af3895de72a99d816e237429",
+      "assumptions": "Rights means existing title or rights in property.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-spouse-consequential.json",
+      "candidate_sha256": "ceb79a244181359db33634af77b2f8bad9078c6eb32736ffd2d98496273df0e5",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:4f25b93a6f240a41431e74fd22e305f5f4d21cae02c7c360aace54347b9bdccf",
+      "reviewed_rule": "family_spousal_consequential_power",
+      "reviewed_formula_sha256": "375e04cc952f3057684ea7d55cb6f62ef2dd74c41161c699e13b0ae89a2fd869",
+      "assumptions": "Assume the proposed consequential order gives effect to the declaration.",
+      "assignments": 2,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-threshold.json",
+      "candidate_sha256": "287b7d1226f8f1f3d4d0b8964bae10c918ae90bbd613eee87ba59058176776b6",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:522f609bdfc8afc692e649d4e506f6c996446b203344edf9d9ac3e3f8e791acd",
+      "reviewed_rule": "family_defacto_threshold",
+      "reviewed_formula_sha256": "18222ce91e47b09e9a92279dd4434a8c0cc6393082aff5b26a3ffb8f1344dba0",
+      "assumptions": "Contributions are substantial and of the statutory kind. Justice means serious injustice from refusal.",
+      "assignments": 32,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "child": false,
+            "contributions": false,
+            "justice": false,
+            "registered": false,
+            "years": true
+          },
+          "candidate_inputs": {
+            "period_at_least_2_years": true,
+            "child_of_de_facto_relationship": false,
+            "substantial_contributions_and_serious_injustice": false,
+            "relationship_registered": false
+          },
+          "reviewed_inputs": {
+            "twoYears": true,
+            "childOfRelationship": false,
+            "substantialContributions": false,
+            "seriousInjustice": false,
+            "registered": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "child": false,
+            "contributions": false,
+            "justice": true,
+            "registered": false,
+            "years": true
+          },
+          "candidate_inputs": {
+            "period_at_least_2_years": true,
+            "child_of_de_facto_relationship": false,
+            "substantial_contributions_and_serious_injustice": false,
+            "relationship_registered": false
+          },
+          "reviewed_inputs": {
+            "twoYears": true,
+            "childOfRelationship": false,
+            "substantialContributions": false,
+            "seriousInjustice": true,
+            "registered": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "child": false,
+            "contributions": true,
+            "justice": false,
+            "registered": false,
+            "years": true
+          },
+          "candidate_inputs": {
+            "period_at_least_2_years": true,
+            "child_of_de_facto_relationship": false,
+            "substantial_contributions_and_serious_injustice": false,
+            "relationship_registered": false
+          },
+          "reviewed_inputs": {
+            "twoYears": true,
+            "childOfRelationship": false,
+            "substantialContributions": true,
+            "seriousInjustice": false,
+            "registered": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "child": true,
+            "contributions": false,
+            "justice": false,
+            "registered": false,
+            "years": false
+          },
+          "candidate_inputs": {
+            "period_at_least_2_years": false,
+            "child_of_de_facto_relationship": true,
+            "substantial_contributions_and_serious_injustice": false,
+            "relationship_registered": false
+          },
+          "reviewed_inputs": {
+            "twoYears": false,
+            "childOfRelationship": true,
+            "substantialContributions": false,
+            "seriousInjustice": false,
+            "registered": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "child": true,
+            "contributions": false,
+            "justice": true,
+            "registered": false,
+            "years": false
+          },
+          "candidate_inputs": {
+            "period_at_least_2_years": false,
+            "child_of_de_facto_relationship": true,
+            "substantial_contributions_and_serious_injustice": false,
+            "relationship_registered": false
+          },
+          "reviewed_inputs": {
+            "twoYears": false,
+            "childOfRelationship": true,
+            "substantialContributions": false,
+            "seriousInjustice": true,
+            "registered": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "child": true,
+            "contributions": true,
+            "justice": false,
+            "registered": false,
+            "years": false
+          },
+          "candidate_inputs": {
+            "period_at_least_2_years": false,
+            "child_of_de_facto_relationship": true,
+            "substantial_contributions_and_serious_injustice": false,
+            "relationship_registered": false
+          },
+          "reviewed_inputs": {
+            "twoYears": false,
+            "childOfRelationship": true,
+            "substantialContributions": true,
+            "seriousInjustice": false,
+            "registered": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-geography.json",
+      "candidate_sha256": "da9d3e99cd45370bb6aa4440d6ef87a5fcd35ba5e6c847b86c3079337c1d674a",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:aba6da0e1a7c7f1054e49add5b3a0605c8229e6ded2ca2d412199ccedb78975b",
+      "reviewed_rule": "family_defacto_maintenance_geo_ordinary",
+      "reviewed_formula_sha256": "eb55440df4f8aa5bd35a5f4691b96b371e8d9d7e129b9e282adab73d9ce5c4b8",
+      "assumptions": "Residence at application includes participation. Third denotes both parties’ qualifying one-third residence. The draft omits breakdown and proclamation alternatives.",
+      "assignments": 32,
+      "differences": 11,
+      "counterexamples": [
+        {
+          "assignment": {
+            "breakdown": false,
+            "contributions": false,
+            "disapplied": true,
+            "resident": true,
+            "third": false
+          },
+          "candidate_inputs": {
+            "participating_jurisdiction_at_application_time": true,
+            "residence_during_de_facto_relationship": false,
+            "substantial_contributions": false
+          },
+          "reviewed_inputs": {
+            "residentAtApplication": true,
+            "bothResidentThird": false,
+            "substantialContributions": false,
+            "residentAtBreakdown": false,
+            "additionalRequirementDisapplied": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "breakdown": false,
+            "contributions": true,
+            "disapplied": false,
+            "resident": false,
+            "third": false
+          },
+          "candidate_inputs": {
+            "participating_jurisdiction_at_application_time": false,
+            "residence_during_de_facto_relationship": false,
+            "substantial_contributions": true
+          },
+          "reviewed_inputs": {
+            "residentAtApplication": false,
+            "bothResidentThird": false,
+            "substantialContributions": true,
+            "residentAtBreakdown": false,
+            "additionalRequirementDisapplied": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "breakdown": false,
+            "contributions": true,
+            "disapplied": false,
+            "resident": false,
+            "third": true
+          },
+          "candidate_inputs": {
+            "participating_jurisdiction_at_application_time": false,
+            "residence_during_de_facto_relationship": true,
+            "substantial_contributions": true
+          },
+          "reviewed_inputs": {
+            "residentAtApplication": false,
+            "bothResidentThird": true,
+            "substantialContributions": true,
+            "residentAtBreakdown": false,
+            "additionalRequirementDisapplied": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "breakdown": false,
+            "contributions": true,
+            "disapplied": true,
+            "resident": false,
+            "third": false
+          },
+          "candidate_inputs": {
+            "participating_jurisdiction_at_application_time": false,
+            "residence_during_de_facto_relationship": false,
+            "substantial_contributions": true
+          },
+          "reviewed_inputs": {
+            "residentAtApplication": false,
+            "bothResidentThird": false,
+            "substantialContributions": true,
+            "residentAtBreakdown": false,
+            "additionalRequirementDisapplied": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "breakdown": false,
+            "contributions": true,
+            "disapplied": true,
+            "resident": false,
+            "third": true
+          },
+          "candidate_inputs": {
+            "participating_jurisdiction_at_application_time": false,
+            "residence_during_de_facto_relationship": true,
+            "substantial_contributions": true
+          },
+          "reviewed_inputs": {
+            "residentAtApplication": false,
+            "bothResidentThird": true,
+            "substantialContributions": true,
+            "residentAtBreakdown": false,
+            "additionalRequirementDisapplied": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "breakdown": true,
+            "contributions": false,
+            "disapplied": false,
+            "resident": false,
+            "third": false
+          },
+          "candidate_inputs": {
+            "participating_jurisdiction_at_application_time": false,
+            "residence_during_de_facto_relationship": false,
+            "substantial_contributions": false
+          },
+          "reviewed_inputs": {
+            "residentAtApplication": false,
+            "bothResidentThird": false,
+            "substantialContributions": false,
+            "residentAtBreakdown": true,
+            "additionalRequirementDisapplied": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "breakdown": true,
+            "contributions": false,
+            "disapplied": false,
+            "resident": false,
+            "third": true
+          },
+          "candidate_inputs": {
+            "participating_jurisdiction_at_application_time": false,
+            "residence_during_de_facto_relationship": true,
+            "substantial_contributions": false
+          },
+          "reviewed_inputs": {
+            "residentAtApplication": false,
+            "bothResidentThird": true,
+            "substantialContributions": false,
+            "residentAtBreakdown": true,
+            "additionalRequirementDisapplied": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "breakdown": true,
+            "contributions": false,
+            "disapplied": false,
+            "resident": true,
+            "third": false
+          },
+          "candidate_inputs": {
+            "participating_jurisdiction_at_application_time": true,
+            "residence_during_de_facto_relationship": false,
+            "substantial_contributions": false
+          },
+          "reviewed_inputs": {
+            "residentAtApplication": true,
+            "bothResidentThird": false,
+            "substantialContributions": false,
+            "residentAtBreakdown": true,
+            "additionalRequirementDisapplied": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "breakdown": true,
+            "contributions": false,
+            "disapplied": true,
+            "resident": true,
+            "third": false
+          },
+          "candidate_inputs": {
+            "participating_jurisdiction_at_application_time": true,
+            "residence_during_de_facto_relationship": false,
+            "substantial_contributions": false
+          },
+          "reviewed_inputs": {
+            "residentAtApplication": true,
+            "bothResidentThird": false,
+            "substantialContributions": false,
+            "residentAtBreakdown": true,
+            "additionalRequirementDisapplied": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "breakdown": true,
+            "contributions": true,
+            "disapplied": true,
+            "resident": false,
+            "third": false
+          },
+          "candidate_inputs": {
+            "participating_jurisdiction_at_application_time": false,
+            "residence_during_de_facto_relationship": false,
+            "substantial_contributions": true
+          },
+          "reviewed_inputs": {
+            "residentAtApplication": false,
+            "bothResidentThird": false,
+            "substantialContributions": true,
+            "residentAtBreakdown": true,
+            "additionalRequirementDisapplied": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "breakdown": true,
+            "contributions": true,
+            "disapplied": true,
+            "resident": false,
+            "third": true
+          },
+          "candidate_inputs": {
+            "participating_jurisdiction_at_application_time": false,
+            "residence_during_de_facto_relationship": true,
+            "substantial_contributions": true
+          },
+          "reviewed_inputs": {
+            "residentAtApplication": false,
+            "bothResidentThird": true,
+            "substantialContributions": true,
+            "residentAtBreakdown": true,
+            "additionalRequirementDisapplied": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-power.json",
+      "candidate_sha256": "2ec7a797b937d6b11cddae86683913daf8b196534e0bac1024cc32cd56bc4d4e",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:50a4f4471b7e5eeee971a60cc60b7987452077e00556dbd55d42429365c65a47",
+      "reviewed_rule": "family_defacto_order_power",
+      "reviewed_formula_sha256": "d3113223535850b03018f178028d53ad608bc995db666b5d4c01bc02a67e190b",
+      "assumptions": "Assume proceedings and the remaining Division requirements are satisfied. The result is discretionary power.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-join-bankruptcy.json",
+      "candidate_sha256": "bf61a072d35357e6d2155f36bd866dbff0b3fcd15e0917153106f1984a037c46",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:50a4f4471b7e5eeee971a60cc60b7987452077e00556dbd55d42429365c65a47",
+      "reviewed_rule": "family_defacto_bankruptcy_join",
+      "reviewed_formula_sha256": "9fd326610e08fc639f204e4404101388470433259a89bc09abfd9badb7f1d503",
+      "assumptions": "The application concerns maintenance between the parties. Later bankruptcy is before final determination.",
+      "assignments": 32,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "application": true,
+            "atApplication": false,
+            "creditors": true,
+            "laterBeforeFinal": true,
+            "trustee": true
+          },
+          "candidate_inputs": {
+            "application_made": true,
+            "party_bankrupt_at_application": false,
+            "party_became_bankrupt_after_application": true,
+            "trustee_applies_to_join": true,
+            "court_satisfied_credits_affected": true
+          },
+          "reviewed_inputs": {
+            "maintenanceApplication": true,
+            "insolvencyAtOrBeforeFinal": true,
+            "trusteeApplies": true,
+            "creditorsMayBeAffected": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "application": true,
+            "atApplication": true,
+            "creditors": true,
+            "laterBeforeFinal": false,
+            "trustee": true
+          },
+          "candidate_inputs": {
+            "application_made": true,
+            "party_bankrupt_at_application": true,
+            "party_became_bankrupt_after_application": false,
+            "trustee_applies_to_join": true,
+            "court_satisfied_credits_affected": true
+          },
+          "reviewed_inputs": {
+            "maintenanceApplication": true,
+            "insolvencyAtOrBeforeFinal": true,
+            "trusteeApplies": true,
+            "creditorsMayBeAffected": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-join-insolvency.json",
+      "candidate_sha256": "27c136c1b64ede546807fc75be8b6c54c44d4d584287d23fa393a6280b9242c6",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:50a4f4471b7e5eeee971a60cc60b7987452077e00556dbd55d42429365c65a47",
+      "reviewed_rule": "family_defacto_insolvency_join",
+      "reviewed_formula_sha256": "9fd326610e08fc639f204e4404101388470433259a89bc09abfd9badb7f1d503",
+      "assumptions": "Debtor denotes qualifying insolvency agreement status at application or before final determination.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-liability.json",
+      "candidate_sha256": "920917d8d05e38ce271929e232392a14c580f707f43c2712b9657feaa416bc5e",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:8cc199612d99c20856044db6e6ec3dc163de49744ee481e8fc15c165f8a99b11",
+      "reviewed_rule": "family_defacto_maintenance_conditions",
+      "reviewed_formula_sha256": "bc47c8019f892261c2ee7ce755b8710563883e0389d7f5d3cacd6332fc2f1d92",
+      "assumptions": "Jurisdiction includes section 44 and sections 90SB and 90SD. The inability must arise from one listed reason.",
+      "assignments": 64,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "able": true,
+            "age": false,
+            "child": false,
+            "jurisdiction": true,
+            "other": true,
+            "unable": true
+          },
+          "candidate_inputs": {
+            "court_satisfied": true,
+            "party_reasonably_able": true,
+            "second_party_unable_support": true,
+            "child_care": false,
+            "age_or_incapacity": false,
+            "other_adequate_reason": true
+          },
+          "reviewed_inputs": {
+            "jurisdictionEstablished": true,
+            "reasonablyAble": true,
+            "unableAdequately": true,
+            "childCareUnder18": false,
+            "ageOrIncapacity": false,
+            "otherAdequateReason": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "able": true,
+            "age": false,
+            "child": true,
+            "jurisdiction": true,
+            "other": false,
+            "unable": true
+          },
+          "candidate_inputs": {
+            "court_satisfied": true,
+            "party_reasonably_able": true,
+            "second_party_unable_support": true,
+            "child_care": true,
+            "age_or_incapacity": false,
+            "other_adequate_reason": false
+          },
+          "reviewed_inputs": {
+            "jurisdictionEstablished": true,
+            "reasonablyAble": true,
+            "unableAdequately": true,
+            "childCareUnder18": true,
+            "ageOrIncapacity": false,
+            "otherAdequateReason": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "able": true,
+            "age": false,
+            "child": true,
+            "jurisdiction": true,
+            "other": true,
+            "unable": true
+          },
+          "candidate_inputs": {
+            "court_satisfied": true,
+            "party_reasonably_able": true,
+            "second_party_unable_support": true,
+            "child_care": true,
+            "age_or_incapacity": false,
+            "other_adequate_reason": true
+          },
+          "reviewed_inputs": {
+            "jurisdictionEstablished": true,
+            "reasonablyAble": true,
+            "unableAdequately": true,
+            "childCareUnder18": true,
+            "ageOrIncapacity": false,
+            "otherAdequateReason": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "able": true,
+            "age": true,
+            "child": false,
+            "jurisdiction": true,
+            "other": false,
+            "unable": true
+          },
+          "candidate_inputs": {
+            "court_satisfied": true,
+            "party_reasonably_able": true,
+            "second_party_unable_support": true,
+            "child_care": false,
+            "age_or_incapacity": true,
+            "other_adequate_reason": false
+          },
+          "reviewed_inputs": {
+            "jurisdictionEstablished": true,
+            "reasonablyAble": true,
+            "unableAdequately": true,
+            "childCareUnder18": false,
+            "ageOrIncapacity": true,
+            "otherAdequateReason": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "able": true,
+            "age": true,
+            "child": false,
+            "jurisdiction": true,
+            "other": true,
+            "unable": true
+          },
+          "candidate_inputs": {
+            "court_satisfied": true,
+            "party_reasonably_able": true,
+            "second_party_unable_support": true,
+            "child_care": false,
+            "age_or_incapacity": true,
+            "other_adequate_reason": true
+          },
+          "reviewed_inputs": {
+            "jurisdictionEstablished": true,
+            "reasonablyAble": true,
+            "unableAdequately": true,
+            "childCareUnder18": false,
+            "ageOrIncapacity": true,
+            "otherAdequateReason": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "able": true,
+            "age": true,
+            "child": true,
+            "jurisdiction": true,
+            "other": false,
+            "unable": true
+          },
+          "candidate_inputs": {
+            "court_satisfied": true,
+            "party_reasonably_able": true,
+            "second_party_unable_support": true,
+            "child_care": true,
+            "age_or_incapacity": true,
+            "other_adequate_reason": false
+          },
+          "reviewed_inputs": {
+            "jurisdictionEstablished": true,
+            "reasonablyAble": true,
+            "unableAdequately": true,
+            "childCareUnder18": true,
+            "ageOrIncapacity": true,
+            "otherAdequateReason": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-pension.json",
+      "candidate_sha256": "694f4dce00dd61f5e6a226eee2e69805ce17fe14817f2653ba72a043d9e50aef",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:8cc199612d99c20856044db6e6ec3dc163de49744ee481e8fc15c165f8a99b11",
+      "reviewed_rule": "family_defacto_pension_disregard",
+      "reviewed_formula_sha256": "5e89bd8d80f9715609d923467a950313a9d56c2430834f8de2144158fbe8c1d4",
+      "assumptions": "Each benefit category denotes an income-tested entitlement. Any one can engage the disregard.",
+      "assignments": 16,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "allowance": false,
+            "benefit": false,
+            "pension": true,
+            "recipient": true
+          },
+          "candidate_inputs": {
+            "income_tested_pension": true,
+            "income_tested_allowance": false,
+            "income_tested_benefit": false
+          },
+          "reviewed_inputs": {
+            "recipientEntitlement": true,
+            "incomeTested": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": false,
+            "benefit": true,
+            "pension": false,
+            "recipient": true
+          },
+          "candidate_inputs": {
+            "income_tested_pension": false,
+            "income_tested_allowance": false,
+            "income_tested_benefit": true
+          },
+          "reviewed_inputs": {
+            "recipientEntitlement": true,
+            "incomeTested": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": false,
+            "benefit": true,
+            "pension": true,
+            "recipient": true
+          },
+          "candidate_inputs": {
+            "income_tested_pension": true,
+            "income_tested_allowance": false,
+            "income_tested_benefit": true
+          },
+          "reviewed_inputs": {
+            "recipientEntitlement": true,
+            "incomeTested": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": true,
+            "benefit": false,
+            "pension": false,
+            "recipient": true
+          },
+          "candidate_inputs": {
+            "income_tested_pension": false,
+            "income_tested_allowance": true,
+            "income_tested_benefit": false
+          },
+          "reviewed_inputs": {
+            "recipientEntitlement": true,
+            "incomeTested": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": true,
+            "benefit": false,
+            "pension": true,
+            "recipient": true
+          },
+          "candidate_inputs": {
+            "income_tested_pension": true,
+            "income_tested_allowance": true,
+            "income_tested_benefit": false
+          },
+          "reviewed_inputs": {
+            "recipientEntitlement": true,
+            "incomeTested": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "allowance": true,
+            "benefit": true,
+            "pension": false,
+            "recipient": true
+          },
+          "candidate_inputs": {
+            "income_tested_pension": false,
+            "income_tested_allowance": true,
+            "income_tested_benefit": true
+          },
+          "reviewed_inputs": {
+            "recipientEntitlement": true,
+            "incomeTested": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-urgent.json",
+      "candidate_sha256": "e1dc5ec1cfbac24ed7e8127674eca4d5b575afa5a92cd859d167425acd0c0494",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:4078235a724ee62d3bb765504dc72ca5c7e8ce9cfd34d359d446b755fc18a7cf",
+      "reviewed_rule": "family_defacto_urgent",
+      "reviewed_formula_sha256": "78c7381d3c88092b7e27c35a31e6a71f0c7435c071f4e84ac64cc6319d49cfb3",
+      "assumptions": "Assume proceedings within the Division and the section 90SB and 90SD jurisdiction gates are satisfied.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-specify.json",
+      "candidate_sha256": "2bb84be94d1eeb4e5df43122fe49f860a237ccc1d530a825760e287acfedbaf9",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:96f19209f4f604e9dd9a4ba49994490ece1735fdbd86f7602e2194839f548859",
+      "reviewed_rule": "family_defacto_specification_required",
+      "reviewed_formula_sha256": "982c975eebca6d61851010d6b485f7efbeda8ba6c23694d399af232f809c399e",
+      "assumptions": "Payment means a lump sum and property means transfer or settlement. Maintenance purpose may be one of several.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance_retry/family-defacto-specify-default.json",
+      "candidate_sha256": "cd1bcc0651da021cc2ebe57fdf711794bad294677ee9ce78359bf8c45ab72a1e",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:96f19209f4f604e9dd9a4ba49994490ece1735fdbd86f7602e2194839f548859",
+      "reviewed_rule": "family_defacto_deemed_no_maintenance",
+      "reviewed_formula_sha256": "25c867533289587f696be82e06b522df087a8dee6bbe8121ed4e09775ce109c7",
+      "assumptions": "Kind denotes an order under 90SH(1)(a); portion means the attributable portion or value.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-property-geography.json",
+      "candidate_sha256": "7735b36a7e21b4a57d62d328cd64dfd8b406b2598e5f72de66fe030339b98c93",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:b3d179ca069e47dd0dc32a00ed431c46538bf035fd55a1e5f5f2b4cbaf1a2e29",
+      "reviewed_rule": "family_defacto_property_geo_ordinary",
+      "reviewed_formula_sha256": "eb55440df4f8aa5bd35a5f4691b96b371e8d9d7e129b9e282adab73d9ce5c4b8",
+      "assumptions": "Assume no effective proclamation. Residence includes participating jurisdiction status at application; breakdown means both parties’ qualifying residence.",
+      "assignments": 16,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-declare.json",
+      "candidate_sha256": "403cfdc7c550ba557db5e552fa543a8cf07c7f30d5a54e44435c412591990fb5",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:c7e780eb57469c40fe7a7223fd1a34c942cc2c1f7647a2220c770e18600575cd",
+      "reviewed_rule": "family_defacto_declaration_power",
+      "reviewed_formula_sha256": "b8d0b26be48aae55ca6d053cd3625ffdcbe14ba231351a7544df7336507a7a98",
+      "assumptions": "Rights means existing title or rights in property. Threshold and geography denote sections 90SB and 90SK.",
+      "assignments": 32,
+      "differences": 10,
+      "counterexamples": [
+        {
+          "assignment": {
+            "between": false,
+            "breakdown": false,
+            "geography": true,
+            "rights": false,
+            "threshold": true
+          },
+          "candidate_inputs": {
+            "proceedings_between_parties": false,
+            "breakdown_of_de_facto_relationship": false,
+            "existing_title_or_rights": false,
+            "geographical_requirement_satisfied": true,
+            "court_satisfied_one_matter": true
+          },
+          "reviewed_inputs": {
+            "afterBreakdown": false,
+            "betweenParties": false,
+            "existingPropertyRights": false,
+            "threshold90SB": true,
+            "geography90SK": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "between": false,
+            "breakdown": false,
+            "geography": true,
+            "rights": true,
+            "threshold": true
+          },
+          "candidate_inputs": {
+            "proceedings_between_parties": false,
+            "breakdown_of_de_facto_relationship": false,
+            "existing_title_or_rights": true,
+            "geographical_requirement_satisfied": true,
+            "court_satisfied_one_matter": true
+          },
+          "reviewed_inputs": {
+            "afterBreakdown": false,
+            "betweenParties": false,
+            "existingPropertyRights": true,
+            "threshold90SB": true,
+            "geography90SK": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "between": false,
+            "breakdown": true,
+            "geography": true,
+            "rights": false,
+            "threshold": true
+          },
+          "candidate_inputs": {
+            "proceedings_between_parties": false,
+            "breakdown_of_de_facto_relationship": true,
+            "existing_title_or_rights": false,
+            "geographical_requirement_satisfied": true,
+            "court_satisfied_one_matter": true
+          },
+          "reviewed_inputs": {
+            "afterBreakdown": true,
+            "betweenParties": false,
+            "existingPropertyRights": false,
+            "threshold90SB": true,
+            "geography90SK": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "between": false,
+            "breakdown": true,
+            "geography": true,
+            "rights": true,
+            "threshold": true
+          },
+          "candidate_inputs": {
+            "proceedings_between_parties": false,
+            "breakdown_of_de_facto_relationship": true,
+            "existing_title_or_rights": true,
+            "geographical_requirement_satisfied": true,
+            "court_satisfied_one_matter": true
+          },
+          "reviewed_inputs": {
+            "afterBreakdown": true,
+            "betweenParties": false,
+            "existingPropertyRights": true,
+            "threshold90SB": true,
+            "geography90SK": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "between": true,
+            "breakdown": false,
+            "geography": true,
+            "rights": false,
+            "threshold": true
+          },
+          "candidate_inputs": {
+            "proceedings_between_parties": true,
+            "breakdown_of_de_facto_relationship": false,
+            "existing_title_or_rights": false,
+            "geographical_requirement_satisfied": true,
+            "court_satisfied_one_matter": true
+          },
+          "reviewed_inputs": {
+            "afterBreakdown": false,
+            "betweenParties": true,
+            "existingPropertyRights": false,
+            "threshold90SB": true,
+            "geography90SK": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "between": true,
+            "breakdown": false,
+            "geography": true,
+            "rights": true,
+            "threshold": true
+          },
+          "candidate_inputs": {
+            "proceedings_between_parties": true,
+            "breakdown_of_de_facto_relationship": false,
+            "existing_title_or_rights": true,
+            "geographical_requirement_satisfied": true,
+            "court_satisfied_one_matter": true
+          },
+          "reviewed_inputs": {
+            "afterBreakdown": false,
+            "betweenParties": true,
+            "existingPropertyRights": true,
+            "threshold90SB": true,
+            "geography90SK": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "between": true,
+            "breakdown": true,
+            "geography": false,
+            "rights": true,
+            "threshold": false
+          },
+          "candidate_inputs": {
+            "proceedings_between_parties": true,
+            "breakdown_of_de_facto_relationship": true,
+            "existing_title_or_rights": true,
+            "geographical_requirement_satisfied": false,
+            "court_satisfied_one_matter": false
+          },
+          "reviewed_inputs": {
+            "afterBreakdown": true,
+            "betweenParties": true,
+            "existingPropertyRights": true,
+            "threshold90SB": false,
+            "geography90SK": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "between": true,
+            "breakdown": true,
+            "geography": false,
+            "rights": true,
+            "threshold": true
+          },
+          "candidate_inputs": {
+            "proceedings_between_parties": true,
+            "breakdown_of_de_facto_relationship": true,
+            "existing_title_or_rights": true,
+            "geographical_requirement_satisfied": false,
+            "court_satisfied_one_matter": true
+          },
+          "reviewed_inputs": {
+            "afterBreakdown": true,
+            "betweenParties": true,
+            "existingPropertyRights": true,
+            "threshold90SB": true,
+            "geography90SK": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "between": true,
+            "breakdown": true,
+            "geography": true,
+            "rights": false,
+            "threshold": true
+          },
+          "candidate_inputs": {
+            "proceedings_between_parties": true,
+            "breakdown_of_de_facto_relationship": true,
+            "existing_title_or_rights": false,
+            "geographical_requirement_satisfied": true,
+            "court_satisfied_one_matter": true
+          },
+          "reviewed_inputs": {
+            "afterBreakdown": true,
+            "betweenParties": true,
+            "existingPropertyRights": false,
+            "threshold90SB": true,
+            "geography90SK": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        },
+        {
+          "assignment": {
+            "between": true,
+            "breakdown": true,
+            "geography": true,
+            "rights": true,
+            "threshold": false
+          },
+          "candidate_inputs": {
+            "proceedings_between_parties": true,
+            "breakdown_of_de_facto_relationship": true,
+            "existing_title_or_rights": true,
+            "geographical_requirement_satisfied": true,
+            "court_satisfied_one_matter": false
+          },
+          "reviewed_inputs": {
+            "afterBreakdown": true,
+            "betweenParties": true,
+            "existingPropertyRights": true,
+            "threshold90SB": false,
+            "geography90SK": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/family_maintenance/family-defacto-consequential.json",
+      "candidate_sha256": "4fb5b0724fa2479c0d03846d39b3e4edcaae70a3293a745ba8351a693b93a6db",
+      "source_key": "family-law-act-1975",
+      "version_id": "C2025C00341",
+      "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+      "provision_key": "v3:c7e780eb57469c40fe7a7223fd1a34c942cc2c1f7647a2220c770e18600575cd",
+      "reviewed_rule": "family_defacto_consequential_power",
+      "reviewed_formula_sha256": "375e04cc952f3057684ea7d55cb6f62ef2dd74c41161c699e13b0ae89a2fd869",
+      "assumptions": "Assume the proposed consequential order gives effect to the declaration. The draft adds a court-power input.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "declaration": true,
+            "power": false
+          },
+          "candidate_inputs": {
+            "declaration_made": true,
+            "court_has_power": false
+          },
+          "reviewed_inputs": {
+            "declarationMade": true,
+            "orderGivesEffect": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "29e2864bce1d9bb12b9856f2af056395cd68cfff701b76978a7e285d06da3ffb"
+}

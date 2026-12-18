@@ -2890,6 +2890,948 @@ theorem family_step_contribution_depends_on_consideringStepParentContribution :
 theorem family_step_contribution_rejecting_assignment :
     family_step_contribution false = false := rfl
 
+/- Reviewed on 2026-12-18. Subsection 72(1) provides liability only to the extent reasonably able, having regard to relevant subsection 75(2) matters. The inability must arise for one of the listed reasons. Reasonable ability limits the extent of maintenance. Relevant statutory considerations remain to be assessed.
+   Source: Family Law Act 1975, C2025C00341, Part VIII — Property, spousal maintenance and maintenance agreements / section 72 Right of spouse to maintenance / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 0925c3e83603c975cea57e7a540d92ce14e3af6b9cbbdd5a5cace6e590f433cb. -/
+def family_spousal_liability_conditions (reasonablyAble unableAdequately childCareUnder18 ageOrIncapacity otherAdequateReason : Bool) : Bool :=
+  (reasonablyAble && unableAdequately && (childCareUnder18 || ageOrIncapacity || otherAdequateReason))
+theorem family_spousal_liability_conditions_satisfying_assignment :
+    family_spousal_liability_conditions true true false false true = true := rfl
+theorem family_spousal_liability_conditions_depends_on_reasonablyAble :
+    (family_spousal_liability_conditions false true false false true = false) ∧
+      family_spousal_liability_conditions true true false false true = true := by constructor <;> rfl
+theorem family_spousal_liability_conditions_depends_on_unableAdequately :
+    (family_spousal_liability_conditions true false false false true = false) ∧
+      family_spousal_liability_conditions true true false false true = true := by constructor <;> rfl
+theorem family_spousal_liability_conditions_depends_on_childCareUnder18 :
+    (family_spousal_liability_conditions true true false false false = false) ∧
+      family_spousal_liability_conditions true true true false false = true := by constructor <;> rfl
+theorem family_spousal_liability_conditions_depends_on_ageOrIncapacity :
+    (family_spousal_liability_conditions true true false false false = false) ∧
+      family_spousal_liability_conditions true true false true false = true := by constructor <;> rfl
+theorem family_spousal_liability_conditions_depends_on_otherAdequateReason :
+    (family_spousal_liability_conditions true true false false false = false) ∧
+      family_spousal_liability_conditions true true false false true = true := by constructor <;> rfl
+theorem family_spousal_liability_conditions_rejecting_assignment :
+    family_spousal_liability_conditions false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 72(2) permits whole or partial satisfaction by transfer of vested bankruptcy property if the court orders the transfer under this Part.
+   Source: Family Law Act 1975, C2025C00341, Part VIII — Property, spousal maintenance and maintenance agreements / section 72 Right of spouse to maintenance / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 0925c3e83603c975cea57e7a540d92ce14e3af6b9cbbdd5a5cace6e590f433cb. -/
+def family_spousal_bankruptcy_transfer (liability bankrupt courtOrdersTransfer vestedProperty : Bool) : Bool :=
+  (liability && bankrupt && courtOrdersTransfer && vestedProperty)
+theorem family_spousal_bankruptcy_transfer_satisfying_assignment :
+    family_spousal_bankruptcy_transfer true true true true = true := rfl
+theorem family_spousal_bankruptcy_transfer_depends_on_liability :
+    (family_spousal_bankruptcy_transfer false true true true = false) ∧
+      family_spousal_bankruptcy_transfer true true true true = true := by constructor <;> rfl
+theorem family_spousal_bankruptcy_transfer_depends_on_bankrupt :
+    (family_spousal_bankruptcy_transfer true false true true = false) ∧
+      family_spousal_bankruptcy_transfer true true true true = true := by constructor <;> rfl
+theorem family_spousal_bankruptcy_transfer_depends_on_courtOrdersTransfer :
+    (family_spousal_bankruptcy_transfer true true false true = false) ∧
+      family_spousal_bankruptcy_transfer true true true true = true := by constructor <;> rfl
+theorem family_spousal_bankruptcy_transfer_depends_on_vestedProperty :
+    (family_spousal_bankruptcy_transfer true true true false = false) ∧
+      family_spousal_bankruptcy_transfer true true true true = true := by constructor <;> rfl
+theorem family_spousal_bankruptcy_transfer_rejecting_assignment :
+    family_spousal_bankruptcy_transfer false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 74(1) permits a proper maintenance order in accordance with the Part. The court retains discretion.
+   Source: Family Law Act 1975, C2025C00341, Part VIII — Property, spousal maintenance and maintenance agreements / section 74 Power of court in spousal maintenance proceedings / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2. -/
+def family_spousal_order_power (maintenanceProceedings inAccordanceWithPart : Bool) : Bool :=
+  (maintenanceProceedings && inAccordanceWithPart)
+theorem family_spousal_order_power_satisfying_assignment :
+    family_spousal_order_power true true = true := rfl
+theorem family_spousal_order_power_depends_on_maintenanceProceedings :
+    (family_spousal_order_power false true = false) ∧
+      family_spousal_order_power true true = true := by constructor <;> rfl
+theorem family_spousal_order_power_depends_on_inAccordanceWithPart :
+    (family_spousal_order_power true false = false) ∧
+      family_spousal_order_power true true = true := by constructor <;> rfl
+theorem family_spousal_order_power_rejecting_assignment :
+    family_spousal_order_power false false = false := rfl
+
+/- Reviewed on 2026-12-18. Joinder is mandatory when the application concerns maintenance between the parties, a party’s bankruptcy exists at application or arises before final determination, the relevant trustee applies and the court is satisfied creditors may be affected.
+   Source: Family Law Act 1975, C2025C00341, Part VIII — Property, spousal maintenance and maintenance agreements / section 74 Power of court in spousal maintenance proceedings / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2. -/
+def family_spousal_bankruptcy_join (maintenanceApplication insolvencyAtOrBeforeFinal trusteeApplies creditorsMayBeAffected : Bool) : Bool :=
+  (maintenanceApplication && insolvencyAtOrBeforeFinal && trusteeApplies && creditorsMayBeAffected)
+theorem family_spousal_bankruptcy_join_satisfying_assignment :
+    family_spousal_bankruptcy_join true true true true = true := rfl
+theorem family_spousal_bankruptcy_join_depends_on_maintenanceApplication :
+    (family_spousal_bankruptcy_join false true true true = false) ∧
+      family_spousal_bankruptcy_join true true true true = true := by constructor <;> rfl
+theorem family_spousal_bankruptcy_join_depends_on_insolvencyAtOrBeforeFinal :
+    (family_spousal_bankruptcy_join true false true true = false) ∧
+      family_spousal_bankruptcy_join true true true true = true := by constructor <;> rfl
+theorem family_spousal_bankruptcy_join_depends_on_trusteeApplies :
+    (family_spousal_bankruptcy_join true true false true = false) ∧
+      family_spousal_bankruptcy_join true true true true = true := by constructor <;> rfl
+theorem family_spousal_bankruptcy_join_depends_on_creditorsMayBeAffected :
+    (family_spousal_bankruptcy_join true true true false = false) ∧
+      family_spousal_bankruptcy_join true true true true = true := by constructor <;> rfl
+theorem family_spousal_bankruptcy_join_rejecting_assignment :
+    family_spousal_bankruptcy_join false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Where the relevant trustee is a party, a submission about vested bankruptcy property requires leave. This is a restriction on entitlement, not an automatic grant of leave.
+   Source: Family Law Act 1975, C2025C00341, Part VIII — Property, spousal maintenance and maintenance agreements / section 74 Power of court in spousal maintenance proceedings / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2. -/
+def family_spousal_bankruptcy_submission (trusteeParty submissionAboutRelevantProperty : Bool) : Bool :=
+  (trusteeParty && submissionAboutRelevantProperty)
+theorem family_spousal_bankruptcy_submission_satisfying_assignment :
+    family_spousal_bankruptcy_submission true true = true := rfl
+theorem family_spousal_bankruptcy_submission_depends_on_trusteeParty :
+    (family_spousal_bankruptcy_submission false true = false) ∧
+      family_spousal_bankruptcy_submission true true = true := by constructor <;> rfl
+theorem family_spousal_bankruptcy_submission_depends_on_submissionAboutRelevantProperty :
+    (family_spousal_bankruptcy_submission true false = false) ∧
+      family_spousal_bankruptcy_submission true true = true := by constructor <;> rfl
+theorem family_spousal_bankruptcy_submission_rejecting_assignment :
+    family_spousal_bankruptcy_submission false false = false := rfl
+
+/- Reviewed on 2026-12-18. Exceptional circumstances are necessary for leave. Their presence does not compel the court to grant leave.
+   Source: Family Law Act 1975, C2025C00341, Part VIII — Property, spousal maintenance and maintenance agreements / section 74 Power of court in spousal maintenance proceedings / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2. -/
+def family_spousal_bankruptcy_leave_necessary (exceptionalCircumstances : Bool) : Bool :=
+  exceptionalCircumstances
+theorem family_spousal_bankruptcy_leave_necessary_satisfying_assignment :
+    family_spousal_bankruptcy_leave_necessary true = true := rfl
+theorem family_spousal_bankruptcy_leave_necessary_depends_on_exceptionalCircumstances :
+    (family_spousal_bankruptcy_leave_necessary false = false) ∧
+      family_spousal_bankruptcy_leave_necessary true = true := by constructor <;> rfl
+theorem family_spousal_bankruptcy_leave_necessary_rejecting_assignment :
+    family_spousal_bankruptcy_leave_necessary false = false := rfl
+
+/- Reviewed on 2026-12-18. Joinder is mandatory when the application concerns maintenance between the parties, a party’s status as debtor under a personal insolvency agreement exists at application or arises before final determination, the relevant trustee applies and the court is satisfied creditors may be affected.
+   Source: Family Law Act 1975, C2025C00341, Part VIII — Property, spousal maintenance and maintenance agreements / section 74 Power of court in spousal maintenance proceedings / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2. -/
+def family_spousal_insolvency_join (maintenanceApplication insolvencyAtOrBeforeFinal trusteeApplies creditorsMayBeAffected : Bool) : Bool :=
+  (maintenanceApplication && insolvencyAtOrBeforeFinal && trusteeApplies && creditorsMayBeAffected)
+theorem family_spousal_insolvency_join_satisfying_assignment :
+    family_spousal_insolvency_join true true true true = true := rfl
+theorem family_spousal_insolvency_join_depends_on_maintenanceApplication :
+    (family_spousal_insolvency_join false true true true = false) ∧
+      family_spousal_insolvency_join true true true true = true := by constructor <;> rfl
+theorem family_spousal_insolvency_join_depends_on_insolvencyAtOrBeforeFinal :
+    (family_spousal_insolvency_join true false true true = false) ∧
+      family_spousal_insolvency_join true true true true = true := by constructor <;> rfl
+theorem family_spousal_insolvency_join_depends_on_trusteeApplies :
+    (family_spousal_insolvency_join true true false true = false) ∧
+      family_spousal_insolvency_join true true true true = true := by constructor <;> rfl
+theorem family_spousal_insolvency_join_depends_on_creditorsMayBeAffected :
+    (family_spousal_insolvency_join true true true false = false) ∧
+      family_spousal_insolvency_join true true true true = true := by constructor <;> rfl
+theorem family_spousal_insolvency_join_rejecting_assignment :
+    family_spousal_insolvency_join false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Where the relevant trustee is a party, a submission about property subject to the personal insolvency agreement requires leave. This is a restriction on entitlement, not an automatic grant of leave.
+   Source: Family Law Act 1975, C2025C00341, Part VIII — Property, spousal maintenance and maintenance agreements / section 74 Power of court in spousal maintenance proceedings / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2. -/
+def family_spousal_insolvency_submission (trusteeParty submissionAboutRelevantProperty : Bool) : Bool :=
+  (trusteeParty && submissionAboutRelevantProperty)
+theorem family_spousal_insolvency_submission_satisfying_assignment :
+    family_spousal_insolvency_submission true true = true := rfl
+theorem family_spousal_insolvency_submission_depends_on_trusteeParty :
+    (family_spousal_insolvency_submission false true = false) ∧
+      family_spousal_insolvency_submission true true = true := by constructor <;> rfl
+theorem family_spousal_insolvency_submission_depends_on_submissionAboutRelevantProperty :
+    (family_spousal_insolvency_submission true false = false) ∧
+      family_spousal_insolvency_submission true true = true := by constructor <;> rfl
+theorem family_spousal_insolvency_submission_rejecting_assignment :
+    family_spousal_insolvency_submission false false = false := rfl
+
+/- Reviewed on 2026-12-18. Exceptional circumstances are necessary for leave. Their presence does not compel the court to grant leave.
+   Source: Family Law Act 1975, C2025C00341, Part VIII — Property, spousal maintenance and maintenance agreements / section 74 Power of court in spousal maintenance proceedings / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2. -/
+def family_spousal_insolvency_leave_necessary (exceptionalCircumstances : Bool) : Bool :=
+  exceptionalCircumstances
+theorem family_spousal_insolvency_leave_necessary_satisfying_assignment :
+    family_spousal_insolvency_leave_necessary true = true := rfl
+theorem family_spousal_insolvency_leave_necessary_depends_on_exceptionalCircumstances :
+    (family_spousal_insolvency_leave_necessary false = false) ∧
+      family_spousal_insolvency_leave_necessary true = true := by constructor <;> rfl
+theorem family_spousal_insolvency_leave_necessary_rejecting_assignment :
+    family_spousal_insolvency_leave_necessary false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 74(8) defines final determination for the trustee joinder provisions. An interim order does not suffice.
+   Source: Family Law Act 1975, C2025C00341, Part VIII — Property, spousal maintenance and maintenance agreements / section 74 Power of court in spousal maintenance proceedings / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2. -/
+def family_spousal_final (withdrawn dismissed nonInterimOrder : Bool) : Bool :=
+  (withdrawn || dismissed || nonInterimOrder)
+theorem family_spousal_final_satisfying_assignment :
+    family_spousal_final false false true = true := rfl
+theorem family_spousal_final_depends_on_withdrawn :
+    (family_spousal_final false false false = false) ∧
+      family_spousal_final true false false = true := by constructor <;> rfl
+theorem family_spousal_final_depends_on_dismissed :
+    (family_spousal_final false false false = false) ∧
+      family_spousal_final false true false = true := by constructor <;> rfl
+theorem family_spousal_final_depends_on_nonInterimOrder :
+    (family_spousal_final false false false = false) ∧
+      family_spousal_final false false true = true := by constructor <;> rfl
+theorem family_spousal_final_rejecting_assignment :
+    family_spousal_final false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 75(2) lists family violence, age and health, resources and employment capacity, care and housing of children under 18, necessary commitments and other support responsibilities. Flags denote matters within the statutory descriptions.
+   Source: Family Law Act 1975, C2025C00341, Part VIII — Property, spousal maintenance and maintenance agreements / section 75 Matters to be taken into consideration in relation to spousal maintenance / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 11047e6784b477f511a59752ff921442bad832d11986408d8f669414a2639194. -/
+def family_spousal_personal_factors (familyViolence ageHealth resourcesCapacity childCareHousing necessaryCommitments otherSupport : Bool) : Bool :=
+  (familyViolence || ageHealth || resourcesCapacity || childCareHousing || necessaryCommitments || otherSupport)
+theorem family_spousal_personal_factors_satisfying_assignment :
+    family_spousal_personal_factors false false false false false true = true := rfl
+theorem family_spousal_personal_factors_depends_on_familyViolence :
+    (family_spousal_personal_factors false false false false false false = false) ∧
+      family_spousal_personal_factors true false false false false false = true := by constructor <;> rfl
+theorem family_spousal_personal_factors_depends_on_ageHealth :
+    (family_spousal_personal_factors false false false false false false = false) ∧
+      family_spousal_personal_factors false true false false false false = true := by constructor <;> rfl
+theorem family_spousal_personal_factors_depends_on_resourcesCapacity :
+    (family_spousal_personal_factors false false false false false false = false) ∧
+      family_spousal_personal_factors false false true false false false = true := by constructor <;> rfl
+theorem family_spousal_personal_factors_depends_on_childCareHousing :
+    (family_spousal_personal_factors false false false false false false = false) ∧
+      family_spousal_personal_factors false false false true false false = true := by constructor <;> rfl
+theorem family_spousal_personal_factors_depends_on_necessaryCommitments :
+    (family_spousal_personal_factors false false false false false false = false) ∧
+      family_spousal_personal_factors false false false false true false = true := by constructor <;> rfl
+theorem family_spousal_personal_factors_depends_on_otherSupport :
+    (family_spousal_personal_factors false false false false false false = false) ∧
+      family_spousal_personal_factors false false false false false true = true := by constructor <;> rfl
+theorem family_spousal_personal_factors_rejecting_assignment :
+    family_spousal_personal_factors false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 75(2) lists pension eligibility and rate subject to the income-tested entitlement exclusion, reasonable living standard, earning capacity increase, relevant creditor recovery, contributions and duration and earning-capacity impact. For spouses the living-standard factor applies where separated or divorced.
+   Source: Family Law Act 1975, C2025C00341, Part VIII — Property, spousal maintenance and maintenance agreements / section 75 Matters to be taken into consideration in relation to spousal maintenance / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 11047e6784b477f511a59752ff921442bad832d11986408d8f669414a2639194. -/
+def family_spousal_financial_factors (eligiblePension reasonableLivingStandard earningCapacityIncrease creditorRecovery contribution relationshipDurationImpact : Bool) : Bool :=
+  (eligiblePension || reasonableLivingStandard || earningCapacityIncrease || creditorRecovery || contribution || relationshipDurationImpact)
+theorem family_spousal_financial_factors_satisfying_assignment :
+    family_spousal_financial_factors false false false false false true = true := rfl
+theorem family_spousal_financial_factors_depends_on_eligiblePension :
+    (family_spousal_financial_factors false false false false false false = false) ∧
+      family_spousal_financial_factors true false false false false false = true := by constructor <;> rfl
+theorem family_spousal_financial_factors_depends_on_reasonableLivingStandard :
+    (family_spousal_financial_factors false false false false false false = false) ∧
+      family_spousal_financial_factors false true false false false false = true := by constructor <;> rfl
+theorem family_spousal_financial_factors_depends_on_earningCapacityIncrease :
+    (family_spousal_financial_factors false false false false false false = false) ∧
+      family_spousal_financial_factors false false true false false false = true := by constructor <;> rfl
+theorem family_spousal_financial_factors_depends_on_creditorRecovery :
+    (family_spousal_financial_factors false false false false false false = false) ∧
+      family_spousal_financial_factors false false false true false false = true := by constructor <;> rfl
+theorem family_spousal_financial_factors_depends_on_contribution :
+    (family_spousal_financial_factors false false false false false false = false) ∧
+      family_spousal_financial_factors false false false false true false = true := by constructor <;> rfl
+theorem family_spousal_financial_factors_depends_on_relationshipDurationImpact :
+    (family_spousal_financial_factors false false false false false false = false) ∧
+      family_spousal_financial_factors false false false false false true = true := by constructor <;> rfl
+theorem family_spousal_financial_factors_rejecting_assignment :
+    family_spousal_financial_factors false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 75(2) lists protection of the parenting role, cohabitation finances, specified property and related orders, child support, binding agreements and other matters the court considers justice requires. Flags denote only orders and agreements within the specified paragraphs.
+   Source: Family Law Act 1975, C2025C00341, Part VIII — Property, spousal maintenance and maintenance agreements / section 75 Matters to be taken into consideration in relation to spousal maintenance / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 11047e6784b477f511a59752ff921442bad832d11986408d8f669414a2639194. -/
+def family_spousal_other_factors (parentRole cohabitationFinances propertyOrders relatedOrders childSupport bindingAgreements otherJusticeMatter : Bool) : Bool :=
+  (parentRole || cohabitationFinances || propertyOrders || relatedOrders || childSupport || bindingAgreements || otherJusticeMatter)
+theorem family_spousal_other_factors_satisfying_assignment :
+    family_spousal_other_factors false false false false false false true = true := rfl
+theorem family_spousal_other_factors_depends_on_parentRole :
+    (family_spousal_other_factors false false false false false false false = false) ∧
+      family_spousal_other_factors true false false false false false false = true := by constructor <;> rfl
+theorem family_spousal_other_factors_depends_on_cohabitationFinances :
+    (family_spousal_other_factors false false false false false false false = false) ∧
+      family_spousal_other_factors false true false false false false false = true := by constructor <;> rfl
+theorem family_spousal_other_factors_depends_on_propertyOrders :
+    (family_spousal_other_factors false false false false false false false = false) ∧
+      family_spousal_other_factors false false true false false false false = true := by constructor <;> rfl
+theorem family_spousal_other_factors_depends_on_relatedOrders :
+    (family_spousal_other_factors false false false false false false false = false) ∧
+      family_spousal_other_factors false false false true false false false = true := by constructor <;> rfl
+theorem family_spousal_other_factors_depends_on_childSupport :
+    (family_spousal_other_factors false false false false false false false = false) ∧
+      family_spousal_other_factors false false false false true false false = true := by constructor <;> rfl
+theorem family_spousal_other_factors_depends_on_bindingAgreements :
+    (family_spousal_other_factors false false false false false false false = false) ∧
+      family_spousal_other_factors false false false false false true false = true := by constructor <;> rfl
+theorem family_spousal_other_factors_depends_on_otherJusticeMatter :
+    (family_spousal_other_factors false false false false false false false = false) ∧
+      family_spousal_other_factors false false false false false false true = true := by constructor <;> rfl
+theorem family_spousal_other_factors_rejecting_assignment :
+    family_spousal_other_factors false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 75(3) requires disregarding the maintenance recipient’s entitlement to an income-tested pension, allowance or benefit.
+   Source: Family Law Act 1975, C2025C00341, Part VIII — Property, spousal maintenance and maintenance agreements / section 75 Matters to be taken into consideration in relation to spousal maintenance / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 11047e6784b477f511a59752ff921442bad832d11986408d8f669414a2639194. -/
+def family_spousal_pension_disregard (recipientEntitlement incomeTested : Bool) : Bool :=
+  (recipientEntitlement && incomeTested)
+theorem family_spousal_pension_disregard_satisfying_assignment :
+    family_spousal_pension_disregard true true = true := rfl
+theorem family_spousal_pension_disregard_depends_on_recipientEntitlement :
+    (family_spousal_pension_disregard false true = false) ∧
+      family_spousal_pension_disregard true true = true := by constructor <;> rfl
+theorem family_spousal_pension_disregard_depends_on_incomeTested :
+    (family_spousal_pension_disregard true false = false) ∧
+      family_spousal_pension_disregard true true = true := by constructor <;> rfl
+theorem family_spousal_pension_disregard_rejecting_assignment :
+    family_spousal_pension_disregard false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court may order reasonable periodic or other sums pending disposal where immediate financial need appears and immediate determination is impracticable. Jurisdiction and other applicable requirements remain external.
+   Source: Family Law Act 1975, C2025C00341, Part VIII — Property, spousal maintenance and maintenance agreements / section 77 Urgent spousal maintenance cases.
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 38458dfd27f73b973e0d52dc79d81a65f5c11b9b63fe4bc9f7ef2efb93eb79bb. -/
+def family_spousal_urgent (maintenanceProceedings immediateNeed immediateDeterminationImpracticable : Bool) : Bool :=
+  (maintenanceProceedings && immediateNeed && immediateDeterminationImpracticable)
+theorem family_spousal_urgent_satisfying_assignment :
+    family_spousal_urgent true true true = true := rfl
+theorem family_spousal_urgent_depends_on_maintenanceProceedings :
+    (family_spousal_urgent false true true = false) ∧
+      family_spousal_urgent true true true = true := by constructor <;> rfl
+theorem family_spousal_urgent_depends_on_immediateNeed :
+    (family_spousal_urgent true false true = false) ∧
+      family_spousal_urgent true true true = true := by constructor <;> rfl
+theorem family_spousal_urgent_depends_on_immediateDeterminationImpracticable :
+    (family_spousal_urgent true true false = false) ∧
+      family_spousal_urgent true true true = true := by constructor <;> rfl
+theorem family_spousal_urgent_rejecting_assignment :
+    family_spousal_urgent false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An order under the Act requiring a lump sum or property transfer or settlement for maintenance must identify this section and specify the attributable portion or value. The purpose may be one of several.
+   Source: Family Law Act 1975, C2025C00341, Part VIII — Property, spousal maintenance and maintenance agreements / section 77A Specification in orders of payments etc. for spouse maintenance purposes / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: bef64363ede659096f7ddb63dd2141b5bf4b68f53a88b0c582c5cc64c0761950. -/
+def family_spousal_specification_required (actOrder lumpSum propertyTransferOrSettlement maintenancePurpose : Bool) : Bool :=
+  (actOrder && (lumpSum || propertyTransferOrSettlement) && maintenancePurpose)
+theorem family_spousal_specification_required_satisfying_assignment :
+    family_spousal_specification_required true false true true = true := rfl
+theorem family_spousal_specification_required_depends_on_actOrder :
+    (family_spousal_specification_required false false true true = false) ∧
+      family_spousal_specification_required true false true true = true := by constructor <;> rfl
+theorem family_spousal_specification_required_depends_on_lumpSum :
+    (family_spousal_specification_required true false false true = false) ∧
+      family_spousal_specification_required true true false true = true := by constructor <;> rfl
+theorem family_spousal_specification_required_depends_on_propertyTransferOrSettlement :
+    (family_spousal_specification_required true false false true = false) ∧
+      family_spousal_specification_required true false true true = true := by constructor <;> rfl
+theorem family_spousal_specification_required_depends_on_maintenancePurpose :
+    (family_spousal_specification_required true false true false = false) ∧
+      family_spousal_specification_required true false true true = true := by constructor <;> rfl
+theorem family_spousal_specification_required_rejecting_assignment :
+    family_spousal_specification_required false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For an order of the kind in subsection (1)(a), failure to express the section or specify the attributable portion causes the payment, transfer or settlement to be taken not to provide maintenance.
+   Source: Family Law Act 1975, C2025C00341, Part VIII — Property, spousal maintenance and maintenance agreements / section 77A Specification in orders of payments etc. for spouse maintenance purposes / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: bef64363ede659096f7ddb63dd2141b5bf4b68f53a88b0c582c5cc64c0761950. -/
+def family_spousal_deemed_no_maintenance (kindOfOrder expressedUnderSection specifiesPortion : Bool) : Bool :=
+  (kindOfOrder && ((!expressedUnderSection) || (!specifiesPortion)))
+theorem family_spousal_deemed_no_maintenance_satisfying_assignment :
+    family_spousal_deemed_no_maintenance true false false = true := rfl
+theorem family_spousal_deemed_no_maintenance_depends_on_kindOfOrder :
+    (family_spousal_deemed_no_maintenance false false false = false) ∧
+      family_spousal_deemed_no_maintenance true false false = true := by constructor <;> rfl
+theorem family_spousal_deemed_no_maintenance_depends_on_expressedUnderSection :
+    (family_spousal_deemed_no_maintenance true false true = true) ∧
+      family_spousal_deemed_no_maintenance true true true = false := by constructor <;> rfl
+theorem family_spousal_deemed_no_maintenance_depends_on_specifiesPortion :
+    (family_spousal_deemed_no_maintenance true true false = true) ∧
+      family_spousal_deemed_no_maintenance true true true = false := by constructor <;> rfl
+theorem family_spousal_deemed_no_maintenance_rejecting_assignment :
+    family_spousal_deemed_no_maintenance false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 78(1) permits a declaration of existing title or rights in property in proceedings between spouses.
+   Source: Family Law Act 1975, C2025C00341, Part VIII — Property, spousal maintenance and maintenance agreements / section 78 Declaration of interests in property / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: b63b93a60b69e23f1597899c6b0a54c05c782074ebe2b3c78b9b7f916a4e339f. -/
+def family_spousal_declaration_power (proceedingsBetweenSpouses existingPropertyRights : Bool) : Bool :=
+  (proceedingsBetweenSpouses && existingPropertyRights)
+theorem family_spousal_declaration_power_satisfying_assignment :
+    family_spousal_declaration_power true true = true := rfl
+theorem family_spousal_declaration_power_depends_on_proceedingsBetweenSpouses :
+    (family_spousal_declaration_power false true = false) ∧
+      family_spousal_declaration_power true true = true := by constructor <;> rfl
+theorem family_spousal_declaration_power_depends_on_existingPropertyRights :
+    (family_spousal_declaration_power true false = false) ∧
+      family_spousal_declaration_power true true = true := by constructor <;> rfl
+theorem family_spousal_declaration_power_rejecting_assignment :
+    family_spousal_declaration_power false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 78(2) permits consequential orders giving effect to the declaration, including sale, partition and possession.
+   Source: Family Law Act 1975, C2025C00341, Part VIII — Property, spousal maintenance and maintenance agreements / section 78 Declaration of interests in property / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: b63b93a60b69e23f1597899c6b0a54c05c782074ebe2b3c78b9b7f916a4e339f. -/
+def family_spousal_consequential_power (declarationMade orderGivesEffect : Bool) : Bool :=
+  (declarationMade && orderGivesEffect)
+theorem family_spousal_consequential_power_satisfying_assignment :
+    family_spousal_consequential_power true true = true := rfl
+theorem family_spousal_consequential_power_depends_on_declarationMade :
+    (family_spousal_consequential_power false true = false) ∧
+      family_spousal_consequential_power true true = true := by constructor <;> rfl
+theorem family_spousal_consequential_power_depends_on_orderGivesEffect :
+    (family_spousal_consequential_power true false = false) ∧
+      family_spousal_consequential_power true true = true := by constructor <;> rfl
+theorem family_spousal_consequential_power_rejecting_assignment :
+    family_spousal_consequential_power false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 90SB requires at least one of the four alternatives. Contributions must be of the kind in 90SM(4)(a)–(c), made by the applicant, with serious injustice if no order or declaration is made. Registration must be under a prescribed State or Territory law.
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision A — Application of Division / section 90SB When this Division applies—length of relationship etc..
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 567eee34687fde4632c8b57aaab91bede14daadfa811aa8657eab3fcedad8c5d. -/
+def family_defacto_threshold (twoYears childOfRelationship substantialContributions seriousInjustice registered : Bool) : Bool :=
+  (twoYears || childOfRelationship || (substantialContributions && seriousInjustice) || registered)
+theorem family_defacto_threshold_satisfying_assignment :
+    family_defacto_threshold false false false false true = true := rfl
+theorem family_defacto_threshold_depends_on_twoYears :
+    (family_defacto_threshold false false false false false = false) ∧
+      family_defacto_threshold true false false false false = true := by constructor <;> rfl
+theorem family_defacto_threshold_depends_on_childOfRelationship :
+    (family_defacto_threshold false false false false false = false) ∧
+      family_defacto_threshold false true false false false = true := by constructor <;> rfl
+theorem family_defacto_threshold_depends_on_substantialContributions :
+    (family_defacto_threshold false false false true false = false) ∧
+      family_defacto_threshold false false true true false = true := by constructor <;> rfl
+theorem family_defacto_threshold_depends_on_seriousInjustice :
+    (family_defacto_threshold false false true false false = false) ∧
+      family_defacto_threshold false false true true false = true := by constructor <;> rfl
+theorem family_defacto_threshold_depends_on_registered :
+    (family_defacto_threshold false false false false false = false) ∧
+      family_defacto_threshold false false false false true = true := by constructor <;> rfl
+theorem family_defacto_threshold_rejecting_assignment :
+    family_defacto_threshold false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections (1) and (1A) provide application-time residence plus the one-third residence or substantial-contribution route, or both parties’ residence at breakdown. Participating jurisdictions are assessed at application time. The disapplication flag means an effective proclamation for this application under (3)–(5).
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SD Geographical requirement / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 5edd0910a7b50733ff1b2528c55ca61a3e3735ba61d043763a6db1b2dff3e499. -/
+def family_defacto_maintenance_geo_ordinary (residentAtApplication bothResidentThird substantialContributions residentAtBreakdown additionalRequirementDisapplied : Bool) : Bool :=
+  ((residentAtApplication && (additionalRequirementDisapplied || bothResidentThird || substantialContributions)) || ((!additionalRequirementDisapplied) && residentAtBreakdown))
+theorem family_defacto_maintenance_geo_ordinary_satisfying_assignment :
+    family_defacto_maintenance_geo_ordinary false false false true false = true := rfl
+theorem family_defacto_maintenance_geo_ordinary_depends_on_residentAtApplication :
+    (family_defacto_maintenance_geo_ordinary false false false false true = false) ∧
+      family_defacto_maintenance_geo_ordinary true false false false true = true := by constructor <;> rfl
+theorem family_defacto_maintenance_geo_ordinary_depends_on_bothResidentThird :
+    (family_defacto_maintenance_geo_ordinary true false false false false = false) ∧
+      family_defacto_maintenance_geo_ordinary true true false false false = true := by constructor <;> rfl
+theorem family_defacto_maintenance_geo_ordinary_depends_on_substantialContributions :
+    (family_defacto_maintenance_geo_ordinary true false false false false = false) ∧
+      family_defacto_maintenance_geo_ordinary true false true false false = true := by constructor <;> rfl
+theorem family_defacto_maintenance_geo_ordinary_depends_on_residentAtBreakdown :
+    (family_defacto_maintenance_geo_ordinary false false false false false = false) ∧
+      family_defacto_maintenance_geo_ordinary false false false true false = true := by constructor <;> rfl
+theorem family_defacto_maintenance_geo_ordinary_depends_on_additionalRequirementDisapplied :
+    (family_defacto_maintenance_geo_ordinary false false false true false = true) ∧
+      family_defacto_maintenance_geo_ordinary false false false true true = false := by constructor <;> rfl
+theorem family_defacto_maintenance_geo_ordinary_rejecting_assignment :
+    family_defacto_maintenance_geo_ordinary false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (4) revokes the proclamation when a State ceases to be a referring State. Subsection (5) preserves effects for earlier applications.
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SD Geographical requirement / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 5edd0910a7b50733ff1b2528c55ca61a3e3735ba61d043763a6db1b2dff3e499. -/
+def family_defacto_maintenance_geo_revocation (proclamationInForce stateCeasesReferring : Bool) : Bool :=
+  (proclamationInForce && stateCeasesReferring)
+theorem family_defacto_maintenance_geo_revocation_satisfying_assignment :
+    family_defacto_maintenance_geo_revocation true true = true := rfl
+theorem family_defacto_maintenance_geo_revocation_depends_on_proclamationInForce :
+    (family_defacto_maintenance_geo_revocation false true = false) ∧
+      family_defacto_maintenance_geo_revocation true true = true := by constructor <;> rfl
+theorem family_defacto_maintenance_geo_revocation_depends_on_stateCeasesReferring :
+    (family_defacto_maintenance_geo_revocation true false = false) ∧
+      family_defacto_maintenance_geo_revocation true true = true := by constructor <;> rfl
+theorem family_defacto_maintenance_geo_revocation_rejecting_assignment :
+    family_defacto_maintenance_geo_revocation false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 90SE(1) permits a proper maintenance order after breakdown in accordance with the Division, subject to 90SB and 90SD. The court retains discretion.
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SE Power of court in maintenance proceedings / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 9686c22c7fd2d6143f513b8927a060dc3ce141d542911e30bff34fbd3a9cf259. -/
+def family_defacto_order_power (afterBreakdown threshold90SB geography90SD : Bool) : Bool :=
+  (afterBreakdown && threshold90SB && geography90SD)
+theorem family_defacto_order_power_satisfying_assignment :
+    family_defacto_order_power true true true = true := rfl
+theorem family_defacto_order_power_depends_on_afterBreakdown :
+    (family_defacto_order_power false true true = false) ∧
+      family_defacto_order_power true true true = true := by constructor <;> rfl
+theorem family_defacto_order_power_depends_on_threshold90SB :
+    (family_defacto_order_power true false true = false) ∧
+      family_defacto_order_power true true true = true := by constructor <;> rfl
+theorem family_defacto_order_power_depends_on_geography90SD :
+    (family_defacto_order_power true true false = false) ∧
+      family_defacto_order_power true true true = true := by constructor <;> rfl
+theorem family_defacto_order_power_rejecting_assignment :
+    family_defacto_order_power false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Joinder is mandatory when the application concerns maintenance between the parties, a party’s bankruptcy exists at application or arises before final determination, the relevant trustee applies and the court is satisfied creditors may be affected.
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SE Power of court in maintenance proceedings / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 9686c22c7fd2d6143f513b8927a060dc3ce141d542911e30bff34fbd3a9cf259. -/
+def family_defacto_bankruptcy_join (maintenanceApplication insolvencyAtOrBeforeFinal trusteeApplies creditorsMayBeAffected : Bool) : Bool :=
+  (maintenanceApplication && insolvencyAtOrBeforeFinal && trusteeApplies && creditorsMayBeAffected)
+theorem family_defacto_bankruptcy_join_satisfying_assignment :
+    family_defacto_bankruptcy_join true true true true = true := rfl
+theorem family_defacto_bankruptcy_join_depends_on_maintenanceApplication :
+    (family_defacto_bankruptcy_join false true true true = false) ∧
+      family_defacto_bankruptcy_join true true true true = true := by constructor <;> rfl
+theorem family_defacto_bankruptcy_join_depends_on_insolvencyAtOrBeforeFinal :
+    (family_defacto_bankruptcy_join true false true true = false) ∧
+      family_defacto_bankruptcy_join true true true true = true := by constructor <;> rfl
+theorem family_defacto_bankruptcy_join_depends_on_trusteeApplies :
+    (family_defacto_bankruptcy_join true true false true = false) ∧
+      family_defacto_bankruptcy_join true true true true = true := by constructor <;> rfl
+theorem family_defacto_bankruptcy_join_depends_on_creditorsMayBeAffected :
+    (family_defacto_bankruptcy_join true true true false = false) ∧
+      family_defacto_bankruptcy_join true true true true = true := by constructor <;> rfl
+theorem family_defacto_bankruptcy_join_rejecting_assignment :
+    family_defacto_bankruptcy_join false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Where the relevant trustee is a party, a submission about vested bankruptcy property requires leave. This is a restriction on entitlement, not an automatic grant of leave.
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SE Power of court in maintenance proceedings / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 9686c22c7fd2d6143f513b8927a060dc3ce141d542911e30bff34fbd3a9cf259. -/
+def family_defacto_bankruptcy_submission (trusteeParty submissionAboutRelevantProperty : Bool) : Bool :=
+  (trusteeParty && submissionAboutRelevantProperty)
+theorem family_defacto_bankruptcy_submission_satisfying_assignment :
+    family_defacto_bankruptcy_submission true true = true := rfl
+theorem family_defacto_bankruptcy_submission_depends_on_trusteeParty :
+    (family_defacto_bankruptcy_submission false true = false) ∧
+      family_defacto_bankruptcy_submission true true = true := by constructor <;> rfl
+theorem family_defacto_bankruptcy_submission_depends_on_submissionAboutRelevantProperty :
+    (family_defacto_bankruptcy_submission true false = false) ∧
+      family_defacto_bankruptcy_submission true true = true := by constructor <;> rfl
+theorem family_defacto_bankruptcy_submission_rejecting_assignment :
+    family_defacto_bankruptcy_submission false false = false := rfl
+
+/- Reviewed on 2026-12-18. Exceptional circumstances are necessary for leave. Their presence does not compel the court to grant leave.
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SE Power of court in maintenance proceedings / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 9686c22c7fd2d6143f513b8927a060dc3ce141d542911e30bff34fbd3a9cf259. -/
+def family_defacto_bankruptcy_leave_necessary (exceptionalCircumstances : Bool) : Bool :=
+  exceptionalCircumstances
+theorem family_defacto_bankruptcy_leave_necessary_satisfying_assignment :
+    family_defacto_bankruptcy_leave_necessary true = true := rfl
+theorem family_defacto_bankruptcy_leave_necessary_depends_on_exceptionalCircumstances :
+    (family_defacto_bankruptcy_leave_necessary false = false) ∧
+      family_defacto_bankruptcy_leave_necessary true = true := by constructor <;> rfl
+theorem family_defacto_bankruptcy_leave_necessary_rejecting_assignment :
+    family_defacto_bankruptcy_leave_necessary false = false := rfl
+
+/- Reviewed on 2026-12-18. Joinder is mandatory when the application concerns maintenance between the parties, a party’s status as debtor under a personal insolvency agreement exists at application or arises before final determination, the relevant trustee applies and the court is satisfied creditors may be affected.
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SE Power of court in maintenance proceedings / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 9686c22c7fd2d6143f513b8927a060dc3ce141d542911e30bff34fbd3a9cf259. -/
+def family_defacto_insolvency_join (maintenanceApplication insolvencyAtOrBeforeFinal trusteeApplies creditorsMayBeAffected : Bool) : Bool :=
+  (maintenanceApplication && insolvencyAtOrBeforeFinal && trusteeApplies && creditorsMayBeAffected)
+theorem family_defacto_insolvency_join_satisfying_assignment :
+    family_defacto_insolvency_join true true true true = true := rfl
+theorem family_defacto_insolvency_join_depends_on_maintenanceApplication :
+    (family_defacto_insolvency_join false true true true = false) ∧
+      family_defacto_insolvency_join true true true true = true := by constructor <;> rfl
+theorem family_defacto_insolvency_join_depends_on_insolvencyAtOrBeforeFinal :
+    (family_defacto_insolvency_join true false true true = false) ∧
+      family_defacto_insolvency_join true true true true = true := by constructor <;> rfl
+theorem family_defacto_insolvency_join_depends_on_trusteeApplies :
+    (family_defacto_insolvency_join true true false true = false) ∧
+      family_defacto_insolvency_join true true true true = true := by constructor <;> rfl
+theorem family_defacto_insolvency_join_depends_on_creditorsMayBeAffected :
+    (family_defacto_insolvency_join true true true false = false) ∧
+      family_defacto_insolvency_join true true true true = true := by constructor <;> rfl
+theorem family_defacto_insolvency_join_rejecting_assignment :
+    family_defacto_insolvency_join false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Where the relevant trustee is a party, a submission about property subject to the personal insolvency agreement requires leave. This is a restriction on entitlement, not an automatic grant of leave.
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SE Power of court in maintenance proceedings / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 9686c22c7fd2d6143f513b8927a060dc3ce141d542911e30bff34fbd3a9cf259. -/
+def family_defacto_insolvency_submission (trusteeParty submissionAboutRelevantProperty : Bool) : Bool :=
+  (trusteeParty && submissionAboutRelevantProperty)
+theorem family_defacto_insolvency_submission_satisfying_assignment :
+    family_defacto_insolvency_submission true true = true := rfl
+theorem family_defacto_insolvency_submission_depends_on_trusteeParty :
+    (family_defacto_insolvency_submission false true = false) ∧
+      family_defacto_insolvency_submission true true = true := by constructor <;> rfl
+theorem family_defacto_insolvency_submission_depends_on_submissionAboutRelevantProperty :
+    (family_defacto_insolvency_submission true false = false) ∧
+      family_defacto_insolvency_submission true true = true := by constructor <;> rfl
+theorem family_defacto_insolvency_submission_rejecting_assignment :
+    family_defacto_insolvency_submission false false = false := rfl
+
+/- Reviewed on 2026-12-18. Exceptional circumstances are necessary for leave. Their presence does not compel the court to grant leave.
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SE Power of court in maintenance proceedings / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 9686c22c7fd2d6143f513b8927a060dc3ce141d542911e30bff34fbd3a9cf259. -/
+def family_defacto_insolvency_leave_necessary (exceptionalCircumstances : Bool) : Bool :=
+  exceptionalCircumstances
+theorem family_defacto_insolvency_leave_necessary_satisfying_assignment :
+    family_defacto_insolvency_leave_necessary true = true := rfl
+theorem family_defacto_insolvency_leave_necessary_depends_on_exceptionalCircumstances :
+    (family_defacto_insolvency_leave_necessary false = false) ∧
+      family_defacto_insolvency_leave_necessary true = true := by constructor <;> rfl
+theorem family_defacto_insolvency_leave_necessary_rejecting_assignment :
+    family_defacto_insolvency_leave_necessary false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 90SE(8) defines final determination for trustee joinder. An interim order does not suffice.
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SE Power of court in maintenance proceedings / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 9686c22c7fd2d6143f513b8927a060dc3ce141d542911e30bff34fbd3a9cf259. -/
+def family_defacto_final (withdrawn dismissed nonInterimOrder : Bool) : Bool :=
+  (withdrawn || dismissed || nonInterimOrder)
+theorem family_defacto_final_satisfying_assignment :
+    family_defacto_final false false true = true := rfl
+theorem family_defacto_final_depends_on_withdrawn :
+    (family_defacto_final false false false = false) ∧
+      family_defacto_final true false false = true := by constructor <;> rfl
+theorem family_defacto_final_depends_on_dismissed :
+    (family_defacto_final false false false = false) ∧
+      family_defacto_final false true false = true := by constructor <;> rfl
+theorem family_defacto_final_depends_on_nonInterimOrder :
+    (family_defacto_final false false false = false) ∧
+      family_defacto_final false false true = true := by constructor <;> rfl
+theorem family_defacto_final_rejecting_assignment :
+    family_defacto_final false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 90SF(1) applies the maintenance principle after the matters in 44(5)–(6), 90SB and 90SD are satisfied. The inability must arise for a listed reason. Ability limits the extent; relevant factors remain to be assessed.
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SF Matters to be taken into consideration in relation to maintenance / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 09c3da424a9cf0b51eff463a0cff22133677440e8db3e58462d93c051c90810a. -/
+def family_defacto_maintenance_conditions (jurisdictionEstablished reasonablyAble unableAdequately childCareUnder18 ageOrIncapacity otherAdequateReason : Bool) : Bool :=
+  ((jurisdictionEstablished && reasonablyAble && unableAdequately) && (childCareUnder18 || ageOrIncapacity || otherAdequateReason))
+theorem family_defacto_maintenance_conditions_satisfying_assignment :
+    family_defacto_maintenance_conditions true true true false false true = true := rfl
+theorem family_defacto_maintenance_conditions_depends_on_jurisdictionEstablished :
+    (family_defacto_maintenance_conditions false true true false false true = false) ∧
+      family_defacto_maintenance_conditions true true true false false true = true := by constructor <;> rfl
+theorem family_defacto_maintenance_conditions_depends_on_reasonablyAble :
+    (family_defacto_maintenance_conditions true false true false false true = false) ∧
+      family_defacto_maintenance_conditions true true true false false true = true := by constructor <;> rfl
+theorem family_defacto_maintenance_conditions_depends_on_unableAdequately :
+    (family_defacto_maintenance_conditions true true false false false true = false) ∧
+      family_defacto_maintenance_conditions true true true false false true = true := by constructor <;> rfl
+theorem family_defacto_maintenance_conditions_depends_on_childCareUnder18 :
+    (family_defacto_maintenance_conditions true true true false false false = false) ∧
+      family_defacto_maintenance_conditions true true true true false false = true := by constructor <;> rfl
+theorem family_defacto_maintenance_conditions_depends_on_ageOrIncapacity :
+    (family_defacto_maintenance_conditions true true true false false false = false) ∧
+      family_defacto_maintenance_conditions true true true false true false = true := by constructor <;> rfl
+theorem family_defacto_maintenance_conditions_depends_on_otherAdequateReason :
+    (family_defacto_maintenance_conditions true true true false false false = false) ∧
+      family_defacto_maintenance_conditions true true true false false true = true := by constructor <;> rfl
+theorem family_defacto_maintenance_conditions_rejecting_assignment :
+    family_defacto_maintenance_conditions false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 90SF(3) lists family violence, age and health, resources and employment capacity, care and housing of children under 18, necessary commitments and other support responsibilities. Flags denote matters within the statutory descriptions.
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SF Matters to be taken into consideration in relation to maintenance / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 09c3da424a9cf0b51eff463a0cff22133677440e8db3e58462d93c051c90810a. -/
+def family_defacto_personal_factors (familyViolence ageHealth resourcesCapacity childCareHousing necessaryCommitments otherSupport : Bool) : Bool :=
+  (familyViolence || ageHealth || resourcesCapacity || childCareHousing || necessaryCommitments || otherSupport)
+theorem family_defacto_personal_factors_satisfying_assignment :
+    family_defacto_personal_factors false false false false false true = true := rfl
+theorem family_defacto_personal_factors_depends_on_familyViolence :
+    (family_defacto_personal_factors false false false false false false = false) ∧
+      family_defacto_personal_factors true false false false false false = true := by constructor <;> rfl
+theorem family_defacto_personal_factors_depends_on_ageHealth :
+    (family_defacto_personal_factors false false false false false false = false) ∧
+      family_defacto_personal_factors false true false false false false = true := by constructor <;> rfl
+theorem family_defacto_personal_factors_depends_on_resourcesCapacity :
+    (family_defacto_personal_factors false false false false false false = false) ∧
+      family_defacto_personal_factors false false true false false false = true := by constructor <;> rfl
+theorem family_defacto_personal_factors_depends_on_childCareHousing :
+    (family_defacto_personal_factors false false false false false false = false) ∧
+      family_defacto_personal_factors false false false true false false = true := by constructor <;> rfl
+theorem family_defacto_personal_factors_depends_on_necessaryCommitments :
+    (family_defacto_personal_factors false false false false false false = false) ∧
+      family_defacto_personal_factors false false false false true false = true := by constructor <;> rfl
+theorem family_defacto_personal_factors_depends_on_otherSupport :
+    (family_defacto_personal_factors false false false false false false = false) ∧
+      family_defacto_personal_factors false false false false false true = true := by constructor <;> rfl
+theorem family_defacto_personal_factors_rejecting_assignment :
+    family_defacto_personal_factors false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 90SF(3) lists pension eligibility and rate subject to the income-tested entitlement exclusion, reasonable living standard, earning capacity increase, relevant creditor recovery, contributions and duration and earning-capacity impact. For spouses the living-standard factor applies where separated or divorced.
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SF Matters to be taken into consideration in relation to maintenance / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 09c3da424a9cf0b51eff463a0cff22133677440e8db3e58462d93c051c90810a. -/
+def family_defacto_financial_factors (eligiblePension reasonableLivingStandard earningCapacityIncrease creditorRecovery contribution relationshipDurationImpact : Bool) : Bool :=
+  (eligiblePension || reasonableLivingStandard || earningCapacityIncrease || creditorRecovery || contribution || relationshipDurationImpact)
+theorem family_defacto_financial_factors_satisfying_assignment :
+    family_defacto_financial_factors false false false false false true = true := rfl
+theorem family_defacto_financial_factors_depends_on_eligiblePension :
+    (family_defacto_financial_factors false false false false false false = false) ∧
+      family_defacto_financial_factors true false false false false false = true := by constructor <;> rfl
+theorem family_defacto_financial_factors_depends_on_reasonableLivingStandard :
+    (family_defacto_financial_factors false false false false false false = false) ∧
+      family_defacto_financial_factors false true false false false false = true := by constructor <;> rfl
+theorem family_defacto_financial_factors_depends_on_earningCapacityIncrease :
+    (family_defacto_financial_factors false false false false false false = false) ∧
+      family_defacto_financial_factors false false true false false false = true := by constructor <;> rfl
+theorem family_defacto_financial_factors_depends_on_creditorRecovery :
+    (family_defacto_financial_factors false false false false false false = false) ∧
+      family_defacto_financial_factors false false false true false false = true := by constructor <;> rfl
+theorem family_defacto_financial_factors_depends_on_contribution :
+    (family_defacto_financial_factors false false false false false false = false) ∧
+      family_defacto_financial_factors false false false false true false = true := by constructor <;> rfl
+theorem family_defacto_financial_factors_depends_on_relationshipDurationImpact :
+    (family_defacto_financial_factors false false false false false false = false) ∧
+      family_defacto_financial_factors false false false false false true = true := by constructor <;> rfl
+theorem family_defacto_financial_factors_rejecting_assignment :
+    family_defacto_financial_factors false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 90SF(3) lists protection of the parenting role, cohabitation finances, specified property and related orders, child support, binding agreements and other matters the court considers justice requires. Flags denote only orders and agreements within the specified paragraphs.
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SF Matters to be taken into consideration in relation to maintenance / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 09c3da424a9cf0b51eff463a0cff22133677440e8db3e58462d93c051c90810a. -/
+def family_defacto_other_factors (parentRole cohabitationFinances propertyOrders relatedOrders childSupport bindingAgreements otherJusticeMatter : Bool) : Bool :=
+  (parentRole || cohabitationFinances || propertyOrders || relatedOrders || childSupport || bindingAgreements || otherJusticeMatter)
+theorem family_defacto_other_factors_satisfying_assignment :
+    family_defacto_other_factors false false false false false false true = true := rfl
+theorem family_defacto_other_factors_depends_on_parentRole :
+    (family_defacto_other_factors false false false false false false false = false) ∧
+      family_defacto_other_factors true false false false false false false = true := by constructor <;> rfl
+theorem family_defacto_other_factors_depends_on_cohabitationFinances :
+    (family_defacto_other_factors false false false false false false false = false) ∧
+      family_defacto_other_factors false true false false false false false = true := by constructor <;> rfl
+theorem family_defacto_other_factors_depends_on_propertyOrders :
+    (family_defacto_other_factors false false false false false false false = false) ∧
+      family_defacto_other_factors false false true false false false false = true := by constructor <;> rfl
+theorem family_defacto_other_factors_depends_on_relatedOrders :
+    (family_defacto_other_factors false false false false false false false = false) ∧
+      family_defacto_other_factors false false false true false false false = true := by constructor <;> rfl
+theorem family_defacto_other_factors_depends_on_childSupport :
+    (family_defacto_other_factors false false false false false false false = false) ∧
+      family_defacto_other_factors false false false false true false false = true := by constructor <;> rfl
+theorem family_defacto_other_factors_depends_on_bindingAgreements :
+    (family_defacto_other_factors false false false false false false false = false) ∧
+      family_defacto_other_factors false false false false false true false = true := by constructor <;> rfl
+theorem family_defacto_other_factors_depends_on_otherJusticeMatter :
+    (family_defacto_other_factors false false false false false false false = false) ∧
+      family_defacto_other_factors false false false false false false true = true := by constructor <;> rfl
+theorem family_defacto_other_factors_rejecting_assignment :
+    family_defacto_other_factors false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 90SF(4) requires disregarding the maintenance recipient’s entitlement to an income-tested pension, allowance or benefit.
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SF Matters to be taken into consideration in relation to maintenance / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 09c3da424a9cf0b51eff463a0cff22133677440e8db3e58462d93c051c90810a. -/
+def family_defacto_pension_disregard (recipientEntitlement incomeTested : Bool) : Bool :=
+  (recipientEntitlement && incomeTested)
+theorem family_defacto_pension_disregard_satisfying_assignment :
+    family_defacto_pension_disregard true true = true := rfl
+theorem family_defacto_pension_disregard_depends_on_recipientEntitlement :
+    (family_defacto_pension_disregard false true = false) ∧
+      family_defacto_pension_disregard true true = true := by constructor <;> rfl
+theorem family_defacto_pension_disregard_depends_on_incomeTested :
+    (family_defacto_pension_disregard true false = false) ∧
+      family_defacto_pension_disregard true true = true := by constructor <;> rfl
+theorem family_defacto_pension_disregard_rejecting_assignment :
+    family_defacto_pension_disregard false false = false := rfl
+
+/- Reviewed on 2026-12-18. The court may order reasonable periodic or other sums pending disposal where immediate financial need appears and immediate determination is impracticable. Jurisdiction and other applicable requirements remain external.
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SG Urgent maintenance cases.
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: e31e115c13b2f7cb2b6936e8b91415e9a5053411a6d13fd497c662c1595327d7. -/
+def family_defacto_urgent (maintenanceProceedings immediateNeed immediateDeterminationImpracticable : Bool) : Bool :=
+  (maintenanceProceedings && immediateNeed && immediateDeterminationImpracticable)
+theorem family_defacto_urgent_satisfying_assignment :
+    family_defacto_urgent true true true = true := rfl
+theorem family_defacto_urgent_depends_on_maintenanceProceedings :
+    (family_defacto_urgent false true true = false) ∧
+      family_defacto_urgent true true true = true := by constructor <;> rfl
+theorem family_defacto_urgent_depends_on_immediateNeed :
+    (family_defacto_urgent true false true = false) ∧
+      family_defacto_urgent true true true = true := by constructor <;> rfl
+theorem family_defacto_urgent_depends_on_immediateDeterminationImpracticable :
+    (family_defacto_urgent true true false = false) ∧
+      family_defacto_urgent true true true = true := by constructor <;> rfl
+theorem family_defacto_urgent_rejecting_assignment :
+    family_defacto_urgent false false false = false := rfl
+
+/- Reviewed on 2026-12-18. An order under the Act requiring a lump sum or property transfer or settlement for maintenance must identify this section and specify the attributable portion or value. The purpose may be one of several.
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SH Specification in orders of payments etc. for maintenance purposes / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: cf2ddf8cb7945c169508f01ce1892e305c32029db2257bc1415e43ec84ad0bc9. -/
+def family_defacto_specification_required (actOrder lumpSum propertyTransferOrSettlement maintenancePurpose : Bool) : Bool :=
+  (actOrder && (lumpSum || propertyTransferOrSettlement) && maintenancePurpose)
+theorem family_defacto_specification_required_satisfying_assignment :
+    family_defacto_specification_required true false true true = true := rfl
+theorem family_defacto_specification_required_depends_on_actOrder :
+    (family_defacto_specification_required false false true true = false) ∧
+      family_defacto_specification_required true false true true = true := by constructor <;> rfl
+theorem family_defacto_specification_required_depends_on_lumpSum :
+    (family_defacto_specification_required true false false true = false) ∧
+      family_defacto_specification_required true true false true = true := by constructor <;> rfl
+theorem family_defacto_specification_required_depends_on_propertyTransferOrSettlement :
+    (family_defacto_specification_required true false false true = false) ∧
+      family_defacto_specification_required true false true true = true := by constructor <;> rfl
+theorem family_defacto_specification_required_depends_on_maintenancePurpose :
+    (family_defacto_specification_required true false true false = false) ∧
+      family_defacto_specification_required true false true true = true := by constructor <;> rfl
+theorem family_defacto_specification_required_rejecting_assignment :
+    family_defacto_specification_required false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. For an order of the kind in subsection (1)(a), failure to express the section or specify the attributable portion causes the payment, transfer or settlement to be taken not to provide maintenance.
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SH Specification in orders of payments etc. for maintenance purposes / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: cf2ddf8cb7945c169508f01ce1892e305c32029db2257bc1415e43ec84ad0bc9. -/
+def family_defacto_deemed_no_maintenance (kindOfOrder expressedUnderSection specifiesPortion : Bool) : Bool :=
+  (kindOfOrder && ((!expressedUnderSection) || (!specifiesPortion)))
+theorem family_defacto_deemed_no_maintenance_satisfying_assignment :
+    family_defacto_deemed_no_maintenance true false false = true := rfl
+theorem family_defacto_deemed_no_maintenance_depends_on_kindOfOrder :
+    (family_defacto_deemed_no_maintenance false false false = false) ∧
+      family_defacto_deemed_no_maintenance true false false = true := by constructor <;> rfl
+theorem family_defacto_deemed_no_maintenance_depends_on_expressedUnderSection :
+    (family_defacto_deemed_no_maintenance true false true = true) ∧
+      family_defacto_deemed_no_maintenance true true true = false := by constructor <;> rfl
+theorem family_defacto_deemed_no_maintenance_depends_on_specifiesPortion :
+    (family_defacto_deemed_no_maintenance true true false = true) ∧
+      family_defacto_deemed_no_maintenance true true true = false := by constructor <;> rfl
+theorem family_defacto_deemed_no_maintenance_rejecting_assignment :
+    family_defacto_deemed_no_maintenance false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections (1) and (1A) provide application-time residence plus the one-third residence or substantial-contribution route, or both parties’ residence at breakdown. Participating jurisdictions are assessed at application time. The disapplication flag means an effective proclamation for this application under (3)–(5).
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SK Geographical requirement / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 43cb0958fb23960d28e11c5b0c65286bc1fdc347f2e87fe1a1e6a25c51345d0b. -/
+def family_defacto_property_geo_ordinary (residentAtApplication bothResidentThird substantialContributions residentAtBreakdown additionalRequirementDisapplied : Bool) : Bool :=
+  ((residentAtApplication && (additionalRequirementDisapplied || bothResidentThird || substantialContributions)) || ((!additionalRequirementDisapplied) && residentAtBreakdown))
+theorem family_defacto_property_geo_ordinary_satisfying_assignment :
+    family_defacto_property_geo_ordinary false false false true false = true := rfl
+theorem family_defacto_property_geo_ordinary_depends_on_residentAtApplication :
+    (family_defacto_property_geo_ordinary false false false false true = false) ∧
+      family_defacto_property_geo_ordinary true false false false true = true := by constructor <;> rfl
+theorem family_defacto_property_geo_ordinary_depends_on_bothResidentThird :
+    (family_defacto_property_geo_ordinary true false false false false = false) ∧
+      family_defacto_property_geo_ordinary true true false false false = true := by constructor <;> rfl
+theorem family_defacto_property_geo_ordinary_depends_on_substantialContributions :
+    (family_defacto_property_geo_ordinary true false false false false = false) ∧
+      family_defacto_property_geo_ordinary true false true false false = true := by constructor <;> rfl
+theorem family_defacto_property_geo_ordinary_depends_on_residentAtBreakdown :
+    (family_defacto_property_geo_ordinary false false false false false = false) ∧
+      family_defacto_property_geo_ordinary false false false true false = true := by constructor <;> rfl
+theorem family_defacto_property_geo_ordinary_depends_on_additionalRequirementDisapplied :
+    (family_defacto_property_geo_ordinary false false false true false = true) ∧
+      family_defacto_property_geo_ordinary false false false true true = false := by constructor <;> rfl
+theorem family_defacto_property_geo_ordinary_rejecting_assignment :
+    family_defacto_property_geo_ordinary false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (4) revokes the proclamation when a State ceases to be a referring State. Subsection (5) preserves effects for earlier applications.
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SK Geographical requirement / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: 43cb0958fb23960d28e11c5b0c65286bc1fdc347f2e87fe1a1e6a25c51345d0b. -/
+def family_defacto_property_geo_revocation (proclamationInForce stateCeasesReferring : Bool) : Bool :=
+  (proclamationInForce && stateCeasesReferring)
+theorem family_defacto_property_geo_revocation_satisfying_assignment :
+    family_defacto_property_geo_revocation true true = true := rfl
+theorem family_defacto_property_geo_revocation_depends_on_proclamationInForce :
+    (family_defacto_property_geo_revocation false true = false) ∧
+      family_defacto_property_geo_revocation true true = true := by constructor <;> rfl
+theorem family_defacto_property_geo_revocation_depends_on_stateCeasesReferring :
+    (family_defacto_property_geo_revocation true false = false) ∧
+      family_defacto_property_geo_revocation true true = true := by constructor <;> rfl
+theorem family_defacto_property_geo_revocation_rejecting_assignment :
+    family_defacto_property_geo_revocation false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 90SL(1) permits a declaration of existing title or rights after breakdown in proceedings between the parties, subject to 90SB and 90SK.
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SL Declaration of interests in property / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: bf5cf3a4878d1d20d1be5394f577b75572bef2d39e413cefb8c6eb071963b8aa. -/
+def family_defacto_declaration_power (afterBreakdown betweenParties existingPropertyRights threshold90SB geography90SK : Bool) : Bool :=
+  (afterBreakdown && betweenParties && existingPropertyRights && threshold90SB && geography90SK)
+theorem family_defacto_declaration_power_satisfying_assignment :
+    family_defacto_declaration_power true true true true true = true := rfl
+theorem family_defacto_declaration_power_depends_on_afterBreakdown :
+    (family_defacto_declaration_power false true true true true = false) ∧
+      family_defacto_declaration_power true true true true true = true := by constructor <;> rfl
+theorem family_defacto_declaration_power_depends_on_betweenParties :
+    (family_defacto_declaration_power true false true true true = false) ∧
+      family_defacto_declaration_power true true true true true = true := by constructor <;> rfl
+theorem family_defacto_declaration_power_depends_on_existingPropertyRights :
+    (family_defacto_declaration_power true true false true true = false) ∧
+      family_defacto_declaration_power true true true true true = true := by constructor <;> rfl
+theorem family_defacto_declaration_power_depends_on_threshold90SB :
+    (family_defacto_declaration_power true true true false true = false) ∧
+      family_defacto_declaration_power true true true true true = true := by constructor <;> rfl
+theorem family_defacto_declaration_power_depends_on_geography90SK :
+    (family_defacto_declaration_power true true true true false = false) ∧
+      family_defacto_declaration_power true true true true true = true := by constructor <;> rfl
+theorem family_defacto_declaration_power_rejecting_assignment :
+    family_defacto_declaration_power false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection 90SL(2) permits consequential orders giving effect to the declaration, including sale, partition and possession.
+   Source: Family Law Act 1975, C2025C00341, Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision C — Declarations and alterations of property interests / section 90SL Declaration of interests in property / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff
+   Extracted provision SHA-256: bf5cf3a4878d1d20d1be5394f577b75572bef2d39e413cefb8c6eb071963b8aa. -/
+def family_defacto_consequential_power (declarationMade orderGivesEffect : Bool) : Bool :=
+  (declarationMade && orderGivesEffect)
+theorem family_defacto_consequential_power_satisfying_assignment :
+    family_defacto_consequential_power true true = true := rfl
+theorem family_defacto_consequential_power_depends_on_declarationMade :
+    (family_defacto_consequential_power false true = false) ∧
+      family_defacto_consequential_power true true = true := by constructor <;> rfl
+theorem family_defacto_consequential_power_depends_on_orderGivesEffect :
+    (family_defacto_consequential_power true false = false) ∧
+      family_defacto_consequential_power true true = true := by constructor <;> rfl
+theorem family_defacto_consequential_power_rejecting_assignment :
+    family_defacto_consequential_power false false = false := rfl
+
 def family_law_act_1975_s60i_fdr_filing_bar_truth_table : List Bool :=
   (booleanAssignments 4).map (fun inputs =>
     match inputs with
@@ -4653,5 +5595,509 @@ theorem family_step_contribution_input_assignments_are_distinct : (booleanAssign
 theorem family_step_contribution_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem family_step_contribution_truth_table_true_count : booleanTrueCount family_step_contribution_truth_table = 1 := by decide
 theorem family_step_contribution_truth_table_false_count : booleanFalseCount family_step_contribution_truth_table = 1 := by decide
+
+def family_spousal_liability_conditions_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [reasonablyAble, unableAdequately, childCareUnder18, ageOrIncapacity, otherAdequateReason] =>
+        family_spousal_liability_conditions reasonablyAble unableAdequately childCareUnder18 ageOrIncapacity otherAdequateReason
+    | _ => false)
+theorem family_spousal_liability_conditions_truth_table_row_count : family_spousal_liability_conditions_truth_table.length = 32 := by simp [family_spousal_liability_conditions_truth_table, booleanAssignments_length]
+theorem family_spousal_liability_conditions_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem family_spousal_liability_conditions_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem family_spousal_liability_conditions_truth_table_true_count : booleanTrueCount family_spousal_liability_conditions_truth_table = 7 := by decide
+theorem family_spousal_liability_conditions_truth_table_false_count : booleanFalseCount family_spousal_liability_conditions_truth_table = 25 := by decide
+
+def family_spousal_bankruptcy_transfer_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [liability, bankrupt, courtOrdersTransfer, vestedProperty] =>
+        family_spousal_bankruptcy_transfer liability bankrupt courtOrdersTransfer vestedProperty
+    | _ => false)
+theorem family_spousal_bankruptcy_transfer_truth_table_row_count : family_spousal_bankruptcy_transfer_truth_table.length = 16 := by simp [family_spousal_bankruptcy_transfer_truth_table, booleanAssignments_length]
+theorem family_spousal_bankruptcy_transfer_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem family_spousal_bankruptcy_transfer_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem family_spousal_bankruptcy_transfer_truth_table_true_count : booleanTrueCount family_spousal_bankruptcy_transfer_truth_table = 1 := by decide
+theorem family_spousal_bankruptcy_transfer_truth_table_false_count : booleanFalseCount family_spousal_bankruptcy_transfer_truth_table = 15 := by decide
+
+def family_spousal_order_power_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [maintenanceProceedings, inAccordanceWithPart] =>
+        family_spousal_order_power maintenanceProceedings inAccordanceWithPart
+    | _ => false)
+theorem family_spousal_order_power_truth_table_row_count : family_spousal_order_power_truth_table.length = 4 := by simp [family_spousal_order_power_truth_table, booleanAssignments_length]
+theorem family_spousal_order_power_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_spousal_order_power_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_spousal_order_power_truth_table_true_count : booleanTrueCount family_spousal_order_power_truth_table = 1 := by decide
+theorem family_spousal_order_power_truth_table_false_count : booleanFalseCount family_spousal_order_power_truth_table = 3 := by decide
+
+def family_spousal_bankruptcy_join_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [maintenanceApplication, insolvencyAtOrBeforeFinal, trusteeApplies, creditorsMayBeAffected] =>
+        family_spousal_bankruptcy_join maintenanceApplication insolvencyAtOrBeforeFinal trusteeApplies creditorsMayBeAffected
+    | _ => false)
+theorem family_spousal_bankruptcy_join_truth_table_row_count : family_spousal_bankruptcy_join_truth_table.length = 16 := by simp [family_spousal_bankruptcy_join_truth_table, booleanAssignments_length]
+theorem family_spousal_bankruptcy_join_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem family_spousal_bankruptcy_join_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem family_spousal_bankruptcy_join_truth_table_true_count : booleanTrueCount family_spousal_bankruptcy_join_truth_table = 1 := by decide
+theorem family_spousal_bankruptcy_join_truth_table_false_count : booleanFalseCount family_spousal_bankruptcy_join_truth_table = 15 := by decide
+
+def family_spousal_bankruptcy_submission_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [trusteeParty, submissionAboutRelevantProperty] =>
+        family_spousal_bankruptcy_submission trusteeParty submissionAboutRelevantProperty
+    | _ => false)
+theorem family_spousal_bankruptcy_submission_truth_table_row_count : family_spousal_bankruptcy_submission_truth_table.length = 4 := by simp [family_spousal_bankruptcy_submission_truth_table, booleanAssignments_length]
+theorem family_spousal_bankruptcy_submission_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_spousal_bankruptcy_submission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_spousal_bankruptcy_submission_truth_table_true_count : booleanTrueCount family_spousal_bankruptcy_submission_truth_table = 1 := by decide
+theorem family_spousal_bankruptcy_submission_truth_table_false_count : booleanFalseCount family_spousal_bankruptcy_submission_truth_table = 3 := by decide
+
+def family_spousal_bankruptcy_leave_necessary_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [exceptionalCircumstances] =>
+        family_spousal_bankruptcy_leave_necessary exceptionalCircumstances
+    | _ => false)
+theorem family_spousal_bankruptcy_leave_necessary_truth_table_row_count : family_spousal_bankruptcy_leave_necessary_truth_table.length = 2 := by simp [family_spousal_bankruptcy_leave_necessary_truth_table, booleanAssignments_length]
+theorem family_spousal_bankruptcy_leave_necessary_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_spousal_bankruptcy_leave_necessary_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_spousal_bankruptcy_leave_necessary_truth_table_true_count : booleanTrueCount family_spousal_bankruptcy_leave_necessary_truth_table = 1 := by decide
+theorem family_spousal_bankruptcy_leave_necessary_truth_table_false_count : booleanFalseCount family_spousal_bankruptcy_leave_necessary_truth_table = 1 := by decide
+
+def family_spousal_insolvency_join_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [maintenanceApplication, insolvencyAtOrBeforeFinal, trusteeApplies, creditorsMayBeAffected] =>
+        family_spousal_insolvency_join maintenanceApplication insolvencyAtOrBeforeFinal trusteeApplies creditorsMayBeAffected
+    | _ => false)
+theorem family_spousal_insolvency_join_truth_table_row_count : family_spousal_insolvency_join_truth_table.length = 16 := by simp [family_spousal_insolvency_join_truth_table, booleanAssignments_length]
+theorem family_spousal_insolvency_join_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem family_spousal_insolvency_join_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem family_spousal_insolvency_join_truth_table_true_count : booleanTrueCount family_spousal_insolvency_join_truth_table = 1 := by decide
+theorem family_spousal_insolvency_join_truth_table_false_count : booleanFalseCount family_spousal_insolvency_join_truth_table = 15 := by decide
+
+def family_spousal_insolvency_submission_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [trusteeParty, submissionAboutRelevantProperty] =>
+        family_spousal_insolvency_submission trusteeParty submissionAboutRelevantProperty
+    | _ => false)
+theorem family_spousal_insolvency_submission_truth_table_row_count : family_spousal_insolvency_submission_truth_table.length = 4 := by simp [family_spousal_insolvency_submission_truth_table, booleanAssignments_length]
+theorem family_spousal_insolvency_submission_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_spousal_insolvency_submission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_spousal_insolvency_submission_truth_table_true_count : booleanTrueCount family_spousal_insolvency_submission_truth_table = 1 := by decide
+theorem family_spousal_insolvency_submission_truth_table_false_count : booleanFalseCount family_spousal_insolvency_submission_truth_table = 3 := by decide
+
+def family_spousal_insolvency_leave_necessary_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [exceptionalCircumstances] =>
+        family_spousal_insolvency_leave_necessary exceptionalCircumstances
+    | _ => false)
+theorem family_spousal_insolvency_leave_necessary_truth_table_row_count : family_spousal_insolvency_leave_necessary_truth_table.length = 2 := by simp [family_spousal_insolvency_leave_necessary_truth_table, booleanAssignments_length]
+theorem family_spousal_insolvency_leave_necessary_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_spousal_insolvency_leave_necessary_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_spousal_insolvency_leave_necessary_truth_table_true_count : booleanTrueCount family_spousal_insolvency_leave_necessary_truth_table = 1 := by decide
+theorem family_spousal_insolvency_leave_necessary_truth_table_false_count : booleanFalseCount family_spousal_insolvency_leave_necessary_truth_table = 1 := by decide
+
+def family_spousal_final_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [withdrawn, dismissed, nonInterimOrder] =>
+        family_spousal_final withdrawn dismissed nonInterimOrder
+    | _ => false)
+theorem family_spousal_final_truth_table_row_count : family_spousal_final_truth_table.length = 8 := by simp [family_spousal_final_truth_table, booleanAssignments_length]
+theorem family_spousal_final_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_spousal_final_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_spousal_final_truth_table_true_count : booleanTrueCount family_spousal_final_truth_table = 7 := by decide
+theorem family_spousal_final_truth_table_false_count : booleanFalseCount family_spousal_final_truth_table = 1 := by decide
+
+def family_spousal_personal_factors_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [familyViolence, ageHealth, resourcesCapacity, childCareHousing, necessaryCommitments, otherSupport] =>
+        family_spousal_personal_factors familyViolence ageHealth resourcesCapacity childCareHousing necessaryCommitments otherSupport
+    | _ => false)
+theorem family_spousal_personal_factors_truth_table_row_count : family_spousal_personal_factors_truth_table.length = 64 := by simp [family_spousal_personal_factors_truth_table, booleanAssignments_length]
+theorem family_spousal_personal_factors_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem family_spousal_personal_factors_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem family_spousal_personal_factors_truth_table_true_count : booleanTrueCount family_spousal_personal_factors_truth_table = 63 := by decide
+theorem family_spousal_personal_factors_truth_table_false_count : booleanFalseCount family_spousal_personal_factors_truth_table = 1 := by decide
+
+def family_spousal_financial_factors_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [eligiblePension, reasonableLivingStandard, earningCapacityIncrease, creditorRecovery, contribution, relationshipDurationImpact] =>
+        family_spousal_financial_factors eligiblePension reasonableLivingStandard earningCapacityIncrease creditorRecovery contribution relationshipDurationImpact
+    | _ => false)
+theorem family_spousal_financial_factors_truth_table_row_count : family_spousal_financial_factors_truth_table.length = 64 := by simp [family_spousal_financial_factors_truth_table, booleanAssignments_length]
+theorem family_spousal_financial_factors_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem family_spousal_financial_factors_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem family_spousal_financial_factors_truth_table_true_count : booleanTrueCount family_spousal_financial_factors_truth_table = 63 := by decide
+theorem family_spousal_financial_factors_truth_table_false_count : booleanFalseCount family_spousal_financial_factors_truth_table = 1 := by decide
+
+def family_spousal_other_factors_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [parentRole, cohabitationFinances, propertyOrders, relatedOrders, childSupport, bindingAgreements, otherJusticeMatter] =>
+        family_spousal_other_factors parentRole cohabitationFinances propertyOrders relatedOrders childSupport bindingAgreements otherJusticeMatter
+    | _ => false)
+theorem family_spousal_other_factors_truth_table_row_count : family_spousal_other_factors_truth_table.length = 128 := by simp [family_spousal_other_factors_truth_table, booleanAssignments_length]
+theorem family_spousal_other_factors_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem family_spousal_other_factors_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem family_spousal_other_factors_truth_table_true_count : booleanTrueCount family_spousal_other_factors_truth_table = 127 := by decide
+theorem family_spousal_other_factors_truth_table_false_count : booleanFalseCount family_spousal_other_factors_truth_table = 1 := by decide
+
+def family_spousal_pension_disregard_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [recipientEntitlement, incomeTested] =>
+        family_spousal_pension_disregard recipientEntitlement incomeTested
+    | _ => false)
+theorem family_spousal_pension_disregard_truth_table_row_count : family_spousal_pension_disregard_truth_table.length = 4 := by simp [family_spousal_pension_disregard_truth_table, booleanAssignments_length]
+theorem family_spousal_pension_disregard_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_spousal_pension_disregard_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_spousal_pension_disregard_truth_table_true_count : booleanTrueCount family_spousal_pension_disregard_truth_table = 1 := by decide
+theorem family_spousal_pension_disregard_truth_table_false_count : booleanFalseCount family_spousal_pension_disregard_truth_table = 3 := by decide
+
+def family_spousal_urgent_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [maintenanceProceedings, immediateNeed, immediateDeterminationImpracticable] =>
+        family_spousal_urgent maintenanceProceedings immediateNeed immediateDeterminationImpracticable
+    | _ => false)
+theorem family_spousal_urgent_truth_table_row_count : family_spousal_urgent_truth_table.length = 8 := by simp [family_spousal_urgent_truth_table, booleanAssignments_length]
+theorem family_spousal_urgent_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_spousal_urgent_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_spousal_urgent_truth_table_true_count : booleanTrueCount family_spousal_urgent_truth_table = 1 := by decide
+theorem family_spousal_urgent_truth_table_false_count : booleanFalseCount family_spousal_urgent_truth_table = 7 := by decide
+
+def family_spousal_specification_required_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [actOrder, lumpSum, propertyTransferOrSettlement, maintenancePurpose] =>
+        family_spousal_specification_required actOrder lumpSum propertyTransferOrSettlement maintenancePurpose
+    | _ => false)
+theorem family_spousal_specification_required_truth_table_row_count : family_spousal_specification_required_truth_table.length = 16 := by simp [family_spousal_specification_required_truth_table, booleanAssignments_length]
+theorem family_spousal_specification_required_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem family_spousal_specification_required_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem family_spousal_specification_required_truth_table_true_count : booleanTrueCount family_spousal_specification_required_truth_table = 3 := by decide
+theorem family_spousal_specification_required_truth_table_false_count : booleanFalseCount family_spousal_specification_required_truth_table = 13 := by decide
+
+def family_spousal_deemed_no_maintenance_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [kindOfOrder, expressedUnderSection, specifiesPortion] =>
+        family_spousal_deemed_no_maintenance kindOfOrder expressedUnderSection specifiesPortion
+    | _ => false)
+theorem family_spousal_deemed_no_maintenance_truth_table_row_count : family_spousal_deemed_no_maintenance_truth_table.length = 8 := by simp [family_spousal_deemed_no_maintenance_truth_table, booleanAssignments_length]
+theorem family_spousal_deemed_no_maintenance_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_spousal_deemed_no_maintenance_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_spousal_deemed_no_maintenance_truth_table_true_count : booleanTrueCount family_spousal_deemed_no_maintenance_truth_table = 3 := by decide
+theorem family_spousal_deemed_no_maintenance_truth_table_false_count : booleanFalseCount family_spousal_deemed_no_maintenance_truth_table = 5 := by decide
+
+def family_spousal_declaration_power_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [proceedingsBetweenSpouses, existingPropertyRights] =>
+        family_spousal_declaration_power proceedingsBetweenSpouses existingPropertyRights
+    | _ => false)
+theorem family_spousal_declaration_power_truth_table_row_count : family_spousal_declaration_power_truth_table.length = 4 := by simp [family_spousal_declaration_power_truth_table, booleanAssignments_length]
+theorem family_spousal_declaration_power_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_spousal_declaration_power_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_spousal_declaration_power_truth_table_true_count : booleanTrueCount family_spousal_declaration_power_truth_table = 1 := by decide
+theorem family_spousal_declaration_power_truth_table_false_count : booleanFalseCount family_spousal_declaration_power_truth_table = 3 := by decide
+
+def family_spousal_consequential_power_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [declarationMade, orderGivesEffect] =>
+        family_spousal_consequential_power declarationMade orderGivesEffect
+    | _ => false)
+theorem family_spousal_consequential_power_truth_table_row_count : family_spousal_consequential_power_truth_table.length = 4 := by simp [family_spousal_consequential_power_truth_table, booleanAssignments_length]
+theorem family_spousal_consequential_power_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_spousal_consequential_power_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_spousal_consequential_power_truth_table_true_count : booleanTrueCount family_spousal_consequential_power_truth_table = 1 := by decide
+theorem family_spousal_consequential_power_truth_table_false_count : booleanFalseCount family_spousal_consequential_power_truth_table = 3 := by decide
+
+def family_defacto_threshold_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [twoYears, childOfRelationship, substantialContributions, seriousInjustice, registered] =>
+        family_defacto_threshold twoYears childOfRelationship substantialContributions seriousInjustice registered
+    | _ => false)
+theorem family_defacto_threshold_truth_table_row_count : family_defacto_threshold_truth_table.length = 32 := by simp [family_defacto_threshold_truth_table, booleanAssignments_length]
+theorem family_defacto_threshold_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem family_defacto_threshold_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem family_defacto_threshold_truth_table_true_count : booleanTrueCount family_defacto_threshold_truth_table = 29 := by decide
+theorem family_defacto_threshold_truth_table_false_count : booleanFalseCount family_defacto_threshold_truth_table = 3 := by decide
+
+def family_defacto_maintenance_geo_ordinary_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [residentAtApplication, bothResidentThird, substantialContributions, residentAtBreakdown, additionalRequirementDisapplied] =>
+        family_defacto_maintenance_geo_ordinary residentAtApplication bothResidentThird substantialContributions residentAtBreakdown additionalRequirementDisapplied
+    | _ => false)
+theorem family_defacto_maintenance_geo_ordinary_truth_table_row_count : family_defacto_maintenance_geo_ordinary_truth_table.length = 32 := by simp [family_defacto_maintenance_geo_ordinary_truth_table, booleanAssignments_length]
+theorem family_defacto_maintenance_geo_ordinary_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem family_defacto_maintenance_geo_ordinary_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem family_defacto_maintenance_geo_ordinary_truth_table_true_count : booleanTrueCount family_defacto_maintenance_geo_ordinary_truth_table = 19 := by decide
+theorem family_defacto_maintenance_geo_ordinary_truth_table_false_count : booleanFalseCount family_defacto_maintenance_geo_ordinary_truth_table = 13 := by decide
+
+def family_defacto_maintenance_geo_revocation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [proclamationInForce, stateCeasesReferring] =>
+        family_defacto_maintenance_geo_revocation proclamationInForce stateCeasesReferring
+    | _ => false)
+theorem family_defacto_maintenance_geo_revocation_truth_table_row_count : family_defacto_maintenance_geo_revocation_truth_table.length = 4 := by simp [family_defacto_maintenance_geo_revocation_truth_table, booleanAssignments_length]
+theorem family_defacto_maintenance_geo_revocation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_defacto_maintenance_geo_revocation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_defacto_maintenance_geo_revocation_truth_table_true_count : booleanTrueCount family_defacto_maintenance_geo_revocation_truth_table = 1 := by decide
+theorem family_defacto_maintenance_geo_revocation_truth_table_false_count : booleanFalseCount family_defacto_maintenance_geo_revocation_truth_table = 3 := by decide
+
+def family_defacto_order_power_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [afterBreakdown, threshold90SB, geography90SD] =>
+        family_defacto_order_power afterBreakdown threshold90SB geography90SD
+    | _ => false)
+theorem family_defacto_order_power_truth_table_row_count : family_defacto_order_power_truth_table.length = 8 := by simp [family_defacto_order_power_truth_table, booleanAssignments_length]
+theorem family_defacto_order_power_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_defacto_order_power_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_defacto_order_power_truth_table_true_count : booleanTrueCount family_defacto_order_power_truth_table = 1 := by decide
+theorem family_defacto_order_power_truth_table_false_count : booleanFalseCount family_defacto_order_power_truth_table = 7 := by decide
+
+def family_defacto_bankruptcy_join_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [maintenanceApplication, insolvencyAtOrBeforeFinal, trusteeApplies, creditorsMayBeAffected] =>
+        family_defacto_bankruptcy_join maintenanceApplication insolvencyAtOrBeforeFinal trusteeApplies creditorsMayBeAffected
+    | _ => false)
+theorem family_defacto_bankruptcy_join_truth_table_row_count : family_defacto_bankruptcy_join_truth_table.length = 16 := by simp [family_defacto_bankruptcy_join_truth_table, booleanAssignments_length]
+theorem family_defacto_bankruptcy_join_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem family_defacto_bankruptcy_join_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem family_defacto_bankruptcy_join_truth_table_true_count : booleanTrueCount family_defacto_bankruptcy_join_truth_table = 1 := by decide
+theorem family_defacto_bankruptcy_join_truth_table_false_count : booleanFalseCount family_defacto_bankruptcy_join_truth_table = 15 := by decide
+
+def family_defacto_bankruptcy_submission_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [trusteeParty, submissionAboutRelevantProperty] =>
+        family_defacto_bankruptcy_submission trusteeParty submissionAboutRelevantProperty
+    | _ => false)
+theorem family_defacto_bankruptcy_submission_truth_table_row_count : family_defacto_bankruptcy_submission_truth_table.length = 4 := by simp [family_defacto_bankruptcy_submission_truth_table, booleanAssignments_length]
+theorem family_defacto_bankruptcy_submission_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_defacto_bankruptcy_submission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_defacto_bankruptcy_submission_truth_table_true_count : booleanTrueCount family_defacto_bankruptcy_submission_truth_table = 1 := by decide
+theorem family_defacto_bankruptcy_submission_truth_table_false_count : booleanFalseCount family_defacto_bankruptcy_submission_truth_table = 3 := by decide
+
+def family_defacto_bankruptcy_leave_necessary_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [exceptionalCircumstances] =>
+        family_defacto_bankruptcy_leave_necessary exceptionalCircumstances
+    | _ => false)
+theorem family_defacto_bankruptcy_leave_necessary_truth_table_row_count : family_defacto_bankruptcy_leave_necessary_truth_table.length = 2 := by simp [family_defacto_bankruptcy_leave_necessary_truth_table, booleanAssignments_length]
+theorem family_defacto_bankruptcy_leave_necessary_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_defacto_bankruptcy_leave_necessary_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_defacto_bankruptcy_leave_necessary_truth_table_true_count : booleanTrueCount family_defacto_bankruptcy_leave_necessary_truth_table = 1 := by decide
+theorem family_defacto_bankruptcy_leave_necessary_truth_table_false_count : booleanFalseCount family_defacto_bankruptcy_leave_necessary_truth_table = 1 := by decide
+
+def family_defacto_insolvency_join_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [maintenanceApplication, insolvencyAtOrBeforeFinal, trusteeApplies, creditorsMayBeAffected] =>
+        family_defacto_insolvency_join maintenanceApplication insolvencyAtOrBeforeFinal trusteeApplies creditorsMayBeAffected
+    | _ => false)
+theorem family_defacto_insolvency_join_truth_table_row_count : family_defacto_insolvency_join_truth_table.length = 16 := by simp [family_defacto_insolvency_join_truth_table, booleanAssignments_length]
+theorem family_defacto_insolvency_join_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem family_defacto_insolvency_join_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem family_defacto_insolvency_join_truth_table_true_count : booleanTrueCount family_defacto_insolvency_join_truth_table = 1 := by decide
+theorem family_defacto_insolvency_join_truth_table_false_count : booleanFalseCount family_defacto_insolvency_join_truth_table = 15 := by decide
+
+def family_defacto_insolvency_submission_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [trusteeParty, submissionAboutRelevantProperty] =>
+        family_defacto_insolvency_submission trusteeParty submissionAboutRelevantProperty
+    | _ => false)
+theorem family_defacto_insolvency_submission_truth_table_row_count : family_defacto_insolvency_submission_truth_table.length = 4 := by simp [family_defacto_insolvency_submission_truth_table, booleanAssignments_length]
+theorem family_defacto_insolvency_submission_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_defacto_insolvency_submission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_defacto_insolvency_submission_truth_table_true_count : booleanTrueCount family_defacto_insolvency_submission_truth_table = 1 := by decide
+theorem family_defacto_insolvency_submission_truth_table_false_count : booleanFalseCount family_defacto_insolvency_submission_truth_table = 3 := by decide
+
+def family_defacto_insolvency_leave_necessary_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [exceptionalCircumstances] =>
+        family_defacto_insolvency_leave_necessary exceptionalCircumstances
+    | _ => false)
+theorem family_defacto_insolvency_leave_necessary_truth_table_row_count : family_defacto_insolvency_leave_necessary_truth_table.length = 2 := by simp [family_defacto_insolvency_leave_necessary_truth_table, booleanAssignments_length]
+theorem family_defacto_insolvency_leave_necessary_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem family_defacto_insolvency_leave_necessary_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem family_defacto_insolvency_leave_necessary_truth_table_true_count : booleanTrueCount family_defacto_insolvency_leave_necessary_truth_table = 1 := by decide
+theorem family_defacto_insolvency_leave_necessary_truth_table_false_count : booleanFalseCount family_defacto_insolvency_leave_necessary_truth_table = 1 := by decide
+
+def family_defacto_final_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [withdrawn, dismissed, nonInterimOrder] =>
+        family_defacto_final withdrawn dismissed nonInterimOrder
+    | _ => false)
+theorem family_defacto_final_truth_table_row_count : family_defacto_final_truth_table.length = 8 := by simp [family_defacto_final_truth_table, booleanAssignments_length]
+theorem family_defacto_final_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_defacto_final_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_defacto_final_truth_table_true_count : booleanTrueCount family_defacto_final_truth_table = 7 := by decide
+theorem family_defacto_final_truth_table_false_count : booleanFalseCount family_defacto_final_truth_table = 1 := by decide
+
+def family_defacto_maintenance_conditions_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [jurisdictionEstablished, reasonablyAble, unableAdequately, childCareUnder18, ageOrIncapacity, otherAdequateReason] =>
+        family_defacto_maintenance_conditions jurisdictionEstablished reasonablyAble unableAdequately childCareUnder18 ageOrIncapacity otherAdequateReason
+    | _ => false)
+theorem family_defacto_maintenance_conditions_truth_table_row_count : family_defacto_maintenance_conditions_truth_table.length = 64 := by simp [family_defacto_maintenance_conditions_truth_table, booleanAssignments_length]
+theorem family_defacto_maintenance_conditions_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem family_defacto_maintenance_conditions_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem family_defacto_maintenance_conditions_truth_table_true_count : booleanTrueCount family_defacto_maintenance_conditions_truth_table = 7 := by decide
+theorem family_defacto_maintenance_conditions_truth_table_false_count : booleanFalseCount family_defacto_maintenance_conditions_truth_table = 57 := by decide
+
+def family_defacto_personal_factors_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [familyViolence, ageHealth, resourcesCapacity, childCareHousing, necessaryCommitments, otherSupport] =>
+        family_defacto_personal_factors familyViolence ageHealth resourcesCapacity childCareHousing necessaryCommitments otherSupport
+    | _ => false)
+theorem family_defacto_personal_factors_truth_table_row_count : family_defacto_personal_factors_truth_table.length = 64 := by simp [family_defacto_personal_factors_truth_table, booleanAssignments_length]
+theorem family_defacto_personal_factors_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem family_defacto_personal_factors_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem family_defacto_personal_factors_truth_table_true_count : booleanTrueCount family_defacto_personal_factors_truth_table = 63 := by decide
+theorem family_defacto_personal_factors_truth_table_false_count : booleanFalseCount family_defacto_personal_factors_truth_table = 1 := by decide
+
+def family_defacto_financial_factors_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [eligiblePension, reasonableLivingStandard, earningCapacityIncrease, creditorRecovery, contribution, relationshipDurationImpact] =>
+        family_defacto_financial_factors eligiblePension reasonableLivingStandard earningCapacityIncrease creditorRecovery contribution relationshipDurationImpact
+    | _ => false)
+theorem family_defacto_financial_factors_truth_table_row_count : family_defacto_financial_factors_truth_table.length = 64 := by simp [family_defacto_financial_factors_truth_table, booleanAssignments_length]
+theorem family_defacto_financial_factors_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem family_defacto_financial_factors_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem family_defacto_financial_factors_truth_table_true_count : booleanTrueCount family_defacto_financial_factors_truth_table = 63 := by decide
+theorem family_defacto_financial_factors_truth_table_false_count : booleanFalseCount family_defacto_financial_factors_truth_table = 1 := by decide
+
+def family_defacto_other_factors_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [parentRole, cohabitationFinances, propertyOrders, relatedOrders, childSupport, bindingAgreements, otherJusticeMatter] =>
+        family_defacto_other_factors parentRole cohabitationFinances propertyOrders relatedOrders childSupport bindingAgreements otherJusticeMatter
+    | _ => false)
+theorem family_defacto_other_factors_truth_table_row_count : family_defacto_other_factors_truth_table.length = 128 := by simp [family_defacto_other_factors_truth_table, booleanAssignments_length]
+theorem family_defacto_other_factors_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem family_defacto_other_factors_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem family_defacto_other_factors_truth_table_true_count : booleanTrueCount family_defacto_other_factors_truth_table = 127 := by decide
+theorem family_defacto_other_factors_truth_table_false_count : booleanFalseCount family_defacto_other_factors_truth_table = 1 := by decide
+
+def family_defacto_pension_disregard_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [recipientEntitlement, incomeTested] =>
+        family_defacto_pension_disregard recipientEntitlement incomeTested
+    | _ => false)
+theorem family_defacto_pension_disregard_truth_table_row_count : family_defacto_pension_disregard_truth_table.length = 4 := by simp [family_defacto_pension_disregard_truth_table, booleanAssignments_length]
+theorem family_defacto_pension_disregard_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_defacto_pension_disregard_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_defacto_pension_disregard_truth_table_true_count : booleanTrueCount family_defacto_pension_disregard_truth_table = 1 := by decide
+theorem family_defacto_pension_disregard_truth_table_false_count : booleanFalseCount family_defacto_pension_disregard_truth_table = 3 := by decide
+
+def family_defacto_urgent_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [maintenanceProceedings, immediateNeed, immediateDeterminationImpracticable] =>
+        family_defacto_urgent maintenanceProceedings immediateNeed immediateDeterminationImpracticable
+    | _ => false)
+theorem family_defacto_urgent_truth_table_row_count : family_defacto_urgent_truth_table.length = 8 := by simp [family_defacto_urgent_truth_table, booleanAssignments_length]
+theorem family_defacto_urgent_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_defacto_urgent_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_defacto_urgent_truth_table_true_count : booleanTrueCount family_defacto_urgent_truth_table = 1 := by decide
+theorem family_defacto_urgent_truth_table_false_count : booleanFalseCount family_defacto_urgent_truth_table = 7 := by decide
+
+def family_defacto_specification_required_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [actOrder, lumpSum, propertyTransferOrSettlement, maintenancePurpose] =>
+        family_defacto_specification_required actOrder lumpSum propertyTransferOrSettlement maintenancePurpose
+    | _ => false)
+theorem family_defacto_specification_required_truth_table_row_count : family_defacto_specification_required_truth_table.length = 16 := by simp [family_defacto_specification_required_truth_table, booleanAssignments_length]
+theorem family_defacto_specification_required_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem family_defacto_specification_required_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem family_defacto_specification_required_truth_table_true_count : booleanTrueCount family_defacto_specification_required_truth_table = 3 := by decide
+theorem family_defacto_specification_required_truth_table_false_count : booleanFalseCount family_defacto_specification_required_truth_table = 13 := by decide
+
+def family_defacto_deemed_no_maintenance_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [kindOfOrder, expressedUnderSection, specifiesPortion] =>
+        family_defacto_deemed_no_maintenance kindOfOrder expressedUnderSection specifiesPortion
+    | _ => false)
+theorem family_defacto_deemed_no_maintenance_truth_table_row_count : family_defacto_deemed_no_maintenance_truth_table.length = 8 := by simp [family_defacto_deemed_no_maintenance_truth_table, booleanAssignments_length]
+theorem family_defacto_deemed_no_maintenance_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem family_defacto_deemed_no_maintenance_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem family_defacto_deemed_no_maintenance_truth_table_true_count : booleanTrueCount family_defacto_deemed_no_maintenance_truth_table = 3 := by decide
+theorem family_defacto_deemed_no_maintenance_truth_table_false_count : booleanFalseCount family_defacto_deemed_no_maintenance_truth_table = 5 := by decide
+
+def family_defacto_property_geo_ordinary_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [residentAtApplication, bothResidentThird, substantialContributions, residentAtBreakdown, additionalRequirementDisapplied] =>
+        family_defacto_property_geo_ordinary residentAtApplication bothResidentThird substantialContributions residentAtBreakdown additionalRequirementDisapplied
+    | _ => false)
+theorem family_defacto_property_geo_ordinary_truth_table_row_count : family_defacto_property_geo_ordinary_truth_table.length = 32 := by simp [family_defacto_property_geo_ordinary_truth_table, booleanAssignments_length]
+theorem family_defacto_property_geo_ordinary_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem family_defacto_property_geo_ordinary_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem family_defacto_property_geo_ordinary_truth_table_true_count : booleanTrueCount family_defacto_property_geo_ordinary_truth_table = 19 := by decide
+theorem family_defacto_property_geo_ordinary_truth_table_false_count : booleanFalseCount family_defacto_property_geo_ordinary_truth_table = 13 := by decide
+
+def family_defacto_property_geo_revocation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [proclamationInForce, stateCeasesReferring] =>
+        family_defacto_property_geo_revocation proclamationInForce stateCeasesReferring
+    | _ => false)
+theorem family_defacto_property_geo_revocation_truth_table_row_count : family_defacto_property_geo_revocation_truth_table.length = 4 := by simp [family_defacto_property_geo_revocation_truth_table, booleanAssignments_length]
+theorem family_defacto_property_geo_revocation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_defacto_property_geo_revocation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_defacto_property_geo_revocation_truth_table_true_count : booleanTrueCount family_defacto_property_geo_revocation_truth_table = 1 := by decide
+theorem family_defacto_property_geo_revocation_truth_table_false_count : booleanFalseCount family_defacto_property_geo_revocation_truth_table = 3 := by decide
+
+def family_defacto_declaration_power_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [afterBreakdown, betweenParties, existingPropertyRights, threshold90SB, geography90SK] =>
+        family_defacto_declaration_power afterBreakdown betweenParties existingPropertyRights threshold90SB geography90SK
+    | _ => false)
+theorem family_defacto_declaration_power_truth_table_row_count : family_defacto_declaration_power_truth_table.length = 32 := by simp [family_defacto_declaration_power_truth_table, booleanAssignments_length]
+theorem family_defacto_declaration_power_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem family_defacto_declaration_power_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem family_defacto_declaration_power_truth_table_true_count : booleanTrueCount family_defacto_declaration_power_truth_table = 1 := by decide
+theorem family_defacto_declaration_power_truth_table_false_count : booleanFalseCount family_defacto_declaration_power_truth_table = 31 := by decide
+
+def family_defacto_consequential_power_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [declarationMade, orderGivesEffect] =>
+        family_defacto_consequential_power declarationMade orderGivesEffect
+    | _ => false)
+theorem family_defacto_consequential_power_truth_table_row_count : family_defacto_consequential_power_truth_table.length = 4 := by simp [family_defacto_consequential_power_truth_table, booleanAssignments_length]
+theorem family_defacto_consequential_power_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem family_defacto_consequential_power_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem family_defacto_consequential_power_truth_table_true_count : booleanTrueCount family_defacto_consequential_power_truth_table = 1 := by decide
+theorem family_defacto_consequential_power_truth_table_false_count : booleanFalseCount family_defacto_consequential_power_truth_table = 3 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

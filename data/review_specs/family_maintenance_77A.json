@@ -1,0 +1,101 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "77A",
+  "provision_key": "v3:afd5f24bb70ea2c82b48ffecdfcd9cb0d26ad7bb859cbdb923faf33997022522",
+  "provision_sha256": "bef64363ede659096f7ddb63dd2141b5bf4b68f53a88b0c582c5cc64c0761950",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "77A": {
+      "start": 0,
+      "end": 1321,
+      "sha256": "bef64363ede659096f7ddb63dd2141b5bf4b68f53a88b0c582c5cc64c0761950"
+    },
+    "77A(1)": {
+      "start": 77,
+      "end": 828,
+      "sha256": "d8288f22a85c25c78002f75ff12f9dc0c1488855fc9911d0f6a5e7cbff11dfd1"
+    },
+    "77A(2)": {
+      "start": 828,
+      "end": 1321,
+      "sha256": "19bcf1aff61b8b54720490f4be04b8a817b4ca70ffd14916637aa6b62be72cc8"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_spousal_specification_required",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "actOrder",
+        "lumpSum",
+        "propertyTransferOrSettlement",
+        "maintenancePurpose"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "actOrder"
+          },
+          {
+            "or": [
+              {
+                "var": "lumpSum"
+              },
+              {
+                "var": "propertyTransferOrSettlement"
+              }
+            ]
+          },
+          {
+            "var": "maintenancePurpose"
+          }
+        ]
+      },
+      "review_note": "An order under the Act requiring a lump sum or property transfer or settlement for maintenance must identify this section and specify the attributable portion or value. The purpose may be one of several.",
+      "passage_ids": [
+        "77A",
+        "77A(1)"
+      ]
+    },
+    {
+      "id": "family_spousal_deemed_no_maintenance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "kindOfOrder",
+        "expressedUnderSection",
+        "specifiesPortion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "kindOfOrder"
+          },
+          {
+            "or": [
+              {
+                "not": {
+                  "var": "expressedUnderSection"
+                }
+              },
+              {
+                "not": {
+                  "var": "specifiesPortion"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "For an order of the kind in subsection (1)(a), failure to express the section or specify the attributable portion causes the payment, transfer or settlement to be taken not to provide maintenance.",
+      "passage_ids": [
+        "77A",
+        "77A(2)"
+      ]
+    }
+  ]
+}

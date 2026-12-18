@@ -1,0 +1,101 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "72",
+  "provision_key": "v3:e33a586e995388d0ca4e93c28a23b796bf46bbc2b404e023970a35ad3d576f3a",
+  "provision_sha256": "0925c3e83603c975cea57e7a540d92ce14e3af6b9cbbdd5a5cace6e590f433cb",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "72": {
+      "start": 0,
+      "end": 860,
+      "sha256": "0925c3e83603c975cea57e7a540d92ce14e3af6b9cbbdd5a5cace6e590f433cb"
+    },
+    "72(1)": {
+      "start": 34,
+      "end": 572,
+      "sha256": "51bca32fcfe1bdd3355df4e5daa25ca7d8a29140481c53e331b891f56a6e7494"
+    },
+    "72(2)": {
+      "start": 572,
+      "end": 860,
+      "sha256": "5310aca1b95e92cda36ff66e3dfa3661e0792181a56fc1b1c3d5bd775f59f663"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_spousal_liability_conditions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "reasonablyAble",
+        "unableAdequately",
+        "childCareUnder18",
+        "ageOrIncapacity",
+        "otherAdequateReason"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reasonablyAble"
+          },
+          {
+            "var": "unableAdequately"
+          },
+          {
+            "or": [
+              {
+                "var": "childCareUnder18"
+              },
+              {
+                "var": "ageOrIncapacity"
+              },
+              {
+                "var": "otherAdequateReason"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection 72(1) provides liability only to the extent reasonably able, having regard to relevant subsection 75(2) matters. The inability must arise for one of the listed reasons. Reasonable ability limits the extent of maintenance. Relevant statutory considerations remain to be assessed.",
+      "passage_ids": [
+        "72",
+        "72(1)"
+      ]
+    },
+    {
+      "id": "family_spousal_bankruptcy_transfer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "liability",
+        "bankrupt",
+        "courtOrdersTransfer",
+        "vestedProperty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "liability"
+          },
+          {
+            "var": "bankrupt"
+          },
+          {
+            "var": "courtOrdersTransfer"
+          },
+          {
+            "var": "vestedProperty"
+          }
+        ]
+      },
+      "review_note": "Subsection 72(2) permits whole or partial satisfaction by transfer of vested bankruptcy property if the court orders the transfer under this Part.",
+      "passage_ids": [
+        "72",
+        "72(2)"
+      ]
+    }
+  ]
+}

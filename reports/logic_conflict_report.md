@@ -11,7 +11,7 @@ Australian legislation.
 
 
 The [configured interaction audit](rule_conflict_checks.json) passes all
-1,110 checks. Of these, 176 have expected overlapping routes or effects.
+1,126 checks. Of these, 180 have expected overlapping routes or effects.
 Overlap may indicate a statutory override or distinct effects. It does not
 establish a contradiction. This audit does not cover every Australian law.
 
@@ -5451,3 +5451,12 @@ The [interaction checks](rule_conflict_checks.json) screen judicial removal,
 remuneration, age limits, historical appeal protections, jurisdiction and trial
 venue. The State Supreme Court appeal floor may overlap a purported
 parliamentary bar. These checks cover configured interactions only.
+
+## Family maintenance and property
+
+The [Family Law Act model](../docs/FAMILY_MAINTENANCE.md) adds 16 checks
+for reasonable ability, reasons for inability, trustee participation, leave,
+urgent relief, order specification, de facto thresholds and geography.
+Four checks expect overlap between distinct effects or parallel jurisdictional
+routes. No configured check failed its expected result. These findings do not
+resolve unmodeled interactions or establish that the legislation is conflict-free.

@@ -1,0 +1,255 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "74",
+  "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+  "provision_sha256": "e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "74": {
+      "start": 0,
+      "end": 3083,
+      "sha256": "e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2"
+    },
+    "74(1)": {
+      "start": 53,
+      "end": 246,
+      "sha256": "7616b4343e58b841274238a41d1e341031466e4fb1d60e4d9e11f34e4b94e1fb"
+    },
+    "74(2)": {
+      "start": 246,
+      "end": 1008,
+      "sha256": "328801667a2961280a373b9a485a3360a59b04c410d98ca168f529b5647027d2"
+    },
+    "74(3)": {
+      "start": 1008,
+      "end": 1332,
+      "sha256": "18d0696429c769f94881044bf2904546f3b5f68c3ad9e2743109159a8f0e6bfe"
+    },
+    "74(4)": {
+      "start": 1332,
+      "end": 1460,
+      "sha256": "e76a2695ab9dc96706a4e7b05f20c667556d377d42ec54eb768e4236dd42d3ef"
+    },
+    "74(5)": {
+      "start": 1460,
+      "end": 2330,
+      "sha256": "494cc7aaa649656c78b4270a1c0c87b8ee194c9ea8f02853b099c3f308df7cf6"
+    },
+    "74(6)": {
+      "start": 2330,
+      "end": 2687,
+      "sha256": "1f879693d5f2b77686d320c6b696373a1ab43180da4d6f1089c728c0f7e63f9c"
+    },
+    "74(7)": {
+      "start": 2687,
+      "end": 2815,
+      "sha256": "209a9095feb4387a49aa56051d5c59aff0b38b80e9810ba79092ca23b690b21d"
+    },
+    "74(8)": {
+      "start": 2815,
+      "end": 3083,
+      "sha256": "76a377e1bb99d89f2bf83a454923355ca0149846753d8a3d74f82cc9e429d342"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_spousal_order_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "maintenanceProceedings",
+        "inAccordanceWithPart"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "maintenanceProceedings"
+          },
+          {
+            "var": "inAccordanceWithPart"
+          }
+        ]
+      },
+      "review_note": "Subsection 74(1) permits a proper maintenance order in accordance with the Part. The court retains discretion.",
+      "passage_ids": [
+        "74",
+        "74(1)"
+      ]
+    },
+    {
+      "id": "family_spousal_bankruptcy_join",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "maintenanceApplication",
+        "insolvencyAtOrBeforeFinal",
+        "trusteeApplies",
+        "creditorsMayBeAffected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "maintenanceApplication"
+          },
+          {
+            "var": "insolvencyAtOrBeforeFinal"
+          },
+          {
+            "var": "trusteeApplies"
+          },
+          {
+            "var": "creditorsMayBeAffected"
+          }
+        ]
+      },
+      "review_note": "Joinder is mandatory when the application concerns maintenance between the parties, a party’s bankruptcy exists at application or arises before final determination, the relevant trustee applies and the court is satisfied creditors may be affected.",
+      "passage_ids": [
+        "74",
+        "74(2)"
+      ]
+    },
+    {
+      "id": "family_spousal_bankruptcy_submission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "trusteeParty",
+        "submissionAboutRelevantProperty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trusteeParty"
+          },
+          {
+            "var": "submissionAboutRelevantProperty"
+          }
+        ]
+      },
+      "review_note": "Where the relevant trustee is a party, a submission about vested bankruptcy property requires leave. This is a restriction on entitlement, not an automatic grant of leave.",
+      "passage_ids": [
+        "74",
+        "74(3)"
+      ]
+    },
+    {
+      "id": "family_spousal_bankruptcy_leave_necessary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "exceptionalCircumstances"
+      ],
+      "formula": {
+        "var": "exceptionalCircumstances"
+      },
+      "review_note": "Exceptional circumstances are necessary for leave. Their presence does not compel the court to grant leave.",
+      "passage_ids": [
+        "74",
+        "74(4)"
+      ]
+    },
+    {
+      "id": "family_spousal_insolvency_join",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "maintenanceApplication",
+        "insolvencyAtOrBeforeFinal",
+        "trusteeApplies",
+        "creditorsMayBeAffected"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "maintenanceApplication"
+          },
+          {
+            "var": "insolvencyAtOrBeforeFinal"
+          },
+          {
+            "var": "trusteeApplies"
+          },
+          {
+            "var": "creditorsMayBeAffected"
+          }
+        ]
+      },
+      "review_note": "Joinder is mandatory when the application concerns maintenance between the parties, a party’s status as debtor under a personal insolvency agreement exists at application or arises before final determination, the relevant trustee applies and the court is satisfied creditors may be affected.",
+      "passage_ids": [
+        "74",
+        "74(5)"
+      ]
+    },
+    {
+      "id": "family_spousal_insolvency_submission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "trusteeParty",
+        "submissionAboutRelevantProperty"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "trusteeParty"
+          },
+          {
+            "var": "submissionAboutRelevantProperty"
+          }
+        ]
+      },
+      "review_note": "Where the relevant trustee is a party, a submission about property subject to the personal insolvency agreement requires leave. This is a restriction on entitlement, not an automatic grant of leave.",
+      "passage_ids": [
+        "74",
+        "74(6)"
+      ]
+    },
+    {
+      "id": "family_spousal_insolvency_leave_necessary",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "exceptionalCircumstances"
+      ],
+      "formula": {
+        "var": "exceptionalCircumstances"
+      },
+      "review_note": "Exceptional circumstances are necessary for leave. Their presence does not compel the court to grant leave.",
+      "passage_ids": [
+        "74",
+        "74(7)"
+      ]
+    },
+    {
+      "id": "family_spousal_final",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "withdrawn",
+        "dismissed",
+        "nonInterimOrder"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "withdrawn"
+          },
+          {
+            "var": "dismissed"
+          },
+          {
+            "var": "nonInterimOrder"
+          }
+        ]
+      },
+      "review_note": "Subsection 74(8) defines final determination for the trustee joinder provisions. An interim order does not suffice.",
+      "passage_ids": [
+        "74",
+        "74(8)"
+      ]
+    }
+  ]
+}

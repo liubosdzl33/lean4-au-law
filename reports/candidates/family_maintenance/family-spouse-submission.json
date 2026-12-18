@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:00:39.794399+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "74",
+  "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 74 Power of court in spousal maintenance proceedings",
+  "extractor_version": 5,
+  "provision_sha256": "e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2",
+  "focus": "3",
+  "focus_span": {
+    "start": 1008,
+    "end": 1332,
+    "sha256": "18d0696429c769f94881044bf2904546f3b5f68c3ad9e2743109159a8f0e6bfe"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is leave required for a bankrupt spouse to make a submission under subsection 74(3)?",
+  "usage": {
+    "elapsed_ms": 1874.91,
+    "prompt_sha256": "360f4dca3629cac3da71f7b373ceed8c2c8164f263ca7401fee79fee655efbb3",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 357,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 149,
+    "load_duration_ns": 133119576
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1874.91,
+        "prompt_sha256": "360f4dca3629cac3da71f7b373ceed8c2c8164f263ca7401fee79fee655efbb3",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 357,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 149,
+        "load_duration_ns": 133119576
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "leave_required_for_bankrupt_spouse_submission",
+    "meaning": "true means the court's leave is required for the bankrupt spouse to make a submission under subsection 74(3)",
+    "inputs": [
+      "bankruptcy_trustee_is_party_to_proceedings",
+      "maintenance_of_party_to_marriage"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "bankruptcy_trustee_is_party_to_proceedings",
+          "value": true
+        },
+        {
+          "input": "maintenance_of_party_to_marriage",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the condition does not address the court's discretion in granting leave",
+      "does not model the nature of the submission or the vested bankruptcy property"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "bankruptcy_trustee_is_party_to_proceedings"
+      },
+      {
+        "var": "maintenance_of_party_to_marriage"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1008,
+    "end": 1331,
+    "sha256": "b9ffde3d1b551a2d36727d20a26797dbd7f66519506b47e931eee13f1a4371cc"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

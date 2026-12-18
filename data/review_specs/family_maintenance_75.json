@@ -1,0 +1,177 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "75",
+  "provision_key": "v3:9ea137c2fb4b054d93372c4e47a6932d27c71caf2e450967b51cdc3120d3e499",
+  "provision_sha256": "11047e6784b477f511a59752ff921442bad832d11986408d8f669414a2639194",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "75": {
+      "start": 0,
+      "end": 4106,
+      "sha256": "11047e6784b477f511a59752ff921442bad832d11986408d8f669414a2639194"
+    },
+    "75(2)": {
+      "start": 208,
+      "end": 3841,
+      "sha256": "13c037e61ceeb043e756b109f667e8f4d56c9c43f077492e9781c2b6d1fcbabf"
+    },
+    "75(3)": {
+      "start": 3841,
+      "end": 4039,
+      "sha256": "7fa361783fb78299560d32ef949ceb5ef6b51ae2bbdbd72e217a8ff73ee64ad5"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_spousal_personal_factors",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "familyViolence",
+        "ageHealth",
+        "resourcesCapacity",
+        "childCareHousing",
+        "necessaryCommitments",
+        "otherSupport"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "familyViolence"
+          },
+          {
+            "var": "ageHealth"
+          },
+          {
+            "var": "resourcesCapacity"
+          },
+          {
+            "var": "childCareHousing"
+          },
+          {
+            "var": "necessaryCommitments"
+          },
+          {
+            "var": "otherSupport"
+          }
+        ]
+      },
+      "review_note": "Subsection 75(2) lists family violence, age and health, resources and employment capacity, care and housing of children under 18, necessary commitments and other support responsibilities. Flags denote matters within the statutory descriptions.",
+      "passage_ids": [
+        "75",
+        "75(2)"
+      ]
+    },
+    {
+      "id": "family_spousal_financial_factors",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "eligiblePension",
+        "reasonableLivingStandard",
+        "earningCapacityIncrease",
+        "creditorRecovery",
+        "contribution",
+        "relationshipDurationImpact"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "eligiblePension"
+          },
+          {
+            "var": "reasonableLivingStandard"
+          },
+          {
+            "var": "earningCapacityIncrease"
+          },
+          {
+            "var": "creditorRecovery"
+          },
+          {
+            "var": "contribution"
+          },
+          {
+            "var": "relationshipDurationImpact"
+          }
+        ]
+      },
+      "review_note": "Subsection 75(2) lists pension eligibility and rate subject to the income-tested entitlement exclusion, reasonable living standard, earning capacity increase, relevant creditor recovery, contributions and duration and earning-capacity impact. For spouses the living-standard factor applies where separated or divorced.",
+      "passage_ids": [
+        "75",
+        "75(2)"
+      ]
+    },
+    {
+      "id": "family_spousal_other_factors",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "parentRole",
+        "cohabitationFinances",
+        "propertyOrders",
+        "relatedOrders",
+        "childSupport",
+        "bindingAgreements",
+        "otherJusticeMatter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "parentRole"
+          },
+          {
+            "var": "cohabitationFinances"
+          },
+          {
+            "var": "propertyOrders"
+          },
+          {
+            "var": "relatedOrders"
+          },
+          {
+            "var": "childSupport"
+          },
+          {
+            "var": "bindingAgreements"
+          },
+          {
+            "var": "otherJusticeMatter"
+          }
+        ]
+      },
+      "review_note": "Subsection 75(2) lists protection of the parenting role, cohabitation finances, specified property and related orders, child support, binding agreements and other matters the court considers justice requires. Flags denote only orders and agreements within the specified paragraphs.",
+      "passage_ids": [
+        "75",
+        "75(2)"
+      ]
+    },
+    {
+      "id": "family_spousal_pension_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "recipientEntitlement",
+        "incomeTested"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recipientEntitlement"
+          },
+          {
+            "var": "incomeTested"
+          }
+        ]
+      },
+      "review_note": "Subsection 75(3) requires disregarding the maintenance recipient’s entitlement to an income-tested pension, allowance or benefit.",
+      "passage_ids": [
+        "75",
+        "75(3)"
+      ]
+    }
+  ]
+}

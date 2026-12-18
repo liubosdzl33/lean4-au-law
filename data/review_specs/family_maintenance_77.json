@@ -1,0 +1,46 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "77",
+  "provision_key": "v3:7bcc9ebd829caa125a8b3c16503a9d48e320076daf96bc3754f7bd50362efa60",
+  "provision_sha256": "38458dfd27f73b973e0d52dc79d81a65f5c11b9b63fe4bc9f7ef2efb93eb79bb",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "77": {
+      "start": 0,
+      "end": 452,
+      "sha256": "38458dfd27f73b973e0d52dc79d81a65f5c11b9b63fe4bc9f7ef2efb93eb79bb"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_spousal_urgent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "maintenanceProceedings",
+        "immediateNeed",
+        "immediateDeterminationImpracticable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "maintenanceProceedings"
+          },
+          {
+            "var": "immediateNeed"
+          },
+          {
+            "var": "immediateDeterminationImpracticable"
+          }
+        ]
+      },
+      "review_note": "The court may order reasonable periodic or other sums pending disposal where immediate financial need appears and immediate determination is impracticable. Jurisdiction and other applicable requirements remain external.",
+      "passage_ids": [
+        "77"
+      ]
+    }
+  ]
+}

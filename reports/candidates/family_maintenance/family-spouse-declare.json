@@ -1,0 +1,94 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:02:15.011529+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "78",
+  "provision_key": "v3:4f25b93a6f240a41431e74fd22e305f5f4d21cae02c7c360aace54347b9bdccf",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 78 Declaration of interests in property",
+  "extractor_version": 5,
+  "provision_sha256": "b63b93a60b69e23f1597899c6b0a54c05c782074ebe2b3c78b9b7f916a4e339f",
+  "focus": "1",
+  "focus_span": {
+    "start": 40,
+    "end": 254,
+    "sha256": "14d9d7865c3268e226979d352aee91cbe10eeb7c2064e5697ae7acc861b860bd"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may the court declare property interests under subsection 78(1)?",
+  "usage": {
+    "elapsed_ms": 1620.2,
+    "prompt_sha256": "7f043c4974caf223331016ed2cc9db116589b1736abf533af467a380aead586f",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 329,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 150,
+    "load_duration_ns": 134350693
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1620.2,
+        "prompt_sha256": "7f043c4974caf223331016ed2cc9db116589b1736abf533af467a380aead586f",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 329,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 150,
+        "load_duration_ns": 134350693
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "court_declare_property_interests",
+    "meaning": "true means the court may declare title or rights in property when there is a proceeding between the parties to a marriage with respect to existing title or rights in respect of property",
+    "inputs": [
+      "proceeding_between_parties_to_marriage",
+      "respect_to_existing_title_or_rights_in_property"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "proceeding_between_parties_to_marriage",
+          "value": true
+        },
+        {
+          "input": "respect_to_existing_title_or_rights_in_property",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the specific property in question is not modeled",
+      "the nature of the title or rights is not modeled"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "proceeding_between_parties_to_marriage"
+      },
+      {
+        "var": "respect_to_existing_title_or_rights_in_property"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 40,
+    "end": 253,
+    "sha256": "5b3fdd654b602ffef4ce1e26bdceb240afe86561d91a519bce8fe9f535d1944c"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

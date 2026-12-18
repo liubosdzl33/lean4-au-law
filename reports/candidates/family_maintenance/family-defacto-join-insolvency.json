@@ -1,0 +1,110 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:03:35.349235+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90SE",
+  "provision_key": "v3:50a4f4471b7e5eeee971a60cc60b7987452077e00556dbd55d42429365c65a47",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SE Power of court in maintenance proceedings",
+  "extractor_version": 5,
+  "provision_sha256": "9686c22c7fd2d6143f513b8927a060dc3ce141d542911e30bff34fbd3a9cf259",
+  "focus": "5",
+  "focus_span": {
+    "start": 1713,
+    "end": 2633,
+    "sha256": "635547223eb238f7c35051290770c25c1f04c747b265ae9607c8c07a721695c7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When must the trustee be joined under subsection 90SE(5)?",
+  "usage": {
+    "elapsed_ms": 1995.83,
+    "prompt_sha256": "ad0f5bd577e87fd58ecb6f17fb6ffede623932895eb3b48c6b07d907ce2bfa89",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 522,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 181,
+    "load_duration_ns": 138381206
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1995.83,
+        "prompt_sha256": "ad0f5bd577e87fd58ecb6f17fb6ffede623932895eb3b48c6b07d907ce2bfa89",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 522,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 181,
+        "load_duration_ns": 138381206
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "must_join_trustee",
+    "meaning": "true means the trustee must be joined as a party to the proceedings",
+    "inputs": [
+      "application_made",
+      "debtor_party_insolvency",
+      "trustee_applies",
+      "court_satisfied"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "application_made",
+          "value": true
+        },
+        {
+          "input": "debtor_party_insolvency",
+          "value": true
+        },
+        {
+          "input": "trustee_applies",
+          "value": true
+        },
+        {
+          "input": "court_satisfied",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6, L7, L8",
+    "limitations": [
+      "the condition is based on a legal framework and does not model the court's satisfaction process",
+      "does not model the timing of the application and insolvency status"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "application_made"
+      },
+      {
+        "var": "debtor_party_insolvency"
+      },
+      {
+        "var": "trustee_applies"
+      },
+      {
+        "var": "court_satisfied"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1713,
+    "end": 2632,
+    "sha256": "259aed72e70bb2c4f598dc02e6aadbc7f4df4b44938bd74e3c70245f6bc262c5"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

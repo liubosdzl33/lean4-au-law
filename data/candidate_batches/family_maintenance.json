@@ -1,0 +1,207 @@
+{
+  "jobs": [
+    {
+      "name": "family-spouse-liability",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:e33a586e995388d0ca4e93c28a23b796bf46bbc2b404e023970a35ad3d576f3a",
+      "focus": "1",
+      "task": "When is a spouse liable to maintain the other spouse under subsection 72(1)?"
+    },
+    {
+      "name": "family-spouse-bankruptcy",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:e33a586e995388d0ca4e93c28a23b796bf46bbc2b404e023970a35ad3d576f3a",
+      "focus": "2",
+      "task": "When may vested bankruptcy property satisfy maintenance under subsection 72(2)?"
+    },
+    {
+      "name": "family-spouse-power",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "focus": "1",
+      "task": "What power does the court have under subsection 74(1)?"
+    },
+    {
+      "name": "family-spouse-join-bankruptcy",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "focus": "2",
+      "task": "When must the bankruptcy trustee be joined under subsection 74(2)?"
+    },
+    {
+      "name": "family-spouse-submission",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "focus": "3",
+      "task": "When is leave required for a bankrupt spouse to make a submission under subsection 74(3)?"
+    },
+    {
+      "name": "family-spouse-leave",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "focus": "4",
+      "task": "What condition limits leave under subsection 74(4)?"
+    },
+    {
+      "name": "family-spouse-join-insolvency",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "focus": "5",
+      "task": "When must the trustee of a personal insolvency agreement be joined under subsection 74(5)?"
+    },
+    {
+      "name": "family-spouse-insolvency-submission",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "focus": "6",
+      "task": "When is leave required for submissions under subsection 74(6)?"
+    },
+    {
+      "name": "family-spouse-insolvency-leave",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "focus": "7",
+      "task": "What limits leave under subsection 74(7)?"
+    },
+    {
+      "name": "family-spouse-final",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+      "focus": "8",
+      "task": "When is an application finally determined under subsection 74(8)?"
+    },
+    {
+      "name": "family-spouse-pension",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:9ea137c2fb4b054d93372c4e47a6932d27c71caf2e450967b51cdc3120d3e499",
+      "focus": "3",
+      "task": "What entitlement must the court disregard under subsection 75(3)?"
+    },
+    {
+      "name": "family-spouse-urgent",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:7bcc9ebd829caa125a8b3c16503a9d48e320076daf96bc3754f7bd50362efa60",
+      "focus": "",
+      "task": "When may the court order urgent spousal maintenance under section 77?"
+    },
+    {
+      "name": "family-spouse-specify",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:afd5f24bb70ea2c82b48ffecdfcd9cb0d26ad7bb859cbdb923faf33997022522",
+      "focus": "1",
+      "task": "When must an order specify maintenance under subsection 77A(1)?"
+    },
+    {
+      "name": "family-spouse-specify-default",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:afd5f24bb70ea2c82b48ffecdfcd9cb0d26ad7bb859cbdb923faf33997022522",
+      "focus": "2",
+      "task": "What is the effect of failure to specify maintenance under subsection 77A(2)?"
+    },
+    {
+      "name": "family-spouse-declare",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:4f25b93a6f240a41431e74fd22e305f5f4d21cae02c7c360aace54347b9bdccf",
+      "focus": "1",
+      "task": "When may the court declare property interests under subsection 78(1)?"
+    },
+    {
+      "name": "family-spouse-consequential",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:4f25b93a6f240a41431e74fd22e305f5f4d21cae02c7c360aace54347b9bdccf",
+      "focus": "2",
+      "task": "What consequential power does subsection 78(2) give?"
+    },
+    {
+      "name": "family-defacto-threshold",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:522f609bdfc8afc692e649d4e506f6c996446b203344edf9d9ac3e3f8e791acd",
+      "focus": "",
+      "task": "When may a court make an order or declaration under section 90SB?"
+    },
+    {
+      "name": "family-defacto-geography",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:aba6da0e1a7c7f1054e49add5b3a0605c8229e6ded2ca2d412199ccedb78975b",
+      "focus": "1",
+      "task": "What geographical conditions apply under subsection 90SD(1) and (1A)?"
+    },
+    {
+      "name": "family-defacto-power",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:50a4f4471b7e5eeee971a60cc60b7987452077e00556dbd55d42429365c65a47",
+      "focus": "1",
+      "task": "When may the court order de facto maintenance under subsection 90SE(1)?"
+    },
+    {
+      "name": "family-defacto-join-bankruptcy",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:50a4f4471b7e5eeee971a60cc60b7987452077e00556dbd55d42429365c65a47",
+      "focus": "2",
+      "task": "When must the bankruptcy trustee be joined under subsection 90SE(2)?"
+    },
+    {
+      "name": "family-defacto-join-insolvency",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:50a4f4471b7e5eeee971a60cc60b7987452077e00556dbd55d42429365c65a47",
+      "focus": "5",
+      "task": "When must the trustee be joined under subsection 90SE(5)?"
+    },
+    {
+      "name": "family-defacto-liability",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:8cc199612d99c20856044db6e6ec3dc163de49744ee481e8fc15c165f8a99b11",
+      "focus": "1",
+      "task": "What maintenance principle applies under subsection 90SF(1)?"
+    },
+    {
+      "name": "family-defacto-pension",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:8cc199612d99c20856044db6e6ec3dc163de49744ee481e8fc15c165f8a99b11",
+      "focus": "4",
+      "task": "What entitlement must the court disregard under subsection 90SF(4)?"
+    },
+    {
+      "name": "family-defacto-urgent",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:4078235a724ee62d3bb765504dc72ca5c7e8ce9cfd34d359d446b755fc18a7cf",
+      "focus": "",
+      "task": "When may the court order urgent maintenance under section 90SG?"
+    },
+    {
+      "name": "family-defacto-specify",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:96f19209f4f604e9dd9a4ba49994490ece1735fdbd86f7602e2194839f548859",
+      "focus": "1",
+      "task": "When must an order specify maintenance under subsection 90SH(1)?"
+    },
+    {
+      "name": "family-defacto-specify-default",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:96f19209f4f604e9dd9a4ba49994490ece1735fdbd86f7602e2194839f548859",
+      "focus": "2",
+      "task": "What is the effect of failure to specify under subsection 90SH(2)?"
+    },
+    {
+      "name": "family-defacto-property-geography",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:b3d179ca069e47dd0dc32a00ed431c46538bf035fd55a1e5f5f2b4cbaf1a2e29",
+      "focus": "1",
+      "task": "What geographical conditions apply under subsection 90SK(1) and (1A)?"
+    },
+    {
+      "name": "family-defacto-declare",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:c7e780eb57469c40fe7a7223fd1a34c942cc2c1f7647a2220c770e18600575cd",
+      "focus": "1",
+      "task": "When may the court declare property interests under subsection 90SL(1)?"
+    },
+    {
+      "name": "family-defacto-consequential",
+      "source_key": "family-law-act-1975",
+      "provision_key": "v3:c7e780eb57469c40fe7a7223fd1a34c942cc2c1f7647a2220c770e18600575cd",
+      "focus": "2",
+      "task": "What consequential power does subsection 90SL(2) give?"
+    }
+  ]
+}

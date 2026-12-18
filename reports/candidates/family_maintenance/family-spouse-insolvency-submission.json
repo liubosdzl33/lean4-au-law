@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:01:04.622350+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "74",
+  "provision_key": "v3:04dd0f23c0f4108103b7eda23ebcf3e16e53734e00c4cbdf749f95aca0419bf1",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 74 Power of court in spousal maintenance proceedings",
+  "extractor_version": 5,
+  "provision_sha256": "e11653c79f49fb05a4176dcf1e309c02325346ec06537180759f8f6bf4328ef2",
+  "focus": "6",
+  "focus_span": {
+    "start": 2330,
+    "end": 2687,
+    "sha256": "1f879693d5f2b77686d320c6b696373a1ab43180da4d6f1089c728c0f7e63f9c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is leave required for submissions under subsection 74(6)?",
+  "usage": {
+    "elapsed_ms": 1567.09,
+    "prompt_sha256": "51d9d1a19cf9b55efc7b0962aff7315569f2c29d134444a8ae8da22f5bdff9a4",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 359,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 142,
+    "load_duration_ns": 137027668
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1567.09,
+        "prompt_sha256": "51d9d1a19cf9b55efc7b0962aff7315569f2c29d134444a8ae8da22f5bdff9a4",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 359,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 142,
+        "load_duration_ns": 137027668
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "leave_required_for_submissions",
+    "meaning": "true means the court's leave is required for a submission by the debtor subject to the agreement",
+    "inputs": [
+      "trustee_party",
+      "party_to_marriage",
+      "property_subject_to_agreement"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "trustee_party",
+          "value": true
+        },
+        {
+          "input": "party_to_marriage",
+          "value": true
+        },
+        {
+          "input": "property_subject_to_agreement",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1",
+    "limitations": [
+      "the condition does not account for the court's discretion in granting leave",
+      "does not model the nature of the submission or its content"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "trustee_party"
+      },
+      {
+        "var": "party_to_marriage"
+      },
+      {
+        "var": "property_subject_to_agreement"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 2330,
+    "end": 2686,
+    "sha256": "d331714b72b972bff880d4129584a3f6da6de12a472ec3f9504a932f8df444e5"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

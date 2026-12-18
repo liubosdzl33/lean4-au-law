@@ -1,0 +1,110 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:04:12.285003+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90SG",
+  "provision_key": "v3:4078235a724ee62d3bb765504dc72ca5c7e8ce9cfd34d359d446b755fc18a7cf",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SG Urgent maintenance cases",
+  "extractor_version": 5,
+  "provision_sha256": "e31e115c13b2f7cb2b6936e8b91415e9a5053411a6d13fd497c662c1595327d7",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 654,
+    "sha256": "e31e115c13b2f7cb2b6936e8b91415e9a5053411a6d13fd497c662c1595327d7"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may the court order urgent maintenance under section 90SG?",
+  "usage": {
+    "elapsed_ms": 2373.45,
+    "prompt_sha256": "a3edaa45c31a5eefe82ff998ce838ac0ac31efdfc458fb215e753ae828ff5aef",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 468,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 197,
+    "load_duration_ns": 135264555
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2373.45,
+        "prompt_sha256": "a3edaa45c31a5eefe82ff998ce838ac0ac31efdfc458fb215e753ae828ff5aef",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 468,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 197,
+        "load_duration_ns": 135264555
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "may_order_urgent_maintenance",
+    "meaning": "true means the court may order urgent maintenance under section 90SG",
+    "inputs": [
+      "immediate_need",
+      "not_practicable_to_determine",
+      "satisfied_geographical_requirement",
+      "satisfied_at_least_one_matter"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "immediate_need",
+          "value": true
+        },
+        {
+          "input": "not_practicable_to_determine",
+          "value": true
+        },
+        {
+          "input": "satisfied_geographical_requirement",
+          "value": true
+        },
+        {
+          "input": "satisfied_at_least_one_matter",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5, L6, L7",
+    "limitations": [
+      "the court must be satisfied of at least one of the matters in section 90SB",
+      "the geographical requirement in section 90SD must be satisfied"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "immediate_need"
+      },
+      {
+        "var": "not_practicable_to_determine"
+      },
+      {
+        "var": "satisfied_geographical_requirement"
+      },
+      {
+        "var": "satisfied_at_least_one_matter"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 654,
+    "sha256": "e31e115c13b2f7cb2b6936e8b91415e9a5053411a6d13fd497c662c1595327d7"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

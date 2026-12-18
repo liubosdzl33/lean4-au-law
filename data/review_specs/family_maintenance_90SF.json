@@ -1,0 +1,230 @@
+{
+  "source_key": "family-law-act-1975",
+  "version_id": "C2025C00341",
+  "source_sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff",
+  "provision": "90SF",
+  "provision_key": "v3:8cc199612d99c20856044db6e6ec3dc163de49744ee481e8fc15c165f8a99b11",
+  "provision_sha256": "09c3da424a9cf0b51eff463a0cff22133677440e8db3e58462d93c051c90810a",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "90SF": {
+      "start": 0,
+      "end": 5535,
+      "sha256": "09c3da424a9cf0b51eff463a0cff22133677440e8db3e58462d93c051c90810a"
+    },
+    "90SF(1)": {
+      "start": 71,
+      "end": 854,
+      "sha256": "37e7578d105f7c4a583e02624bd2553a3e486f024a3011729d578c7a2e16d9f4"
+    },
+    "90SF(3)": {
+      "start": 967,
+      "end": 5337,
+      "sha256": "23c6643f37fc37b9382054da2e1de009a64afefc6363f4d94a517f1359859a18"
+    },
+    "90SF(4)": {
+      "start": 5337,
+      "end": 5535,
+      "sha256": "100e9760832449869c793c11bad9770be9ba02f0e91bcf1d7fe7c0219ee84448"
+    }
+  },
+  "rules": [
+    {
+      "id": "family_defacto_maintenance_conditions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "jurisdictionEstablished",
+        "reasonablyAble",
+        "unableAdequately",
+        "childCareUnder18",
+        "ageOrIncapacity",
+        "otherAdequateReason"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "jurisdictionEstablished"
+              },
+              {
+                "var": "reasonablyAble"
+              },
+              {
+                "var": "unableAdequately"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "childCareUnder18"
+              },
+              {
+                "var": "ageOrIncapacity"
+              },
+              {
+                "var": "otherAdequateReason"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsection 90SF(1) applies the maintenance principle after the matters in 44(5)–(6), 90SB and 90SD are satisfied. The inability must arise for a listed reason. Ability limits the extent; relevant factors remain to be assessed.",
+      "passage_ids": [
+        "90SF",
+        "90SF(1)"
+      ]
+    },
+    {
+      "id": "family_defacto_personal_factors",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "familyViolence",
+        "ageHealth",
+        "resourcesCapacity",
+        "childCareHousing",
+        "necessaryCommitments",
+        "otherSupport"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "familyViolence"
+          },
+          {
+            "var": "ageHealth"
+          },
+          {
+            "var": "resourcesCapacity"
+          },
+          {
+            "var": "childCareHousing"
+          },
+          {
+            "var": "necessaryCommitments"
+          },
+          {
+            "var": "otherSupport"
+          }
+        ]
+      },
+      "review_note": "Subsection 90SF(3) lists family violence, age and health, resources and employment capacity, care and housing of children under 18, necessary commitments and other support responsibilities. Flags denote matters within the statutory descriptions.",
+      "passage_ids": [
+        "90SF",
+        "90SF(3)"
+      ]
+    },
+    {
+      "id": "family_defacto_financial_factors",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "eligiblePension",
+        "reasonableLivingStandard",
+        "earningCapacityIncrease",
+        "creditorRecovery",
+        "contribution",
+        "relationshipDurationImpact"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "eligiblePension"
+          },
+          {
+            "var": "reasonableLivingStandard"
+          },
+          {
+            "var": "earningCapacityIncrease"
+          },
+          {
+            "var": "creditorRecovery"
+          },
+          {
+            "var": "contribution"
+          },
+          {
+            "var": "relationshipDurationImpact"
+          }
+        ]
+      },
+      "review_note": "Subsection 90SF(3) lists pension eligibility and rate subject to the income-tested entitlement exclusion, reasonable living standard, earning capacity increase, relevant creditor recovery, contributions and duration and earning-capacity impact. For spouses the living-standard factor applies where separated or divorced.",
+      "passage_ids": [
+        "90SF",
+        "90SF(3)"
+      ]
+    },
+    {
+      "id": "family_defacto_other_factors",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "parentRole",
+        "cohabitationFinances",
+        "propertyOrders",
+        "relatedOrders",
+        "childSupport",
+        "bindingAgreements",
+        "otherJusticeMatter"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "parentRole"
+          },
+          {
+            "var": "cohabitationFinances"
+          },
+          {
+            "var": "propertyOrders"
+          },
+          {
+            "var": "relatedOrders"
+          },
+          {
+            "var": "childSupport"
+          },
+          {
+            "var": "bindingAgreements"
+          },
+          {
+            "var": "otherJusticeMatter"
+          }
+        ]
+      },
+      "review_note": "Subsection 90SF(3) lists protection of the parenting role, cohabitation finances, specified property and related orders, child support, binding agreements and other matters the court considers justice requires. Flags denote only orders and agreements within the specified paragraphs.",
+      "passage_ids": [
+        "90SF",
+        "90SF(3)"
+      ]
+    },
+    {
+      "id": "family_defacto_pension_disregard",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "recipientEntitlement",
+        "incomeTested"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "recipientEntitlement"
+          },
+          {
+            "var": "incomeTested"
+          }
+        ]
+      },
+      "review_note": "Subsection 90SF(4) requires disregarding the maintenance recipient’s entitlement to an income-tested pension, allowance or benefit.",
+      "passage_ids": [
+        "90SF",
+        "90SF(4)"
+      ]
+    }
+  ]
+}

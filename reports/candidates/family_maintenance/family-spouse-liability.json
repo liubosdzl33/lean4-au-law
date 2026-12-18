@@ -1,0 +1,133 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T08:59:39.468041+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "72",
+  "provision_key": "v3:e33a586e995388d0ca4e93c28a23b796bf46bbc2b404e023970a35ad3d576f3a",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 72 Right of spouse to maintenance",
+  "extractor_version": 5,
+  "provision_sha256": "0925c3e83603c975cea57e7a540d92ce14e3af6b9cbbdd5a5cace6e590f433cb",
+  "focus": "1",
+  "focus_span": {
+    "start": 34,
+    "end": 572,
+    "sha256": "51bca32fcfe1bdd3355df4e5daa25ca7d8a29140481c53e331b891f56a6e7494"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When is a spouse liable to maintain the other spouse under subsection 72(1)?",
+  "usage": {
+    "elapsed_ms": 2475.44,
+    "prompt_sha256": "6775e8ef76cd48dbae79656344d18e0b787ce9bfc056203f488a47f8622c16ae",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 661,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 214,
+    "load_duration_ns": 129340057
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2668.86,
+        "prompt_sha256": "ed42b2e756aabcc3e5b7f5abacdd2386713470388db338cda93bcb2adc0aaed0",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 426,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 250,
+        "load_duration_ns": 131091225
+      },
+      "validation_error": "inputs must be distinct short lowercase identifiers"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2475.44,
+        "prompt_sha256": "6775e8ef76cd48dbae79656344d18e0b787ce9bfc056203f488a47f8622c16ae",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 661,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 214,
+        "load_duration_ns": 129340057
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "spouse_liability",
+    "meaning": "true means the spouse is liable to maintain the other spouse under subsection 72(1) of the Family Law Act 1975",
+    "inputs": [
+      "care_child_under_18",
+      "age_or_incapacity",
+      "other_adequate_reason",
+      "relevant_matter_considered"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "care_child_under_18",
+          "value": true
+        },
+        {
+          "input": "age_or_incapacity",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "other_adequate_reason",
+          "value": true
+        },
+        {
+          "input": "relevant_matter_considered",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3, L4, L5",
+    "limitations": [
+      "reasonableness of the first party's ability to maintain is not modeled",
+      "definition of 'adequate reason' is not explicitly defined in the text",
+      "the threshold for 'inability to support oneself' is not quantified"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "care_child_under_18"
+          },
+          {
+            "var": "age_or_incapacity"
+          }
+        ]
+      },
+      {
+        "and": [
+          {
+            "var": "other_adequate_reason"
+          },
+          {
+            "var": "relevant_matter_considered"
+          }
+        ]
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 34,
+    "end": 571,
+    "sha256": "394d4f3385a46cb6ab4d64019c51216e29fe7d330c5e1c8ca19349783281697b"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 7,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

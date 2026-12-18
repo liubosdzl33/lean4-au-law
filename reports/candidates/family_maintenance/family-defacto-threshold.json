@@ -1,0 +1,117 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:02:44.936953+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90SB",
+  "provision_key": "v3:522f609bdfc8afc692e649d4e506f6c996446b203344edf9d9ac3e3f8e791acd",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision A — Application of Division / section 90SB When this Division applies—length of relationship etc.",
+  "extractor_version": 5,
+  "provision_sha256": "567eee34687fde4632c8b57aaab91bede14daadfa811aa8657eab3fcedad8c5d",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 836,
+    "sha256": "567eee34687fde4632c8b57aaab91bede14daadfa811aa8657eab3fcedad8c5d"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "When may a court make an order or declaration under section 90SB?",
+  "usage": {
+    "elapsed_ms": 2407.05,
+    "prompt_sha256": "de52d35a11b41393bfda44e8a2d4a6e93bf2f07f1eeab6cdc578cd7557e1f798",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 551,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 185,
+    "load_duration_ns": 128602621
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2407.05,
+        "prompt_sha256": "de52d35a11b41393bfda44e8a2d4a6e93bf2f07f1eeab6cdc578cd7557e1f798",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 551,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 185,
+        "load_duration_ns": 128602621
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "court_may_make_order_or_declaration",
+    "meaning": "true means the court may make an order or declaration under section 90SB",
+    "inputs": [
+      "period_at_least_2_years",
+      "child_of_de_facto_relationship",
+      "substantial_contributions_and_serious_injustice",
+      "relationship_registered"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "period_at_least_2_years",
+          "value": true
+        },
+        {
+          "input": "child_of_de_facto_relationship",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "substantial_contributions_and_serious_injustice",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "relationship_registered",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3, L4, L5, L6, L7, L8",
+    "limitations": [
+      "the text does not specify what constitutes 'substantial contributions' or 'serious injustice'"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "period_at_least_2_years"
+          },
+          {
+            "var": "child_of_de_facto_relationship"
+          }
+        ]
+      },
+      {
+        "var": "substantial_contributions_and_serious_injustice"
+      },
+      {
+        "var": "relationship_registered"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 60,
+    "end": 773,
+    "sha256": "1148034e51f0d379e07df00e8fd6508545fba3bd93d574a095aca42d485cf0f1"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 13,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

@@ -1,0 +1,95 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:02:01.558962+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "77A",
+  "provision_key": "v3:afd5f24bb70ea2c82b48ffecdfcd9cb0d26ad7bb859cbdb923faf33997022522",
+  "locator": "Part VIII — Property, spousal maintenance and maintenance agreements / section 77A Specification in orders of payments etc. for spouse maintenance purposes",
+  "extractor_version": 5,
+  "provision_sha256": "bef64363ede659096f7ddb63dd2141b5bf4b68f53a88b0c582c5cc64c0761950",
+  "focus": "2",
+  "focus_span": {
+    "start": 828,
+    "end": 1321,
+    "sha256": "19bcf1aff61b8b54720490f4be04b8a817b4ca70ffd14916637aa6b62be72cc8"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What is the effect of failure to specify maintenance under subsection 77A(2)?",
+  "usage": {
+    "elapsed_ms": 2288.48,
+    "prompt_sha256": "06df1c4dc162dc78a4770affd3b63c435c190303a8102f6757d4744551902a19",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 432,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 182,
+    "load_duration_ns": 134092450
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2288.48,
+        "prompt_sha256": "06df1c4dc162dc78a4770affd3b63c435c190303a8102f6757d4744551902a19",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 432,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 182,
+        "load_duration_ns": 134092450
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "gate_failure_to_specify_maintenance",
+    "meaning": "true means the order does not make provision for the maintenance of a party to the relevant marriage",
+    "inputs": [
+      "order_not_expressed_to_apply",
+      "order_expressed_to_apply_but_does_not_comply"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "order_not_expressed_to_apply",
+          "value": true
+        },
+        {
+          "input": "order_expressed_to_apply_but_does_not_comply",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L6",
+    "limitations": [
+      "does not model the content of paragraph (1)(a) or (1)(d)",
+      "does not model the nature of the order",
+      "does not model the effect of compliance with paragraph (1)(d)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "order_not_expressed_to_apply"
+      },
+      {
+        "var": "order_expressed_to_apply_but_does_not_comply"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 1105,
+    "end": 1321,
+    "sha256": "e0ebfe87b850bae4535c0e98adee355370bcd5fab3715f3646e354a34ec15850"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

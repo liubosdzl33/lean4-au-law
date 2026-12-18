@@ -1,0 +1,12 @@
+{
+  "updated_at_utc": "2026-12-18T09:06:06.755435+00:00",
+  "jobs_sha256": "fff8272d6245e090c7ae61c1d70780388209656152c57e9965b5b12d5995ff4a",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "family-defacto-specify-default",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "cd1bcc0651da021cc2ebe57fdf711794bad294677ee9ce78359bf8c45ab72a1e"
+    }
+  ]
+}

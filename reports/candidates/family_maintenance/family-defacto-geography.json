@@ -1,0 +1,121 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T09:02:56.566170+00:00",
+  "source": {
+    "key": "family-law-act-1975",
+    "title": "Family Law Act 1975",
+    "version_id": "C2025C00341",
+    "url": "https://www.legislation.gov.au/C2004A00275/2025-06-10/2025-06-10/text/original/epub",
+    "sha256": "e714b58bd56011c72a64e823dbd9208e969525b9522d5b75ad34f922d72debff"
+  },
+  "provision": "90SD",
+  "provision_key": "v3:aba6da0e1a7c7f1054e49add5b3a0605c8229e6ded2ca2d412199ccedb78975b",
+  "locator": "Part VIIIAB — Financial matters relating to de facto relationships / Division 2 — Maintenance, declarations of property interests and alterations of property interests / Subdivision B — Maintenance / section 90SD Geographical requirement",
+  "extractor_version": 5,
+  "provision_sha256": "5edd0910a7b50733ff1b2528c55ca61a3e3735ba61d043763a6db1b2dff3e499",
+  "focus": "1",
+  "focus_span": {
+    "start": 30,
+    "end": 825,
+    "sha256": "0fededdf743473af997498757bd8aeb157917e8006ba716c089021910a4c1360"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "What geographical conditions apply under subsection 90SD(1) and (1A)?",
+  "usage": {
+    "elapsed_ms": 2201.0,
+    "prompt_sha256": "3d27de41eb0480f50f7f0f77104c3486c284ed3becc9c5f37fa86622aa13cc23",
+    "prompt_variant": "boolean-refine-v1",
+    "prompt_tokens": 715,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 183,
+    "load_duration_ns": 135190666
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2059.09,
+        "prompt_sha256": "e247556e9bcaf925d27a9d532b46a581fdaa99ce90a451b8dd2331005654e1fe",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 501,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 189,
+        "load_duration_ns": 127826067
+      },
+      "validation_error": "formula must reference every declared input; unused inputs: ['notice_given']"
+    },
+    {
+      "usage": {
+        "elapsed_ms": 2201.0,
+        "prompt_sha256": "3d27de41eb0480f50f7f0f77104c3486c284ed3becc9c5f37fa86622aa13cc23",
+        "prompt_variant": "boolean-refine-v1",
+        "prompt_tokens": 715,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 183,
+        "load_duration_ns": 135190666
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "geographical_conditions_met",
+    "meaning": "true means the court is satisfied that the geographical conditions in subsection 90SD(1) are met",
+    "inputs": [
+      "participating_jurisdiction_at_application_time",
+      "residence_during_de_facto_relationship",
+      "substantial_contributions"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "participating_jurisdiction_at_application_time",
+          "value": true
+        },
+        {
+          "input": "residence_during_de_facto_relationship",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "substantial_contributions",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L4, L6",
+    "limitations": [
+      "the conditions in subsection (1A) are not modeled",
+      "the definition of 'participating jurisdiction' is not modeled",
+      "the definition of 'substantial contributions' is not modeled"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "and": [
+          {
+            "var": "participating_jurisdiction_at_application_time"
+          },
+          {
+            "var": "residence_during_de_facto_relationship"
+          }
+        ]
+      },
+      {
+        "var": "substantial_contributions"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 30,
+    "end": 763,
+    "sha256": "3a48f060103a8d22fe5cedaa85b5427b089c37444781da77fa9d6ebd1d53ac15"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 5,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

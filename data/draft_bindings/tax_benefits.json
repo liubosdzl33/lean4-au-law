@@ -1,0 +1,335 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/tax_benefits/tax-benefit-forestry-base.json",
+      "reviewed_rule": "tax_benefit_forestry_base",
+      "variables": [
+        "manager_under82_k_z_m_g",
+        "payer_requirements_met",
+        "received_under_planting_tending_agreement"
+      ],
+      "candidate_bindings": {
+        "received_under_planting_tending_agreement": {
+          "var": "received_under_planting_tending_agreement"
+        },
+        "manager_under82_k_z_m_g": {
+          "var": "manager_under82_k_z_m_g"
+        },
+        "payer_requirements_met": {
+          "var": "payer_requirements_met"
+        }
+      },
+      "reviewed_bindings": {
+        "receivedUnderPlantingTendingAgreement": {
+          "var": "received_under_planting_tending_agreement"
+        },
+        "managerUnder82KZMG": {
+          "var": "manager_under82_k_z_m_g"
+        },
+        "payerRequirementsMet": {
+          "var": "payer_requirements_met"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/tax_benefits/tax-benefit-forestry-year.json",
+      "reviewed_rule": "tax_benefit_forestry_year",
+      "variables": [
+        "included_under_subsection1",
+        "payer_can_deduct_in_year",
+        "previously_included"
+      ],
+      "candidate_bindings": {
+        "included_under_subsection1": {
+          "var": "included_under_subsection1"
+        },
+        "payer_can_deduct_in_year": {
+          "var": "payer_can_deduct_in_year"
+        },
+        "previously_included": {
+          "var": "previously_included"
+        }
+      },
+      "reviewed_bindings": {
+        "includedUnderSubsection1": {
+          "var": "included_under_subsection1"
+        },
+        "payerCanDeductInYear": {
+          "var": "payer_can_deduct_in_year"
+        },
+        "previouslyIncluded": {
+          "var": "previously_included"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/tax_benefits/tax-benefit-work-in-progress.json",
+      "reviewed_rule": "tax_benefit_work_in_progress",
+      "variables": [
+        "received",
+        "work_in_progress_amount"
+      ],
+      "candidate_bindings": {
+        "received": {
+          "var": "received"
+        }
+      },
+      "reviewed_bindings": {
+        "received": {
+          "var": "received"
+        },
+        "workInProgressAmount": {
+          "var": "work_in_progress_amount"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/tax_benefits/tax-benefit-funeral-base.json",
+      "reviewed_rule": "tax_benefit_funeral_base",
+      "variables": [
+        "benefit_to_you",
+        "for_insured_funeral",
+        "funeral_policy",
+        "issued_after2002",
+        "life_insurer"
+      ],
+      "candidate_bindings": {
+        "benefit_to_you": {
+          "var": "benefit_to_you"
+        },
+        "life_insurer": {
+          "var": "life_insurer"
+        },
+        "funeral_policy": {
+          "var": "funeral_policy"
+        },
+        "issued_after2002": {
+          "var": "issued_after2002"
+        },
+        "for_insured_funeral": {
+          "var": "for_insured_funeral"
+        }
+      },
+      "reviewed_bindings": {
+        "benefitToYou": {
+          "var": "benefit_to_you"
+        },
+        "lifeInsurer": {
+          "var": "life_insurer"
+        },
+        "funeralPolicy": {
+          "var": "funeral_policy"
+        },
+        "issuedAfter2002": {
+          "var": "issued_after2002"
+        },
+        "forInsuredFuneral": {
+          "var": "for_insured_funeral"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/tax_benefits/tax-benefit-funeral-excluded.json",
+      "reviewed_rule": "tax_benefit_funeral_excluded",
+      "variables": [
+        "ordinary_included",
+        "other_statutory_included"
+      ],
+      "candidate_bindings": {
+        "ordinary_included": {
+          "var": "ordinary_included"
+        },
+        "other_statutory_included": {
+          "var": "other_statutory_included"
+        }
+      },
+      "reviewed_bindings": {
+        "ordinaryIncluded": {
+          "var": "ordinary_included"
+        },
+        "otherStatutoryIncluded": {
+          "var": "other_statutory_included"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/tax_benefits/tax-benefit-funeral-inclusion.json",
+      "reviewed_rule": "tax_benefit_funeral_inclusion",
+      "variables": [
+        "benefit_to_you",
+        "for_insured_funeral",
+        "funeral_policy",
+        "issued_after2002",
+        "life_insurer",
+        "ordinary_included",
+        "other_statutory_included"
+      ],
+      "candidate_bindings": {
+        "benefit_to_you": {
+          "var": "benefit_to_you"
+        },
+        "life_insurer": {
+          "var": "life_insurer"
+        },
+        "funeral_policy": {
+          "var": "funeral_policy"
+        },
+        "issued_after2002": {
+          "var": "issued_after2002"
+        },
+        "for_insured_funeral": {
+          "var": "for_insured_funeral"
+        },
+        "ordinary_included": {
+          "var": "ordinary_included"
+        },
+        "other_statutory_included": {
+          "var": "other_statutory_included"
+        }
+      },
+      "reviewed_bindings": {
+        "benefitToYou": {
+          "var": "benefit_to_you"
+        },
+        "lifeInsurer": {
+          "var": "life_insurer"
+        },
+        "funeralPolicy": {
+          "var": "funeral_policy"
+        },
+        "issuedAfter2002": {
+          "var": "issued_after2002"
+        },
+        "forInsuredFuneral": {
+          "var": "for_insured_funeral"
+        },
+        "ordinaryIncluded": {
+          "var": "ordinary_included"
+        },
+        "otherStatutoryIncluded": {
+          "var": "other_statutory_included"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/tax_benefits/tax-benefit-scholarship-plan.json",
+      "reviewed_rule": "tax_benefit_scholarship_plan",
+      "variables": [
+        "issued_after2002",
+        "issued_before2003",
+        "no_relevant_non_assessable_non_exempt_amount"
+      ],
+      "candidate_bindings": {
+        "issued_after2002": {
+          "var": "issued_after2002"
+        },
+        "issued_before2003": {
+          "var": "issued_before2003"
+        },
+        "no_relevant_non_assessable_non_exempt_amount": {
+          "var": "no_relevant_non_assessable_non_exempt_amount"
+        }
+      },
+      "reviewed_bindings": {
+        "issuedAfter2002": {
+          "var": "issued_after2002"
+        },
+        "issuedBefore2003": {
+          "var": "issued_before2003"
+        },
+        "noRelevantNonAssessableNonExemptAmount": {
+          "var": "no_relevant_non_assessable_non_exempt_amount"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/tax_benefits/tax-benefit-scholarship-inclusion.json",
+      "reviewed_rule": "tax_benefit_scholarship_inclusion",
+      "variables": [
+        "benefit_to_or_for_you",
+        "covered_plan",
+        "life_insurer",
+        "nominated_for_education",
+        "provided_from2003",
+        "scholarship_plan"
+      ],
+      "candidate_bindings": {
+        "benefit_to_or_for_you": {
+          "var": "benefit_to_or_for_you"
+        },
+        "life_insurer": {
+          "var": "life_insurer"
+        },
+        "covered_plan": {
+          "var": "covered_plan"
+        },
+        "provided_from2003": {
+          "var": "provided_from2003"
+        },
+        "nominated_for_education": {
+          "var": "nominated_for_education"
+        }
+      },
+      "reviewed_bindings": {
+        "benefitToOrForYou": {
+          "var": "benefit_to_or_for_you"
+        },
+        "lifeInsurer": {
+          "var": "life_insurer"
+        },
+        "scholarshipPlan": {
+          "var": "scholarship_plan"
+        },
+        "coveredPlan": {
+          "var": "covered_plan"
+        },
+        "providedFrom2003": {
+          "var": "provided_from2003"
+        },
+        "nominatedForEducation": {
+          "var": "nominated_for_education"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/tax_benefits/tax-benefit-car-reimbursement.json",
+      "reviewed_rule": "tax_benefit_car_reimbursement",
+      "variables": [
+        "otherwise_fringe_benefit",
+        "provided_to_you",
+        "reimbursement_under_section22"
+      ],
+      "candidate_bindings": {
+        "reimbursement_under_section22": {
+          "var": "reimbursement_under_section22"
+        },
+        "otherwise_fringe_benefit": {
+          "var": "otherwise_fringe_benefit"
+        },
+        "provided_to_you": {
+          "var": "provided_to_you"
+        }
+      },
+      "reviewed_bindings": {
+        "reimbursementUnderSection22": {
+          "var": "reimbursement_under_section22"
+        },
+        "otherwiseFringeBenefit": {
+          "var": "otherwise_fringe_benefit"
+        },
+        "providedToYou": {
+          "var": "provided_to_you"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    }
+  ]
+}

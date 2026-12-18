@@ -1,0 +1,157 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:53:03.483681+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "15-55",
+  "provision_key": "v3:5253068720e07c0ef04c0702270b0a9d6833623cb30fe290d7e0db0bb24dcf37",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-55 Certain amounts paid under funeral policy",
+  "extractor_version": 5,
+  "provision_sha256": "8b130a6ec781beae6fb0478e257a12c1a67666ecf496d6f8dae91089f9a5537b",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 759,
+    "sha256": "8b130a6ec781beae6fb0478e257a12c1a67666ecf496d6f8dae91089f9a5537b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The funeral benefit route requires subsection (1) and is switched off by subsection (2). The amount is reduced by related premiums and qualifying related fees and charges. Name the rule tax_benefit_funeral_inclusion.",
+  "usage": {
+    "elapsed_ms": 3490.79,
+    "prompt_sha256": "a4f63de926f057715db01590f93fb128ca00a4a15c65264e493f7b5a522f14c7",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 599,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 283,
+    "load_duration_ns": 130400426,
+    "input_vocabulary": [
+      "benefit_to_you",
+      "life_insurer",
+      "funeral_policy",
+      "issued_after2002",
+      "for_insured_funeral",
+      "ordinary_included",
+      "other_statutory_included"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3490.79,
+        "prompt_sha256": "a4f63de926f057715db01590f93fb128ca00a4a15c65264e493f7b5a522f14c7",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 599,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 283,
+        "load_duration_ns": 130400426,
+        "input_vocabulary": [
+          "benefit_to_you",
+          "life_insurer",
+          "funeral_policy",
+          "issued_after2002",
+          "for_insured_funeral",
+          "ordinary_included",
+          "other_statutory_included"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "tax_benefit_funeral_inclusion",
+    "meaning": "true means the funeral benefit is included in assessable income",
+    "inputs": [
+      "benefit_to_you",
+      "life_insurer",
+      "funeral_policy",
+      "issued_after2002",
+      "for_insured_funeral",
+      "ordinary_included",
+      "other_statutory_included"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "benefit_to_you",
+          "value": true
+        },
+        {
+          "input": "life_insurer",
+          "value": true
+        },
+        {
+          "input": "funeral_policy",
+          "value": true
+        },
+        {
+          "input": "issued_after2002",
+          "value": true
+        },
+        {
+          "input": "for_insured_funeral",
+          "value": true
+        },
+        {
+          "input": "ordinary_included",
+          "value": false
+        },
+        {
+          "input": "other_statutory_included",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the reduction by related premiums and qualifying related fees and charges",
+      "does not model the exclusion under subsection (2)(a) and (2)(b)",
+      "does not model the interaction with other sections of the Act"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "benefit_to_you"
+      },
+      {
+        "var": "life_insurer"
+      },
+      {
+        "var": "funeral_policy"
+      },
+      {
+        "var": "issued_after2002"
+      },
+      {
+        "var": "for_insured_funeral"
+      },
+      {
+        "not": {
+          "var": "ordinary_included"
+        }
+      },
+      {
+        "not": {
+          "var": "other_statutory_included"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 371,
+    "sha256": "ed2a4924b805b55daa7f30263bbe7bf2a8b8f8fa3ba5b8a60812510073cb2e5d"
+  },
+  "truth_table_rows": 128,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

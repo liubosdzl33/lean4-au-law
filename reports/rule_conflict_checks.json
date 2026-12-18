@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "811efd2940add6c7a2e15d0ad85bb867e0d7f8dba09143ae6343e41b0a86db25",
+  "scenarios_sha256": "61e3ee0c8b1172fb76048ddda4a3abe0f4341abd028559d948677df6e1f9ffbb",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -30820,6 +30820,88 @@
           "source_key": "income-tax-assessment-act-1997",
           "provision": "15-30",
           "sha256": "63007080f9f1f7ebc6f7760233570a13a3e5b0b2f46209022c8b3c4a57d2f9ab"
+        }
+      ]
+    },
+    {
+      "id": "tax-benefit-funeral-exclusion",
+      "interpretation": "The selected funeral policy route excludes amounts included as ordinary or other statutory income.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 1,
+      "barred": 96,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_benefit_funeral_excluded",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "15-55",
+          "sha256": "f3d7ed8bc90255c1976722b7b3487392edc62b44a08904e8deef25aa31d4bc30"
+        },
+        {
+          "id": "tax_benefit_funeral_inclusion",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "15-55",
+          "sha256": "4b76de2f70f40ae9ff72963d9a251feebfc47e0953f10f82bb1778242f4ae387"
+        }
+      ]
+    },
+    {
+      "id": "tax-benefit-forestry-repeat",
+      "interpretation": "A part already included under section 15-45(1) is excluded from later inclusion.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_benefit_forestry_year",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "15-45",
+          "sha256": "51458cb61469393f5dfaf341fb1e9a499f417c6a3447e58faa31ab5b7145104b"
+        }
+      ]
+    },
+    {
+      "id": "tax-benefit-scholarship-old-plan",
+      "interpretation": "An older plan without the required absence of relevant amounts does not qualify through subsection (3).",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 5,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_benefit_scholarship_plan",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "15-60",
+          "sha256": "b051781a90d9527b04beb13cb6cf788b6cfc3ec7aa436ddeab5a4afaf9cbef50"
+        }
+      ]
+    },
+    {
+      "id": "tax-benefit-funeral-other-income",
+      "interpretation": "A benefit included under another statutory provision is excluded from the selected funeral route.",
+      "expect": "disjoint",
+      "assignments": 128,
+      "enabled": 1,
+      "barred": 64,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "tax_benefit_funeral_inclusion",
+          "source_key": "income-tax-assessment-act-1997",
+          "provision": "15-55",
+          "sha256": "4b76de2f70f40ae9ff72963d9a251feebfc47e0953f10f82bb1778242f4ae387"
         }
       ]
     }

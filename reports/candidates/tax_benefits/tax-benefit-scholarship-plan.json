@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:53:12.229747+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "15-60",
+  "provision_key": "v3:4e0d251a486c0bbda1536524deec8af5721699273f7029ba70db70da672a79e6",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-60 Certain amounts paid under scholarship plan",
+  "extractor_version": 5,
+  "provision_sha256": "e2df7300c97b2ee90424cfc33c1fb4fe1fd93b8b547a0d602016efb2cf1e01af",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 1210,
+    "sha256": "e2df7300c97b2ee90424cfc33c1fb4fe1fd93b8b547a0d602016efb2cf1e01af"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsections (2) and (3) cover a plan issued after 2002, or one issued before 2003 with no relevant non-assessable non-exempt amount under paragraph 320-37(1)(d). Name the rule tax_benefit_scholarship_plan.",
+  "usage": {
+    "elapsed_ms": 2506.95,
+    "prompt_sha256": "072b09717e242b80e1f004eba0c256b3179c9aa55ef6d09d76e8f8ac58ba1fe9",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 755,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 225,
+    "load_duration_ns": 143268809,
+    "input_vocabulary": [
+      "issued_after2002",
+      "issued_before2003",
+      "no_relevant_non_assessable_non_exempt_amount"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2506.95,
+        "prompt_sha256": "072b09717e242b80e1f004eba0c256b3179c9aa55ef6d09d76e8f8ac58ba1fe9",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 755,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 225,
+        "load_duration_ns": 143268809,
+        "input_vocabulary": [
+          "issued_after2002",
+          "issued_before2003",
+          "no_relevant_non_assessable_non_exempt_amount"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "tax_benefit_scholarship_plan",
+    "meaning": "true means the plan is covered by subsection (2) or (3) of section 15-60",
+    "inputs": [
+      "issued_after2002",
+      "issued_before2003",
+      "no_relevant_non_assessable_non_exempt_amount"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "issued_after2002",
+          "value": true
+        },
+        {
+          "input": "issued_before2003",
+          "value": true
+        },
+        {
+          "input": "no_relevant_non_assessable_non_exempt_amount",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5, L6, L7",
+    "limitations": [
+      "does not model the reduction calculation in subsection (4)",
+      "does not model the condition of being nominated as a beneficiary in subsection (1)(b)",
+      "does not model the date of benefit provision in subsection (1)(a)"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "issued_after2002"
+      },
+      {
+        "var": "issued_before2003"
+      },
+      {
+        "var": "no_relevant_non_assessable_non_exempt_amount"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 457,
+    "end": 702,
+    "sha256": "c90d1b5b8e8be60a5f463717c82d889ba636943e381fa7ae5b00732ff7d2162a"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

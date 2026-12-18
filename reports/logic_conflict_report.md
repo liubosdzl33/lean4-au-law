@@ -11,9 +11,15 @@ Australian legislation.
 
 
 The [configured interaction audit](rule_conflict_checks.json) passes all
-1,250 checks. Of these, 209 have expected overlapping routes or effects.
+1,254 checks. Of these, 209 have expected overlapping routes or effects.
 Overlap may indicate a statutory override or distinct effects. It does not
 establish a contradiction. This audit does not cover every Australian law.
+
+## Forestry and policy benefits
+
+Four checks cover prior forestry inclusion, funeral benefit exclusions
+and the older scholarship plan condition. The
+[benefit model](../docs/TAX_POLICY_BENEFITS.md) records the supplied findings.
 
 ## Statutory income receipts
 

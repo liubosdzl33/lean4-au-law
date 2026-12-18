@@ -1,0 +1,89 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "15-60",
+  "provision_key": "v3:4e0d251a486c0bbda1536524deec8af5721699273f7029ba70db70da672a79e6",
+  "provision_sha256": "e2df7300c97b2ee90424cfc33c1fb4fe1fd93b8b547a0d602016efb2cf1e01af",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "15-60": {
+      "start": 0,
+      "end": 1210,
+      "sha256": "e2df7300c97b2ee90424cfc33c1fb4fe1fd93b8b547a0d602016efb2cf1e01af"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_benefit_scholarship_plan",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "issuedAfter2002",
+        "issuedBefore2003",
+        "noRelevantNonAssessableNonExemptAmount"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "issuedAfter2002"
+          },
+          {
+            "and": [
+              {
+                "var": "issuedBefore2003"
+              },
+              {
+                "var": "noRelevantNonAssessableNonExemptAmount"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Subsections (2) and (3) cover a plan issued after 2002, or one issued before 2003 with no relevant non-assessable non-exempt amount under paragraph 320-37(1)(d).",
+      "passage_ids": [
+        "15-60"
+      ]
+    },
+    {
+      "id": "tax_benefit_scholarship_inclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "benefitToOrForYou",
+        "lifeInsurer",
+        "scholarshipPlan",
+        "coveredPlan",
+        "providedFrom2003",
+        "nominatedForEducation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "benefitToOrForYou"
+          },
+          {
+            "var": "lifeInsurer"
+          },
+          {
+            "var": "scholarshipPlan"
+          },
+          {
+            "var": "coveredPlan"
+          },
+          {
+            "var": "providedFrom2003"
+          },
+          {
+            "var": "nominatedForEducation"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) requires a qualifying benefit from a life insurance company under a covered scholarship plan, provided from 1 January 2003 to or on behalf of the nominated education beneficiary. Subsection (4) specifies reductions.",
+      "passage_ids": [
+        "15-60"
+      ]
+    }
+  ]
+}

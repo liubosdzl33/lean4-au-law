@@ -1,0 +1,133 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:52:44.740048+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "15-55",
+  "provision_key": "v3:5253068720e07c0ef04c0702270b0a9d6833623cb30fe290d7e0db0bb24dcf37",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-55 Certain amounts paid under funeral policy",
+  "extractor_version": 5,
+  "provision_sha256": "8b130a6ec781beae6fb0478e257a12c1a67666ecf496d6f8dae91089f9a5537b",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 759,
+    "sha256": "8b130a6ec781beae6fb0478e257a12c1a67666ecf496d6f8dae91089f9a5537b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection (1) requires a benefit to you from a life insurance company under a funeral policy issued after 31 December 2002 to pay for the insured person’s funeral. Name the rule tax_benefit_funeral_base.",
+  "usage": {
+    "elapsed_ms": 3305.1,
+    "prompt_sha256": "83f378c76c5bb543d885e30ec2ea25f83d713b468e902eae77d5f90b29daf9f8",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 595,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 256,
+    "load_duration_ns": 134569306,
+    "input_vocabulary": [
+      "benefit_to_you",
+      "life_insurer",
+      "funeral_policy",
+      "issued_after2002",
+      "for_insured_funeral"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 3305.1,
+        "prompt_sha256": "83f378c76c5bb543d885e30ec2ea25f83d713b468e902eae77d5f90b29daf9f8",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 595,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 256,
+        "load_duration_ns": 134569306,
+        "input_vocabulary": [
+          "benefit_to_you",
+          "life_insurer",
+          "funeral_policy",
+          "issued_after2002",
+          "for_insured_funeral"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "tax_benefit_funeral_base",
+    "meaning": "true means the benefit is provided to you by a life insurance company under a funeral policy issued after 31 December 2002 to pay for the insured person’s funeral",
+    "inputs": [
+      "benefit_to_you",
+      "life_insurer",
+      "funeral_policy",
+      "issued_after2002",
+      "for_insured_funeral"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "benefit_to_you",
+          "value": true
+        },
+        {
+          "input": "life_insurer",
+          "value": true
+        },
+        {
+          "input": "funeral_policy",
+          "value": true
+        },
+        {
+          "input": "issued_after2002",
+          "value": true
+        },
+        {
+          "input": "for_insured_funeral",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the reduction by premium or fees",
+      "does not model the exclusion for ordinary or statutory income",
+      "does not model the requirement that the benefit is for the funeral of the insured person"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "benefit_to_you"
+      },
+      {
+        "var": "life_insurer"
+      },
+      {
+        "var": "funeral_policy"
+      },
+      {
+        "var": "issued_after2002"
+      },
+      {
+        "var": "for_insured_funeral"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 371,
+    "sha256": "ed2a4924b805b55daa7f30263bbe7bf2a8b8f8fa3ba5b8a60812510073cb2e5d"
+  },
+  "truth_table_rows": 32,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

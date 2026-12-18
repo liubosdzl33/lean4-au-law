@@ -21,6 +21,13 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check forestry and policy benefits
+        run: |
+          python3 tools/check_review_spec_links.py data/review_specs/tax_benefit_*.json
+          python3 tools/check_tax_benefits.py --check --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/tax_benefits.json --output reports/tax_benefits_comparisons.json --check
+          python3 tools/audit_draft_usage.py --batch reports/tax_benefits_checkpoint.json,reports/candidates/tax_benefits --output reports/tax_benefits_usage.json --check
+          for candidate in reports/candidates/tax_benefits/*.lean; do lake env lean "$candidate"; done
       - name: Check statutory income receipts
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/tax_receipt_*.json

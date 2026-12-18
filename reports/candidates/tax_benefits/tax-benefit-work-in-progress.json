@@ -1,0 +1,90 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:52:35.328930+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "15-50",
+  "provision_key": "v3:4de14d707e114891d0cbd9964bf082673cfa8fa3963be7cb0fe68ab833683849",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-50 Work in progress amounts",
+  "extractor_version": 5,
+  "provision_sha256": "09fbe4fc11d3a4ff584016173c763955398f5abb1b54d6b820cd96c3b7879ea3",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 196,
+    "sha256": "09fbe4fc11d3a4ff584016173c763955398f5abb1b54d6b820cd96c3b7879ea3"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 15-50 includes a received work in progress amount. The defined character of the amount is supplied. Name the rule tax_benefit_work_in_progress.",
+  "usage": {
+    "elapsed_ms": 1379.52,
+    "prompt_sha256": "42827857b56523e582919cace552952a1352a9a55e722f0f8d56374523859769",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 413,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 117,
+    "load_duration_ns": 131724373,
+    "input_vocabulary": [
+      "received",
+      "work_in_progress_amount"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1379.52,
+        "prompt_sha256": "42827857b56523e582919cace552952a1352a9a55e722f0f8d56374523859769",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 413,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 117,
+        "load_duration_ns": 131724373,
+        "input_vocabulary": [
+          "received",
+          "work_in_progress_amount"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "tax_benefit_work_in_progress",
+    "meaning": "true means the work in progress amount is included in assessable income",
+    "inputs": [
+      "received"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "received",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "work_in_progress_amount is not modeled",
+      "deductibility to the payer is not modeled"
+    ]
+  },
+  "formula": {
+    "var": "received"
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 110,
+    "sha256": "271f1681c6859532c32889aa363464f966ded606f61e4798077be774f3e2393b"
+  },
+  "truth_table_rows": 2,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

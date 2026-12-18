@@ -7408,6 +7408,216 @@ theorem tax_receipt_policy_bonus_depends_on_reversionaryBonus :
 theorem tax_receipt_policy_bonus_rejecting_assignment :
     tax_receipt_policy_bonus false false = false := rfl
 
+/- Reviewed on 2026-12-18. Subsection (1) requires receipt under the tree planting and tending agreement, manager status under section 82KZMG of the 1936 Act, and satisfaction of that section for the payer.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-45 Amounts paid under forestry agreements.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 1e2174416af85e34ad288864d22bbc662d7a30fd7fba5ff780745a1e517f9464. -/
+def tax_benefit_forestry_base (receivedUnderPlantingTendingAgreement managerUnder82KZMG payerRequirementsMet : Bool) : Bool :=
+  (receivedUnderPlantingTendingAgreement && managerUnder82KZMG && payerRequirementsMet)
+theorem tax_benefit_forestry_base_satisfying_assignment :
+    tax_benefit_forestry_base true true true = true := rfl
+theorem tax_benefit_forestry_base_depends_on_receivedUnderPlantingTendingAgreement :
+    (tax_benefit_forestry_base false true true = false) ∧
+      tax_benefit_forestry_base true true true = true := by constructor <;> rfl
+theorem tax_benefit_forestry_base_depends_on_managerUnder82KZMG :
+    (tax_benefit_forestry_base true false true = false) ∧
+      tax_benefit_forestry_base true true true = true := by constructor <;> rfl
+theorem tax_benefit_forestry_base_depends_on_payerRequirementsMet :
+    (tax_benefit_forestry_base true true false = false) ∧
+      tax_benefit_forestry_base true true true = true := by constructor <;> rfl
+theorem tax_benefit_forestry_base_rejecting_assignment :
+    tax_benefit_forestry_base false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The amount is included in the year the payer can claim its deduction. Subsection (2) bars including a part already included under subsection (1) in a later year.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-45 Amounts paid under forestry agreements.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 1e2174416af85e34ad288864d22bbc662d7a30fd7fba5ff780745a1e517f9464. -/
+def tax_benefit_forestry_year (includedUnderSubsection1 payerCanDeductInYear previouslyIncluded : Bool) : Bool :=
+  ((includedUnderSubsection1 && payerCanDeductInYear) && (!previouslyIncluded))
+theorem tax_benefit_forestry_year_satisfying_assignment :
+    tax_benefit_forestry_year true true false = true := rfl
+theorem tax_benefit_forestry_year_depends_on_includedUnderSubsection1 :
+    (tax_benefit_forestry_year false true false = false) ∧
+      tax_benefit_forestry_year true true false = true := by constructor <;> rfl
+theorem tax_benefit_forestry_year_depends_on_payerCanDeductInYear :
+    (tax_benefit_forestry_year true false false = false) ∧
+      tax_benefit_forestry_year true true false = true := by constructor <;> rfl
+theorem tax_benefit_forestry_year_depends_on_previouslyIncluded :
+    (tax_benefit_forestry_year true true false = true) ∧
+      tax_benefit_forestry_year true true true = false := by constructor <;> rfl
+theorem tax_benefit_forestry_year_rejecting_assignment :
+    tax_benefit_forestry_year false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 15-50 includes a received work in progress amount. The defined character of the amount is supplied.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-50 Work in progress amounts.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 09fbe4fc11d3a4ff584016173c763955398f5abb1b54d6b820cd96c3b7879ea3. -/
+def tax_benefit_work_in_progress (received workInProgressAmount : Bool) : Bool :=
+  (received && workInProgressAmount)
+theorem tax_benefit_work_in_progress_satisfying_assignment :
+    tax_benefit_work_in_progress true true = true := rfl
+theorem tax_benefit_work_in_progress_depends_on_received :
+    (tax_benefit_work_in_progress false true = false) ∧
+      tax_benefit_work_in_progress true true = true := by constructor <;> rfl
+theorem tax_benefit_work_in_progress_depends_on_workInProgressAmount :
+    (tax_benefit_work_in_progress true false = false) ∧
+      tax_benefit_work_in_progress true true = true := by constructor <;> rfl
+theorem tax_benefit_work_in_progress_rejecting_assignment :
+    tax_benefit_work_in_progress false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) requires a benefit to you from a life insurance company under a funeral policy issued after 31 December 2002 to pay for the insured person’s funeral.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-55 Certain amounts paid under funeral policy.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 8b130a6ec781beae6fb0478e257a12c1a67666ecf496d6f8dae91089f9a5537b. -/
+def tax_benefit_funeral_base (benefitToYou lifeInsurer funeralPolicy issuedAfter2002 forInsuredFuneral : Bool) : Bool :=
+  (benefitToYou && lifeInsurer && funeralPolicy && issuedAfter2002 && forInsuredFuneral)
+theorem tax_benefit_funeral_base_satisfying_assignment :
+    tax_benefit_funeral_base true true true true true = true := rfl
+theorem tax_benefit_funeral_base_depends_on_benefitToYou :
+    (tax_benefit_funeral_base false true true true true = false) ∧
+      tax_benefit_funeral_base true true true true true = true := by constructor <;> rfl
+theorem tax_benefit_funeral_base_depends_on_lifeInsurer :
+    (tax_benefit_funeral_base true false true true true = false) ∧
+      tax_benefit_funeral_base true true true true true = true := by constructor <;> rfl
+theorem tax_benefit_funeral_base_depends_on_funeralPolicy :
+    (tax_benefit_funeral_base true true false true true = false) ∧
+      tax_benefit_funeral_base true true true true true = true := by constructor <;> rfl
+theorem tax_benefit_funeral_base_depends_on_issuedAfter2002 :
+    (tax_benefit_funeral_base true true true false true = false) ∧
+      tax_benefit_funeral_base true true true true true = true := by constructor <;> rfl
+theorem tax_benefit_funeral_base_depends_on_forInsuredFuneral :
+    (tax_benefit_funeral_base true true true true false = false) ∧
+      tax_benefit_funeral_base true true true true true = true := by constructor <;> rfl
+theorem tax_benefit_funeral_base_rejecting_assignment :
+    tax_benefit_funeral_base false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (2) excludes a benefit already included as ordinary income or statutory income under another section.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-55 Certain amounts paid under funeral policy.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 8b130a6ec781beae6fb0478e257a12c1a67666ecf496d6f8dae91089f9a5537b. -/
+def tax_benefit_funeral_excluded (ordinaryIncluded otherStatutoryIncluded : Bool) : Bool :=
+  (ordinaryIncluded || otherStatutoryIncluded)
+theorem tax_benefit_funeral_excluded_satisfying_assignment :
+    tax_benefit_funeral_excluded false true = true := rfl
+theorem tax_benefit_funeral_excluded_depends_on_ordinaryIncluded :
+    (tax_benefit_funeral_excluded false false = false) ∧
+      tax_benefit_funeral_excluded true false = true := by constructor <;> rfl
+theorem tax_benefit_funeral_excluded_depends_on_otherStatutoryIncluded :
+    (tax_benefit_funeral_excluded false false = false) ∧
+      tax_benefit_funeral_excluded false true = true := by constructor <;> rfl
+theorem tax_benefit_funeral_excluded_rejecting_assignment :
+    tax_benefit_funeral_excluded false false = false := rfl
+
+/- Reviewed on 2026-12-18. The funeral benefit route requires subsection (1) and is switched off by subsection (2). The amount is reduced by related premiums and qualifying related fees and charges.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-55 Certain amounts paid under funeral policy.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 8b130a6ec781beae6fb0478e257a12c1a67666ecf496d6f8dae91089f9a5537b. -/
+def tax_benefit_funeral_inclusion (benefitToYou lifeInsurer funeralPolicy issuedAfter2002 forInsuredFuneral ordinaryIncluded otherStatutoryIncluded : Bool) : Bool :=
+  ((benefitToYou && lifeInsurer && funeralPolicy && issuedAfter2002 && forInsuredFuneral) && (!(ordinaryIncluded || otherStatutoryIncluded)))
+theorem tax_benefit_funeral_inclusion_satisfying_assignment :
+    tax_benefit_funeral_inclusion true true true true true false false = true := rfl
+theorem tax_benefit_funeral_inclusion_depends_on_benefitToYou :
+    (tax_benefit_funeral_inclusion false true true true true false false = false) ∧
+      tax_benefit_funeral_inclusion true true true true true false false = true := by constructor <;> rfl
+theorem tax_benefit_funeral_inclusion_depends_on_lifeInsurer :
+    (tax_benefit_funeral_inclusion true false true true true false false = false) ∧
+      tax_benefit_funeral_inclusion true true true true true false false = true := by constructor <;> rfl
+theorem tax_benefit_funeral_inclusion_depends_on_funeralPolicy :
+    (tax_benefit_funeral_inclusion true true false true true false false = false) ∧
+      tax_benefit_funeral_inclusion true true true true true false false = true := by constructor <;> rfl
+theorem tax_benefit_funeral_inclusion_depends_on_issuedAfter2002 :
+    (tax_benefit_funeral_inclusion true true true false true false false = false) ∧
+      tax_benefit_funeral_inclusion true true true true true false false = true := by constructor <;> rfl
+theorem tax_benefit_funeral_inclusion_depends_on_forInsuredFuneral :
+    (tax_benefit_funeral_inclusion true true true true false false false = false) ∧
+      tax_benefit_funeral_inclusion true true true true true false false = true := by constructor <;> rfl
+theorem tax_benefit_funeral_inclusion_depends_on_ordinaryIncluded :
+    (tax_benefit_funeral_inclusion true true true true true false false = true) ∧
+      tax_benefit_funeral_inclusion true true true true true true false = false := by constructor <;> rfl
+theorem tax_benefit_funeral_inclusion_depends_on_otherStatutoryIncluded :
+    (tax_benefit_funeral_inclusion true true true true true false false = true) ∧
+      tax_benefit_funeral_inclusion true true true true true false true = false := by constructor <;> rfl
+theorem tax_benefit_funeral_inclusion_rejecting_assignment :
+    tax_benefit_funeral_inclusion false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsections (2) and (3) cover a plan issued after 2002, or one issued before 2003 with no relevant non-assessable non-exempt amount under paragraph 320-37(1)(d).
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-60 Certain amounts paid under scholarship plan.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: e2df7300c97b2ee90424cfc33c1fb4fe1fd93b8b547a0d602016efb2cf1e01af. -/
+def tax_benefit_scholarship_plan (issuedAfter2002 issuedBefore2003 noRelevantNonAssessableNonExemptAmount : Bool) : Bool :=
+  (issuedAfter2002 || (issuedBefore2003 && noRelevantNonAssessableNonExemptAmount))
+theorem tax_benefit_scholarship_plan_satisfying_assignment :
+    tax_benefit_scholarship_plan false true true = true := rfl
+theorem tax_benefit_scholarship_plan_depends_on_issuedAfter2002 :
+    (tax_benefit_scholarship_plan false false false = false) ∧
+      tax_benefit_scholarship_plan true false false = true := by constructor <;> rfl
+theorem tax_benefit_scholarship_plan_depends_on_issuedBefore2003 :
+    (tax_benefit_scholarship_plan false false true = false) ∧
+      tax_benefit_scholarship_plan false true true = true := by constructor <;> rfl
+theorem tax_benefit_scholarship_plan_depends_on_noRelevantNonAssessableNonExemptAmount :
+    (tax_benefit_scholarship_plan false true false = false) ∧
+      tax_benefit_scholarship_plan false true true = true := by constructor <;> rfl
+theorem tax_benefit_scholarship_plan_rejecting_assignment :
+    tax_benefit_scholarship_plan false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Subsection (1) requires a qualifying benefit from a life insurance company under a covered scholarship plan, provided from 1 January 2003 to or on behalf of the nominated education beneficiary. Subsection (4) specifies reductions.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-60 Certain amounts paid under scholarship plan.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: e2df7300c97b2ee90424cfc33c1fb4fe1fd93b8b547a0d602016efb2cf1e01af. -/
+def tax_benefit_scholarship_inclusion (benefitToOrForYou lifeInsurer scholarshipPlan coveredPlan providedFrom2003 nominatedForEducation : Bool) : Bool :=
+  (benefitToOrForYou && lifeInsurer && scholarshipPlan && coveredPlan && providedFrom2003 && nominatedForEducation)
+theorem tax_benefit_scholarship_inclusion_satisfying_assignment :
+    tax_benefit_scholarship_inclusion true true true true true true = true := rfl
+theorem tax_benefit_scholarship_inclusion_depends_on_benefitToOrForYou :
+    (tax_benefit_scholarship_inclusion false true true true true true = false) ∧
+      tax_benefit_scholarship_inclusion true true true true true true = true := by constructor <;> rfl
+theorem tax_benefit_scholarship_inclusion_depends_on_lifeInsurer :
+    (tax_benefit_scholarship_inclusion true false true true true true = false) ∧
+      tax_benefit_scholarship_inclusion true true true true true true = true := by constructor <;> rfl
+theorem tax_benefit_scholarship_inclusion_depends_on_scholarshipPlan :
+    (tax_benefit_scholarship_inclusion true true false true true true = false) ∧
+      tax_benefit_scholarship_inclusion true true true true true true = true := by constructor <;> rfl
+theorem tax_benefit_scholarship_inclusion_depends_on_coveredPlan :
+    (tax_benefit_scholarship_inclusion true true true false true true = false) ∧
+      tax_benefit_scholarship_inclusion true true true true true true = true := by constructor <;> rfl
+theorem tax_benefit_scholarship_inclusion_depends_on_providedFrom2003 :
+    (tax_benefit_scholarship_inclusion true true true true false true = false) ∧
+      tax_benefit_scholarship_inclusion true true true true true true = true := by constructor <;> rfl
+theorem tax_benefit_scholarship_inclusion_depends_on_nominatedForEducation :
+    (tax_benefit_scholarship_inclusion true true true true true false = false) ∧
+      tax_benefit_scholarship_inclusion true true true true true true = true := by constructor <;> rfl
+theorem tax_benefit_scholarship_inclusion_rejecting_assignment :
+    tax_benefit_scholarship_inclusion false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 15-70 includes the reimbursement mentioned in section 22 of the 1986 fringe benefits tax Act that would otherwise be a fringe benefit provided to you.
+   Source: Income Tax Assessment Act 1997, C2026C00471, Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-70 Reimbursed car expenses.
+   Source URL: https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub
+   Source SHA-256: 05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba
+   Extracted provision SHA-256: 10d05e7fb32550d33032a76e8bbef7cd194d1d98cbdea5be63084847c68dc96e. -/
+def tax_benefit_car_reimbursement (reimbursementUnderSection22 otherwiseFringeBenefit providedToYou : Bool) : Bool :=
+  (reimbursementUnderSection22 && otherwiseFringeBenefit && providedToYou)
+theorem tax_benefit_car_reimbursement_satisfying_assignment :
+    tax_benefit_car_reimbursement true true true = true := rfl
+theorem tax_benefit_car_reimbursement_depends_on_reimbursementUnderSection22 :
+    (tax_benefit_car_reimbursement false true true = false) ∧
+      tax_benefit_car_reimbursement true true true = true := by constructor <;> rfl
+theorem tax_benefit_car_reimbursement_depends_on_otherwiseFringeBenefit :
+    (tax_benefit_car_reimbursement true false true = false) ∧
+      tax_benefit_car_reimbursement true true true = true := by constructor <;> rfl
+theorem tax_benefit_car_reimbursement_depends_on_providedToYou :
+    (tax_benefit_car_reimbursement true true false = false) ∧
+      tax_benefit_car_reimbursement true true true = true := by constructor <;> rfl
+theorem tax_benefit_car_reimbursement_rejecting_assignment :
+    tax_benefit_car_reimbursement false false false = false := rfl
+
 def income_tax_assessment_act_1997_section_6_5_scope_residency_choices : List IncomeTaxResidency :=
   [IncomeTaxResidency.australianResident, IncomeTaxResidency.foreignResident]
 theorem income_tax_assessment_act_1997_section_6_5_scope_residency_choices_are_distinct : income_tax_assessment_act_1997_section_6_5_scope_residency_choices.Nodup := by decide
@@ -11719,5 +11929,113 @@ theorem tax_receipt_policy_bonus_input_assignments_are_distinct : (booleanAssign
 theorem tax_receipt_policy_bonus_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
 theorem tax_receipt_policy_bonus_truth_table_true_count : booleanTrueCount tax_receipt_policy_bonus_truth_table = 1 := by decide
 theorem tax_receipt_policy_bonus_truth_table_false_count : booleanFalseCount tax_receipt_policy_bonus_truth_table = 3 := by decide
+
+def tax_benefit_forestry_base_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [receivedUnderPlantingTendingAgreement, managerUnder82KZMG, payerRequirementsMet] =>
+        tax_benefit_forestry_base receivedUnderPlantingTendingAgreement managerUnder82KZMG payerRequirementsMet
+    | _ => false)
+theorem tax_benefit_forestry_base_truth_table_row_count : tax_benefit_forestry_base_truth_table.length = 8 := by simp [tax_benefit_forestry_base_truth_table, booleanAssignments_length]
+theorem tax_benefit_forestry_base_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_benefit_forestry_base_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_benefit_forestry_base_truth_table_true_count : booleanTrueCount tax_benefit_forestry_base_truth_table = 1 := by decide
+theorem tax_benefit_forestry_base_truth_table_false_count : booleanFalseCount tax_benefit_forestry_base_truth_table = 7 := by decide
+
+def tax_benefit_forestry_year_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [includedUnderSubsection1, payerCanDeductInYear, previouslyIncluded] =>
+        tax_benefit_forestry_year includedUnderSubsection1 payerCanDeductInYear previouslyIncluded
+    | _ => false)
+theorem tax_benefit_forestry_year_truth_table_row_count : tax_benefit_forestry_year_truth_table.length = 8 := by simp [tax_benefit_forestry_year_truth_table, booleanAssignments_length]
+theorem tax_benefit_forestry_year_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_benefit_forestry_year_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_benefit_forestry_year_truth_table_true_count : booleanTrueCount tax_benefit_forestry_year_truth_table = 1 := by decide
+theorem tax_benefit_forestry_year_truth_table_false_count : booleanFalseCount tax_benefit_forestry_year_truth_table = 7 := by decide
+
+def tax_benefit_work_in_progress_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [received, workInProgressAmount] =>
+        tax_benefit_work_in_progress received workInProgressAmount
+    | _ => false)
+theorem tax_benefit_work_in_progress_truth_table_row_count : tax_benefit_work_in_progress_truth_table.length = 4 := by simp [tax_benefit_work_in_progress_truth_table, booleanAssignments_length]
+theorem tax_benefit_work_in_progress_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_benefit_work_in_progress_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_benefit_work_in_progress_truth_table_true_count : booleanTrueCount tax_benefit_work_in_progress_truth_table = 1 := by decide
+theorem tax_benefit_work_in_progress_truth_table_false_count : booleanFalseCount tax_benefit_work_in_progress_truth_table = 3 := by decide
+
+def tax_benefit_funeral_base_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [benefitToYou, lifeInsurer, funeralPolicy, issuedAfter2002, forInsuredFuneral] =>
+        tax_benefit_funeral_base benefitToYou lifeInsurer funeralPolicy issuedAfter2002 forInsuredFuneral
+    | _ => false)
+theorem tax_benefit_funeral_base_truth_table_row_count : tax_benefit_funeral_base_truth_table.length = 32 := by simp [tax_benefit_funeral_base_truth_table, booleanAssignments_length]
+theorem tax_benefit_funeral_base_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem tax_benefit_funeral_base_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem tax_benefit_funeral_base_truth_table_true_count : booleanTrueCount tax_benefit_funeral_base_truth_table = 1 := by decide
+theorem tax_benefit_funeral_base_truth_table_false_count : booleanFalseCount tax_benefit_funeral_base_truth_table = 31 := by decide
+
+def tax_benefit_funeral_excluded_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [ordinaryIncluded, otherStatutoryIncluded] =>
+        tax_benefit_funeral_excluded ordinaryIncluded otherStatutoryIncluded
+    | _ => false)
+theorem tax_benefit_funeral_excluded_truth_table_row_count : tax_benefit_funeral_excluded_truth_table.length = 4 := by simp [tax_benefit_funeral_excluded_truth_table, booleanAssignments_length]
+theorem tax_benefit_funeral_excluded_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem tax_benefit_funeral_excluded_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem tax_benefit_funeral_excluded_truth_table_true_count : booleanTrueCount tax_benefit_funeral_excluded_truth_table = 3 := by decide
+theorem tax_benefit_funeral_excluded_truth_table_false_count : booleanFalseCount tax_benefit_funeral_excluded_truth_table = 1 := by decide
+
+def tax_benefit_funeral_inclusion_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [benefitToYou, lifeInsurer, funeralPolicy, issuedAfter2002, forInsuredFuneral, ordinaryIncluded, otherStatutoryIncluded] =>
+        tax_benefit_funeral_inclusion benefitToYou lifeInsurer funeralPolicy issuedAfter2002 forInsuredFuneral ordinaryIncluded otherStatutoryIncluded
+    | _ => false)
+theorem tax_benefit_funeral_inclusion_truth_table_row_count : tax_benefit_funeral_inclusion_truth_table.length = 128 := by simp [tax_benefit_funeral_inclusion_truth_table, booleanAssignments_length]
+theorem tax_benefit_funeral_inclusion_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem tax_benefit_funeral_inclusion_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem tax_benefit_funeral_inclusion_truth_table_true_count : booleanTrueCount tax_benefit_funeral_inclusion_truth_table = 1 := by decide
+theorem tax_benefit_funeral_inclusion_truth_table_false_count : booleanFalseCount tax_benefit_funeral_inclusion_truth_table = 127 := by decide
+
+def tax_benefit_scholarship_plan_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [issuedAfter2002, issuedBefore2003, noRelevantNonAssessableNonExemptAmount] =>
+        tax_benefit_scholarship_plan issuedAfter2002 issuedBefore2003 noRelevantNonAssessableNonExemptAmount
+    | _ => false)
+theorem tax_benefit_scholarship_plan_truth_table_row_count : tax_benefit_scholarship_plan_truth_table.length = 8 := by simp [tax_benefit_scholarship_plan_truth_table, booleanAssignments_length]
+theorem tax_benefit_scholarship_plan_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_benefit_scholarship_plan_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_benefit_scholarship_plan_truth_table_true_count : booleanTrueCount tax_benefit_scholarship_plan_truth_table = 5 := by decide
+theorem tax_benefit_scholarship_plan_truth_table_false_count : booleanFalseCount tax_benefit_scholarship_plan_truth_table = 3 := by decide
+
+def tax_benefit_scholarship_inclusion_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [benefitToOrForYou, lifeInsurer, scholarshipPlan, coveredPlan, providedFrom2003, nominatedForEducation] =>
+        tax_benefit_scholarship_inclusion benefitToOrForYou lifeInsurer scholarshipPlan coveredPlan providedFrom2003 nominatedForEducation
+    | _ => false)
+theorem tax_benefit_scholarship_inclusion_truth_table_row_count : tax_benefit_scholarship_inclusion_truth_table.length = 64 := by simp [tax_benefit_scholarship_inclusion_truth_table, booleanAssignments_length]
+theorem tax_benefit_scholarship_inclusion_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem tax_benefit_scholarship_inclusion_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem tax_benefit_scholarship_inclusion_truth_table_true_count : booleanTrueCount tax_benefit_scholarship_inclusion_truth_table = 1 := by decide
+theorem tax_benefit_scholarship_inclusion_truth_table_false_count : booleanFalseCount tax_benefit_scholarship_inclusion_truth_table = 63 := by decide
+
+def tax_benefit_car_reimbursement_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [reimbursementUnderSection22, otherwiseFringeBenefit, providedToYou] =>
+        tax_benefit_car_reimbursement reimbursementUnderSection22 otherwiseFringeBenefit providedToYou
+    | _ => false)
+theorem tax_benefit_car_reimbursement_truth_table_row_count : tax_benefit_car_reimbursement_truth_table.length = 8 := by simp [tax_benefit_car_reimbursement_truth_table, booleanAssignments_length]
+theorem tax_benefit_car_reimbursement_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem tax_benefit_car_reimbursement_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem tax_benefit_car_reimbursement_truth_table_true_count : booleanTrueCount tax_benefit_car_reimbursement_truth_table = 1 := by decide
+theorem tax_benefit_car_reimbursement_truth_table_false_count : booleanFalseCount tax_benefit_car_reimbursement_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

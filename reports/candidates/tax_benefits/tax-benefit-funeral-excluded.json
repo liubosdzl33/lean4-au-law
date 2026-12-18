@@ -1,0 +1,105 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:52:52.015087+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "15-55",
+  "provision_key": "v3:5253068720e07c0ef04c0702270b0a9d6833623cb30fe290d7e0db0bb24dcf37",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-55 Certain amounts paid under funeral policy",
+  "extractor_version": 5,
+  "provision_sha256": "8b130a6ec781beae6fb0478e257a12c1a67666ecf496d6f8dae91089f9a5537b",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 759,
+    "sha256": "8b130a6ec781beae6fb0478e257a12c1a67666ecf496d6f8dae91089f9a5537b"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection (2) excludes a benefit already included as ordinary income or statutory income under another section. Name the rule tax_benefit_funeral_excluded.",
+  "usage": {
+    "elapsed_ms": 2173.69,
+    "prompt_sha256": "5187fd534ba0be39dc05cf21819cf82efa7dc07ec23831eeb26e687d110014ef",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 563,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 192,
+    "load_duration_ns": 130156450,
+    "input_vocabulary": [
+      "ordinary_included",
+      "other_statutory_included"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2173.69,
+        "prompt_sha256": "5187fd534ba0be39dc05cf21819cf82efa7dc07ec23831eeb26e687d110014ef",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 563,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 192,
+        "load_duration_ns": 130156450,
+        "input_vocabulary": [
+          "ordinary_included",
+          "other_statutory_included"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "tax_benefit_funeral_excluded",
+    "meaning": "true means the benefit is already included in assessable income as ordinary income or statutory income under another section",
+    "inputs": [
+      "ordinary_included",
+      "other_statutory_included"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "ordinary_included",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "other_statutory_included",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L5, L6, L7",
+    "limitations": [
+      "does not model the definition of 'ordinary income' or 'statutory income'",
+      "does not model the conditions under which a benefit is included in assessable income",
+      "does not model the exclusions under subsection (1)"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "var": "ordinary_included"
+      },
+      {
+        "var": "other_statutory_included"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 549,
+    "end": 759,
+    "sha256": "530d7cad72b909dd24c7e295e8ac298c19282f0852ad29eb676029a5657682fb"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

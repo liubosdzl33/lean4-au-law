@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:52:20.674145+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "15-45",
+  "provision_key": "v3:294d65bc3a4e9a29328fe72e2a21211fa179a4ff6d5f6e6bafd49eb4358bf9d9",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-45 Amounts paid under forestry agreements",
+  "extractor_version": 5,
+  "provision_sha256": "1e2174416af85e34ad288864d22bbc662d7a30fd7fba5ff780745a1e517f9464",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 601,
+    "sha256": "1e2174416af85e34ad288864d22bbc662d7a30fd7fba5ff780745a1e517f9464"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Subsection (1) requires receipt under the tree planting and tending agreement, manager status under section 82KZMG of the 1936 Act, and satisfaction of that section for the payer. Name the rule tax_benefit_forestry_base.",
+  "usage": {
+    "elapsed_ms": 2704.22,
+    "prompt_sha256": "c0d1e6d9df2265d949806fada5524d459e9ac8f1422abf52eff163ceb8534174",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 551,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 197,
+    "load_duration_ns": 139930994,
+    "input_vocabulary": [
+      "received_under_planting_tending_agreement",
+      "manager_under82_k_z_m_g",
+      "payer_requirements_met"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2704.22,
+        "prompt_sha256": "c0d1e6d9df2265d949806fada5524d459e9ac8f1422abf52eff163ceb8534174",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 551,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 197,
+        "load_duration_ns": 139930994,
+        "input_vocabulary": [
+          "received_under_planting_tending_agreement",
+          "manager_under82_k_z_m_g",
+          "payer_requirements_met"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "tax_benefit_forestry_base",
+    "meaning": "true means the conditions for the forestry benefit are satisfied",
+    "inputs": [
+      "received_under_planting_tending_agreement",
+      "manager_under82_k_z_m_g",
+      "payer_requirements_met"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "received_under_planting_tending_agreement",
+          "value": true
+        },
+        {
+          "input": "manager_under82_k_z_m_g",
+          "value": true
+        },
+        {
+          "input": "payer_requirements_met",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2, L3",
+    "limitations": [
+      "does not model the timing of the income inclusion",
+      "does not model the specific requirements of section 82KZMG",
+      "does not model the entity that paid the amount"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "received_under_planting_tending_agreement"
+      },
+      {
+        "var": "manager_under82_k_z_m_g"
+      },
+      {
+        "var": "payer_requirements_met"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 293,
+    "sha256": "072040b4e0ca4f8d13688111b3753d22f5ac230fd3326beca9c6fad107a5cb23"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

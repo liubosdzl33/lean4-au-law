@@ -1,0 +1,115 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:52:29.300376+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "15-45",
+  "provision_key": "v3:294d65bc3a4e9a29328fe72e2a21211fa179a4ff6d5f6e6bafd49eb4358bf9d9",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-45 Amounts paid under forestry agreements",
+  "extractor_version": 5,
+  "provision_sha256": "1e2174416af85e34ad288864d22bbc662d7a30fd7fba5ff780745a1e517f9464",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 601,
+    "sha256": "1e2174416af85e34ad288864d22bbc662d7a30fd7fba5ff780745a1e517f9464"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The amount is included in the year the payer can claim its deduction. Subsection (2) bars including a part already included under subsection (1) in a later year. Name the rule tax_benefit_forestry_year.",
+  "usage": {
+    "elapsed_ms": 2610.76,
+    "prompt_sha256": "4e8ffcdd12789842414d976e5ffc43dc3ce807977a745618599ca2776f732e56",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 536,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 197,
+    "load_duration_ns": 132236159,
+    "input_vocabulary": [
+      "included_under_subsection1",
+      "payer_can_deduct_in_year",
+      "previously_included"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2610.76,
+        "prompt_sha256": "4e8ffcdd12789842414d976e5ffc43dc3ce807977a745618599ca2776f732e56",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 536,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 197,
+        "load_duration_ns": 132236159,
+        "input_vocabulary": [
+          "included_under_subsection1",
+          "payer_can_deduct_in_year",
+          "previously_included"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "tax_benefit_forestry_year",
+    "meaning": "true means the amount is included in the year the payer can claim its deduction",
+    "inputs": [
+      "included_under_subsection1",
+      "payer_can_deduct_in_year",
+      "previously_included"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "included_under_subsection1",
+          "value": true
+        },
+        {
+          "input": "payer_can_deduct_in_year",
+          "value": true
+        },
+        {
+          "input": "previously_included",
+          "value": false
+        }
+      ]
+    ],
+    "evidence": "L5",
+    "limitations": [
+      "the rule does not account for changes in the payer's ability to deduct in subsequent years",
+      "the rule does not consider the specific terms of the forestry agreement",
+      "the rule does not address the possibility of re-inclusion under exceptional circumstances"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "included_under_subsection1"
+      },
+      {
+        "var": "payer_can_deduct_in_year"
+      },
+      {
+        "not": {
+          "var": "previously_included"
+        }
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 383,
+    "end": 483,
+    "sha256": "735fe106a8a98c85ca50fb6036aef6f93af8d7b994f68c0f4b151cfa4d823c4e"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

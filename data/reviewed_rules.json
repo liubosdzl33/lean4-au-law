@@ -208920,6 +208920,324 @@
       "excerpt_sha256": "1152307aa3bf1f3a6327c3a69374cf3232fdb79f72f838aeedf91a5d43f102a2",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-75 Bonuses"
+    },
+    {
+      "id": "tax_benefit_forestry_base",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires receipt under the tree planting and tending agreement, manager status under section 82KZMG of the 1936 Act, and satisfaction of that section for the payer.",
+      "boolean_inputs": [
+        "receivedUnderPlantingTendingAgreement",
+        "managerUnder82KZMG",
+        "payerRequirementsMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "receivedUnderPlantingTendingAgreement"
+          },
+          {
+            "var": "managerUnder82KZMG"
+          },
+          {
+            "var": "payerRequirementsMet"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-45",
+      "provision_key": "v3:294d65bc3a4e9a29328fe72e2a21211fa179a4ff6d5f6e6bafd49eb4358bf9d9",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e2174416af85e34ad288864d22bbc662d7a30fd7fba5ff780745a1e517f9464",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-45 Amounts paid under forestry agreements"
+    },
+    {
+      "id": "tax_benefit_forestry_year",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The amount is included in the year the payer can claim its deduction. Subsection (2) bars including a part already included under subsection (1) in a later year.",
+      "boolean_inputs": [
+        "includedUnderSubsection1",
+        "payerCanDeductInYear",
+        "previouslyIncluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "includedUnderSubsection1"
+              },
+              {
+                "var": "payerCanDeductInYear"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "previouslyIncluded"
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-45",
+      "provision_key": "v3:294d65bc3a4e9a29328fe72e2a21211fa179a4ff6d5f6e6bafd49eb4358bf9d9",
+      "extractor_version": 5,
+      "excerpt_sha256": "1e2174416af85e34ad288864d22bbc662d7a30fd7fba5ff780745a1e517f9464",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-45 Amounts paid under forestry agreements"
+    },
+    {
+      "id": "tax_benefit_work_in_progress",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 15-50 includes a received work in progress amount. The defined character of the amount is supplied.",
+      "boolean_inputs": [
+        "received",
+        "workInProgressAmount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "received"
+          },
+          {
+            "var": "workInProgressAmount"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-50",
+      "provision_key": "v3:4de14d707e114891d0cbd9964bf082673cfa8fa3963be7cb0fe68ab833683849",
+      "extractor_version": 5,
+      "excerpt_sha256": "09fbe4fc11d3a4ff584016173c763955398f5abb1b54d6b820cd96c3b7879ea3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-50 Work in progress amounts"
+    },
+    {
+      "id": "tax_benefit_funeral_base",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires a benefit to you from a life insurance company under a funeral policy issued after 31 December 2002 to pay for the insured person’s funeral.",
+      "boolean_inputs": [
+        "benefitToYou",
+        "lifeInsurer",
+        "funeralPolicy",
+        "issuedAfter2002",
+        "forInsuredFuneral"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "benefitToYou"
+          },
+          {
+            "var": "lifeInsurer"
+          },
+          {
+            "var": "funeralPolicy"
+          },
+          {
+            "var": "issuedAfter2002"
+          },
+          {
+            "var": "forInsuredFuneral"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-55",
+      "provision_key": "v3:5253068720e07c0ef04c0702270b0a9d6833623cb30fe290d7e0db0bb24dcf37",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b130a6ec781beae6fb0478e257a12c1a67666ecf496d6f8dae91089f9a5537b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-55 Certain amounts paid under funeral policy"
+    },
+    {
+      "id": "tax_benefit_funeral_excluded",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (2) excludes a benefit already included as ordinary income or statutory income under another section.",
+      "boolean_inputs": [
+        "ordinaryIncluded",
+        "otherStatutoryIncluded"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ordinaryIncluded"
+          },
+          {
+            "var": "otherStatutoryIncluded"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-55",
+      "provision_key": "v3:5253068720e07c0ef04c0702270b0a9d6833623cb30fe290d7e0db0bb24dcf37",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b130a6ec781beae6fb0478e257a12c1a67666ecf496d6f8dae91089f9a5537b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-55 Certain amounts paid under funeral policy"
+    },
+    {
+      "id": "tax_benefit_funeral_inclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The funeral benefit route requires subsection (1) and is switched off by subsection (2). The amount is reduced by related premiums and qualifying related fees and charges.",
+      "boolean_inputs": [
+        "benefitToYou",
+        "lifeInsurer",
+        "funeralPolicy",
+        "issuedAfter2002",
+        "forInsuredFuneral",
+        "ordinaryIncluded",
+        "otherStatutoryIncluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "benefitToYou"
+              },
+              {
+                "var": "lifeInsurer"
+              },
+              {
+                "var": "funeralPolicy"
+              },
+              {
+                "var": "issuedAfter2002"
+              },
+              {
+                "var": "forInsuredFuneral"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "ordinaryIncluded"
+                },
+                {
+                  "var": "otherStatutoryIncluded"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-55",
+      "provision_key": "v3:5253068720e07c0ef04c0702270b0a9d6833623cb30fe290d7e0db0bb24dcf37",
+      "extractor_version": 5,
+      "excerpt_sha256": "8b130a6ec781beae6fb0478e257a12c1a67666ecf496d6f8dae91089f9a5537b",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-55 Certain amounts paid under funeral policy"
+    },
+    {
+      "id": "tax_benefit_scholarship_plan",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsections (2) and (3) cover a plan issued after 2002, or one issued before 2003 with no relevant non-assessable non-exempt amount under paragraph 320-37(1)(d).",
+      "boolean_inputs": [
+        "issuedAfter2002",
+        "issuedBefore2003",
+        "noRelevantNonAssessableNonExemptAmount"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "issuedAfter2002"
+          },
+          {
+            "and": [
+              {
+                "var": "issuedBefore2003"
+              },
+              {
+                "var": "noRelevantNonAssessableNonExemptAmount"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-60",
+      "provision_key": "v3:4e0d251a486c0bbda1536524deec8af5721699273f7029ba70db70da672a79e6",
+      "extractor_version": 5,
+      "excerpt_sha256": "e2df7300c97b2ee90424cfc33c1fb4fe1fd93b8b547a0d602016efb2cf1e01af",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-60 Certain amounts paid under scholarship plan"
+    },
+    {
+      "id": "tax_benefit_scholarship_inclusion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Subsection (1) requires a qualifying benefit from a life insurance company under a covered scholarship plan, provided from 1 January 2003 to or on behalf of the nominated education beneficiary. Subsection (4) specifies reductions.",
+      "boolean_inputs": [
+        "benefitToOrForYou",
+        "lifeInsurer",
+        "scholarshipPlan",
+        "coveredPlan",
+        "providedFrom2003",
+        "nominatedForEducation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "benefitToOrForYou"
+          },
+          {
+            "var": "lifeInsurer"
+          },
+          {
+            "var": "scholarshipPlan"
+          },
+          {
+            "var": "coveredPlan"
+          },
+          {
+            "var": "providedFrom2003"
+          },
+          {
+            "var": "nominatedForEducation"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-60",
+      "provision_key": "v3:4e0d251a486c0bbda1536524deec8af5721699273f7029ba70db70da672a79e6",
+      "extractor_version": 5,
+      "excerpt_sha256": "e2df7300c97b2ee90424cfc33c1fb4fe1fd93b8b547a0d602016efb2cf1e01af",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-60 Certain amounts paid under scholarship plan"
+    },
+    {
+      "id": "tax_benefit_car_reimbursement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 15-70 includes the reimbursement mentioned in section 22 of the 1986 fringe benefits tax Act that would otherwise be a fringe benefit provided to you.",
+      "boolean_inputs": [
+        "reimbursementUnderSection22",
+        "otherwiseFringeBenefit",
+        "providedToYou"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "reimbursementUnderSection22"
+          },
+          {
+            "var": "otherwiseFringeBenefit"
+          },
+          {
+            "var": "providedToYou"
+          }
+        ]
+      },
+      "source_key": "income-tax-assessment-act-1997",
+      "provision": "15-70",
+      "provision_key": "v3:4161f2329d890fbadf5187485893b88f4cef3c538f53a6421baf08a535351997",
+      "extractor_version": 5,
+      "excerpt_sha256": "10d05e7fb32550d33032a76e8bbef7cd194d1d98cbdea5be63084847c68dc96e",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-70 Reimbursed car expenses"
     }
   ]
 }

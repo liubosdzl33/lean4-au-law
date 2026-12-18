@@ -1,0 +1,130 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "15-55",
+  "provision_key": "v3:5253068720e07c0ef04c0702270b0a9d6833623cb30fe290d7e0db0bb24dcf37",
+  "provision_sha256": "8b130a6ec781beae6fb0478e257a12c1a67666ecf496d6f8dae91089f9a5537b",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "15-55": {
+      "start": 0,
+      "end": 759,
+      "sha256": "8b130a6ec781beae6fb0478e257a12c1a67666ecf496d6f8dae91089f9a5537b"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_benefit_funeral_base",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "benefitToYou",
+        "lifeInsurer",
+        "funeralPolicy",
+        "issuedAfter2002",
+        "forInsuredFuneral"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "benefitToYou"
+          },
+          {
+            "var": "lifeInsurer"
+          },
+          {
+            "var": "funeralPolicy"
+          },
+          {
+            "var": "issuedAfter2002"
+          },
+          {
+            "var": "forInsuredFuneral"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) requires a benefit to you from a life insurance company under a funeral policy issued after 31 December 2002 to pay for the insured person’s funeral.",
+      "passage_ids": [
+        "15-55"
+      ]
+    },
+    {
+      "id": "tax_benefit_funeral_excluded",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "ordinaryIncluded",
+        "otherStatutoryIncluded"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ordinaryIncluded"
+          },
+          {
+            "var": "otherStatutoryIncluded"
+          }
+        ]
+      },
+      "review_note": "Subsection (2) excludes a benefit already included as ordinary income or statutory income under another section.",
+      "passage_ids": [
+        "15-55"
+      ]
+    },
+    {
+      "id": "tax_benefit_funeral_inclusion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "benefitToYou",
+        "lifeInsurer",
+        "funeralPolicy",
+        "issuedAfter2002",
+        "forInsuredFuneral",
+        "ordinaryIncluded",
+        "otherStatutoryIncluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "benefitToYou"
+              },
+              {
+                "var": "lifeInsurer"
+              },
+              {
+                "var": "funeralPolicy"
+              },
+              {
+                "var": "issuedAfter2002"
+              },
+              {
+                "var": "forInsuredFuneral"
+              }
+            ]
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "ordinaryIncluded"
+                },
+                {
+                  "var": "otherStatutoryIncluded"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "The funeral benefit route requires subsection (1) and is switched off by subsection (2). The amount is reduced by related premiums and qualifying related fees and charges.",
+      "passage_ids": [
+        "15-55"
+      ]
+    }
+  ]
+}

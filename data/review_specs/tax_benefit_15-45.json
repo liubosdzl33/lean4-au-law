@@ -1,0 +1,79 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "15-45",
+  "provision_key": "v3:294d65bc3a4e9a29328fe72e2a21211fa179a4ff6d5f6e6bafd49eb4358bf9d9",
+  "provision_sha256": "1e2174416af85e34ad288864d22bbc662d7a30fd7fba5ff780745a1e517f9464",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "15-45": {
+      "start": 0,
+      "end": 601,
+      "sha256": "1e2174416af85e34ad288864d22bbc662d7a30fd7fba5ff780745a1e517f9464"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_benefit_forestry_base",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "receivedUnderPlantingTendingAgreement",
+        "managerUnder82KZMG",
+        "payerRequirementsMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "receivedUnderPlantingTendingAgreement"
+          },
+          {
+            "var": "managerUnder82KZMG"
+          },
+          {
+            "var": "payerRequirementsMet"
+          }
+        ]
+      },
+      "review_note": "Subsection (1) requires receipt under the tree planting and tending agreement, manager status under section 82KZMG of the 1936 Act, and satisfaction of that section for the payer.",
+      "passage_ids": [
+        "15-45"
+      ]
+    },
+    {
+      "id": "tax_benefit_forestry_year",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "includedUnderSubsection1",
+        "payerCanDeductInYear",
+        "previouslyIncluded"
+      ],
+      "formula": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "includedUnderSubsection1"
+              },
+              {
+                "var": "payerCanDeductInYear"
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "previouslyIncluded"
+            }
+          }
+        ]
+      },
+      "review_note": "The amount is included in the year the payer can claim its deduction. Subsection (2) bars including a part already included under subsection (1) in a later year.",
+      "passage_ids": [
+        "15-45"
+      ]
+    }
+  ]
+}

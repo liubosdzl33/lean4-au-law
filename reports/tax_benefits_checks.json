@@ -1,0 +1,26 @@
+{
+  "specs_sha256": {
+    "tax_benefit_15-45.json": "981516612547b6beaeca434ee5cc623ee0ba685445a6a87d1c1aeddaa6f82ff7",
+    "tax_benefit_15-50.json": "bf53aebdba58a2deb43fb8dd659e84e5d9a00329dad3c8630dde60f378896ac7",
+    "tax_benefit_15-55.json": "b19709abba3f1792bbc8aa946d454a928364a74f2d10387104d03c8914ea437d",
+    "tax_benefit_15-60.json": "6125c65b6c6397e079c9e4704ec4276fcd2d0023167ecb888838a82de29f297d",
+    "tax_benefit_15-70.json": "934dff06d82b4155e65261c750348b2a9edc1a849362342b40c31b41a979716f"
+  },
+  "cases": {
+    "forestry_base": 8,
+    "forestry_year": 8,
+    "work_in_progress": 4,
+    "funeral_base": 32,
+    "funeral_excluded": 4,
+    "funeral_inclusion": 128,
+    "scholarship_plan": 8,
+    "scholarship_inclusion": 64,
+    "car_reimbursement": 8,
+    "forestryInYear": 32,
+    "funeral": 128,
+    "scholarship": 256
+  },
+  "generated_sha256": "e53177a09f29677ba58450d1f5292b4544e0558d2f52db2bf908f5d718aede9c",
+  "composition_sha256": "8cc38af295b9a96a602bc1cc4e530de23adbaa9f157a3d4a874da6b7980f974b",
+  "limits": "Date, statutory character, related amounts and cross-Act findings are supplied. Selected routes do not determine tax liability."
+}

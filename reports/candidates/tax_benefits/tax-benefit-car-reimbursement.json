@@ -1,0 +1,112 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:53:34.672205+00:00",
+  "source": {
+    "key": "income-tax-assessment-act-1997",
+    "title": "Income Tax Assessment Act 1997",
+    "version_id": "C2026C00471",
+    "url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+    "sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba"
+  },
+  "provision": "15-70",
+  "provision_key": "v3:4161f2329d890fbadf5187485893b88f4cef3c538f53a6421baf08a535351997",
+  "locator": "Chapter 2 — Liability rules of general application / Part 2 ‑ 1 — Assessable income / Division 15 — Some items of assessable income / Operative provisions / section 15-70 Reimbursed car expenses",
+  "extractor_version": 5,
+  "provision_sha256": "10d05e7fb32550d33032a76e8bbef7cd194d1d98cbdea5be63084847c68dc96e",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 269,
+    "sha256": "10d05e7fb32550d33032a76e8bbef7cd194d1d98cbdea5be63084847c68dc96e"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 15-70 includes the reimbursement mentioned in section 22 of the 1986 fringe benefits tax Act that would otherwise be a fringe benefit provided to you. Name the rule tax_benefit_car_reimbursement.",
+  "usage": {
+    "elapsed_ms": 2212.78,
+    "prompt_sha256": "c44a768e1fece8a2f838c8e6838a3195f13addb573b77f418f9a9be37c873817",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 448,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 195,
+    "load_duration_ns": 130237925,
+    "input_vocabulary": [
+      "reimbursement_under_section22",
+      "otherwise_fringe_benefit",
+      "provided_to_you"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2212.78,
+        "prompt_sha256": "c44a768e1fece8a2f838c8e6838a3195f13addb573b77f418f9a9be37c873817",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 448,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 195,
+        "load_duration_ns": 130237925,
+        "input_vocabulary": [
+          "reimbursement_under_section22",
+          "otherwise_fringe_benefit",
+          "provided_to_you"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "tax_benefit_car_reimbursement",
+    "meaning": "true means the reimbursement is included in assessable income as a fringe benefit",
+    "inputs": [
+      "reimbursement_under_section22",
+      "otherwise_fringe_benefit",
+      "provided_to_you"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "reimbursement_under_section22",
+          "value": true
+        },
+        {
+          "input": "otherwise_fringe_benefit",
+          "value": true
+        },
+        {
+          "input": "provided_to_you",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L1, L2",
+    "limitations": [
+      "does not model the specific conditions of section 22 of the Fringe Benefits Tax Assessment Act 1986",
+      "does not model the exclusions or exceptions to the reimbursement being included in assessable income"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "reimbursement_under_section22"
+      },
+      {
+        "var": "otherwise_fringe_benefit"
+      },
+      {
+        "var": "provided_to_you"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 0,
+    "end": 269,
+    "sha256": "10d05e7fb32550d33032a76e8bbef7cd194d1d98cbdea5be63084847c68dc96e"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

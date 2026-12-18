@@ -1,0 +1,52 @@
+{
+  "updated_at_utc": "2026-12-18T11:53:34.690321+00:00",
+  "jobs_sha256": "ae1866fcb30ec7db792fb10704666d2896c77b467f86af71b827ca87ddfd19bf",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "tax-benefit-forestry-base",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "408e45fc055aae96f6b3a5110e7ad04ea3c8a9b6e9ea58f719804a1ca4f7098a"
+    },
+    {
+      "name": "tax-benefit-forestry-year",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "cbc4dd459200552c8f42109fc2306b27b79623dc0721e48f875b1b41bd23c448"
+    },
+    {
+      "name": "tax-benefit-work-in-progress",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "aaddc31fd7f29ce17852b350c9ffb4f1f40f8c19ccd1eabfa760d76a69a8abb5"
+    },
+    {
+      "name": "tax-benefit-funeral-base",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "74287bc22b1360c40559c61fe587c171e212dd1137d35ca26205718911106b6b"
+    },
+    {
+      "name": "tax-benefit-funeral-excluded",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ecef67b8ba610955728a92022ff98fe7f29e0f4e20e2cc28e0d970c4a87ac2be"
+    },
+    {
+      "name": "tax-benefit-funeral-inclusion",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "4d01b6b91b962686523d196551d6a5f7593ee80a7fc178c1810536fdb2b83f70"
+    },
+    {
+      "name": "tax-benefit-scholarship-plan",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "240b2eea9ae9116290a44e9345e2ea1a66bdb675bac821e925d06297f21de35b"
+    },
+    {
+      "name": "tax-benefit-scholarship-inclusion",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "a1402c1859c070c2993091f222838e9e58ac076c2b2f375713ab3d006ebcff98"
+    },
+    {
+      "name": "tax-benefit-car-reimbursement",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "644e10309f0a1d48504cc7865dca985543c834ca5068f89dcbf69a40c8a49f3b"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/tax_benefits_checkpoint.json",
+      "sha256": "20550a37508ca0b1a5b99c240dce07cd8308c3ca533d09af2f0a691210d2b757",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "tax-benefit-forestry-base",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2704.22,
+                "prompt_sha256": "c0d1e6d9df2265d949806fada5524d459e9ac8f1422abf52eff163ceb8534174",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 551,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 197,
+                "load_duration_ns": 139930994,
+                "input_vocabulary": [
+                  "received_under_planting_tending_agreement",
+                  "manager_under82_k_z_m_g",
+                  "payer_requirements_met"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-benefit-forestry-year",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2610.76,
+                "prompt_sha256": "4e8ffcdd12789842414d976e5ffc43dc3ce807977a745618599ca2776f732e56",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 536,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 197,
+                "load_duration_ns": 132236159,
+                "input_vocabulary": [
+                  "included_under_subsection1",
+                  "payer_can_deduct_in_year",
+                  "previously_included"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-benefit-work-in-progress",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1379.52,
+                "prompt_sha256": "42827857b56523e582919cace552952a1352a9a55e722f0f8d56374523859769",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 413,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 117,
+                "load_duration_ns": 131724373,
+                "input_vocabulary": [
+                  "received",
+                  "work_in_progress_amount"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-benefit-funeral-base",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3305.1,
+                "prompt_sha256": "83f378c76c5bb543d885e30ec2ea25f83d713b468e902eae77d5f90b29daf9f8",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 595,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 256,
+                "load_duration_ns": 134569306,
+                "input_vocabulary": [
+                  "benefit_to_you",
+                  "life_insurer",
+                  "funeral_policy",
+                  "issued_after2002",
+                  "for_insured_funeral"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-benefit-funeral-excluded",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2173.69,
+                "prompt_sha256": "5187fd534ba0be39dc05cf21819cf82efa7dc07ec23831eeb26e687d110014ef",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 563,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 192,
+                "load_duration_ns": 130156450,
+                "input_vocabulary": [
+                  "ordinary_included",
+                  "other_statutory_included"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-benefit-funeral-inclusion",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 3490.79,
+                "prompt_sha256": "a4f63de926f057715db01590f93fb128ca00a4a15c65264e493f7b5a522f14c7",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 599,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 283,
+                "load_duration_ns": 130400426,
+                "input_vocabulary": [
+                  "benefit_to_you",
+                  "life_insurer",
+                  "funeral_policy",
+                  "issued_after2002",
+                  "for_insured_funeral",
+                  "ordinary_included",
+                  "other_statutory_included"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-benefit-scholarship-plan",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2506.95,
+                "prompt_sha256": "072b09717e242b80e1f004eba0c256b3179c9aa55ef6d09d76e8f8ac58ba1fe9",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 755,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 225,
+                "load_duration_ns": 143268809,
+                "input_vocabulary": [
+                  "issued_after2002",
+                  "issued_before2003",
+                  "no_relevant_non_assessable_non_exempt_amount"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-benefit-scholarship-inclusion",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2592.19,
+                "prompt_sha256": "8e0d615b09332d341cb0dcbb6d3f006f149b8baee0b3da58a65b5dbfd20022e6",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 753,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 227,
+                "load_duration_ns": 132967756,
+                "input_vocabulary": [
+                  "benefit_to_or_for_you",
+                  "life_insurer",
+                  "scholarship_plan",
+                  "covered_plan",
+                  "provided_from2003",
+                  "nominated_for_education"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "tax-benefit-car-reimbursement",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2212.78,
+                "prompt_sha256": "c44a768e1fece8a2f838c8e6838a3195f13addb573b77f418f9a9be37c873817",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 448,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 195,
+                "load_duration_ns": 130237925,
+                "input_vocabulary": [
+                  "reimbursement_under_section22",
+                  "otherwise_fringe_benefit",
+                  "provided_to_you"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 9,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 5213,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 1889,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 22976.0,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

@@ -1,0 +1,42 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "provision": "15-50",
+  "provision_key": "v3:4de14d707e114891d0cbd9964bf082673cfa8fa3963be7cb0fe68ab833683849",
+  "provision_sha256": "09fbe4fc11d3a4ff584016173c763955398f5abb1b54d6b820cd96c3b7879ea3",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "15-50": {
+      "start": 0,
+      "end": 196,
+      "sha256": "09fbe4fc11d3a4ff584016173c763955398f5abb1b54d6b820cd96c3b7879ea3"
+    }
+  },
+  "rules": [
+    {
+      "id": "tax_benefit_work_in_progress",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "received",
+        "workInProgressAmount"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "received"
+          },
+          {
+            "var": "workInProgressAmount"
+          }
+        ]
+      },
+      "review_note": "Section 15-50 includes a received work in progress amount. The defined character of the amount is supplied.",
+      "passage_ids": [
+        "15-50"
+      ]
+    }
+  ]
+}

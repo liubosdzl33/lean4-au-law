@@ -23749,6 +23749,61 @@
               "sha256": "1152307aa3bf1f3a6327c3a69374cf3232fdb79f72f838aeedf91a5d43f102a2"
             }
           }
+        },
+        "15-45": {
+          "provision_key": "v3:294d65bc3a4e9a29328fe72e2a21211fa179a4ff6d5f6e6bafd49eb4358bf9d9",
+          "text_sha256": "1e2174416af85e34ad288864d22bbc662d7a30fd7fba5ff780745a1e517f9464",
+          "passages": {
+            "15-45": {
+              "start": 0,
+              "end": 601,
+              "sha256": "1e2174416af85e34ad288864d22bbc662d7a30fd7fba5ff780745a1e517f9464"
+            }
+          }
+        },
+        "15-50": {
+          "provision_key": "v3:4de14d707e114891d0cbd9964bf082673cfa8fa3963be7cb0fe68ab833683849",
+          "text_sha256": "09fbe4fc11d3a4ff584016173c763955398f5abb1b54d6b820cd96c3b7879ea3",
+          "passages": {
+            "15-50": {
+              "start": 0,
+              "end": 196,
+              "sha256": "09fbe4fc11d3a4ff584016173c763955398f5abb1b54d6b820cd96c3b7879ea3"
+            }
+          }
+        },
+        "15-55": {
+          "provision_key": "v3:5253068720e07c0ef04c0702270b0a9d6833623cb30fe290d7e0db0bb24dcf37",
+          "text_sha256": "8b130a6ec781beae6fb0478e257a12c1a67666ecf496d6f8dae91089f9a5537b",
+          "passages": {
+            "15-55": {
+              "start": 0,
+              "end": 759,
+              "sha256": "8b130a6ec781beae6fb0478e257a12c1a67666ecf496d6f8dae91089f9a5537b"
+            }
+          }
+        },
+        "15-60": {
+          "provision_key": "v3:4e0d251a486c0bbda1536524deec8af5721699273f7029ba70db70da672a79e6",
+          "text_sha256": "e2df7300c97b2ee90424cfc33c1fb4fe1fd93b8b547a0d602016efb2cf1e01af",
+          "passages": {
+            "15-60": {
+              "start": 0,
+              "end": 1210,
+              "sha256": "e2df7300c97b2ee90424cfc33c1fb4fe1fd93b8b547a0d602016efb2cf1e01af"
+            }
+          }
+        },
+        "15-70": {
+          "provision_key": "v3:4161f2329d890fbadf5187485893b88f4cef3c538f53a6421baf08a535351997",
+          "text_sha256": "10d05e7fb32550d33032a76e8bbef7cd194d1d98cbdea5be63084847c68dc96e",
+          "passages": {
+            "15-70": {
+              "start": 0,
+              "end": 269,
+              "sha256": "10d05e7fb32550d33032a76e8bbef7cd194d1d98cbdea5be63084847c68dc96e"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -24899,6 +24954,33 @@
         ],
         "tax_receipt_policy_bonus": [
           "15-75"
+        ],
+        "tax_benefit_forestry_base": [
+          "15-45"
+        ],
+        "tax_benefit_forestry_year": [
+          "15-45"
+        ],
+        "tax_benefit_work_in_progress": [
+          "15-50"
+        ],
+        "tax_benefit_funeral_base": [
+          "15-55"
+        ],
+        "tax_benefit_funeral_excluded": [
+          "15-55"
+        ],
+        "tax_benefit_funeral_inclusion": [
+          "15-55"
+        ],
+        "tax_benefit_scholarship_plan": [
+          "15-60"
+        ],
+        "tax_benefit_scholarship_inclusion": [
+          "15-60"
+        ],
+        "tax_benefit_car_reimbursement": [
+          "15-70"
         ]
       }
     },

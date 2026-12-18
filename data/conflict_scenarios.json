@@ -50799,6 +50799,178 @@
       },
       "expect": "overlap",
       "interpretation": "Supplied classifications can make two inclusion routes true. Whether a receipt has both characters requires review and the amount must not be counted twice."
+    },
+    {
+      "id": "tax-benefit-funeral-exclusion",
+      "variables": [
+        "benefit",
+        "insurer",
+        "policy",
+        "issued",
+        "purpose",
+        "ordinary",
+        "other"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_benefit_funeral_inclusion",
+          "inputs": {
+            "benefitToYou": {
+              "var": "benefit"
+            },
+            "lifeInsurer": {
+              "var": "insurer"
+            },
+            "funeralPolicy": {
+              "var": "policy"
+            },
+            "issuedAfter2002": {
+              "var": "issued"
+            },
+            "forInsuredFuneral": {
+              "var": "purpose"
+            },
+            "ordinaryIncluded": {
+              "var": "ordinary"
+            },
+            "otherStatutoryIncluded": {
+              "var": "other"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "tax_benefit_funeral_excluded",
+          "inputs": {
+            "ordinaryIncluded": {
+              "var": "ordinary"
+            },
+            "otherStatutoryIncluded": {
+              "var": "other"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The selected funeral policy route excludes amounts included as ordinary or other statutory income."
+    },
+    {
+      "id": "tax-benefit-forestry-repeat",
+      "variables": [
+        "base",
+        "year",
+        "previous"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_benefit_forestry_year",
+          "inputs": {
+            "includedUnderSubsection1": {
+              "var": "base"
+            },
+            "payerCanDeductInYear": {
+              "var": "year"
+            },
+            "previouslyIncluded": {
+              "var": "previous"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "previous"
+      },
+      "expect": "disjoint",
+      "interpretation": "A part already included under section 15-45(1) is excluded from later inclusion."
+    },
+    {
+      "id": "tax-benefit-scholarship-old-plan",
+      "variables": [
+        "new",
+        "old",
+        "noRelevantAmount"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_benefit_scholarship_plan",
+          "inputs": {
+            "issuedAfter2002": {
+              "var": "new"
+            },
+            "issuedBefore2003": {
+              "var": "old"
+            },
+            "noRelevantNonAssessableNonExemptAmount": {
+              "var": "noRelevantAmount"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "old"
+          },
+          {
+            "not": {
+              "var": "new"
+            }
+          },
+          {
+            "not": {
+              "var": "noRelevantAmount"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "An older plan without the required absence of relevant amounts does not qualify through subsection (3)."
+    },
+    {
+      "id": "tax-benefit-funeral-other-income",
+      "variables": [
+        "benefit",
+        "insurer",
+        "policy",
+        "issued",
+        "purpose",
+        "ordinary",
+        "other"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "tax_benefit_funeral_inclusion",
+          "inputs": {
+            "benefitToYou": {
+              "var": "benefit"
+            },
+            "lifeInsurer": {
+              "var": "insurer"
+            },
+            "funeralPolicy": {
+              "var": "policy"
+            },
+            "issuedAfter2002": {
+              "var": "issued"
+            },
+            "forInsuredFuneral": {
+              "var": "purpose"
+            },
+            "ordinaryIncluded": {
+              "var": "ordinary"
+            },
+            "otherStatutoryIncluded": {
+              "var": "other"
+            }
+          }
+        }
+      },
+      "barred": {
+        "var": "other"
+      },
+      "expect": "disjoint",
+      "interpretation": "A benefit included under another statutory provision is excluded from the selected funeral route."
     }
   ]
 }

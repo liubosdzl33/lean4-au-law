@@ -1,0 +1,263 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/tax_benefits/tax-benefit-forestry-base.json",
+      "candidate_sha256": "408e45fc055aae96f6b3a5110e7ad04ea3c8a9b6e9ea58f719804a1ca4f7098a",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:294d65bc3a4e9a29328fe72e2a21211fa179a4ff6d5f6e6bafd49eb4358bf9d9",
+      "reviewed_rule": "tax_benefit_forestry_base",
+      "reviewed_formula_sha256": "b3376095a5deb51280dcb09b7c7bb0e400a48b46cf14457e1bcae50c14398b34",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_benefits/tax-benefit-forestry-year.json",
+      "candidate_sha256": "cbc4dd459200552c8f42109fc2306b27b79623dc0721e48f875b1b41bd23c448",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:294d65bc3a4e9a29328fe72e2a21211fa179a4ff6d5f6e6bafd49eb4358bf9d9",
+      "reviewed_rule": "tax_benefit_forestry_year",
+      "reviewed_formula_sha256": "b78a65f6f6f6febc53cd0c6a7e3d65b283b2e9e9f1576fd3d9cb44f2d9c23124",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_benefits/tax-benefit-work-in-progress.json",
+      "candidate_sha256": "aaddc31fd7f29ce17852b350c9ffb4f1f40f8c19ccd1eabfa760d76a69a8abb5",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:4de14d707e114891d0cbd9964bf082673cfa8fa3963be7cb0fe68ab833683849",
+      "reviewed_rule": "tax_benefit_work_in_progress",
+      "reviewed_formula_sha256": "6ad3fa7b97f657ed2a28b07d31419616fe48ce25ac8526dfed50d5edaf424bf5",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "received": true,
+            "work_in_progress_amount": false
+          },
+          "candidate_inputs": {
+            "received": true
+          },
+          "reviewed_inputs": {
+            "received": true,
+            "workInProgressAmount": false
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_benefits/tax-benefit-funeral-base.json",
+      "candidate_sha256": "74287bc22b1360c40559c61fe587c171e212dd1137d35ca26205718911106b6b",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:5253068720e07c0ef04c0702270b0a9d6833623cb30fe290d7e0db0bb24dcf37",
+      "reviewed_rule": "tax_benefit_funeral_base",
+      "reviewed_formula_sha256": "23684fe4aeb71f3286c4bacdd16a6af42d4cb1dc5c811af16fec0616066ffe67",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 32,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_benefits/tax-benefit-funeral-excluded.json",
+      "candidate_sha256": "ecef67b8ba610955728a92022ff98fe7f29e0f4e20e2cc28e0d970c4a87ac2be",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:5253068720e07c0ef04c0702270b0a9d6833623cb30fe290d7e0db0bb24dcf37",
+      "reviewed_rule": "tax_benefit_funeral_excluded",
+      "reviewed_formula_sha256": "8912fda89054aa44e17bf2d71e73dcd7a9ca988446c958ea6d983ad3f6dc5e46",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_benefits/tax-benefit-funeral-inclusion.json",
+      "candidate_sha256": "4d01b6b91b962686523d196551d6a5f7593ee80a7fc178c1810536fdb2b83f70",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:5253068720e07c0ef04c0702270b0a9d6833623cb30fe290d7e0db0bb24dcf37",
+      "reviewed_rule": "tax_benefit_funeral_inclusion",
+      "reviewed_formula_sha256": "38e82f587ebb4921e14f04770fc024927d1b21a0098f8805b997049eb364df61",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 128,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_benefits/tax-benefit-scholarship-plan.json",
+      "candidate_sha256": "240b2eea9ae9116290a44e9345e2ea1a66bdb675bac821e925d06297f21de35b",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:4e0d251a486c0bbda1536524deec8af5721699273f7029ba70db70da672a79e6",
+      "reviewed_rule": "tax_benefit_scholarship_plan",
+      "reviewed_formula_sha256": "6b6cb94a37d88ee8f15e281adde1e8d8327bf4ea9b2ece113441df75bb14187a",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 4,
+      "counterexamples": [
+        {
+          "assignment": {
+            "issued_after2002": false,
+            "issued_before2003": true,
+            "no_relevant_non_assessable_non_exempt_amount": true
+          },
+          "candidate_inputs": {
+            "issued_after2002": false,
+            "issued_before2003": true,
+            "no_relevant_non_assessable_non_exempt_amount": true
+          },
+          "reviewed_inputs": {
+            "issuedAfter2002": false,
+            "issuedBefore2003": true,
+            "noRelevantNonAssessableNonExemptAmount": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "issued_after2002": true,
+            "issued_before2003": false,
+            "no_relevant_non_assessable_non_exempt_amount": false
+          },
+          "candidate_inputs": {
+            "issued_after2002": true,
+            "issued_before2003": false,
+            "no_relevant_non_assessable_non_exempt_amount": false
+          },
+          "reviewed_inputs": {
+            "issuedAfter2002": true,
+            "issuedBefore2003": false,
+            "noRelevantNonAssessableNonExemptAmount": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "issued_after2002": true,
+            "issued_before2003": false,
+            "no_relevant_non_assessable_non_exempt_amount": true
+          },
+          "candidate_inputs": {
+            "issued_after2002": true,
+            "issued_before2003": false,
+            "no_relevant_non_assessable_non_exempt_amount": true
+          },
+          "reviewed_inputs": {
+            "issuedAfter2002": true,
+            "issuedBefore2003": false,
+            "noRelevantNonAssessableNonExemptAmount": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "issued_after2002": true,
+            "issued_before2003": true,
+            "no_relevant_non_assessable_non_exempt_amount": false
+          },
+          "candidate_inputs": {
+            "issued_after2002": true,
+            "issued_before2003": true,
+            "no_relevant_non_assessable_non_exempt_amount": false
+          },
+          "reviewed_inputs": {
+            "issuedAfter2002": true,
+            "issuedBefore2003": true,
+            "noRelevantNonAssessableNonExemptAmount": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_benefits/tax-benefit-scholarship-inclusion.json",
+      "candidate_sha256": "a1402c1859c070c2993091f222838e9e58ac076c2b2f375713ab3d006ebcff98",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:4e0d251a486c0bbda1536524deec8af5721699273f7029ba70db70da672a79e6",
+      "reviewed_rule": "tax_benefit_scholarship_inclusion",
+      "reviewed_formula_sha256": "15c0af6207cfe5b9d9a4388e69f6985d619179970bb432f1cecd8fcb83c18ff5",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 64,
+      "differences": 1,
+      "counterexamples": [
+        {
+          "assignment": {
+            "benefit_to_or_for_you": true,
+            "covered_plan": true,
+            "life_insurer": true,
+            "nominated_for_education": true,
+            "provided_from2003": true,
+            "scholarship_plan": false
+          },
+          "candidate_inputs": {
+            "benefit_to_or_for_you": true,
+            "life_insurer": true,
+            "covered_plan": true,
+            "provided_from2003": true,
+            "nominated_for_education": true
+          },
+          "reviewed_inputs": {
+            "benefitToOrForYou": true,
+            "lifeInsurer": true,
+            "scholarshipPlan": false,
+            "coveredPlan": true,
+            "providedFrom2003": true,
+            "nominatedForEducation": true
+          },
+          "candidate_result": true,
+          "reviewed_result": false
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/tax_benefits/tax-benefit-car-reimbursement.json",
+      "candidate_sha256": "644e10309f0a1d48504cc7865dca985543c834ca5068f89dcbf69a40c8a49f3b",
+      "source_key": "income-tax-assessment-act-1997",
+      "version_id": "C2026C00471",
+      "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+      "provision_key": "v3:4161f2329d890fbadf5187485893b88f4cef3c538f53a6421baf08a535351997",
+      "reviewed_rule": "tax_benefit_car_reimbursement",
+      "reviewed_formula_sha256": "16417ac5f904bb26728876739ab8c8bacf2b88c8045d6386c9d5d49d67b06b8e",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "78c365b8e8b11bd0bfc99fc9c56d6f5cdb0e7cd259cde9d88ee1abe21b3e55b8"
+}

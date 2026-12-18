@@ -227,6 +227,13 @@ try {
   await page.reload();
   await page.locator('.selected-line').getByText(/def misusePower46/).waitFor();
   await page.goto(base + '#/docs');
+  await page.goto(base + '#/laws');
+  await page.getByRole('searchbox', { name: 'Search laws' }).fill('Income Tax Assessment Act 1997');
+  await page.locator('.law-table tbody').getByRole('link', { name: 'Income Tax Assessment Act 1997', exact: true }).first().click();
+  await page.getByRole('link', { name: 'Capital gains discount →' }).click();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def discountEligible');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/def discountEligible/).waitFor();
   await page.goto(base + '#/docs');
   await page.getByRole('link', { name: 'Start the tutorial' }).waitFor();
   await page.locator('.doc-article').getByRole('link', { name: 'Build and publish the portal' }).click();

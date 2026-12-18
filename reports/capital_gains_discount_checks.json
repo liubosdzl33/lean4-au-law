@@ -1,0 +1,9 @@
+{
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "pins_sha256": "b496993780fdd1a9f5c9643a9483d8e386f027aaa51b162407af5921952b13fd",
+  "snapshot_sha256": "ef6e8e9c0c81d0b04389b872f59912593e9ce5687414abdad751244a3f2114a6",
+  "model_sha256": "04700dc28d570055dff74b31dc121960dc0bb48a9c18cf467db2c176327c6883",
+  "checks_sha256": "a3c0b3fa0d5d9268358f693566780d25f999821dac0900ef0ab3c6a16304bd21",
+  "cases": 1113,
+  "limits": "Selected Division 115 routes with supplied findings; special percentage calculations and legal classifications remain outside scope."
+}

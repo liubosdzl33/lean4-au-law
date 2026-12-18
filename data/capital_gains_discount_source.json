@@ -1,0 +1,99 @@
+{
+  "source_key": "income-tax-assessment-act-1997",
+  "version_id": "C2026C00471",
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "source_url": "https://www.legislation.gov.au/C2004A05138/2026-10-01/2026-10-01/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/CapitalGainsDiscount.lean",
+  "sections": {
+    "115-5": {
+      "locator": "Chapter 3 \u2014 Specialist liability rules / Part 3 \u2011 1 \u2014 Capital gains and losses: general topics / Division 115 \u2014 Discount capital gains and certain trust capital gains / What is a discount capital gain? / section 115-5 What is a discount capital gain ?",
+      "provision_key": "v3:4cedd0562c45cc6e972501cf72fc25031710f51397683894ca331a3ecfc185b9",
+      "text_sha256": "36aaab7e01e14163178c7e99f67d0bd39b42622c5028a02926847cbd09b1e749"
+    },
+    "115-10": {
+      "locator": "Chapter 3 \u2014 Specialist liability rules / Part 3 \u2011 1 \u2014 Capital gains and losses: general topics / Division 115 \u2014 Discount capital gains and certain trust capital gains / What is a discount capital gain? / section 115-10 Who can make a discount capital gain?",
+      "provision_key": "v3:9eb1771e255220fb6f332032df010329ef5d27651739ec120e737a8923916ed7",
+      "text_sha256": "b18062812ec32dfc656b25ab72f7f87ca2c3e3e941d2e34073b4fca5ee0d0ee4"
+    },
+    "115-15": {
+      "locator": "Chapter 3 \u2014 Specialist liability rules / Part 3 \u2011 1 \u2014 Capital gains and losses: general topics / Division 115 \u2014 Discount capital gains and certain trust capital gains / What is a discount capital gain? / section 115-15 Discount capital gain must be made after 21 September 1999",
+      "provision_key": "v3:5eae1f866dc3a910ac5238d8838e7ed84c9ff6804c6d015cf4dee8a56daa92d1",
+      "text_sha256": "09f43d9855b88516fa660f05fd72cf36f574de74ed67bbce7a44306766dc38dc"
+    },
+    "115-20": {
+      "locator": "Chapter 3 \u2014 Specialist liability rules / Part 3 \u2011 1 \u2014 Capital gains and losses: general topics / Division 115 \u2014 Discount capital gains and certain trust capital gains / What is a discount capital gain? / section 115-20 Discount capital gain must not have indexed cost base",
+      "provision_key": "v3:ed035882463d8ac6e02fcbd83a4a6c8624d36bffbaec2957a07fdd52d255ff88",
+      "text_sha256": "3938d62b2d8ccae554028e6318dbc36833a59b50490ca0b1e0ce3c46d0e24025"
+    },
+    "115-25": {
+      "locator": "Chapter 3 \u2014 Specialist liability rules / Part 3 \u2011 1 \u2014 Capital gains and losses: general topics / Division 115 \u2014 Discount capital gains and certain trust capital gains / What is a discount capital gain? / section 115-25 Discount capital gain must be on asset acquired at least 12 months before",
+      "provision_key": "v3:35a294959e2c5b7cbc948207d496319b595c5201b58f2af3cf2169fbc09dcfac",
+      "text_sha256": "287fbf18429fabc7ac79e59b131419ab275b1733670230e5a3074c39949a52ce"
+    },
+    "115-30": {
+      "locator": "Chapter 3 \u2014 Specialist liability rules / Part 3 \u2011 1 \u2014 Capital gains and losses: general topics / Division 115 \u2014 Discount capital gains and certain trust capital gains / What is a discount capital gain? / section 115-30 Special rules about time of acquisition",
+      "provision_key": "v3:94261c1b2708267511710b9cbcdac8c8a7c1088c4106d8edb7da9d009823e986",
+      "text_sha256": "890ab10197e930213bb9612eb16738391fcc7de0310458716f5db3a360a96245"
+    },
+    "115-34": {
+      "locator": "Chapter 3 \u2014 Specialist liability rules / Part 3 \u2011 1 \u2014 Capital gains and losses: general topics / Division 115 \u2014 Discount capital gains and certain trust capital gains / What is a discount capital gain? / section 115-34 Further special rule about time of acquisition for certain replacement \u2011 asset roll \u2011 overs",
+      "provision_key": "v3:0e1012baf4cb525e9b14d706b125890142212eda140388a355fa7be6757114dc",
+      "text_sha256": "e8b2008c8430fdd46ee315abb21788a0fc0b5527f8ed8619e5960c86b552f5f8"
+    },
+    "115-40": {
+      "locator": "Chapter 3 \u2014 Specialist liability rules / Part 3 \u2011 1 \u2014 Capital gains and losses: general topics / Division 115 \u2014 Discount capital gains and certain trust capital gains / What are not discount capital gains? / section 115-40 Capital gain resulting from agreement made within a year of acquisition",
+      "provision_key": "v3:3e0925813314b836e052343a567a1552ed05acd019f6091a27135d15ea0db95e",
+      "text_sha256": "15ccec763792cad0be584aa09a5c83c3e75ce83a279e78160e081966ac7927df"
+    },
+    "115-45": {
+      "locator": "Chapter 3 \u2014 Specialist liability rules / Part 3 \u2011 1 \u2014 Capital gains and losses: general topics / Division 115 \u2014 Discount capital gains and certain trust capital gains / What are not discount capital gains? / section 115-45 Capital gain from equity in an entity with newly acquired assets",
+      "provision_key": "v3:a733ce2cd5eba00fb84da5d38d67983ceda69905ce1c11b498c3480f94acb1da",
+      "text_sha256": "e9927704cb06b7bd9de04598eaf18649b94b2f8797ad936275c11b8d38ef1c46"
+    },
+    "115-50": {
+      "locator": "Chapter 3 \u2014 Specialist liability rules / Part 3 \u2011 1 \u2014 Capital gains and losses: general topics / Division 115 \u2014 Discount capital gains and certain trust capital gains / What are not discount capital gains? / section 115-50 Discount capital gain from equity in certain entities",
+      "provision_key": "v3:6ff2ebde84d1b79b94a94a7342d2b81ef07b8b84fffb4d3f8ced7109ef55431e",
+      "text_sha256": "e301138dd6d61cd8c8c90cb1de4e2bc739bf5ab41b7a9d6246c461e482cc9776"
+    },
+    "115-55": {
+      "locator": "Chapter 3 \u2014 Specialist liability rules / Part 3 \u2011 1 \u2014 Capital gains and losses: general topics / Division 115 \u2014 Discount capital gains and certain trust capital gains / What are not discount capital gains? / section 115-55 Capital gains involving money received from demutualisation of friendly society health or life insurer",
+      "provision_key": "v3:a3a2f77e17cf95c616f678e2a0f5b689bb94448e280b8bb5a45edaac948ed22f",
+      "text_sha256": "40fa279130527db22d936ce64c174c83e9527d27b2f80974a780a8f893296ba7"
+    },
+    "115-100": {
+      "locator": "Chapter 3 \u2014 Specialist liability rules / Part 3 \u2011 1 \u2014 Capital gains and losses: general topics / Division 115 \u2014 Discount capital gains and certain trust capital gains / Subdivision 115 \u2011 B \u2014 Discount percentage / section 115-100 What is the discount percentage for a discount capital gain",
+      "provision_key": "v3:e2c86a70d93e51ed537b1143bc38e9f4575c34868a2ad56c17e396238b8d41d9",
+      "text_sha256": "ea26d00951f382915cb1e2da4ef710e12d7f67983a853a9c6d47245e611ec0e3"
+    },
+    "115-102": {
+      "locator": "Chapter 3 \u2014 Specialist liability rules / Part 3 \u2011 1 \u2014 Capital gains and losses: general topics / Division 115 \u2014 Discount capital gains and certain trust capital gains / Subdivision 115 \u2011 B \u2014 Discount percentage / section 115-102 New residential dwellings",
+      "provision_key": "v3:6d38ff308b56ac4d46c3c72c4959641db45200a3eec184d19787f617e44c629d",
+      "text_sha256": "ac6c54706a25cfbfd684cec20847a010395fcc97823482f0fa373d14d5fe389f"
+    },
+    "115-105": {
+      "locator": "Chapter 3 \u2014 Specialist liability rules / Part 3 \u2011 1 \u2014 Capital gains and losses: general topics / Division 115 \u2014 Discount capital gains and certain trust capital gains / Subdivision 115 \u2011 B \u2014 Discount percentage / section 115-105 Foreign or temporary residents\u2014individuals with direct gains",
+      "provision_key": "v3:60bbb399180514c554a99d0157a459786975fa4c7ce8a5b72eaccc887251f528",
+      "text_sha256": "cb06fba9c120ea32ea30d90fb932ccee174dfb9013fbafe9b8a5529f2b7ad4b5"
+    },
+    "115-110": {
+      "locator": "Chapter 3 \u2014 Specialist liability rules / Part 3 \u2011 1 \u2014 Capital gains and losses: general topics / Division 115 \u2014 Discount capital gains and certain trust capital gains / Subdivision 115 \u2011 B \u2014 Discount percentage / section 115-110 Foreign or temporary residents\u2014individuals with trust gains",
+      "provision_key": "v3:9ffdfa0cc4fee5273fc1255fbb28649e14209629d4274e8cb85895c5c9aa4d97",
+      "text_sha256": "6575e163cab966c3521f147fed4e3eb45f428321a3fd2a7c2f2e8ca6bff0ef28"
+    },
+    "115-115": {
+      "locator": "Chapter 3 \u2014 Specialist liability rules / Part 3 \u2011 1 \u2014 Capital gains and losses: general topics / Division 115 \u2014 Discount capital gains and certain trust capital gains / Subdivision 115 \u2011 B \u2014 Discount percentage / section 115-115 Foreign or temporary residents\u2014percentage for individuals",
+      "provision_key": "v3:10265945780e7b60b27a5fdb21c00c10a01f68c2c8bd03063d546c7ee1530fb8",
+      "text_sha256": "c1d5616afce755cbd23f83d27b8d09dd4ceb5117d9955e23b14fba091f7a1451"
+    },
+    "115-120": {
+      "locator": "Chapter 3 \u2014 Specialist liability rules / Part 3 \u2011 1 \u2014 Capital gains and losses: general topics / Division 115 \u2014 Discount capital gains and certain trust capital gains / Subdivision 115 \u2011 B \u2014 Discount percentage / section 115-120 Foreign or temporary residents\u2014trusts with certain gains",
+      "provision_key": "v3:6538afe80c88d1f95582c9d5c651f5f1482d69b25a6e54b0ca9b06ba26ab0f27",
+      "text_sha256": "b20b0ffa4ca6ecea20fd13fafc0e31d1c28569df880a2e98c8be73fbc6406e9e"
+    },
+    "115-125": {
+      "locator": "Chapter 3 \u2014 Specialist liability rules / Part 3 \u2011 1 \u2014 Capital gains and losses: general topics / Division 115 \u2014 Discount capital gains and certain trust capital gains / Subdivision 115 \u2011 B \u2014 Discount percentage / section 115-125 Investors disposing of property used for affordable housing",
+      "provision_key": "v3:3e993981d9c65d4a06d06dafaac6ccb6a69af3e06e2376104d099ecb47fe0fc9",
+      "text_sha256": "af2b7b79bd1ff1165f44d9e1c6492a794b4c05234c2eb7122447df81ebec0f34"
+    }
+  }
+}

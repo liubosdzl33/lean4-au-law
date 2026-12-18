@@ -33,5 +33,12 @@
     "source_pins": "data/competition_conduct_source.json",
     "model_path": "LeanAuLaw/Commonwealth/CompetitionConduct.lean",
     "label": "Competition conduct and acquisitions"
+  },
+  {
+    "source_key": "income-tax-assessment-act-1997",
+    "version_id": "C2026C00471",
+    "source_pins": "data/capital_gains_discount_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/CapitalGainsDiscount.lean",
+    "label": "Capital gains discount"
   }
 ]

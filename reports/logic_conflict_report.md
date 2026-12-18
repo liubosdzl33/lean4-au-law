@@ -5582,3 +5582,8 @@ expect overlap between separate scopes or permissions.
 
 The [competition interaction report](competition_conduct_conflicts.md) covers
 selected Part IV routes and their limits.
+
+## Capital gains discount
+
+The [discount interaction report](capital_gains_discount_conflicts.md) covers
+selected event exclusions, equity thresholds and percentage routes.

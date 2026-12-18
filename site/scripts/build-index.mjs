@@ -75,6 +75,7 @@ const curated = {
   'reports/logic_conflict_report.md': ['Methods & evidence', 'Logic conflict report', 'Recorded interactions, draft differences and review findings.'],
   'reports/campaign_coverage_audit.md': ['Methods & evidence', 'Campaign coverage audit', 'Proposal checkpoint coverage for pinned sources.'],
   'docs/PORTAL_TEMPLATE.md': ['Methods & evidence', 'Portal template and design provenance', 'Map the supplied template to the static portal and verify retained assets.'],
+  'docs/CAPITAL_GAINS_DISCOUNT.md': ['Legal models', 'Capital gains discount', 'Selected Division 115 eligibility and percentage routes.'],
   'docs/COMPETITION_CONDUCT.md': ['Legal models', 'Competition conduct and acquisitions', 'Selected Part IV competition rules and their limits.'],
   'docs/REPRODUCE.md': ['Start here', 'Reproduce the build', 'Run the source, model and Lean checks.'],
   'docs/FORMALIZATION_GAP.md': ['Methods & evidence', 'Coverage methodology', 'How pinned headings are matched to reviewed rules.'],

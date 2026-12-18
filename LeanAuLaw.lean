@@ -648,3 +648,5 @@ import LeanAuLaw.Commonwealth.GstReturnsPayments
 import LeanAuLaw.Commonwealth.GstAdjustments
 
 import LeanAuLaw.Commonwealth.CompetitionConduct
+
+import LeanAuLaw.Commonwealth.CapitalGainsDiscount

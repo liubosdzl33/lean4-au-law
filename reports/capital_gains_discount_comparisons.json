@@ -1,0 +1,64 @@
+{
+  "source_sha256": "05b7d33fbbfba411672c0c9341d282d14a3f9517bcfc2e6d347c349f47ea92ba",
+  "drafts_sha256": "df9a383bb47d0718a24f0d5f1d0631165c2743f3003b4b50bdaa16e83cc4400f",
+  "model_sha256": "04700dc28d570055dff74b31dc121960dc0bb48a9c18cf467db2c176327c6883",
+  "checks_sha256": "235fc145978e5a629b097e9e5c688a8d11d250797c089f1c1c2cf1a532de1f88",
+  "usage": {
+    "attempts": 4,
+    "prompt_tokens": 1823,
+    "generated_tokens": 747,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "115-5",
+      "status": "compared",
+      "assumptions": "A capital gain is supplied and separate exclusions are absent.",
+      "cases": 16,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "115-40",
+      "status": "compared",
+      "assumptions": "The agreement period is assessed from acquisition of the asset.",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "115-45(2)",
+      "status": "compared",
+      "assumptions": "The three conditions and section 115-50 protection are supplied findings.",
+      "cases": 4,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "conditions_met": true,
+            "protected_11550": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "conditions_met": true,
+            "protected_11550": true
+          },
+          "draft": true,
+          "model": false
+        }
+      ]
+    },
+    {
+      "section": "115-25(2A)",
+      "status": "compared",
+      "assumptions": "The CGT event is K9 and the period concerns the partnership agreement.",
+      "cases": 2,
+      "disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Draft disagreements concern selected encodings under supplied findings."
+}

@@ -127,6 +127,14 @@ try {
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/def criticalReportPermitted8/).waitFor();
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Law index', exact: true }).click();
+  await page.getByRole('searchbox', { name: 'Search laws' }).fill('Administrative Decisions (Judicial Review) Act 1977');
+  await page.locator('.law-table tbody tr').getByRole('link', { name: 'Administrative Decisions (Judicial Review) Act 1977' }).click();
+  assert.match(await page.getByRole('link', { name: 'View Lean source' }).getAttribute('href'), /AdministrativeJudicialReview\.lean/);
+  await page.getByRole('link', { name: 'Read model in portal' }).click();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def mayRefuseLate13');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/def mayRefuseLate13/).waitFor();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Law index', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Corporations Act 2001');
   await page.locator('.law-table tbody tr').filter({ hasText: 'C2026C00553' })
     .getByRole('link', { name: 'Corporations Act 2001', exact: true }).click();

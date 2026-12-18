@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "ad2a54914a3bad0d7c43b08dec137746005a5ea24cbda925270b299c74b11fc8",
+  "manifest_sha256": "aba74d43bb793d8e9ededb94551aaee06b3f430d48bc08cb7aa33ee2f23b7db7",
   "extractor_version": 5,
   "sources": [
     {
@@ -278,6 +278,17 @@
       "lean_sha256": "bb47701b88f8a239b782933ff55c6232c0bd3cb60beffc4f1e5bc8d39953c014"
     },
     {
+      "source_key": "administrative-decisions-judicial-review-act-1977",
+      "version_id": "C2026C00448",
+      "source_sha256": "9011e6afbe86f5d27d02473ec0f408a925185d40dac50aa08b7ac3f4a3ce3328",
+      "extractor_version": 5,
+      "heading_candidates": 30,
+      "local_label_candidates": 21,
+      "reference_candidates": 58,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceAdministrativeDecisionsJudicialReviewAct1977.lean",
+      "lean_sha256": "c6ac92b93e3af9cf0d6eb7e203aca25045de0f270d7eac113df0c99c5115c32f"
+    },
+    {
       "source_key": "administrative-review-tribunal-act-2024",
       "version_id": "C2026C00529",
       "source_sha256": "9281fb88a7559ea1190ae5e506b5541d0035d64d901cf90635c7c7d08f5ec4c4",
@@ -366,8 +377,8 @@
       "lean_sha256": "91fe6f939a42cf448fc288083552ff091dd3551976d77c1fa2fb05fee1169640"
     }
   ],
-  "heading_candidates": 33647,
-  "local_label_candidates": 25141,
-  "reference_candidates": 78092,
+  "heading_candidates": 33677,
+  "local_label_candidates": 25162,
+  "reference_candidates": 78150,
   "limits": "Heading and reference candidates are parser output, not a complete legal inventory or resolved references."
 }

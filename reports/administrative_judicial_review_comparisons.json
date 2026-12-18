@@ -1,0 +1,65 @@
+{
+  "source_sha256": "9011e6afbe86f5d27d02473ec0f408a925185d40dac50aa08b7ac3f4a3ce3328",
+  "drafts_sha256": "8c040b4c5a640bb585554ab040fe7013f988ca7e39d8e0257049960dd6815a2d",
+  "model_sha256": "9c58ba3dca4f256b683aa577ec7ab7201cec49be0dd07a158216ecc746df51bf",
+  "checks_sha256": "98594ac59564987918e5cf164a888f1f2476f2aa8072a79576433e9095aba2d9",
+  "usage": {
+    "attempts": 7,
+    "prompt_tokens": 3005,
+    "generated_tokens": 1395,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "5(3)",
+      "status": "compared",
+      "assumptions": "The findings concern the same decision and statutory matter.",
+      "cases": 16,
+      "disagreements": 0,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "7(2)",
+      "status": "compared",
+      "assumptions": "The supplied duty, period and failure concern the same decision.",
+      "cases": 32,
+      "disagreements": 0,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "13(5)",
+      "status": "compared",
+      "assumptions": "The written-terms route includes furnishing the document to the requester.",
+      "cases": 8,
+      "disagreements": 1,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 1,
+      "witnesses": [
+        {
+          "inputs": {
+            "written_terms_furnished": true,
+            "timely_within_28": true,
+            "reasonable_otherwise": false
+          },
+          "draft": true,
+          "model": false
+        }
+      ]
+    },
+    {
+      "section": "13A(2)",
+      "status": "compared",
+      "assumptions": "The information is within section 13A(1) and omission would make the statement false or misleading.",
+      "cases": 4,
+      "disagreements": 0,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Disagreements concern candidate encodings under supplied findings."
+}

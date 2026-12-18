@@ -1,0 +1,9 @@
+{
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "pins_sha256": "52d4f50ca583170833318a8c6767e49c2004f4fc9a82125ae752f12fc8444e70",
+  "model_sha256": "4c7788a125fb38c11962dc41cbda2dee2b8cb80cc18a29516e43e9cc07c0e2e3",
+  "checks_sha256": "066ead77f5b871d2036bac685d741a3bc04e5ea2b9e017f9ed9fe52237850f3c",
+  "cases": 193,
+  "interaction_cases": 9,
+  "limits": "Selected publication rules under supplied findings and calendar counts; not a complete scheme."
+}

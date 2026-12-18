@@ -1,5 +1,8 @@
 # Freedom of information access
 
+The separate [publication guide](FOI_PUBLICATION.md) covers the information
+publication scheme and publication following access.
+
 The [source-bound rules](../LeanAuLaw/Commonwealth/Generated/Reviewed/SourceFreedomOfInformationAct1982.lean)
 and [interaction model](../LeanAuLaw/Commonwealth/FreedomOfInformationAccess.lean)
 cover selected gates in sections 11, 11A and 15 of the Freedom of Information

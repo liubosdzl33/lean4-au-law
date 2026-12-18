@@ -1,0 +1,53 @@
+{
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "drafts_sha256": "c5f2a24f7f22d3d53e8170c94920799d3559b8ec9285bd7e198d94db8846fa12",
+  "model_sha256": "4c7788a125fb38c11962dc41cbda2dee2b8cb80cc18a29516e43e9cc07c0e2e3",
+  "checks_sha256": "e0018b24f092cfad75d162054c22add8a62977b5ea806d00ac5dd227a9185f5f",
+  "usage": {
+    "attempts": 10,
+    "prompt_tokens": 3496,
+    "generated_tokens": 1461,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "8C(2)",
+      "status": "compared",
+      "assumptions": "The finding about publication permitted or required concerns the particular information and proposed publication.",
+      "cases": 4,
+      "disagreements": 0,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "10(2)",
+      "status": "no valid draft",
+      "assumptions": "Section 10(1) scope is supplied and the prejudice concerns the person's conduct.",
+      "cases": 0,
+      "disagreements": null,
+      "witnesses": []
+    },
+    {
+      "section": "11C(4)",
+      "status": "compared",
+      "assumptions": "The charge is an agency charge under subsection 11C(4), and costs concern the particular information.",
+      "cases": 4,
+      "disagreements": 0,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "11C(5)",
+      "status": "compared",
+      "assumptions": "The charge is one for accessing information under section 11C.",
+      "cases": 2,
+      "disagreements": 0,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Disagreements concern candidate encodings under supplied findings."
+}

@@ -24,6 +24,7 @@ import LeanAuLaw.Commonwealth.Generated.Structure.SourceJudiciaryAct1903
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceCrimesAct1914
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceAustralianSecuritiesAndInvestmentsCommissionAct2001
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceFreedomOfInformationAct1982
+import LeanAuLaw.Commonwealth.Generated.Structure.SourceAdministrativeDecisionsJudicialReviewAct1977
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceAdministrativeReviewTribunalAct2024
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceBiosecurityAct2015
 import LeanAuLaw.Commonwealth.Generated.Structure.SourceCommonwealthElectoralAct1918
@@ -60,6 +61,7 @@ def instruments : Array LeanAuLaw.InstrumentStructure := #[
   LeanAuLaw.Commonwealth.Structure.SourceCrimesAct1914.instrument,
   LeanAuLaw.Commonwealth.Structure.SourceAustralianSecuritiesAndInvestmentsCommissionAct2001.instrument,
   LeanAuLaw.Commonwealth.Structure.SourceFreedomOfInformationAct1982.instrument,
+  LeanAuLaw.Commonwealth.Structure.SourceAdministrativeDecisionsJudicialReviewAct1977.instrument,
   LeanAuLaw.Commonwealth.Structure.SourceAdministrativeReviewTribunalAct2024.instrument,
   LeanAuLaw.Commonwealth.Structure.SourceBiosecurityAct2015.instrument,
   LeanAuLaw.Commonwealth.Structure.SourceCommonwealthElectoralAct1918.instrument,
@@ -95,6 +97,7 @@ def withCandidates : Array (LeanAuLaw.InstrumentStructure × Array LeanAuLaw.Loc
   (LeanAuLaw.Commonwealth.Structure.SourceCrimesAct1914.instrument, LeanAuLaw.Commonwealth.Structure.SourceCrimesAct1914.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourceAustralianSecuritiesAndInvestmentsCommissionAct2001.instrument, LeanAuLaw.Commonwealth.Structure.SourceAustralianSecuritiesAndInvestmentsCommissionAct2001.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourceFreedomOfInformationAct1982.instrument, LeanAuLaw.Commonwealth.Structure.SourceFreedomOfInformationAct1982.localCandidates),
+  (LeanAuLaw.Commonwealth.Structure.SourceAdministrativeDecisionsJudicialReviewAct1977.instrument, LeanAuLaw.Commonwealth.Structure.SourceAdministrativeDecisionsJudicialReviewAct1977.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourceAdministrativeReviewTribunalAct2024.instrument, LeanAuLaw.Commonwealth.Structure.SourceAdministrativeReviewTribunalAct2024.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourceBiosecurityAct2015.instrument, LeanAuLaw.Commonwealth.Structure.SourceBiosecurityAct2015.localCandidates),
   (LeanAuLaw.Commonwealth.Structure.SourceCommonwealthElectoralAct1918.instrument, LeanAuLaw.Commonwealth.Structure.SourceCommonwealthElectoralAct1918.localCandidates),

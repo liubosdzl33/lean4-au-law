@@ -1,0 +1,26 @@
+{
+  "jurisdiction": "Commonwealth of Australia",
+  "publisher": "Federal Register of Legislation; Office of Parliamentary Counsel",
+  "checked_at": "2026-12-19",
+  "reuse": {
+    "license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.legislation.gov.au/terms-of-use",
+    "attribution_template": "Sourced from the Federal Register of Legislation at 2026-12-19. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au."
+  },
+  "sources": [
+    {
+      "key": "administrative-decisions-judicial-review-act-1977",
+      "title": "Administrative Decisions (Judicial Review) Act 1977",
+      "series_id": "C2004A01697",
+      "version_id": "C2026C00448",
+      "version_date": "2026-09-29",
+      "status": "inForce",
+      "status_as_at": "2026-12-19",
+      "format": "epub",
+      "url": "https://www.legislation.gov.au/C2004A01697/2026-09-29/2026-09-29/text/original/epub",
+      "sha256": "9011e6afbe86f5d27d02473ec0f408a925185d40dac50aa08b7ac3f4a3ce3328"
+    }
+  ],
+  "purpose": "Pinned source for incremental research and local drafting. Source metadata alone does not establish formal verification."
+}

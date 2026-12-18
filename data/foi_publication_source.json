@@ -1,0 +1,55 @@
+{
+  "source_key": "freedom-of-information-act-1982",
+  "version_id": "C2026C00433",
+  "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+  "source_url": "https://www.legislation.gov.au/C2004A02562/2026-09-29/2026-09-29/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/FreedomOfInformationPublication.lean",
+  "extractor": "commonwealth-provisions-v5",
+  "sections": {
+    "8": {
+      "locator": "Part II \u2014 Information publication scheme / Division 2 \u2014 Information to be published / section 8 Information to be published\u2014what information?",
+      "provision_key": "v3:cacf954d48b2eb8591054d6bbf3d6cc78731d479653bb4985eb3ae62c5fee37a",
+      "text_sha256": "cf2b3e6f55f3b5fe8e2165a05e0b61735c331cc9af5699b201c2b2481698939b"
+    },
+    "8A": {
+      "locator": "Part II \u2014 Information publication scheme / Division 2 \u2014 Information to be published / section 8A Information to be published\u2014what is operational information ?",
+      "provision_key": "v3:62e13d52dbbbb12e1505a2af4aee2b9bdf0ce2f7d2df258ca1b2837c1c64ecf5",
+      "text_sha256": "96fa779177f893452dc77348f603e6d45fb4e051b888bcb54b3453fc3f59ad6e"
+    },
+    "8B": {
+      "locator": "Part II \u2014 Information publication scheme / Division 2 \u2014 Information to be published / section 8B Information to be published\u2014accuracy etc.",
+      "provision_key": "v3:fa97ab0b6c79d92530b0969da012024ec5fd5bf6e45e67c5ca317fd0f0add2ed",
+      "text_sha256": "a0f1ac44549d86285962db52b35bbebd3971e279d83056e4b677f4120ed20c88"
+    },
+    "8C": {
+      "locator": "Part II \u2014 Information publication scheme / Division 2 \u2014 Information to be published / section 8C Information to be published\u2014restrictions",
+      "provision_key": "v3:91a53f5e26c4558d3521bee9069974505c63292c6660e75fa10ee8dddfc018dc",
+      "text_sha256": "1de1b16920e3bb813b44d05417676cf063a6d9374be68fef0766b87a3c9fdf06"
+    },
+    "8D": {
+      "locator": "Part II \u2014 Information publication scheme / Division 2 \u2014 Information to be published / section 8D Information to be published\u2014how (and to whom) information is to be published",
+      "provision_key": "v3:b5efbe3071efb75922e728837b38b516c90fbfbc5f42024b040627a02c53cbeb",
+      "text_sha256": "19652b1db42a036aa472be688ad9774a7cf2bb140b34661299056a00e2bfc122"
+    },
+    "9": {
+      "locator": "Part II \u2014 Information publication scheme / Division 3 \u2014 Review of information publication scheme / section 9 Review of scheme\u2014by agencies",
+      "provision_key": "v3:d7b6f9a462a84bee2ed0360f16b50557f2094b9289c09ea6d21a8d05f03eda3f",
+      "text_sha256": "e562a2fe792c2880a3921c970ea2ae415fa10f47aeb767b4064606721aa969c0"
+    },
+    "10": {
+      "locator": "Part II \u2014 Information publication scheme / Division 5 \u2014 Miscellaneous / section 10 Unpublished operational information",
+      "provision_key": "v3:3cd549b2724d6f222586213c9d21feb6e49c6b2a01fe7489566479d1c2f8477b",
+      "text_sha256": "552d5cb533ace3b7db111ead45789afc727422398b6cbffae6daeed49dca0830"
+    },
+    "11A": {
+      "locator": "Part III \u2014 Access to documents / section 11A Access to documents on request",
+      "provision_key": "v3:94791576d6784af70656a44d371b0ed56959876a8b16e1e385125ddb295fb4fe",
+      "text_sha256": "b3655481d62c20d11ddb83e24b2caacedb9b05f6ad6b630576cea342f5bf5b67"
+    },
+    "11C": {
+      "locator": "Part III \u2014 Access to documents / section 11C Publication of information in accessed documents",
+      "provision_key": "v3:bbabb7d2ed72c27f3e57eb9de356f0e34291957918bbc3056d99b1975798691c",
+      "text_sha256": "0c716aa6571f9b5e36c3fb7bbeb7a987ff7d6b538348876e73080d4eae4d5fa5"
+    }
+  }
+}

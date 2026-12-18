@@ -40,6 +40,18 @@ jobs:
           python3 tools/verify_ombudsman_complaints.py --check --verify-lean
           python3 tools/compare_ombudsman_complaints_drafts.py --check --verify-lean
           lake env lean examples/OmbudsmanTribunalInteraction.lean
+      - name: Check FOI publication and privacy interactions
+        run: |
+          python3 tools/verify_foi_publication.py --check --verify-lean
+          python3 tools/draft_foi_publication.py --check
+          python3 tools/compare_foi_publication_drafts.py --check --verify-lean
+          lake env lean examples/FOIPrivacyPublicationInteraction.lean
+      - name: Check administrative judicial review
+        run: |
+          python3 tools/verify_administrative_judicial_review.py --check --verify-lean
+          python3 tools/draft_administrative_judicial_review.py --check
+          python3 tools/compare_administrative_judicial_review_drafts.py --check --verify-lean
+          lake env lean examples/JudicialReviewOmbudsmanInteraction.lean
       - name: Check Electoral Act roll routes
         run: |
           python3 tools/verify_electoral_roll_routes.py --check --verify-lean

@@ -1,0 +1,494 @@
+{
+  "config": {
+    "source_key": "administrative-decisions-judicial-review-act-1977",
+    "version_id": "C2026C00448",
+    "source_sha256": "9011e6afbe86f5d27d02473ec0f408a925185d40dac50aa08b7ac3f4a3ce3328",
+    "model": "qwen3:8b",
+    "jobs": {
+      "5(3)": {
+        "section": "5",
+        "focus": "3",
+        "task": "When can the no-evidence ground be made out?",
+        "inputs": [
+          "legally_required_matter",
+          "no_material_for_reasonable_satisfaction",
+          "based_on_particular_fact",
+          "fact_absent"
+        ]
+      },
+      "7(2)": {
+        "section": "7",
+        "focus": "2",
+        "task": "When is the prescribed-period failure route available?",
+        "inputs": [
+          "duty_to_decide",
+          "decision_applicable",
+          "prescribed_period",
+          "failed_before_expiry",
+          "aggrieved"
+        ]
+      },
+      "13(5)": {
+        "section": "13",
+        "focus": "5",
+        "task": "When may a late reasons request be refused?",
+        "inputs": [
+          "written_terms_furnished",
+          "timely_within_28",
+          "reasonable_otherwise"
+        ]
+      },
+      "13A(2)": {
+        "section": "13A",
+        "focus": "2",
+        "task": "When is the statement not required because omission would mislead?",
+        "inputs": [
+          "protected_information",
+          "omission_false_or_misleading"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "5(3)": {
+      "binding": {
+        "section": "5",
+        "focus": "3",
+        "start": 2214,
+        "end": 2745,
+        "text_sha256": "b965d5941fecac1dfcd6fb8c450d3d026df0482b5a0d2ef2870426857e9f2db0"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3152.45,
+            "prompt_sha256": "514ab1234062c03e437dc64acbcd2eec313c685117722ce6970dae2dbd90e055",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 395,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 261,
+            "load_duration_ns": 135480001,
+            "input_vocabulary": [
+              "legally_required_matter",
+              "no_material_for_reasonable_satisfaction",
+              "based_on_particular_fact",
+              "fact_absent"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "no_evidence_ground_made_out",
+        "meaning": "true means the no-evidence ground is satisfied under subsection 3(a) or 3(b) of section 5",
+        "inputs": [
+          "legally_required_matter",
+          "no_material_for_reasonable_satisfaction",
+          "based_on_particular_fact",
+          "fact_absent"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "legally_required_matter",
+              "value": true
+            },
+            {
+              "input": "no_material_for_reasonable_satisfaction",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "based_on_particular_fact",
+              "value": true
+            },
+            {
+              "input": "fact_absent",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the legal standard of 'reasonable satisfaction'",
+          "does not model the legal requirement of 'particular matter' in subsection 3(a)",
+          "does not model the legal context of 'notice' in subsection 3(a)"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "legally_required_matter"
+              },
+              {
+                "var": "no_material_for_reasonable_satisfaction"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "based_on_particular_fact"
+              },
+              {
+                "var": "fact_absent"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 531,
+        "sha256": "b965d5941fecac1dfcd6fb8c450d3d026df0482b5a0d2ef2870426857e9f2db0",
+        "truth_table_rows": 16,
+        "true_rows": 7,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_no_evidence_ground_made_out (arg_legally_required_matter arg_no_material_for_reasonable_satisfaction arg_based_on_particular_fact arg_fact_absent : Bool) : Bool :=\n  ((arg_legally_required_matter && arg_no_material_for_reasonable_satisfaction) || (arg_based_on_particular_fact && arg_fact_absent))\ntheorem candidate_no_evidence_ground_made_out_has_true_case : candidate_no_evidence_ground_made_out false false true true = true := by decide\ntheorem candidate_no_evidence_ground_made_out_has_false_case : candidate_no_evidence_ground_made_out false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "7(2)": {
+      "binding": {
+        "section": "7",
+        "focus": "2",
+        "start": 632,
+        "end": 1313,
+        "text_sha256": "5972d83deb59217693c403f7d83a37ef197b70c5f2d3c8c6201a66a94e563dd9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2803.26,
+            "prompt_sha256": "ba05ba5040f94cebc258a0cc74f3e1d350f6ce2f8e6c30527e1ccd0af03cedd0",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 430,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 230,
+            "load_duration_ns": 137800266,
+            "input_vocabulary": [
+              "duty_to_decide",
+              "decision_applicable",
+              "prescribed_period",
+              "failed_before_expiry",
+              "aggrieved"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3134.49,
+            "prompt_sha256": "eee64a46cc23891467fd6cebb91fb570e7a29d023e647addbc18d6fcb950442e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 469,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 253,
+            "load_duration_ns": 137766946,
+            "input_vocabulary": [
+              "duty_to_decide",
+              "decision_applicable",
+              "prescribed_period",
+              "failed_before_expiry",
+              "aggrieved"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prescribed_period_failure_route_available",
+        "meaning": "true means the prescribed-period failure route is available",
+        "inputs": [
+          "duty_to_decide",
+          "decision_applicable",
+          "prescribed_period",
+          "failed_before_expiry",
+          "aggrieved"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "duty_to_decide",
+              "value": true
+            },
+            {
+              "input": "decision_applicable",
+              "value": true
+            },
+            {
+              "input": "prescribed_period",
+              "value": true
+            },
+            {
+              "input": "failed_before_expiry",
+              "value": true
+            },
+            {
+              "input": "aggrieved",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the route is only available if the application is made to the Federal Court or the Federal Circuit and Family Court of Australia (Division 2)",
+          "the route is only available on the ground that the first-mentioned person has a duty to make the decision notwithstanding the expiration of that period",
+          "the route is not available if the decision is not applicable under this Act"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "duty_to_decide"
+          },
+          {
+            "var": "decision_applicable"
+          },
+          {
+            "var": "prescribed_period"
+          },
+          {
+            "var": "failed_before_expiry"
+          },
+          {
+            "var": "aggrieved"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 173,
+        "sha256": "9eaa0dc034630df70a3e686de27751a001a0afea64de1953d02963eb9dfba303",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prescribed_period_failure_route_available (arg_duty_to_decide arg_decision_applicable arg_prescribed_period arg_failed_before_expiry arg_aggrieved : Bool) : Bool :=\n  (arg_duty_to_decide && arg_decision_applicable && arg_prescribed_period && arg_failed_before_expiry && arg_aggrieved)\ntheorem candidate_prescribed_period_failure_route_available_has_true_case : candidate_prescribed_period_failure_route_available true true true true true = true := by decide\ntheorem candidate_prescribed_period_failure_route_available_has_false_case : candidate_prescribed_period_failure_route_available false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "13(5)": {
+      "binding": {
+        "section": "13",
+        "focus": "5",
+        "start": 2755,
+        "end": 3583,
+        "text_sha256": "ca78b4d1cf347da5fe2a6530365fc9ecf0ab8b1e94de6870bac5f7672e497995"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2086.47,
+            "prompt_sha256": "5ad62ccc1f039cce9e788979fda4c5aa60034981953442aef2f1265fe34c1d7e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 454,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 186,
+            "load_duration_ns": 142650100,
+            "input_vocabulary": [
+              "written_terms_furnished",
+              "timely_within_28",
+              "reasonable_otherwise"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2180.23,
+            "prompt_sha256": "041857acbffd4e58a0550f8049b65e1fbf70ccd200b770501b7c7bf9b556190a",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 489,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 199,
+            "load_duration_ns": 137225607,
+            "input_vocabulary": [
+              "written_terms_furnished",
+              "timely_within_28",
+              "reasonable_otherwise"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "late_reasons_request_refused",
+        "meaning": "true means the request for reasons is refused due to lateness",
+        "inputs": [
+          "written_terms_furnished",
+          "timely_within_28",
+          "reasonable_otherwise"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "written_terms_furnished",
+              "value": true
+            },
+            {
+              "input": "timely_within_28",
+              "value": false
+            }
+          ],
+          [
+            {
+              "input": "reasonable_otherwise",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the 14-day notice requirement",
+          "does not model the specific nature of the decision or the request",
+          "does not model the consequences of refusal"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "written_terms_furnished"
+              },
+              {
+                "not": {
+                  "var": "timely_within_28"
+                }
+              }
+            ]
+          },
+          {
+            "not": {
+              "var": "reasonable_otherwise"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 528,
+        "sha256": "74a1f74f881a070e0ed4644ff38176158b349149d7acfa54474de613c500c0b0",
+        "truth_table_rows": 8,
+        "true_rows": 5,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_late_reasons_request_refused (arg_written_terms_furnished arg_timely_within_28 arg_reasonable_otherwise : Bool) : Bool :=\n  ((arg_written_terms_furnished && (!arg_timely_within_28)) || (!arg_reasonable_otherwise))\ntheorem candidate_late_reasons_request_refused_has_true_case : candidate_late_reasons_request_refused false false false = true := by decide\ntheorem candidate_late_reasons_request_refused_has_false_case : candidate_late_reasons_request_refused false false true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "13A(2)": {
+      "binding": {
+        "section": "13A",
+        "focus": "2",
+        "start": 895,
+        "end": 1322,
+        "text_sha256": "5b92bb3cff1c7358a08e79cd209fec6e1d21664cfbf96ec82fe80b81616e9a1b"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1658.87,
+            "prompt_sha256": "36525e379e46adb346bae9960adcb9868d0bad12ef94e6007f6b840a92758250",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 368,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 144,
+            "load_duration_ns": 132300812,
+            "input_vocabulary": [
+              "protected_information",
+              "omission_false_or_misleading"
+            ]
+          },
+          "error": "name must be a short lowercase identifier"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1403.75,
+            "prompt_sha256": "fe9825785b7065d9ba8848b816fd69d55c9103c5d2a65422c89696da16ef9fb4",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 400,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 122,
+            "load_duration_ns": 136324563,
+            "input_vocabulary": [
+              "protected_information",
+              "omission_false_or_misleading"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "omission_false_or_misleading",
+        "meaning": "the statement would be false or misleading if it did not include such information",
+        "inputs": [
+          "protected_information",
+          "omission_false_or_misleading"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "protected_information",
+              "value": true
+            },
+            {
+              "input": "omission_false_or_misleading",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3",
+        "limitations": [
+          "the legal consequences of omission are not modeled",
+          "the duty to disclose is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "protected_information"
+          },
+          {
+            "var": "omission_false_or_misleading"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 250,
+        "end": 426,
+        "sha256": "f946960da5278c7e2cd6fecc5e0d3ce51c86f4b493f70052b83dc05596be4d77",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_omission_false_or_misleading (arg_protected_information arg_omission_false_or_misleading : Bool) : Bool :=\n  (arg_protected_information && arg_omission_false_or_misleading)\ntheorem candidate_omission_false_or_misleading_has_true_case : candidate_omission_false_or_misleading true true = true := by decide\ntheorem candidate_omission_false_or_misleading_has_false_case : candidate_omission_false_or_misleading false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

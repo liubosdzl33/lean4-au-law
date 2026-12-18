@@ -1,0 +1,401 @@
+{
+  "config": {
+    "source_key": "freedom-of-information-act-1982",
+    "version_id": "C2026C00433",
+    "source_sha256": "0048e3b66d60bb380191bd714eb8dfa5c92aa31b894f35f0ec782b4497e4f32e",
+    "model": "qwen3:8b",
+    "jobs": {
+      "8C(2)": {
+        "section": "8C",
+        "focus": "2",
+        "task": "When is publication beyond what another law permits not required?",
+        "inputs": [
+          "law_restricts_or_prohibits",
+          "publication_permitted_or_required_by_law"
+        ]
+      },
+      "10(2)": {
+        "section": "10",
+        "focus": "2",
+        "task": "Under section 10, when is prejudice from an unpublished rule barred?",
+        "inputs": [
+          "section_scope_applies",
+          "unpublished_rule_applied",
+          "sole_cause",
+          "lawfully_avoidable"
+        ]
+      },
+      "11C(4)": {
+        "section": "11C",
+        "focus": "4",
+        "task": "What conditions are necessary for an agency charge under this subsection?",
+        "inputs": [
+          "direct_download",
+          "specific_cost_reimbursement"
+        ]
+      },
+      "11C(5)": {
+        "section": "11C",
+        "focus": "5",
+        "task": "When must charge details be published in the same way?",
+        "inputs": [
+          "charge_exists"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "8C(2)": {
+      "binding": {
+        "section": "8C",
+        "focus": "2",
+        "start": 191,
+        "end": 463,
+        "text_sha256": "31f7e986733c9644fb024429557e55b6e27673b93e8822ee2c0973b9e9b7028a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1991.51,
+            "prompt_sha256": "091aad0f0daa1f65ba69532d3851dd6ea25491ad7008052bab276879c78042ed",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 338,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 114,
+            "load_duration_ns": 128617886,
+            "input_vocabulary": [
+              "law_restricts_or_prohibits",
+              "publication_permitted_or_required_by_law"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1715.2,
+            "prompt_sha256": "d9b1856c5fc4ceb0b0da17c892057d9841f04fdb4bb5f6d98ff34e9b2e08993b",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 353,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 137,
+            "load_duration_ns": 130578495,
+            "input_vocabulary": [
+              "law_restricts_or_prohibits",
+              "publication_permitted_or_required_by_law"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2124.42,
+            "prompt_sha256": "86e4a400518a5688d8f25aa6d644a9631fdc7662c48b3955a11136d57746f6aa",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 375,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 177,
+            "load_duration_ns": 131264356,
+            "input_vocabulary": [
+              "law_restricts_or_prohibits",
+              "publication_permitted_or_required_by_law"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "publication_required_beyond_law_permits",
+        "meaning": "true means publication is required despite another law permitting it",
+        "inputs": [
+          "law_restricts_or_prohibits",
+          "publication_permitted_or_required_by_law"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "law_restricts_or_prohibits",
+              "value": true
+            },
+            {
+              "input": "publication_permitted_or_required_by_law",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "Does not model the specific content of the enactment or law",
+          "Does not model the nature of the information being published",
+          "Does not model the agency's discretion in cases of conflict"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "law_restricts_or_prohibits"
+          },
+          {
+            "not": {
+              "var": "publication_permitted_or_required_by_law"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 245,
+        "sha256": "866a0ce49e1d007b82fd0a404ae1bb1fce406f0757dfaf992383198a5e971181",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_publication_required_beyond_law_permits (arg_law_restricts_or_prohibits arg_publication_permitted_or_required_by_law : Bool) : Bool :=\n  (arg_law_restricts_or_prohibits && (!arg_publication_permitted_or_required_by_law))\ntheorem candidate_publication_required_beyond_law_permits_has_true_case : candidate_publication_required_beyond_law_permits true false = true := by decide\ntheorem candidate_publication_required_beyond_law_permits_has_false_case : candidate_publication_required_beyond_law_permits false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "10(2)": {
+      "binding": {
+        "section": "10",
+        "focus": "2",
+        "start": 733,
+        "end": 1015,
+        "text_sha256": "5f9a132325adda72d3489e95a599ddc66392bf5ea12ba60dcbf5894030e964a9"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1662.88,
+            "prompt_sha256": "fe777a3af2319819e1d2f8c84411ff15e5f9d77bb8a786261cd018b128499766",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 338,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 149,
+            "load_duration_ns": 128506904,
+            "input_vocabulary": [
+              "section_scope_applies",
+              "unpublished_rule_applied",
+              "sole_cause",
+              "lawfully_avoidable"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1898.42,
+            "prompt_sha256": "ae162d002d28268a76b763890c03b648e9403b47a70d7596527eb7987862082e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 353,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 128,
+            "load_duration_ns": 129567361,
+            "input_vocabulary": [
+              "section_scope_applies",
+              "unpublished_rule_applied",
+              "sole_cause",
+              "lawfully_avoidable"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2464.78,
+            "prompt_sha256": "0288d6e037bcd4a5e1f12d98f02267dab49723d353bd8b33a600dbeb1467441e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 378,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 159,
+            "load_duration_ns": 129271955,
+            "input_vocabulary": [
+              "section_scope_applies",
+              "unpublished_rule_applied",
+              "sole_cause",
+              "lawfully_avoidable"
+            ]
+          },
+          "error": "declare all supplied input names"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2118.78,
+            "prompt_sha256": "0288d6e037bcd4a5e1f12d98f02267dab49723d353bd8b33a600dbeb1467441e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 378,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 162,
+            "load_duration_ns": 137774656,
+            "input_vocabulary": [
+              "section_scope_applies",
+              "unpublished_rule_applied",
+              "sole_cause",
+              "lawfully_avoidable"
+            ]
+          },
+          "error": "declare all supplied input names"
+        }
+      ]
+    },
+    "11C(4)": {
+      "binding": {
+        "section": "11C",
+        "focus": "4",
+        "start": 1412,
+        "end": 1796,
+        "text_sha256": "21fc3389ff8f4700995adf77a3e632da1ad92bb2c6e2abe97c303a6cc0b2518a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2187.87,
+            "prompt_sha256": "9cfcf914948c0af67328961da98e4fa6baefbbed6fb36480a3a041fe14a2e109",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 351,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 177,
+            "load_duration_ns": 127833193,
+            "input_vocabulary": [
+              "direct_download",
+              "specific_cost_reimbursement"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "charge_imposed",
+        "meaning": "true means the agency may impose a charge on a person for accessing the information",
+        "inputs": [
+          "direct_download",
+          "specific_cost_reimbursement"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "direct_download",
+              "value": false
+            },
+            {
+              "input": "specific_cost_reimbursement",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the condition does not account for the nature or extent of the information accessed",
+          "the condition does not specify the threshold for what constitutes a 'specific reproduction cost'",
+          "the condition does not address the possibility of multiple charges or cumulative charges"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "direct_download"
+            }
+          },
+          {
+            "var": "specific_cost_reimbursement"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 383,
+        "sha256": "a6cb29254565218803da9e61abefe1b7bd7419ab9d63bc22d48271c68ac3f844",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_charge_imposed (arg_direct_download arg_specific_cost_reimbursement : Bool) : Bool :=\n  ((!arg_direct_download) && arg_specific_cost_reimbursement)\ntheorem candidate_charge_imposed_has_true_case : candidate_charge_imposed false true = true := by decide\ntheorem candidate_charge_imposed_has_false_case : candidate_charge_imposed false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "11C(5)": {
+      "binding": {
+        "section": "11C",
+        "focus": "5",
+        "start": 1796,
+        "end": 2005,
+        "text_sha256": "ea1f127d29500f18282ec08b339c899455561634085d9ebd5257872d60e83dd1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1786.54,
+            "prompt_sha256": "7a4690677d743d001bcf88f2d74f84c5146e6fa9c1d29223c708665ba58d7abe",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 306,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 115,
+            "load_duration_ns": 129833124,
+            "input_vocabulary": [
+              "charge_exists"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2525.63,
+            "prompt_sha256": "547799cf00ac777ff246a6c4acdffdf16a0fbc68fafa61576fc662d0da536ad4",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 326,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 143,
+            "load_duration_ns": 126660975,
+            "input_vocabulary": [
+              "charge_exists"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "charge_details_published",
+        "meaning": "true means charge details must be published in the same way as the information is published under this section",
+        "inputs": [
+          "charge_exists"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "charge_exists",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "The exact method of publication is not modeled",
+          "The definition of 'same way' is not modeled",
+          "The obligation to publish is conditional on charge existence, but the legal consequences of non-compliance are not modeled"
+        ]
+      },
+      "formula": {
+        "var": "charge_exists"
+      },
+      "evidence": {
+        "start": 0,
+        "end": 181,
+        "sha256": "186dd0dadb46fb71a2cc455f5368dc5a2db29711ade01c02e36b721976933cde",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_charge_details_published (arg_charge_exists : Bool) : Bool :=\n  arg_charge_exists\ntheorem candidate_charge_details_published_has_true_case : candidate_charge_details_published true = true := by decide\ntheorem candidate_charge_details_published_has_false_case : candidate_charge_details_published false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

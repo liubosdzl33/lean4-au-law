@@ -26,6 +26,19 @@
     "manifest": "data/manifest_reviewed_rules.json"
   },
   {
+    "key": "administrative-decisions-judicial-review-act-1977",
+    "title": "Administrative Decisions (Judicial Review) Act 1977",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00448",
+    "date": "2026-09-29",
+    "official_url": "https://www.legislation.gov.au/C2004A01697/2026-09-29/2026-09-29/text/original/epub",
+    "register_url": "https://www.legislation.gov.au/C2004A01697/2026-09-29/2026-09-29/text/original/epub",
+    "model_path": "LeanAuLaw/Commonwealth/AdministrativeJudicialReview.lean",
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceAdministrativeDecisionsJudicialReviewAct1977.lean",
+    "status": "Selected Lean model",
+    "manifest": "data/campaign_manifests/administrative-decisions-judicial-review-act-1977-C2026C00448.json"
+  },
+  {
     "key": "administrative-review-tribunal-act-2024",
     "title": "Administrative Review Tribunal Act 2024",
     "jurisdiction": "Commonwealth",

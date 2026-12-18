@@ -34,7 +34,7 @@ def main():
                 or spec["provision_sha256"] != draft["excerpt_sha256"]
                 or draft["excerpt_truncated"] or not draft["response_json_valid"]):
             raise ValueError(f"draft binding mismatch for {label}")
-        subprocess.run(["python3", "tools/import_reviewed_provision.py", "--spec", str(path), "--check"],
+        subprocess.run(["python3", "tools/check_review_spec_metadata.py", "--spec", str(path)],
                        cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
         specs[label] = digest(path)
     cases = (

@@ -1,0 +1,150 @@
+{
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/code_conduct/code-conduct-classification.json",
+      "reviewed_rule": "code_conduct_classification",
+      "variables": [
+        "is_act",
+        "is_omission",
+        "is_state_of_affairs"
+      ],
+      "candidate_bindings": {
+        "is_act": {
+          "var": "is_act"
+        },
+        "is_omission": {
+          "var": "is_omission"
+        },
+        "is_state_of_affairs": {
+          "var": "is_state_of_affairs"
+        }
+      },
+      "reviewed_bindings": {
+        "isAct": {
+          "var": "is_act"
+        },
+        "isOmission": {
+          "var": "is_omission"
+        },
+        "isStateOfAffairs": {
+          "var": "is_state_of_affairs"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/code_conduct/code-conduct-engagement.json",
+      "reviewed_rule": "code_conduct_engagement",
+      "variables": [
+        "is_act",
+        "is_omission"
+      ],
+      "candidate_bindings": {
+        "is_act": {
+          "var": "is_act"
+        },
+        "is_omission": {
+          "var": "is_omission"
+        }
+      },
+      "reviewed_bindings": {
+        "isAct": {
+          "var": "is_act"
+        },
+        "isOmission": {
+          "var": "is_omission"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/code_conduct/code-conduct-duty-source.json",
+      "reviewed_rule": "code_conduct_duty_source",
+      "variables": [
+        "common_law_duty",
+        "commonwealth_duty",
+        "state_duty",
+        "territory_duty"
+      ],
+      "candidate_bindings": {
+        "commonwealth_duty": {
+          "var": "commonwealth_duty"
+        },
+        "state_duty": {
+          "var": "state_duty"
+        },
+        "territory_duty": {
+          "var": "territory_duty"
+        },
+        "common_law_duty": {
+          "var": "common_law_duty"
+        }
+      },
+      "reviewed_bindings": {
+        "commonwealthDuty": {
+          "var": "commonwealth_duty"
+        },
+        "stateDuty": {
+          "var": "state_duty"
+        },
+        "territoryDuty": {
+          "var": "territory_duty"
+        },
+        "commonLawDuty": {
+          "var": "common_law_duty"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/code_conduct/code-conduct-implied-omission.json",
+      "reviewed_rule": "code_conduct_implied_omission",
+      "variables": [
+        "duty_under_recognised_law",
+        "law_impliedly_covers_omission"
+      ],
+      "candidate_bindings": {
+        "law_impliedly_covers_omission": {
+          "var": "law_impliedly_covers_omission"
+        },
+        "duty_under_recognised_law": {
+          "var": "duty_under_recognised_law"
+        }
+      },
+      "reviewed_bindings": {
+        "lawImpliedlyCoversOmission": {
+          "var": "law_impliedly_covers_omission"
+        },
+        "dutyUnderRecognisedLaw": {
+          "var": "duty_under_recognised_law"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    },
+    {
+      "candidate": "reports/candidates/code_conduct/code-conduct-omission-condition.json",
+      "reviewed_rule": "code_conduct_omission_condition",
+      "variables": [
+        "implied_route_satisfied",
+        "law_makes_omission_physical"
+      ],
+      "candidate_bindings": {
+        "law_makes_omission_physical": {
+          "var": "law_makes_omission_physical"
+        },
+        "implied_route_satisfied": {
+          "var": "implied_route_satisfied"
+        }
+      },
+      "reviewed_bindings": {
+        "lawMakesOmissionPhysical": {
+          "var": "law_makes_omission_physical"
+        },
+        "impliedRouteSatisfied": {
+          "var": "implied_route_satisfied"
+        }
+      },
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review."
+    }
+  ]
+}

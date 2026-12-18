@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "3a313f9b6b9bda4b677fe33f90170fde5b82e6b80b199b21628366461cb4c4e0",
+  "scenarios_sha256": "4b4ab3bb7c0d72bd7dc3b3f09be2f466ec5a8d65b3bdae1bd98469fc2aa4ef07",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -30618,6 +30618,106 @@
           "source_key": "criminal-code-act-1995",
           "provision": "3.1",
           "sha256": "b12556b62a9c1c916625d5aba65d5daa7740d5892e97e690088c3d526cd262cb"
+        }
+      ]
+    },
+    {
+      "id": "code-conduct-engagement-without-conduct",
+      "interpretation": "Engaging in conduct falls within the conduct definition on the supplied classifications.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 6,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_conduct_classification",
+          "source_key": "criminal-code-act-1995",
+          "provision": "4.1",
+          "sha256": "7c36ec4a025b0112ef128507d15549dd572a4ad4e3bc8e00873bceed6ee26dcd"
+        },
+        {
+          "id": "code_conduct_engagement",
+          "source_key": "criminal-code-act-1995",
+          "provision": "4.1",
+          "sha256": "d9c465f64c41c0b5071d4c4d58c2b71e1ee570a3b9b8a275855552f5fc294dc8"
+        }
+      ]
+    },
+    {
+      "id": "code-conduct-state-without-engagement",
+      "interpretation": "A state of affairs may be conduct without being engaging in conduct.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 7,
+      "barred": 2,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "act": false,
+          "omission": false,
+          "state": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_conduct_classification",
+          "source_key": "criminal-code-act-1995",
+          "provision": "4.1",
+          "sha256": "7c36ec4a025b0112ef128507d15549dd572a4ad4e3bc8e00873bceed6ee26dcd"
+        },
+        {
+          "id": "code_conduct_engagement",
+          "source_key": "criminal-code-act-1995",
+          "provision": "4.1",
+          "sha256": "d9c465f64c41c0b5071d4c4d58c2b71e1ee570a3b9b8a275855552f5fc294dc8"
+        }
+      ]
+    },
+    {
+      "id": "code-conduct-implied-without-duty",
+      "interpretation": "The implied omission route requires a recognised legal duty.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_conduct_implied_omission",
+          "source_key": "criminal-code-act-1995",
+          "provision": "4.3",
+          "sha256": "b854acb7f9c91d3181389df5e56c9ff05a7c8dde363ffe9beaff804257660a49"
+        }
+      ]
+    },
+    {
+      "id": "code-conduct-express-without-duty",
+      "interpretation": "The express route can meet the necessary condition without an implied duty route.",
+      "expect": "overlap",
+      "assignments": 8,
+      "enabled": 6,
+      "barred": 1,
+      "overlap": 1,
+      "witnesses": [
+        {
+          "express": true,
+          "route": false,
+          "duty": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "code_conduct_omission_condition",
+          "source_key": "criminal-code-act-1995",
+          "provision": "4.3",
+          "sha256": "8e067b2f5d2c254075aaaa20e0738612b6c2a0af09d0236eee9ddd66a61b8d67"
         }
       ]
     }

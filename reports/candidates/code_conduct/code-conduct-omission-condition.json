@@ -1,0 +1,105 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:30:09.209614+00:00",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "provision": "4.3",
+  "provision_key": "v3:25e4a46777c1d3ee2ccf5386bfc21c72ef83caaa3c2bd5018f95b2215218214d",
+  "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.3 Omissions",
+  "extractor_version": 5,
+  "provision_sha256": "9e21aedd4065ebc1b2c01d79816676c1af97e6d42a53c974d65cb69bd8289992",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 346,
+    "sha256": "9e21aedd4065ebc1b2c01d79816676c1af97e6d42a53c974d65cb69bd8289992"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 4.3 requires the offence law to make omission a physical element or impliedly cover omission of a legally required act. This is a necessary condition. Name the rule code_conduct_omission_condition.",
+  "usage": {
+    "elapsed_ms": 2027.81,
+    "prompt_sha256": "d54d815c5252b6eb752dbbf0a6993e51fcf5fe38b5a82a2e1b7450848565bef5",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 451,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 182,
+    "load_duration_ns": 149193798,
+    "input_vocabulary": [
+      "law_makes_omission_physical",
+      "implied_route_satisfied"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2027.81,
+        "prompt_sha256": "d54d815c5252b6eb752dbbf0a6993e51fcf5fe38b5a82a2e1b7450848565bef5",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 451,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 182,
+        "load_duration_ns": 149193798,
+        "input_vocabulary": [
+          "law_makes_omission_physical",
+          "implied_route_satisfied"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "code_conduct_omission_condition",
+    "meaning": "true means the omission is a physical element of the offence",
+    "inputs": [
+      "law_makes_omission_physical",
+      "implied_route_satisfied"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "law_makes_omission_physical",
+          "value": true
+        }
+      ],
+      [
+        {
+          "input": "implied_route_satisfied",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3, L4",
+    "limitations": [
+      "does not model the duty to act",
+      "does not model the nature of the act omitted",
+      "does not model the legal obligation source (Commonwealth, State, Territory, or common law)"
+    ]
+  },
+  "formula": {
+    "or": [
+      {
+        "var": "law_makes_omission_physical"
+      },
+      {
+        "var": "implied_route_satisfied"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 79,
+    "end": 346,
+    "sha256": "b9ca70af3a2665355335987cc849db330c1d3228b3659db4e463b2c25ab19de1"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 3,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

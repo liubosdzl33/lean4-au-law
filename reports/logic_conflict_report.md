@@ -11,9 +11,15 @@ Australian legislation.
 
 
 The [configured interaction audit](rule_conflict_checks.json) passes all
-1,242 checks. Of these, 206 have expected overlapping routes or effects.
+1,246 checks. Of these, 208 have expected overlapping routes or effects.
 Overlap may indicate a statutory override or distinct effects. It does not
 establish a contradiction. This audit does not cover every Australian law.
+
+## Criminal Code conduct and omissions
+
+Four checks compare conduct with engagement and test the express and implied
+omission routes. Expected overlaps reflect different definitions or routes.
+The [conduct guide](../docs/CODE_CONDUCT.md) describes the supplied findings.
 
 ## Family property and variation
 

@@ -1,0 +1,32 @@
+{
+  "updated_at_utc": "2026-12-18T11:30:09.222808+00:00",
+  "jobs_sha256": "9e7491f0b0613ce46c578871280eb7e85b10af6639df4eb91b97a0b42d60f7e7",
+  "model": "qwen3:8b",
+  "results": [
+    {
+      "name": "code-conduct-classification",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "1659c967fc0670aca345554daf6b48e04862c59fd05c301388b6d3486e97cc0b"
+    },
+    {
+      "name": "code-conduct-engagement",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "b0857a67756a8ac104195881ec020c0cdca6df4cd032e0c95a648d2b3275619f"
+    },
+    {
+      "name": "code-conduct-duty-source",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "ca579ec8693d77d64450224454f8f5a3a3ccc19cd2ebeea0a256ca6697bb4799"
+    },
+    {
+      "name": "code-conduct-implied-omission",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "0b409c23e9bad3c9988e767206ef6d93f2495f3bf99288d26adfde3b677eedcb"
+    },
+    {
+      "name": "code-conduct-omission-condition",
+      "status": "generated_checked_draft",
+      "candidate_sha256": "77228c5cbfbb06a172506e9036f49cc038bcf81ba23ac0905a18fd70ff763720"
+    }
+  ]
+}

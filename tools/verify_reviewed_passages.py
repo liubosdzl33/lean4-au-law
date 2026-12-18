@@ -80,6 +80,7 @@ def verify(evidence: dict, ledger: dict, show: bool) -> tuple[int, int, int]:
         expected = {rid for rid, rule in rules.items()
                     if rule.get("source_key") == source["key"]
                     and rule.get("provision") in item["provisions"]
+                    and rule.get("extractor_version") == item["extractor_version"]
                     and rule.get("provision_key") == item["provisions"][rule["provision"]]["provision_key"]}
         links = item["rule_passages"]
         if set(links) != expected:

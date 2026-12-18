@@ -1,0 +1,113 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:29:15.195329+00:00",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "provision": "4.1",
+  "provision_key": "v3:5a6bb611a49e18072e60db23059e1cc7d33ac07a99504c4442fe0e17456df9af",
+  "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.1 Physical elements",
+  "extractor_version": 5,
+  "provision_sha256": "1eece2fbfe88afc19cef4913ba35eaeba2f39a3fcf7fd41346bd34431a609b15",
+  "focus": "2",
+  "focus_span": {
+    "start": 180,
+    "end": 343,
+    "sha256": "4f29388997321785809a00f8ad369180943568def889abdd52e0131a6df36f0c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 4.1(2) defines conduct to include an act, an omission to perform an act, or a state of affairs. Classifications are supplied. Name the rule code_conduct_classification.",
+  "usage": {
+    "elapsed_ms": 2257.49,
+    "prompt_sha256": "e4cc829e51df6710e5ce80824d3e47501bac3271d67afcdeec363bfa206c47a9",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 417,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 205,
+    "load_duration_ns": 132465881,
+    "input_vocabulary": [
+      "is_act",
+      "is_omission",
+      "is_state_of_affairs"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2257.49,
+        "prompt_sha256": "e4cc829e51df6710e5ce80824d3e47501bac3271d67afcdeec363bfa206c47a9",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 417,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 205,
+        "load_duration_ns": 132465881,
+        "input_vocabulary": [
+          "is_act",
+          "is_omission",
+          "is_state_of_affairs"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "code_conduct_classification",
+    "meaning": "true means the conduct is classified as an act, omission, or state of affairs as defined in the source text.",
+    "inputs": [
+      "is_act",
+      "is_omission",
+      "is_state_of_affairs"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_act",
+          "value": true
+        },
+        {
+          "input": "is_omission",
+          "value": true
+        },
+        {
+          "input": "is_state_of_affairs",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L2, L3, L4",
+    "limitations": [
+      "The source text does not specify how to determine whether a state of affairs is present.",
+      "The source text does not clarify the legal consequences of each classification.",
+      "The source text does not define what constitutes an 'act' or 'omission' in all contexts."
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "is_act"
+      },
+      {
+        "var": "is_omission"
+      },
+      {
+        "var": "is_state_of_affairs"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 198,
+    "end": 315,
+    "sha256": "ecce4f52b66a82dc5cc990964e9b0e4e3fa9a88a0821733d62e2df31367a4e92"
+  },
+  "truth_table_rows": 8,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

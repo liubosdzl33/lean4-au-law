@@ -1,0 +1,123 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:29:36.257902+00:00",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "provision": "4.3",
+  "provision_key": "v3:25e4a46777c1d3ee2ccf5386bfc21c72ef83caaa3c2bd5018f95b2215218214d",
+  "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.3 Omissions",
+  "extractor_version": 5,
+  "provision_sha256": "9e21aedd4065ebc1b2c01d79816676c1af97e6d42a53c974d65cb69bd8289992",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 346,
+    "sha256": "9e21aedd4065ebc1b2c01d79816676c1af97e6d42a53c974d65cb69bd8289992"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 4.3(b) identifies duties under Commonwealth, State, Territory or common law. The existence of a duty is supplied. Name the rule code_conduct_duty_source.",
+  "usage": {
+    "elapsed_ms": 2199.2,
+    "prompt_sha256": "38bc8b69a0d5962eaa2d4c6b198dbac4dd03a4f86a2623f730e2d5b99fc6f8be",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 451,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 201,
+    "load_duration_ns": 136846847,
+    "input_vocabulary": [
+      "commonwealth_duty",
+      "state_duty",
+      "territory_duty",
+      "common_law_duty"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2199.2,
+        "prompt_sha256": "38bc8b69a0d5962eaa2d4c6b198dbac4dd03a4f86a2623f730e2d5b99fc6f8be",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 451,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 201,
+        "load_duration_ns": 136846847,
+        "input_vocabulary": [
+          "commonwealth_duty",
+          "state_duty",
+          "territory_duty",
+          "common_law_duty"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "code_conduct_duty_source",
+    "meaning": "true means the existence of a duty to act is established by law",
+    "inputs": [
+      "commonwealth_duty",
+      "state_duty",
+      "territory_duty",
+      "common_law_duty"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "commonwealth_duty",
+          "value": true
+        },
+        {
+          "input": "state_duty",
+          "value": true
+        },
+        {
+          "input": "territory_duty",
+          "value": true
+        },
+        {
+          "input": "common_law_duty",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4",
+    "limitations": [
+      "does not model the specific legal test for duty of care",
+      "does not model the requirement that the duty must be breached",
+      "does not model the requirement that the omission must be foreseeable"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "commonwealth_duty"
+      },
+      {
+        "var": "state_duty"
+      },
+      {
+        "var": "territory_duty"
+      },
+      {
+        "var": "common_law_duty"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 128,
+    "end": 346,
+    "sha256": "80549bb138967d9ff4104c6a9fb57b509f5dee10975b196e1a5c5cf9560596cc"
+  },
+  "truth_table_rows": 16,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

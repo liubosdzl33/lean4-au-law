@@ -1,0 +1,102 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:29:22.791061+00:00",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "provision": "4.1",
+  "provision_key": "v3:5a6bb611a49e18072e60db23059e1cc7d33ac07a99504c4442fe0e17456df9af",
+  "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.1 Physical elements",
+  "extractor_version": 5,
+  "provision_sha256": "1eece2fbfe88afc19cef4913ba35eaeba2f39a3fcf7fd41346bd34431a609b15",
+  "focus": "2",
+  "focus_span": {
+    "start": 180,
+    "end": 343,
+    "sha256": "4f29388997321785809a00f8ad369180943568def889abdd52e0131a6df36f0c"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. Section 4.1(2) defines engaging in conduct as doing an act or omitting to perform an act. A state of affairs alone does not meet this definition. Name the rule code_conduct_engagement.",
+  "usage": {
+    "elapsed_ms": 1672.4,
+    "prompt_sha256": "8078cb941c9874197268c7943a6b982b64cd31ce9a630d522f863e2afb9132c3",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 414,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 152,
+    "load_duration_ns": 133364795,
+    "input_vocabulary": [
+      "is_act",
+      "is_omission"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 1672.4,
+        "prompt_sha256": "8078cb941c9874197268c7943a6b982b64cd31ce9a630d522f863e2afb9132c3",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 414,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 152,
+        "load_duration_ns": 133364795,
+        "input_vocabulary": [
+          "is_act",
+          "is_omission"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "code_conduct_engagement",
+    "meaning": "true means the subject does an act or omits to perform an act",
+    "inputs": [
+      "is_act",
+      "is_omission"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "is_act",
+          "value": true
+        },
+        {
+          "input": "is_omission",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L4, L5",
+    "limitations": [
+      "state_of_affairs is not modeled as a form of conduct engagement",
+      "the definition of 'conduct' includes state of affairs, but this is not captured in the gate"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "is_act"
+      },
+      {
+        "var": "is_omission"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 298,
+    "end": 343,
+    "sha256": "5260b9dfd6cdb7688f203a45fe93aca739096c017c5f0f6b8bdd8b29134157a4"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

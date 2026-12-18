@@ -50479,6 +50479,155 @@
       },
       "expect": "disjoint",
       "interpretation": "The selected permission concerns different physical elements."
+    },
+    {
+      "id": "code-conduct-engagement-without-conduct",
+      "variables": [
+        "act",
+        "omission",
+        "state"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "code_conduct_engagement",
+          "inputs": {
+            "isAct": {
+              "var": "act"
+            },
+            "isOmission": {
+              "var": "omission"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "code_conduct_classification",
+            "inputs": {
+              "isAct": {
+                "var": "act"
+              },
+              "isOmission": {
+                "var": "omission"
+              },
+              "isStateOfAffairs": {
+                "var": "state"
+              }
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Engaging in conduct falls within the conduct definition on the supplied classifications."
+    },
+    {
+      "id": "code-conduct-state-without-engagement",
+      "variables": [
+        "act",
+        "omission",
+        "state"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "code_conduct_classification",
+          "inputs": {
+            "isAct": {
+              "var": "act"
+            },
+            "isOmission": {
+              "var": "omission"
+            },
+            "isStateOfAffairs": {
+              "var": "state"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "rule": {
+            "id": "code_conduct_engagement",
+            "inputs": {
+              "isAct": {
+                "var": "act"
+              },
+              "isOmission": {
+                "var": "omission"
+              }
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A state of affairs may be conduct without being engaging in conduct."
+    },
+    {
+      "id": "code-conduct-implied-without-duty",
+      "variables": [
+        "implied",
+        "duty"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "code_conduct_implied_omission",
+          "inputs": {
+            "lawImpliedlyCoversOmission": {
+              "var": "implied"
+            },
+            "dutyUnderRecognisedLaw": {
+              "var": "duty"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "duty"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The implied omission route requires a recognised legal duty."
+    },
+    {
+      "id": "code-conduct-express-without-duty",
+      "variables": [
+        "express",
+        "route",
+        "duty"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "code_conduct_omission_condition",
+          "inputs": {
+            "lawMakesOmissionPhysical": {
+              "var": "express"
+            },
+            "impliedRouteSatisfied": {
+              "var": "route"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "var": "express"
+          },
+          {
+            "not": {
+              "var": "duty"
+            }
+          },
+          {
+            "not": {
+              "var": "route"
+            }
+          }
+        ]
+      },
+      "expect": "overlap",
+      "interpretation": "The express route can meet the necessary condition without an implied duty route."
     }
   ]
 }

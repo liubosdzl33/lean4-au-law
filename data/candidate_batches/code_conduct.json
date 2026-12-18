@@ -1,0 +1,67 @@
+{
+  "jobs": [
+    {
+      "name": "code-conduct-classification",
+      "source_key": "criminal-code-act-1995",
+      "provision_key": "v3:5a6bb611a49e18072e60db23059e1cc7d33ac07a99504c4442fe0e17456df9af",
+      "focus": "2",
+      "task": "Propose this gate for review. Section 4.1(2) defines conduct to include an act, an omission to perform an act, or a state of affairs. Classifications are supplied. Name the rule code_conduct_classification.",
+      "input_vocabulary": [
+        "is_act",
+        "is_omission",
+        "is_state_of_affairs"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "code-conduct-engagement",
+      "source_key": "criminal-code-act-1995",
+      "provision_key": "v3:5a6bb611a49e18072e60db23059e1cc7d33ac07a99504c4442fe0e17456df9af",
+      "focus": "2",
+      "task": "Propose this gate for review. Section 4.1(2) defines engaging in conduct as doing an act or omitting to perform an act. A state of affairs alone does not meet this definition. Name the rule code_conduct_engagement.",
+      "input_vocabulary": [
+        "is_act",
+        "is_omission"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "code-conduct-duty-source",
+      "source_key": "criminal-code-act-1995",
+      "provision_key": "v3:25e4a46777c1d3ee2ccf5386bfc21c72ef83caaa3c2bd5018f95b2215218214d",
+      "focus": "",
+      "task": "Propose this gate for review. Section 4.3(b) identifies duties under Commonwealth, State, Territory or common law. The existence of a duty is supplied. Name the rule code_conduct_duty_source.",
+      "input_vocabulary": [
+        "commonwealth_duty",
+        "state_duty",
+        "territory_duty",
+        "common_law_duty"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "code-conduct-implied-omission",
+      "source_key": "criminal-code-act-1995",
+      "provision_key": "v3:25e4a46777c1d3ee2ccf5386bfc21c72ef83caaa3c2bd5018f95b2215218214d",
+      "focus": "",
+      "task": "Propose this gate for review. The implied route under section 4.3(b) requires both implied provision for the omission and a duty under a recognised law. Name the rule code_conduct_implied_omission.",
+      "input_vocabulary": [
+        "law_impliedly_covers_omission",
+        "duty_under_recognised_law"
+      ],
+      "constrain_evidence": true
+    },
+    {
+      "name": "code-conduct-omission-condition",
+      "source_key": "criminal-code-act-1995",
+      "provision_key": "v3:25e4a46777c1d3ee2ccf5386bfc21c72ef83caaa3c2bd5018f95b2215218214d",
+      "focus": "",
+      "task": "Propose this gate for review. Section 4.3 requires the offence law to make omission a physical element or impliedly cover omission of a legally required act. This is a necessary condition. Name the rule code_conduct_omission_condition.",
+      "input_vocabulary": [
+        "law_makes_omission_physical",
+        "implied_route_satisfied"
+      ],
+      "constrain_evidence": true
+    }
+  ]
+}

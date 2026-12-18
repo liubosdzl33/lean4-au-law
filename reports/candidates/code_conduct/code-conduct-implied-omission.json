@@ -1,0 +1,103 @@
+{
+  "status": "unreviewed",
+  "created_at_utc": "2026-12-18T11:29:42.108236+00:00",
+  "source": {
+    "key": "criminal-code-act-1995",
+    "title": "Criminal Code Act 1995",
+    "version_id": "C2026C00550",
+    "url": "https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub",
+    "sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427"
+  },
+  "provision": "4.3",
+  "provision_key": "v3:25e4a46777c1d3ee2ccf5386bfc21c72ef83caaa3c2bd5018f95b2215218214d",
+  "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.3 Omissions",
+  "extractor_version": 5,
+  "provision_sha256": "9e21aedd4065ebc1b2c01d79816676c1af97e6d42a53c974d65cb69bd8289992",
+  "focus": "",
+  "focus_span": {
+    "start": 0,
+    "end": 346,
+    "sha256": "9e21aedd4065ebc1b2c01d79816676c1af97e6d42a53c974d65cb69bd8289992"
+  },
+  "model": "qwen3:8b",
+  "requested_gate": "Propose this gate for review. The implied route under section 4.3(b) requires both implied provision for the omission and a duty under a recognised law. Name the rule code_conduct_implied_omission.",
+  "usage": {
+    "elapsed_ms": 2211.86,
+    "prompt_sha256": "86a413deafdf889461096e3d1a554e018b35a287061f52e85cae8325d9683d30",
+    "prompt_variant": "boolean-line-enum-v1",
+    "prompt_tokens": 451,
+    "prompt_cached_tokens": null,
+    "generated_tokens": 207,
+    "load_duration_ns": 138668405,
+    "input_vocabulary": [
+      "law_impliedly_covers_omission",
+      "duty_under_recognised_law"
+    ]
+  },
+  "attempts": [
+    {
+      "usage": {
+        "elapsed_ms": 2211.86,
+        "prompt_sha256": "86a413deafdf889461096e3d1a554e018b35a287061f52e85cae8325d9683d30",
+        "prompt_variant": "boolean-line-enum-v1",
+        "prompt_tokens": 451,
+        "prompt_cached_tokens": null,
+        "generated_tokens": 207,
+        "load_duration_ns": 138668405,
+        "input_vocabulary": [
+          "law_impliedly_covers_omission",
+          "duty_under_recognised_law"
+        ]
+      },
+      "validation_error": null
+    }
+  ],
+  "candidate": {
+    "name": "code_conduct_implied_omission",
+    "meaning": "true means the omission is a physical element of the offence under the implied route",
+    "inputs": [
+      "law_impliedly_covers_omission",
+      "duty_under_recognised_law"
+    ],
+    "any_of": [
+      [
+        {
+          "input": "law_impliedly_covers_omission",
+          "value": true
+        },
+        {
+          "input": "duty_under_recognised_law",
+          "value": true
+        }
+      ]
+    ],
+    "evidence": "L3, L4",
+    "limitations": [
+      "the existence of a duty under a recognised law is not sufficient on its own",
+      "the law creating the offence must also imply coverage of the omission",
+      "the duty must be established by law of the Commonwealth, a State, a Territory, or at common law"
+    ]
+  },
+  "formula": {
+    "and": [
+      {
+        "var": "law_impliedly_covers_omission"
+      },
+      {
+        "var": "duty_under_recognised_law"
+      }
+    ]
+  },
+  "evidence_span": {
+    "start": 79,
+    "end": 346,
+    "sha256": "b9ca70af3a2665355335987cc849db330c1d3228b3659db4e463b2c25ab19de1"
+  },
+  "truth_table_rows": 4,
+  "true_rows": 1,
+  "lean_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limits": "The candidate and its evidence have not been reviewed for legal fidelity."
+}

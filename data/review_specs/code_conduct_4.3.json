@@ -1,0 +1,96 @@
+{
+  "source_key": "criminal-code-act-1995",
+  "version_id": "C2026C00550",
+  "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+  "provision": "4.3",
+  "provision_key": "v3:25e4a46777c1d3ee2ccf5386bfc21c72ef83caaa3c2bd5018f95b2215218214d",
+  "provision_sha256": "9e21aedd4065ebc1b2c01d79816676c1af97e6d42a53c974d65cb69bd8289992",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "4.3": {
+      "start": 0,
+      "end": 346,
+      "sha256": "9e21aedd4065ebc1b2c01d79816676c1af97e6d42a53c974d65cb69bd8289992"
+    }
+  },
+  "rules": [
+    {
+      "id": "code_conduct_duty_source",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "commonwealthDuty",
+        "stateDuty",
+        "territoryDuty",
+        "commonLawDuty"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "commonwealthDuty"
+          },
+          {
+            "var": "stateDuty"
+          },
+          {
+            "var": "territoryDuty"
+          },
+          {
+            "var": "commonLawDuty"
+          }
+        ]
+      },
+      "review_note": "Section 4.3(b) identifies duties under Commonwealth, State, Territory or common law. The existence of a duty is supplied.",
+      "passage_ids": [
+        "4.3"
+      ]
+    },
+    {
+      "id": "code_conduct_implied_omission",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "lawImpliedlyCoversOmission",
+        "dutyUnderRecognisedLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lawImpliedlyCoversOmission"
+          },
+          {
+            "var": "dutyUnderRecognisedLaw"
+          }
+        ]
+      },
+      "review_note": "The implied route under section 4.3(b) requires both implied provision for the omission and a duty under a recognised law.",
+      "passage_ids": [
+        "4.3"
+      ]
+    },
+    {
+      "id": "code_conduct_omission_condition",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "lawMakesOmissionPhysical",
+        "impliedRouteSatisfied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "lawMakesOmissionPhysical"
+          },
+          {
+            "var": "impliedRouteSatisfied"
+          }
+        ]
+      },
+      "review_note": "Section 4.3 requires the offence law to make omission a physical element or impliedly cover omission of a legally required act. This is a necessary condition.",
+      "passage_ids": [
+        "4.3"
+      ]
+    }
+  ]
+}

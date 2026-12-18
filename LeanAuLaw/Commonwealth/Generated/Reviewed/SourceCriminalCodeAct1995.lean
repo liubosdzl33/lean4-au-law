@@ -11101,6 +11101,105 @@ theorem code_foundation_missing_fault_depends_on_oneFaultProved :
 theorem code_foundation_missing_fault_rejecting_assignment :
     code_foundation_missing_fault false false false = false := rfl
 
+/- Reviewed on 2026-12-18. Section 4.1(2) defines conduct to include an act, an omission to perform an act, or a state of affairs. Classifications are supplied.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.1 Physical elements / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 1eece2fbfe88afc19cef4913ba35eaeba2f39a3fcf7fd41346bd34431a609b15. -/
+def code_conduct_classification (isAct isOmission isStateOfAffairs : Bool) : Bool :=
+  (isAct || isOmission || isStateOfAffairs)
+theorem code_conduct_classification_satisfying_assignment :
+    code_conduct_classification false false true = true := rfl
+theorem code_conduct_classification_depends_on_isAct :
+    (code_conduct_classification false false false = false) ∧
+      code_conduct_classification true false false = true := by constructor <;> rfl
+theorem code_conduct_classification_depends_on_isOmission :
+    (code_conduct_classification false false false = false) ∧
+      code_conduct_classification false true false = true := by constructor <;> rfl
+theorem code_conduct_classification_depends_on_isStateOfAffairs :
+    (code_conduct_classification false false false = false) ∧
+      code_conduct_classification false false true = true := by constructor <;> rfl
+theorem code_conduct_classification_rejecting_assignment :
+    code_conduct_classification false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 4.1(2) defines engaging in conduct as doing an act or omitting to perform an act. A state of affairs alone does not meet this definition.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.1 Physical elements / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 1eece2fbfe88afc19cef4913ba35eaeba2f39a3fcf7fd41346bd34431a609b15. -/
+def code_conduct_engagement (isAct isOmission : Bool) : Bool :=
+  (isAct || isOmission)
+theorem code_conduct_engagement_satisfying_assignment :
+    code_conduct_engagement false true = true := rfl
+theorem code_conduct_engagement_depends_on_isAct :
+    (code_conduct_engagement false false = false) ∧
+      code_conduct_engagement true false = true := by constructor <;> rfl
+theorem code_conduct_engagement_depends_on_isOmission :
+    (code_conduct_engagement false false = false) ∧
+      code_conduct_engagement false true = true := by constructor <;> rfl
+theorem code_conduct_engagement_rejecting_assignment :
+    code_conduct_engagement false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 4.3(b) identifies duties under Commonwealth, State, Territory or common law. The existence of a duty is supplied.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.3 Omissions.
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 9e21aedd4065ebc1b2c01d79816676c1af97e6d42a53c974d65cb69bd8289992. -/
+def code_conduct_duty_source (commonwealthDuty stateDuty territoryDuty commonLawDuty : Bool) : Bool :=
+  (commonwealthDuty || stateDuty || territoryDuty || commonLawDuty)
+theorem code_conduct_duty_source_satisfying_assignment :
+    code_conduct_duty_source false false false true = true := rfl
+theorem code_conduct_duty_source_depends_on_commonwealthDuty :
+    (code_conduct_duty_source false false false false = false) ∧
+      code_conduct_duty_source true false false false = true := by constructor <;> rfl
+theorem code_conduct_duty_source_depends_on_stateDuty :
+    (code_conduct_duty_source false false false false = false) ∧
+      code_conduct_duty_source false true false false = true := by constructor <;> rfl
+theorem code_conduct_duty_source_depends_on_territoryDuty :
+    (code_conduct_duty_source false false false false = false) ∧
+      code_conduct_duty_source false false true false = true := by constructor <;> rfl
+theorem code_conduct_duty_source_depends_on_commonLawDuty :
+    (code_conduct_duty_source false false false false = false) ∧
+      code_conduct_duty_source false false false true = true := by constructor <;> rfl
+theorem code_conduct_duty_source_rejecting_assignment :
+    code_conduct_duty_source false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The implied route under section 4.3(b) requires both implied provision for the omission and a duty under a recognised law.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.3 Omissions.
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 9e21aedd4065ebc1b2c01d79816676c1af97e6d42a53c974d65cb69bd8289992. -/
+def code_conduct_implied_omission (lawImpliedlyCoversOmission dutyUnderRecognisedLaw : Bool) : Bool :=
+  (lawImpliedlyCoversOmission && dutyUnderRecognisedLaw)
+theorem code_conduct_implied_omission_satisfying_assignment :
+    code_conduct_implied_omission true true = true := rfl
+theorem code_conduct_implied_omission_depends_on_lawImpliedlyCoversOmission :
+    (code_conduct_implied_omission false true = false) ∧
+      code_conduct_implied_omission true true = true := by constructor <;> rfl
+theorem code_conduct_implied_omission_depends_on_dutyUnderRecognisedLaw :
+    (code_conduct_implied_omission true false = false) ∧
+      code_conduct_implied_omission true true = true := by constructor <;> rfl
+theorem code_conduct_implied_omission_rejecting_assignment :
+    code_conduct_implied_omission false false = false := rfl
+
+/- Reviewed on 2026-12-18. Section 4.3 requires the offence law to make omission a physical element or impliedly cover omission of a legally required act. This is a necessary condition.
+   Source: Criminal Code Act 1995, C2026C00550, Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.3 Omissions.
+   Source URL: https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub
+   Source SHA-256: e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427
+   Extracted provision SHA-256: 9e21aedd4065ebc1b2c01d79816676c1af97e6d42a53c974d65cb69bd8289992. -/
+def code_conduct_omission_condition (lawMakesOmissionPhysical impliedRouteSatisfied : Bool) : Bool :=
+  (lawMakesOmissionPhysical || impliedRouteSatisfied)
+theorem code_conduct_omission_condition_satisfying_assignment :
+    code_conduct_omission_condition false true = true := rfl
+theorem code_conduct_omission_condition_depends_on_lawMakesOmissionPhysical :
+    (code_conduct_omission_condition false false = false) ∧
+      code_conduct_omission_condition true false = true := by constructor <;> rfl
+theorem code_conduct_omission_condition_depends_on_impliedRouteSatisfied :
+    (code_conduct_omission_condition false false = false) ∧
+      code_conduct_omission_condition false true = true := by constructor <;> rfl
+theorem code_conduct_omission_condition_rejecting_assignment :
+    code_conduct_omission_condition false false = false := rfl
+
 def criminal_code_act_1995_s4_1_physical_element_category_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -16584,5 +16683,65 @@ theorem code_foundation_missing_fault_input_assignments_are_distinct : (booleanA
 theorem code_foundation_missing_fault_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem code_foundation_missing_fault_truth_table_true_count : booleanTrueCount code_foundation_missing_fault_truth_table = 1 := by decide
 theorem code_foundation_missing_fault_truth_table_false_count : booleanFalseCount code_foundation_missing_fault_truth_table = 7 := by decide
+
+def code_conduct_classification_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [isAct, isOmission, isStateOfAffairs] =>
+        code_conduct_classification isAct isOmission isStateOfAffairs
+    | _ => false)
+theorem code_conduct_classification_truth_table_row_count : code_conduct_classification_truth_table.length = 8 := by simp [code_conduct_classification_truth_table, booleanAssignments_length]
+theorem code_conduct_classification_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem code_conduct_classification_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem code_conduct_classification_truth_table_true_count : booleanTrueCount code_conduct_classification_truth_table = 7 := by decide
+theorem code_conduct_classification_truth_table_false_count : booleanFalseCount code_conduct_classification_truth_table = 1 := by decide
+
+def code_conduct_engagement_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [isAct, isOmission] =>
+        code_conduct_engagement isAct isOmission
+    | _ => false)
+theorem code_conduct_engagement_truth_table_row_count : code_conduct_engagement_truth_table.length = 4 := by simp [code_conduct_engagement_truth_table, booleanAssignments_length]
+theorem code_conduct_engagement_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem code_conduct_engagement_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem code_conduct_engagement_truth_table_true_count : booleanTrueCount code_conduct_engagement_truth_table = 3 := by decide
+theorem code_conduct_engagement_truth_table_false_count : booleanFalseCount code_conduct_engagement_truth_table = 1 := by decide
+
+def code_conduct_duty_source_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [commonwealthDuty, stateDuty, territoryDuty, commonLawDuty] =>
+        code_conduct_duty_source commonwealthDuty stateDuty territoryDuty commonLawDuty
+    | _ => false)
+theorem code_conduct_duty_source_truth_table_row_count : code_conduct_duty_source_truth_table.length = 16 := by simp [code_conduct_duty_source_truth_table, booleanAssignments_length]
+theorem code_conduct_duty_source_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem code_conduct_duty_source_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem code_conduct_duty_source_truth_table_true_count : booleanTrueCount code_conduct_duty_source_truth_table = 15 := by decide
+theorem code_conduct_duty_source_truth_table_false_count : booleanFalseCount code_conduct_duty_source_truth_table = 1 := by decide
+
+def code_conduct_implied_omission_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [lawImpliedlyCoversOmission, dutyUnderRecognisedLaw] =>
+        code_conduct_implied_omission lawImpliedlyCoversOmission dutyUnderRecognisedLaw
+    | _ => false)
+theorem code_conduct_implied_omission_truth_table_row_count : code_conduct_implied_omission_truth_table.length = 4 := by simp [code_conduct_implied_omission_truth_table, booleanAssignments_length]
+theorem code_conduct_implied_omission_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem code_conduct_implied_omission_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem code_conduct_implied_omission_truth_table_true_count : booleanTrueCount code_conduct_implied_omission_truth_table = 1 := by decide
+theorem code_conduct_implied_omission_truth_table_false_count : booleanFalseCount code_conduct_implied_omission_truth_table = 3 := by decide
+
+def code_conduct_omission_condition_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [lawMakesOmissionPhysical, impliedRouteSatisfied] =>
+        code_conduct_omission_condition lawMakesOmissionPhysical impliedRouteSatisfied
+    | _ => false)
+theorem code_conduct_omission_condition_truth_table_row_count : code_conduct_omission_condition_truth_table.length = 4 := by simp [code_conduct_omission_condition_truth_table, booleanAssignments_length]
+theorem code_conduct_omission_condition_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem code_conduct_omission_condition_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem code_conduct_omission_condition_truth_table_true_count : booleanTrueCount code_conduct_omission_condition_truth_table = 3 := by decide
+theorem code_conduct_omission_condition_truth_table_false_count : booleanFalseCount code_conduct_omission_condition_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

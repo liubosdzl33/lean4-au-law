@@ -21,6 +21,13 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check Criminal Code conduct
+        run: |
+          python3 tools/check_review_spec_links.py data/review_specs/code_conduct_*.json
+          python3 tools/check_code_conduct.py --check --verify-lean
+          python3 tools/compare_draft_bindings.py --bindings data/draft_bindings/code_conduct.json --output reports/code_conduct_comparisons.json --check
+          python3 tools/audit_draft_usage.py --batch reports/code_conduct_checkpoint.json,reports/candidates/code_conduct --output reports/code_conduct_usage.json --check
+          for candidate in reports/candidates/code_conduct/*.lean; do lake env lean "$candidate"; done
       - name: Check Criminal Code foundations
         run: |
           python3 tools/check_review_spec_links.py data/review_specs/code_foundation_*.json

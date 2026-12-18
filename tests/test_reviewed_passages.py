@@ -1,10 +1,35 @@
 import unittest
+from unittest.mock import patch
 
 from tools.generate_reviewed_rules import matches_reviewed_locator
 from tools.import_reviewed_provision import digest, rules_requiring_links, validate_passage
+from tools.verify_reviewed_passages import verify
 
 
 class ReviewedPassageTests(unittest.TestCase):
+    def test_verifier_keeps_legacy_extractor_bindings_separate(self):
+        text = "4.1 Physical elements"
+        source = {"key": "act", "version_id": "v1", "sha256": "hash", "format": "epub"}
+        provision = {"label": "4.1", "provision_key": "key", "text": text}
+        pin = {"provision_key": "key", "text_sha256": digest(text),
+               "passages": {"4.1": {"start": 0, "end": len(text), "sha256": digest(text)}}}
+        evidence = {"schema_version": 1, "sources": [{
+            "manifest": "data/manifest_reviewed_rules.json", "source_key": "act",
+            "version_id": "v1", "source_sha256": "hash", "extractor_version": 5,
+            "provisions": {"4.1": pin}, "rule_passages": {"current": ["4.1"]}}]}
+        common = {"source_key": "act", "provision": "4.1", "provision_key": "key",
+                  "excerpt_sha256": digest(text)}
+        ledger = {"rules": [{**common, "id": "legacy", "extractor_version": 3},
+                            {**common, "id": "current", "extractor_version": 5}]}
+        with patch("tools.verify_reviewed_passages.read_json", return_value={}), \
+             patch("tools.verify_reviewed_passages.validate_manifest", return_value=[source]), \
+             patch("tools.verify_reviewed_passages.load_local_source", return_value=b""), \
+             patch("tools.verify_reviewed_passages.extract_provisions", return_value=[provision]):
+            self.assertEqual(verify(evidence, ledger, False), (1, 1, 1))
+            evidence["sources"][0]["rule_passages"] = {}
+            with self.assertRaisesRegex(ValueError, "missing=.*current"):
+                verify(evidence, ledger, False)
+
     def test_links_are_scoped_to_the_passage_extractor(self):
         common = {"source_key": "act", "provision": "36-10", "provision_key": "key"}
         rules = [{**common, "id": "legacy", "extractor_version": 3},

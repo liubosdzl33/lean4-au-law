@@ -6,6 +6,7 @@ const site = dirname(dirname(fileURLToPath(import.meta.url)));
 const root = dirname(site);
 const content = join(site, 'public/content');
 const curated = {
+  'docs/CODE_CONDUCT.md': ['Legal models', 'Criminal Code conduct and omissions', 'Physical-element definitions, legal duties and voluntariness conditions.'],
   'docs/CODE_FOUNDATIONS.md': ['Legal models', 'Criminal Code foundations', 'Chapter scope, physical and fault elements, and proof requirements.'],
   'docs/JUDICIARY_REVIEW.md': ['Legal models', 'Indictments, reserved questions and appeals', 'Judiciary Act reservation, judgment and appeal screens.'],
   'docs/JUDICIARY_FEDERAL_PROCEDURE.md': ['Legal models', 'Federal Court criminal procedure', 'Judiciary Act committal, venue and applicable-law screens.'],

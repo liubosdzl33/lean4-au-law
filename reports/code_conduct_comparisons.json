@@ -1,0 +1,539 @@
+{
+  "method": "Exhaustive Boolean comparison under supplied bindings and domain.",
+  "limits": "Agreement does not establish source fidelity. No drafts are approved.",
+  "comparisons": [
+    {
+      "candidate": "reports/candidates/code_conduct/code-conduct-classification.json",
+      "candidate_sha256": "1659c967fc0670aca345554daf6b48e04862c59fd05c301388b6d3486e97cc0b",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "provision_key": "v3:5a6bb611a49e18072e60db23059e1cc7d33ac07a99504c4442fe0e17456df9af",
+      "reviewed_rule": "code_conduct_classification",
+      "reviewed_formula_sha256": "0edcbd8c2a119f3e25ba1432e45adf9459bebed74100406402df36a85b145500",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 8,
+      "differences": 6,
+      "counterexamples": [
+        {
+          "assignment": {
+            "is_act": false,
+            "is_omission": false,
+            "is_state_of_affairs": true
+          },
+          "candidate_inputs": {
+            "is_act": false,
+            "is_omission": false,
+            "is_state_of_affairs": true
+          },
+          "reviewed_inputs": {
+            "isAct": false,
+            "isOmission": false,
+            "isStateOfAffairs": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "is_act": false,
+            "is_omission": true,
+            "is_state_of_affairs": false
+          },
+          "candidate_inputs": {
+            "is_act": false,
+            "is_omission": true,
+            "is_state_of_affairs": false
+          },
+          "reviewed_inputs": {
+            "isAct": false,
+            "isOmission": true,
+            "isStateOfAffairs": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "is_act": false,
+            "is_omission": true,
+            "is_state_of_affairs": true
+          },
+          "candidate_inputs": {
+            "is_act": false,
+            "is_omission": true,
+            "is_state_of_affairs": true
+          },
+          "reviewed_inputs": {
+            "isAct": false,
+            "isOmission": true,
+            "isStateOfAffairs": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "is_act": true,
+            "is_omission": false,
+            "is_state_of_affairs": false
+          },
+          "candidate_inputs": {
+            "is_act": true,
+            "is_omission": false,
+            "is_state_of_affairs": false
+          },
+          "reviewed_inputs": {
+            "isAct": true,
+            "isOmission": false,
+            "isStateOfAffairs": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "is_act": true,
+            "is_omission": false,
+            "is_state_of_affairs": true
+          },
+          "candidate_inputs": {
+            "is_act": true,
+            "is_omission": false,
+            "is_state_of_affairs": true
+          },
+          "reviewed_inputs": {
+            "isAct": true,
+            "isOmission": false,
+            "isStateOfAffairs": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "is_act": true,
+            "is_omission": true,
+            "is_state_of_affairs": false
+          },
+          "candidate_inputs": {
+            "is_act": true,
+            "is_omission": true,
+            "is_state_of_affairs": false
+          },
+          "reviewed_inputs": {
+            "isAct": true,
+            "isOmission": true,
+            "isStateOfAffairs": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/code_conduct/code-conduct-engagement.json",
+      "candidate_sha256": "b0857a67756a8ac104195881ec020c0cdca6df4cd032e0c95a648d2b3275619f",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "provision_key": "v3:5a6bb611a49e18072e60db23059e1cc7d33ac07a99504c4442fe0e17456df9af",
+      "reviewed_rule": "code_conduct_engagement",
+      "reviewed_formula_sha256": "0ca4749183cb1c5bd914b449a0353b3a73de133a330e126ef069de910d7367ff",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 2,
+      "counterexamples": [
+        {
+          "assignment": {
+            "is_act": false,
+            "is_omission": true
+          },
+          "candidate_inputs": {
+            "is_act": false,
+            "is_omission": true
+          },
+          "reviewed_inputs": {
+            "isAct": false,
+            "isOmission": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "is_act": true,
+            "is_omission": false
+          },
+          "candidate_inputs": {
+            "is_act": true,
+            "is_omission": false
+          },
+          "reviewed_inputs": {
+            "isAct": true,
+            "isOmission": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/code_conduct/code-conduct-duty-source.json",
+      "candidate_sha256": "ca579ec8693d77d64450224454f8f5a3a3ccc19cd2ebeea0a256ca6697bb4799",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "provision_key": "v3:25e4a46777c1d3ee2ccf5386bfc21c72ef83caaa3c2bd5018f95b2215218214d",
+      "reviewed_rule": "code_conduct_duty_source",
+      "reviewed_formula_sha256": "5cd928863be9844f78c012e550d6e5c8ef8989bfcde9b2ed4c7f56e32b96d24d",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 16,
+      "differences": 14,
+      "counterexamples": [
+        {
+          "assignment": {
+            "common_law_duty": false,
+            "commonwealth_duty": false,
+            "state_duty": false,
+            "territory_duty": true
+          },
+          "candidate_inputs": {
+            "commonwealth_duty": false,
+            "state_duty": false,
+            "territory_duty": true,
+            "common_law_duty": false
+          },
+          "reviewed_inputs": {
+            "commonwealthDuty": false,
+            "stateDuty": false,
+            "territoryDuty": true,
+            "commonLawDuty": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "common_law_duty": false,
+            "commonwealth_duty": false,
+            "state_duty": true,
+            "territory_duty": false
+          },
+          "candidate_inputs": {
+            "commonwealth_duty": false,
+            "state_duty": true,
+            "territory_duty": false,
+            "common_law_duty": false
+          },
+          "reviewed_inputs": {
+            "commonwealthDuty": false,
+            "stateDuty": true,
+            "territoryDuty": false,
+            "commonLawDuty": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "common_law_duty": false,
+            "commonwealth_duty": false,
+            "state_duty": true,
+            "territory_duty": true
+          },
+          "candidate_inputs": {
+            "commonwealth_duty": false,
+            "state_duty": true,
+            "territory_duty": true,
+            "common_law_duty": false
+          },
+          "reviewed_inputs": {
+            "commonwealthDuty": false,
+            "stateDuty": true,
+            "territoryDuty": true,
+            "commonLawDuty": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "common_law_duty": false,
+            "commonwealth_duty": true,
+            "state_duty": false,
+            "territory_duty": false
+          },
+          "candidate_inputs": {
+            "commonwealth_duty": true,
+            "state_duty": false,
+            "territory_duty": false,
+            "common_law_duty": false
+          },
+          "reviewed_inputs": {
+            "commonwealthDuty": true,
+            "stateDuty": false,
+            "territoryDuty": false,
+            "commonLawDuty": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "common_law_duty": false,
+            "commonwealth_duty": true,
+            "state_duty": false,
+            "territory_duty": true
+          },
+          "candidate_inputs": {
+            "commonwealth_duty": true,
+            "state_duty": false,
+            "territory_duty": true,
+            "common_law_duty": false
+          },
+          "reviewed_inputs": {
+            "commonwealthDuty": true,
+            "stateDuty": false,
+            "territoryDuty": true,
+            "commonLawDuty": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "common_law_duty": false,
+            "commonwealth_duty": true,
+            "state_duty": true,
+            "territory_duty": false
+          },
+          "candidate_inputs": {
+            "commonwealth_duty": true,
+            "state_duty": true,
+            "territory_duty": false,
+            "common_law_duty": false
+          },
+          "reviewed_inputs": {
+            "commonwealthDuty": true,
+            "stateDuty": true,
+            "territoryDuty": false,
+            "commonLawDuty": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "common_law_duty": false,
+            "commonwealth_duty": true,
+            "state_duty": true,
+            "territory_duty": true
+          },
+          "candidate_inputs": {
+            "commonwealth_duty": true,
+            "state_duty": true,
+            "territory_duty": true,
+            "common_law_duty": false
+          },
+          "reviewed_inputs": {
+            "commonwealthDuty": true,
+            "stateDuty": true,
+            "territoryDuty": true,
+            "commonLawDuty": false
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "common_law_duty": true,
+            "commonwealth_duty": false,
+            "state_duty": false,
+            "territory_duty": false
+          },
+          "candidate_inputs": {
+            "commonwealth_duty": false,
+            "state_duty": false,
+            "territory_duty": false,
+            "common_law_duty": true
+          },
+          "reviewed_inputs": {
+            "commonwealthDuty": false,
+            "stateDuty": false,
+            "territoryDuty": false,
+            "commonLawDuty": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "common_law_duty": true,
+            "commonwealth_duty": false,
+            "state_duty": false,
+            "territory_duty": true
+          },
+          "candidate_inputs": {
+            "commonwealth_duty": false,
+            "state_duty": false,
+            "territory_duty": true,
+            "common_law_duty": true
+          },
+          "reviewed_inputs": {
+            "commonwealthDuty": false,
+            "stateDuty": false,
+            "territoryDuty": true,
+            "commonLawDuty": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "common_law_duty": true,
+            "commonwealth_duty": false,
+            "state_duty": true,
+            "territory_duty": false
+          },
+          "candidate_inputs": {
+            "commonwealth_duty": false,
+            "state_duty": true,
+            "territory_duty": false,
+            "common_law_duty": true
+          },
+          "reviewed_inputs": {
+            "commonwealthDuty": false,
+            "stateDuty": true,
+            "territoryDuty": false,
+            "commonLawDuty": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "common_law_duty": true,
+            "commonwealth_duty": false,
+            "state_duty": true,
+            "territory_duty": true
+          },
+          "candidate_inputs": {
+            "commonwealth_duty": false,
+            "state_duty": true,
+            "territory_duty": true,
+            "common_law_duty": true
+          },
+          "reviewed_inputs": {
+            "commonwealthDuty": false,
+            "stateDuty": true,
+            "territoryDuty": true,
+            "commonLawDuty": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "common_law_duty": true,
+            "commonwealth_duty": true,
+            "state_duty": false,
+            "territory_duty": false
+          },
+          "candidate_inputs": {
+            "commonwealth_duty": true,
+            "state_duty": false,
+            "territory_duty": false,
+            "common_law_duty": true
+          },
+          "reviewed_inputs": {
+            "commonwealthDuty": true,
+            "stateDuty": false,
+            "territoryDuty": false,
+            "commonLawDuty": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "common_law_duty": true,
+            "commonwealth_duty": true,
+            "state_duty": false,
+            "territory_duty": true
+          },
+          "candidate_inputs": {
+            "commonwealth_duty": true,
+            "state_duty": false,
+            "territory_duty": true,
+            "common_law_duty": true
+          },
+          "reviewed_inputs": {
+            "commonwealthDuty": true,
+            "stateDuty": false,
+            "territoryDuty": true,
+            "commonLawDuty": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        },
+        {
+          "assignment": {
+            "common_law_duty": true,
+            "commonwealth_duty": true,
+            "state_duty": true,
+            "territory_duty": false
+          },
+          "candidate_inputs": {
+            "commonwealth_duty": true,
+            "state_duty": true,
+            "territory_duty": false,
+            "common_law_duty": true
+          },
+          "reviewed_inputs": {
+            "commonwealthDuty": true,
+            "stateDuty": true,
+            "territoryDuty": false,
+            "commonLawDuty": true
+          },
+          "candidate_result": false,
+          "reviewed_result": true
+        }
+      ],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/code_conduct/code-conduct-implied-omission.json",
+      "candidate_sha256": "0b409c23e9bad3c9988e767206ef6d93f2495f3bf99288d26adfde3b677eedcb",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "provision_key": "v3:25e4a46777c1d3ee2ccf5386bfc21c72ef83caaa3c2bd5018f95b2215218214d",
+      "reviewed_rule": "code_conduct_implied_omission",
+      "reviewed_formula_sha256": "536215f9c8f681a5120dc96d82ce6362f2a1290de77721f21d30591df8662d4b",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    },
+    {
+      "candidate": "reports/candidates/code_conduct/code-conduct-omission-condition.json",
+      "candidate_sha256": "77228c5cbfbb06a172506e9036f49cc038bcf81ba23ac0905a18fd70ff763720",
+      "source_key": "criminal-code-act-1995",
+      "version_id": "C2026C00550",
+      "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+      "provision_key": "v3:25e4a46777c1d3ee2ccf5386bfc21c72ef83caaa3c2bd5018f95b2215218214d",
+      "reviewed_rule": "code_conduct_omission_condition",
+      "reviewed_formula_sha256": "d94325230da0a815a04cb2230f02cb286d6b2468df3517d1f4bd59aaa3e5089b",
+      "assumptions": "Input names denote the same supplied findings in both encodings. The reviewed gate is described in the prompt; legal meaning still requires review.",
+      "assignments": 4,
+      "differences": 0,
+      "counterexamples": [],
+      "counterexamples_truncated": false
+    }
+  ],
+  "bindings_sha256": "740e08f35a831df11aabc4a634080bef05dc7aae7e360dc66ac6c335bee84d4c"
+}

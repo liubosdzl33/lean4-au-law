@@ -208474,6 +208474,148 @@
       "excerpt_sha256": "860c4a002fbdab661241c1d7420ca26ec81ed61201a9802b60946e688f7aba6e",
       "reviewed_on": "2026-12-18",
       "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 3 — General / section 3.2 Establishing guilt in respect of offences"
+    },
+    {
+      "id": "code_conduct_classification",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 4.1(2) defines conduct to include an act, an omission to perform an act, or a state of affairs. Classifications are supplied.",
+      "boolean_inputs": [
+        "isAct",
+        "isOmission",
+        "isStateOfAffairs"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "isAct"
+          },
+          {
+            "var": "isOmission"
+          },
+          {
+            "var": "isStateOfAffairs"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "4.1",
+      "provision_key": "v3:5a6bb611a49e18072e60db23059e1cc7d33ac07a99504c4442fe0e17456df9af",
+      "extractor_version": 5,
+      "excerpt_sha256": "1eece2fbfe88afc19cef4913ba35eaeba2f39a3fcf7fd41346bd34431a609b15",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.1 Physical elements / subsection (2)"
+    },
+    {
+      "id": "code_conduct_engagement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 4.1(2) defines engaging in conduct as doing an act or omitting to perform an act. A state of affairs alone does not meet this definition.",
+      "boolean_inputs": [
+        "isAct",
+        "isOmission"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "isAct"
+          },
+          {
+            "var": "isOmission"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "4.1",
+      "provision_key": "v3:5a6bb611a49e18072e60db23059e1cc7d33ac07a99504c4442fe0e17456df9af",
+      "extractor_version": 5,
+      "excerpt_sha256": "1eece2fbfe88afc19cef4913ba35eaeba2f39a3fcf7fd41346bd34431a609b15",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.1 Physical elements / subsection (2)"
+    },
+    {
+      "id": "code_conduct_duty_source",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 4.3(b) identifies duties under Commonwealth, State, Territory or common law. The existence of a duty is supplied.",
+      "boolean_inputs": [
+        "commonwealthDuty",
+        "stateDuty",
+        "territoryDuty",
+        "commonLawDuty"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "commonwealthDuty"
+          },
+          {
+            "var": "stateDuty"
+          },
+          {
+            "var": "territoryDuty"
+          },
+          {
+            "var": "commonLawDuty"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "4.3",
+      "provision_key": "v3:25e4a46777c1d3ee2ccf5386bfc21c72ef83caaa3c2bd5018f95b2215218214d",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e21aedd4065ebc1b2c01d79816676c1af97e6d42a53c974d65cb69bd8289992",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.3 Omissions"
+    },
+    {
+      "id": "code_conduct_implied_omission",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The implied route under section 4.3(b) requires both implied provision for the omission and a duty under a recognised law.",
+      "boolean_inputs": [
+        "lawImpliedlyCoversOmission",
+        "dutyUnderRecognisedLaw"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "lawImpliedlyCoversOmission"
+          },
+          {
+            "var": "dutyUnderRecognisedLaw"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "4.3",
+      "provision_key": "v3:25e4a46777c1d3ee2ccf5386bfc21c72ef83caaa3c2bd5018f95b2215218214d",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e21aedd4065ebc1b2c01d79816676c1af97e6d42a53c974d65cb69bd8289992",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.3 Omissions"
+    },
+    {
+      "id": "code_conduct_omission_condition",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Section 4.3 requires the offence law to make omission a physical element or impliedly cover omission of a legally required act. This is a necessary condition.",
+      "boolean_inputs": [
+        "lawMakesOmissionPhysical",
+        "impliedRouteSatisfied"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "lawMakesOmissionPhysical"
+          },
+          {
+            "var": "impliedRouteSatisfied"
+          }
+        ]
+      },
+      "source_key": "criminal-code-act-1995",
+      "provision": "4.3",
+      "provision_key": "v3:25e4a46777c1d3ee2ccf5386bfc21c72ef83caaa3c2bd5018f95b2215218214d",
+      "extractor_version": 5,
+      "excerpt_sha256": "9e21aedd4065ebc1b2c01d79816676c1af97e6d42a53c974d65cb69bd8289992",
+      "reviewed_on": "2026-12-18",
+      "locator": "Schedule — The Criminal Code / Chapter 2 — General principles of criminal responsibility / Part 2.2 — The elements of an offence / Division 4 — Physical elements / section 4.3 Omissions"
     }
   ]
 }

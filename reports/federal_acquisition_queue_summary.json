@@ -36,7 +36,7 @@
     "data/campaign_manifests/privacy-act-1988-C2026C00555.json": "1657b7db6ff2efedefc03656d675e6f76f52e52cf49cf0b18f46fd02cabdb293",
     "data/campaign_manifests/social-security-act-1991-C2026C00519.json": "f27af53503a9d9b379d94da5c5619c7e6c69f3cbbd4478d7841dfa844938eae7",
     "data/campaign_manifests/taxation-administration-act-1953-C2026C00516.json": "74700d2f1b5e0aba9ffcde1234847965571990a3991fb864ec16efcc92abfd51",
-    "data/reviewed_rules.json": "236b3e330d22aeffa725a978244258d2f9e11454a8e4f3fb0a5a81ba6bd01b0d"
+    "data/reviewed_rules.json": "e5d016131ffa20064452942b4e84ab029ef49bef9d1902de76910050074f6e08"
   },
   "version_validation": {
     "records": 51724,

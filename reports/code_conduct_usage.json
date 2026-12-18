@@ -1,0 +1,146 @@
+{
+  "batches": [
+    {
+      "checkpoint": "reports/code_conduct_checkpoint.json",
+      "sha256": "844ca60cf905352b79a77c1c1d95be344e91cb18ca41926632a4504aaee9ac13",
+      "model": "qwen3:8b",
+      "rows": [
+        {
+          "name": "code-conduct-classification",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2257.49,
+                "prompt_sha256": "e4cc829e51df6710e5ce80824d3e47501bac3271d67afcdeec363bfa206c47a9",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 417,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 205,
+                "load_duration_ns": 132465881,
+                "input_vocabulary": [
+                  "is_act",
+                  "is_omission",
+                  "is_state_of_affairs"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "code-conduct-engagement",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 1672.4,
+                "prompt_sha256": "8078cb941c9874197268c7943a6b982b64cd31ce9a630d522f863e2afb9132c3",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 414,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 152,
+                "load_duration_ns": 133364795,
+                "input_vocabulary": [
+                  "is_act",
+                  "is_omission"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "code-conduct-duty-source",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2199.2,
+                "prompt_sha256": "38bc8b69a0d5962eaa2d4c6b198dbac4dd03a4f86a2623f730e2d5b99fc6f8be",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 451,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 201,
+                "load_duration_ns": 136846847,
+                "input_vocabulary": [
+                  "commonwealth_duty",
+                  "state_duty",
+                  "territory_duty",
+                  "common_law_duty"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "code-conduct-implied-omission",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2211.86,
+                "prompt_sha256": "86a413deafdf889461096e3d1a554e018b35a287061f52e85cae8325d9683d30",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 451,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 207,
+                "load_duration_ns": 138668405,
+                "input_vocabulary": [
+                  "law_impliedly_covers_omission",
+                  "duty_under_recognised_law"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        },
+        {
+          "name": "code-conduct-omission-condition",
+          "status": "generated_checked_draft",
+          "attempts": [
+            {
+              "usage": {
+                "elapsed_ms": 2027.81,
+                "prompt_sha256": "d54d815c5252b6eb752dbbf0a6993e51fcf5fe38b5a82a2e1b7450848565bef5",
+                "prompt_variant": "boolean-line-enum-v1",
+                "prompt_tokens": 451,
+                "prompt_cached_tokens": null,
+                "generated_tokens": 182,
+                "load_duration_ns": 149193798,
+                "input_vocabulary": [
+                  "law_makes_omission_physical",
+                  "implied_route_satisfied"
+                ]
+              },
+              "validation_error": null
+            }
+          ],
+          "unmeasured": false
+        }
+      ]
+    }
+  ],
+  "attempt_count": 5,
+  "usage": {
+    "prompt_tokens": {
+      "sum": 2184,
+      "missing": 0
+    },
+    "generated_tokens": {
+      "sum": 947,
+      "missing": 0
+    },
+    "elapsed_ms": {
+      "sum": 10368.76,
+      "missing": 0
+    }
+  },
+  "unmeasured_failed_jobs": 0,
+  "limits": "Counts cover recorded attempts in these checkpoints. Reused drafts add no new usage. Network failures may lack telemetry."
+}

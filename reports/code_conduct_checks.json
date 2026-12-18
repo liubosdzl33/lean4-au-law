@@ -1,0 +1,21 @@
+{
+  "specs_sha256": {
+    "code_conduct_4.1.json": "1bf41fffc7a2fa28685bd82740ea0a1c152f44dc9182bcfdae859176f97d517d",
+    "code_conduct_4.3.json": "e3ed9b35afc28c2bbe95a6e2b5cf007ac53af84fe236020cf2798813936a8f48"
+  },
+  "cases": {
+    "classification": 8,
+    "engagement": 4,
+    "duty_source": 16,
+    "implied_omission": 4,
+    "omission_condition": 4,
+    "isConduct": 3,
+    "engagesInConduct": 3,
+    "voluntarinessConditions": 24,
+    "recognisedDuty": 5,
+    "omissionCondition": 20
+  },
+  "generated_sha256": "fefa7cee5664d00d3a767ae777e7857a18e5dec28eadc051cb636033d348ae12",
+  "composition_sha256": "973eb5352b0e6e1e8b31d0ca3b5cb8743a6ea0c6b4eecbd19476ecd7c80d5cf9",
+  "limits": "Classifications and duties are supplied. Passing necessary conditions does not establish a physical element or guilt."
+}

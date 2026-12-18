@@ -1,0 +1,76 @@
+{
+  "source_key": "criminal-code-act-1995",
+  "version_id": "C2026C00550",
+  "source_sha256": "e4f4924fb1f205b09beb8b7c17a43177fbfed42f36f6c5eafe372925199dd427",
+  "provision": "4.1",
+  "provision_key": "v3:5a6bb611a49e18072e60db23059e1cc7d33ac07a99504c4442fe0e17456df9af",
+  "provision_sha256": "1eece2fbfe88afc19cef4913ba35eaeba2f39a3fcf7fd41346bd34431a609b15",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "4.1": {
+      "start": 0,
+      "end": 343,
+      "sha256": "1eece2fbfe88afc19cef4913ba35eaeba2f39a3fcf7fd41346bd34431a609b15"
+    },
+    "4.1(2)": {
+      "start": 180,
+      "end": 343,
+      "sha256": "4f29388997321785809a00f8ad369180943568def889abdd52e0131a6df36f0c"
+    }
+  },
+  "rules": [
+    {
+      "id": "code_conduct_classification",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "isAct",
+        "isOmission",
+        "isStateOfAffairs"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "isAct"
+          },
+          {
+            "var": "isOmission"
+          },
+          {
+            "var": "isStateOfAffairs"
+          }
+        ]
+      },
+      "review_note": "Section 4.1(2) defines conduct to include an act, an omission to perform an act, or a state of affairs. Classifications are supplied.",
+      "passage_ids": [
+        "4.1",
+        "4.1(2)"
+      ]
+    },
+    {
+      "id": "code_conduct_engagement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "isAct",
+        "isOmission"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "isAct"
+          },
+          {
+            "var": "isOmission"
+          }
+        ]
+      },
+      "review_note": "Section 4.1(2) defines engaging in conduct as doing an act or omitting to perform an act. A state of affairs alone does not meet this definition.",
+      "passage_ids": [
+        "4.1",
+        "4.1(2)"
+      ]
+    }
+  ]
+}

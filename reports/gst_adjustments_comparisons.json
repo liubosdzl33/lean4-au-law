@@ -1,0 +1,110 @@
+{
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "drafts_sha256": "db35c5ef3feb78f5bc9249f17c7aca932ec80a353e2bdeb2ad0620f8f3c65d92",
+  "model_sha256": "eab951587cac095947312d54d8a76672f2c7070d313990313a03c5a681232179",
+  "checks_sha256": "22b47e85d4b5bc52a66c5ab0867223d66325ebc29cf97c0ae210079b903c3c73",
+  "usage": {
+    "attempts": 5,
+    "prompt_tokens": 2685,
+    "generated_tokens": 1063,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "19-10(1)",
+      "status": "compared",
+      "assumptions": "Only subsection 1 is considered, with no separate return or extent-change event.",
+      "cases": 8,
+      "disagreements": 6,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 6,
+      "witnesses": [
+        {
+          "inputs": {
+            "cancelled": false,
+            "changed_consideration": false,
+            "changed_tax_classification": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "cancelled": false,
+            "changed_consideration": true,
+            "changed_tax_classification": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "cancelled": false,
+            "changed_consideration": true,
+            "changed_tax_classification": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "cancelled": true,
+            "changed_consideration": false,
+            "changed_tax_classification": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "cancelled": true,
+            "changed_consideration": false,
+            "changed_tax_classification": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "cancelled": true,
+            "changed_consideration": true,
+            "changed_tax_classification": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ]
+    },
+    {
+      "section": "19-40",
+      "status": "compared",
+      "assumptions": "The findings concern the same supply and the corrected amount exceeds the previous amount.",
+      "cases": 16,
+      "disagreements": 0,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "21-5(1)",
+      "status": "compared",
+      "assumptions": "Non-cash accounting is assumed and the qualifying debt amount is positive.",
+      "cases": 16,
+      "disagreements": 0,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 0,
+      "witnesses": []
+    },
+    {
+      "section": "21-15(1)",
+      "status": "compared",
+      "assumptions": "Non-cash accounting is assumed and the qualifying debt amount is positive.",
+      "cases": 16,
+      "disagreements": 0,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Disagreements concern candidate encodings under supplied findings."
+}

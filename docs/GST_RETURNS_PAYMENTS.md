@@ -7,6 +7,8 @@ hashes and the official image containing the section 17-5 formula.
 The [period and attribution guide](GST_PERIODS_ATTRIBUTION.md) explains how
 amounts are assigned to periods.
 
+See also [adjustments and bad debts](GST_ADJUSTMENTS.md).
+
 ## Net amounts and returns
 
 Section 17-5 starts with attributable GST less input tax credits and allows

@@ -1,0 +1,124 @@
+{
+  "source_key": "goods-and-services-tax-act-1999",
+  "version_id": "C2026C00081",
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "source_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/GstAdjustments.lean",
+  "formula_assets": {
+    "image.012.png": {
+      "section": "136-5",
+      "path": "OEBPS/document_2/image.012.png",
+      "alt": "Start formula Full adjustment times Taxable proportion end formula",
+      "sha256": "c04d6d5d6c09494de6b8b76a8e2aee71fab71cf8068c219f2e7a6c7a9189f6d8"
+    },
+    "image.013.png": {
+      "section": "136-10(1)",
+      "path": "OEBPS/document_2/image.013.png",
+      "alt": "Start formula Full adjustment times Extent of creditable purpose times Extent of consideration end formula",
+      "sha256": "4e7f08bffa3e1fc2a09e90451b2f2921a0428fd10be63c6df4dae38ecd2851e5"
+    },
+    "image.014.png": {
+      "section": "136-10(2)",
+      "path": "OEBPS/document_2/image.014.png",
+      "alt": "Start formula Full adjustment times Percentage credit reduction times Extent of consideration end formula",
+      "sha256": "65cc727d35303a15d16b3d322bc50c83ab51edc6a7936bbd15849200ea65b410"
+    }
+  },
+  "sections": {
+    "19-10": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 4 \u2014 Net amounts and adjustments / Division 19 \u2014 Adjustment events / Subdivision 19 \u2011 A \u2014 Adjustment events / section 19-10 Adjustment events",
+      "provision_key": "v3:98172e3d021c8f8870483f57da650ea779f8fa10ece448933c3a685f4389eada",
+      "text_sha256": "df9f63dc3d63a8cb54cd1d984280e91cec8c51b687d1046b4e3e60e81e335847"
+    },
+    "19-40": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 4 \u2014 Net amounts and adjustments / Division 19 \u2014 Adjustment events / Subdivision 19 \u2011 B \u2014 Adjustments for supplies / section 19-40 Where adjustments for supplies arise",
+      "provision_key": "v3:7b13e885f2832a8047162c4ae4ae79d42c986f6c23fa7efe049b6c5b2319e2e7",
+      "text_sha256": "505fdb96dc5bf509e0abc82f843bfa963ffd6f990dd24d0137852dbe0181f6ee"
+    },
+    "19-45": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 4 \u2014 Net amounts and adjustments / Division 19 \u2014 Adjustment events / Subdivision 19 \u2011 B \u2014 Adjustments for supplies / section 19-45 Previously attributed GST amounts",
+      "provision_key": "v3:51c28c69cbc5ef9747865ffebee628fb581c66dd6c31bfb5e9435f11bd72267a",
+      "text_sha256": "9fb72ae71e0636ec7a884b2a4c391ba910a1a5d9338e69b8916b3891378a3f13"
+    },
+    "19-50": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 4 \u2014 Net amounts and adjustments / Division 19 \u2014 Adjustment events / Subdivision 19 \u2011 B \u2014 Adjustments for supplies / section 19-50 Increasing adjustments for supplies",
+      "provision_key": "v3:3e6f62981a8006dc2b905b73587b86dd88fb53f1c03f614b929ed8a168c20dde",
+      "text_sha256": "b4bc77545c69b6a404d6086643b49b3b45b85c24006da7b2b3f435fd144f5e78"
+    },
+    "19-55": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 4 \u2014 Net amounts and adjustments / Division 19 \u2014 Adjustment events / Subdivision 19 \u2011 B \u2014 Adjustments for supplies / section 19-55 Decreasing adjustments for supplies",
+      "provision_key": "v3:b971d874aca9d41cdc9ddfac8cccdbcb3b694fa659131fbaa4c5058da582bd3f",
+      "text_sha256": "7ec2f77d1dc70e7cb96c8191fb81b11bde547ea9c7552858afb9459bc7730745"
+    },
+    "19-70": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 4 \u2014 Net amounts and adjustments / Division 19 \u2014 Adjustment events / Subdivision 19 \u2011 C \u2014 Adjustments for acquisitions / section 19-70 Where adjustments for acquisitions arise",
+      "provision_key": "v3:25f56371ad1b7329bc18d620f8293b8a751af152ad76d3f0dd2004069a367898",
+      "text_sha256": "f3b77c6fdd9eab4f19a99ca9cf08020c2d679065372492dc2e12e525e8fccb80"
+    },
+    "19-75": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 4 \u2014 Net amounts and adjustments / Division 19 \u2014 Adjustment events / Subdivision 19 \u2011 C \u2014 Adjustments for acquisitions / section 19-75 Previously attributed input tax credit amounts",
+      "provision_key": "v3:c8a6e7cc17f006644032474c0b2caba3809e5bd7fce49368d7bb40187a824d17",
+      "text_sha256": "4dabc1fe60013c22d889cdbab6bd2a776d324226e8a10142527aa4ccbc15b27b"
+    },
+    "19-80": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 4 \u2014 Net amounts and adjustments / Division 19 \u2014 Adjustment events / Subdivision 19 \u2011 C \u2014 Adjustments for acquisitions / section 19-80 Increasing adjustments for acquisitions",
+      "provision_key": "v3:393ec200bf0d96c3fd9d878f61f77951872864c5f0edf97823d2100e93017a32",
+      "text_sha256": "4a993fe5fbef83718fb068f05568fdbfb8ed836fd6c94f6b147980ca8b7b6ec5"
+    },
+    "19-85": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 4 \u2014 Net amounts and adjustments / Division 19 \u2014 Adjustment events / Subdivision 19 \u2011 C \u2014 Adjustments for acquisitions / section 19-85 Decreasing adjustments for acquisitions",
+      "provision_key": "v3:ce802d3bca4536013a3b8ac16a95a0c3d104f4b07ca69ccff2a9ba37cd509eb2",
+      "text_sha256": "ac21e6816713c0642e7606fff49930c9471e39eb848bf8c79d69f318ef25d800"
+    },
+    "21-5": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 4 \u2014 Net amounts and adjustments / Division 21 \u2014 Bad debts / section 21-5 Writing off bad debts (taxable supplies)",
+      "provision_key": "v3:5c48a9debf26043f42d4557e2c149353b96d2bf75107fb3eb8727520df37419f",
+      "text_sha256": "d531e9ef3ce471d518beb187b8c4eedc81f78abe89775f178910ac1e6f4d4361"
+    },
+    "21-10": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 4 \u2014 Net amounts and adjustments / Division 21 \u2014 Bad debts / section 21-10 Recovering amounts previously written off (taxable supplies)",
+      "provision_key": "v3:634f28ad18863a3d3c6507367a871952741b574548b8a7bc7c99fb5ca494bb83",
+      "text_sha256": "22aa9c75fb600bc3e52837aec46976ff197c2b9ec0200e27fa970afe0ae71141"
+    },
+    "21-15": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 4 \u2014 Net amounts and adjustments / Division 21 \u2014 Bad debts / section 21-15 Bad debts written off (creditable acquisitions)",
+      "provision_key": "v3:99c7bd8e3a4444f0646c348e07373a7d69ef6e869b07cd6051fa589362773d30",
+      "text_sha256": "7c30084044ea5377e1a41558671e0c38ec93f24d6ffb237f304397a08aa436ee"
+    },
+    "21-20": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 4 \u2014 Net amounts and adjustments / Division 21 \u2014 Bad debts / section 21-20 Recovering amounts previously written off (creditable acquisitions)",
+      "provision_key": "v3:f8d0b476072c09a3e667444f826df347c9e779cbfb31db5b0fa862248eac0920",
+      "text_sha256": "d52a95e309d220f0a40545466fc96b958ba75c4e4629eb4a83c408d8fa541e92"
+    },
+    "136-5": {
+      "locator": "Chapter 4 \u2014 The special rules / Part 4 \u2011 4 \u2014 Special rules mainly about net amounts and adjustments / Division 136 \u2014 Bad debts relating to transactions that are not taxable or creditable to the fullest extent / Subdivision 136 \u2011 A \u2014 Bad debts relating to partly taxable or creditable transactions / section 136-5 Adjustments relating to partly taxable supplies",
+      "provision_key": "v3:85bcb46ee7001e40adef1ad4677e93156f41316f7f58d572d1ac15179c82ff66",
+      "text_sha256": "222cbd7dd17ca6f1eaf998bd7b41e5741d6e6235d2004e9a5bc670b0d621ef1e"
+    },
+    "136-10": {
+      "locator": "Chapter 4 \u2014 The special rules / Part 4 \u2011 4 \u2014 Special rules mainly about net amounts and adjustments / Division 136 \u2014 Bad debts relating to transactions that are not taxable or creditable to the fullest extent / Subdivision 136 \u2011 A \u2014 Bad debts relating to partly taxable or creditable transactions / section 136-10 Adjustments in relation to partly creditable acquisitions",
+      "provision_key": "v3:7da3e757c1b928d988750cc65f5d7d1b672db976c5a0fc1c9465b0a91fab14fe",
+      "text_sha256": "ef7ff0c01758822ae9b6d8ac5ffad77d746fbf6833fda2c683a3a4c06485678d"
+    },
+    "159-5": {
+      "locator": "Chapter 4 \u2014 The special rules / Part 4 \u2011 6 \u2014 Special rules mainly about tax periods / Division 159 \u2014 Changing your accounting basis / section 159-5 Ceasing to account on a cash basis\u2014amounts not previously attributed",
+      "provision_key": "v3:edc35cb7431e084bbec9845be262e95ea42043d91dc4a2125e1a4fb5f5ce1cd3",
+      "text_sha256": "09994758c74d1815c41105a9f2c5aa78528366afb5312bc4a5f341b45dabffa0"
+    },
+    "159-10": {
+      "locator": "Chapter 4 \u2014 The special rules / Part 4 \u2011 6 \u2014 Special rules mainly about tax periods / Division 159 \u2014 Changing your accounting basis / section 159-10 Ceasing to account on a cash basis\u2014amounts partly attributed",
+      "provision_key": "v3:80c8b367820a533740c96aa803d802c7b6fc27decba003b2f3fb70570cb86964",
+      "text_sha256": "b79bec7351e6f35b8d0db9814d025a2993204ce1affecc33c27fdc83cf6df081"
+    },
+    "159-15": {
+      "locator": "Chapter 4 \u2014 The special rules / Part 4 \u2011 6 \u2014 Special rules mainly about tax periods / Division 159 \u2014 Changing your accounting basis / section 159-15 Ceasing to account on a cash basis\u2014bad debts",
+      "provision_key": "v3:cf655a2c06b36cd512d3e7a224224ad2ec8b21860aa450595e56d81f49b3777a",
+      "text_sha256": "d354bb90a083bf879c871726567cebd334bd10cb60069cdc9742a116f77ee826"
+    },
+    "159-20": {
+      "locator": "Chapter 4 \u2014 The special rules / Part 4 \u2011 6 \u2014 Special rules mainly about tax periods / Division 159 \u2014 Changing your accounting basis / section 159-20 Starting to account on a cash basis",
+      "provision_key": "v3:d2988d15323f11039f835f057d83845e11e48dec3f4a9f76f9c19811de120a4e",
+      "text_sha256": "bb9c22b36e9a3ed1541b5a3224c1f8a4c42041379234675fe32498667bc300b9"
+    }
+  }
+}

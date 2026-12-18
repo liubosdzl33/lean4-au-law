@@ -1,0 +1,8 @@
+{
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "pins_sha256": "7a2ac37bab4f28ff4c5deeac20d6346d0da5cbbb6b0f91e9823162af2aa6d1e7",
+  "model_sha256": "eab951587cac095947312d54d8a76672f2c7070d313990313a03c5a681232179",
+  "checks_sha256": "95b17eb2bfa9dd728d96faf68f3a0a74f88a6620aebc0b3c4038d69cd32a5ec3",
+  "cases": 428,
+  "limits": "Selected rules with supplied findings and amounts; special rules and classification remain outside scope."
+}

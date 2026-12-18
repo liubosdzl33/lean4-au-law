@@ -58,6 +58,12 @@ jobs:
           python3 tools/draft_legislation_registration.py --check
           python3 tools/compare_legislation_registration_drafts.py --check --verify-lean
           lake env lean examples/LegislationScrutinyInteraction.lean
+      - name: Check GST adjustments and bad debts
+        run: |
+          python3 tools/verify_gst_adjustments.py --check --verify-lean
+          python3 tools/draft_gst_adjustments.py --check
+          python3 tools/compare_gst_adjustments_drafts.py --check --verify-lean
+          lake env lean examples/GstAdjustmentsInteraction.lean
       - name: Check GST returns, payments and refunds
         run: |
           python3 tools/verify_gst_returns_payments.py --check --verify-lean

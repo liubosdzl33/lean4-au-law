@@ -224,6 +224,11 @@ try {
   await page.getByRole('link', { name: 'Explore the visual guides' }).click();
   await page.getByRole('heading', { name: 'Project posters', exact: true }).waitFor();
   await page.getByRole('button', { name: 'Search documentation' }).click();
+  await page.getByRole('textbox', { name: 'Search project documentation' }).fill('GST adjustments and bad debts');
+  await page.getByRole('dialog').getByRole('link', { name: /GST adjustments and bad debts/ }).first().click();
+  await page.getByRole('heading', { name: 'GST adjustments and bad debts', exact: true }).waitFor();
+  await page.getByRole('heading', { name: 'Adjustment events' }).waitFor();
+  await page.getByRole('button', { name: 'Search documentation' }).click();
   await page.getByRole('textbox', { name: 'Search project documentation' }).fill('GST returns, payments and refunds');
   await page.getByRole('dialog').getByRole('link', { name: /GST returns, payments and refunds/ }).first().click();
   await page.getByRole('heading', { name: 'GST returns, payments and refunds', exact: true }).waitFor();

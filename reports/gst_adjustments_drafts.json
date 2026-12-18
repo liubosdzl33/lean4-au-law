@@ -1,0 +1,533 @@
+{
+  "config": {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+    "model": "qwen3:8b",
+    "jobs": {
+      "19-10(1)": {
+        "section": "19-10",
+        "focus": "1",
+        "task": "Determine whether an event qualifies under subsection 1.",
+        "inputs": [
+          "cancelled",
+          "changed_consideration",
+          "changed_tax_classification"
+        ]
+      },
+      "19-40": {
+        "section": "19-40",
+        "focus": "",
+        "task": "Determine whether the supplied findings give rise to a supply adjustment.",
+        "inputs": [
+          "liable_or_would_be",
+          "events_in_period",
+          "earlier_attribution",
+          "difference_due_to_events"
+        ]
+      },
+      "21-5(1)": {
+        "section": "21-5",
+        "focus": "1",
+        "task": "Determine whether subsection 1 is satisfied, assuming non-cash accounting.",
+        "inputs": [
+          "taxable",
+          "unpaid",
+          "written_off",
+          "overdue_12"
+        ]
+      },
+      "21-15(1)": {
+        "section": "21-15",
+        "focus": "1",
+        "task": "Determine whether subsection 1 is satisfied, assuming non-cash accounting.",
+        "inputs": [
+          "creditable_for_consideration",
+          "overdue_unpaid",
+          "supplier_wrote_off",
+          "overdue_12"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "19-10(1)": {
+      "binding": {
+        "section": "19-10",
+        "focus": "1",
+        "start": 26,
+        "end": 1427,
+        "text_sha256": "1d2ba38941164f0a8d598a27672782d43b9aba7756f4154a825c646c2d03098c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2519.75,
+            "prompt_sha256": "5b9f0e4cbda271f590bff4faeb5aad769343b73155b8708d828b166212a430a4",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 672,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 221,
+            "load_duration_ns": 132685349,
+            "input_vocabulary": [
+              "cancelled",
+              "changed_consideration",
+              "changed_tax_classification"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "adjustment_event_subsection_1",
+        "meaning": "true means the event qualifies as an adjustment event under subsection (1) of section 19-10",
+        "inputs": [
+          "cancelled",
+          "changed_consideration",
+          "changed_tax_classification"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "cancelled",
+              "value": true
+            },
+            {
+              "input": "changed_consideration",
+              "value": true
+            },
+            {
+              "input": "changed_tax_classification",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the return of a thing supplied, or part of a thing supplied, to its supplier is not an adjustment event if the return is for the purpose of repair or maintenance (L13)",
+          "the example in L5 is not modeled as a literal condition",
+          "the definition of 'adjustment event' in subsection (2) is not modeled as a separate gate"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "cancelled"
+          },
+          {
+            "var": "changed_consideration"
+          },
+          {
+            "var": "changed_tax_classification"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 169,
+        "sha256": "61cf803164724bd9b9260beef01c656f45b620f4db5b9b0d11a48b12bbc7e793",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_adjustment_event_subsection_1 (arg_cancelled arg_changed_consideration arg_changed_tax_classification : Bool) : Bool :=\n  (arg_cancelled && arg_changed_consideration && arg_changed_tax_classification)\ntheorem candidate_adjustment_event_subsection_1_has_true_case : candidate_adjustment_event_subsection_1 true true true = true := by decide\ntheorem candidate_adjustment_event_subsection_1_has_false_case : candidate_adjustment_event_subsection_1 false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "19-40": {
+      "binding": {
+        "section": "19-40",
+        "focus": "",
+        "start": 0,
+        "end": 834,
+        "text_sha256": "505fdb96dc5bf509e0abc82f843bfa963ffd6f990dd24d0137852dbe0181f6ee"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2160.78,
+            "prompt_sha256": "2a3c418a4d4aa5d2e1aff23976782130f84e27df8a5ae03d22a0927bab1d9dea",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 529,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 196,
+            "load_duration_ns": 128595373,
+            "input_vocabulary": [
+              "liable_or_would_be",
+              "events_in_period",
+              "earlier_attribution",
+              "difference_due_to_events"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "adjustment_for_supply",
+            "meaning": "true means an adjustment for a supply arises under subsection 19-40",
+            "inputs": [
+              "events_in_period",
+              "earlier_attribution",
+              "difference_due_to_events"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "events_in_period",
+                  "value": true
+                },
+                {
+                  "input": "earlier_attribution",
+                  "value": true
+                },
+                {
+                  "input": "difference_due_to_events",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L2, L3, L4",
+            "limitations": [
+              "the nature of the adjustment event is not modeled",
+              "the definition of 'taxable supply' is not modeled",
+              "the concept of 'change of circumstances' is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2266.93,
+            "prompt_sha256": "772dc54ce80575e3f16cffa68f2a3dd06326486ef7346dae47e3c46f5a2c45f4",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 568,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 208,
+            "load_duration_ns": 129066395,
+            "input_vocabulary": [
+              "liable_or_would_be",
+              "events_in_period",
+              "earlier_attribution",
+              "difference_due_to_events"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "adjustment_for_supply",
+        "meaning": "true means an adjustment for a supply arises under section 19-40",
+        "inputs": [
+          "liable_or_would_be",
+          "events_in_period",
+          "earlier_attribution",
+          "difference_due_to_events"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "liable_or_would_be",
+              "value": true
+            },
+            {
+              "input": "events_in_period",
+              "value": true
+            },
+            {
+              "input": "earlier_attribution",
+              "value": true
+            },
+            {
+              "input": "difference_due_to_events",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the nature of the adjustment events is not modeled",
+          "the definition of 'change of circumstances' is not modeled",
+          "the interaction between the adjustment events and the correction of GST amount is not modeled"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "liable_or_would_be"
+          },
+          {
+            "var": "events_in_period"
+          },
+          {
+            "var": "earlier_attribution"
+          },
+          {
+            "var": "difference_due_to_events"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 276,
+        "sha256": "a7ff8ad1877728819f6252ce526ec9139492131ca4a8a7f7508f19e56aff14ed",
+        "truth_table_rows": 16,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_adjustment_for_supply (arg_liable_or_would_be arg_events_in_period arg_earlier_attribution arg_difference_due_to_events : Bool) : Bool :=\n  (arg_liable_or_would_be && arg_events_in_period && arg_earlier_attribution && arg_difference_due_to_events)\ntheorem candidate_adjustment_for_supply_has_true_case : candidate_adjustment_for_supply true true true true = true := by decide\ntheorem candidate_adjustment_for_supply_has_false_case : candidate_adjustment_for_supply false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "21-5(1)": {
+      "binding": {
+        "section": "21-5",
+        "focus": "1",
+        "start": 48,
+        "end": 516,
+        "text_sha256": "7d6367d8ca20c26ed58120ee1761e33f6d5ea6a08f456a3d5af03c68ba852791"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2998.32,
+            "prompt_sha256": "e75205afca67a5a892976b00a336a9099d1d9d261b0b113bc7d538022742c744",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 446,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 216,
+            "load_duration_ns": 130534588,
+            "input_vocabulary": [
+              "taxable",
+              "unpaid",
+              "written_off",
+              "overdue_12"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "subsect_1_satisfied",
+        "meaning": "true means the conditions in subsection 1 are met under non-cash accounting",
+        "inputs": [
+          "taxable",
+          "unpaid",
+          "written_off",
+          "overdue_12"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "taxable",
+              "value": true
+            },
+            {
+              "input": "unpaid",
+              "value": true
+            },
+            {
+              "input": "written_off",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "taxable",
+              "value": true
+            },
+            {
+              "input": "unpaid",
+              "value": true
+            },
+            {
+              "input": "overdue_12",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the interaction between non-cash accounting and the definition of taxable supply is unmodeled",
+          "the exact treatment of part vs whole is unmodeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "taxable"
+              },
+              {
+                "var": "unpaid"
+              },
+              {
+                "var": "written_off"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "taxable"
+              },
+              {
+                "var": "unpaid"
+              },
+              {
+                "var": "overdue_12"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 164,
+        "sha256": "e11644b8a4983b282fdd49512e966734985960ba8cd1e34ac84abaa35041a87a",
+        "truth_table_rows": 16,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_subsect_1_satisfied (arg_taxable arg_unpaid arg_written_off arg_overdue_12 : Bool) : Bool :=\n  ((arg_taxable && arg_unpaid && arg_written_off) || (arg_taxable && arg_unpaid && arg_overdue_12))\ntheorem candidate_subsect_1_satisfied_has_true_case : candidate_subsect_1_satisfied true true false true = true := by decide\ntheorem candidate_subsect_1_satisfied_has_false_case : candidate_subsect_1_satisfied false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "21-15(1)": {
+      "binding": {
+        "section": "21-15",
+        "focus": "1",
+        "start": 56,
+        "end": 614,
+        "text_sha256": "9d8c908a86611779f962d0f8409704e38ac1b70c83f098667d6d3470d0622210"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2900.34,
+            "prompt_sha256": "e0bef454bce6493f1881d9ffb5cdd3d59ec76d0128b7e4b111ff89407d8b8143",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 470,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 222,
+            "load_duration_ns": 128925776,
+            "input_vocabulary": [
+              "creditable_for_consideration",
+              "overdue_unpaid",
+              "supplier_wrote_off",
+              "overdue_12"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "subsect_1_satisfied",
+        "meaning": "true means the conditions in subsection 1 are met under non-cash accounting",
+        "inputs": [
+          "creditable_for_consideration",
+          "overdue_unpaid",
+          "supplier_wrote_off",
+          "overdue_12"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "creditable_for_consideration",
+              "value": true
+            },
+            {
+              "input": "overdue_unpaid",
+              "value": true
+            },
+            {
+              "input": "supplier_wrote_off",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "creditable_for_consideration",
+              "value": true
+            },
+            {
+              "input": "overdue_unpaid",
+              "value": true
+            },
+            {
+              "input": "overdue_12",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "non-cash accounting assumptions not modeled",
+          "amount of adjustment not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "creditable_for_consideration"
+              },
+              {
+                "var": "overdue_unpaid"
+              },
+              {
+                "var": "supplier_wrote_off"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "creditable_for_consideration"
+              },
+              {
+                "var": "overdue_unpaid"
+              },
+              {
+                "var": "overdue_12"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 220,
+        "sha256": "83d6de03f14db510c532150d239ed9ae9e4b0f1faa8eb75d23fe0f1cfa3fbabc",
+        "truth_table_rows": 16,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_subsect_1_satisfied (arg_creditable_for_consideration arg_overdue_unpaid arg_supplier_wrote_off arg_overdue_12 : Bool) : Bool :=\n  ((arg_creditable_for_consideration && arg_overdue_unpaid && arg_supplier_wrote_off) || (arg_creditable_for_consideration && arg_overdue_unpaid && arg_overdue_12))\ntheorem candidate_subsect_1_satisfied_has_true_case : candidate_subsect_1_satisfied true true false true = true := by decide\ntheorem candidate_subsect_1_satisfied_has_false_case : candidate_subsect_1_satisfied false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

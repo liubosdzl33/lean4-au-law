@@ -1,0 +1,32 @@
+{
+  "source_key": "goods-and-services-tax-act-1999",
+  "version_id": "C2026C00081",
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "source_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+  "provisions": {
+    "19-10": {
+      "label": "19-10",
+      "locator": "Chapter 2 — The basic rules / Part 2 ‑ 4 — Net amounts and adjustments / Division 19 — Adjustment events / Subdivision 19 ‑ A — Adjustment events / section 19-10 Adjustment events",
+      "provision_key": "v3:98172e3d021c8f8870483f57da650ea779f8fa10ece448933c3a685f4389eada",
+      "text": "19 ‑ 10 Adjustment events\n(1) An adjustment event is any event which has the effect of:\n(a) cancelling a supply or acquisition; or\n(b) changing the * consideration for a supply or acquisition; or\n(c) causing a supply or acquisition to become, or stop being, a * taxable supply or * creditable acquisition.\nExample: If goods that are supplied for export are not exported within the time provided in section 38 ‑ 185, the supply is likely to become a taxable supply after originally being a supply that was GST ‑ free.\n(2) Without limiting subsection (1), these are * adjustment events:\n(a) the return to a supplier of a thing, or part of a thing, supplied (whether or not the return involves a change of ownership of the thing);\n(b) a change to the previously agreed * consideration for a supply or acquisition, whether due to the offer of a discount or otherwise;\n(c) a change in the extent to which an entity that makes an acquisition provides, or is liable to provide, consideration for the acquisition (unless the entity * accounts on a cash basis).\n(3) An * adjustment event:\n(a) can arise in relation to a supply even if it is not a * taxable supply; and\n(b) can arise in relation to an acquisition even if it is not a * creditable acquisition.\n(4) However, the return of a thing supplied, or part of a thing supplied, to its supplier is not an * adjustment event if the return is for the purpose of repair or maintenance."
+    },
+    "19-40": {
+      "label": "19-40",
+      "locator": "Chapter 2 — The basic rules / Part 2 ‑ 4 — Net amounts and adjustments / Division 19 — Adjustment events / Subdivision 19 ‑ B — Adjustments for supplies / section 19-40 Where adjustments for supplies arise",
+      "provision_key": "v3:7b13e885f2832a8047162c4ae4ae79d42c986f6c23fa7efe049b6c5b2319e2e7",
+      "text": "19 ‑ 40 Where adjustments for supplies arise\nYou have an adjustment for a supply for which you are liable to pay GST (or would be liable to pay GST if it were a * taxable supply) if:\n(a) in relation to the supply, one or more * adjustment events occur during a tax period; and\n(b) GST on the supply was attributable to an earlier tax period (or, if the supply was not a taxable supply, would have been attributable to an earlier tax period had the supply been a taxable supply); and\n(c) as a result of those adjustment events, the * previously attributed GST amount for the supply (if any) no longer correctly reflects the amount of GST (if any) on the supply (the corrected GST amount ), taking into account any change of circumstances that has given rise to an adjustment for the supply under this Subdivision or Division 21 or 134."
+    },
+    "21-5": {
+      "label": "21-5",
+      "locator": "Chapter 2 — The basic rules / Part 2 ‑ 4 — Net amounts and adjustments / Division 21 — Bad debts / section 21-5 Writing off bad debts (taxable supplies)",
+      "provision_key": "v3:5c48a9debf26043f42d4557e2c149353b96d2bf75107fb3eb8727520df37419f",
+      "text": "21 ‑ 5 Writing off bad debts (taxable supplies)\n(1) You have a decreasing adjustment if:\n(a) you made a * taxable supply; and\n(b) the whole or part of the * consideration for the supply has not been received; and\n(c) you write off as bad the whole or a part of the debt, or the whole or a part of the debt has been * overdue for 12 months or more.\nThe amount of the decreasing adjustment is 1 / 11 of the amount written off, or 1 / 11 of the amount that has been overdue for 12 months or more, as the case requires.\n(2) However, you cannot have an * adjustment under this section if you * account on a cash basis."
+    },
+    "21-15": {
+      "label": "21-15",
+      "locator": "Chapter 2 — The basic rules / Part 2 ‑ 4 — Net amounts and adjustments / Division 21 — Bad debts / section 21-15 Bad debts written off (creditable acquisitions)",
+      "provision_key": "v3:99c7bd8e3a4444f0646c348e07373a7d69ef6e869b07cd6051fa589362773d30",
+      "text": "21 ‑ 15 Bad debts written off (creditable acquisitions)\n(1) You have an increasing adjustment if:\n(a) you made a * creditable acquisition for * consideration; and\n(b) the whole or part of the consideration is * overdue, but you have not provided the consideration overdue; and\n(c) the supplier of the thing you acquired writes off as bad the whole or a part of the debt, or the whole or a part of the debt has been overdue for 12 months or more.\nThe amount of the increasing adjustment is 1 / 11 of the amount written off, or 1 / 11 of the amount that has been overdue for 12 months or more, as the case requires.\n(2) However, you cannot have an * adjustment under this section if you * account on a cash basis."
+    }
+  }
+}

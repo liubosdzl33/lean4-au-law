@@ -1,0 +1,397 @@
+{
+  "config": {
+    "source_key": "vic-residential-tenancies-rooming-house-standards-regulations-2023",
+    "version_id": "002",
+    "source_sha256": "fc6fe0ea2c8bb1dcfcafcc84e93d0cd1ac968eca4fe4350042fe2b8809926f8f",
+    "model": "qwen3:8b",
+    "jobs": {
+      "23": "What standards apply to corded internal window coverings installed before 1 January 2015?",
+      "24": "From 26 February 2024, what standard applies to openable external windows?",
+      "25": "What standards apply to entrances to a rooming house?",
+      "26": "What is the standard for structural soundness?",
+      "27": "What mould and dampness must a rooming house be free from?"
+    }
+  },
+  "drafts": {
+    "23": {
+      "binding": {
+        "section": "23",
+        "text_sha256": "50dbb698e9e4ef73e3cb5f3c19078e1123691ae7025da5b1d2045617a8cf7377"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3741.53,
+            "prompt_sha256": "2b3b067389f15637bdb01633cd279c909f0f4fcfa0aae1eb8e478ffcffed13bd",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 1020,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 298,
+            "load_duration_ns": 135962324
+          }
+        }
+      ],
+      "candidate": {
+        "name": "gate_corded_window_coverings_pre_2015",
+        "meaning": "true means the corded internal window covering was installed before 1 January 2015 and meets the safety standard described in subsection (2) of reg 23",
+        "inputs": [
+          "covering_installed_before_2015",
+          "loop_length_less_than_220_mm",
+          "secured_by_cord_guide_or_cleat",
+          "components_as_specified",
+          "installation_instructions_followed"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "covering_installed_before_2015",
+              "value": true
+            },
+            {
+              "input": "loop_length_less_than_220_mm",
+              "value": true
+            },
+            {
+              "input": "secured_by_cord_guide_or_cleat",
+              "value": true
+            },
+            {
+              "input": "components_as_specified",
+              "value": true
+            },
+            {
+              "input": "installation_instructions_followed",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L12, L13, L14",
+        "limitations": [
+          "Does not model the exact date of installation beyond 'before 1 January 2015'",
+          "Does not model the exact tension force or time duration for the cord guide",
+          "Does not model the exact structure specified in the installation instructions"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "covering_installed_before_2015"
+          },
+          {
+            "var": "loop_length_less_than_220_mm"
+          },
+          {
+            "var": "secured_by_cord_guide_or_cleat"
+          },
+          {
+            "var": "components_as_specified"
+          },
+          {
+            "var": "installation_instructions_followed"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 557,
+        "end": 733,
+        "sha256": "e51748f734c3c7ca6734643d7adce6216543ea001eeb8169f90292753befcb0a",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L12",
+          "L13",
+          "L14"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_gate_corded_window_coverings_pre_2015 (arg_covering_installed_before_2015 arg_loop_length_less_than_220_mm arg_secured_by_cord_guide_or_cleat arg_components_as_specified arg_installation_instructions_followed : Bool) : Bool :=\n  (arg_covering_installed_before_2015 && arg_loop_length_less_than_220_mm && arg_secured_by_cord_guide_or_cleat && arg_components_as_specified && arg_installation_instructions_followed)\ntheorem candidate_gate_corded_window_coverings_pre_2015_has_true_case : candidate_gate_corded_window_coverings_pre_2015 true true true true true = true := by decide\ntheorem candidate_gate_corded_window_coverings_pre_2015_has_false_case : candidate_gate_corded_window_coverings_pre_2015 false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "24": {
+      "binding": {
+        "section": "24",
+        "text_sha256": "56aea3bd2403dbff8e6604e4ffcf4c068094f861a82d04dd7a0dad2ac930fcf9"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2378.95,
+            "prompt_sha256": "f3ef894689f67d35a337cbd028b57f424e64361041a07d5289b913bf32f99b64",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 581,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 184,
+            "load_duration_ns": 141932681
+          },
+          "error": "unknown or repeated input, or non-Boolean literal"
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2519.25,
+            "prompt_sha256": "0d236246e75e0d996545c2327e71eff6c911142fab5bd721b3ec9fb4e8223217",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 601,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 162,
+            "load_duration_ns": 129806731
+          }
+        }
+      ],
+      "candidate": {
+        "name": "window_standard_applies",
+        "meaning": "true means the standard from 26 February 2024 applies to the openable external window",
+        "inputs": [
+          "date_after_2024_02_26"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "date_after_2024_02_26",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L7",
+        "limitations": [
+          "does not model the exact date or time of compliance check",
+          "does not model the definition of 'openable external window'",
+          "does not model the requirement for a functioning latch"
+        ]
+      },
+      "formula": {
+        "var": "date_after_2024_02_26"
+      },
+      "evidence": {
+        "start": 319,
+        "end": 376,
+        "sha256": "6826099c1ac2c0fa512756ffd5477f380048880d7e8f6a90b907994047d1254b",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_window_standard_applies (arg_date_after_2024_02_26 : Bool) : Bool :=\n  arg_date_after_2024_02_26\ntheorem candidate_window_standard_applies_has_true_case : candidate_window_standard_applies true = true := by decide\ntheorem candidate_window_standard_applies_has_false_case : candidate_window_standard_applies false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "25": {
+      "binding": {
+        "section": "25",
+        "text_sha256": "5a0fbd12435dca0af1187eb1319131256c8e9ddfb7c8bf7ae1b418f782c8e228"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3684.95,
+            "prompt_sha256": "05dec5db801152a2551d6241e464061c0df661fe762b175440d091962cea646d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 567,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 223,
+            "load_duration_ns": 138178229
+          }
+        }
+      ],
+      "candidate": {
+        "name": "entrance_locking_device",
+        "meaning": "true means the entrance is fitted with a locking device that is operated by a key from the outside and can be unlocked from the inside without a key",
+        "inputs": [
+          "locking_device_installed",
+          "key_operated_from_outside",
+          "unlockable_from_inside_without_key"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "locking_device_installed",
+              "value": true
+            },
+            {
+              "input": "key_operated_from_outside",
+              "value": true
+            },
+            {
+              "input": "unlockable_from_inside_without_key",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4, L5, L6",
+        "limitations": [
+          "does not model the requirement for a window, peephole, or intercom for the main entrance",
+          "does not model the requirement for external artificial lighting during non-daylight hours",
+          "does not model the definition of 'key' to include electronic key fobs and PIN codes"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "locking_device_installed"
+          },
+          {
+            "var": "key_operated_from_outside"
+          },
+          {
+            "var": "unlockable_from_inside_without_key"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 103,
+        "end": 283,
+        "sha256": "874e4d4bab54e66fbae0d015d8885b1089886b297725b669247ca7279b848e0e",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L4",
+          "L5",
+          "L6"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_entrance_locking_device (arg_locking_device_installed arg_key_operated_from_outside arg_unlockable_from_inside_without_key : Bool) : Bool :=\n  (arg_locking_device_installed && arg_key_operated_from_outside && arg_unlockable_from_inside_without_key)\ntheorem candidate_entrance_locking_device_has_true_case : candidate_entrance_locking_device true true true = true := by decide\ntheorem candidate_entrance_locking_device_has_false_case : candidate_entrance_locking_device false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "26": {
+      "binding": {
+        "section": "26",
+        "text_sha256": "47ad3a5fb995307b49da6ad79ce2d42a804de2920654412c6ed380e6cdf3be9c"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1590.85,
+            "prompt_sha256": "e0b01ffec772bc67f99ec77f9cfc8fe4c9904bdbac2d316e3e54f5bdaffd6157",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 324,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 141,
+            "load_duration_ns": 137782702
+          }
+        }
+      ],
+      "candidate": {
+        "name": "structural_soundness",
+        "meaning": "true means the rooming house is structurally sound and weatherproof",
+        "inputs": [
+          "structurally_sound",
+          "weatherproof"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "structurally_sound",
+              "value": true
+            },
+            {
+              "input": "weatherproof",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the definition of 'structurally sound' or 'weatherproof'",
+          "does not model the process for determining structural soundness"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "structurally_sound"
+          },
+          {
+            "var": "weatherproof"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 144,
+        "sha256": "72e6bcd7ab80fe602c6c38aec8605a4a65e85950f02ee8266bff987013a84297",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_structural_soundness (arg_structurally_sound arg_weatherproof : Bool) : Bool :=\n  (arg_structurally_sound && arg_weatherproof)\ntheorem candidate_structural_soundness_has_true_case : candidate_structural_soundness true true = true := by decide\ntheorem candidate_structural_soundness_has_false_case : candidate_structural_soundness false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "27": {
+      "binding": {
+        "section": "27",
+        "text_sha256": "d54d2a6febf00d1609c07b8d25f129f4c02ee4649215d0a225e1a17754a7b61a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1881.17,
+            "prompt_sha256": "8815b4128db933c0635e1af6eba776d414253329283b8baf307c111b58d63742",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 433,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 150,
+            "load_duration_ns": 138856289
+          }
+        }
+      ],
+      "candidate": {
+        "name": "mould_damp_free",
+        "meaning": "true means the rooming house is free from mould and damp caused by or related to the building structure",
+        "inputs": [
+          "building_structure_causes_mould_damp"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "building_structure_causes_mould_damp",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L3, L4",
+        "limitations": [
+          "does not model the definition of 'building structure' or 'mould and damp'",
+          "does not model the process of determining causation",
+          "does not model the responsibility of the landlord"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "building_structure_causes_mould_damp"
+        }
+      },
+      "evidence": {
+        "start": 87,
+        "end": 204,
+        "sha256": "762bc02642276bf4d2c87edca925f00c2575b2616104896347ba979c4afe55f2",
+        "truth_table_rows": 2,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_mould_damp_free (arg_building_structure_causes_mould_damp : Bool) : Bool :=\n  (!arg_building_structure_causes_mould_damp)\ntheorem candidate_mould_damp_free_has_true_case : candidate_mould_damp_free false = true := by decide\ntheorem candidate_mould_damp_free_has_false_case : candidate_mould_damp_free true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

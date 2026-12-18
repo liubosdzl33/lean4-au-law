@@ -891,3 +891,34 @@ python3 tools/check_victoria_rooming_building.py --check --verify-lean
 python3 -m tools.draft_vic_room_building --check
 python3 -m tools.compare_vic_room_building_drafts --check --verify-lean
 ```
+
+## Rooming-house envelope standards
+
+[RoomingHouseEnvelope](../LeanAuLaw/Victoria/RoomingHouseEnvelope.lean)
+screens regulations 23–27 of authorised version 002 of the
+[Rooming House Standards Regulations](https://www.legislation.vic.gov.au/in-force/statutory-rules/residential-tenancies-rooming-house-standards-regulations-2023/002).
+The [source pins](../data/vic_room_envelope_boundaries.json) bind the
+extracted text to the publisher’s PDF.
+
+The cord screen separates the incorporated standard for newer installations
+from the legacy conditions. It includes the 1,600 mm guide and cleat
+thresholds and the specified lower-guide exception. The caller supplies the
+loop, tension-test and installation findings. External-window rules change
+on 26 February 2024. Entrance, structural soundness and structure-related
+mould and damp findings are also represented.
+
+The [finite checks](../reports/vic_room_envelope_checks.json) cover the
+selected conditions and threshold boundaries. The
+[local drafts](../reports/vic_room_envelope_drafts.json) contain six Qwen3 8B
+attempts using 3,526 prompt tokens and 1,158 generated tokens.
+[Comparisons](../reports/vic_room_envelope_comparisons.json) identify omitted
+guide height and main-entrance requirements. Regulation 24 remains unbound
+because its draft supplies only a date. The proposals remain unreviewed.
+
+```sh
+lake build LeanAuLaw.Victoria.RoomingHouseEnvelope
+python3 -m tools.verify_victoria_rooming_envelope --download
+python3 tools/check_victoria_rooming_envelope.py --check --verify-lean
+python3 -m tools.draft_vic_room_envelope --check
+python3 -m tools.compare_vic_room_envelope_drafts --check --verify-lean
+```

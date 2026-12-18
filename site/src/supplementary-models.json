@@ -215,5 +215,12 @@
     "source_pins": "data/vic_room_building_boundaries.json",
     "model_path": "LeanAuLaw/Victoria/RoomingHouseBuilding.lean",
     "label": "Rooming-house building"
+  },
+  {
+    "source_key": "vic-residential-tenancies-rooming-house-standards-regulations-2023",
+    "version_id": "002",
+    "source_pins": "data/vic_room_envelope_boundaries.json",
+    "model_path": "LeanAuLaw/Victoria/RoomingHouseEnvelope.lean",
+    "label": "Rooming-house envelope"
   }
 ]

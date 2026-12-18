@@ -398,6 +398,11 @@ try {
   await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem catchupIndependent');
   await page.getByRole('button', { name: 'Next match' }).click();
   await page.locator('.selected-line').getByText(/theorem catchupIndependent/).waitFor();
+  await page.getByRole('link', { name: /Rooming-house envelope/ }).click();
+  await page.locator('.source-line').getByText(/def legacyCordCompliant/).waitFor();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('theorem guideHeightBoundary');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/theorem guideHeightBoundary/).waitFor();
   await page.goto(base + '#/laws/vic-residential-tenancies-act-1997%3A115');
   await page.getByRole('link', { name: /Rooming-house standards duties/ }).click();
   await page.locator('.source-line').getByText(/def directorProductionRequired/).waitFor();

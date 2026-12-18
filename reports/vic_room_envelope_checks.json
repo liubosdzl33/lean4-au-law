@@ -1,0 +1,32 @@
+{
+  "model_sha256": "85f27c945a6a7907137ed5d7d2af7f66072271601dbea2315d6cda07863ce21b",
+  "pins_sha256": "fbaa86798f75bc60dfd14c689d888de090e37ac010b483c0a749c7096353c703",
+  "scope": "Selected regulations 23\u201327. Technical tests, incorporated standards and classifications are supplied.",
+  "limits": "Finite checks do not assess actual installations or legal fidelity.",
+  "checks": [
+    {
+      "scenario": "legacyCordCompliant",
+      "assignments": 2048
+    },
+    {
+      "scenario": "cordCompliant",
+      "assignments": 16
+    },
+    {
+      "scenario": "externalWindowCompliant",
+      "assignments": 32
+    },
+    {
+      "scenario": "entrancesCompliant",
+      "assignments": 8
+    },
+    {
+      "scenario": "structuralCompliant",
+      "assignments": 4
+    },
+    {
+      "scenario": "mouldCompliant",
+      "assignments": 4
+    }
+  ]
+}

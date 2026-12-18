@@ -704,3 +704,5 @@ import LeanAuLaw.Victoria.RoomingHouseRoomStandards
 import LeanAuLaw.Victoria.RoomingHouseFacilities
 
 import LeanAuLaw.Victoria.RoomingHouseBuilding
+
+import LeanAuLaw.Victoria.RoomingHouseEnvelope

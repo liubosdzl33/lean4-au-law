@@ -1,0 +1,91 @@
+{
+  "draft_sha256": "e4238103abc9d5dac0be4a81de454a2046625cc62f0fb002f45dad46e55e5692",
+  "model_sha256": "85f27c945a6a7907137ed5d7d2af7f66072271601dbea2315d6cda07863ce21b",
+  "pins_sha256": "fbaa86798f75bc60dfd14c689d888de090e37ac010b483c0a749c7096353c703",
+  "limits": "Finite comparisons under supplied assumptions do not establish legal fidelity.",
+  "comparisons": [
+    {
+      "section": "23",
+      "status": "compared",
+      "assignments": 32,
+      "differences": 1,
+      "examples": [
+        {
+          "findings": {
+            "short": true,
+            "secured": true,
+            "high": false,
+            "components": true,
+            "instructions": true
+          },
+          "draft": true,
+          "reference": false
+        }
+      ],
+      "assumptions": "Assume a pre-2015 covering after 26 February 2024, a possible loop below 1600 mm, and a cord guide with no lower-height exception. The draft omits guide height."
+    },
+    {
+      "section": "24",
+      "status": "unbound",
+      "reason": "The draft identifies a date alone and omits openability, keyless fixing and the functioning latch."
+    },
+    {
+      "section": "25",
+      "status": "compared",
+      "assignments": 32,
+      "differences": 3,
+      "examples": [
+        {
+          "findings": {
+            "lock": true,
+            "outside": true,
+            "inside": true,
+            "view": false,
+            "light": false
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "lock": true,
+            "outside": true,
+            "inside": true,
+            "view": false,
+            "light": true
+          },
+          "draft": true,
+          "reference": false
+        },
+        {
+          "findings": {
+            "lock": true,
+            "outside": true,
+            "inside": true,
+            "view": true,
+            "light": false
+          },
+          "draft": true,
+          "reference": false
+        }
+      ],
+      "assumptions": "Assume one entrance, also the main entrance. Viewing means a window, peephole or intercom. Lighting means appropriate external lighting during non-daylight hours."
+    },
+    {
+      "section": "26",
+      "status": "compared",
+      "assignments": 4,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "Assume the findings concern the whole rooming house."
+    },
+    {
+      "section": "27",
+      "status": "compared",
+      "assignments": 4,
+      "differences": 0,
+      "examples": [],
+      "assumptions": "The combined input includes mould or damp caused by or related to the building structure."
+    }
+  ]
+}

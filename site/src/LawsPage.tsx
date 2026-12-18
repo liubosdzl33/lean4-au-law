@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import laws from '../../data/law_index.json';
-import { docHref, repo, sourceHref } from './content';
+import { additionalModels, docHref, repo, sourceHref } from './content';
 
 const jurisdictions = [...new Set(laws.map(law => law.jurisdiction))];
 const statuses = [...new Set(laws.map(law => law.status))];
@@ -20,6 +20,7 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
   if (lawKey) {
     const law = laws.find(item => item.key + ':' + item.version === lawKey);
     if (!law) return <div className="page-width feature-page"><h1>Law version not found</h1><a className="text-link" href="#/laws">Return to the law index</a></div>;
+    const extras = additionalModels(law.key, law.version);
     return <article className="page-width feature-page law-detail">
       <div className="breadcrumbs"><a href="#/">Portal</a><span>/</span><a href="#/laws">Law index</a><span>/</span> Source record</div>
       <div className="eyebrow"><span className="pixel-dot"/> {law.jurisdiction} · SOURCE RECORD</div>
@@ -46,6 +47,13 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
           </div>
         </section>
       </div>
+      {!!extras.length && <section className="data-card supplementary-models">
+        <span className="overline">MORE SELECTED MODELS</span><h2>Additional Lean files</h2>
+        <ul>{extras.map((model, index) => <li key={model.model_path}>
+          <a className="text-link" href={sourceHref(law.key, law.version, `extra-${index}`)}>{model.label} →</a>
+          <a className="supplementary-pins" href={repo + '/blob/main/' + model.source_pins}>Source pins ↗</a>
+        </li>)}</ul>
+      </section>}
       <div className="notice"><p>Models cover selected provisions and supplied assumptions. {law.status.includes('Provisional') && 'The source bytes for this provisional entry remain unverified. '}Read the <a href={repo + '/blob/main/' + law.manifest}>source manifest</a> and <a href={docHref('formalization_gap')}>coverage methodology</a> for context.</p></div>
     </article>;
   }

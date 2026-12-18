@@ -11,6 +11,8 @@ on:
       - 'reports/luna_local_comparison.json'
       - 'reports/*.md'
       - 'data/law_index*.json'
+      - 'data/competition_conduct_source.json'
+      - 'data/gst_*_source.json'
       - 'data/manifest*.json'
       - 'data/campaign_manifests/**'
       - 'data/nsw_interpretation_source.json'

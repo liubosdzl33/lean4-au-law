@@ -133,3 +133,11 @@ The generator updates `data/law_index.json` and the managed README table
 from pinned manifests and reviewed model mappings. Update
 `data/law_index_models.json` when adding a state model. The portal shows
 versions without an indexed model and flags the provisional NSW entry.
+
+## Additional models
+
+Law records can link supplementary Lean files through
+`src/supplementary-models.json`. Each entry identifies a version and its
+source-pins file. The build checks the identifiers and copies the selected
+file for the browser reader. Add an entry only when its source pins match the
+indexed version.

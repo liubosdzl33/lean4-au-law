@@ -75,6 +75,7 @@ const curated = {
   'reports/logic_conflict_report.md': ['Methods & evidence', 'Logic conflict report', 'Recorded interactions, draft differences and review findings.'],
   'reports/campaign_coverage_audit.md': ['Methods & evidence', 'Campaign coverage audit', 'Proposal checkpoint coverage for pinned sources.'],
   'docs/PORTAL_TEMPLATE.md': ['Methods & evidence', 'Portal template and design provenance', 'Map the supplied template to the static portal and verify retained assets.'],
+  'docs/COMPETITION_CONDUCT.md': ['Legal models', 'Competition conduct and acquisitions', 'Selected Part IV competition rules and their limits.'],
   'docs/REPRODUCE.md': ['Start here', 'Reproduce the build', 'Run the source, model and Lean checks.'],
   'docs/FORMALIZATION_GAP.md': ['Methods & evidence', 'Coverage methodology', 'How pinned headings are matched to reviewed rules.'],
   'docs/CONFLICT_CHECKS.md': ['Methods & evidence', 'Conflict checks', 'Check interactions between explicitly bound rules.'],
@@ -104,6 +105,19 @@ await rm(content, { recursive: true, force: true });
 await rm(leanSources, { recursive: true, force: true });
 const laws = JSON.parse(await readFile(join(root, 'data/law_index.json'), 'utf8'));
 const leanPaths = new Set(laws.flatMap(law => [law.model_path, law.structure_path]).filter(Boolean));
+const supplementary = JSON.parse(await readFile(join(site, 'src/supplementary-models.json'), 'utf8'));
+const seenSupplementary = new Set();
+for (const model of supplementary) {
+  const law = laws.find(item => item.key === model.source_key && item.version === model.version_id);
+  const pins = JSON.parse(await readFile(join(root, model.source_pins), 'utf8'));
+  const identity = model.source_key + ':' + model.version_id + ':' + model.model_path;
+  if (!law || pins.source_key !== law.key || pins.version_id !== law.version ||
+      pins.model_path !== model.model_path || seenSupplementary.has(identity)) {
+    throw new Error('Invalid supplementary model: ' + identity);
+  }
+  seenSupplementary.add(identity);
+  leanPaths.add(model.model_path);
+}
 for (const path of leanPaths) {
   if (!/^LeanAuLaw\/[A-Za-z0-9_/.-]+\.lean$/.test(path) || path.split('/').includes('..')) {
     throw new Error('Invalid indexed Lean path: ' + path);

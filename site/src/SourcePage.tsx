@@ -1,14 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
 import laws from '../../data/law_index.json';
-import { asset, repo, sourceHref } from './content';
+import { additionalModels, asset, repo, sourceHref, type SourceFile } from './content';
 
 const PAGE_SIZE = 100;
-type FileKind = 'model' | 'structure';
-
 export default function SourcePage({ lawKey, file, line }: { lawKey: string; file: string | null; line: string | null }) {
   const law = laws.find(item => item.key + ':' + item.version === lawKey);
-  const kind: FileKind = file === 'structure' ? 'structure' : 'model';
-  const path = kind === 'model' ? law?.model_path : law?.structure_path;
+  const extras = law ? additionalModels(law.key, law.version) : [];
+  const extraMatch = file?.match(/^extra-(\d+)$/);
+  const extraIndex = extraMatch ? Number(extraMatch[1]) : -1;
+  const kind: SourceFile = file === 'structure' ? 'structure' :
+    extraIndex >= 0 && extraIndex < extras.length ? `extra-${extraIndex}` : 'model';
+  const path = kind === 'structure' ? law?.structure_path :
+    kind.startsWith('extra-') ? extras[extraIndex]?.model_path : law?.model_path;
   const [lines, setLines] = useState<string[] | null>(null);
   const [error, setError] = useState(false);
   const [query, setQuery] = useState('');
@@ -52,6 +55,9 @@ export default function SourcePage({ lawKey, file, line }: { lawKey: string; fil
         <a key={item} href={sourceHref(law.key, law.version, item)} aria-current={item === kind ? 'page' : undefined}>
           {item === 'model' ? 'Selected model' : 'Source structure'}
         </a>)}
+      {extras.map((model, index) => <a key={model.model_path}
+        href={sourceHref(law.key, law.version, `extra-${index}`)}
+        aria-current={kind === `extra-${index}` ? 'page' : undefined}>{model.label}</a>)}
     </div>
     <div className="reader-filebar"><code>{path}</code><a className="text-link" href={repo + '/blob/main/' + path}>Open on GitHub ↗</a></div>
     {error ? <p role="alert">Could not load the source file. <a href={repo + '/blob/main/' + path}>Read it on GitHub</a>.</p> :

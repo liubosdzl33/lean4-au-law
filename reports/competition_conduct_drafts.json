@@ -1,0 +1,582 @@
+{
+  "config": {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+    "model": "qwen3:8b",
+    "jobs": {
+      "4G": {
+        "section": "4G",
+        "focus": "",
+        "task": "Determine whether a supplied finding qualifies as lessening competition.",
+        "inputs": [
+          "lessens",
+          "prevents",
+          "hinders"
+        ]
+      },
+      "46(1)": {
+        "section": "46",
+        "focus": "1",
+        "task": "Determine whether the supplied findings satisfy subsection 1.",
+        "inputs": [
+          "corporation",
+          "substantial_power",
+          "relevant_market",
+          "substantial_purpose",
+          "substantial_effect",
+          "likely_substantial_effect"
+        ]
+      },
+      "47(10)": {
+        "section": "47",
+        "focus": "10",
+        "task": "Determine whether the practice meets the competition test in subsection 10.",
+        "inputs": [
+          "substantial_purpose",
+          "substantial_effect",
+          "likely_substantial_effect",
+          "combined_effect_or_likely"
+        ]
+      },
+      "50(1)": {
+        "section": "50",
+        "focus": "1",
+        "task": "Determine whether subsection 1 is satisfied for a corporate acquirer, with a qualifying share or asset acquisition finding.",
+        "inputs": [
+          "corporation",
+          "qualifying_shares",
+          "qualifying_assets",
+          "substantial_lessening"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "4G": {
+      "binding": {
+        "section": "4G",
+        "focus": "",
+        "start": 0,
+        "end": 225,
+        "text_sha256": "0a1a6d9d365c90afd3f1648d78cea73b317a7d3ee6d8d0ded04ae7dadd9e1479"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2019.97,
+            "prompt_sha256": "429d2959449f3ab12315c0d7de45a2a68ab8fe90dc6648afd201fd838303f032",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 321,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 141,
+            "load_duration_ns": 127981566,
+            "input_vocabulary": [
+              "lessens",
+              "prevents",
+              "hinders"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "lessens",
+            "meaning": "true means the finding is about reducing competition",
+            "inputs": [
+              "prevents",
+              "hinders"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "prevents",
+                  "value": true
+                },
+                {
+                  "input": "hinders",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2",
+            "limitations": [
+              "does not model the degree of lessening",
+              "does not model the context of competition",
+              "does not model the intent behind the action"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2328.5,
+            "prompt_sha256": "600685b1bbc307738f8a5d53166b77df19a79e3a29f0a1858ffbf338186aa909",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 349,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 163,
+            "load_duration_ns": 133452576,
+            "input_vocabulary": [
+              "lessens",
+              "prevents",
+              "hinders"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "lessens",
+            "meaning": "true means the finding is about reducing competition",
+            "inputs": [
+              "prevents",
+              "hinders"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "prevents",
+                  "value": true
+                },
+                {
+                  "input": "hinders",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2",
+            "limitations": [
+              "does not model the legal context of 'lessening' as a separate predicate",
+              "does not model the distinction between 'preventing' and 'hindering' in legal terms",
+              "does not model the intent or effect of the conduct in question"
+            ]
+          }
+        }
+      ]
+    },
+    "46(1)": {
+      "binding": {
+        "section": "46",
+        "focus": "1",
+        "start": 26,
+        "end": 858,
+        "text_sha256": "0ec95dba10e0db2a9bc248f078ed2d36de6d8852c02fb24286b3ff2a5d75b268"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 5874.66,
+            "prompt_sha256": "dd1a290a7ba871ea8927150b3312ec22854df8553292423ba1f3cdcb3599122f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 501,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 403,
+            "load_duration_ns": 129461883,
+            "input_vocabulary": [
+              "corporation",
+              "substantial_power",
+              "relevant_market",
+              "substantial_purpose",
+              "substantial_effect",
+              "likely_substantial_effect"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "substantial_effect",
+            "meaning": "true means the conduct has or is likely to have the effect of substantially lessening competition",
+            "inputs": [
+              "corporation",
+              "substantial_power",
+              "relevant_market",
+              "substantial_purpose",
+              "substantial_effect"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "substantial_power",
+                  "value": true
+                },
+                {
+                  "input": "relevant_market",
+                  "value": true
+                },
+                {
+                  "input": "substantial_purpose",
+                  "value": true
+                },
+                {
+                  "input": "substantial_effect",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "corporation",
+                  "value": true
+                },
+                {
+                  "input": "relevant_market",
+                  "value": true
+                },
+                {
+                  "input": "substantial_purpose",
+                  "value": true
+                },
+                {
+                  "input": "substantial_effect",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "corporation",
+                  "value": true
+                },
+                {
+                  "input": "relevant_market",
+                  "value": true
+                },
+                {
+                  "input": "substantial_purpose",
+                  "value": true
+                },
+                {
+                  "input": "substantial_effect",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "the exact nature of the conduct is not modeled",
+              "the definition of 'substantial degree of power' is not modeled",
+              "the definition of 'relevant market' is not modeled",
+              "the definition of 'substantial lessening of competition' is not modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3198.76,
+            "prompt_sha256": "df2191400ea7071db37cc8a4582511821da315a2dab35452a8a2547a937fd183",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 541,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 218,
+            "load_duration_ns": 128666667,
+            "input_vocabulary": [
+              "corporation",
+              "substantial_power",
+              "relevant_market",
+              "substantial_purpose",
+              "substantial_effect",
+              "likely_substantial_effect"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "substantial_purpose_or_substantial_effect",
+            "meaning": "true means the conduct has a substantial purpose of substantially lessening competition or has or is likely to have a substantial effect of substantially lessening competition",
+            "inputs": [
+              "substantial_purpose",
+              "substantial_effect",
+              "likely_substantial_effect"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "substantial_purpose",
+                  "value": true
+                },
+                {
+                  "input": "substantial_effect",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "likely_substantial_effect",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the specific market(s) in question",
+              "does not model the relationship between the corporation and related body corporates",
+              "does not model the indirect supply or acquisition through other persons"
+            ]
+          }
+        }
+      ]
+    },
+    "47(10)": {
+      "binding": {
+        "section": "47",
+        "focus": "10",
+        "start": 9368,
+        "end": 9993,
+        "text_sha256": "e408f01e7325318804fd3b5ae19b57c0cef32ae15200e3e32823c26d10ad4781"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2678.35,
+            "prompt_sha256": "fe67e19d475d83c2ea239a2cd4a647b15aeab8186c4796344b6df2d7f07794d2",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 425,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 236,
+            "load_duration_ns": 130831429,
+            "input_vocabulary": [
+              "substantial_purpose",
+              "substantial_effect",
+              "likely_substantial_effect",
+              "combined_effect_or_likely"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "meets_competition_test",
+        "meaning": "true means the practice meets the competition test in subsection 10",
+        "inputs": [
+          "substantial_purpose",
+          "substantial_effect",
+          "likely_substantial_effect",
+          "combined_effect_or_likely"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "substantial_purpose",
+              "value": true
+            },
+            {
+              "input": "substantial_effect",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "likely_substantial_effect",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "combined_effect_or_likely",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "the distinction between purpose and effect is not modeled",
+          "the legal interpretation of 'substantial' and 'likely' is not modeled",
+          "the interaction between 'purpose' and 'effect' is not modeled"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "substantial_purpose"
+              },
+              {
+                "var": "substantial_effect"
+              }
+            ]
+          },
+          {
+            "var": "likely_substantial_effect"
+          },
+          {
+            "var": "combined_effect_or_likely"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 624,
+        "sha256": "4c2abb80c7605abcc7f8e931f05527aa624608fcf7b9324a20f54b0b8ac2e08a",
+        "truth_table_rows": 16,
+        "true_rows": 13,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_meets_competition_test (arg_substantial_purpose arg_substantial_effect arg_likely_substantial_effect arg_combined_effect_or_likely : Bool) : Bool :=\n  ((arg_substantial_purpose && arg_substantial_effect) || arg_likely_substantial_effect || arg_combined_effect_or_likely)\ntheorem candidate_meets_competition_test_has_true_case : candidate_meets_competition_test false false false true = true := by decide\ntheorem candidate_meets_competition_test_has_false_case : candidate_meets_competition_test false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "50(1)": {
+      "binding": {
+        "section": "50",
+        "focus": "1",
+        "start": 91,
+        "end": 522,
+        "text_sha256": "2a2c286b3d311a3bfa2e320667ae9994587216b95d8986d6bd10c83273273ba8"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2028.85,
+            "prompt_sha256": "787ccdc5d26f5a18edbf93560c26aaadf4de86e132ddc64a95615adc7932ad70",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 410,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 165,
+            "load_duration_ns": 127383271,
+            "input_vocabulary": [
+              "corporation",
+              "qualifying_shares",
+              "qualifying_assets",
+              "substantial_lessening"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "acquisition_substantial_lessening",
+            "meaning": "true means the acquisition would have the effect, or be likely to have the effect, of substantially lessening competition in any market",
+            "inputs": [
+              "substantial_lessening"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "substantial_lessening",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L4",
+            "limitations": [
+              "the acquisition must be by a corporation",
+              "the acquisition must be of shares or assets",
+              "the effect must be substantial lessening of competition in any market",
+              "the note in L5 indicates that authorisation under section 88 may override this condition"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3668.43,
+            "prompt_sha256": "1ff6b2dfb874766ec5ebc4a9675854c910bb5d4df62d4bad6fffd8aab593d6b6",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 443,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 271,
+            "load_duration_ns": 131853151,
+            "input_vocabulary": [
+              "corporation",
+              "qualifying_shares",
+              "qualifying_assets",
+              "substantial_lessening"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "acquisition_prohibited",
+        "meaning": "true means the acquisition is prohibited under subsection 1",
+        "inputs": [
+          "corporation",
+          "qualifying_shares",
+          "qualifying_assets",
+          "substantial_lessening"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "corporation",
+              "value": true
+            },
+            {
+              "input": "qualifying_shares",
+              "value": true
+            },
+            {
+              "input": "substantial_lessening",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "corporation",
+              "value": true
+            },
+            {
+              "input": "qualifying_assets",
+              "value": true
+            },
+            {
+              "input": "substantial_lessening",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the authorisation exception in L5",
+          "does not model the 'body corporate' or 'person' in the source text",
+          "does not model the 'market' or 'effect' in the source text"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "corporation"
+              },
+              {
+                "var": "qualifying_shares"
+              },
+              {
+                "var": "substantial_lessening"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "corporation"
+              },
+              {
+                "var": "qualifying_assets"
+              },
+              {
+                "var": "substantial_lessening"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 144,
+        "sha256": "2a6fb82438b9be01d974e75aa3b636eeae2b67ffd1800ac549b02e94005fe145",
+        "truth_table_rows": 16,
+        "true_rows": 3,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_acquisition_prohibited (arg_corporation arg_qualifying_shares arg_qualifying_assets arg_substantial_lessening : Bool) : Bool :=\n  ((arg_corporation && arg_qualifying_shares && arg_substantial_lessening) || (arg_corporation && arg_qualifying_assets && arg_substantial_lessening))\ntheorem candidate_acquisition_prohibited_has_true_case : candidate_acquisition_prohibited true false true true = true := by decide\ntheorem candidate_acquisition_prohibited_has_false_case : candidate_acquisition_prohibited false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

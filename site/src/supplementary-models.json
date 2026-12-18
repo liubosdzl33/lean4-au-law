@@ -1,0 +1,37 @@
+[
+  {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_pins": "data/gst_registration_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/GstRegistration.lean",
+    "label": "GST registration and cancellation"
+  },
+  {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_pins": "data/gst_periods_attribution_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/GstPeriodsAttribution.lean",
+    "label": "GST periods and attribution"
+  },
+  {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_pins": "data/gst_returns_payments_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/GstReturnsPayments.lean",
+    "label": "GST returns, payments and refunds"
+  },
+  {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_pins": "data/gst_adjustments_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/GstAdjustments.lean",
+    "label": "GST adjustments and bad debts"
+  },
+  {
+    "source_key": "competition-consumer-act-2010",
+    "version_id": "C2026C00486",
+    "source_pins": "data/competition_conduct_source.json",
+    "model_path": "LeanAuLaw/Commonwealth/CompetitionConduct.lean",
+    "label": "Competition conduct and acquisitions"
+  }
+]

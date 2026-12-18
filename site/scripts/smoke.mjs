@@ -217,6 +217,16 @@ try {
   await page.goto(base + '#/guide/reference');
   await page.getByRole('link', { name: 'Browse the law index' }).click();
   await page.getByRole('heading', { name: 'Law index', exact: true }).waitFor();
+  await page.getByRole('searchbox', { name: 'Search laws' }).fill('Competition and Consumer Act 2010');
+  await page.locator('.law-table tbody').getByRole('link', { name: 'Competition and Consumer Act 2010', exact: true }).click();
+  await page.getByRole('heading', { name: 'Additional Lean files' }).waitFor();
+  await page.getByRole('link', { name: 'Competition conduct and acquisitions →' }).click();
+  await page.getByRole('searchbox', { name: 'Find in this file' }).fill('def misusePower46');
+  await page.getByRole('button', { name: 'Next match' }).click();
+  await page.locator('.selected-line').getByText(/def misusePower46/).waitFor();
+  await page.reload();
+  await page.locator('.selected-line').getByText(/def misusePower46/).waitFor();
+  await page.goto(base + '#/docs');
   await page.goto(base + '#/docs');
   await page.getByRole('link', { name: 'Start the tutorial' }).waitFor();
   await page.locator('.doc-article').getByRole('link', { name: 'Build and publish the portal' }).click();

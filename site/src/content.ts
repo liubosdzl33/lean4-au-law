@@ -3,6 +3,7 @@ import gap from '../../reports/formalization_gap.json';
 import matrix from '../../reports/local_matrix_summary.json';
 import comparison from '../../reports/luna_local_comparison.json';
 import manifest from '../../data/manifest_reviewed_rules.json';
+import supplementaryModels from './supplementary-models.json';
 
 export type Doc = (typeof documents)[number];
 export const docs = documents;
@@ -21,7 +22,13 @@ export function docHref(id: string, section?: string): string {
     (section ? '?section=' + encodeURIComponent(section) : '');
 }
 
-export function sourceHref(key: string, version: string, file: 'model' | 'structure', line?: number): string {
+export type SourceFile = 'model' | 'structure' | `extra-${number}`;
+
+export function additionalModels(key: string, version: string) {
+  return supplementaryModels.filter(model => model.source_key === key && model.version_id === version);
+}
+
+export function sourceHref(key: string, version: string, file: SourceFile, line?: number): string {
   return '#/source/' + encodeURIComponent(key + ':' + version) + '?file=' + file + (line ? '&line=' + line : '');
 }
 

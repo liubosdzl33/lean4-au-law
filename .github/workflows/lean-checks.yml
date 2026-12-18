@@ -64,6 +64,12 @@ jobs:
           python3 tools/draft_gst_adjustments.py --check
           python3 tools/compare_gst_adjustments_drafts.py --check --verify-lean
           lake env lean examples/GstAdjustmentsInteraction.lean
+      - name: Check competition conduct and acquisitions
+        run: |
+          python3 tools/verify_competition_conduct.py --check --verify-lean
+          python3 tools/draft_competition_conduct.py --check
+          python3 tools/compare_competition_conduct_drafts.py --check --verify-lean
+          lake env lean examples/CompetitionConductInteraction.lean
       - name: Check GST returns, payments and refunds
         run: |
           python3 tools/verify_gst_returns_payments.py --check --verify-lean

@@ -1,0 +1,68 @@
+{
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "drafts_sha256": "5f8edd6ce4f0d9ef16dd2a7e49c345f28d386a6734f24d325a2a092776b3cb6a",
+  "model_sha256": "82046edb4523c437b61805f788c11abaf7fe901e56c6f4615df56658f587cdce",
+  "checks_sha256": "3c385c0c1008ca134b1e10e8fcb358a2aac0812ed8fd04abffcb837be7210113",
+  "usage": {
+    "attempts": 7,
+    "prompt_tokens": 2990,
+    "generated_tokens": 1597,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "4G",
+      "status": "no valid draft",
+      "assumptions": "Each input is a finding about the same conduct.",
+      "cases": 0,
+      "disagreements": null,
+      "witnesses": []
+    },
+    {
+      "section": "46(1)",
+      "status": "no valid draft",
+      "assumptions": "Power and the connection to the relevant market are supplied findings.",
+      "cases": 0,
+      "disagreements": null,
+      "witnesses": []
+    },
+    {
+      "section": "47(10)",
+      "status": "compared",
+      "assumptions": "The combined finding concerns the practice with similar practices.",
+      "cases": 16,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "substantial_purpose": false,
+            "substantial_effect": true,
+            "likely_substantial_effect": false,
+            "combined_effect_or_likely": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "substantial_purpose": true,
+            "substantial_effect": false,
+            "likely_substantial_effect": false,
+            "combined_effect_or_likely": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ]
+    },
+    {
+      "section": "50(1)",
+      "status": "compared",
+      "assumptions": "The acquirer is a corporation and the share and asset findings include the statutory object requirements. Other exceptions are outside this comparison.",
+      "cases": 16,
+      "disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Draft disagreements concern selected encodings under supplied findings."
+}

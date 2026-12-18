@@ -1,0 +1,44 @@
+{
+  "source_key": "competition-consumer-act-2010",
+  "version_id": "C2026C00486",
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "source_url": "https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/CompetitionConduct.lean",
+  "sections": {
+    "4E": {
+      "locator": "Chapter 1 \u2014 Preliminary / Part I \u2014 Preliminary / section 4E Market",
+      "provision_key": "v3:a463be885e44759164c969cc772fb5b2057510f8ca4ab433a95b324a8fe1bcde",
+      "text_sha256": "ca0fa72655b1dcd45e95ca4be017295d2928b1208846cc14a5f5b7956ba9fd1f"
+    },
+    "4F": {
+      "locator": "Chapter 1 \u2014 Preliminary / Part I \u2014 Preliminary / section 4F References to purpose or reason",
+      "provision_key": "v3:db8c7b7d3bbf8985a5930187466c1339d1f92012303bd6785b534d6e6e575ff4",
+      "text_sha256": "1b29770dc52c66553881bf5d10fabd58093d4a611fd11aa21fe2a62e51b8b595"
+    },
+    "4G": {
+      "locator": "Chapter 1 \u2014 Preliminary / Part I \u2014 Preliminary / section 4G Lessening of competition to include preventing or hindering competition",
+      "provision_key": "v3:aad4e7591df062b3a37a0c7d6e6e2bccf191c236b83d5bd95f45349fa39c819b",
+      "text_sha256": "0a1a6d9d365c90afd3f1648d78cea73b317a7d3ee6d8d0ded04ae7dadd9e1479"
+    },
+    "45": {
+      "locator": "Chapter 3 \u2014 Restrictive trade practices / Part IV \u2014 Restrictive trade practices / Division 2 \u2014 Other provisions / section 45 Contracts, arrangements or understandings that restrict dealings or affect competition",
+      "provision_key": "v3:9c290bba248d4e7bb1e4bf0345cf4515f4201db6a6ac6d8323c2d0fb5897b6c2",
+      "text_sha256": "6fa05cb254e148452ac2dec2d09c49f1c9902be53751674a628b820aae5160fb"
+    },
+    "46": {
+      "locator": "Chapter 3 \u2014 Restrictive trade practices / Part IV \u2014 Restrictive trade practices / Division 2 \u2014 Other provisions / section 46 Misuse of market power",
+      "provision_key": "v3:995971ccb05b08e93461178b7af0c6c98e60ea43dea09dc7ecbdbaf0c7c191a4",
+      "text_sha256": "00079e5ea8d667fd9798dcdaa1de6f9e49bdf2f51eb29c0e757ca705f28726e1"
+    },
+    "47": {
+      "locator": "Chapter 3 \u2014 Restrictive trade practices / Part IV \u2014 Restrictive trade practices / Division 2 \u2014 Other provisions / section 47 Exclusive dealing",
+      "provision_key": "v3:d7f8ac0e2d155d0e39fc475b8f91caea14c7bfee59963d2b88bd3a5db5156abe",
+      "text_sha256": "0fdc7fef5d445e30950f4df41227ab8515c5f81187097f1e2c78451a0f1d33fc"
+    },
+    "50": {
+      "locator": "Chapter 3 \u2014 Restrictive trade practices / Part IV \u2014 Restrictive trade practices / Division 2 \u2014 Other provisions / section 50 Prohibition of acquisitions that would result in a substantial lessening of competition",
+      "provision_key": "v3:d58ef6033de1c8482583293d0c769f1ecbf678ac0ee9ebfbe6d8e280a684a133",
+      "text_sha256": "3f6338ff9e4f94bdf61a61931150afdce7315e61ca25ef56232d1b20dd8a79c7"
+    }
+  }
+}

@@ -5577,3 +5577,8 @@ between separate powers or procedural stages.
 The [foundation model](../docs/CODE_FOUNDATIONS.md) adds eight checks for
 chapter scope, intoxication provisions and element proof. Three scenarios
 expect overlap between separate scopes or permissions.
+
+## Competition conduct
+
+The [competition interaction report](competition_conduct_conflicts.md) covers
+selected Part IV routes and their limits.

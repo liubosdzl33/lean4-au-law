@@ -1,0 +1,9 @@
+{
+  "source_sha256": "2548458863849c1def3f882db1d5d31ff5d2c4c23dcc288b946a52e027a64d68",
+  "pins_sha256": "f9ed8823a90cf641d656d54831490fa2ff9d516bcfd5c514b66198550901aaf6",
+  "snapshot_sha256": "9de6b23e4e29412388255abd2be16220e407f7da9739808d7d3e4c98db0976c1",
+  "model_sha256": "82046edb4523c437b61805f788c11abaf7fe901e56c6f4615df56658f587cdce",
+  "checks_sha256": "26cdd1f994f4f441ca40c85f5594a7d6715d2e4961b40677e5ac31e8a7fb459e",
+  "cases": 571,
+  "limits": "Selected Part IV rules with supplied findings; legal classification and other exceptions remain outside scope."
+}

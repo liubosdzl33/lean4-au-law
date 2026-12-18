@@ -1,0 +1,445 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "39C",
+  "provision_key": "v3:3e8418ceceabeb79a36c9d01010aec8d2d7ad55968a9b4867502c496372d43c8",
+  "provision_sha256": "d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "39C": {
+      "start": 0,
+      "end": 5189,
+      "sha256": "d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90"
+    },
+    "39C(1)": {
+      "start": 110,
+      "end": 491,
+      "sha256": "8631ac1c0a496a5c49baa1a2da8de7b1bb5dd178b6e62876045f299e9fa0db68"
+    },
+    "39C(2)": {
+      "start": 492,
+      "end": 1815,
+      "sha256": "46c7579987fa37b9729b868a64fac8e6ff97f9738f3dd4b1622f32d645986949"
+    },
+    "39C(3)": {
+      "start": 1816,
+      "end": 2433,
+      "sha256": "f5fed41ae75caa4b400bd58990a25c6c9e02cca32cf788f7c2facf1c65aba976"
+    },
+    "39C(4)": {
+      "start": 2434,
+      "end": 3165,
+      "sha256": "3311caf19e83b9dc6962db3ff5e6116ecec60b485ab6a321fc5f6071fc473ead"
+    },
+    "39C(5)": {
+      "start": 3166,
+      "end": 3423,
+      "sha256": "4eb61f46559c07908cecea645ef4ee3bbcabce1130d9f442797791251dc41fec"
+    },
+    "39C(6)": {
+      "start": 3424,
+      "end": 3815,
+      "sha256": "a7565fa85f7572b9aada05e76d0bad2ae0d0cf0d21b952f1eec6a1cd08622680"
+    },
+    "39C(7)": {
+      "start": 3816,
+      "end": 4016,
+      "sha256": "6d4ed78c56a58bed7658f23ede3e06363f6cc7d8af88c29483e6a31eeb237241"
+    },
+    "39C(8)": {
+      "start": 4017,
+      "end": 4410,
+      "sha256": "23c02942affe447f4f7bb8d60d71b1edc7f07ba5ff529c0fb52fe44b66294f1c"
+    },
+    "39C(9)": {
+      "start": 4411,
+      "end": 4497,
+      "sha256": "cea4f1465959bcc58a4bb55ce04656c1763b523c2d35050ca60ed6e97df7779a"
+    },
+    "39C(10)": {
+      "start": 4498,
+      "end": 5189,
+      "sha256": "e5c2b850f190425ca921d53073c30548f478c0fcfd7e40e5dbacc2ef8d0638eb"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_39c_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "obtainedOrGenerated",
+        "exerciseFunctionsOrPowers",
+        "liquidatorCapacity",
+        "externalAdministration",
+        "propertyControl"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "obtainedOrGenerated"
+          },
+          {
+            "var": "exerciseFunctionsOrPowers"
+          },
+          {
+            "or": [
+              {
+                "var": "liquidatorCapacity"
+              },
+              {
+                "var": "externalAdministration"
+              },
+              {
+                "var": "propertyControl"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The material must be obtained or generated in ASIC’s functions or powers concerning a registered liquidator, external administration or property control.",
+      "passage_ids": [
+        "39C(1)"
+      ]
+    },
+    {
+      "id": "asic_39c_corporation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "relatesCorporation",
+        "recipientCorporation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relatesCorporation"
+          },
+          {
+            "var": "recipientCorporation"
+          }
+        ]
+      },
+      "review_note": "Information relating to a corporation may be given to that corporation.",
+      "passage_ids": [
+        "39C(2)"
+      ]
+    },
+    {
+      "id": "asic_39c_administration",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "relatesAdministeredCompany",
+        "currentOrFormerListedRole"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relatesAdministeredCompany"
+          },
+          {
+            "var": "currentOrFormerListedRole"
+          }
+        ]
+      },
+      "review_note": "Recipients include current or former external administrators, related entities, officers, creditors or inspection committee members of the company.",
+      "passage_ids": [
+        "39C(2)"
+      ]
+    },
+    {
+      "id": "asic_39c_control",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "relatesControlledProperty",
+        "currentOrFormerListedRole"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relatesControlledProperty"
+          },
+          {
+            "var": "currentOrFormerListedRole"
+          }
+        ]
+      },
+      "review_note": "Recipients include current or former controllers, related entities, officers or creditors of the corporation.",
+      "passage_ids": [
+        "39C(2)"
+      ]
+    },
+    {
+      "id": "asic_39c_reviewer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "relatesAdministeredCompany",
+        "schedule2ReviewCurrentOrFormer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relatesAdministeredCompany"
+          },
+          {
+            "var": "schedule2ReviewCurrentOrFormer"
+          }
+        ]
+      },
+      "review_note": "A current or former reviewer under Schedule 2 Division 90 Subdivision C may receive information relating to the administered company.",
+      "passage_ids": [
+        "39C(2)"
+      ]
+    },
+    {
+      "id": "asic_39c_relevance",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "relevantPerson",
+        "relevantFunction",
+        "otherwiseReasonable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "relevantPerson"
+          },
+          {
+            "var": "relevantFunction"
+          },
+          {
+            "var": "otherwiseReasonable"
+          }
+        ]
+      },
+      "review_note": "ASIC must be satisfied of relevance to the person, relevance to the specified functions or powers, or other reasonableness.",
+      "passage_ids": [
+        "39C(3)"
+      ]
+    },
+    {
+      "id": "asic_39c_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "written",
+        "toAdministratorOrController",
+        "identifiesInformation",
+        "identifiesRecipient",
+        "invitesWrittenSubmission",
+        "statesObjectionsAndReasons",
+        "tenBusinessDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "toAdministratorOrController"
+          },
+          {
+            "var": "identifiesInformation"
+          },
+          {
+            "var": "identifiesRecipient"
+          },
+          {
+            "var": "invitesWrittenSubmission"
+          },
+          {
+            "var": "statesObjectionsAndReasons"
+          },
+          {
+            "var": "tenBusinessDays"
+          }
+        ]
+      },
+      "review_note": "Before disclosure ASIC must give the relevant administrator or controller written notice identifying material and recipient and inviting written objections and reasons within 10 business days.",
+      "passage_ids": [
+        "39C(4)"
+      ]
+    },
+    {
+      "id": "asic_39c_submission_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "4",
+      "value": 10,
+      "unit": "business_days",
+      "review_note": "The submission window is 10 business days after notice.",
+      "passage_ids": [
+        "39C(4)"
+      ]
+    },
+    {
+      "id": "asic_39c_consider",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "objection",
+        "reasonsConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "objection"
+          },
+          {
+            "var": "reasonsConsidered"
+          }
+        ]
+      },
+      "review_note": "ASIC must take objection reasons into account when deciding whether to give the information.",
+      "passage_ids": [
+        "39C(5)"
+      ]
+    },
+    {
+      "id": "asic_39c_decision_notice",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "objectingSubmission",
+        "decidesToGive",
+        "decisionNoticeFiveBusinessDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "objectingSubmission"
+          },
+          {
+            "var": "decidesToGive"
+          },
+          {
+            "var": "decisionNoticeFiveBusinessDays"
+          }
+        ]
+      },
+      "review_note": "If an objecting submission was made and ASIC decides to give, it must give five business days’ notice of the decision before disclosure.",
+      "passage_ids": [
+        "39C(6)"
+      ]
+    },
+    {
+      "id": "asic_39c_decision_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "6",
+      "value": 5,
+      "unit": "business_days",
+      "review_note": "The decision notice must precede disclosure by five business days.",
+      "passage_ids": [
+        "39C(6)"
+      ]
+    },
+    {
+      "id": "asic_39c_conditions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "writtenNotice",
+        "toRecipient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "toRecipient"
+          }
+        ]
+      },
+      "review_note": "ASIC may impose use and disclosure conditions by written notice to the recipient.",
+      "passage_ids": [
+        "39C(7)"
+      ]
+    },
+    {
+      "id": "asic_39c_offence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "8",
+      "boolean_inputs": [
+        "givenSubjectToCondition",
+        "noticeUnder7",
+        "nonCompliance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "givenSubjectToCondition"
+          },
+          {
+            "var": "noticeUnder7"
+          },
+          {
+            "var": "nonCompliance"
+          }
+        ]
+      },
+      "review_note": "The offence requires information given subject to a condition, notice of the condition and non-compliance.",
+      "passage_ids": [
+        "39C(8)"
+      ]
+    },
+    {
+      "id": "asic_39c_penalty_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": "8",
+      "value": 3,
+      "unit": "months",
+      "review_note": "The penalty is 3 months imprisonment.",
+      "passage_ids": [
+        "39C(8)"
+      ]
+    },
+    {
+      "id": "asic_39c_not_instrument",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "9",
+      "boolean_inputs": [
+        "noticeUnder4Or7"
+      ],
+      "formula": {
+        "var": "noticeUnder4Or7"
+      },
+      "review_note": "Notices under subsections (4) and (7) are not legislative instruments.",
+      "passage_ids": [
+        "39C(9)"
+      ]
+    },
+    {
+      "id": "asic_39c_property_control",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "10",
+      "boolean_inputs": [
+        "receivership",
+        "possessionOrControlForSecurity",
+        "relatedManagementFunctions"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "receivership"
+          },
+          {
+            "var": "possessionOrControlForSecurity"
+          },
+          {
+            "var": "relatedManagementFunctions"
+          }
+        ]
+      },
+      "review_note": "Control includes receivership, possession or control to enforce security and related management functions of a receiver or controller.",
+      "passage_ids": [
+        "39C(10)"
+      ]
+    }
+  ]
+}

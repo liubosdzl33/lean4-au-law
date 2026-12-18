@@ -1,0 +1,90 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "39A",
+  "provision_key": "v3:a2bb61c1c0b1739344478d9795f2783a40079c22867dbec98fbe1bfc8570a10f",
+  "provision_sha256": "49dcac8b52478eb243e5e8ec73aa1153c861a9d7da6e3470e641f929088d34fe",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "39A": {
+      "start": 0,
+      "end": 489,
+      "sha256": "49dcac8b52478eb243e5e8ec73aa1153c861a9d7da6e3470e641f929088d34fe"
+    },
+    "39A(1)": {
+      "start": 79,
+      "end": 234,
+      "sha256": "ae1cc4d09824702a2613a852b2a8ffbd3ba5dd2dc297e3d602195f500bd6a78d"
+    },
+    "39A(2)": {
+      "start": 235,
+      "end": 489,
+      "sha256": "4c1505181256e409c4931943215a09365085395e347c94b0c9d81f6058361ecc"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_39a_give",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "asicPossession",
+        "relatesRegisteredScheme"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicPossession"
+          },
+          {
+            "var": "relatesRegisteredScheme"
+          }
+        ]
+      },
+      "review_note": "ASIC may give a copy of a book in its possession relating to a registered scheme, subject to any conditions.",
+      "passage_ids": [
+        "39A(1)"
+      ]
+    },
+    {
+      "id": "asic_39a_conditions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "copyUnder1",
+        "conditions",
+        "recipientOrHolder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "copyUnder1"
+          },
+          {
+            "var": "conditions"
+          },
+          {
+            "var": "recipientOrHolder"
+          }
+        ]
+      },
+      "review_note": "Recipients and other holders must comply with conditions on a copy under subsection (1).",
+      "passage_ids": [
+        "39A(2)"
+      ]
+    },
+    {
+      "id": "asic_39a_penalty_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 3,
+      "unit": "months",
+      "review_note": "The penalty is 3 months imprisonment.",
+      "passage_ids": [
+        "39A(2)"
+      ]
+    }
+  ]
+}

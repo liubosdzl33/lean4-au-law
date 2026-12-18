@@ -1,0 +1,124 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "39D",
+  "provision_key": "v3:12830324229f739d6ad4ab2ce5ec697f47b0a59e404f1a9959efdbcb6e7ce869",
+  "provision_sha256": "2cfbaa05e2ff3b59f5fee00aaacf7f58074adf58ce3771f6be68d5e948a9bf45",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "39D": {
+      "start": 0,
+      "end": 1351,
+      "sha256": "2cfbaa05e2ff3b59f5fee00aaacf7f58074adf58ce3771f6be68d5e948a9bf45"
+    },
+    "39D(1)": {
+      "start": 62,
+      "end": 349,
+      "sha256": "5f291625dc84a4c69ecb2f46c425ca34dc11d03cd93610eb48db0e9489ce9a62"
+    },
+    "39D(2)": {
+      "start": 350,
+      "end": 480,
+      "sha256": "758c180edf1fe1034e9d75b15da656c798aa4d49baddb81bb95ffdd2cfc771b9"
+    },
+    "39D(3)": {
+      "start": 481,
+      "end": 1057,
+      "sha256": "33c9ac84d8d91322408842ef5167f1455f8bcf2d29709798128f61dbd3d14611"
+    },
+    "39D(4)": {
+      "start": 1058,
+      "end": 1351,
+      "sha256": "ecf1299e944945660b07174b1562ada0dac9ae458bd004a8e896db09b1b653ca"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_39d_apply",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "coveredIndictableOffence",
+        "appliedProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredIndictableOffence"
+          },
+          {
+            "var": "appliedProvision"
+          }
+        ]
+      },
+      "review_note": "Applied Crimes Act provisions also apply to the specified indictable offences with Subdivision B modifications, without limiting their existing operation.",
+      "passage_ids": [
+        "39D(1)"
+      ]
+    },
+    {
+      "id": "asic_39d_other_offence",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "relevantJurisdiction",
+        "corporateOrSchemeManagement",
+        "fraudDishonesty",
+        "relatedCorporateSchemeOrProducts"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantJurisdiction"
+          },
+          {
+            "or": [
+              {
+                "var": "corporateOrSchemeManagement"
+              },
+              {
+                "and": [
+                  {
+                    "var": "fraudDishonesty"
+                  },
+                  {
+                    "var": "relatedCorporateSchemeOrProducts"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Other-law indictable offences must concern corporate or scheme management or affairs, or involve fraud or dishonesty relating to a body, scheme or financial products.",
+      "passage_ids": [
+        "39D(3)"
+      ]
+    },
+    {
+      "id": "asic_39d_provisions",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "listedDivision",
+        "relatedProvision"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "listedDivision"
+          },
+          {
+            "var": "relatedProvision"
+          }
+        ]
+      },
+      "review_note": "The applied provisions are Part IAA Divisions 1, 2, 4C and 5 and other provisions to the extent they relate to their operation.",
+      "passage_ids": [
+        "39D(4)"
+      ]
+    }
+  ]
+}

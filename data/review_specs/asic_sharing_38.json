@@ -1,0 +1,42 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "38",
+  "provision_key": "v3:b810399c8b9c54fda8b7ec36f37ff87ad31a7672ddb6ab7f8c5f1b4024b66232",
+  "provision_sha256": "eba3dfedf573949b0f8b63d7234b5f24a7f8596faba5b43e7d7cf6d3f64d1466",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "38": {
+      "start": 0,
+      "end": 462,
+      "sha256": "eba3dfedf573949b0f8b63d7234b5f24a7f8596faba5b43e7d7cf6d3f64d1466"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_38_location",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "divisionRequirement",
+        "failureToProduce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divisionRequirement"
+          },
+          {
+            "var": "failureToProduce"
+          }
+        ]
+      },
+      "review_note": "On failure to produce particular books under a Division requirement, the requiring person may demand their location and the last holder’s identity and location.",
+      "passage_ids": [
+        "38"
+      ]
+    }
+  ]
+}

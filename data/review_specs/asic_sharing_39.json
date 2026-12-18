@@ -1,0 +1,42 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "39",
+  "provision_key": "v3:c32ca651ad8d1ed51a395386309ba975373034456d98f1e77d3b0ee9cdbd5e71",
+  "provision_sha256": "4577277829e434c5427eee3ec5d630fbbb5f0817a978bd4f63ba3ca974b5f4db",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "39": {
+      "start": 0,
+      "end": 466,
+      "sha256": "4577277829e434c5427eee3ec5d630fbbb5f0817a978bd4f63ba3ca974b5f4db"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_39_identify",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "powerToRequireCorporateBooks",
+        "otherPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "powerToRequireCorporateBooks"
+          },
+          {
+            "var": "otherPerson"
+          }
+        ]
+      },
+      "review_note": "A person with power to require another to produce books about corporate affairs may require identification of property and its accounting, whether or not production was required.",
+      "passage_ids": [
+        "39"
+      ]
+    }
+  ]
+}

@@ -171794,6 +171794,724 @@
       "excerpt_sha256": "48d7cec8b1d3c24dab5a8cb9baa19725e0e6f759af851c47451db84c3297256a",
       "reviewed_on": "2026-12-18",
       "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 37 Powers where books produced or seized / subsection (10)"
+    },
+    {
+      "id": "asic_38_location",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On failure to produce particular books under a Division requirement, the requiring person may demand their location and the last holder’s identity and location.",
+      "boolean_inputs": [
+        "divisionRequirement",
+        "failureToProduce"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "divisionRequirement"
+          },
+          {
+            "var": "failureToProduce"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "38",
+      "provision_key": "v3:b810399c8b9c54fda8b7ec36f37ff87ad31a7672ddb6ab7f8c5f1b4024b66232",
+      "extractor_version": 5,
+      "excerpt_sha256": "eba3dfedf573949b0f8b63d7234b5f24a7f8596faba5b43e7d7cf6d3f64d1466",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 38 Powers where books not produced"
+    },
+    {
+      "id": "asic_39_identify",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A person with power to require another to produce books about corporate affairs may require identification of property and its accounting, whether or not production was required.",
+      "boolean_inputs": [
+        "powerToRequireCorporateBooks",
+        "otherPerson"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "powerToRequireCorporateBooks"
+          },
+          {
+            "var": "otherPerson"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39",
+      "provision_key": "v3:c32ca651ad8d1ed51a395386309ba975373034456d98f1e77d3b0ee9cdbd5e71",
+      "extractor_version": 5,
+      "excerpt_sha256": "4577277829e434c5427eee3ec5d630fbbb5f0817a978bd4f63ba3ca974b5f4db",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39 Power to require person to identify property of body corporate"
+    },
+    {
+      "id": "asic_39a_give",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may give a copy of a book in its possession relating to a registered scheme, subject to any conditions.",
+      "boolean_inputs": [
+        "asicPossession",
+        "relatesRegisteredScheme"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicPossession"
+          },
+          {
+            "var": "relatesRegisteredScheme"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39A",
+      "provision_key": "v3:a2bb61c1c0b1739344478d9795f2783a40079c22867dbec98fbe1bfc8570a10f",
+      "extractor_version": 5,
+      "excerpt_sha256": "49dcac8b52478eb243e5e8ec73aa1153c861a9d7da6e3470e641f929088d34fe",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39A ASIC may give copy of book relating to registered scheme to another person / subsection (1)"
+    },
+    {
+      "id": "asic_39a_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Recipients and other holders must comply with conditions on a copy under subsection (1).",
+      "boolean_inputs": [
+        "copyUnder1",
+        "conditions",
+        "recipientOrHolder"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "copyUnder1"
+          },
+          {
+            "var": "conditions"
+          },
+          {
+            "var": "recipientOrHolder"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39A",
+      "provision_key": "v3:a2bb61c1c0b1739344478d9795f2783a40079c22867dbec98fbe1bfc8570a10f",
+      "extractor_version": 5,
+      "excerpt_sha256": "49dcac8b52478eb243e5e8ec73aa1153c861a9d7da6e3470e641f929088d34fe",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39A ASIC may give copy of book relating to registered scheme to another person / subsection (2)"
+    },
+    {
+      "id": "asic_39a_penalty_months",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The penalty is 3 months imprisonment.",
+      "unit": "months",
+      "value": 3,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39A",
+      "provision_key": "v3:a2bb61c1c0b1739344478d9795f2783a40079c22867dbec98fbe1bfc8570a10f",
+      "extractor_version": 5,
+      "excerpt_sha256": "49dcac8b52478eb243e5e8ec73aa1153c861a9d7da6e3470e641f929088d34fe",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39A ASIC may give copy of book relating to registered scheme to another person / subsection (2)"
+    },
+    {
+      "id": "asic_39b_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The section covers specified overseas-audit information or books obtained under 30A, 33(2), or the specified warrant route.",
+      "boolean_inputs": [
+        "auditor30aOverseas",
+        "warrant30aOverseas",
+        "person33Overseas",
+        "warrant33Overseas"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "auditor30aOverseas"
+          },
+          {
+            "var": "warrant30aOverseas"
+          },
+          {
+            "var": "person33Overseas"
+          },
+          {
+            "var": "warrant33Overseas"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39B",
+      "provision_key": "v3:a39b39aa20ae4fdd9cb6d08e225d54a28701055b1e9e5ff8a1dd2604b09035d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "62342d64ea55c36d5fd168ebb4a9184e65d9edb2e29b4c5085e3c4cae1dea848",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39B ASIC to notify foreign regulator’s access to information or books / subsection (1)"
+    },
+    {
+      "id": "asic_39b_notify",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If ASIC gives the information, books or copies to a regulator under a section 11(10) arrangement, it must notify the auditor or person in writing within 14 days.",
+      "boolean_inputs": [
+        "sectionApplies",
+        "givenToRegulator",
+        "agreement11_10"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "givenToRegulator"
+          },
+          {
+            "var": "agreement11_10"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39B",
+      "provision_key": "v3:a39b39aa20ae4fdd9cb6d08e225d54a28701055b1e9e5ff8a1dd2604b09035d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "62342d64ea55c36d5fd168ebb4a9184e65d9edb2e29b4c5085e3c4cae1dea848",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39B ASIC to notify foreign regulator’s access to information or books / subsection (2)"
+    },
+    {
+      "id": "asic_39b_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "Written notification is due within 14 days of giving the material.",
+      "unit": "days",
+      "value": 14,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39B",
+      "provision_key": "v3:a39b39aa20ae4fdd9cb6d08e225d54a28701055b1e9e5ff8a1dd2604b09035d6",
+      "extractor_version": 5,
+      "excerpt_sha256": "62342d64ea55c36d5fd168ebb4a9184e65d9edb2e29b4c5085e3c4cae1dea848",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39B ASIC to notify foreign regulator’s access to information or books / subsection (2)"
+    },
+    {
+      "id": "asic_39c_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The material must be obtained or generated in ASIC’s functions or powers concerning a registered liquidator, external administration or property control.",
+      "boolean_inputs": [
+        "obtainedOrGenerated",
+        "exerciseFunctionsOrPowers",
+        "liquidatorCapacity",
+        "externalAdministration",
+        "propertyControl"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "obtainedOrGenerated"
+          },
+          {
+            "var": "exerciseFunctionsOrPowers"
+          },
+          {
+            "or": [
+              {
+                "var": "liquidatorCapacity"
+              },
+              {
+                "var": "externalAdministration"
+              },
+              {
+                "var": "propertyControl"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39C",
+      "provision_key": "v3:3e8418ceceabeb79a36c9d01010aec8d2d7ad55968a9b4867502c496372d43c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (1)"
+    },
+    {
+      "id": "asic_39c_corporation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Information relating to a corporation may be given to that corporation.",
+      "boolean_inputs": [
+        "relatesCorporation",
+        "recipientCorporation"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relatesCorporation"
+          },
+          {
+            "var": "recipientCorporation"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39C",
+      "provision_key": "v3:3e8418ceceabeb79a36c9d01010aec8d2d7ad55968a9b4867502c496372d43c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (2)"
+    },
+    {
+      "id": "asic_39c_administration",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Recipients include current or former external administrators, related entities, officers, creditors or inspection committee members of the company.",
+      "boolean_inputs": [
+        "relatesAdministeredCompany",
+        "currentOrFormerListedRole"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relatesAdministeredCompany"
+          },
+          {
+            "var": "currentOrFormerListedRole"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39C",
+      "provision_key": "v3:3e8418ceceabeb79a36c9d01010aec8d2d7ad55968a9b4867502c496372d43c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (2)"
+    },
+    {
+      "id": "asic_39c_control",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Recipients include current or former controllers, related entities, officers or creditors of the corporation.",
+      "boolean_inputs": [
+        "relatesControlledProperty",
+        "currentOrFormerListedRole"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relatesControlledProperty"
+          },
+          {
+            "var": "currentOrFormerListedRole"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39C",
+      "provision_key": "v3:3e8418ceceabeb79a36c9d01010aec8d2d7ad55968a9b4867502c496372d43c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (2)"
+    },
+    {
+      "id": "asic_39c_reviewer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A current or former reviewer under Schedule 2 Division 90 Subdivision C may receive information relating to the administered company.",
+      "boolean_inputs": [
+        "relatesAdministeredCompany",
+        "schedule2ReviewCurrentOrFormer"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relatesAdministeredCompany"
+          },
+          {
+            "var": "schedule2ReviewCurrentOrFormer"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39C",
+      "provision_key": "v3:3e8418ceceabeb79a36c9d01010aec8d2d7ad55968a9b4867502c496372d43c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (2)"
+    },
+    {
+      "id": "asic_39c_relevance",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must be satisfied of relevance to the person, relevance to the specified functions or powers, or other reasonableness.",
+      "boolean_inputs": [
+        "relevantPerson",
+        "relevantFunction",
+        "otherwiseReasonable"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "relevantPerson"
+          },
+          {
+            "var": "relevantFunction"
+          },
+          {
+            "var": "otherwiseReasonable"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39C",
+      "provision_key": "v3:3e8418ceceabeb79a36c9d01010aec8d2d7ad55968a9b4867502c496372d43c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (3)"
+    },
+    {
+      "id": "asic_39c_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Before disclosure ASIC must give the relevant administrator or controller written notice identifying material and recipient and inviting written objections and reasons within 10 business days.",
+      "boolean_inputs": [
+        "written",
+        "toAdministratorOrController",
+        "identifiesInformation",
+        "identifiesRecipient",
+        "invitesWrittenSubmission",
+        "statesObjectionsAndReasons",
+        "tenBusinessDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "written"
+          },
+          {
+            "var": "toAdministratorOrController"
+          },
+          {
+            "var": "identifiesInformation"
+          },
+          {
+            "var": "identifiesRecipient"
+          },
+          {
+            "var": "invitesWrittenSubmission"
+          },
+          {
+            "var": "statesObjectionsAndReasons"
+          },
+          {
+            "var": "tenBusinessDays"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39C",
+      "provision_key": "v3:3e8418ceceabeb79a36c9d01010aec8d2d7ad55968a9b4867502c496372d43c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (4)"
+    },
+    {
+      "id": "asic_39c_submission_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The submission window is 10 business days after notice.",
+      "unit": "business_days",
+      "value": 10,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39C",
+      "provision_key": "v3:3e8418ceceabeb79a36c9d01010aec8d2d7ad55968a9b4867502c496372d43c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (4)"
+    },
+    {
+      "id": "asic_39c_consider",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC must take objection reasons into account when deciding whether to give the information.",
+      "boolean_inputs": [
+        "objection",
+        "reasonsConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "objection"
+          },
+          {
+            "var": "reasonsConsidered"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39C",
+      "provision_key": "v3:3e8418ceceabeb79a36c9d01010aec8d2d7ad55968a9b4867502c496372d43c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (5)"
+    },
+    {
+      "id": "asic_39c_decision_notice",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If an objecting submission was made and ASIC decides to give, it must give five business days’ notice of the decision before disclosure.",
+      "boolean_inputs": [
+        "objectingSubmission",
+        "decidesToGive",
+        "decisionNoticeFiveBusinessDays"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "objectingSubmission"
+          },
+          {
+            "var": "decidesToGive"
+          },
+          {
+            "var": "decisionNoticeFiveBusinessDays"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39C",
+      "provision_key": "v3:3e8418ceceabeb79a36c9d01010aec8d2d7ad55968a9b4867502c496372d43c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (6)"
+    },
+    {
+      "id": "asic_39c_decision_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The decision notice must precede disclosure by five business days.",
+      "unit": "business_days",
+      "value": 5,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39C",
+      "provision_key": "v3:3e8418ceceabeb79a36c9d01010aec8d2d7ad55968a9b4867502c496372d43c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (6)"
+    },
+    {
+      "id": "asic_39c_conditions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "ASIC may impose use and disclosure conditions by written notice to the recipient.",
+      "boolean_inputs": [
+        "writtenNotice",
+        "toRecipient"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writtenNotice"
+          },
+          {
+            "var": "toRecipient"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39C",
+      "provision_key": "v3:3e8418ceceabeb79a36c9d01010aec8d2d7ad55968a9b4867502c496372d43c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (7)"
+    },
+    {
+      "id": "asic_39c_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The offence requires information given subject to a condition, notice of the condition and non-compliance.",
+      "boolean_inputs": [
+        "givenSubjectToCondition",
+        "noticeUnder7",
+        "nonCompliance"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "givenSubjectToCondition"
+          },
+          {
+            "var": "noticeUnder7"
+          },
+          {
+            "var": "nonCompliance"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39C",
+      "provision_key": "v3:3e8418ceceabeb79a36c9d01010aec8d2d7ad55968a9b4867502c496372d43c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (8)"
+    },
+    {
+      "id": "asic_39c_penalty_months",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The penalty is 3 months imprisonment.",
+      "unit": "months",
+      "value": 3,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39C",
+      "provision_key": "v3:3e8418ceceabeb79a36c9d01010aec8d2d7ad55968a9b4867502c496372d43c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (8)"
+    },
+    {
+      "id": "asic_39c_not_instrument",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Notices under subsections (4) and (7) are not legislative instruments.",
+      "boolean_inputs": [
+        "noticeUnder4Or7"
+      ],
+      "formula": {
+        "var": "noticeUnder4Or7"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39C",
+      "provision_key": "v3:3e8418ceceabeb79a36c9d01010aec8d2d7ad55968a9b4867502c496372d43c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (9)"
+    },
+    {
+      "id": "asic_39c_property_control",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Control includes receivership, possession or control to enforce security and related management functions of a receiver or controller.",
+      "boolean_inputs": [
+        "receivership",
+        "possessionOrControlForSecurity",
+        "relatedManagementFunctions"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "receivership"
+          },
+          {
+            "var": "possessionOrControlForSecurity"
+          },
+          {
+            "var": "relatedManagementFunctions"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39C",
+      "provision_key": "v3:3e8418ceceabeb79a36c9d01010aec8d2d7ad55968a9b4867502c496372d43c8",
+      "extractor_version": 5,
+      "excerpt_sha256": "d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (10)"
+    },
+    {
+      "id": "asic_39d_apply",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Applied Crimes Act provisions also apply to the specified indictable offences with Subdivision B modifications, without limiting their existing operation.",
+      "boolean_inputs": [
+        "coveredIndictableOffence",
+        "appliedProvision"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "coveredIndictableOffence"
+          },
+          {
+            "var": "appliedProvision"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39D",
+      "provision_key": "v3:12830324229f739d6ad4ab2ce5ec697f47b0a59e404f1a9959efdbcb6e7ce869",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cfbaa05e2ff3b59f5fee00aaacf7f58074adf58ce3771f6be68d5e948a9bf45",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision A — Basic extra application / section 39D Extra application of Crimes Act search warrant provisions / subsection (1)"
+    },
+    {
+      "id": "asic_39d_other_offence",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Other-law indictable offences must concern corporate or scheme management or affairs, or involve fraud or dishonesty relating to a body, scheme or financial products.",
+      "boolean_inputs": [
+        "relevantJurisdiction",
+        "corporateOrSchemeManagement",
+        "fraudDishonesty",
+        "relatedCorporateSchemeOrProducts"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantJurisdiction"
+          },
+          {
+            "or": [
+              {
+                "var": "corporateOrSchemeManagement"
+              },
+              {
+                "and": [
+                  {
+                    "var": "fraudDishonesty"
+                  },
+                  {
+                    "var": "relatedCorporateSchemeOrProducts"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39D",
+      "provision_key": "v3:12830324229f739d6ad4ab2ce5ec697f47b0a59e404f1a9959efdbcb6e7ce869",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cfbaa05e2ff3b59f5fee00aaacf7f58074adf58ce3771f6be68d5e948a9bf45",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision A — Basic extra application / section 39D Extra application of Crimes Act search warrant provisions / subsection (3)"
+    },
+    {
+      "id": "asic_39d_provisions",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The applied provisions are Part IAA Divisions 1, 2, 4C and 5 and other provisions to the extent they relate to their operation.",
+      "boolean_inputs": [
+        "listedDivision",
+        "relatedProvision"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "listedDivision"
+          },
+          {
+            "var": "relatedProvision"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "39D",
+      "provision_key": "v3:12830324229f739d6ad4ab2ce5ec697f47b0a59e404f1a9959efdbcb6e7ce869",
+      "extractor_version": 5,
+      "excerpt_sha256": "2cfbaa05e2ff3b59f5fee00aaacf7f58074adf58ce3771f6be68d5e948a9bf45",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision A — Basic extra application / section 39D Extra application of Crimes Act search warrant provisions / subsection (4)"
     }
   ]
 }

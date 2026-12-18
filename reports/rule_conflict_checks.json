@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "0761f48fbdaed5a273daed0864d9765c363821ed9e9dfbfc607252d82b6abb0f",
+  "scenarios_sha256": "320d5668f0efe67ccff7761167dd32d6b4b6f435af26d3ce0d87ee33ce4a892a",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -19830,6 +19830,139 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "37",
           "sha256": "639fbdd380a67e2bded66b587139ebd746659426989d0716bcee8b2a5a69d567"
+        }
+      ]
+    },
+    {
+      "id": "asic-38-failure",
+      "interpretation": "The location requirement depends on failure to produce.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_38_location",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "38",
+          "sha256": "7c06770fddbc117a833159d618ff5ef191ff0acfa2d978c9b98ed61cde234413"
+        }
+      ]
+    },
+    {
+      "id": "asic-39a-conditions",
+      "interpretation": "The copy condition duty requires conditions.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_39a_conditions",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "39A",
+          "sha256": "8951679cd9ed554f8cd8a725147acf5c39f592db2ba78f1c0f246a49388c1fbf"
+        }
+      ]
+    },
+    {
+      "id": "asic-39b-agreement",
+      "interpretation": "The foreign notification route requires the section 11(10) arrangement.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_39b_notify",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "39B",
+          "sha256": "1c61b3d1a5aaa1edb0a5221698fb3f5b8d26b2377854271755b7f8a1a00dc1f7"
+        }
+      ]
+    },
+    {
+      "id": "asic-39c-objection",
+      "interpretation": "The objection reasons must be taken into account on the specified route.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_39c_consider",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "39C",
+          "sha256": "f55c8ef1659bb8d75689bf00413bc2d8176a0f85a153148d312cdb961804fcfe"
+        }
+      ]
+    },
+    {
+      "id": "asic-39c-decision-notice",
+      "interpretation": "The decision-notice requirement is met only with the five-business-day notice.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_39c_decision_notice",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "39C",
+          "sha256": "838c2ed39a08988a6c5750f3e21fbf53467e1b70b80104c8e03bc4b5f540caf1"
+        }
+      ]
+    },
+    {
+      "id": "asic-39c-offence",
+      "interpretation": "The offence requires notice of the condition under subsection 7.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_39c_offence",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "39C",
+          "sha256": "ac44016eb14721ae04e266f49264f2e5c1185458a87c61408e9012608a021898"
+        }
+      ]
+    },
+    {
+      "id": "asic-39d-application",
+      "interpretation": "The additional application requires a covered indictable offence.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_39d_apply",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "39D",
+          "sha256": "24d9cb30d05eff7a02b717971c3c999854460fa8d6313bba3018594ab5fa8a4f"
         }
       ]
     }

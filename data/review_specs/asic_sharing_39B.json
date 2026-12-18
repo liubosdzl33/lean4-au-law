@@ -1,0 +1,98 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "39B",
+  "provision_key": "v3:a39b39aa20ae4fdd9cb6d08e225d54a28701055b1e9e5ff8a1dd2604b09035d6",
+  "provision_sha256": "62342d64ea55c36d5fd168ebb4a9184e65d9edb2e29b4c5085e3c4cae1dea848",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "39B": {
+      "start": 0,
+      "end": 1219,
+      "sha256": "62342d64ea55c36d5fd168ebb4a9184e65d9edb2e29b4c5085e3c4cae1dea848"
+    },
+    "39B(1)": {
+      "start": 70,
+      "end": 894,
+      "sha256": "4d006e4709b8029e98587abd0feadf9fbe245ccac1c231db8dda5529ffb9b49c"
+    },
+    "39B(2)": {
+      "start": 895,
+      "end": 1219,
+      "sha256": "daff9eef31b6f3c5ebdb97c851c7567bd6981a395506efe6a10fbcf2d5992bea"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_39b_scope",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "auditor30aOverseas",
+        "warrant30aOverseas",
+        "person33Overseas",
+        "warrant33Overseas"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "auditor30aOverseas"
+          },
+          {
+            "var": "warrant30aOverseas"
+          },
+          {
+            "var": "person33Overseas"
+          },
+          {
+            "var": "warrant33Overseas"
+          }
+        ]
+      },
+      "review_note": "The section covers specified overseas-audit information or books obtained under 30A, 33(2), or the specified warrant route.",
+      "passage_ids": [
+        "39B(1)"
+      ]
+    },
+    {
+      "id": "asic_39b_notify",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "sectionApplies",
+        "givenToRegulator",
+        "agreement11_10"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "sectionApplies"
+          },
+          {
+            "var": "givenToRegulator"
+          },
+          {
+            "var": "agreement11_10"
+          }
+        ]
+      },
+      "review_note": "If ASIC gives the information, books or copies to a regulator under a section 11(10) arrangement, it must notify the auditor or person in writing within 14 days.",
+      "passage_ids": [
+        "39B(2)"
+      ]
+    },
+    {
+      "id": "asic_39b_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 14,
+      "unit": "days",
+      "review_note": "Written notification is due within 14 days of giving the material.",
+      "passage_ids": [
+        "39B(2)"
+      ]
+    }
+  ]
+}

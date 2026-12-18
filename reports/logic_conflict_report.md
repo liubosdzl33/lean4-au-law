@@ -5119,3 +5119,11 @@ possession for the audit-document route, constrain exercise to the
 authorisation and exclude warrant books from the proceeding-use and
 retention powers in section 37. Inspection duties may coexist with the
 broader permission to allow inspection.
+## ASIC information sharing
+
+The [sharing model](../docs/ASIC_SHARING.md) adds sections 38–39D. The
+[interaction checks](rule_conflict_checks.json) require the missing-books
+failure, specified conditions and foreign agreement where applicable.
+They distinguish objection consideration, decision notice and the
+condition-offence notice requirement. The additional Crimes Act
+application requires a covered indictable offence.

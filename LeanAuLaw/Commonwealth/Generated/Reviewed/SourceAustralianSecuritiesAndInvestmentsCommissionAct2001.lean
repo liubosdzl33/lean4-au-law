@@ -8737,6 +8737,498 @@ theorem asic_37_proceeding_depends_on_division2Part2 :
 theorem asic_37_proceeding_rejecting_assignment :
     asic_37_proceeding false false false false = false := rfl
 
+/- Reviewed on 2026-12-18. On failure to produce particular books under a Division requirement, the requiring person may demand their location and the last holder’s identity and location.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 38 Powers where books not produced.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: eba3dfedf573949b0f8b63d7234b5f24a7f8596faba5b43e7d7cf6d3f64d1466. -/
+def asic_38_location (divisionRequirement failureToProduce : Bool) : Bool :=
+  (divisionRequirement && failureToProduce)
+theorem asic_38_location_satisfying_assignment :
+    asic_38_location true true = true := rfl
+theorem asic_38_location_depends_on_divisionRequirement :
+    (asic_38_location false true = false) ∧
+      asic_38_location true true = true := by constructor <;> rfl
+theorem asic_38_location_depends_on_failureToProduce :
+    (asic_38_location true false = false) ∧
+      asic_38_location true true = true := by constructor <;> rfl
+theorem asic_38_location_rejecting_assignment :
+    asic_38_location false false = false := rfl
+
+/- Reviewed on 2026-12-18. A person with power to require another to produce books about corporate affairs may require identification of property and its accounting, whether or not production was required.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39 Power to require person to identify property of body corporate.
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 4577277829e434c5427eee3ec5d630fbbb5f0817a978bd4f63ba3ca974b5f4db. -/
+def asic_39_identify (powerToRequireCorporateBooks otherPerson : Bool) : Bool :=
+  (powerToRequireCorporateBooks && otherPerson)
+theorem asic_39_identify_satisfying_assignment :
+    asic_39_identify true true = true := rfl
+theorem asic_39_identify_depends_on_powerToRequireCorporateBooks :
+    (asic_39_identify false true = false) ∧
+      asic_39_identify true true = true := by constructor <;> rfl
+theorem asic_39_identify_depends_on_otherPerson :
+    (asic_39_identify true false = false) ∧
+      asic_39_identify true true = true := by constructor <;> rfl
+theorem asic_39_identify_rejecting_assignment :
+    asic_39_identify false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC may give a copy of a book in its possession relating to a registered scheme, subject to any conditions.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39A ASIC may give copy of book relating to registered scheme to another person / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 49dcac8b52478eb243e5e8ec73aa1153c861a9d7da6e3470e641f929088d34fe. -/
+def asic_39a_give (asicPossession relatesRegisteredScheme : Bool) : Bool :=
+  (asicPossession && relatesRegisteredScheme)
+theorem asic_39a_give_satisfying_assignment :
+    asic_39a_give true true = true := rfl
+theorem asic_39a_give_depends_on_asicPossession :
+    (asic_39a_give false true = false) ∧
+      asic_39a_give true true = true := by constructor <;> rfl
+theorem asic_39a_give_depends_on_relatesRegisteredScheme :
+    (asic_39a_give true false = false) ∧
+      asic_39a_give true true = true := by constructor <;> rfl
+theorem asic_39a_give_rejecting_assignment :
+    asic_39a_give false false = false := rfl
+
+/- Reviewed on 2026-12-18. Recipients and other holders must comply with conditions on a copy under subsection (1).
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39A ASIC may give copy of book relating to registered scheme to another person / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 49dcac8b52478eb243e5e8ec73aa1153c861a9d7da6e3470e641f929088d34fe. -/
+def asic_39a_conditions (copyUnder1 conditions recipientOrHolder : Bool) : Bool :=
+  (copyUnder1 && conditions && recipientOrHolder)
+theorem asic_39a_conditions_satisfying_assignment :
+    asic_39a_conditions true true true = true := rfl
+theorem asic_39a_conditions_depends_on_copyUnder1 :
+    (asic_39a_conditions false true true = false) ∧
+      asic_39a_conditions true true true = true := by constructor <;> rfl
+theorem asic_39a_conditions_depends_on_conditions :
+    (asic_39a_conditions true false true = false) ∧
+      asic_39a_conditions true true true = true := by constructor <;> rfl
+theorem asic_39a_conditions_depends_on_recipientOrHolder :
+    (asic_39a_conditions true true false = false) ∧
+      asic_39a_conditions true true true = true := by constructor <;> rfl
+theorem asic_39a_conditions_rejecting_assignment :
+    asic_39a_conditions false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The penalty is 3 months imprisonment.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39A ASIC may give copy of book relating to registered scheme to another person / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 49dcac8b52478eb243e5e8ec73aa1153c861a9d7da6e3470e641f929088d34fe. -/
+/-- The source amount is expressed in months. -/
+def asic_39a_penalty_months : Nat := 3
+theorem asic_39a_penalty_months_equals_3 : asic_39a_penalty_months = 3 := rfl
+
+/- Reviewed on 2026-12-18. The section covers specified overseas-audit information or books obtained under 30A, 33(2), or the specified warrant route.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39B ASIC to notify foreign regulator’s access to information or books / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 62342d64ea55c36d5fd168ebb4a9184e65d9edb2e29b4c5085e3c4cae1dea848. -/
+def asic_39b_scope (auditor30aOverseas warrant30aOverseas person33Overseas warrant33Overseas : Bool) : Bool :=
+  (auditor30aOverseas || warrant30aOverseas || person33Overseas || warrant33Overseas)
+theorem asic_39b_scope_satisfying_assignment :
+    asic_39b_scope false false false true = true := rfl
+theorem asic_39b_scope_depends_on_auditor30aOverseas :
+    (asic_39b_scope false false false false = false) ∧
+      asic_39b_scope true false false false = true := by constructor <;> rfl
+theorem asic_39b_scope_depends_on_warrant30aOverseas :
+    (asic_39b_scope false false false false = false) ∧
+      asic_39b_scope false true false false = true := by constructor <;> rfl
+theorem asic_39b_scope_depends_on_person33Overseas :
+    (asic_39b_scope false false false false = false) ∧
+      asic_39b_scope false false true false = true := by constructor <;> rfl
+theorem asic_39b_scope_depends_on_warrant33Overseas :
+    (asic_39b_scope false false false false = false) ∧
+      asic_39b_scope false false false true = true := by constructor <;> rfl
+theorem asic_39b_scope_rejecting_assignment :
+    asic_39b_scope false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. If ASIC gives the information, books or copies to a regulator under a section 11(10) arrangement, it must notify the auditor or person in writing within 14 days.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39B ASIC to notify foreign regulator’s access to information or books / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 62342d64ea55c36d5fd168ebb4a9184e65d9edb2e29b4c5085e3c4cae1dea848. -/
+def asic_39b_notify (sectionApplies givenToRegulator agreement11_10 : Bool) : Bool :=
+  (sectionApplies && givenToRegulator && agreement11_10)
+theorem asic_39b_notify_satisfying_assignment :
+    asic_39b_notify true true true = true := rfl
+theorem asic_39b_notify_depends_on_sectionApplies :
+    (asic_39b_notify false true true = false) ∧
+      asic_39b_notify true true true = true := by constructor <;> rfl
+theorem asic_39b_notify_depends_on_givenToRegulator :
+    (asic_39b_notify true false true = false) ∧
+      asic_39b_notify true true true = true := by constructor <;> rfl
+theorem asic_39b_notify_depends_on_agreement11_10 :
+    (asic_39b_notify true true false = false) ∧
+      asic_39b_notify true true true = true := by constructor <;> rfl
+theorem asic_39b_notify_rejecting_assignment :
+    asic_39b_notify false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Written notification is due within 14 days of giving the material.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39B ASIC to notify foreign regulator’s access to information or books / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 62342d64ea55c36d5fd168ebb4a9184e65d9edb2e29b4c5085e3c4cae1dea848. -/
+/-- The source amount is expressed in days. -/
+def asic_39b_days : Nat := 14
+theorem asic_39b_days_equals_14 : asic_39b_days = 14 := rfl
+
+/- Reviewed on 2026-12-18. The material must be obtained or generated in ASIC’s functions or powers concerning a registered liquidator, external administration or property control.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90. -/
+def asic_39c_scope (obtainedOrGenerated exerciseFunctionsOrPowers liquidatorCapacity externalAdministration propertyControl : Bool) : Bool :=
+  (obtainedOrGenerated && exerciseFunctionsOrPowers && (liquidatorCapacity || externalAdministration || propertyControl))
+theorem asic_39c_scope_satisfying_assignment :
+    asic_39c_scope true true false false true = true := rfl
+theorem asic_39c_scope_depends_on_obtainedOrGenerated :
+    (asic_39c_scope false true false false true = false) ∧
+      asic_39c_scope true true false false true = true := by constructor <;> rfl
+theorem asic_39c_scope_depends_on_exerciseFunctionsOrPowers :
+    (asic_39c_scope true false false false true = false) ∧
+      asic_39c_scope true true false false true = true := by constructor <;> rfl
+theorem asic_39c_scope_depends_on_liquidatorCapacity :
+    (asic_39c_scope true true false false false = false) ∧
+      asic_39c_scope true true true false false = true := by constructor <;> rfl
+theorem asic_39c_scope_depends_on_externalAdministration :
+    (asic_39c_scope true true false false false = false) ∧
+      asic_39c_scope true true false true false = true := by constructor <;> rfl
+theorem asic_39c_scope_depends_on_propertyControl :
+    (asic_39c_scope true true false false false = false) ∧
+      asic_39c_scope true true false false true = true := by constructor <;> rfl
+theorem asic_39c_scope_rejecting_assignment :
+    asic_39c_scope false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Information relating to a corporation may be given to that corporation.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90. -/
+def asic_39c_corporation (relatesCorporation recipientCorporation : Bool) : Bool :=
+  (relatesCorporation && recipientCorporation)
+theorem asic_39c_corporation_satisfying_assignment :
+    asic_39c_corporation true true = true := rfl
+theorem asic_39c_corporation_depends_on_relatesCorporation :
+    (asic_39c_corporation false true = false) ∧
+      asic_39c_corporation true true = true := by constructor <;> rfl
+theorem asic_39c_corporation_depends_on_recipientCorporation :
+    (asic_39c_corporation true false = false) ∧
+      asic_39c_corporation true true = true := by constructor <;> rfl
+theorem asic_39c_corporation_rejecting_assignment :
+    asic_39c_corporation false false = false := rfl
+
+/- Reviewed on 2026-12-18. Recipients include current or former external administrators, related entities, officers, creditors or inspection committee members of the company.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90. -/
+def asic_39c_administration (relatesAdministeredCompany currentOrFormerListedRole : Bool) : Bool :=
+  (relatesAdministeredCompany && currentOrFormerListedRole)
+theorem asic_39c_administration_satisfying_assignment :
+    asic_39c_administration true true = true := rfl
+theorem asic_39c_administration_depends_on_relatesAdministeredCompany :
+    (asic_39c_administration false true = false) ∧
+      asic_39c_administration true true = true := by constructor <;> rfl
+theorem asic_39c_administration_depends_on_currentOrFormerListedRole :
+    (asic_39c_administration true false = false) ∧
+      asic_39c_administration true true = true := by constructor <;> rfl
+theorem asic_39c_administration_rejecting_assignment :
+    asic_39c_administration false false = false := rfl
+
+/- Reviewed on 2026-12-18. Recipients include current or former controllers, related entities, officers or creditors of the corporation.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90. -/
+def asic_39c_control (relatesControlledProperty currentOrFormerListedRole : Bool) : Bool :=
+  (relatesControlledProperty && currentOrFormerListedRole)
+theorem asic_39c_control_satisfying_assignment :
+    asic_39c_control true true = true := rfl
+theorem asic_39c_control_depends_on_relatesControlledProperty :
+    (asic_39c_control false true = false) ∧
+      asic_39c_control true true = true := by constructor <;> rfl
+theorem asic_39c_control_depends_on_currentOrFormerListedRole :
+    (asic_39c_control true false = false) ∧
+      asic_39c_control true true = true := by constructor <;> rfl
+theorem asic_39c_control_rejecting_assignment :
+    asic_39c_control false false = false := rfl
+
+/- Reviewed on 2026-12-18. A current or former reviewer under Schedule 2 Division 90 Subdivision C may receive information relating to the administered company.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90. -/
+def asic_39c_reviewer (relatesAdministeredCompany schedule2ReviewCurrentOrFormer : Bool) : Bool :=
+  (relatesAdministeredCompany && schedule2ReviewCurrentOrFormer)
+theorem asic_39c_reviewer_satisfying_assignment :
+    asic_39c_reviewer true true = true := rfl
+theorem asic_39c_reviewer_depends_on_relatesAdministeredCompany :
+    (asic_39c_reviewer false true = false) ∧
+      asic_39c_reviewer true true = true := by constructor <;> rfl
+theorem asic_39c_reviewer_depends_on_schedule2ReviewCurrentOrFormer :
+    (asic_39c_reviewer true false = false) ∧
+      asic_39c_reviewer true true = true := by constructor <;> rfl
+theorem asic_39c_reviewer_rejecting_assignment :
+    asic_39c_reviewer false false = false := rfl
+
+/- Reviewed on 2026-12-18. ASIC must be satisfied of relevance to the person, relevance to the specified functions or powers, or other reasonableness.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90. -/
+def asic_39c_relevance (relevantPerson relevantFunction otherwiseReasonable : Bool) : Bool :=
+  (relevantPerson || relevantFunction || otherwiseReasonable)
+theorem asic_39c_relevance_satisfying_assignment :
+    asic_39c_relevance false false true = true := rfl
+theorem asic_39c_relevance_depends_on_relevantPerson :
+    (asic_39c_relevance false false false = false) ∧
+      asic_39c_relevance true false false = true := by constructor <;> rfl
+theorem asic_39c_relevance_depends_on_relevantFunction :
+    (asic_39c_relevance false false false = false) ∧
+      asic_39c_relevance false true false = true := by constructor <;> rfl
+theorem asic_39c_relevance_depends_on_otherwiseReasonable :
+    (asic_39c_relevance false false false = false) ∧
+      asic_39c_relevance false false true = true := by constructor <;> rfl
+theorem asic_39c_relevance_rejecting_assignment :
+    asic_39c_relevance false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Before disclosure ASIC must give the relevant administrator or controller written notice identifying material and recipient and inviting written objections and reasons within 10 business days.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90. -/
+def asic_39c_notice (written toAdministratorOrController identifiesInformation identifiesRecipient invitesWrittenSubmission statesObjectionsAndReasons tenBusinessDays : Bool) : Bool :=
+  (written && toAdministratorOrController && identifiesInformation && identifiesRecipient && invitesWrittenSubmission && statesObjectionsAndReasons && tenBusinessDays)
+theorem asic_39c_notice_satisfying_assignment :
+    asic_39c_notice true true true true true true true = true := rfl
+theorem asic_39c_notice_depends_on_written :
+    (asic_39c_notice false true true true true true true = false) ∧
+      asic_39c_notice true true true true true true true = true := by constructor <;> rfl
+theorem asic_39c_notice_depends_on_toAdministratorOrController :
+    (asic_39c_notice true false true true true true true = false) ∧
+      asic_39c_notice true true true true true true true = true := by constructor <;> rfl
+theorem asic_39c_notice_depends_on_identifiesInformation :
+    (asic_39c_notice true true false true true true true = false) ∧
+      asic_39c_notice true true true true true true true = true := by constructor <;> rfl
+theorem asic_39c_notice_depends_on_identifiesRecipient :
+    (asic_39c_notice true true true false true true true = false) ∧
+      asic_39c_notice true true true true true true true = true := by constructor <;> rfl
+theorem asic_39c_notice_depends_on_invitesWrittenSubmission :
+    (asic_39c_notice true true true true false true true = false) ∧
+      asic_39c_notice true true true true true true true = true := by constructor <;> rfl
+theorem asic_39c_notice_depends_on_statesObjectionsAndReasons :
+    (asic_39c_notice true true true true true false true = false) ∧
+      asic_39c_notice true true true true true true true = true := by constructor <;> rfl
+theorem asic_39c_notice_depends_on_tenBusinessDays :
+    (asic_39c_notice true true true true true true false = false) ∧
+      asic_39c_notice true true true true true true true = true := by constructor <;> rfl
+theorem asic_39c_notice_rejecting_assignment :
+    asic_39c_notice false false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The submission window is 10 business days after notice.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90. -/
+/-- The source amount is expressed in business_days. -/
+def asic_39c_submission_days : Nat := 10
+theorem asic_39c_submission_days_equals_10 : asic_39c_submission_days = 10 := rfl
+
+/- Reviewed on 2026-12-18. ASIC must take objection reasons into account when deciding whether to give the information.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (5).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90. -/
+def asic_39c_consider (objection reasonsConsidered : Bool) : Bool :=
+  (objection && reasonsConsidered)
+theorem asic_39c_consider_satisfying_assignment :
+    asic_39c_consider true true = true := rfl
+theorem asic_39c_consider_depends_on_objection :
+    (asic_39c_consider false true = false) ∧
+      asic_39c_consider true true = true := by constructor <;> rfl
+theorem asic_39c_consider_depends_on_reasonsConsidered :
+    (asic_39c_consider true false = false) ∧
+      asic_39c_consider true true = true := by constructor <;> rfl
+theorem asic_39c_consider_rejecting_assignment :
+    asic_39c_consider false false = false := rfl
+
+/- Reviewed on 2026-12-18. If an objecting submission was made and ASIC decides to give, it must give five business days’ notice of the decision before disclosure.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90. -/
+def asic_39c_decision_notice (objectingSubmission decidesToGive decisionNoticeFiveBusinessDays : Bool) : Bool :=
+  (objectingSubmission && decidesToGive && decisionNoticeFiveBusinessDays)
+theorem asic_39c_decision_notice_satisfying_assignment :
+    asic_39c_decision_notice true true true = true := rfl
+theorem asic_39c_decision_notice_depends_on_objectingSubmission :
+    (asic_39c_decision_notice false true true = false) ∧
+      asic_39c_decision_notice true true true = true := by constructor <;> rfl
+theorem asic_39c_decision_notice_depends_on_decidesToGive :
+    (asic_39c_decision_notice true false true = false) ∧
+      asic_39c_decision_notice true true true = true := by constructor <;> rfl
+theorem asic_39c_decision_notice_depends_on_decisionNoticeFiveBusinessDays :
+    (asic_39c_decision_notice true true false = false) ∧
+      asic_39c_decision_notice true true true = true := by constructor <;> rfl
+theorem asic_39c_decision_notice_rejecting_assignment :
+    asic_39c_decision_notice false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The decision notice must precede disclosure by five business days.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90. -/
+/-- The source amount is expressed in business_days. -/
+def asic_39c_decision_days : Nat := 5
+theorem asic_39c_decision_days_equals_5 : asic_39c_decision_days = 5 := rfl
+
+/- Reviewed on 2026-12-18. ASIC may impose use and disclosure conditions by written notice to the recipient.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (7).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90. -/
+def asic_39c_conditions (writtenNotice toRecipient : Bool) : Bool :=
+  (writtenNotice && toRecipient)
+theorem asic_39c_conditions_satisfying_assignment :
+    asic_39c_conditions true true = true := rfl
+theorem asic_39c_conditions_depends_on_writtenNotice :
+    (asic_39c_conditions false true = false) ∧
+      asic_39c_conditions true true = true := by constructor <;> rfl
+theorem asic_39c_conditions_depends_on_toRecipient :
+    (asic_39c_conditions true false = false) ∧
+      asic_39c_conditions true true = true := by constructor <;> rfl
+theorem asic_39c_conditions_rejecting_assignment :
+    asic_39c_conditions false false = false := rfl
+
+/- Reviewed on 2026-12-18. The offence requires information given subject to a condition, notice of the condition and non-compliance.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90. -/
+def asic_39c_offence (givenSubjectToCondition noticeUnder7 nonCompliance : Bool) : Bool :=
+  (givenSubjectToCondition && noticeUnder7 && nonCompliance)
+theorem asic_39c_offence_satisfying_assignment :
+    asic_39c_offence true true true = true := rfl
+theorem asic_39c_offence_depends_on_givenSubjectToCondition :
+    (asic_39c_offence false true true = false) ∧
+      asic_39c_offence true true true = true := by constructor <;> rfl
+theorem asic_39c_offence_depends_on_noticeUnder7 :
+    (asic_39c_offence true false true = false) ∧
+      asic_39c_offence true true true = true := by constructor <;> rfl
+theorem asic_39c_offence_depends_on_nonCompliance :
+    (asic_39c_offence true true false = false) ∧
+      asic_39c_offence true true true = true := by constructor <;> rfl
+theorem asic_39c_offence_rejecting_assignment :
+    asic_39c_offence false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The penalty is 3 months imprisonment.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (8).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90. -/
+/-- The source amount is expressed in months. -/
+def asic_39c_penalty_months : Nat := 3
+theorem asic_39c_penalty_months_equals_3 : asic_39c_penalty_months = 3 := rfl
+
+/- Reviewed on 2026-12-18. Notices under subsections (4) and (7) are not legislative instruments.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (9).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90. -/
+def asic_39c_not_instrument (noticeUnder4Or7 : Bool) : Bool :=
+  noticeUnder4Or7
+theorem asic_39c_not_instrument_satisfying_assignment :
+    asic_39c_not_instrument true = true := rfl
+theorem asic_39c_not_instrument_depends_on_noticeUnder4Or7 :
+    (asic_39c_not_instrument false = false) ∧
+      asic_39c_not_instrument true = true := by constructor <;> rfl
+theorem asic_39c_not_instrument_rejecting_assignment :
+    asic_39c_not_instrument false = false := rfl
+
+/- Reviewed on 2026-12-18. Control includes receivership, possession or control to enforce security and related management functions of a receiver or controller.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3 — Inspection of books and audit information ‑ gathering powers / section 39C ASIC may give information and books in relation to Chapter 5 bodies corporate / subsection (10).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: d021b432528fa1e9fcbbe1b15e9e99e436e8bff0f5ee964edcfc87a8dadc7b90. -/
+def asic_39c_property_control (receivership possessionOrControlForSecurity relatedManagementFunctions : Bool) : Bool :=
+  (receivership || possessionOrControlForSecurity || relatedManagementFunctions)
+theorem asic_39c_property_control_satisfying_assignment :
+    asic_39c_property_control false false true = true := rfl
+theorem asic_39c_property_control_depends_on_receivership :
+    (asic_39c_property_control false false false = false) ∧
+      asic_39c_property_control true false false = true := by constructor <;> rfl
+theorem asic_39c_property_control_depends_on_possessionOrControlForSecurity :
+    (asic_39c_property_control false false false = false) ∧
+      asic_39c_property_control false true false = true := by constructor <;> rfl
+theorem asic_39c_property_control_depends_on_relatedManagementFunctions :
+    (asic_39c_property_control false false false = false) ∧
+      asic_39c_property_control false false true = true := by constructor <;> rfl
+theorem asic_39c_property_control_rejecting_assignment :
+    asic_39c_property_control false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Applied Crimes Act provisions also apply to the specified indictable offences with Subdivision B modifications, without limiting their existing operation.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision A — Basic extra application / section 39D Extra application of Crimes Act search warrant provisions / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2cfbaa05e2ff3b59f5fee00aaacf7f58074adf58ce3771f6be68d5e948a9bf45. -/
+def asic_39d_apply (coveredIndictableOffence appliedProvision : Bool) : Bool :=
+  (coveredIndictableOffence && appliedProvision)
+theorem asic_39d_apply_satisfying_assignment :
+    asic_39d_apply true true = true := rfl
+theorem asic_39d_apply_depends_on_coveredIndictableOffence :
+    (asic_39d_apply false true = false) ∧
+      asic_39d_apply true true = true := by constructor <;> rfl
+theorem asic_39d_apply_depends_on_appliedProvision :
+    (asic_39d_apply true false = false) ∧
+      asic_39d_apply true true = true := by constructor <;> rfl
+theorem asic_39d_apply_rejecting_assignment :
+    asic_39d_apply false false = false := rfl
+
+/- Reviewed on 2026-12-18. Other-law indictable offences must concern corporate or scheme management or affairs, or involve fraud or dishonesty relating to a body, scheme or financial products.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision A — Basic extra application / section 39D Extra application of Crimes Act search warrant provisions / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2cfbaa05e2ff3b59f5fee00aaacf7f58074adf58ce3771f6be68d5e948a9bf45. -/
+def asic_39d_other_offence (relevantJurisdiction corporateOrSchemeManagement fraudDishonesty relatedCorporateSchemeOrProducts : Bool) : Bool :=
+  (relevantJurisdiction && (corporateOrSchemeManagement || (fraudDishonesty && relatedCorporateSchemeOrProducts)))
+theorem asic_39d_other_offence_satisfying_assignment :
+    asic_39d_other_offence true false true true = true := rfl
+theorem asic_39d_other_offence_depends_on_relevantJurisdiction :
+    (asic_39d_other_offence false false true true = false) ∧
+      asic_39d_other_offence true false true true = true := by constructor <;> rfl
+theorem asic_39d_other_offence_depends_on_corporateOrSchemeManagement :
+    (asic_39d_other_offence true false false false = false) ∧
+      asic_39d_other_offence true true false false = true := by constructor <;> rfl
+theorem asic_39d_other_offence_depends_on_fraudDishonesty :
+    (asic_39d_other_offence true false false true = false) ∧
+      asic_39d_other_offence true false true true = true := by constructor <;> rfl
+theorem asic_39d_other_offence_depends_on_relatedCorporateSchemeOrProducts :
+    (asic_39d_other_offence true false true false = false) ∧
+      asic_39d_other_offence true false true true = true := by constructor <;> rfl
+theorem asic_39d_other_offence_rejecting_assignment :
+    asic_39d_other_offence false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The applied provisions are Part IAA Divisions 1, 2, 4C and 5 and other provisions to the extent they relate to their operation.
+   Source: Australian Securities and Investments Commission Act 2001, C2026C00504, Part 3 — Investigations and information ‑ gathering / Division 3A — Extra application of Crimes Act search warrant provisions / Subdivision A — Basic extra application / section 39D Extra application of Crimes Act search warrant provisions / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub
+   Source SHA-256: 94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a
+   Extracted provision SHA-256: 2cfbaa05e2ff3b59f5fee00aaacf7f58074adf58ce3771f6be68d5e948a9bf45. -/
+def asic_39d_provisions (listedDivision relatedProvision : Bool) : Bool :=
+  (listedDivision || relatedProvision)
+theorem asic_39d_provisions_satisfying_assignment :
+    asic_39d_provisions false true = true := rfl
+theorem asic_39d_provisions_depends_on_listedDivision :
+    (asic_39d_provisions false false = false) ∧
+      asic_39d_provisions true false = true := by constructor <;> rfl
+theorem asic_39d_provisions_depends_on_relatedProvision :
+    (asic_39d_provisions false false = false) ∧
+      asic_39d_provisions false true = true := by constructor <;> rfl
+theorem asic_39d_provisions_rejecting_assignment :
+    asic_39d_provisions false false = false := rfl
+
 def asic_12da_base_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -13680,5 +14172,269 @@ theorem asic_37_proceeding_input_assignments_are_distinct : (booleanAssignments 
 theorem asic_37_proceeding_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
 theorem asic_37_proceeding_truth_table_true_count : booleanTrueCount asic_37_proceeding_truth_table = 11 := by decide
 theorem asic_37_proceeding_truth_table_false_count : booleanFalseCount asic_37_proceeding_truth_table = 5 := by decide
+
+def asic_38_location_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [divisionRequirement, failureToProduce] =>
+        asic_38_location divisionRequirement failureToProduce
+    | _ => false)
+theorem asic_38_location_truth_table_row_count : asic_38_location_truth_table.length = 4 := by simp [asic_38_location_truth_table, booleanAssignments_length]
+theorem asic_38_location_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_38_location_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_38_location_truth_table_true_count : booleanTrueCount asic_38_location_truth_table = 1 := by decide
+theorem asic_38_location_truth_table_false_count : booleanFalseCount asic_38_location_truth_table = 3 := by decide
+
+def asic_39_identify_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [powerToRequireCorporateBooks, otherPerson] =>
+        asic_39_identify powerToRequireCorporateBooks otherPerson
+    | _ => false)
+theorem asic_39_identify_truth_table_row_count : asic_39_identify_truth_table.length = 4 := by simp [asic_39_identify_truth_table, booleanAssignments_length]
+theorem asic_39_identify_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_39_identify_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_39_identify_truth_table_true_count : booleanTrueCount asic_39_identify_truth_table = 1 := by decide
+theorem asic_39_identify_truth_table_false_count : booleanFalseCount asic_39_identify_truth_table = 3 := by decide
+
+def asic_39a_give_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [asicPossession, relatesRegisteredScheme] =>
+        asic_39a_give asicPossession relatesRegisteredScheme
+    | _ => false)
+theorem asic_39a_give_truth_table_row_count : asic_39a_give_truth_table.length = 4 := by simp [asic_39a_give_truth_table, booleanAssignments_length]
+theorem asic_39a_give_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_39a_give_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_39a_give_truth_table_true_count : booleanTrueCount asic_39a_give_truth_table = 1 := by decide
+theorem asic_39a_give_truth_table_false_count : booleanFalseCount asic_39a_give_truth_table = 3 := by decide
+
+def asic_39a_conditions_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [copyUnder1, conditions, recipientOrHolder] =>
+        asic_39a_conditions copyUnder1 conditions recipientOrHolder
+    | _ => false)
+theorem asic_39a_conditions_truth_table_row_count : asic_39a_conditions_truth_table.length = 8 := by simp [asic_39a_conditions_truth_table, booleanAssignments_length]
+theorem asic_39a_conditions_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_39a_conditions_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_39a_conditions_truth_table_true_count : booleanTrueCount asic_39a_conditions_truth_table = 1 := by decide
+theorem asic_39a_conditions_truth_table_false_count : booleanFalseCount asic_39a_conditions_truth_table = 7 := by decide
+
+def asic_39b_scope_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [auditor30aOverseas, warrant30aOverseas, person33Overseas, warrant33Overseas] =>
+        asic_39b_scope auditor30aOverseas warrant30aOverseas person33Overseas warrant33Overseas
+    | _ => false)
+theorem asic_39b_scope_truth_table_row_count : asic_39b_scope_truth_table.length = 16 := by simp [asic_39b_scope_truth_table, booleanAssignments_length]
+theorem asic_39b_scope_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_39b_scope_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_39b_scope_truth_table_true_count : booleanTrueCount asic_39b_scope_truth_table = 15 := by decide
+theorem asic_39b_scope_truth_table_false_count : booleanFalseCount asic_39b_scope_truth_table = 1 := by decide
+
+def asic_39b_notify_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [sectionApplies, givenToRegulator, agreement11_10] =>
+        asic_39b_notify sectionApplies givenToRegulator agreement11_10
+    | _ => false)
+theorem asic_39b_notify_truth_table_row_count : asic_39b_notify_truth_table.length = 8 := by simp [asic_39b_notify_truth_table, booleanAssignments_length]
+theorem asic_39b_notify_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_39b_notify_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_39b_notify_truth_table_true_count : booleanTrueCount asic_39b_notify_truth_table = 1 := by decide
+theorem asic_39b_notify_truth_table_false_count : booleanFalseCount asic_39b_notify_truth_table = 7 := by decide
+
+def asic_39c_scope_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [obtainedOrGenerated, exerciseFunctionsOrPowers, liquidatorCapacity, externalAdministration, propertyControl] =>
+        asic_39c_scope obtainedOrGenerated exerciseFunctionsOrPowers liquidatorCapacity externalAdministration propertyControl
+    | _ => false)
+theorem asic_39c_scope_truth_table_row_count : asic_39c_scope_truth_table.length = 32 := by simp [asic_39c_scope_truth_table, booleanAssignments_length]
+theorem asic_39c_scope_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem asic_39c_scope_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem asic_39c_scope_truth_table_true_count : booleanTrueCount asic_39c_scope_truth_table = 7 := by decide
+theorem asic_39c_scope_truth_table_false_count : booleanFalseCount asic_39c_scope_truth_table = 25 := by decide
+
+def asic_39c_corporation_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [relatesCorporation, recipientCorporation] =>
+        asic_39c_corporation relatesCorporation recipientCorporation
+    | _ => false)
+theorem asic_39c_corporation_truth_table_row_count : asic_39c_corporation_truth_table.length = 4 := by simp [asic_39c_corporation_truth_table, booleanAssignments_length]
+theorem asic_39c_corporation_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_39c_corporation_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_39c_corporation_truth_table_true_count : booleanTrueCount asic_39c_corporation_truth_table = 1 := by decide
+theorem asic_39c_corporation_truth_table_false_count : booleanFalseCount asic_39c_corporation_truth_table = 3 := by decide
+
+def asic_39c_administration_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [relatesAdministeredCompany, currentOrFormerListedRole] =>
+        asic_39c_administration relatesAdministeredCompany currentOrFormerListedRole
+    | _ => false)
+theorem asic_39c_administration_truth_table_row_count : asic_39c_administration_truth_table.length = 4 := by simp [asic_39c_administration_truth_table, booleanAssignments_length]
+theorem asic_39c_administration_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_39c_administration_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_39c_administration_truth_table_true_count : booleanTrueCount asic_39c_administration_truth_table = 1 := by decide
+theorem asic_39c_administration_truth_table_false_count : booleanFalseCount asic_39c_administration_truth_table = 3 := by decide
+
+def asic_39c_control_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [relatesControlledProperty, currentOrFormerListedRole] =>
+        asic_39c_control relatesControlledProperty currentOrFormerListedRole
+    | _ => false)
+theorem asic_39c_control_truth_table_row_count : asic_39c_control_truth_table.length = 4 := by simp [asic_39c_control_truth_table, booleanAssignments_length]
+theorem asic_39c_control_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_39c_control_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_39c_control_truth_table_true_count : booleanTrueCount asic_39c_control_truth_table = 1 := by decide
+theorem asic_39c_control_truth_table_false_count : booleanFalseCount asic_39c_control_truth_table = 3 := by decide
+
+def asic_39c_reviewer_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [relatesAdministeredCompany, schedule2ReviewCurrentOrFormer] =>
+        asic_39c_reviewer relatesAdministeredCompany schedule2ReviewCurrentOrFormer
+    | _ => false)
+theorem asic_39c_reviewer_truth_table_row_count : asic_39c_reviewer_truth_table.length = 4 := by simp [asic_39c_reviewer_truth_table, booleanAssignments_length]
+theorem asic_39c_reviewer_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_39c_reviewer_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_39c_reviewer_truth_table_true_count : booleanTrueCount asic_39c_reviewer_truth_table = 1 := by decide
+theorem asic_39c_reviewer_truth_table_false_count : booleanFalseCount asic_39c_reviewer_truth_table = 3 := by decide
+
+def asic_39c_relevance_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [relevantPerson, relevantFunction, otherwiseReasonable] =>
+        asic_39c_relevance relevantPerson relevantFunction otherwiseReasonable
+    | _ => false)
+theorem asic_39c_relevance_truth_table_row_count : asic_39c_relevance_truth_table.length = 8 := by simp [asic_39c_relevance_truth_table, booleanAssignments_length]
+theorem asic_39c_relevance_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_39c_relevance_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_39c_relevance_truth_table_true_count : booleanTrueCount asic_39c_relevance_truth_table = 7 := by decide
+theorem asic_39c_relevance_truth_table_false_count : booleanFalseCount asic_39c_relevance_truth_table = 1 := by decide
+
+def asic_39c_notice_truth_table : List Bool :=
+  (booleanAssignments 7).map (fun inputs =>
+    match inputs with
+    | [written, toAdministratorOrController, identifiesInformation, identifiesRecipient, invitesWrittenSubmission, statesObjectionsAndReasons, tenBusinessDays] =>
+        asic_39c_notice written toAdministratorOrController identifiesInformation identifiesRecipient invitesWrittenSubmission statesObjectionsAndReasons tenBusinessDays
+    | _ => false)
+theorem asic_39c_notice_truth_table_row_count : asic_39c_notice_truth_table.length = 128 := by simp [asic_39c_notice_truth_table, booleanAssignments_length]
+theorem asic_39c_notice_input_assignments_are_distinct : (booleanAssignments 7).Nodup := booleanAssignments_nodup 7
+theorem asic_39c_notice_input_rows_have_expected_width : (booleanAssignments 7).all (fun row => row.length == 7) = true := booleanAssignments_width_all 7
+theorem asic_39c_notice_truth_table_true_count : booleanTrueCount asic_39c_notice_truth_table = 1 := by decide
+theorem asic_39c_notice_truth_table_false_count : booleanFalseCount asic_39c_notice_truth_table = 127 := by decide
+
+def asic_39c_consider_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [objection, reasonsConsidered] =>
+        asic_39c_consider objection reasonsConsidered
+    | _ => false)
+theorem asic_39c_consider_truth_table_row_count : asic_39c_consider_truth_table.length = 4 := by simp [asic_39c_consider_truth_table, booleanAssignments_length]
+theorem asic_39c_consider_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_39c_consider_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_39c_consider_truth_table_true_count : booleanTrueCount asic_39c_consider_truth_table = 1 := by decide
+theorem asic_39c_consider_truth_table_false_count : booleanFalseCount asic_39c_consider_truth_table = 3 := by decide
+
+def asic_39c_decision_notice_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [objectingSubmission, decidesToGive, decisionNoticeFiveBusinessDays] =>
+        asic_39c_decision_notice objectingSubmission decidesToGive decisionNoticeFiveBusinessDays
+    | _ => false)
+theorem asic_39c_decision_notice_truth_table_row_count : asic_39c_decision_notice_truth_table.length = 8 := by simp [asic_39c_decision_notice_truth_table, booleanAssignments_length]
+theorem asic_39c_decision_notice_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_39c_decision_notice_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_39c_decision_notice_truth_table_true_count : booleanTrueCount asic_39c_decision_notice_truth_table = 1 := by decide
+theorem asic_39c_decision_notice_truth_table_false_count : booleanFalseCount asic_39c_decision_notice_truth_table = 7 := by decide
+
+def asic_39c_conditions_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [writtenNotice, toRecipient] =>
+        asic_39c_conditions writtenNotice toRecipient
+    | _ => false)
+theorem asic_39c_conditions_truth_table_row_count : asic_39c_conditions_truth_table.length = 4 := by simp [asic_39c_conditions_truth_table, booleanAssignments_length]
+theorem asic_39c_conditions_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_39c_conditions_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_39c_conditions_truth_table_true_count : booleanTrueCount asic_39c_conditions_truth_table = 1 := by decide
+theorem asic_39c_conditions_truth_table_false_count : booleanFalseCount asic_39c_conditions_truth_table = 3 := by decide
+
+def asic_39c_offence_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [givenSubjectToCondition, noticeUnder7, nonCompliance] =>
+        asic_39c_offence givenSubjectToCondition noticeUnder7 nonCompliance
+    | _ => false)
+theorem asic_39c_offence_truth_table_row_count : asic_39c_offence_truth_table.length = 8 := by simp [asic_39c_offence_truth_table, booleanAssignments_length]
+theorem asic_39c_offence_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_39c_offence_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_39c_offence_truth_table_true_count : booleanTrueCount asic_39c_offence_truth_table = 1 := by decide
+theorem asic_39c_offence_truth_table_false_count : booleanFalseCount asic_39c_offence_truth_table = 7 := by decide
+
+def asic_39c_not_instrument_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [noticeUnder4Or7] =>
+        asic_39c_not_instrument noticeUnder4Or7
+    | _ => false)
+theorem asic_39c_not_instrument_truth_table_row_count : asic_39c_not_instrument_truth_table.length = 2 := by simp [asic_39c_not_instrument_truth_table, booleanAssignments_length]
+theorem asic_39c_not_instrument_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem asic_39c_not_instrument_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem asic_39c_not_instrument_truth_table_true_count : booleanTrueCount asic_39c_not_instrument_truth_table = 1 := by decide
+theorem asic_39c_not_instrument_truth_table_false_count : booleanFalseCount asic_39c_not_instrument_truth_table = 1 := by decide
+
+def asic_39c_property_control_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [receivership, possessionOrControlForSecurity, relatedManagementFunctions] =>
+        asic_39c_property_control receivership possessionOrControlForSecurity relatedManagementFunctions
+    | _ => false)
+theorem asic_39c_property_control_truth_table_row_count : asic_39c_property_control_truth_table.length = 8 := by simp [asic_39c_property_control_truth_table, booleanAssignments_length]
+theorem asic_39c_property_control_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem asic_39c_property_control_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem asic_39c_property_control_truth_table_true_count : booleanTrueCount asic_39c_property_control_truth_table = 7 := by decide
+theorem asic_39c_property_control_truth_table_false_count : booleanFalseCount asic_39c_property_control_truth_table = 1 := by decide
+
+def asic_39d_apply_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [coveredIndictableOffence, appliedProvision] =>
+        asic_39d_apply coveredIndictableOffence appliedProvision
+    | _ => false)
+theorem asic_39d_apply_truth_table_row_count : asic_39d_apply_truth_table.length = 4 := by simp [asic_39d_apply_truth_table, booleanAssignments_length]
+theorem asic_39d_apply_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_39d_apply_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_39d_apply_truth_table_true_count : booleanTrueCount asic_39d_apply_truth_table = 1 := by decide
+theorem asic_39d_apply_truth_table_false_count : booleanFalseCount asic_39d_apply_truth_table = 3 := by decide
+
+def asic_39d_other_offence_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [relevantJurisdiction, corporateOrSchemeManagement, fraudDishonesty, relatedCorporateSchemeOrProducts] =>
+        asic_39d_other_offence relevantJurisdiction corporateOrSchemeManagement fraudDishonesty relatedCorporateSchemeOrProducts
+    | _ => false)
+theorem asic_39d_other_offence_truth_table_row_count : asic_39d_other_offence_truth_table.length = 16 := by simp [asic_39d_other_offence_truth_table, booleanAssignments_length]
+theorem asic_39d_other_offence_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem asic_39d_other_offence_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem asic_39d_other_offence_truth_table_true_count : booleanTrueCount asic_39d_other_offence_truth_table = 5 := by decide
+theorem asic_39d_other_offence_truth_table_false_count : booleanFalseCount asic_39d_other_offence_truth_table = 11 := by decide
+
+def asic_39d_provisions_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [listedDivision, relatedProvision] =>
+        asic_39d_provisions listedDivision relatedProvision
+    | _ => false)
+theorem asic_39d_provisions_truth_table_row_count : asic_39d_provisions_truth_table.length = 4 := by simp [asic_39d_provisions_truth_table, booleanAssignments_length]
+theorem asic_39d_provisions_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem asic_39d_provisions_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem asic_39d_provisions_truth_table_true_count : booleanTrueCount asic_39d_provisions_truth_table = 3 := by decide
+theorem asic_39d_provisions_truth_table_false_count : booleanFalseCount asic_39d_provisions_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

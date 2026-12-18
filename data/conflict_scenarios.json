@@ -32975,6 +32975,211 @@
       },
       "expect": "overlap",
       "interpretation": "The decision route is one possible retention purpose, subject to the overseas audit exception."
+    },
+    {
+      "id": "asic-38-failure",
+      "variables": [
+        "requirement",
+        "failure"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_38_location",
+          "inputs": {
+            "divisionRequirement": {
+              "var": "requirement"
+            },
+            "failureToProduce": {
+              "var": "failure"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "failure"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The location requirement depends on failure to produce."
+    },
+    {
+      "id": "asic-39a-conditions",
+      "variables": [
+        "copy",
+        "conditions",
+        "holder"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_39a_conditions",
+          "inputs": {
+            "copyUnder1": {
+              "var": "copy"
+            },
+            "conditions": {
+              "var": "conditions"
+            },
+            "recipientOrHolder": {
+              "var": "holder"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "conditions"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The copy condition duty requires conditions."
+    },
+    {
+      "id": "asic-39b-agreement",
+      "variables": [
+        "scope",
+        "given",
+        "agreement"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_39b_notify",
+          "inputs": {
+            "sectionApplies": {
+              "var": "scope"
+            },
+            "givenToRegulator": {
+              "var": "given"
+            },
+            "agreement11_10": {
+              "var": "agreement"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "agreement"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The foreign notification route requires the section 11(10) arrangement."
+    },
+    {
+      "id": "asic-39c-objection",
+      "variables": [
+        "objection",
+        "considered"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_39c_consider",
+          "inputs": {
+            "objection": {
+              "var": "objection"
+            },
+            "reasonsConsidered": {
+              "var": "considered"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "considered"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The objection reasons must be taken into account on the specified route."
+    },
+    {
+      "id": "asic-39c-decision-notice",
+      "variables": [
+        "submission",
+        "decision",
+        "notice"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_39c_decision_notice",
+          "inputs": {
+            "objectingSubmission": {
+              "var": "submission"
+            },
+            "decidesToGive": {
+              "var": "decision"
+            },
+            "decisionNoticeFiveBusinessDays": {
+              "var": "notice"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "notice"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The decision-notice requirement is met only with the five-business-day notice."
+    },
+    {
+      "id": "asic-39c-offence",
+      "variables": [
+        "given",
+        "notice",
+        "noncompliance"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_39c_offence",
+          "inputs": {
+            "givenSubjectToCondition": {
+              "var": "given"
+            },
+            "noticeUnder7": {
+              "var": "notice"
+            },
+            "nonCompliance": {
+              "var": "noncompliance"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "notice"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The offence requires notice of the condition under subsection 7."
+    },
+    {
+      "id": "asic-39d-application",
+      "variables": [
+        "covered",
+        "provision"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_39d_apply",
+          "inputs": {
+            "coveredIndictableOffence": {
+              "var": "covered"
+            },
+            "appliedProvision": {
+              "var": "provision"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "covered"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The additional application requires a covered indictable offence."
     }
   ]
 }

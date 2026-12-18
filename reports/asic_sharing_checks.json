@@ -1,0 +1,119 @@
+{
+  "model_sha256": "02745942140df32fbd4803fdaa5415f31fb81748f3e6731f7f8c23cfa52ab2ef",
+  "spec_sha256": {
+    "38": "eac102bd841ccce7389fe6221b81b64c80020b53ce1f3441531d823e841799f0",
+    "39": "716cf1f1937ed989ab45ad137dd46f90c886bfb0d9f44d5d57b367d5975e3a8e",
+    "39A": "0334969757de7f3381c660e9817e88047cba4c10f0c77ea15dd665546b619f99",
+    "39B": "242e83c2dcdbe3b6e9e4cd61a59d8cf5dba47d2397684d935076ddcf128c41db",
+    "39C": "fdecc80d020ea847964f14e3c7a2243e8b05e1b8d0fc024058c6d6653b21a6ab",
+    "39D": "0c233394fadcb2473cce90975db01700e46a66c15b6d9e5919fa8541318447db"
+  },
+  "draft_sha256": "29fcb43715e6a2a0dd3e658e9d6f5b75b7dbfac0350852991266f82226dd3959",
+  "checks": [
+    {
+      "scenario": "mayAskLocation",
+      "assignments": 4
+    },
+    {
+      "scenario": "mayRequireProperty",
+      "assignments": 4
+    },
+    {
+      "scenario": "mayGiveSchemeCopy",
+      "assignments": 4
+    },
+    {
+      "scenario": "schemeConditionsBind",
+      "assignments": 8
+    },
+    {
+      "scenario": "conditionOffence",
+      "assignments": 8
+    },
+    {
+      "scenario": "mayImposeConditions",
+      "assignments": 4
+    },
+    {
+      "scenario": "overseas-scope",
+      "assignments": 5
+    },
+    {
+      "scenario": "foreign-notification",
+      "assignments": 20
+    },
+    {
+      "scenario": "administration-scope",
+      "assignments": 32
+    },
+    {
+      "scenario": "recipient",
+      "assignments": 144
+    },
+    {
+      "scenario": "invitation",
+      "assignments": 128
+    },
+    {
+      "scenario": "process",
+      "assignments": 64
+    },
+    {
+      "scenario": "other-offence",
+      "assignments": 32
+    },
+    {
+      "scenario": "offence",
+      "assignments": 8
+    },
+    {
+      "scenario": "applied-provision",
+      "assignments": 6
+    },
+    {
+      "scenario": "foreign-deadline",
+      "assignments": 3
+    },
+    {
+      "scenario": "submission-deadline",
+      "assignments": 3
+    },
+    {
+      "scenario": "decision-notice",
+      "assignments": 3
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "38",
+      "note": "The draft identifies the location request but needs the last holder's location as well."
+    },
+    {
+      "provision": "39",
+      "note": "The draft captures the unexercised power and accounting explanation."
+    },
+    {
+      "provision": "39A",
+      "note": "The draft omits ASIC possession and the registered-scheme limitation."
+    },
+    {
+      "provision": "39B",
+      "note": "The draft omits the four overseas-audit acquisition routes and section 11(10) agreement."
+    },
+    {
+      "provision": "39C",
+      "note": "The draft omits recipient categories, objection reasons and the five-business-day decision notice."
+    },
+    {
+      "provision": "39D",
+      "note": "The draft identifies additional application but needs the full offence and applied-provision classifications."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3887,
+    "generated_tokens": 919,
+    "load_duration_ns": 794183640,
+    "total_duration_ns": 10619400824
+  },
+  "limits": "Business-day calendars, recipient status, relevance, decisions and legal findings are supplied."
+}

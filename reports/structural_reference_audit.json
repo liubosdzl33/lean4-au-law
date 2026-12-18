@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "b20fb22e5e0246e2f04296b231ddeca0ae92968114405d385b06a91bcc985cce",
+  "manifest_sha256": "f6ee8a4601fc518e55bdfe77b2c2cf035e509063323f01cbc76aae9486c43255",
   "extractor_version": 5,
   "sources": [
     {
@@ -4280,6 +4280,130 @@
       }
     },
     {
+      "source_key": "goods-and-services-tax-act-1999",
+      "version_id": "C2026C00081",
+      "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+      "counts": {
+        "no_local_label": 830,
+        "one_local_label": 2,
+        "qualified_unresolved": 73,
+        "relative_plural_or_subdivision": 552
+      },
+      "examples": {
+        "no_local_label": [
+          {
+            "origin_key": "v3:48914dde14a491b6067f907b459fd577fefcc70507cd41caa4736d69ab548d0b",
+            "origin_label": "3-1",
+            "offset": 338,
+            "citation": "section 195",
+            "label": "195",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:a84c241defeb192101e5d999148cf0132a839b54ad4bde4805fbd30891f27b73",
+            "origin_label": "4-5",
+            "offset": 405,
+            "citation": "section 182",
+            "label": "182",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:d684c75daa5a1cdd760d110360ff050d7a4811d2d644270e87e3066ecd3d1ec5",
+            "origin_label": "9-17",
+            "offset": 1792,
+            "citation": "section 9",
+            "label": "9",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ],
+        "one_local_label": [
+          {
+            "origin_key": "v3:986786f135d3394b099ca7c566dcc05eaaf764c76ff3f8fdf6b1c6e9b7ac8671",
+            "origin_label": "9-75",
+            "offset": 807,
+            "citation": "section 5",
+            "label": "5",
+            "local_label_matches": [
+              "v3:5a56cde8557d160b9fd1efa6b33751ebb05a061d2902397c48d0855ab77b5ecb"
+            ],
+            "match_count": 1
+          },
+          {
+            "origin_key": "v3:8569960837a933b659b0cf5c79c3ec9e6d2c4cab5af849f38c1d39159e81c5ee",
+            "origin_label": "195-1",
+            "offset": 38938,
+            "citation": "section 5",
+            "label": "5",
+            "local_label_matches": [
+              "v3:5a56cde8557d160b9fd1efa6b33751ebb05a061d2902397c48d0855ab77b5ecb"
+            ],
+            "match_count": 1
+          }
+        ],
+        "qualified_unresolved": [
+          {
+            "origin_key": "v3:f78744ef7e3f329d5935a9e54a1bad029ca71fce435621bcf86a571e6b33c8dd",
+            "origin_label": "13-20",
+            "offset": 1440,
+            "citation": "section 161J",
+            "label": "161j",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:a1885189ca08669fe74ead91fd2722a501a340034cc14880a57c93c49b122092",
+            "origin_label": "38-7",
+            "offset": 560,
+            "citation": "section 19AD",
+            "label": "19ad",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:3344083f5ca21a535712de2323c6667a974cf0432cda9abb0b5b876ea55804ee",
+            "origin_label": "38-38",
+            "offset": 252,
+            "citation": "section 37",
+            "label": "37",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ],
+        "relative_plural_or_subdivision": [
+          {
+            "origin_key": "v3:039e140b6556896e30740b7de115b1c282ca7fee7fc69e4d11984d1d54ebac8d",
+            "origin_label": "9-20",
+            "offset": 2110,
+            "citation": "paragraph 12",
+            "label": "12",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:aa7f55661a4da25312589f5fb2bdad0e48bf9f9777d6e0c210fedd01c850a711",
+            "origin_label": "9-25",
+            "offset": 3219,
+            "citation": "subsection 9",
+            "label": "9",
+            "local_label_matches": [],
+            "match_count": 0
+          },
+          {
+            "origin_key": "v3:09c2316bf3d2ccaeb5886433194db8f0f85b6817cb5c38f67e5daed4588dd3b1",
+            "origin_label": "9-26",
+            "offset": 2501,
+            "citation": "sections 9",
+            "label": "9",
+            "local_label_matches": [],
+            "match_count": 0
+          }
+        ]
+      }
+    },
+    {
       "source_key": "legislation-act-2003",
       "version_id": "C2019C00084",
       "source_sha256": "766d99d317e143d89d4dbf8f253bea026a14f81af73df4f8e01e4d4f790c923b",
@@ -4936,10 +5060,10 @@
   ],
   "counts": {
     "multiple_local_labels": 1314,
-    "no_local_label": 9004,
-    "one_local_label": 25349,
-    "qualified_unresolved": 5811,
-    "relative_plural_or_subdivision": 37264
+    "no_local_label": 9834,
+    "one_local_label": 25351,
+    "qualified_unresolved": 5884,
+    "relative_plural_or_subdivision": 37816
   },
   "limits": "Lexical candidates only. A local label match does not establish instrument identity, subdivision, or legal correctness. Qualified and relative references require further resolution."
 }

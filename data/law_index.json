@@ -1,5 +1,18 @@
 [
   {
+    "key": "goods-and-services-tax-act-1999",
+    "title": "A New Tax System (Goods and Services Tax) Act 1999",
+    "jurisdiction": "Commonwealth",
+    "version": "C2026C00081",
+    "date": "2026-01-01",
+    "official_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1/document_1.html",
+    "register_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1/document_1.html",
+    "model_path": "LeanAuLaw/Commonwealth/GstSuppliesAndCredits.lean",
+    "structure_path": "LeanAuLaw/Commonwealth/Generated/Structure/SourceGoodsAndServicesTaxAct1999.lean",
+    "status": "Selected Lean model",
+    "manifest": "data/campaign_manifests/gst-act-1999-C2026C00081.json"
+  },
+  {
     "key": "acts-interpretation-act-1901-2008",
     "title": "Acts Interpretation Act 1901",
     "jurisdiction": "Commonwealth",

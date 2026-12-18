@@ -53,6 +53,7 @@ to search and filter these entries.
 
 | Law | Official version | Lean version |
 | --- | --- | --- |
+| A New Tax System (Goods and Services Tax) Act 1999 | [C2026C00081](https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1/document_1.html) | [Selected Lean model](LeanAuLaw/Commonwealth/GstSuppliesAndCredits.lean) · [Source structure](LeanAuLaw/Commonwealth/Generated/Structure/SourceGoodsAndServicesTaxAct1999.lean) |
 | Acts Interpretation Act 1901 | [C2008C00640](https://www.legislation.gov.au/C1901A00002/2008-12-04/2008-12-04/text/original/epub) | Not yet indexed |
 | Acts Interpretation Act 1901 | [C2026C00117](https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceActsInterpretationAct1901.lean) |
 | Administrative Decisions (Judicial Review) Act 1977 | [C2026C00448](https://www.legislation.gov.au/C2004A01697/2026-09-29/2026-09-29/text/original/epub) | [Selected Lean model](LeanAuLaw/Commonwealth/AdministrativeJudicialReview.lean) · [Source structure](LeanAuLaw/Commonwealth/Generated/Structure/SourceAdministrativeDecisionsJudicialReviewAct1977.lean) |

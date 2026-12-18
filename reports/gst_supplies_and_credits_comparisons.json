@@ -1,0 +1,95 @@
+{
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "drafts_sha256": "fc12d3048826b4f39941e6226494dfb51cd8aa368ca1a877e3cfb0517ccbfa70",
+  "model_sha256": "258c6b67570a556d2f14e61731d6ae16451193137c90b46b91ba8f982c9b1df1",
+  "checks_sha256": "bcda9c5bc4a065bb66a722d0d6cfc9596471a2d6e79ae51cff5f82890414ee25",
+  "usage": {
+    "attempts": 6,
+    "prompt_tokens": 2558,
+    "generated_tokens": 1216,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "9-5",
+      "status": "no valid draft",
+      "assumptions": "Findings concern one extent of the supply; exclusions apply to that extent.",
+      "cases": 0,
+      "disagreements": null,
+      "witnesses": []
+    },
+    {
+      "section": "11-5",
+      "status": "compared",
+      "assumptions": "Purpose is wholly or partly creditable and findings concern the same acquisition.",
+      "cases": 32,
+      "disagreements": 2,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "some_creditable_purpose": true,
+            "taxable_supply_to_acquirer": true,
+            "provides_or_liable_consideration": true,
+            "registered": false,
+            "required_registered": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "some_creditable_purpose": true,
+            "taxable_supply_to_acquirer": true,
+            "provides_or_liable_consideration": true,
+            "registered": true,
+            "required_registered": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ]
+    },
+    {
+      "section": "11-15(2)",
+      "status": "compared",
+      "assumptions": "No exception under subsections 11-15(3)\u2013(5) applies.",
+      "cases": 8,
+      "disagreements": 2,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "carrying_enterprise": false,
+            "input_taxed_relation": false,
+            "private_domestic": false
+          },
+          "draft": true,
+          "model": false
+        },
+        {
+          "inputs": {
+            "carrying_enterprise": true,
+            "input_taxed_relation": false,
+            "private_domestic": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ]
+    },
+    {
+      "section": "23-5",
+      "status": "compared",
+      "assumptions": "The turnover threshold finding is supplied under the applicable rules.",
+      "cases": 4,
+      "disagreements": 0,
+      "excluded_cases": 0,
+      "unrestricted_disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "Disagreements concern candidate encodings under supplied findings."
+}

@@ -1,5 +1,5 @@
 {
-  "manifest_sha256": "b20fb22e5e0246e2f04296b231ddeca0ae92968114405d385b06a91bcc985cce",
+  "manifest_sha256": "f6ee8a4601fc518e55bdfe77b2c2cf035e509063323f01cbc76aae9486c43255",
   "extractor_version": 5,
   "sources": [
     {
@@ -355,6 +355,17 @@
       "lean_sha256": "18383fac46b64ae8d2cfbc5f62dfd6403def46630fb9636f97737a3b6a05e31a"
     },
     {
+      "source_key": "goods-and-services-tax-act-1999",
+      "version_id": "C2026C00081",
+      "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+      "extractor_version": 5,
+      "heading_candidates": 835,
+      "local_label_candidates": 2,
+      "reference_candidates": 1457,
+      "lean_module": "LeanAuLaw/Commonwealth/Generated/Structure/SourceGoodsAndServicesTaxAct1999.lean",
+      "lean_sha256": "e5489764afdfa1fe5737bf4b990aea2eb3a2a6376720ed78b1c66af16a8d73e9"
+    },
+    {
       "source_key": "legislation-act-2003",
       "version_id": "C2019C00084",
       "source_sha256": "766d99d317e143d89d4dbf8f253bea026a14f81af73df4f8e01e4d4f790c923b",
@@ -410,8 +421,8 @@
       "lean_sha256": "ee28f221b31b7177bd1aa89d7319d8c257414bf3321639394bc96ef71531851f"
     }
   ],
-  "heading_candidates": 34015,
-  "local_label_candidates": 25349,
-  "reference_candidates": 78742,
+  "heading_candidates": 34850,
+  "local_label_candidates": 25351,
+  "reference_candidates": 80199,
   "limits": "Heading and reference candidates are parser output, not a complete legal inventory or resolved references."
 }

@@ -1,0 +1,9 @@
+{
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "pins_sha256": "313a47976735e1fe874481f422d96e85af81116688d86fd28b3f72a035cd1539",
+  "model_sha256": "258c6b67570a556d2f14e61731d6ae16451193137c90b46b91ba8f982c9b1df1",
+  "checks_sha256": "f6f246a66625505ed64d52eba05520f5f1358ae76f67f24edb62e8e275f9862a",
+  "cases": 504,
+  "interaction_cases": 7,
+  "limits": "Selected ordinary GST rules with supplied classifications and exact rational amounts; rounding, attribution and special regimes remain outside scope."
+}

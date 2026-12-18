@@ -1,0 +1,529 @@
+{
+  "config": {
+    "source_key": "goods-and-services-tax-act-1999",
+    "version_id": "C2026C00081",
+    "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+    "model": "qwen3:8b",
+    "jobs": {
+      "9-5": {
+        "section": "9-5",
+        "focus": "",
+        "task": "Determine whether the supplied extent is a taxable supply.",
+        "inputs": [
+          "supply_made",
+          "consideration",
+          "enterprise_connection",
+          "connected_indirect_tax_zone",
+          "registered",
+          "required_registered",
+          "gst_free",
+          "input_taxed"
+        ]
+      },
+      "11-5": {
+        "section": "11-5",
+        "focus": "",
+        "task": "Determine whether the acquisition is creditable.",
+        "inputs": [
+          "some_creditable_purpose",
+          "taxable_supply_to_acquirer",
+          "provides_or_liable_consideration",
+          "registered",
+          "required_registered"
+        ]
+      },
+      "11-15(2)": {
+        "section": "11-15",
+        "focus": "2",
+        "task": "Determine whether the supplied extent is for a creditable purpose, assuming no exceptions in subsections 3 to 5.",
+        "inputs": [
+          "carrying_enterprise",
+          "input_taxed_relation",
+          "private_domestic"
+        ]
+      },
+      "23-5": {
+        "section": "23-5",
+        "focus": "",
+        "task": "Determine whether registration is required under section 23-5.",
+        "inputs": [
+          "carrying_enterprise",
+          "turnover_meets_threshold"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "9-5": {
+      "binding": {
+        "section": "9-5",
+        "focus": "",
+        "start": 0,
+        "end": 419,
+        "text_sha256": "943f0396f8d769fe80adb904d0d421d32804dff455dd911b00af0ae79643f4f7"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2593.61,
+            "prompt_sha256": "a55696c44828538ba9974f06bc77147e593e0f3eeb439c6a0490025888a9fe1d",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 454,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 232,
+            "load_duration_ns": 133523051,
+            "input_vocabulary": [
+              "supply_made",
+              "consideration",
+              "enterprise_connection",
+              "connected_indirect_tax_zone",
+              "registered",
+              "required_registered",
+              "gst_free",
+              "input_taxed"
+            ]
+          },
+          "error": "inputs must describe specific source conditions, not generic placeholders",
+          "candidate": {
+            "name": "taxable_supply",
+            "meaning": "true means the supply meets all conditions in subsection 9-5(1) and is not GST-free or input taxed",
+            "inputs": [
+              "consideration",
+              "enterprise_connection",
+              "connected_indirect_tax_zone",
+              "registered",
+              "required_registered",
+              "gst_free",
+              "input_taxed"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "consideration",
+                  "value": true
+                },
+                {
+                  "input": "enterprise_connection",
+                  "value": true
+                },
+                {
+                  "input": "connected_indirect_tax_zone",
+                  "value": true
+                },
+                {
+                  "input": "registered",
+                  "value": true
+                },
+                {
+                  "input": "required_registered",
+                  "value": true
+                }
+              ],
+              [
+                {
+                  "input": "gst_free",
+                  "value": true
+                },
+                {
+                  "input": "input_taxed",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "excludes GST-free and input taxed supplies as per L7"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 2073.49,
+            "prompt_sha256": "0a825d88683716f228a60c1b866bab9170189d7d00be9fab113898efcf05a8f3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 506,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 188,
+            "load_duration_ns": 138701566,
+            "input_vocabulary": [
+              "supply_made",
+              "consideration",
+              "enterprise_connection",
+              "connected_indirect_tax_zone",
+              "registered",
+              "required_registered",
+              "gst_free",
+              "input_taxed"
+            ]
+          },
+          "error": "unknown or repeated input, or non-Boolean literal",
+          "candidate": {
+            "name": "taxable_supply",
+            "meaning": "true means the supply is taxable under the conditions stated in the subsection.",
+            "inputs": [
+              "consideration",
+              "enterprise_connection",
+              "connected_indirect_tax_zone",
+              "registered",
+              "required_registered"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "supply_made",
+                  "value": true
+                },
+                {
+                  "input": "consideration",
+                  "value": true
+                },
+                {
+                  "input": "enterprise_connection",
+                  "value": true
+                },
+                {
+                  "input": "connected_indirect_tax_zone",
+                  "value": true
+                },
+                {
+                  "input": "registered",
+                  "value": true
+                },
+                {
+                  "input": "required_registered",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L3, L4, L5",
+            "limitations": [
+              "gst_free",
+              "input_taxed"
+            ]
+          }
+        }
+      ]
+    },
+    "11-5": {
+      "binding": {
+        "section": "11-5",
+        "focus": "",
+        "start": 0,
+        "end": 351,
+        "text_sha256": "5ba927b7380477998545ed741b955faf986aff7210d5719dd494e6d9a2422431"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2661.67,
+            "prompt_sha256": "ce49c259d8fd7a024812923ae8837b4f1e5a170c37b6105f7b1838ee07cbf044",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 420,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 206,
+            "load_duration_ns": 134156387,
+            "input_vocabulary": [
+              "some_creditable_purpose",
+              "taxable_supply_to_acquirer",
+              "provides_or_liable_consideration",
+              "registered",
+              "required_registered"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_creditable_acquisition",
+        "meaning": "true means the acquisition meets all conditions to be creditable",
+        "inputs": [
+          "some_creditable_purpose",
+          "taxable_supply_to_acquirer",
+          "provides_or_liable_consideration",
+          "registered",
+          "required_registered"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "some_creditable_purpose",
+              "value": true
+            },
+            {
+              "input": "taxable_supply_to_acquirer",
+              "value": true
+            },
+            {
+              "input": "provides_or_liable_consideration",
+              "value": true
+            },
+            {
+              "input": "registered",
+              "value": true
+            },
+            {
+              "input": "required_registered",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4, L5",
+        "limitations": [
+          "the subsection does not model the definition of 'taxable supply' or 'creditable purpose'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "some_creditable_purpose"
+          },
+          {
+            "var": "taxable_supply_to_acquirer"
+          },
+          {
+            "var": "provides_or_liable_consideration"
+          },
+          {
+            "var": "registered"
+          },
+          {
+            "var": "required_registered"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 79,
+        "end": 293,
+        "sha256": "02da9db469204db6a259d2eadd45605b15e96e62af2c9a5a15f6dd0391a22d85",
+        "truth_table_rows": 32,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4",
+          "L5"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_creditable_acquisition (arg_some_creditable_purpose arg_taxable_supply_to_acquirer arg_provides_or_liable_consideration arg_registered arg_required_registered : Bool) : Bool :=\n  (arg_some_creditable_purpose && arg_taxable_supply_to_acquirer && arg_provides_or_liable_consideration && arg_registered && arg_required_registered)\ntheorem candidate_is_creditable_acquisition_has_true_case : candidate_is_creditable_acquisition true true true true true = true := by decide\ntheorem candidate_is_creditable_acquisition_has_false_case : candidate_is_creditable_acquisition false false false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "11-15(2)": {
+      "binding": {
+        "section": "11-15",
+        "focus": "2",
+        "start": 157,
+        "end": 379,
+        "text_sha256": "0f0d8c9519ce8fff465277ecfe0c0939661ed6b346694254ea6d9e2780b0c473"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3002.35,
+            "prompt_sha256": "3a0a2134b09711ee4cc1577509736114cae7c8a1dd5a5e0f7964cd020f5288b9",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 375,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 196,
+            "load_duration_ns": 133343067,
+            "input_vocabulary": [
+              "carrying_enterprise",
+              "input_taxed_relation",
+              "private_domestic"
+            ]
+          },
+          "error": "declare all supplied input names",
+          "candidate": {
+            "name": "is_creditable_purpose",
+            "meaning": "true means the acquisition is not excluded by subsection (2)(a) or (2)(b)",
+            "inputs": [
+              "input_taxed_relation",
+              "private_domestic"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "input_taxed_relation",
+                  "value": true
+                },
+                {
+                  "input": "private_domestic",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1, L2, L3",
+            "limitations": [
+              "does not model the full legal context of 'creditable purpose' beyond the exclusions in subsection (2)",
+              "does not account for other subsections (3 to 5) that may modify the condition",
+              "does not model the definition of 'input taxed' or 'private or domestic nature'"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 3310.53,
+            "prompt_sha256": "f8371e42eda97bc2d2e9185d7c39012afdf6760c2bf5e6c01169ca8267e9ea09",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 408,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 215,
+            "load_duration_ns": 130076513,
+            "input_vocabulary": [
+              "carrying_enterprise",
+              "input_taxed_relation",
+              "private_domestic"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "is_creditable_purpose",
+        "meaning": "true means the acquisition is for a creditable purpose, i.e., not excluded by subsection (2) of section 11-15",
+        "inputs": [
+          "carrying_enterprise",
+          "input_taxed_relation",
+          "private_domestic"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "carrying_enterprise",
+              "value": false
+            },
+            {
+              "input": "input_taxed_relation",
+              "value": false
+            },
+            {
+              "input": "private_domestic",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the full legal context of 'creditable purpose' beyond the exclusions in subsection (2)",
+          "does not account for other potential exclusions or exceptions outside of subsections 3 to 5"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "not": {
+              "var": "carrying_enterprise"
+            }
+          },
+          {
+            "not": {
+              "var": "input_taxed_relation"
+            }
+          },
+          {
+            "not": {
+              "var": "private_domestic"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 221,
+        "sha256": "542bfececf8cdf662317dfb849ab208d3667970cf4dbc42a21f98b4ac60b7aac",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_is_creditable_purpose (arg_carrying_enterprise arg_input_taxed_relation arg_private_domestic : Bool) : Bool :=\n  ((!arg_carrying_enterprise) && (!arg_input_taxed_relation) && (!arg_private_domestic))\ntheorem candidate_is_creditable_purpose_has_true_case : candidate_is_creditable_purpose false false false = true := by decide\ntheorem candidate_is_creditable_purpose_has_false_case : candidate_is_creditable_purpose false false true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "23-5": {
+      "binding": {
+        "section": "23-5",
+        "focus": "",
+        "start": 0,
+        "end": 322,
+        "text_sha256": "96ef40ad49ef28568d5d998975a41e18788b616b19ca9699dd566d3b6a868cf3"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2320.8,
+            "prompt_sha256": "e1c92849fff2d41594ffd9dbaa5df76f518993973c358b83d8c5951dd67a53ce",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 395,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 179,
+            "load_duration_ns": 126287488,
+            "input_vocabulary": [
+              "carrying_enterprise",
+              "turnover_meets_threshold"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "registration_required",
+        "meaning": "true means the entity is required to be registered under section 23-5",
+        "inputs": [
+          "carrying_enterprise",
+          "turnover_meets_threshold"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "carrying_enterprise",
+              "value": true
+            },
+            {
+              "input": "turnover_meets_threshold",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L3, L4",
+        "limitations": [
+          "the note in L5 indicates that the entity, not the enterprise, is required to be registered, but this is not modeled as a separate condition",
+          "the note does not affect the Boolean logic of the condition but is a clarification of responsibility"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "carrying_enterprise"
+          },
+          {
+            "var": "turnover_meets_threshold"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 93,
+        "end": 208,
+        "sha256": "c4c208e13f8c944f137020aeb4fef5a67688852488204ef1b97d66e26a8869b6",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L3",
+          "L4"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_registration_required (arg_carrying_enterprise arg_turnover_meets_threshold : Bool) : Bool :=\n  (arg_carrying_enterprise && arg_turnover_meets_threshold)\ntheorem candidate_registration_required_has_true_case : candidate_registration_required true true = true := by decide\ntheorem candidate_registration_required_has_false_case : candidate_registration_required false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

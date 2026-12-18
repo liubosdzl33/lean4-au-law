@@ -1,0 +1,91 @@
+{
+  "source_key": "goods-and-services-tax-act-1999",
+  "version_id": "C2026C00081",
+  "source_sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+  "source_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+  "model_path": "LeanAuLaw/Commonwealth/GstSuppliesAndCredits.lean",
+  "extractor": "commonwealth-provisions-v5",
+  "sections": {
+    "9-5": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 2 \u2014 Supplies and acquisitions / Division 9 \u2014 Taxable supplies / Subdivision 9 \u2011 A \u2014 What are taxable supplies? / section 9-5 Taxable supplies",
+      "provision_key": "v3:5e58a9ebe02230bf1eac166241d272b60eb5f298ca279b42c5075245d88c31f9",
+      "text_sha256": "943f0396f8d769fe80adb904d0d421d32804dff455dd911b00af0ae79643f4f7"
+    },
+    "9-40": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 2 \u2014 Supplies and acquisitions / Division 9 \u2014 Taxable supplies / Subdivision 9 \u2011 B \u2014 Who is liable for GST on taxable supplies? / section 9-40 Liability for GST on taxable supplies",
+      "provision_key": "v3:6550ab343062dec7f109dc3939e35057393ab41b01cc5cecf333c0a367cd55a7",
+      "text_sha256": "a25677371f5850f6d62c3b030d16903dec804bea6acef4a5bbdf2f185bcfe0e2"
+    },
+    "9-70": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 2 \u2014 Supplies and acquisitions / Division 9 \u2014 Taxable supplies / Subdivision 9 \u2011 C \u2014 How much GST is payable on taxable supplies? / section 9-70 The amount of GST on taxable supplies",
+      "provision_key": "v3:8a87efccc2af90163fb5c70c378ce91d6479f95ebe49307941b20869d86976a3",
+      "text_sha256": "5cda46ccc59a212f06b8e972d240c8d2e24d60affbcb0f012f989120f722f54a"
+    },
+    "9-75": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 2 \u2014 Supplies and acquisitions / Division 9 \u2014 Taxable supplies / Subdivision 9 \u2011 C \u2014 How much GST is payable on taxable supplies? / section 9-75 The value of taxable supplies",
+      "provision_key": "v3:986786f135d3394b099ca7c566dcc05eaaf764c76ff3f8fdf6b1c6e9b7ac8671",
+      "text_sha256": "b8acfcd5683ccc03e143056578f032219893adc0da92b4ea23dd7efd56b556bf"
+    },
+    "9-80": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 2 \u2014 Supplies and acquisitions / Division 9 \u2014 Taxable supplies / Subdivision 9 \u2011 C \u2014 How much GST is payable on taxable supplies? / section 9-80 The value of taxable supplies that are partly GST \u2011 free or input taxed",
+      "provision_key": "v3:ccd95681dd0a159827039d22415a08b29973a03668cd0280e6772f3a0d690162",
+      "text_sha256": "cc60616d75fa7d11b686225afd74d15f6603d88b346aaafd773fe54aff2f5496"
+    },
+    "11-5": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 2 \u2014 Supplies and acquisitions / Division 11 \u2014 Creditable acquisitions / section 11-5 What is a creditable acquisition?",
+      "provision_key": "v3:9e5a0b13315d8d860257fbc94df7ad5994d699d64c902052c624f6ea9af83397",
+      "text_sha256": "5ba927b7380477998545ed741b955faf986aff7210d5719dd494e6d9a2422431"
+    },
+    "11-15": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 2 \u2014 Supplies and acquisitions / Division 11 \u2014 Creditable acquisitions / section 11-15 Meaning of creditable purpose",
+      "provision_key": "v3:0e5792b60587a70cac38752667cc440520abc6b750dd6c5abf12f8dd1ac826c9",
+      "text_sha256": "001a8cf056c8cf50d9345fb51704a550aab81fa12a10963557ddba046e4a1b64"
+    },
+    "11-20": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 2 \u2014 Supplies and acquisitions / Division 11 \u2014 Creditable acquisitions / section 11-20 Who is entitled to input tax credits for creditable acquisitions?",
+      "provision_key": "v3:72094e76e936d26c5f0bb4d0cfe5f57dd275ec0d620e45dcd082379a2c2d5fb0",
+      "text_sha256": "f72bc16704393eeeb990c9b55b3cae3bc0a29c63368d148e68818b2352e00deb"
+    },
+    "11-25": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 2 \u2014 Supplies and acquisitions / Division 11 \u2014 Creditable acquisitions / section 11-25 How much are the input tax credits for creditable acquisitions?",
+      "provision_key": "v3:4c452eb4c1368f39bfb12a8c43c724f7869555055151f59756e5fe094d1d1ffa",
+      "text_sha256": "283a78e29f0073f9dc04896317892cc8e4c8ceeda8bddcd892e3a320e651c25a"
+    },
+    "11-30": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 2 \u2014 Supplies and acquisitions / Division 11 \u2014 Creditable acquisitions / section 11-30 Acquisitions that are partly creditable",
+      "provision_key": "v3:810d3f1b47ce432e4fcba489d98a2c79cd5d3811689d06ae84641d3fb62bf54b",
+      "text_sha256": "56186745f5da0d7c25f412d034d94f335d9814e7917a688f2d714ee80136cb30"
+    },
+    "23-5": {
+      "locator": "Chapter 2 \u2014 The basic rules / Part 2 \u2011 5 \u2014 Registration / Division 23 \u2014 Who is required to be registered and who may be registered / section 23-5 Who is required to be registered",
+      "provision_key": "v3:668c628aa379c60d4c13fc336dc108bd4ff60d6e6ab29c06ced236c5758213b3",
+      "text_sha256": "96ef40ad49ef28568d5d998975a41e18788b616b19ca9699dd566d3b6a868cf3"
+    }
+  },
+  "formula_assets": {
+    "image.003.png": {
+      "section": "9-75(1)",
+      "path": "OEBPS/document_1/image.003.png",
+      "alt": "Start formula Price times start fraction 10 over 11 end fraction end formula",
+      "sha256": "2bcf69aa8ea608699fea636110588594dd30fd6db52753017926c623ecc7f641"
+    },
+    "image.005.png": {
+      "section": "9-75(2)",
+      "path": "OEBPS/document_1/image.005.png",
+      "alt": "Start formula Luxury car tax value times start fraction 10 over 11 end fraction end formula",
+      "sha256": "5bd134f224d8dc4c6dc8c78067c970b39deb8c618c8f38cf07d6d0ae21206bd9"
+    },
+    "image.006.png": {
+      "section": "9-80(2)",
+      "path": "OEBPS/document_1/image.006.png",
+      "alt": "Start formula start fraction *Price of the actual supply times 10 over 10 plus Taxable proportion end fraction end formula",
+      "sha256": "ef2d21b7b7514c438d7c5449acaa533a4dbe8977ad55df3fa456f685309c8b66"
+    },
+    "image.007.png": {
+      "section": "11-30(3)",
+      "path": "OEBPS/document_1/image.007.png",
+      "alt": "Start formula Full input tax credit times Extent of creditable purpose times Extent of consideration end formula",
+      "sha256": "7feb28352d5cb6dd34925e35c739c416c4127b41fff348561854dab58776fe70"
+    }
+  }
+}

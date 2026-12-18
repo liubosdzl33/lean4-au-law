@@ -1,0 +1,27 @@
+{
+  "jurisdiction": "Commonwealth of Australia",
+  "publisher": "Federal Register of Legislation; Office of Parliamentary Counsel",
+  "checked_at": "2026-12-19",
+  "reuse": {
+    "license": "CC BY 4.0, except the Commonwealth Coat of Arms and material otherwise identified as third-party content",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_url": "https://www.legislation.gov.au/terms-of-use",
+    "attribution_template": "Sourced from the Federal Register of Legislation at 2026-12-19. For the latest information on Australian Government legislation please go to https://www.legislation.gov.au."
+  },
+  "sources": [
+    {
+      "key": "goods-and-services-tax-act-1999",
+      "title": "A New Tax System (Goods and Services Tax) Act 1999",
+      "series_id": "C2004A00446",
+      "version_id": "C2026C00081",
+      "version_date": "2026-01-01",
+      "status": "inForce",
+      "status_as_at": "2026-12-19",
+      "format": "epub",
+      "display_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1/document_1.html",
+      "url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+      "sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5"
+    }
+  ],
+  "purpose": "Pin the official compilation for structural extraction and gradual source-bound formalisation."
+}

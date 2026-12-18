@@ -17,6 +17,7 @@
     "data/campaign_manifests/evidence-act-1995-C2025C00340.json": "e068a9e2ec821258ab97be3f0c2fbc3466f31aa28cc56b57f229d1ba72f474b4",
     "data/campaign_manifests/family-law-act-1975-C2025C00341.json": "63473497524e63f6f91377d670b7c109376fbeec63b462122f86c79728a7d079",
     "data/campaign_manifests/freedom-of-information-act-1982-C2026C00433.json": "1445de2044f645fe78100d8f2dbf551733a977465d6a7ca697115b59eb18ac9e",
+    "data/campaign_manifests/gst-act-1999-C2026C00081.json": "aef696f802adfadd6277645ee68934960e800ec50b137175c76b79288bba6db4",
     "data/campaign_manifests/judiciary-act-1903-C2024C00864.json": "a3e3eac86c00f082925c4a3accf8e90b4fd2469c84b1308ada9f59af0bdb22cd",
     "data/campaign_manifests/legislation-act-2003-C2019C00084.json": "a9f2d5f00d20c5a35c521e0b2724589622f33878fdf40369e08484dab6ea1a85",
     "data/campaign_manifests/national-health-act-1953-C2026C00540.json": "c8a70d9990f65a606d1b5006cfaef72bf8087098fe8859cf3089eca345e935df",
@@ -474,6 +475,21 @@
       "sha256": "52c5ffab4d14a0c2263a5704a77569437188fa72066458e785dcd25cc63698b5",
       "origin_manifest": "data/campaign_manifests/defence-act-1903-C2026C00436.json",
       "module_name": "SourceDefenceAct1903"
+    },
+    {
+      "key": "goods-and-services-tax-act-1999",
+      "title": "A New Tax System (Goods and Services Tax) Act 1999",
+      "series_id": "C2004A00446",
+      "version_id": "C2026C00081",
+      "version_date": "2026-01-01",
+      "status": "inForce",
+      "status_as_at": "2026-12-19",
+      "format": "epub",
+      "display_url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub/OEBPS/document_1/document_1.html",
+      "url": "https://www.legislation.gov.au/C2004A00446/2026-01-01/2026-01-01/text/original/epub",
+      "sha256": "a7e144d6139becf287ec49b86dbc9f7d07eb2de69a72b1e7ab3ad07deca52cb5",
+      "origin_manifest": "data/campaign_manifests/gst-act-1999-C2026C00081.json",
+      "module_name": "SourceGoodsAndServicesTaxAct1999"
     },
     {
       "key": "legislation-act-2003",

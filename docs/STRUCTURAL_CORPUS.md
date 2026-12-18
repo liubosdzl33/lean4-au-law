@@ -1,7 +1,7 @@
 # Source structure and reference candidates
 
 The [structural corpus](../LeanAuLaw/Commonwealth/StructuralCorpus.lean)
-contains extracted heading records for 37 pinned versions of 35 Commonwealth
+contains extracted heading records for 38 pinned versions of 36 Commonwealth
 instruments from the reviewed and campaign manifests. Each record carries its source identity, label,
 title, locator, normalized passage hash and character count. Each instrument
 carries its version, official URL and source hash. The
@@ -21,9 +21,9 @@ The corpus also stores lexical citation candidates with one matching label
 in the same instrument. Each candidate records its origin and target
 indices, spelling and normalized-text offset. The
 [reference audit](../reports/structural_reference_audit.json) classifies all
-78,742 recognized citation candidates. It finds 25,349 with one local label,
-1,314 with multiple local labels, 9,004 without a local label, 5,811
-qualified references and 37,264 relative, plural or subdivision references.
+80,199 recognized citation candidates. It finds 25,351 with one local label,
+1,314 with multiple local labels, 9,834 without a local label, 5,884
+qualified references and 37,816 relative, plural or subdivision references.
 A matching label does not establish the intended instrument or subdivision.
 
 ## Reproduce the checks

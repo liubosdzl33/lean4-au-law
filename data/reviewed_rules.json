@@ -164674,6 +164674,788 @@
       "excerpt_sha256": "544f55dd0074814bd6078f820e7b3143ac247f5742cbf77288d8a806671090a5",
       "reviewed_on": "2026-12-18",
       "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GJ Jurisdiction of courts / subsection (4)"
+    },
+    {
+      "id": "asic_12gk_federal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Federal Court may transfer the specified matter and other matters, on application or own motion, subject to subsection (2).",
+      "boolean_inputs": [
+        "civilPendingFederal",
+        "divisionMatter",
+        "part3Investigation",
+        "partyApplication",
+        "ownMotion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "civilPendingFederal"
+          },
+          {
+            "or": [
+              {
+                "var": "divisionMatter"
+              },
+              {
+                "var": "part3Investigation"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "partyApplication"
+              },
+              {
+                "var": "ownMotion"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GK",
+      "provision_key": "v3:6cd678f0492d98bb2991e8f62b0d0fca398a24c99d65d66252c174c1aa70d150",
+      "extractor_version": 5,
+      "excerpt_sha256": "e5e9772d7d4f6ae83212ebcda1eb64f848cd1a44a0274c1e6a63e8b7da8d8017",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GK Transfer of matters / subsection (1)"
+    },
+    {
+      "id": "asic_12gk_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Transfer requires the target court to have remedial power and the transferring court to see a related pending proceeding or the interests of justice.",
+      "boolean_inputs": [
+        "targetCanGrantRemedies",
+        "relatedPending",
+        "interestsOfJustice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "targetCanGrantRemedies"
+          },
+          {
+            "or": [
+              {
+                "var": "relatedPending"
+              },
+              {
+                "var": "interestsOfJustice"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GK",
+      "provision_key": "v3:6cd678f0492d98bb2991e8f62b0d0fca398a24c99d65d66252c174c1aa70d150",
+      "extractor_version": 5,
+      "excerpt_sha256": "e5e9772d7d4f6ae83212ebcda1eb64f848cd1a44a0274c1e6a63e8b7da8d8017",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GK Transfer of matters / subsection (2)"
+    },
+    {
+      "id": "asic_12gk_after_federal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The target directs further proceedings and its judgment is enforceable throughout Australia and external Territories as a Federal Court judgment.",
+      "boolean_inputs": [
+        "transferredUnder1"
+      ],
+      "formula": {
+        "var": "transferredUnder1"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GK",
+      "provision_key": "v3:6cd678f0492d98bb2991e8f62b0d0fca398a24c99d65d66252c174c1aa70d150",
+      "extractor_version": 5,
+      "excerpt_sha256": "e5e9772d7d4f6ae83212ebcda1eb64f848cd1a44a0274c1e6a63e8b7da8d8017",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GK Transfer of matters / subsection (3)"
+    },
+    {
+      "id": "asic_12gk_to_federal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The non-Supreme court must transfer as directed matters within Federal Court jurisdiction apart from cross-vesting law.",
+      "boolean_inputs": [
+        "nonSupremeStateTerritoryPending",
+        "divisionMatterOrPart3",
+        "federalDirection",
+        "withinFederalAbsentCrossVesting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonSupremeStateTerritoryPending"
+          },
+          {
+            "var": "divisionMatterOrPart3"
+          },
+          {
+            "var": "federalDirection"
+          },
+          {
+            "var": "withinFederalAbsentCrossVesting"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GK",
+      "provision_key": "v3:6cd678f0492d98bb2991e8f62b0d0fca398a24c99d65d66252c174c1aa70d150",
+      "extractor_version": 5,
+      "excerpt_sha256": "e5e9772d7d4f6ae83212ebcda1eb64f848cd1a44a0274c1e6a63e8b7da8d8017",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GK Transfer of matters / subsection (4)"
+    },
+    {
+      "id": "asic_12gk_between",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A non-Supreme court may transfer to a non-Supreme court of another State or Territory on application or own motion, subject to subsection (6).",
+      "boolean_inputs": [
+        "nonSupremeSourcePending",
+        "divisionMatterOrPart3",
+        "differentStateTerritory",
+        "nonSupremeTarget",
+        "partyApplication",
+        "ownMotion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonSupremeSourcePending"
+          },
+          {
+            "var": "divisionMatterOrPart3"
+          },
+          {
+            "var": "differentStateTerritory"
+          },
+          {
+            "var": "nonSupremeTarget"
+          },
+          {
+            "or": [
+              {
+                "var": "partyApplication"
+              },
+              {
+                "var": "ownMotion"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GK",
+      "provision_key": "v3:6cd678f0492d98bb2991e8f62b0d0fca398a24c99d65d66252c174c1aa70d150",
+      "extractor_version": 5,
+      "excerpt_sha256": "e5e9772d7d4f6ae83212ebcda1eb64f848cd1a44a0274c1e6a63e8b7da8d8017",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GK Transfer of matters / subsection (5)"
+    },
+    {
+      "id": "asic_12gk_between_limit",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Interstate or Territory transfer requires target remedial power and a related pending proceeding or the interests of justice.",
+      "boolean_inputs": [
+        "targetCanGrantRemedies",
+        "relatedPending",
+        "interestsOfJustice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "targetCanGrantRemedies"
+          },
+          {
+            "or": [
+              {
+                "var": "relatedPending"
+              },
+              {
+                "var": "interestsOfJustice"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GK",
+      "provision_key": "v3:6cd678f0492d98bb2991e8f62b0d0fca398a24c99d65d66252c174c1aa70d150",
+      "extractor_version": 5,
+      "excerpt_sha256": "e5e9772d7d4f6ae83212ebcda1eb64f848cd1a44a0274c1e6a63e8b7da8d8017",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GK Transfer of matters / subsection (6)"
+    },
+    {
+      "id": "asic_12gk_after_between",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After transfer under subsection (5), the target court directs further proceedings.",
+      "boolean_inputs": [
+        "transferredUnder5"
+      ],
+      "formula": {
+        "var": "transferredUnder5"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GK",
+      "provision_key": "v3:6cd678f0492d98bb2991e8f62b0d0fca398a24c99d65d66252c174c1aa70d150",
+      "extractor_version": 5,
+      "excerpt_sha256": "e5e9772d7d4f6ae83212ebcda1eb64f848cd1a44a0274c1e6a63e8b7da8d8017",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GK Transfer of matters / subsection (7)"
+    },
+    {
+      "id": "asic_12gl_transfer",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Federal Court may transfer a pending civil proceeding involving a Division matter to the Federal Circuit and Family Court of Australia (Division 1).",
+      "boolean_inputs": [
+        "civilPendingFederal",
+        "divisionMatter",
+        "partyApplication",
+        "ownMotion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "civilPendingFederal"
+          },
+          {
+            "var": "divisionMatter"
+          },
+          {
+            "or": [
+              {
+                "var": "partyApplication"
+              },
+              {
+                "var": "ownMotion"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GL",
+      "provision_key": "v3:37e021cb21360f5fc3b2d20d699fe8827ca762f4f701a6238e31302fe756c8b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f0c86308c690e3f82e47082faff660cef9b016dbbc856df723f45ee8b2d8db6c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GL Transfer of certain proceedings to Federal Circuit and Family Court of Australia (Division 1) / subsection (1)"
+    },
+    {
+      "id": "asic_12gl_jurisdiction",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On transfer the receiving Court has jurisdiction in the proceeding.",
+      "boolean_inputs": [
+        "transferred"
+      ],
+      "formula": {
+        "var": "transferred"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GL",
+      "provision_key": "v3:37e021cb21360f5fc3b2d20d699fe8827ca762f4f701a6238e31302fe756c8b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f0c86308c690e3f82e47082faff660cef9b016dbbc856df723f45ee8b2d8db6c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GL Transfer of certain proceedings to Federal Circuit and Family Court of Australia (Division 1) / subsection (3)"
+    },
+    {
+      "id": "asic_12gl_associated",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The receiving Court also has the specified associated and Federal Court matters otherwise outside its jurisdiction.",
+      "boolean_inputs": [
+        "transferred",
+        "otherwiseOutside",
+        "associated",
+        "federalApartFrom32"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferred"
+          },
+          {
+            "var": "otherwiseOutside"
+          },
+          {
+            "or": [
+              {
+                "var": "associated"
+              },
+              {
+                "var": "federalApartFrom32"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GL",
+      "provision_key": "v3:37e021cb21360f5fc3b2d20d699fe8827ca762f4f701a6238e31302fe756c8b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f0c86308c690e3f82e47082faff660cef9b016dbbc856df723f45ee8b2d8db6c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GL Transfer of certain proceedings to Federal Circuit and Family Court of Australia (Division 1) / subsection (3)"
+    },
+    {
+      "id": "asic_12gl_powers",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The receiving Court may grant remedies, make orders and issue writs as the Federal Court could in the proceeding.",
+      "boolean_inputs": [
+        "transferred"
+      ],
+      "formula": {
+        "var": "transferred"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GL",
+      "provision_key": "v3:37e021cb21360f5fc3b2d20d699fe8827ca762f4f701a6238e31302fe756c8b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f0c86308c690e3f82e47082faff660cef9b016dbbc856df723f45ee8b2d8db6c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GL Transfer of certain proceedings to Federal Circuit and Family Court of Australia (Division 1) / subsection (3)"
+    },
+    {
+      "id": "asic_12gl_effect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The receiving Court’s remedies, orders and writs have effect and may be enforced as if issued by the Federal Court.",
+      "boolean_inputs": [
+        "transferred"
+      ],
+      "formula": {
+        "var": "transferred"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GL",
+      "provision_key": "v3:37e021cb21360f5fc3b2d20d699fe8827ca762f4f701a6238e31302fe756c8b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f0c86308c690e3f82e47082faff660cef9b016dbbc856df723f45ee8b2d8db6c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GL Transfer of certain proceedings to Federal Circuit and Family Court of Australia (Division 1) / subsection (3)"
+    },
+    {
+      "id": "asic_12gl_appeal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Appeals lie as for a single Federal Court judge’s judgment and do not otherwise lie.",
+      "boolean_inputs": [
+        "transferred",
+        "judgmentInProceeding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferred"
+          },
+          {
+            "var": "judgmentInProceeding"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GL",
+      "provision_key": "v3:37e021cb21360f5fc3b2d20d699fe8827ca762f4f701a6238e31302fe756c8b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f0c86308c690e3f82e47082faff660cef9b016dbbc856df723f45ee8b2d8db6c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GL Transfer of certain proceedings to Federal Circuit and Family Court of Australia (Division 1) / subsection (3)"
+    },
+    {
+      "id": "asic_12gl_references",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The listed references extend to the receiving Court, judges or registrars subject to the specific qualifications in paragraph (f) and necessary changes.",
+      "boolean_inputs": [
+        "transferred",
+        "relevantReference"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferred"
+          },
+          {
+            "var": "relevantReference"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GL",
+      "provision_key": "v3:37e021cb21360f5fc3b2d20d699fe8827ca762f4f701a6238e31302fe756c8b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f0c86308c690e3f82e47082faff660cef9b016dbbc856df723f45ee8b2d8db6c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GL Transfer of certain proceedings to Federal Circuit and Family Court of Australia (Division 1) / subsection (3)"
+    },
+    {
+      "id": "asic_12gl_difficulty",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The receiving Court may give directions or orders it considers appropriate to resolve difficulties with paragraphs (3)(c), (d) or (f).",
+      "boolean_inputs": [
+        "difficultyInCDF",
+        "partyApplication",
+        "ownMotion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "difficultyInCDF"
+          },
+          {
+            "or": [
+              {
+                "var": "partyApplication"
+              },
+              {
+                "var": "ownMotion"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GL",
+      "provision_key": "v3:37e021cb21360f5fc3b2d20d699fe8827ca762f4f701a6238e31302fe756c8b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f0c86308c690e3f82e47082faff660cef9b016dbbc856df723f45ee8b2d8db6c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GL Transfer of certain proceedings to Federal Circuit and Family Court of Australia (Division 1) / subsection (4)"
+    },
+    {
+      "id": "asic_12gl_no_transfer_appeal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "No appeal lies from a Federal Court decision in relation to the specified transfer.",
+      "boolean_inputs": [
+        "decisionUnderTransferToDivision1"
+      ],
+      "formula": {
+        "var": "decisionUnderTransferToDivision1"
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GL",
+      "provision_key": "v3:37e021cb21360f5fc3b2d20d699fe8827ca762f4f701a6238e31302fe756c8b8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f0c86308c690e3f82e47082faff660cef9b016dbbc856df723f45ee8b2d8db6c",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GL Transfer of certain proceedings to Federal Circuit and Family Court of Australia (Division 1) / subsection (5)"
+    },
+    {
+      "id": "asic_12gla_conduct",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Contravening conduct includes the listed Subdivisions BA, C, D, DA and E, and involvement in a contravention of any of them.",
+      "boolean_inputs": [
+        "ba",
+        "c",
+        "d",
+        "da",
+        "e",
+        "involvementInAnyListed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ba"
+          },
+          {
+            "var": "c"
+          },
+          {
+            "var": "d"
+          },
+          {
+            "var": "da"
+          },
+          {
+            "var": "e"
+          },
+          {
+            "var": "involvementInAnyListed"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GLA",
+      "provision_key": "v3:c96dcd919d0371f7c4bf994284aab627cbc5aa877a4fbb9e3d822b1f35c2f451",
+      "extractor_version": 5,
+      "excerpt_sha256": "f3f017d72324124fd6fdcee327b213e6f9d3f389a833e58c16b1de715e0bf2ac",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GLA Non ‑ punitive orders / subsection (4)"
+    },
+    {
+      "id": "asic_12gla_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On ASIC application the Court may make one or more specified orders for a person who engaged in contravening conduct.",
+      "boolean_inputs": [
+        "asicApplication",
+        "engagedContraveningConduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicApplication"
+          },
+          {
+            "var": "engagedContraveningConduct"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GLA",
+      "provision_key": "v3:c96dcd919d0371f7c4bf994284aab627cbc5aa877a4fbb9e3d822b1f35c2f451",
+      "extractor_version": 5,
+      "excerpt_sha256": "f3f017d72324124fd6fdcee327b213e6f9d3f389a833e58c16b1de715e0bf2ac",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GLA Non ‑ punitive orders / subsection (1)"
+    },
+    {
+      "id": "asic_12gla_community",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A community service order directs specified service related to the conduct for the benefit of the community or a section of it.",
+      "boolean_inputs": [
+        "specifiedService",
+        "relatesToConduct",
+        "communityBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedService"
+          },
+          {
+            "var": "relatesToConduct"
+          },
+          {
+            "var": "communityBenefit"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GLA",
+      "provision_key": "v3:c96dcd919d0371f7c4bf994284aab627cbc5aa877a4fbb9e3d822b1f35c2f451",
+      "extractor_version": 5,
+      "excerpt_sha256": "f3f017d72324124fd6fdcee327b213e6f9d3f389a833e58c16b1de715e0bf2ac",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GLA Non ‑ punitive orders / subsection (4)"
+    },
+    {
+      "id": "asic_12gla_probation",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A probation order aims to prevent the contravening, similar or related conduct during the order. It can include compliance, training or operational changes.",
+      "boolean_inputs": [
+        "preventionPurpose",
+        "conductSimilarOrRelated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "preventionPurpose"
+          },
+          {
+            "var": "conductSimilarOrRelated"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GLA",
+      "provision_key": "v3:c96dcd919d0371f7c4bf994284aab627cbc5aa877a4fbb9e3d822b1f35c2f451",
+      "extractor_version": 5,
+      "excerpt_sha256": "f3f017d72324124fd6fdcee327b213e6f9d3f389a833e58c16b1de715e0bf2ac",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GLA Non ‑ punitive orders / subsection (4)"
+    },
+    {
+      "id": "asic_12gla_probation_years",
+      "kind": "reviewed_natural_constant",
+      "review_note": "A probation order may be for no longer than three years.",
+      "unit": "years",
+      "value": 3,
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GLA",
+      "provision_key": "v3:c96dcd919d0371f7c4bf994284aab627cbc5aa877a4fbb9e3d822b1f35c2f451",
+      "extractor_version": 5,
+      "excerpt_sha256": "f3f017d72324124fd6fdcee327b213e6f9d3f389a833e58c16b1de715e0bf2ac",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GLA Non ‑ punitive orders / subsection (2)"
+    },
+    {
+      "id": "asic_12gla_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Disclosure orders specify information, manner and recipients and require possession or access.",
+      "boolean_inputs": [
+        "specifiedInformation",
+        "specifiedMannerAndRecipients",
+        "possessionOrAccess"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedInformation"
+          },
+          {
+            "var": "specifiedMannerAndRecipients"
+          },
+          {
+            "var": "possessionOrAccess"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GLA",
+      "provision_key": "v3:c96dcd919d0371f7c4bf994284aab627cbc5aa877a4fbb9e3d822b1f35c2f451",
+      "extractor_version": 5,
+      "excerpt_sha256": "f3f017d72324124fd6fdcee327b213e6f9d3f389a833e58c16b1de715e0bf2ac",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GLA Non ‑ punitive orders / subsection (2)"
+    },
+    {
+      "id": "asic_12gla_advertisement",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An order can require publication of an advertisement at the person’s expense in the specified way and terms.",
+      "boolean_inputs": [
+        "personExpense",
+        "specifiedManner",
+        "specifiedOrDeterminedTerms"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personExpense"
+          },
+          {
+            "var": "specifiedManner"
+          },
+          {
+            "var": "specifiedOrDeterminedTerms"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GLA",
+      "provision_key": "v3:c96dcd919d0371f7c4bf994284aab627cbc5aa877a4fbb9e3d822b1f35c2f451",
+      "extractor_version": 5,
+      "excerpt_sha256": "f3f017d72324124fd6fdcee327b213e6f9d3f389a833e58c16b1de715e0bf2ac",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GLA Non ‑ punitive orders / subsection (2)"
+    },
+    {
+      "id": "asic_12glb_available",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "On ASIC application the Court may make an adverse publicity order after a 12GBB penalty order or guilt under 12GB.",
+      "boolean_inputs": [
+        "asicApplication",
+        "pecuniaryOrder12GBB",
+        "guilty12GB"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicApplication"
+          },
+          {
+            "or": [
+              {
+                "var": "pecuniaryOrder12GBB"
+              },
+              {
+                "var": "guilty12GB"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GLB",
+      "provision_key": "v3:acc10f08df67577e011eb55b8bec408438377d8356f2e6ae3c27a588b8b1d757",
+      "extractor_version": 5,
+      "excerpt_sha256": "4662181e87777f4f2d4f410782001be7b12fcfb414e528607421e9a3909cb6fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GLB Punitive orders requiring adverse publicity / subsection (1)"
+    },
+    {
+      "id": "asic_12glb_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The disclosure limb requires specified information, manner and third parties, and possession or access.",
+      "boolean_inputs": [
+        "specifiedInformation",
+        "specifiedMannerAndThirdParties",
+        "possessionOrAccess"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedInformation"
+          },
+          {
+            "var": "specifiedMannerAndThirdParties"
+          },
+          {
+            "var": "possessionOrAccess"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GLB",
+      "provision_key": "v3:acc10f08df67577e011eb55b8bec408438377d8356f2e6ae3c27a588b8b1d757",
+      "extractor_version": 5,
+      "excerpt_sha256": "4662181e87777f4f2d4f410782001be7b12fcfb414e528607421e9a3909cb6fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GLB Punitive orders requiring adverse publicity / subsection (2)"
+    },
+    {
+      "id": "asic_12glb_publication",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The publication limb requires an advertisement at the person’s expense in the specified manner and terms.",
+      "boolean_inputs": [
+        "personExpense",
+        "specifiedManner",
+        "specifiedOrDeterminedTerms"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personExpense"
+          },
+          {
+            "var": "specifiedManner"
+          },
+          {
+            "var": "specifiedOrDeterminedTerms"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GLB",
+      "provision_key": "v3:acc10f08df67577e011eb55b8bec408438377d8356f2e6ae3c27a588b8b1d757",
+      "extractor_version": 5,
+      "excerpt_sha256": "4662181e87777f4f2d4f410782001be7b12fcfb414e528607421e9a3909cb6fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GLB Punitive orders requiring adverse publicity / subsection (2)"
+    },
+    {
+      "id": "asic_12glb_order",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "An adverse publicity order requires both disclosure and publication.",
+      "boolean_inputs": [
+        "disclosureLimb",
+        "publicationLimb"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disclosureLimb"
+          },
+          {
+            "var": "publicationLimb"
+          }
+        ]
+      },
+      "source_key": "australian-securities-and-investments-commission-act-2001",
+      "provision": "12GLB",
+      "provision_key": "v3:acc10f08df67577e011eb55b8bec408438377d8356f2e6ae3c27a588b8b1d757",
+      "extractor_version": 5,
+      "excerpt_sha256": "4662181e87777f4f2d4f410782001be7b12fcfb414e528607421e9a3909cb6fa",
+      "reviewed_on": "2026-12-18",
+      "locator": "Part 2 — Australian Securities and Investments Commission and consumer protection in relation to financial services / Division 2 — Unconscionable conduct and consumer protection in relation to financial services / Subdivision G — Enforcement and remedies / section 12GLB Punitive orders requiring adverse publicity / subsection (2)"
     }
   ]
 }

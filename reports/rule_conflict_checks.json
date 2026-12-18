@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "ba57f968589428e3d10304cc4b26cc83bcf8582ede9815346f4f53f5e46bb8e3",
+  "scenarios_sha256": "1959d696dda14167df90c7b70ad48209aef9e4693f42c7812a62687cc4b52dd2",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -18636,6 +18636,170 @@
           "source_key": "australian-securities-and-investments-commission-act-2001",
           "provision": "12GJ",
           "sha256": "1f1c166df80119b5228f1911fd6002f981ad41200a9476254b46fa5e67880a21"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gk-remedy-limit",
+      "interpretation": "A transfer under subsection (1) cannot proceed without target remedial power.",
+      "expect": "disjoint",
+      "assignments": 256,
+      "enabled": 27,
+      "barred": 128,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gk_federal",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GK",
+          "sha256": "fd9a3deae87b6b19686db0a542730f10d49d65f1b1cda9607115e25ed064e52e"
+        },
+        {
+          "id": "asic_12gk_limit",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GK",
+          "sha256": "062c5b3f60f676ba975cc10f3aaf5ae379f5b34ab09d0a4caac6b68f81936dc5"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gk-justice-alternative",
+      "interpretation": "A related pending proceeding can satisfy the alternative without an independent interests-of-justice finding.",
+      "expect": "overlap",
+      "assignments": 256,
+      "enabled": 27,
+      "barred": 128,
+      "overlap": 9,
+      "witnesses": [
+        {
+          "pending": true,
+          "division": false,
+          "part3": true,
+          "party": false,
+          "own": true,
+          "remedy": true,
+          "related": true,
+          "justice": false
+        },
+        {
+          "pending": true,
+          "division": false,
+          "part3": true,
+          "party": true,
+          "own": false,
+          "remedy": true,
+          "related": true,
+          "justice": false
+        },
+        {
+          "pending": true,
+          "division": false,
+          "part3": true,
+          "party": true,
+          "own": true,
+          "remedy": true,
+          "related": true,
+          "justice": false
+        },
+        {
+          "pending": true,
+          "division": true,
+          "part3": false,
+          "party": false,
+          "own": true,
+          "remedy": true,
+          "related": true,
+          "justice": false
+        },
+        {
+          "pending": true,
+          "division": true,
+          "part3": false,
+          "party": true,
+          "own": false,
+          "remedy": true,
+          "related": true,
+          "justice": false
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gk_federal",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GK",
+          "sha256": "fd9a3deae87b6b19686db0a542730f10d49d65f1b1cda9607115e25ed064e52e"
+        },
+        {
+          "id": "asic_12gk_limit",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GK",
+          "sha256": "062c5b3f60f676ba975cc10f3aaf5ae379f5b34ab09d0a4caac6b68f81936dc5"
+        }
+      ]
+    },
+    {
+      "id": "asic-12glb-both-limbs",
+      "interpretation": "An adverse publicity order requires both disclosure and publication.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12glb_order",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GLB",
+          "sha256": "5db53e3a858b4088d169717796b2ee69a36ab46ff53feca6eca70b487180548a"
+        }
+      ]
+    },
+    {
+      "id": "asic-12gla-glb-coexist",
+      "interpretation": "The eligibility screens for non-punitive and adverse publicity orders can coincide; the Court retains discretion.",
+      "expect": "overlap",
+      "assignments": 16,
+      "enabled": 4,
+      "barred": 6,
+      "overlap": 3,
+      "witnesses": [
+        {
+          "asic": true,
+          "engaged": true,
+          "penalty": false,
+          "guilty": true
+        },
+        {
+          "asic": true,
+          "engaged": true,
+          "penalty": true,
+          "guilty": false
+        },
+        {
+          "asic": true,
+          "engaged": true,
+          "penalty": true,
+          "guilty": true
+        }
+      ],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "asic_12gla_order",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GLA",
+          "sha256": "e1c22b72016e2d1d55d785e8fcf9035b7ae8964fa45543058134f94d4e6d8751"
+        },
+        {
+          "id": "asic_12glb_available",
+          "source_key": "australian-securities-and-investments-commission-act-2001",
+          "provision": "12GLB",
+          "sha256": "3b1b8c69be8612e8c7f626e91eba75222624652b786ff57eaee49eb12f6a80cd"
         }
       ]
     }

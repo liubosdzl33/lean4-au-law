@@ -1,0 +1,263 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GK",
+  "provision_key": "v3:6cd678f0492d98bb2991e8f62b0d0fca398a24c99d65d66252c174c1aa70d150",
+  "provision_sha256": "e5e9772d7d4f6ae83212ebcda1eb64f848cd1a44a0274c1e6a63e8b7da8d8017",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GK": {
+      "start": 0,
+      "end": 3064,
+      "sha256": "e5e9772d7d4f6ae83212ebcda1eb64f848cd1a44a0274c1e6a63e8b7da8d8017"
+    },
+    "12GK(1)": {
+      "start": 25,
+      "end": 564,
+      "sha256": "a99033fcd4ef5d6a2ef7473e24928efec8416d6637f91d0be128401fec56204e"
+    },
+    "12GK(2)": {
+      "start": 565,
+      "end": 990,
+      "sha256": "38701dafafd983d262093aa45eb2d323e49ab9c5594bf0bc9f07bb298c3992bf"
+    },
+    "12GK(3)": {
+      "start": 991,
+      "end": 1317,
+      "sha256": "86f53739cdd089550e1f53dac7f299fb6e6730d9dc81371a9702d9ab6b0edb24"
+    },
+    "12GK(4)": {
+      "start": 1318,
+      "end": 1985,
+      "sha256": "1a36ff31f38568605b3767be6b0b4252427c24828d37495323c42622b171d23c"
+    },
+    "12GK(5)": {
+      "start": 1986,
+      "end": 2530,
+      "sha256": "fa41d6426147040d6dbcba49871b046709404956265665b5f2f07fd1ba4f9613"
+    },
+    "12GK(6)": {
+      "start": 2531,
+      "end": 2917,
+      "sha256": "ed2aa84a3becbb63638851bc346d0981b1105ed6f47cbee17e0e5cbff6c87d32"
+    },
+    "12GK(7)": {
+      "start": 2918,
+      "end": 3064,
+      "sha256": "c1cc95730bfdb6efbe9733f57e75d78a354e49cf02c6c724bd76140c01ad287f"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gk_federal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "civilPendingFederal",
+        "divisionMatter",
+        "part3Investigation",
+        "partyApplication",
+        "ownMotion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "civilPendingFederal"
+          },
+          {
+            "or": [
+              {
+                "var": "divisionMatter"
+              },
+              {
+                "var": "part3Investigation"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "var": "partyApplication"
+              },
+              {
+                "var": "ownMotion"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The Federal Court may transfer the specified matter and other matters, on application or own motion, subject to subsection (2).",
+      "passage_ids": [
+        "12GK(1)"
+      ]
+    },
+    {
+      "id": "asic_12gk_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "targetCanGrantRemedies",
+        "relatedPending",
+        "interestsOfJustice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "targetCanGrantRemedies"
+          },
+          {
+            "or": [
+              {
+                "var": "relatedPending"
+              },
+              {
+                "var": "interestsOfJustice"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Transfer requires the target court to have remedial power and the transferring court to see a related pending proceeding or the interests of justice.",
+      "passage_ids": [
+        "12GK(2)"
+      ]
+    },
+    {
+      "id": "asic_12gk_after_federal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "transferredUnder1"
+      ],
+      "formula": {
+        "var": "transferredUnder1"
+      },
+      "review_note": "The target directs further proceedings and its judgment is enforceable throughout Australia and external Territories as a Federal Court judgment.",
+      "passage_ids": [
+        "12GK(3)"
+      ]
+    },
+    {
+      "id": "asic_12gk_to_federal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "nonSupremeStateTerritoryPending",
+        "divisionMatterOrPart3",
+        "federalDirection",
+        "withinFederalAbsentCrossVesting"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonSupremeStateTerritoryPending"
+          },
+          {
+            "var": "divisionMatterOrPart3"
+          },
+          {
+            "var": "federalDirection"
+          },
+          {
+            "var": "withinFederalAbsentCrossVesting"
+          }
+        ]
+      },
+      "review_note": "The non-Supreme court must transfer as directed matters within Federal Court jurisdiction apart from cross-vesting law.",
+      "passage_ids": [
+        "12GK(4)"
+      ]
+    },
+    {
+      "id": "asic_12gk_between",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "nonSupremeSourcePending",
+        "divisionMatterOrPart3",
+        "differentStateTerritory",
+        "nonSupremeTarget",
+        "partyApplication",
+        "ownMotion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "nonSupremeSourcePending"
+          },
+          {
+            "var": "divisionMatterOrPart3"
+          },
+          {
+            "var": "differentStateTerritory"
+          },
+          {
+            "var": "nonSupremeTarget"
+          },
+          {
+            "or": [
+              {
+                "var": "partyApplication"
+              },
+              {
+                "var": "ownMotion"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A non-Supreme court may transfer to a non-Supreme court of another State or Territory on application or own motion, subject to subsection (6).",
+      "passage_ids": [
+        "12GK(5)"
+      ]
+    },
+    {
+      "id": "asic_12gk_between_limit",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "targetCanGrantRemedies",
+        "relatedPending",
+        "interestsOfJustice"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "targetCanGrantRemedies"
+          },
+          {
+            "or": [
+              {
+                "var": "relatedPending"
+              },
+              {
+                "var": "interestsOfJustice"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "Interstate or Territory transfer requires target remedial power and a related pending proceeding or the interests of justice.",
+      "passage_ids": [
+        "12GK(6)"
+      ]
+    },
+    {
+      "id": "asic_12gk_after_between",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "7",
+      "boolean_inputs": [
+        "transferredUnder5"
+      ],
+      "formula": {
+        "var": "transferredUnder5"
+      },
+      "review_note": "After transfer under subsection (5), the target court directs further proceedings.",
+      "passage_ids": [
+        "12GK(7)"
+      ]
+    }
+  ]
+}

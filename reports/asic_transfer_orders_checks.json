@@ -1,0 +1,137 @@
+{
+  "model_sha256": "48db677033dfdcbf6ffbca4f619ef757ced5034ec4b9176264e9c6604efaea9f",
+  "spec_sha256": {
+    "12GK": "5e477382eaf062de0ea2ec53105d6ffdf6719803bc9f8afd169163ca8479c9f5",
+    "12GL": "8ff3c618d9c1e6f7faa9eb6cfa92dae8d82969a223ba7801ccec6d154b87f195",
+    "12GLA": "5221956b885323c5bac1d07145d423931b4bfdedbddd5b027eda324ecbaec58e",
+    "12GLB": "10f3dd538af4af84d65084ff1650b467b7f9c2a85b0f8334347d52d89a2c6924"
+  },
+  "draft_sha256": "7ca94ac2238e74f85b673e4b8a289b6863b282f8ddc1e7b01914175bc4aa449b",
+  "checks": [
+    {
+      "scenario": "federal-transfer",
+      "assignments": 256
+    },
+    {
+      "scenario": "interstate-transfer",
+      "assignments": 256
+    },
+    {
+      "scenario": "interstate-target",
+      "assignments": 256
+    },
+    {
+      "scenario": "ancillary-transfer",
+      "assignments": 32
+    },
+    {
+      "scenario": "directed-ancillary",
+      "assignments": 8
+    },
+    {
+      "scenario": "judgment-enforcement",
+      "assignments": 6
+    },
+    {
+      "scenario": "federal-direction",
+      "assignments": 64
+    },
+    {
+      "scenario": "division1-transfer",
+      "assignments": 16
+    },
+    {
+      "scenario": "additional-jurisdiction",
+      "assignments": 16
+    },
+    {
+      "scenario": "communityService",
+      "assignments": 8
+    },
+    {
+      "scenario": "disclosure",
+      "assignments": 8
+    },
+    {
+      "scenario": "advertisement",
+      "assignments": 8
+    },
+    {
+      "scenario": "adverseDisclosure",
+      "assignments": 8
+    },
+    {
+      "scenario": "adversePublication",
+      "assignments": 8
+    },
+    {
+      "scenario": "adverse-available",
+      "assignments": 8
+    },
+    {
+      "scenario": "adverse-definition",
+      "assignments": 64
+    },
+    {
+      "scenario": "contravening-conduct",
+      "assignments": 12
+    },
+    {
+      "scenario": "probationPurpose",
+      "assignments": 4
+    },
+    {
+      "scenario": "nonPunitiveOrderAvailable",
+      "assignments": 4
+    },
+    {
+      "scenario": "singleJudgeAppeal",
+      "assignments": 4
+    },
+    {
+      "scenario": "adverseOrderDefinition",
+      "assignments": 4
+    },
+    {
+      "scenario": "reference-extension",
+      "assignments": 20
+    },
+    {
+      "scenario": "probation-example",
+      "assignments": 24
+    },
+    {
+      "scenario": "probation-period",
+      "assignments": 5
+    },
+    {
+      "scenario": "community-order",
+      "assignments": 8
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "12GK",
+      "note": "The draft omits the related-pending alternative, transfers to Federal Court and interstate transfers."
+    },
+    {
+      "provision": "12GL",
+      "note": "The draft omits the specific jurisdiction, remedies, reference and appeal consequences."
+    },
+    {
+      "provision": "12GLA",
+      "note": "The draft omits disclosure and advertising, and the definitions of the orders."
+    },
+    {
+      "provision": "12GLB",
+      "note": "The draft identifies both required publicity limbs and the eligibility alternatives."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3711,
+    "generated_tokens": 632,
+    "load_duration_ns": 540694910,
+    "total_duration_ns": 7613245247
+  },
+  "limits": "Jurisdiction, court discretion and legally normalised dates are supplied."
+}

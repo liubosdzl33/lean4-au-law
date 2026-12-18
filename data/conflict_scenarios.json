@@ -31312,6 +31312,197 @@
       },
       "expect": "disjoint",
       "interpretation": "The Federal Court exclusivity provision preserves High Court section 75 jurisdiction."
+    },
+    {
+      "id": "asic-12gk-remedy-limit",
+      "variables": [
+        "pending",
+        "division",
+        "part3",
+        "party",
+        "own",
+        "remedy",
+        "related",
+        "justice"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_12gk_federal",
+              "inputs": {
+                "civilPendingFederal": {
+                  "var": "pending"
+                },
+                "divisionMatter": {
+                  "var": "division"
+                },
+                "part3Investigation": {
+                  "var": "part3"
+                },
+                "partyApplication": {
+                  "var": "party"
+                },
+                "ownMotion": {
+                  "var": "own"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "asic_12gk_limit",
+              "inputs": {
+                "targetCanGrantRemedies": {
+                  "var": "remedy"
+                },
+                "relatedPending": {
+                  "var": "related"
+                },
+                "interestsOfJustice": {
+                  "var": "justice"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "not": {
+          "var": "remedy"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "A transfer under subsection (1) cannot proceed without target remedial power."
+    },
+    {
+      "id": "asic-12gk-justice-alternative",
+      "variables": [
+        "pending",
+        "division",
+        "part3",
+        "party",
+        "own",
+        "remedy",
+        "related",
+        "justice"
+      ],
+      "enabled": {
+        "and": [
+          {
+            "rule": {
+              "id": "asic_12gk_federal",
+              "inputs": {
+                "civilPendingFederal": {
+                  "var": "pending"
+                },
+                "divisionMatter": {
+                  "var": "division"
+                },
+                "part3Investigation": {
+                  "var": "part3"
+                },
+                "partyApplication": {
+                  "var": "party"
+                },
+                "ownMotion": {
+                  "var": "own"
+                }
+              }
+            }
+          },
+          {
+            "rule": {
+              "id": "asic_12gk_limit",
+              "inputs": {
+                "targetCanGrantRemedies": {
+                  "var": "remedy"
+                },
+                "relatedPending": {
+                  "var": "related"
+                },
+                "interestsOfJustice": {
+                  "var": "justice"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "barred": {
+        "not": {
+          "var": "justice"
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "A related pending proceeding can satisfy the alternative without an independent interests-of-justice finding."
+    },
+    {
+      "id": "asic-12glb-both-limbs",
+      "variables": [
+        "disclosure",
+        "publication"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12glb_order",
+          "inputs": {
+            "disclosureLimb": {
+              "var": "disclosure"
+            },
+            "publicationLimb": {
+              "var": "publication"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "publication"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "An adverse publicity order requires both disclosure and publication."
+    },
+    {
+      "id": "asic-12gla-glb-coexist",
+      "variables": [
+        "asic",
+        "engaged",
+        "penalty",
+        "guilty"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "asic_12gla_order",
+          "inputs": {
+            "asicApplication": {
+              "var": "asic"
+            },
+            "engagedContraveningConduct": {
+              "var": "engaged"
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "asic_12glb_available",
+          "inputs": {
+            "asicApplication": {
+              "var": "asic"
+            },
+            "pecuniaryOrder12GBB": {
+              "var": "penalty"
+            },
+            "guilty12GB": {
+              "var": "guilty"
+            }
+          }
+        }
+      },
+      "expect": "overlap",
+      "interpretation": "The eligibility screens for non-punitive and adverse publicity orders can coincide; the Court retains discretion."
     }
   ]
 }

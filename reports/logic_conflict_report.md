@@ -5045,3 +5045,12 @@ unauthorised conduct from the screened attribution route, and exclude
 reliance on an ineligible person or without required notice or leave.
 The jurisdiction screen preserves High Court section 75 jurisdiction.
 These checks use supplied authority and court findings.
+
+## ASIC transfers and orders
+
+The [transfer and orders model](../docs/ASIC_TRANSFER_ORDERS.md) adds
+sections 12GK, 12GL, 12GLA and 12GLB. The [interaction checks](rule_conflict_checks.json)
+require remedial power for the 12GK transfer and preserve the alternative
+related-proceeding route. They also require both adverse publicity limbs
+and show that non-punitive and adverse publicity eligibility may coincide.
+The Court retains the relevant discretion.

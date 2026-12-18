@@ -1,0 +1,216 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GLA",
+  "provision_key": "v3:c96dcd919d0371f7c4bf994284aab627cbc5aa877a4fbb9e3d822b1f35c2f451",
+  "provision_sha256": "f3f017d72324124fd6fdcee327b213e6f9d3f389a833e58c16b1de715e0bf2ac",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GLA": {
+      "start": 0,
+      "end": 3187,
+      "sha256": "f3f017d72324124fd6fdcee327b213e6f9d3f389a833e58c16b1de715e0bf2ac"
+    },
+    "12GLA(1)": {
+      "start": 28,
+      "end": 194,
+      "sha256": "5f5e191616c27f01a8d5685667d69a22f6e46f8d2423eac756f4f32ee5695c43"
+    },
+    "12GLA(2)": {
+      "start": 195,
+      "end": 771,
+      "sha256": "04a928e2258bac5057a1a75f39e76821fc5289a04d1fd2baafa1ff09db39779c"
+    },
+    "12GLA(3)": {
+      "start": 772,
+      "end": 861,
+      "sha256": "f144fa3e91362336c1c1cf82f149ffd7c88051455bb0e234324e178e4c423ad6"
+    },
+    "12GLA(4)": {
+      "start": 862,
+      "end": 3187,
+      "sha256": "7b4cb4f1dc7e2d5ebea378eb604b6bfe20fb38ee4d2df3d964ad794937fedf69"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gla_conduct",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "ba",
+        "c",
+        "d",
+        "da",
+        "e",
+        "involvementInAnyListed"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "ba"
+          },
+          {
+            "var": "c"
+          },
+          {
+            "var": "d"
+          },
+          {
+            "var": "da"
+          },
+          {
+            "var": "e"
+          },
+          {
+            "var": "involvementInAnyListed"
+          }
+        ]
+      },
+      "review_note": "Contravening conduct includes the listed Subdivisions BA, C, D, DA and E, and involvement in a contravention of any of them.",
+      "passage_ids": [
+        "12GLA(4)"
+      ]
+    },
+    {
+      "id": "asic_12gla_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "asicApplication",
+        "engagedContraveningConduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicApplication"
+          },
+          {
+            "var": "engagedContraveningConduct"
+          }
+        ]
+      },
+      "review_note": "On ASIC application the Court may make one or more specified orders for a person who engaged in contravening conduct.",
+      "passage_ids": [
+        "12GLA(1)"
+      ]
+    },
+    {
+      "id": "asic_12gla_community",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "specifiedService",
+        "relatesToConduct",
+        "communityBenefit"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedService"
+          },
+          {
+            "var": "relatesToConduct"
+          },
+          {
+            "var": "communityBenefit"
+          }
+        ]
+      },
+      "review_note": "A community service order directs specified service related to the conduct for the benefit of the community or a section of it.",
+      "passage_ids": [
+        "12GLA(4)"
+      ]
+    },
+    {
+      "id": "asic_12gla_probation",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "preventionPurpose",
+        "conductSimilarOrRelated"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "preventionPurpose"
+          },
+          {
+            "var": "conductSimilarOrRelated"
+          }
+        ]
+      },
+      "review_note": "A probation order aims to prevent the contravening, similar or related conduct during the order. It can include compliance, training or operational changes.",
+      "passage_ids": [
+        "12GLA(4)"
+      ]
+    },
+    {
+      "id": "asic_12gla_probation_years",
+      "kind": "reviewed_natural_constant",
+      "subsection": "2",
+      "value": 3,
+      "unit": "years",
+      "review_note": "A probation order may be for no longer than three years.",
+      "passage_ids": [
+        "12GLA(2)"
+      ]
+    },
+    {
+      "id": "asic_12gla_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "specifiedInformation",
+        "specifiedMannerAndRecipients",
+        "possessionOrAccess"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedInformation"
+          },
+          {
+            "var": "specifiedMannerAndRecipients"
+          },
+          {
+            "var": "possessionOrAccess"
+          }
+        ]
+      },
+      "review_note": "Disclosure orders specify information, manner and recipients and require possession or access.",
+      "passage_ids": [
+        "12GLA(2)"
+      ]
+    },
+    {
+      "id": "asic_12gla_advertisement",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "personExpense",
+        "specifiedManner",
+        "specifiedOrDeterminedTerms"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personExpense"
+          },
+          {
+            "var": "specifiedManner"
+          },
+          {
+            "var": "specifiedOrDeterminedTerms"
+          }
+        ]
+      },
+      "review_note": "An order can require publication of an advertisement at the person’s expense in the specified way and terms.",
+      "passage_ids": [
+        "12GLA(2)"
+      ]
+    }
+  ]
+}

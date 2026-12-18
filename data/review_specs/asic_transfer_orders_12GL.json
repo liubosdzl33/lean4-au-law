@@ -1,0 +1,246 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GL",
+  "provision_key": "v3:37e021cb21360f5fc3b2d20d699fe8827ca762f4f701a6238e31302fe756c8b8",
+  "provision_sha256": "f0c86308c690e3f82e47082faff660cef9b016dbbc856df723f45ee8b2d8db6c",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GL": {
+      "start": 0,
+      "end": 3655,
+      "sha256": "f0c86308c690e3f82e47082faff660cef9b016dbbc856df723f45ee8b2d8db6c"
+    },
+    "12GL(1)": {
+      "start": 99,
+      "end": 427,
+      "sha256": "6344d3248aa5612812ee7772bf90396d6d838248cacadef5e2fed1df30e18df0"
+    },
+    "12GL(3)": {
+      "start": 428,
+      "end": 3095,
+      "sha256": "cd5b498080289ffa997a6ba68fafaf9acb41696ef52798c56f6f347b637502c9"
+    },
+    "12GL(4)": {
+      "start": 3096,
+      "end": 3460,
+      "sha256": "92e8bbd5df0b4e09f30f9a096bd208a8a4b3cd8a68e5d9f8bd77d3388717454c"
+    },
+    "12GL(5)": {
+      "start": 3461,
+      "end": 3655,
+      "sha256": "a2b42b4e09f687d29df12698097b3621fe89fe8e88bfe81bb00ec7d05350c1ef"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12gl_transfer",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "civilPendingFederal",
+        "divisionMatter",
+        "partyApplication",
+        "ownMotion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "civilPendingFederal"
+          },
+          {
+            "var": "divisionMatter"
+          },
+          {
+            "or": [
+              {
+                "var": "partyApplication"
+              },
+              {
+                "var": "ownMotion"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The Federal Court may transfer a pending civil proceeding involving a Division matter to the Federal Circuit and Family Court of Australia (Division 1).",
+      "passage_ids": [
+        "12GL(1)"
+      ]
+    },
+    {
+      "id": "asic_12gl_jurisdiction",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "transferred"
+      ],
+      "formula": {
+        "var": "transferred"
+      },
+      "review_note": "On transfer the receiving Court has jurisdiction in the proceeding.",
+      "passage_ids": [
+        "12GL(3)"
+      ]
+    },
+    {
+      "id": "asic_12gl_associated",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "transferred",
+        "otherwiseOutside",
+        "associated",
+        "federalApartFrom32"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferred"
+          },
+          {
+            "var": "otherwiseOutside"
+          },
+          {
+            "or": [
+              {
+                "var": "associated"
+              },
+              {
+                "var": "federalApartFrom32"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The receiving Court also has the specified associated and Federal Court matters otherwise outside its jurisdiction.",
+      "passage_ids": [
+        "12GL(3)"
+      ]
+    },
+    {
+      "id": "asic_12gl_powers",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "transferred"
+      ],
+      "formula": {
+        "var": "transferred"
+      },
+      "review_note": "The receiving Court may grant remedies, make orders and issue writs as the Federal Court could in the proceeding.",
+      "passage_ids": [
+        "12GL(3)"
+      ]
+    },
+    {
+      "id": "asic_12gl_effect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "transferred"
+      ],
+      "formula": {
+        "var": "transferred"
+      },
+      "review_note": "The receiving Court’s remedies, orders and writs have effect and may be enforced as if issued by the Federal Court.",
+      "passage_ids": [
+        "12GL(3)"
+      ]
+    },
+    {
+      "id": "asic_12gl_appeal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "transferred",
+        "judgmentInProceeding"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferred"
+          },
+          {
+            "var": "judgmentInProceeding"
+          }
+        ]
+      },
+      "review_note": "Appeals lie as for a single Federal Court judge’s judgment and do not otherwise lie.",
+      "passage_ids": [
+        "12GL(3)"
+      ]
+    },
+    {
+      "id": "asic_12gl_references",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "transferred",
+        "relevantReference"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "transferred"
+          },
+          {
+            "var": "relevantReference"
+          }
+        ]
+      },
+      "review_note": "The listed references extend to the receiving Court, judges or registrars subject to the specific qualifications in paragraph (f) and necessary changes.",
+      "passage_ids": [
+        "12GL(3)"
+      ]
+    },
+    {
+      "id": "asic_12gl_difficulty",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "difficultyInCDF",
+        "partyApplication",
+        "ownMotion"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "difficultyInCDF"
+          },
+          {
+            "or": [
+              {
+                "var": "partyApplication"
+              },
+              {
+                "var": "ownMotion"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The receiving Court may give directions or orders it considers appropriate to resolve difficulties with paragraphs (3)(c), (d) or (f).",
+      "passage_ids": [
+        "12GL(4)"
+      ]
+    },
+    {
+      "id": "asic_12gl_no_transfer_appeal",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "5",
+      "boolean_inputs": [
+        "decisionUnderTransferToDivision1"
+      ],
+      "formula": {
+        "var": "decisionUnderTransferToDivision1"
+      },
+      "review_note": "No appeal lies from a Federal Court decision in relation to the specified transfer.",
+      "passage_ids": [
+        "12GL(5)"
+      ]
+    }
+  ]
+}

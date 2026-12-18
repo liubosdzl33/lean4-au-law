@@ -1,0 +1,142 @@
+{
+  "source_key": "australian-securities-and-investments-commission-act-2001",
+  "version_id": "C2026C00504",
+  "source_sha256": "94ae3b72d01c7abc2999b8f73d7fe06ffaf7695d9d8e5a6c591a2999a274672a",
+  "provision": "12GLB",
+  "provision_key": "v3:acc10f08df67577e011eb55b8bec408438377d8356f2e6ae3c27a588b8b1d757",
+  "provision_sha256": "4662181e87777f4f2d4f410782001be7b12fcfb414e528607421e9a3909cb6fa",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "12GLB": {
+      "start": 0,
+      "end": 847,
+      "sha256": "4662181e87777f4f2d4f410782001be7b12fcfb414e528607421e9a3909cb6fa"
+    },
+    "12GLB(1)": {
+      "start": 50,
+      "end": 273,
+      "sha256": "f8584c6d5dbb277f6fcc24eb081b964dff9a408d7d29e9b52760da4709070b08"
+    },
+    "12GLB(2)": {
+      "start": 274,
+      "end": 757,
+      "sha256": "908649a8b61fe420c3950945efc85d83e8961df89d052edf150347a7fc260113"
+    },
+    "12GLB(3)": {
+      "start": 758,
+      "end": 847,
+      "sha256": "f144fa3e91362336c1c1cf82f149ffd7c88051455bb0e234324e178e4c423ad6"
+    }
+  },
+  "rules": [
+    {
+      "id": "asic_12glb_available",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "asicApplication",
+        "pecuniaryOrder12GBB",
+        "guilty12GB"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "asicApplication"
+          },
+          {
+            "or": [
+              {
+                "var": "pecuniaryOrder12GBB"
+              },
+              {
+                "var": "guilty12GB"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "On ASIC application the Court may make an adverse publicity order after a 12GBB penalty order or guilt under 12GB.",
+      "passage_ids": [
+        "12GLB(1)"
+      ]
+    },
+    {
+      "id": "asic_12glb_disclosure",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "specifiedInformation",
+        "specifiedMannerAndThirdParties",
+        "possessionOrAccess"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "specifiedInformation"
+          },
+          {
+            "var": "specifiedMannerAndThirdParties"
+          },
+          {
+            "var": "possessionOrAccess"
+          }
+        ]
+      },
+      "review_note": "The disclosure limb requires specified information, manner and third parties, and possession or access.",
+      "passage_ids": [
+        "12GLB(2)"
+      ]
+    },
+    {
+      "id": "asic_12glb_publication",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "personExpense",
+        "specifiedManner",
+        "specifiedOrDeterminedTerms"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "personExpense"
+          },
+          {
+            "var": "specifiedManner"
+          },
+          {
+            "var": "specifiedOrDeterminedTerms"
+          }
+        ]
+      },
+      "review_note": "The publication limb requires an advertisement at the person’s expense in the specified manner and terms.",
+      "passage_ids": [
+        "12GLB(2)"
+      ]
+    },
+    {
+      "id": "asic_12glb_order",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "disclosureLimb",
+        "publicationLimb"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "disclosureLimb"
+          },
+          {
+            "var": "publicationLimb"
+          }
+        ]
+      },
+      "review_note": "An adverse publicity order requires both disclosure and publication.",
+      "passage_ids": [
+        "12GLB(2)"
+      ]
+    }
+  ]
+}

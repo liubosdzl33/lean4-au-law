@@ -5611,3 +5611,5 @@ See the [trust attribution interaction checks](trust_capital_gains_conflicts.md)
 ## Environmental referrals
 
 The [referral interaction report](environmental_referrals_conflicts.md) checks selected historical referral and decision gates. December amendments remain outside that model.
+
+The [environmental referral reform report](environmental_referral_reform_conflicts.md) checks additional referral, continuation and lapse interactions.

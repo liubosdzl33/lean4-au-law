@@ -1,0 +1,174 @@
+{
+  "config": {
+    "source_key": "environment-protection-and-biodiversity-conservation-act-1999",
+    "version_id": "C2026C00369",
+    "source_sha256": "603ad41f62b3f51c88f5c6e4cdd152ad72aa9b083122873c6022778c152b410f",
+    "model": "qwen3:8b",
+    "jobs": {
+      "69A(1)": {
+        "section": "69A",
+        "focus": "1",
+        "task": "Determine whether a proposal is deemed referred under section 69A.",
+        "inputs": [
+          "specified_36b",
+          "specified_65b"
+        ]
+      },
+      "71A(1)": {
+        "section": "71A",
+        "focus": "1",
+        "task": "Determine whether a new referral is permitted under section 71A(1).",
+        "inputs": [
+          "alternate_pathway_applies"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "69A(1)": {
+      "binding": {
+        "section": "69A",
+        "focus": "1",
+        "start": 82,
+        "end": 401,
+        "text_sha256": "d58f9332f8346f3b4b6d541fd1a8d3b92b10743cbb66f7467e38e2f22a87255a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2014.55,
+            "prompt_sha256": "ba3aa05d791036719e5fdbd39bfd28f0f75c3c9b9bd9545653f9d0cf011d64a3",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 393,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 177,
+            "load_duration_ns": 134159709,
+            "input_vocabulary": [
+              "specified_36b",
+              "specified_65b"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "proposal_deemed_referred",
+        "meaning": "true means the proposal is deemed referred under section 69A",
+        "inputs": [
+          "specified_36b",
+          "specified_65b"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "specified_36b",
+              "value": true
+            },
+            {
+              "input": "specified_65b",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the nature of the action",
+          "does not model the existence of a determination",
+          "does not model the content of the determination",
+          "does not model the existence of a bilateral agreement"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "specified_36b"
+          },
+          {
+            "var": "specified_65b"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 318,
+        "sha256": "2b90f1fdd5d6dac2145e50cc293de0d0c5e385e9b711e8a45de7090264b4d278",
+        "truth_table_rows": 4,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_proposal_deemed_referred (arg_specified_36b arg_specified_65b : Bool) : Bool :=\n  (arg_specified_36b && arg_specified_65b)\ntheorem candidate_proposal_deemed_referred_has_true_case : candidate_proposal_deemed_referred true true = true := by decide\ntheorem candidate_proposal_deemed_referred_has_false_case : candidate_proposal_deemed_referred false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "71A(1)": {
+      "binding": {
+        "section": "71A",
+        "focus": "1",
+        "start": 61,
+        "end": 270,
+        "text_sha256": "5dcedd7aecae8a7cf918612809f18810fd249274c48ac85e605e3df30b949aa1"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2671.26,
+            "prompt_sha256": "72fb4aef7ec62b2b4d5bb17d1875c7d0d4a19dd09ee245b0a1f4e5a896b8b441",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 348,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 166,
+            "load_duration_ns": 131749998,
+            "input_vocabulary": [
+              "alternate_pathway_applies"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "new_referral_permitted",
+        "meaning": "true means a new referral is permitted under section 71A(1) when an alternate pathway does not apply to the action.",
+        "inputs": [
+          "alternate_pathway_applies"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "alternate_pathway_applies",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the provision does not address other conditions that may affect the permissibility of a new referral",
+          "the definition of 'controlled action' and 'alternate pathway' are not modeled",
+          "the role of the Minister and the nature of the proposal are not modeled"
+        ]
+      },
+      "formula": {
+        "not": {
+          "var": "alternate_pathway_applies"
+        }
+      },
+      "evidence": {
+        "start": 0,
+        "end": 208,
+        "sha256": "b7d2fbd4be51d64781969a40835e3293ee4deab838d6205365d540be423f9ef4",
+        "truth_table_rows": 2,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_new_referral_permitted (arg_alternate_pathway_applies : Bool) : Bool :=\n  (!arg_alternate_pathway_applies)\ntheorem candidate_new_referral_permitted_has_true_case : candidate_new_referral_permitted false = true := by decide\ntheorem candidate_new_referral_permitted_has_false_case : candidate_new_referral_permitted true = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

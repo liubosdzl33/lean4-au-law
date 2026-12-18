@@ -1,0 +1,46 @@
+{
+  "source_sha256": "603ad41f62b3f51c88f5c6e4cdd152ad72aa9b083122873c6022778c152b410f",
+  "drafts_sha256": "d7485daa05f497eb70e77395ffec1fea3133bbdc6ad3862a94a7371298fa08bb",
+  "model_sha256": "e2aa898b570b85528528bf65bde1d9734acda612886da9a67369f54b1324e27c",
+  "checks_sha256": "8b2a700d4c4986fcd9fb47706b5e20b00ca2ffd4f63b5589c92b734a28a5984c",
+  "usage": {
+    "attempts": 2,
+    "prompt_tokens": 741,
+    "generated_tokens": 343,
+    "attempts_without_usage": 0
+  },
+  "comparisons": [
+    {
+      "section": "69A(1)",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "specified_36b": false,
+            "specified_65b": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "specified_36b": true,
+            "specified_65b": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ]
+    },
+    {
+      "section": "71A(1)",
+      "status": "compared",
+      "cases": 2,
+      "disagreements": 0,
+      "witnesses": []
+    }
+  ],
+  "limits": "The section 71A comparison assumes the alternate-pathway finding is established."
+}

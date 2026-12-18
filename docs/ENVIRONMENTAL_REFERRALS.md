@@ -38,3 +38,5 @@ lake env lean examples/EnvironmentalReferralsInteraction.lean
 Add `--verify-source` to the first Python command to re-extract the
 pinned publisher text. See the [interaction report](../reports/environmental_referrals_conflicts.md)
 and [source pins](../data/environmental_referrals_source.json).
+
+For selected later amendments and the additional rules already present in the August compilation, see [Environmental referral reform](ENVIRONMENTAL_REFERRAL_REFORM.md).

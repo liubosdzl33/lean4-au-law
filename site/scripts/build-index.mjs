@@ -7,6 +7,8 @@ const root = dirname(site);
 const content = join(site, 'public/content');
 const leanSources = join(site, 'public/lean-source');
 const curated = {
+  'docs/ENVIRONMENTAL_REFERRAL_REFORM.md': ['Legal models', 'Environmental referral reform', 'Trace the August compilation and later reform amendments.'],
+  'reports/environmental_referral_reform_conflicts.md': ['Methods & evidence', 'Environmental referral reform interactions', 'Inspect referral, continuation and lapse checks.'],
   'docs/ENVIRONMENTAL_REFERRALS.md': ['Legal models', 'Environmental referrals', 'Selected historical Part 7 referral and decision gates.'],
   'reports/environmental_referrals_conflicts.md': ['Methods & evidence', 'Environmental referral interactions', 'Inspect source limits, timing checks and local proposals.'],
   'docs/TRUST_CAPITAL_GAINS.md': ['Legal models', 'Trust capital gains', 'Selected attribution, trustee choice and statement rules.'],

@@ -64,6 +64,12 @@ jobs:
           python3 tools/draft_gst_adjustments.py --check
           python3 tools/compare_gst_adjustments_drafts.py --check --verify-lean
           lake env lean examples/GstAdjustmentsInteraction.lean
+      - name: Check environmental referral reform
+        run: |
+          python3 tools/verify_environmental_referral_reform.py --check --verify-lean
+          python3 tools/draft_environmental_referral_reform.py --check
+          python3 tools/compare_environmental_referral_reform_drafts.py --check --verify-lean
+          lake env lean examples/EnvironmentalReferralReformInteraction.lean
       - name: Check environmental referrals
         run: |
           python3 tools/verify_environmental_referrals.py --check --verify-lean

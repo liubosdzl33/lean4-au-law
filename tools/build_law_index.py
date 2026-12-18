@@ -27,6 +27,9 @@ def build():
     rules = {r["source_key"] for r in read(ROOT / "data/reviewed_rules.json")["rules"]}
     evidence = {s["source_key"]: s["version_id"]
                 for s in read(ROOT / "data/reviewed_passages.json")["sources"]}
+    structural = {(s["key"], s["version_id"]):
+                  f"LeanAuLaw/Commonwealth/Generated/Structure/{s['module_name']}.lean"
+                  for s in read(ROOT / "data/manifest_structural_corpus.json")["sources"]}
     state_models = read(ROOT / "data/law_index_models.json")
     entries = {}
 
@@ -52,11 +55,16 @@ def build():
         elif key in state_models and state_models[key][0] == version:
             model = state_models[key][1]
             status = "Selected Lean model"
+        structure = structural.get(identity) if jurisdiction == "Commonwealth" else None
+        if model is None and structure:
+            model, status = structure, "Source structure only"
+        if structure and not (ROOT / structure).is_file():
+            raise ValueError(f"Missing structural file {structure}")
         if model and not (ROOT / model).is_file():
             raise ValueError(f"Missing Lean file {model}")
         entries[identity] = dict(key=key, title=source["title"], jurisdiction=jurisdiction,
                                  version=version, date=source.get("version_date"),
-                                 official_url=original, register_url=url, model_path=model,
+                                 official_url=original, register_url=url, model_path=model, structure_path=structure,
                                  status=status, manifest=manifest)
 
     # Prefer the source-byte-pinned reviewed rendition when several formats share a version.
@@ -67,7 +75,7 @@ def build():
         for s in read(ROOT / path)["sources"]:
             add(s, jurisdiction, path, True)
     for path in sorted((ROOT / "data").glob("manifest*.json")):
-        if path.name in {f"manifest_{s}.json" for s in STATE_NAMES} or path.name == "manifest_reviewed_rules.json":
+        if path.name in {f"manifest_{s}.json" for s in STATE_NAMES} or path.name in {"manifest_reviewed_rules.json", "manifest_structural_corpus.json"}:
             continue
         for s in read(path).get("sources", []):
             add(s, "Commonwealth", str(path.relative_to(ROOT)))
@@ -81,7 +89,7 @@ def build():
     entries[("nsw-interpretation-act-1987", "2025-09-15")] = dict(
         key="nsw-interpretation-act-1987", title=nsw["title"], jurisdiction="New South Wales",
         version="2025-09-15", date=None, official_url=nsw["dated_official_pdf"],
-        register_url=nsw["dated_official_pdf"], model_path=model,
+        register_url=nsw["dated_official_pdf"], model_path=model, structure_path=None,
         status="Provisional, source bytes unverified", manifest="data/nsw_interpretation_source.json")
     return sorted(entries.values(), key=lambda x: (x["jurisdiction"] != "Commonwealth",
                   x["jurisdiction"], x["title"].casefold(), x["version"]))
@@ -90,7 +98,8 @@ def build():
 def markdown(entries):
     lines = [BEGIN, "", "## Indexed laws", "",
              "Each row links the official version recorded in the repository to the available",
-             "Lean representation. Models cover selected provisions. Versions without an",
+             "Lean representation. Source structure records identify extracted headings.",
+             "Substantive models cover selected provisions. Versions without an",
              "indexed model remain in the table so gaps are visible. The NSW model is provisional.",
              "Some publisher links resolve to the current edition. Check the recorded",
              "version and source hash in the linked manifest before relying on them.",

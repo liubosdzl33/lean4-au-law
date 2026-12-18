@@ -37,8 +37,11 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
             {law.register_url !== law.official_url && <a className="text-link" href={law.register_url} target="_blank" rel="noreferrer">Publisher page ↗</a>}</div>
         </section>
         <section className="data-card"><span className="overline">02 · FORMAL MODEL</span><h2>Lean representation</h2>
-          <p>{law.model_path ? 'Inspect the definitions and proofs for the selected provisions in this file.' : 'This version has no indexed Lean model yet.'}</p>
-          {law.model_path && <div className="walk-links"><a className="text-link" href={repo + '/blob/main/' + law.model_path} target="_blank" rel="noreferrer">View Lean source ↗</a></div>}
+          <p>{law.status === 'Source structure only' ? 'This file records extracted headings and provisional local citation candidates.' : law.model_path ? 'Inspect the definitions and proofs for the selected provisions in this file.' : 'This version has no indexed Lean model yet.'}</p>
+          <div className="walk-links">
+            {law.model_path && <a className="text-link" href={repo + '/blob/main/' + law.model_path} target="_blank" rel="noreferrer">View Lean source ↗</a>}
+            {law.structure_path && law.structure_path !== law.model_path && <a className="text-link" href={repo + '/blob/main/' + law.structure_path} target="_blank" rel="noreferrer">View source structure ↗</a>}
+          </div>
         </section>
       </div>
       <div className="notice"><p>Models cover selected provisions and supplied assumptions. {law.status.includes('Provisional') && 'The source bytes for this provisional entry remain unverified. '}Read the <a href={repo + '/blob/main/' + law.manifest}>source manifest</a> and <a href={docHref('formalization_gap')}>coverage methodology</a> for context.</p></div>

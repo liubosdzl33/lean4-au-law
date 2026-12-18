@@ -25,6 +25,7 @@ explains local development and deployment.
 | --- | --- |
 | Understand the workflow visually | [Project posters](docs/posters/README.md) |
 | Explore a worked model | [Civil hearsay guide](docs/CIVIL_HEARSAY.md) and [Lean file](LeanAuLaw/Commonwealth/CivilHearsay.lean) |
+| Explore source structure and citation checks | [Structural corpus guide](docs/STRUCTURAL_CORPUS.md) |
 | See what is covered | [Coverage gap](docs/FORMALIZATION_GAP.md) and [source audit](reports/reviewed_source_audit.json) |
 | Track changes between compilations | [Corporations Act version review](docs/SOURCE_VERSION_DRIFT.md) |
 | Read the conflict findings | [Logic conflict report](reports/logic_conflict_report.md) and [checks](docs/CONFLICT_CHECKS.md) |
@@ -37,7 +38,8 @@ explains local development and deployment.
 ## Indexed laws
 
 Each row links the official version recorded in the repository to the available
-Lean representation. Models cover selected provisions. Versions without an
+Lean representation. Source structure records identify extracted headings.
+Substantive models cover selected provisions. Versions without an
 indexed model remain in the table so gaps are visible. The NSW model is provisional.
 Some publisher links resolve to the current edition. Check the recorded
 version and source hash in the linked manifest before relying on them.
@@ -53,18 +55,18 @@ to search and filter these entries.
 | Acts Interpretation Act 1901 | [C2026C00117](https://www.legislation.gov.au/C1901A00002/2026-03-28/2026-03-28/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceActsInterpretationAct1901.lean) |
 | Australian Securities and Investments Commission Act 2001 | [C2026C00504](https://www.legislation.gov.au/C2004A00819/2026-12-01/2026-12-01/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceAustralianSecuritiesAndInvestmentsCommissionAct2001.lean) |
 | Banking Act 1959 | [C2026C00104](https://www.legislation.gov.au/C1959A00006/2026-03-31/2026-03-31/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceBankingAct1959.lean) |
-| Biosecurity Act 2015 | [C2026C00403](https://www.legislation.gov.au/C2015A00061/2026-09-16/2026-09-16/text/original/epub) | Not yet indexed |
-| Commonwealth Electoral Act 1918 | [C2026C00260](https://www.legislation.gov.au/C1918A00027/2026-07-01/2026-07-01/text/original/epub) | Not yet indexed |
+| Biosecurity Act 2015 | [C2026C00403](https://www.legislation.gov.au/C2015A00061/2026-09-16/2026-09-16/text/original/epub) | [Source structure only](LeanAuLaw/Commonwealth/Generated/Structure/SourceBiosecurityAct2015.lean) |
+| Commonwealth Electoral Act 1918 | [C2026C00260](https://www.legislation.gov.au/C1918A00027/2026-07-01/2026-07-01/text/original/epub) | [Source structure only](LeanAuLaw/Commonwealth/Generated/Structure/SourceCommonwealthElectoralAct1918.lean) |
 | Commonwealth of Australia Constitution Act | [C2013Q00005](https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceCommonwealthOfAustraliaConstitutionAct.lean) |
 | Competition and Consumer Act 2010 | [C2026C00486](https://www.legislation.gov.au/C2004A00109/2026-10-27/2026-10-27/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceCompetitionConsumerAct2010.lean) |
 | Competition and Consumer Regulations 2010 | [F2026C01330](https://www.legislation.gov.au/F1996B01420/2026-12-05/2026-12-05/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceCompetitionAndConsumerRegulations2010.lean) |
 | Corporations Act 2001 | [C2026C00545](https://www.legislation.gov.au/C2004A00818/2026-12-01/2026-12-01/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceCorporationsAct2001.lean) |
-| Corporations Act 2001 | [C2026C00553](https://www.legislation.gov.au/C2004A00818/2026-12-04/2026-12-04/text/original/epub) | Not yet indexed |
+| Corporations Act 2001 | [C2026C00553](https://www.legislation.gov.au/C2004A00818/2026-12-04/2026-12-04/text/original/epub) | [Source structure only](LeanAuLaw/Commonwealth/Generated/Structure/SourceCorporationsAct2001VC2026C00553.lean) |
 | Corporations Regulations 2001 | [F2026C00854](https://www.legislation.gov.au/F2001B00274/2026-09-01/2026-09-01/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceCorporationsRegulations2001.lean) |
 | Crimes Act 1914 | [C2026C00528](https://www.legislation.gov.au/C1914A00012/2026-12-06/2026-12-06/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceCrimesAct1914.lean) |
-| Criminal Code Act 1995 | [C2026C00538](https://www.legislation.gov.au/C2004A04868/2026-11-26/2026-11-26/text/original/epub) | Not yet indexed |
+| Criminal Code Act 1995 | [C2026C00538](https://www.legislation.gov.au/C2004A04868/2026-11-26/2026-11-26/text/original/epub) | [Source structure only](LeanAuLaw/Commonwealth/Generated/Structure/SourceCriminalCodeAct1995VC2026C00538.lean) |
 | Criminal Code Act 1995 | [C2026C00550](https://www.legislation.gov.au/C2004A04868/2026-12-06/2026-12-06/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceCriminalCodeAct1995.lean) |
-| Defence Act 1903 | [C2026C00436](https://www.legislation.gov.au/C1903A00020/2026-09-29/2026-09-29/text/original/epub) | Not yet indexed |
+| Defence Act 1903 | [C2026C00436](https://www.legislation.gov.au/C1903A00020/2026-09-29/2026-09-29/text/original/epub) | [Source structure only](LeanAuLaw/Commonwealth/Generated/Structure/SourceDefenceAct1903.lean) |
 | Evidence Act 1995 | [C2025C00340](https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceEvidenceAct1995.lean) |
 | Fair Work Act 2009 | [C2026C00355](https://www.legislation.gov.au/C2009A00028/2026-07-07/2026-07-07/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceFairWorkAct2009.lean) |
 | Fair Work Regulations 2009 | [F2026C01347](https://www.legislation.gov.au/F2009L02356/2026-12-11/2026-12-11/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceFairWorkRegulations2009.lean) |
@@ -77,7 +79,7 @@ to search and filter these entries.
 | Migration Regulations 1994 | [F2026C01289](https://www.legislation.gov.au/F1996B03551/2026-11-28/2026-11-28/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceMigrationRegulations1994.lean) |
 | National Disability Insurance Scheme (Supports for Participants) Rules 2013 | [F2025C00323](https://www.legislation.gov.au/F2013L01063/2025-03-04/2025-03-04/text/original/pdf) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceNdisSupportsForParticipantsRules2013.lean) |
 | National Disability Insurance Scheme Act 2013 | [C2026C00517](https://www.legislation.gov.au/C2013A00020/2026-12-01/2026-12-01/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceNationalDisabilityInsuranceSchemeAct2013.lean) |
-| National Health Act 1953 | [C2026C00540](https://www.legislation.gov.au/C1953A00095/2026-12-03/2026-12-03/text/original/epub) | Not yet indexed |
+| National Health Act 1953 | [C2026C00540](https://www.legislation.gov.au/C1953A00095/2026-12-03/2026-12-03/text/original/epub) | [Source structure only](LeanAuLaw/Commonwealth/Generated/Structure/SourceNationalHealthAct1953.lean) |
 | Privacy Act 1988 | [C2026C00555](https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourcePrivacyAct1988.lean) |
 | Social Security Act 1991 | [C2026C00519](https://www.legislation.gov.au/C2004A04121/2026-11-27/2026-11-27/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceSocialSecurityAct1991.lean) |
 | Taxation Administration Act 1953 | [C2026C00516](https://www.legislation.gov.au/C1953A00001/2026-11-27/2026-11-27/text/original/epub) | [Source-linked rules](LeanAuLaw/Commonwealth/Generated/Reviewed/SourceTaxationAdministrationAct1953.lean) |

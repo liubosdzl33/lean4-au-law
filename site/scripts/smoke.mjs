@@ -84,6 +84,11 @@ try {
   await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Law index', exact: true }).click();
   await page.getByRole('searchbox', { name: 'Search laws' }).fill('Constitution');
   await page.getByRole('button', { name: 'Clear filters' }).click();
+  await page.getByRole('searchbox', { name: 'Search laws' }).fill('Biosecurity Act 2015');
+  await page.locator('.law-table tbody tr').getByRole('link', { name: 'Biosecurity Act 2015' }).click();
+  await page.getByText('This file records extracted headings and provisional local citation candidates.').waitFor();
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Law index', exact: true }).click();
+  await page.getByRole('button', { name: 'Clear filters' }).click();
   await page.getByLabel('Jurisdiction').selectOption('New South Wales');
   assert.equal(await page.locator('.law-table tbody tr').count(), 1);
   await page.getByRole('button', { name: 'Clear filters' }).click();

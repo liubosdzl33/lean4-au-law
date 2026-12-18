@@ -33,4 +33,5 @@ refer to the reviewed revisions; upstream repositories may have changed since.
   structure, references, typed rules, and separation of proved, mechanical,
   and reading-based findings. The large corpus figures are project-reported;
   this review did not rerun its full generator/build. The project's staged
-  architecture and explicit proof boundaries informed this repository.
+  architecture and explicit proof boundaries informed the [structural corpus](STRUCTURAL_CORPUS.md),
+  including pinned heading records and provisional local label candidates.

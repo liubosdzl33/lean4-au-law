@@ -604,3 +604,7 @@ import LeanAuLaw.Commonwealth.FairWorkInstrumentInteraction
 import LeanAuLaw.Commonwealth.ModernAwardTerms
 
 import LeanAuLaw.Commonwealth.ModernAwardPowers
+
+import LeanAuLaw.Commonwealth.StructuralCorpus
+
+import LeanAuLaw.Kernel.StructureLookup

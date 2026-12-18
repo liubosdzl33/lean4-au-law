@@ -35,3 +35,14 @@ refer to the reviewed revisions; upstream repositories may have changed since.
   this review did not rerun its full generator/build. The project's staged
   architecture and explicit proof boundaries informed the [structural corpus](STRUCTURAL_CORPUS.md),
   including pinned heading records and provisional local label candidates.
+
+### Comparison with the US project
+
+The upstream [README](https://github.com/lexifina/lean-us-law) separates
+structure, references, faults and typed rules. It distinguishes proved,
+mechanical and reading-based findings. Our [structural corpus](STRUCTURAL_CORPUS.md)
+and [reference audit](../reports/structural_reference_audit.json) follow
+that separation for pinned Commonwealth sources. Local-label matches
+remain candidates. They do not establish that a citation points to the
+correct instrument or subdivision. The US project's published corpus
+counts are not Australian coverage figures.

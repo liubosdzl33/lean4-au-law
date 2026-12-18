@@ -6964,6 +6964,138 @@ theorem evidence_credibility_child_knowledge_depends_on_specialisedChildDevelopm
 theorem evidence_credibility_child_knowledge_rejecting_assignment :
     evidence_credibility_child_knowledge false = false := rfl
 
+/- Reviewed on 2026-12-19. Part 3.8 applies only in a criminal proceeding.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.8 — Character / section 109 Application.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 58ffaf44fd11f1871c475433c7dba7f25adde7f6907d2495e8bc508d1767af78. -/
+def evidence_character_criminal_scope (criminalProceeding : Bool) : Bool :=
+  criminalProceeding
+theorem evidence_character_criminal_scope_satisfying_assignment :
+    evidence_character_criminal_scope true = true := rfl
+theorem evidence_character_criminal_scope_depends_on_criminalProceeding :
+    (evidence_character_criminal_scope false = false) ∧
+      evidence_character_criminal_scope true = true := by constructor <;> rfl
+theorem evidence_character_criminal_scope_rejecting_assignment :
+    evidence_character_criminal_scope false = false := rfl
+
+/- Reviewed on 2026-12-19. The four listed rules do not apply to evidence adduced by a defendant to prove directly or by implication their good character generally or in a particular respect.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.8 — Character / section 110 Evidence about character of accused persons / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: a78d0d5b149e5af313284602499330ec1b6d1cecc22ecacc6ff5ecc1dd42083f. -/
+def evidence_character_good_character (defendantAdduces adducedToProveGoodGenerally adducedToProveGoodInParticularRespect : Bool) : Bool :=
+  (defendantAdduces && (adducedToProveGoodGenerally || adducedToProveGoodInParticularRespect))
+theorem evidence_character_good_character_satisfying_assignment :
+    evidence_character_good_character true false true = true := rfl
+theorem evidence_character_good_character_depends_on_defendantAdduces :
+    (evidence_character_good_character false false true = false) ∧
+      evidence_character_good_character true false true = true := by constructor <;> rfl
+theorem evidence_character_good_character_depends_on_adducedToProveGoodGenerally :
+    (evidence_character_good_character true false false = false) ∧
+      evidence_character_good_character true true false = true := by constructor <;> rfl
+theorem evidence_character_good_character_depends_on_adducedToProveGoodInParticularRespect :
+    (evidence_character_good_character true false false = false) ∧
+      evidence_character_good_character true false true = true := by constructor <;> rfl
+theorem evidence_character_good_character_rejecting_assignment :
+    evidence_character_good_character false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Once evidence of generally good character has been admitted, the four rules do not apply to evidence proving directly or by implication that the defendant is not generally of good character.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.8 — Character / section 110 Evidence about character of accused persons / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: a78d0d5b149e5af313284602499330ec1b6d1cecc22ecacc6ff5ecc1dd42083f. -/
+def evidence_character_general_rebuttal (generalGoodCharacterEvidenceAdmitted adducedToProveNotGenerallyGood : Bool) : Bool :=
+  (generalGoodCharacterEvidenceAdmitted && adducedToProveNotGenerallyGood)
+theorem evidence_character_general_rebuttal_satisfying_assignment :
+    evidence_character_general_rebuttal true true = true := rfl
+theorem evidence_character_general_rebuttal_depends_on_generalGoodCharacterEvidenceAdmitted :
+    (evidence_character_general_rebuttal false true = false) ∧
+      evidence_character_general_rebuttal true true = true := by constructor <;> rfl
+theorem evidence_character_general_rebuttal_depends_on_adducedToProveNotGenerallyGood :
+    (evidence_character_general_rebuttal true false = false) ∧
+      evidence_character_general_rebuttal true true = true := by constructor <;> rfl
+theorem evidence_character_general_rebuttal_rejecting_assignment :
+    evidence_character_general_rebuttal false false = false := rfl
+
+/- Reviewed on 2026-12-19. Once particular good-character evidence has been admitted, the four rules do not apply to evidence proving directly or by implication lack of good character in that respect.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.8 — Character / section 110 Evidence about character of accused persons / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: a78d0d5b149e5af313284602499330ec1b6d1cecc22ecacc6ff5ecc1dd42083f. -/
+def evidence_character_particular_rebuttal (particularGoodCharacterEvidenceAdmitted adducedToProveNotGoodInSameRespect : Bool) : Bool :=
+  (particularGoodCharacterEvidenceAdmitted && adducedToProveNotGoodInSameRespect)
+theorem evidence_character_particular_rebuttal_satisfying_assignment :
+    evidence_character_particular_rebuttal true true = true := rfl
+theorem evidence_character_particular_rebuttal_depends_on_particularGoodCharacterEvidenceAdmitted :
+    (evidence_character_particular_rebuttal false true = false) ∧
+      evidence_character_particular_rebuttal true true = true := by constructor <;> rfl
+theorem evidence_character_particular_rebuttal_depends_on_adducedToProveNotGoodInSameRespect :
+    (evidence_character_particular_rebuttal true false = false) ∧
+      evidence_character_particular_rebuttal true true = true := by constructor <;> rfl
+theorem evidence_character_particular_rebuttal_rejecting_assignment :
+    evidence_character_particular_rebuttal false false = false := rfl
+
+/- Reviewed on 2026-12-19. The hearsay and tendency rules do not apply to a co-defendant’s opinion about the defendant’s character where the opinion is wholly or substantially based on specialised knowledge from training, study or experience.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.8 — Character / section 111 Evidence about character of co ‑ accused / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 3d555782b4c98ce6ca6c0632ea3d447ae851aa35ebf116b86d54603043619303. -/
+def evidence_character_codefendant_opinion (opinionOnDefendantCharacterAdducedByAnother specialisedKnowledgeFromTrainingStudyOrExperience whollyOrSubstantiallyBased : Bool) : Bool :=
+  (opinionOnDefendantCharacterAdducedByAnother && specialisedKnowledgeFromTrainingStudyOrExperience && whollyOrSubstantiallyBased)
+theorem evidence_character_codefendant_opinion_satisfying_assignment :
+    evidence_character_codefendant_opinion true true true = true := rfl
+theorem evidence_character_codefendant_opinion_depends_on_opinionOnDefendantCharacterAdducedByAnother :
+    (evidence_character_codefendant_opinion false true true = false) ∧
+      evidence_character_codefendant_opinion true true true = true := by constructor <;> rfl
+theorem evidence_character_codefendant_opinion_depends_on_specialisedKnowledgeFromTrainingStudyOrExperience :
+    (evidence_character_codefendant_opinion true false true = false) ∧
+      evidence_character_codefendant_opinion true true true = true := by constructor <;> rfl
+theorem evidence_character_codefendant_opinion_depends_on_whollyOrSubstantiallyBased :
+    (evidence_character_codefendant_opinion true true false = false) ∧
+      evidence_character_codefendant_opinion true true true = true := by constructor <;> rfl
+theorem evidence_character_codefendant_opinion_rejecting_assignment :
+    evidence_character_codefendant_opinion false false false = false := rfl
+
+/- Reviewed on 2026-12-19. If such evidence has been admitted, the hearsay, opinion and tendency rules do not apply to evidence adduced to prove it should not be accepted.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.8 — Character / section 111 Evidence about character of co ‑ accused / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 3d555782b4c98ce6ca6c0632ea3d447ae851aa35ebf116b86d54603043619303. -/
+def evidence_character_discredit_opinion (suchOpinionEvidenceAdmitted adducedToProveShouldNotBeAccepted : Bool) : Bool :=
+  (suchOpinionEvidenceAdmitted && adducedToProveShouldNotBeAccepted)
+theorem evidence_character_discredit_opinion_satisfying_assignment :
+    evidence_character_discredit_opinion true true = true := rfl
+theorem evidence_character_discredit_opinion_depends_on_suchOpinionEvidenceAdmitted :
+    (evidence_character_discredit_opinion false true = false) ∧
+      evidence_character_discredit_opinion true true = true := by constructor <;> rfl
+theorem evidence_character_discredit_opinion_depends_on_adducedToProveShouldNotBeAccepted :
+    (evidence_character_discredit_opinion true false = false) ∧
+      evidence_character_discredit_opinion true true = true := by constructor <;> rfl
+theorem evidence_character_discredit_opinion_rejecting_assignment :
+    evidence_character_discredit_opinion false false = false := rfl
+
+/- Reviewed on 2026-12-19. A defendant must not be cross-examined about matters arising from evidence of a kind referred to in this Part without court leave.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.8 — Character / section 112 Leave required to cross ‑ examine about character of accused or co ‑ accused.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: bbdda86a65ce62fcf36a83b02ee94a2b3137a210afaccb5600749ddf73ae47cd. -/
+def evidence_character_cross_leave_bar (crossExaminingDefendant mattersAriseFromPartEvidence leaveGranted : Bool) : Bool :=
+  (crossExaminingDefendant && mattersAriseFromPartEvidence && (!leaveGranted))
+theorem evidence_character_cross_leave_bar_satisfying_assignment :
+    evidence_character_cross_leave_bar true true false = true := rfl
+theorem evidence_character_cross_leave_bar_depends_on_crossExaminingDefendant :
+    (evidence_character_cross_leave_bar false true false = false) ∧
+      evidence_character_cross_leave_bar true true false = true := by constructor <;> rfl
+theorem evidence_character_cross_leave_bar_depends_on_mattersAriseFromPartEvidence :
+    (evidence_character_cross_leave_bar true false false = false) ∧
+      evidence_character_cross_leave_bar true true false = true := by constructor <;> rfl
+theorem evidence_character_cross_leave_bar_depends_on_leaveGranted :
+    (evidence_character_cross_leave_bar true true false = true) ∧
+      evidence_character_cross_leave_bar true true true = false := by constructor <;> rfl
+theorem evidence_character_cross_leave_bar_rejecting_assignment :
+    evidence_character_cross_leave_bar false false false = false := rfl
+
 def evidence_act_1995_s135_discretionary_refusal_ground_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -10695,5 +10827,89 @@ theorem evidence_credibility_child_knowledge_input_assignments_are_distinct : (b
 theorem evidence_credibility_child_knowledge_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem evidence_credibility_child_knowledge_truth_table_true_count : booleanTrueCount evidence_credibility_child_knowledge_truth_table = 1 := by decide
 theorem evidence_credibility_child_knowledge_truth_table_false_count : booleanFalseCount evidence_credibility_child_knowledge_truth_table = 1 := by decide
+
+def evidence_character_criminal_scope_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [criminalProceeding] =>
+        evidence_character_criminal_scope criminalProceeding
+    | _ => false)
+theorem evidence_character_criminal_scope_truth_table_row_count : evidence_character_criminal_scope_truth_table.length = 2 := by simp [evidence_character_criminal_scope_truth_table, booleanAssignments_length]
+theorem evidence_character_criminal_scope_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem evidence_character_criminal_scope_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem evidence_character_criminal_scope_truth_table_true_count : booleanTrueCount evidence_character_criminal_scope_truth_table = 1 := by decide
+theorem evidence_character_criminal_scope_truth_table_false_count : booleanFalseCount evidence_character_criminal_scope_truth_table = 1 := by decide
+
+def evidence_character_good_character_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [defendantAdduces, adducedToProveGoodGenerally, adducedToProveGoodInParticularRespect] =>
+        evidence_character_good_character defendantAdduces adducedToProveGoodGenerally adducedToProveGoodInParticularRespect
+    | _ => false)
+theorem evidence_character_good_character_truth_table_row_count : evidence_character_good_character_truth_table.length = 8 := by simp [evidence_character_good_character_truth_table, booleanAssignments_length]
+theorem evidence_character_good_character_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_character_good_character_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_character_good_character_truth_table_true_count : booleanTrueCount evidence_character_good_character_truth_table = 3 := by decide
+theorem evidence_character_good_character_truth_table_false_count : booleanFalseCount evidence_character_good_character_truth_table = 5 := by decide
+
+def evidence_character_general_rebuttal_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [generalGoodCharacterEvidenceAdmitted, adducedToProveNotGenerallyGood] =>
+        evidence_character_general_rebuttal generalGoodCharacterEvidenceAdmitted adducedToProveNotGenerallyGood
+    | _ => false)
+theorem evidence_character_general_rebuttal_truth_table_row_count : evidence_character_general_rebuttal_truth_table.length = 4 := by simp [evidence_character_general_rebuttal_truth_table, booleanAssignments_length]
+theorem evidence_character_general_rebuttal_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_character_general_rebuttal_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_character_general_rebuttal_truth_table_true_count : booleanTrueCount evidence_character_general_rebuttal_truth_table = 1 := by decide
+theorem evidence_character_general_rebuttal_truth_table_false_count : booleanFalseCount evidence_character_general_rebuttal_truth_table = 3 := by decide
+
+def evidence_character_particular_rebuttal_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [particularGoodCharacterEvidenceAdmitted, adducedToProveNotGoodInSameRespect] =>
+        evidence_character_particular_rebuttal particularGoodCharacterEvidenceAdmitted adducedToProveNotGoodInSameRespect
+    | _ => false)
+theorem evidence_character_particular_rebuttal_truth_table_row_count : evidence_character_particular_rebuttal_truth_table.length = 4 := by simp [evidence_character_particular_rebuttal_truth_table, booleanAssignments_length]
+theorem evidence_character_particular_rebuttal_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_character_particular_rebuttal_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_character_particular_rebuttal_truth_table_true_count : booleanTrueCount evidence_character_particular_rebuttal_truth_table = 1 := by decide
+theorem evidence_character_particular_rebuttal_truth_table_false_count : booleanFalseCount evidence_character_particular_rebuttal_truth_table = 3 := by decide
+
+def evidence_character_codefendant_opinion_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [opinionOnDefendantCharacterAdducedByAnother, specialisedKnowledgeFromTrainingStudyOrExperience, whollyOrSubstantiallyBased] =>
+        evidence_character_codefendant_opinion opinionOnDefendantCharacterAdducedByAnother specialisedKnowledgeFromTrainingStudyOrExperience whollyOrSubstantiallyBased
+    | _ => false)
+theorem evidence_character_codefendant_opinion_truth_table_row_count : evidence_character_codefendant_opinion_truth_table.length = 8 := by simp [evidence_character_codefendant_opinion_truth_table, booleanAssignments_length]
+theorem evidence_character_codefendant_opinion_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_character_codefendant_opinion_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_character_codefendant_opinion_truth_table_true_count : booleanTrueCount evidence_character_codefendant_opinion_truth_table = 1 := by decide
+theorem evidence_character_codefendant_opinion_truth_table_false_count : booleanFalseCount evidence_character_codefendant_opinion_truth_table = 7 := by decide
+
+def evidence_character_discredit_opinion_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [suchOpinionEvidenceAdmitted, adducedToProveShouldNotBeAccepted] =>
+        evidence_character_discredit_opinion suchOpinionEvidenceAdmitted adducedToProveShouldNotBeAccepted
+    | _ => false)
+theorem evidence_character_discredit_opinion_truth_table_row_count : evidence_character_discredit_opinion_truth_table.length = 4 := by simp [evidence_character_discredit_opinion_truth_table, booleanAssignments_length]
+theorem evidence_character_discredit_opinion_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_character_discredit_opinion_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_character_discredit_opinion_truth_table_true_count : booleanTrueCount evidence_character_discredit_opinion_truth_table = 1 := by decide
+theorem evidence_character_discredit_opinion_truth_table_false_count : booleanFalseCount evidence_character_discredit_opinion_truth_table = 3 := by decide
+
+def evidence_character_cross_leave_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [crossExaminingDefendant, mattersAriseFromPartEvidence, leaveGranted] =>
+        evidence_character_cross_leave_bar crossExaminingDefendant mattersAriseFromPartEvidence leaveGranted
+    | _ => false)
+theorem evidence_character_cross_leave_bar_truth_table_row_count : evidence_character_cross_leave_bar_truth_table.length = 8 := by simp [evidence_character_cross_leave_bar_truth_table, booleanAssignments_length]
+theorem evidence_character_cross_leave_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_character_cross_leave_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_character_cross_leave_bar_truth_table_true_count : booleanTrueCount evidence_character_cross_leave_bar_truth_table = 1 := by decide
+theorem evidence_character_cross_leave_bar_truth_table_false_count : booleanFalseCount evidence_character_cross_leave_bar_truth_table = 7 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

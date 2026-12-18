@@ -1,0 +1,23 @@
+{
+  "evidence_sha256": "4577ca5c3cb194c80ab830b2d446376badead49234ce4484c8bebe6009e6ebec",
+  "specs_sha256": {
+    "evidence_character_109.json": "f54de1b8ed5ec86e7b819ebf8ff1d78b9fc1f4db4b7f31358e31c5c418215320",
+    "evidence_character_110.json": "3490ad0f39f5aa97a9b59cf156f2963807900ba96c0480762bda07ecab3be5b8",
+    "evidence_character_111.json": "e0aa4d60c1649a72478bdc49fc66a04039fffa65a277987aa9a3f22080330f7e",
+    "evidence_character_112.json": "de0cb71227fcc5560f4e20787046ddc408bd5c1bd77ba39f762b3d6d03a48757"
+  },
+  "model_sha256": "f789bbc4ea2ae605e83d2d76169415b2b317585994eb8854e5b1d2aaf2e938fe",
+  "generated_sha256": "6ee36783667774a4c347f14398f72e177970b1e1926f0af50f4f0e399dfb65d1",
+  "cases": {
+    "criminal_scope": 2,
+    "good_character": 8,
+    "general_rebuttal": 4,
+    "particular_rebuttal": 4,
+    "codefendant_opinion": 8,
+    "discredit_opinion": 4,
+    "cross_leave_bar": 8
+  },
+  "assignments": 38,
+  "route_assignments": 128,
+  "limits": "Selected rule disapplications and leave restrictions only. Legal findings and other admissibility rules remain external."
+}

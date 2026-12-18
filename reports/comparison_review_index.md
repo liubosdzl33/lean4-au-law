@@ -2,7 +2,7 @@
 
 This index links recorded comparisons that contain disagreements. Open each report for the assumptions and counterexamples. It does not establish that statutes conflict.
 
-Across 156 reports, 1278 rows provide numeric counts. 121 reports record disagreements. 29 rows are explicitly unbound. 254 rows lack supported counts and 0 reports use an unsupported container.
+Across 157 reports, 1281 rows provide numeric counts. 121 reports record disagreements. 29 rows are explicitly unbound. 255 rows lack supported counts and 0 reports use an unsupported container.
 
 Counts may overlap and include hypothetical assignments. Each report uses its own scope and assumptions. The [machine-readable index](comparison_review_index.json) records input hashes and all report entries.
 

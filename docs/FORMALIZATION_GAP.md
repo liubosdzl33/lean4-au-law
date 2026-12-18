@@ -6,8 +6,8 @@ hashes and matches section text hashes and labels. For version 5 rules it also
 requires the provision key.
 
 The current manifest contains 25 Commonwealth sources and 25,386 extracted
-heading candidates. **1,828** have at least one matching rule and **23,558**
-have none. All **6,782** ledger rules match a heading. These counts describe
+heading candidates. **1,832** have at least one matching rule and **23,554**
+have none. All **6,789** ledger rules match a heading. These counts describe
 the parser and the ledger. A heading with a rule can still contain many
 unmodeled conditions. The figures do not measure the proportion of Australian
 law verified in Lean.
@@ -28,6 +28,10 @@ Lean proofs linking selected screens to the earlier model.
 The [Evidence Act credibility screens](EVIDENCE_CREDIBILITY.md) add nineteen
 source-bound rules across eight headings, with 304 Boolean assignments and
 Lean links to selected earlier screens.
+
+The [Evidence Act character model](EVIDENCE_CHARACTER.md) adds seven
+source-bound rules across four headings, with 38 rule assignments and 128
+route combinations checked in Lean.
 
 The [PDF continuation audit](../reports/pdf_continuations.json) identifies
 blocks whose v5 extraction differs from v6. These counts retain the v5

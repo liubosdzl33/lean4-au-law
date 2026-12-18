@@ -214701,6 +214701,198 @@
       "excerpt_sha256": "67c34b3bdf97d8c2f62a7d55f4665c8a7ad15509c7aa2295f892c46aa210ce8d",
       "reviewed_on": "2026-12-19",
       "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 4 — Persons with specialised knowledge / section 108C Exception: evidence of persons with specialised knowledge / subsection (2)"
+    },
+    {
+      "id": "evidence_character_criminal_scope",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Part 3.8 applies only in a criminal proceeding.",
+      "boolean_inputs": [
+        "criminalProceeding"
+      ],
+      "formula": {
+        "var": "criminalProceeding"
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "109",
+      "provision_key": "v3:4969e32fd6ae18028e83db51834552c92d88a622f886c8feb28a21f6f7a7d324",
+      "extractor_version": 5,
+      "excerpt_sha256": "58ffaf44fd11f1871c475433c7dba7f25adde7f6907d2495e8bc508d1767af78",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.8 — Character / section 109 Application"
+    },
+    {
+      "id": "evidence_character_good_character",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The four listed rules do not apply to evidence adduced by a defendant to prove directly or by implication their good character generally or in a particular respect.",
+      "boolean_inputs": [
+        "defendantAdduces",
+        "adducedToProveGoodGenerally",
+        "adducedToProveGoodInParticularRespect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "defendantAdduces"
+          },
+          {
+            "or": [
+              {
+                "var": "adducedToProveGoodGenerally"
+              },
+              {
+                "var": "adducedToProveGoodInParticularRespect"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "110",
+      "provision_key": "v3:b752806000cac2e24a8883478ff2a4aea4449f94e84a5440d8f02216d4f2f99e",
+      "extractor_version": 5,
+      "excerpt_sha256": "a78d0d5b149e5af313284602499330ec1b6d1cecc22ecacc6ff5ecc1dd42083f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.8 — Character / section 110 Evidence about character of accused persons / subsection (1)"
+    },
+    {
+      "id": "evidence_character_general_rebuttal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Once evidence of generally good character has been admitted, the four rules do not apply to evidence proving directly or by implication that the defendant is not generally of good character.",
+      "boolean_inputs": [
+        "generalGoodCharacterEvidenceAdmitted",
+        "adducedToProveNotGenerallyGood"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "generalGoodCharacterEvidenceAdmitted"
+          },
+          {
+            "var": "adducedToProveNotGenerallyGood"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "110",
+      "provision_key": "v3:b752806000cac2e24a8883478ff2a4aea4449f94e84a5440d8f02216d4f2f99e",
+      "extractor_version": 5,
+      "excerpt_sha256": "a78d0d5b149e5af313284602499330ec1b6d1cecc22ecacc6ff5ecc1dd42083f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.8 — Character / section 110 Evidence about character of accused persons / subsection (2)"
+    },
+    {
+      "id": "evidence_character_particular_rebuttal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Once particular good-character evidence has been admitted, the four rules do not apply to evidence proving directly or by implication lack of good character in that respect.",
+      "boolean_inputs": [
+        "particularGoodCharacterEvidenceAdmitted",
+        "adducedToProveNotGoodInSameRespect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "particularGoodCharacterEvidenceAdmitted"
+          },
+          {
+            "var": "adducedToProveNotGoodInSameRespect"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "110",
+      "provision_key": "v3:b752806000cac2e24a8883478ff2a4aea4449f94e84a5440d8f02216d4f2f99e",
+      "extractor_version": 5,
+      "excerpt_sha256": "a78d0d5b149e5af313284602499330ec1b6d1cecc22ecacc6ff5ecc1dd42083f",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.8 — Character / section 110 Evidence about character of accused persons / subsection (3)"
+    },
+    {
+      "id": "evidence_character_codefendant_opinion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The hearsay and tendency rules do not apply to a co-defendant’s opinion about the defendant’s character where the opinion is wholly or substantially based on specialised knowledge from training, study or experience.",
+      "boolean_inputs": [
+        "opinionOnDefendantCharacterAdducedByAnother",
+        "specialisedKnowledgeFromTrainingStudyOrExperience",
+        "whollyOrSubstantiallyBased"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "opinionOnDefendantCharacterAdducedByAnother"
+          },
+          {
+            "var": "specialisedKnowledgeFromTrainingStudyOrExperience"
+          },
+          {
+            "var": "whollyOrSubstantiallyBased"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "111",
+      "provision_key": "v3:81876e75193abfd1b6d2b3eb75d98e329b7d1e88525b3d1d2cd5781194499722",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d555782b4c98ce6ca6c0632ea3d447ae851aa35ebf116b86d54603043619303",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.8 — Character / section 111 Evidence about character of co ‑ accused / subsection (1)"
+    },
+    {
+      "id": "evidence_character_discredit_opinion",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "If such evidence has been admitted, the hearsay, opinion and tendency rules do not apply to evidence adduced to prove it should not be accepted.",
+      "boolean_inputs": [
+        "suchOpinionEvidenceAdmitted",
+        "adducedToProveShouldNotBeAccepted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "suchOpinionEvidenceAdmitted"
+          },
+          {
+            "var": "adducedToProveShouldNotBeAccepted"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "111",
+      "provision_key": "v3:81876e75193abfd1b6d2b3eb75d98e329b7d1e88525b3d1d2cd5781194499722",
+      "extractor_version": 5,
+      "excerpt_sha256": "3d555782b4c98ce6ca6c0632ea3d447ae851aa35ebf116b86d54603043619303",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.8 — Character / section 111 Evidence about character of co ‑ accused / subsection (2)"
+    },
+    {
+      "id": "evidence_character_cross_leave_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A defendant must not be cross-examined about matters arising from evidence of a kind referred to in this Part without court leave.",
+      "boolean_inputs": [
+        "crossExaminingDefendant",
+        "mattersAriseFromPartEvidence",
+        "leaveGranted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "crossExaminingDefendant"
+          },
+          {
+            "var": "mattersAriseFromPartEvidence"
+          },
+          {
+            "not": {
+              "var": "leaveGranted"
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "112",
+      "provision_key": "v3:c91ef68866ec189de3c08bd440c8d8a05b01b08e4278423d0b6d68f76416ed5f",
+      "extractor_version": 5,
+      "excerpt_sha256": "bbdda86a65ce62fcf36a83b02ee94a2b3137a210afaccb5600749ddf73ae47cd",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.8 — Character / section 112 Leave required to cross ‑ examine about character of accused or co ‑ accused"
     }
   ]
 }

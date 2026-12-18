@@ -1,0 +1,61 @@
+{
+  "drafts_sha256": "c06c45d455cd76e231f18153323c119ae91a7c99fb472a8895342bb88f43c274",
+  "model_sha256": "f789bbc4ea2ae605e83d2d76169415b2b317585994eb8854e5b1d2aaf2e938fe",
+  "checks_sha256": "b249b70114d1ba6cab5b5018156dd6ba9cc043e19c2f27973d574969522d8e08",
+  "comparisons": [
+    {
+      "section": "110_1",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 338,
+        "generated_tokens": 214,
+        "elapsed_ms": 2471.85,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "110_3",
+      "status": "no valid draft",
+      "usage": {
+        "attempts": 4,
+        "prompt_tokens": 1706,
+        "generated_tokens": 494,
+        "elapsed_ms": 6102.64,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "111_1",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 381,
+        "generated_tokens": 202,
+        "elapsed_ms": 2333.46,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "112",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 336,
+        "generated_tokens": 174,
+        "elapsed_ms": 2137.16,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Section 110 compares the good-character and same-respect rebuttal routes. Section 111 compares the co-defendant opinion route. Section 112 compares the cross-examination leave bar. Drafts remain unreviewed."
+}

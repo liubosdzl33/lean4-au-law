@@ -1,0 +1,79 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "111",
+  "provision_key": "v3:81876e75193abfd1b6d2b3eb75d98e329b7d1e88525b3d1d2cd5781194499722",
+  "provision_sha256": "3d555782b4c98ce6ca6c0632ea3d447ae851aa35ebf116b86d54603043619303",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "111": {
+      "start": 0,
+      "end": 608,
+      "sha256": "3d555782b4c98ce6ca6c0632ea3d447ae851aa35ebf116b86d54603043619303"
+    },
+    "111(1)": {
+      "start": 45,
+      "end": 426,
+      "sha256": "cb9a1a001973f145a584ddcb00473cded63df2f42e917b8c768934162b92e326"
+    },
+    "111(2)": {
+      "start": 427,
+      "end": 608,
+      "sha256": "d4bc22fa4cb31e1018f23fef4a542c683878f5a8e6ccf43574bb03315fc8d920"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_character_codefendant_opinion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "opinionOnDefendantCharacterAdducedByAnother",
+        "specialisedKnowledgeFromTrainingStudyOrExperience",
+        "whollyOrSubstantiallyBased"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "opinionOnDefendantCharacterAdducedByAnother"
+          },
+          {
+            "var": "specialisedKnowledgeFromTrainingStudyOrExperience"
+          },
+          {
+            "var": "whollyOrSubstantiallyBased"
+          }
+        ]
+      },
+      "review_note": "The hearsay and tendency rules do not apply to a co-defendant\u2019s opinion about the defendant\u2019s character where the opinion is wholly or substantially based on specialised knowledge from training, study or experience.",
+      "passage_ids": [
+        "111(1)"
+      ]
+    },
+    {
+      "id": "evidence_character_discredit_opinion",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "suchOpinionEvidenceAdmitted",
+        "adducedToProveShouldNotBeAccepted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "suchOpinionEvidenceAdmitted"
+          },
+          {
+            "var": "adducedToProveShouldNotBeAccepted"
+          }
+        ]
+      },
+      "review_note": "If such evidence has been admitted, the hearsay, opinion and tendency rules do not apply to evidence adduced to prove it should not be accepted.",
+      "passage_ids": [
+        "111(2)"
+      ]
+    }
+  ]
+}

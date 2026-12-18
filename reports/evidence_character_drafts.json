@@ -1,0 +1,479 @@
+{
+  "config": {
+    "source_key": "evidence-act-1995",
+    "version_id": "C2025C00340",
+    "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+    "model": "qwen3:8b",
+    "jobs": {
+      "110_1": {
+        "task": "When are the four rules disapplied for a defendant's good character evidence?",
+        "inputs": [
+          "defendant_adduces",
+          "good_generally",
+          "good_particular"
+        ]
+      },
+      "110_3": {
+        "task": "When does the particular-character rebuttal exception apply?",
+        "inputs": [
+          "particular_good_admitted",
+          "same_respect_rebuttal"
+        ]
+      },
+      "111_1": {
+        "task": "When do the hearsay and tendency rules not apply to a co-defendant's character opinion?",
+        "inputs": [
+          "codefendant_character_opinion",
+          "specialised_knowledge",
+          "based_on_knowledge"
+        ]
+      },
+      "112": {
+        "task": "When does section 112 prohibit cross-examination of a defendant?",
+        "inputs": [
+          "cross_examining_defendant",
+          "matters_from_part",
+          "leave_granted"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "110_1": {
+      "binding": {
+        "section": "110",
+        "focus": "1",
+        "start": 48,
+        "end": 313,
+        "sha256": "b4070764445187fe425df17f4bcd1605c567ef3aff148a5c09d1d7b6c68d7e0f"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2471.85,
+            "prompt_sha256": "a2a0a01b9f69ac33e76b6ab490597c9002f71de0643f7cff6900f4cf2667ba50",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 338,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 214,
+            "load_duration_ns": 132901558,
+            "input_vocabulary": [
+              "defendant_adduces",
+              "good_generally",
+              "good_particular"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "defendant_adduces_good_character",
+        "meaning": "true means the defendant adduces evidence to prove they are a person of good character, either generally or in a particular respect",
+        "inputs": [
+          "defendant_adduces",
+          "good_generally",
+          "good_particular"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "defendant_adduces",
+              "value": true
+            },
+            {
+              "input": "good_generally",
+              "value": true
+            }
+          ],
+          [
+            {
+              "input": "defendant_adduces",
+              "value": true
+            },
+            {
+              "input": "good_particular",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the rules apply only when the evidence is adduced by the defendant",
+          "the evidence must be relevant to the defendant's good character",
+          "the rules do not apply if the evidence is used to prove good character directly or by implication"
+        ]
+      },
+      "formula": {
+        "or": [
+          {
+            "and": [
+              {
+                "var": "defendant_adduces"
+              },
+              {
+                "var": "good_generally"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "defendant_adduces"
+              },
+              {
+                "var": "good_particular"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 264,
+        "sha256": "48429655556673baa6ebf91482296bb357f71871ebfd67822b2c993bbfa25eab",
+        "truth_table_rows": 8,
+        "true_rows": 3
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_defendant_adduces_good_character (arg_defendant_adduces arg_good_generally arg_good_particular : Bool) : Bool :=\n  ((arg_defendant_adduces && arg_good_generally) || (arg_defendant_adduces && arg_good_particular))\ntheorem candidate_defendant_adduces_good_character_has_true_case : candidate_defendant_adduces_good_character true false true = true := by decide\ntheorem candidate_defendant_adduces_good_character_has_false_case : candidate_defendant_adduces_good_character false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "110_3": {
+      "binding": {
+        "section": "110",
+        "focus": "3",
+        "start": 665,
+        "end": 1036,
+        "sha256": "376990c5c1ce70b24683bffd1d2da72477ef8fdf451246a6152df818541933a2"
+      },
+      "status": "failed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1739.95,
+            "prompt_sha256": "0f6764f92b1366618b27e537d42b4013074a7e627f1d76927f04b4f0261f0995",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 355,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 132,
+            "load_duration_ns": 133614962,
+            "input_vocabulary": [
+              "particular_good_admitted",
+              "same_respect_rebuttal"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "particular_good_admitted",
+            "meaning": "true means the evidence of good character in a particular respect has been admitted",
+            "inputs": [
+              "particular_good_admitted"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "particular_good_admitted",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the condition does not address the rebuttal mechanism itself, only the admission of good character evidence",
+              "the application of the rebuttal exception depends on additional legal principles not modeled here"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1396.01,
+            "prompt_sha256": "811ac74738565d449cbf0e9d94e9e67f4052ac9927fb35dad49667463727db83",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 483,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 117,
+            "load_duration_ns": 137489548,
+            "input_vocabulary": [
+              "particular_good_admitted",
+              "same_respect_rebuttal"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "particular_good_admitted",
+            "meaning": "true means the evidence of good character in a particular respect has been admitted",
+            "inputs": [
+              "particular_good_admitted"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "particular_good_admitted",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "the condition does not address the rebuttal mechanism itself, only the admission of good character evidence",
+              "the application of the rebuttal exception depends on additional legal principles not modeled here"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1571.54,
+            "prompt_sha256": "6d878484f40895cdafc6454891edd922861d99f7979ea507be6999fd2cfc1539",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 390,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 132,
+            "load_duration_ns": 130775560,
+            "input_vocabulary": [
+              "particular_good_admitted",
+              "same_respect_rebuttal"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "particular_good_admitted",
+            "meaning": "the evidence of particular good character has been admitted",
+            "inputs": [
+              "particular_good_admitted"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "particular_good_admitted",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "same_respect_rebuttal is not modeled as a condition in this gate",
+              "the relationship between particular_good_admitted and same_respect_rebuttal is not explicitly modeled"
+            ]
+          }
+        },
+        {
+          "usage": {
+            "elapsed_ms": 1395.14,
+            "prompt_sha256": "ca20404a23ad29f41d730c67d8d1e38e2f9fb43964342cf2870685917bede69f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 478,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 113,
+            "load_duration_ns": 132974974,
+            "input_vocabulary": [
+              "particular_good_admitted",
+              "same_respect_rebuttal"
+            ]
+          },
+          "error": "declare exactly the supplied inputs",
+          "candidate": {
+            "name": "particular_character_rebuttal_applies",
+            "meaning": "the particular-character rebuttal exception applies",
+            "inputs": [
+              "particular_good_admitted"
+            ],
+            "any_of": [
+              [
+                {
+                  "input": "particular_good_admitted",
+                  "value": true
+                }
+              ]
+            ],
+            "evidence": "L1",
+            "limitations": [
+              "same_respect_rebuttal is not modeled as a condition in this gate",
+              "the relationship between particular_good_admitted and same_respect_rebuttal is not explicitly modeled"
+            ]
+          }
+        }
+      ]
+    },
+    "111_1": {
+      "binding": {
+        "section": "111",
+        "focus": "1",
+        "start": 45,
+        "end": 427,
+        "sha256": "8fe767d5dd456b772acd2896dbb95e6a73813487fd909597692a135a24f11a3a"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2333.46,
+            "prompt_sha256": "8adab22a6e5504ab96a4da1efdc8f3fd862579816a09ccf6b3148da32965e867",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 381,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 202,
+            "load_duration_ns": 136299678,
+            "input_vocabulary": [
+              "codefendant_character_opinion",
+              "specialised_knowledge",
+              "based_on_knowledge"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "co_defendant_character_opinion",
+        "meaning": "true means the hearsay and tendency rules do not apply to a co-defendant's character opinion",
+        "inputs": [
+          "codefendant_character_opinion",
+          "specialised_knowledge",
+          "based_on_knowledge"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "codefendant_character_opinion",
+              "value": true
+            },
+            {
+              "input": "specialised_knowledge",
+              "value": true
+            },
+            {
+              "input": "based_on_knowledge",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the specific defendant reference in the source text",
+          "does not model the legal context of 'another defendant' beyond the identifier",
+          "does not model the distinction between 'defendant' and 'co-defendant'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "codefendant_character_opinion"
+          },
+          {
+            "var": "specialised_knowledge"
+          },
+          {
+            "var": "based_on_knowledge"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 313,
+        "sha256": "2c57690f872ad191aedff52b2a747e6725310ba0249e5ee91b7151cf52b9f0b6",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_co_defendant_character_opinion (arg_codefendant_character_opinion arg_specialised_knowledge arg_based_on_knowledge : Bool) : Bool :=\n  (arg_codefendant_character_opinion && arg_specialised_knowledge && arg_based_on_knowledge)\ntheorem candidate_co_defendant_character_opinion_has_true_case : candidate_co_defendant_character_opinion true true true = true := by decide\ntheorem candidate_co_defendant_character_opinion_has_false_case : candidate_co_defendant_character_opinion false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "112": {
+      "binding": {
+        "section": "112",
+        "focus": "",
+        "start": 0,
+        "end": 224,
+        "sha256": "bbdda86a65ce62fcf36a83b02ee94a2b3137a210afaccb5600749ddf73ae47cd"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2137.16,
+            "prompt_sha256": "909516b548eb2595a92cebe85fba15af56c95e6016cea96e29281c0291966a0f",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 336,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 174,
+            "load_duration_ns": 137755810,
+            "input_vocabulary": [
+              "cross_examining_defendant",
+              "matters_from_part",
+              "leave_granted"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "prohibits_cross_examination",
+        "meaning": "true means cross-examination is prohibited",
+        "inputs": [
+          "cross_examining_defendant",
+          "matters_from_part",
+          "leave_granted"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "cross_examining_defendant",
+              "value": true
+            },
+            {
+              "input": "matters_from_part",
+              "value": true
+            },
+            {
+              "input": "leave_granted",
+              "value": false
+            }
+          ]
+        ],
+        "evidence": "L1, L2",
+        "limitations": [
+          "does not model the specific kind of evidence referred to in this Part",
+          "does not model the court's discretion in granting leave",
+          "does not model the context of the cross-examination"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "cross_examining_defendant"
+          },
+          {
+            "var": "matters_from_part"
+          },
+          {
+            "not": {
+              "var": "leave_granted"
+            }
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 224,
+        "sha256": "bbdda86a65ce62fcf36a83b02ee94a2b3137a210afaccb5600749ddf73ae47cd",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_prohibits_cross_examination (arg_cross_examining_defendant arg_matters_from_part arg_leave_granted : Bool) : Bool :=\n  (arg_cross_examining_defendant && arg_matters_from_part && (!arg_leave_granted))\ntheorem candidate_prohibits_cross_examination_has_true_case : candidate_prohibits_cross_examination true true false = true := by decide\ntheorem candidate_prohibits_cross_examination_has_false_case : candidate_prohibits_cross_examination false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}

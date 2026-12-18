@@ -126,6 +126,23 @@ kbd { border: 1px solid var(--line); padding: 1px 5px; border-radius: 3px; backg
 .steps li:first-child { border-top: 1px solid var(--line); }
 .steps li > span { font: 700 .82rem var(--mono); color: var(--accent); padding-top: 4px; }
 .steps li p { color: var(--muted); font-size: .95rem; }
+.method-evidence {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 4vw, 48px);
+  padding: 0 0 40px;
+}
+.method-evidence h3, .method-evidence h4 { margin: 6px 0 10px; }
+.method-evidence p { color: var(--muted); }
+.method-measurements { border: 1px solid var(--line); background: var(--surface); padding: 18px 22px; }
+.method-measurements dl { margin: 0 0 12px; }
+.method-measurements dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.method-measurements dt { font-weight: 700; }
+.method-measurements dd { margin: 0; color: var(--muted); }
+.method-measurements p { font-size: .95rem; }
+@media (max-width: 720px) {
+  .method-evidence { grid-template-columns: 1fr; padding-bottom: 25px; }
+}
 .notice { display: flex; align-items: flex-start; gap: 13px; padding: 15px 18px; border: 1px solid var(--line); border-left: 4px solid var(--accent-bright); background: var(--surface); color: var(--muted); margin-block: 25px; font-size: .95rem; }
 .notice svg { color: var(--accent); margin-top: 2px; }
 .notice strong { color: var(--ink); }

@@ -51,6 +51,11 @@ try {
   assert.match(await trail.getByRole('link', { name: /Read review specification/ }).getAttribute('href'), /review_specs/);
   assert.match(await trail.getByRole('link', { name: /Inspect Lean source/ }).getAttribute('href'), /#\/source\/evidence-act-1995%3A.*&line=\d+/);
   await page.getByRole('heading', { name: 'Choose a reading path' }).waitFor();
+  const method = page.locator('#method');
+  await method.getByRole('heading', { name: 'How local AI helps' }).waitFor();
+  await method.getByText('10/10 JSON responses parsed').waitFor();
+  assert.match(await method.getByRole('link', { name: 'Read the drafting workflow' }).getAttribute('href'), /#\/docs\/segment_campaign/);
+  assert.equal(await method.getByRole('link', { name: 'Explore model benchmarks' }).getAttribute('href'), '#/benchmarks');
   await page.getByRole('navigation', { name: 'On this overview' }).getByRole('link', { name: 'Posters' }).click();
   assert.match(page.url(), /#\/\?section=posters/);
   await page.reload();

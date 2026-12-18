@@ -235,8 +235,28 @@ function Home({ section }: { section: string | null }) {
             <a className="text-link" href={docHref('conflict_checks')}>Read about conflict checks <Icon name="arrow" size={17}/></a>
           </div>
         </div>
-        <ol className="steps">{[['Pin the source','Record the official compilation and its hash.'],['Review the conditions','Inspect provisions, exceptions and assumptions.'],['Check in Lean','Build definitions and proofs for the selected encoding.'],['Test interactions','Compare explicitly modeled rules using stated assumptions.']].map(([title, text], i) =>
+        <ol className="steps">{[['Pin the source','Record the official compilation and its hash.'],['Draft and review','Local models propose conditions. Review the text, exceptions and assumptions.'],['Check in Lean','Build definitions and proofs for the selected encoding.'],['Test interactions','Compare explicitly modeled rules using stated assumptions.']].map(([title, text], i) =>
           <li key={title}><span>0{i + 1}</span><div><strong>{title}</strong><p>{text}</p></div></li>)}</ol>
+      </div>
+      <div className="page-width method-evidence">
+        <div>
+          <div className="overline">MODEL EVIDENCE</div>
+          <h3>How local AI helps</h3>
+          <p>The drafting pipeline uses locally hosted models to propose rules from bounded source segments. A proposal can compile and still miss a legal condition. Review the source and assumptions before treating it as a reviewed model.</p>
+          <div className="walk-links">
+            <a className="text-link" href={docHref('segment_campaign')}>Read the drafting workflow <Icon name="arrow" size={16}/></a>
+            <a className="text-link" href="#/benchmarks">Explore model benchmarks <Icon name="arrow" size={16}/></a>
+          </div>
+        </div>
+        <div className="method-measurements">
+          <h4>Ten-source benchmark</h4>
+          <dl>
+            <div><dt>Local Qwen3 8B</dt><dd>{comparison.totals.qwen3_8b.valid_json}/{comparison.totals.qwen3_8b.attempts} JSON responses parsed</dd></div>
+            <div><dt>Local matrix</dt><dd>{matrix.models} model tags across {matrix.sources} sources</dd></div>
+          </dl>
+          <p>JSON parsing measures output format. The benchmark also records a Luna CLI comparison with different usage accounting.</p>
+          <a className="text-link" href={docHref('benchmark')}>Read benchmark methods <Icon name="arrow" size={16}/></a>
+        </div>
       </div>
     </section>
     <ExamplePreview/>

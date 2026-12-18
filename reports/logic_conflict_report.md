@@ -5298,3 +5298,11 @@ The [House model](../docs/CONSTITUTION_HOUSE.md) adds sections 22–30. The
 strict rounding threshold, Original State minimum, population exclusion,
 first-election proviso, constitutional limits, division boundaries and elector
 qualification. These checks cover configured interactions only.
+
+## Constitution House elections and proceedings
+
+The [elections model](../docs/CONSTITUTION_HOUSE_ELECTIONS.md) adds sections
+31–40. The [interaction checks](rule_conflict_checks.json) screen writ timing
+and fallback, historical qualification conditions, resignation, absence,
+quorum and the Speaker's casting vote. These checks cover configured
+interactions only.

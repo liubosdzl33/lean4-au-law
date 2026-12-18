@@ -36361,6 +36361,116 @@
               "sha256": "19aa189ed3127a47949fedbc6be1b718281c21b404d487d85a900686ff873174"
             }
           }
+        },
+        "31": {
+          "provision_key": "v3:69554069bd485cbeb160b925d4ad4e42150128ff34a181af6e420b91285425d2",
+          "text_sha256": "4b4876323d538487299d85d95b3128147269a42d45b38e64362aa1970247044a",
+          "passages": {
+            "31": {
+              "start": 0,
+              "end": 346,
+              "sha256": "4b4876323d538487299d85d95b3128147269a42d45b38e64362aa1970247044a"
+            }
+          }
+        },
+        "32": {
+          "provision_key": "v3:c2b3c1f6b8661894c4f4dfffe7432092c2e76f9915d223838c58405a938edb62",
+          "text_sha256": "1f4be708a6a81bd83188fe74873ab38fce9cb24be9ce87a1eb92897621a5c0f8",
+          "passages": {
+            "32": {
+              "start": 0,
+              "end": 331,
+              "sha256": "1f4be708a6a81bd83188fe74873ab38fce9cb24be9ce87a1eb92897621a5c0f8"
+            }
+          }
+        },
+        "33": {
+          "provision_key": "v3:552944cb389044f4e7e268633bbbb4369916dd4926bf1b33e9d592ea382aea30",
+          "text_sha256": "22879c87e1d559ad969a278dfbc5e70862fad485b4a44642349da81562788567",
+          "passages": {
+            "33": {
+              "start": 0,
+              "end": 270,
+              "sha256": "22879c87e1d559ad969a278dfbc5e70862fad485b4a44642349da81562788567"
+            }
+          }
+        },
+        "34": {
+          "provision_key": "v3:38005607c9cfaccfb244a98581d03934b0efbac4e63bc77d1b3c8570ca04f33c",
+          "text_sha256": "667cae0334a1466f6b05bf0a89a2d0cc3d925e27f978193ca6c407be7403101d",
+          "passages": {
+            "34": {
+              "start": 0,
+              "end": 721,
+              "sha256": "667cae0334a1466f6b05bf0a89a2d0cc3d925e27f978193ca6c407be7403101d"
+            }
+          }
+        },
+        "35": {
+          "provision_key": "v3:b6c4123d565ef60fefa7c02e35a075af1d5e3fe6017dc17d09cca30b82dc3199",
+          "text_sha256": "1a4cebe21437b9eb8372575c3917457ed7d5ed677cf56cdc7980ea686f46d1d6",
+          "passages": {
+            "35": {
+              "start": 0,
+              "end": 487,
+              "sha256": "1a4cebe21437b9eb8372575c3917457ed7d5ed677cf56cdc7980ea686f46d1d6"
+            }
+          }
+        },
+        "36": {
+          "provision_key": "v3:eacb262123c72c934945c19e069ddfaeb868451e94409488b4e95ef9b9bed5d0",
+          "text_sha256": "a10399dba59ca62286a469a4d5d144c22e8c720e5dca70167a5f91f6c06fc15f",
+          "passages": {
+            "36": {
+              "start": 0,
+              "end": 155,
+              "sha256": "a10399dba59ca62286a469a4d5d144c22e8c720e5dca70167a5f91f6c06fc15f"
+            }
+          }
+        },
+        "37": {
+          "provision_key": "v3:bea0e20593a67b3e6268e98efd6a51faf88404ab4185ef5ee3b5f244d07c211b",
+          "text_sha256": "2b9251e46166b4a4e81758d03d49946852269fed4f245f586d8f0604c3dcdda3",
+          "passages": {
+            "37": {
+              "start": 0,
+              "end": 232,
+              "sha256": "2b9251e46166b4a4e81758d03d49946852269fed4f245f586d8f0604c3dcdda3"
+            }
+          }
+        },
+        "38": {
+          "provision_key": "v3:160ead8d12eeff81279839c4e9cf53ee6f81fa3ec4483be8774bfea65372f963",
+          "text_sha256": "3f89ee0081de4413aac75ee101422cc19d3e7a1ed61d51842e46a1ea8f0e8b36",
+          "passages": {
+            "38": {
+              "start": 0,
+              "end": 196,
+              "sha256": "3f89ee0081de4413aac75ee101422cc19d3e7a1ed61d51842e46a1ea8f0e8b36"
+            }
+          }
+        },
+        "39": {
+          "provision_key": "v3:d1d54ac3e73f0b42089611a9aed21fe50539ce8a1d7a72b0ed685bb4e28ad8a8",
+          "text_sha256": "f25211af9d9c9147c6e9b9f4a3e9032babbf7617fd551a306e1b48e4aeb8118d",
+          "passages": {
+            "39": {
+              "start": 0,
+              "end": 242,
+              "sha256": "f25211af9d9c9147c6e9b9f4a3e9032babbf7617fd551a306e1b48e4aeb8118d"
+            }
+          }
+        },
+        "40": {
+          "provision_key": "v3:023c5f50211b36115a85e686d9899a68d50b8fde79cac2d7188fe26d426482be",
+          "text_sha256": "832f5ba8156ce56533efba6fe59b4e08479291ce3de347a54f9a9b3583c2fe71",
+          "passages": {
+            "40": {
+              "start": 0,
+              "end": 260,
+              "sha256": "832f5ba8156ce56533efba6fe59b4e08479291ce3de347a54f9a9b3583c2fe71"
+            }
+          }
         }
       },
       "rule_passages": {
@@ -36696,6 +36806,78 @@
         ],
         "constitution_24_proportion": [
           "24"
+        ],
+        "constitution_31_state_elections": [
+          "31"
+        ],
+        "constitution_32_writ_power": [
+          "32"
+        ],
+        "constitution_32_deadline": [
+          "32"
+        ],
+        "constitution_32_days": [
+          "32"
+        ],
+        "constitution_33_speaker": [
+          "33"
+        ],
+        "constitution_33_fallback": [
+          "33"
+        ],
+        "constitution_34_default": [
+          "34"
+        ],
+        "constitution_34_subject": [
+          "34"
+        ],
+        "constitution_34_age": [
+          "34"
+        ],
+        "constitution_34_residence": [
+          "34"
+        ],
+        "constitution_34_naturalisation": [
+          "34"
+        ],
+        "constitution_35_elect": [
+          "35"
+        ],
+        "constitution_35_cease": [
+          "35"
+        ],
+        "constitution_35_remove": [
+          "35"
+        ],
+        "constitution_35_resign": [
+          "35"
+        ],
+        "constitution_36_acting": [
+          "36"
+        ],
+        "constitution_37_resign": [
+          "37"
+        ],
+        "constitution_38_vacancy": [
+          "38"
+        ],
+        "constitution_38_months": [
+          "38"
+        ],
+        "constitution_39_default": [
+          "39"
+        ],
+        "constitution_39_divisor": [
+          "39"
+        ],
+        "constitution_40_majority": [
+          "40"
+        ],
+        "constitution_40_casting": [
+          "40"
+        ],
+        "constitution_40_casting_votes": [
+          "40"
         ]
       }
     },

@@ -1,5 +1,5 @@
 {
-  "scenarios_sha256": "d883b130c9aba4c2251dded968e0d266fe7a23089ec3085e3ff64cc587bde6a8",
+  "scenarios_sha256": "4254814e0f4ed82757e9b0985c42a169d6a8bcac9b68445fd07ea1280c6c4c4e",
   "checks": [
     {
       "id": "business-raw-proceedings",
@@ -23476,6 +23476,202 @@
           "source_key": "commonwealth-of-australia-constitution-act",
           "provision": "30",
           "sha256": "df818bc365e1538eacd47aae14894f1a62d7d9a50e797c376225dcbd38988f8c"
+        }
+      ]
+    },
+    {
+      "id": "constitution-house-state-law-limit",
+      "interpretation": "State election law remains subject to the Constitution.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 4,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_31_state_elections",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "31",
+          "sha256": "a9f27418055bb02fa35bcdc90015490c5ee4c53b9c4467d52baad656db6f3606"
+        }
+      ]
+    },
+    {
+      "id": "constitution-general-writ-event",
+      "interpretation": "The deadline runs from expiry or proclaimed dissolution.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 3,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_32_deadline",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "32",
+          "sha256": "16d41b2de69448109615c79209170d1638d3d9b60fdaf54a8dd5ebac49e203cc"
+        }
+      ]
+    },
+    {
+      "id": "constitution-vacancy-writ-exclusivity",
+      "interpretation": "The Speaker duty and Governor-General fallback have exclusive availability conditions.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 1,
+      "barred": 3,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_33_fallback",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "33",
+          "sha256": "6795685ebbcd9f922a9455e34fdbc23adcab2cc7599795128e9e4879be350b87"
+        },
+        {
+          "id": "constitution_33_speaker",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "33",
+          "sha256": "557c8033ec937eb3fb5a03e37d19b2d20b2d8803820ac54529e648b1df0ef11f"
+        }
+      ]
+    },
+    {
+      "id": "constitution-member-default-age",
+      "interpretation": "The historical default requires the specified age.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 1,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_34_default",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "34",
+          "sha256": "313ecd2ca069c84fa8a8a3978a1537084dd4b1b38383847b8fbabd279bb5a35d"
+        }
+      ]
+    },
+    {
+      "id": "constitution-subject-naturalisation",
+      "interpretation": "The naturalisation route requires the five-year period.",
+      "expect": "disjoint",
+      "assignments": 8,
+      "enabled": 5,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_34_subject",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "34",
+          "sha256": "34f95220fa707de467d9bc0d2f50e71764af713037b582cbe184dd5ec1488340"
+        }
+      ]
+    },
+    {
+      "id": "constitution-speaker-resign-writing",
+      "interpretation": "Speaker resignation requires writing.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_35_resign",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "35",
+          "sha256": "009b320005e43de966f021cd522c7ce91ced7d17377c6c61b6610b25d62b2101"
+        }
+      ]
+    },
+    {
+      "id": "constitution-member-resign-writing",
+      "interpretation": "Member resignation requires writing.",
+      "expect": "disjoint",
+      "assignments": 32,
+      "enabled": 8,
+      "barred": 16,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_37_resign",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "37",
+          "sha256": "a6c93d691e4c640de11dc49d4200a28c4e8f5ffd359d1c706cd95f987f3bd651"
+        }
+      ]
+    },
+    {
+      "id": "constitution-house-absence-permission",
+      "interpretation": "Absence with House permission does not trigger vacancy.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_38_vacancy",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "38",
+          "sha256": "03e3b8bf82e681620c51b20dc47b6ec16b3769527eb2505c1bb313168c0e4862"
+        }
+      ]
+    },
+    {
+      "id": "constitution-house-quorum-default",
+      "interpretation": "The one-third quorum is the default until Parliament otherwise provides.",
+      "expect": "disjoint",
+      "assignments": 4,
+      "enabled": 1,
+      "barred": 2,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_39_default",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "39",
+          "sha256": "10d07bf098e44effe178397c049799fe09ed4013bfdbf17bbc6e31f8c629ba0a"
+        }
+      ]
+    },
+    {
+      "id": "constitution-house-casting-tie",
+      "interpretation": "The Speaker has a casting vote only on equality.",
+      "expect": "disjoint",
+      "assignments": 2,
+      "enabled": 1,
+      "barred": 1,
+      "overlap": 0,
+      "witnesses": [],
+      "matches_expectation": true,
+      "rules": [
+        {
+          "id": "constitution_40_casting",
+          "source_key": "commonwealth-of-australia-constitution-act",
+          "provision": "40",
+          "sha256": "9e95d6716c9d05badfca46396fa4507b79b59d234193b673c28bdd91056fa5f1"
         }
       ]
     }

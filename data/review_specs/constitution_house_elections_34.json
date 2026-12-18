@@ -1,0 +1,118 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "34",
+  "provision_key": "v3:38005607c9cfaccfb244a98581d03934b0efbac4e63bc77d1b3c8570ca04f33c",
+  "provision_sha256": "667cae0334a1466f6b05bf0a89a2d0cc3d925e27f978193ca6c407be7403101d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "34": {
+      "start": 0,
+      "end": 721,
+      "sha256": "667cae0334a1466f6b05bf0a89a2d0cc3d925e27f978193ca6c407be7403101d"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_34_default",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "ageMet",
+        "electorOrQualified",
+        "residenceMet",
+        "subjectMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "ageMet"
+          },
+          {
+            "var": "electorOrQualified"
+          },
+          {
+            "var": "residenceMet"
+          },
+          {
+            "var": "subjectMet"
+          }
+        ]
+      },
+      "review_note": "The original default qualifications apply until Parliament otherwise provides.",
+      "passage_ids": [
+        "34"
+      ]
+    },
+    {
+      "id": "constitution_34_subject",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "naturalBornSubject",
+        "naturalisedUnderListedLaw",
+        "naturalisationPeriodMet"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "naturalBornSubject"
+          },
+          {
+            "and": [
+              {
+                "var": "naturalisedUnderListedLaw"
+              },
+              {
+                "var": "naturalisationPeriodMet"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "The historical subject qualification is natural-born status or the specified period of naturalisation under a listed law.",
+      "passage_ids": [
+        "34"
+      ]
+    },
+    {
+      "id": "constitution_34_age",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 21,
+      "unit": "years",
+      "review_note": "The historical default requires full age twenty-one.",
+      "passage_ids": [
+        "34"
+      ]
+    },
+    {
+      "id": "constitution_34_residence",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 3,
+      "unit": "years",
+      "review_note": "The historical default requires at least three years of residence within the Commonwealth as existing when chosen.",
+      "passage_ids": [
+        "34"
+      ]
+    },
+    {
+      "id": "constitution_34_naturalisation",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 5,
+      "unit": "years",
+      "review_note": "The historical naturalisation route requires at least five years.",
+      "passage_ids": [
+        "34"
+      ]
+    }
+  ]
+}

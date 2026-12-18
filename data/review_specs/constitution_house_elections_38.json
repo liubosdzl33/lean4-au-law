@@ -1,0 +1,53 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "38",
+  "provision_key": "v3:160ead8d12eeff81279839c4e9cf53ee6f81fa3ec4483be8774bfea65372f963",
+  "provision_sha256": "3f89ee0081de4413aac75ee101422cc19d3e7a1ed61d51842e46a1ea8f0e8b36",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "38": {
+      "start": 0,
+      "end": 196,
+      "sha256": "3f89ee0081de4413aac75ee101422cc19d3e7a1ed61d51842e46a1ea8f0e8b36"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_38_vacancy",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "failedTwoConsecutiveMonthsInSession",
+        "withoutPermission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "failedTwoConsecutiveMonthsInSession"
+          },
+          {
+            "var": "withoutPermission"
+          }
+        ]
+      },
+      "review_note": "Failure to attend for two consecutive months of a session without House permission vacates the seat.",
+      "passage_ids": [
+        "38"
+      ]
+    },
+    {
+      "id": "constitution_38_months",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 2,
+      "unit": "months",
+      "review_note": "The absence period is two consecutive months of a session.",
+      "passage_ids": [
+        "38"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "39",
+  "provision_key": "v3:d1d54ac3e73f0b42089611a9aed21fe50539ce8a1d7a72b0ed685bb4e28ad8a8",
+  "provision_sha256": "f25211af9d9c9147c6e9b9f4a3e9032babbf7617fd551a306e1b48e4aeb8118d",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "39": {
+      "start": 0,
+      "end": 242,
+      "sha256": "f25211af9d9c9147c6e9b9f4a3e9032babbf7617fd551a306e1b48e4aeb8118d"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_39_default",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "quorumMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "quorumMet"
+          }
+        ]
+      },
+      "review_note": "Until Parliament otherwise provides, at least one-third of the whole House is required for a meeting to exercise its powers.",
+      "passage_ids": [
+        "39"
+      ]
+    },
+    {
+      "id": "constitution_39_divisor",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 3,
+      "unit": "parts",
+      "review_note": "The default quorum is at least one-third of the whole number of members.",
+      "passage_ids": [
+        "39"
+      ]
+    }
+  ]
+}

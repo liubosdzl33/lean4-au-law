@@ -1,0 +1,131 @@
+{
+  "model_sha256": "d22702b05986af15f79b303a6c8e638137d3a026f21c54813ab849eaf609323b",
+  "spec_sha256": {
+    "31": "41b2d85906941b588a583c26e364caa2312a340b6a830629194dfbe3b10b6b93",
+    "32": "f1805a3c83134db58a0d00181b13c985b052ea6ddfccf4da326ebf8643c94548",
+    "33": "d415394b12aed3fcfa7d502f2e5834990f9e5060962d58d89afd2fedecdc70ad",
+    "34": "b0e527d5655e3ad9812ad3928c7166c6fec4a7745cf5b1b0ca16b1c10cb3dd7e",
+    "35": "73f933e557a138cc3e3ca9b5511a5e23ad513f5d76fa0a14f65bb99fd4455fad",
+    "36": "c54d6e1aa4b36b3a2770929ad78b65e51482ba8af871e0d8274d6a37ec58ac84",
+    "37": "c1cd184f5703fe6343e5dd4a5cf94292102d779eb4ce78a8386a985f89090dc6",
+    "38": "6d63c5bc9b0ccb0e1dee04e9b4f232f2c9c51bbb20c0b801c2a405a9344324b6",
+    "39": "601354eabb912e93be1031baa4969c030d33f151cfea31fe62bac01b749d2d36",
+    "40": "0c479722d94061bad5a5fda6fd57884c0d2a813c18abc7c6034650132b790f15"
+  },
+  "draft_sha256": "ab6d4d49f414dc3248a9526dfffae2dc1ddfeeeb982de630097ee661f72891ba",
+  "checks": [
+    {
+      "scenario": "stateLaw31",
+      "assignments": 8
+    },
+    {
+      "scenario": "speakerWrit33",
+      "assignments": 8
+    },
+    {
+      "scenario": "fallback33",
+      "assignments": 8
+    },
+    {
+      "scenario": "power32",
+      "assignments": 2
+    },
+    {
+      "scenario": "cease35",
+      "assignments": 2
+    },
+    {
+      "scenario": "remove35",
+      "assignments": 2
+    },
+    {
+      "scenario": "writ32",
+      "assignments": 24
+    },
+    {
+      "scenario": "qualification34",
+      "assignments": 192
+    },
+    {
+      "scenario": "elect35",
+      "assignments": 4
+    },
+    {
+      "scenario": "resign35",
+      "assignments": 4
+    },
+    {
+      "scenario": "acting36",
+      "assignments": 4
+    },
+    {
+      "scenario": "resign37",
+      "assignments": 24
+    },
+    {
+      "scenario": "absence38",
+      "assignments": 10
+    },
+    {
+      "scenario": "quorum39",
+      "assignments": 200
+    },
+    {
+      "scenario": "vote40",
+      "assignments": 108
+    },
+    {
+      "scenario": "casting40",
+      "assignments": 108
+    }
+  ],
+  "draft_review": [
+    {
+      "provision": "31",
+      "note": "State election laws apply as nearly as practicable until Parliament otherwise provides, subject to the Constitution."
+    },
+    {
+      "provision": "32",
+      "note": "The Governor-General in Council may cause writs to issue. After the first election the ten-day limit runs from expiry or proclamation of dissolution."
+    },
+    {
+      "provision": "33",
+      "note": "The Speaker issues vacancy writs. If there is no Speaker or the Speaker is absent from the Commonwealth, the Governor-General in Council may issue one."
+    },
+    {
+      "provision": "34",
+      "note": "The historical default has age, elector, residence and subject-status requirements. The naturalisation route requires five years under a listed law."
+    },
+    {
+      "provision": "35",
+      "note": "The House elects a Speaker before other business and on vacancy. Office ends on ceasing to be a member; removal and written resignation are separate routes."
+    },
+    {
+      "provision": "36",
+      "note": "The House may choose a member to act before or during the Speaker's absence."
+    },
+    {
+      "provision": "37",
+      "note": "Written resignation goes to the Speaker or, if there is no Speaker or the Speaker is absent from the Commonwealth, to the Governor-General."
+    },
+    {
+      "provision": "38",
+      "note": "The seat becomes vacant after two consecutive months of a session without attendance or House permission."
+    },
+    {
+      "provision": "39",
+      "note": "The default quorum is at least one-third of the whole House until Parliament otherwise provides."
+    },
+    {
+      "provision": "40",
+      "note": "The Speaker has no ordinary vote. An equal count permits a casting vote."
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 3709,
+    "generated_tokens": 1674,
+    "load_duration_ns": 1358664376,
+    "total_duration_ns": 18722757879
+  },
+  "limits": "Historical qualifications, legal findings and calendar periods are supplied. Finite checks do not establish legal correctness."
+}

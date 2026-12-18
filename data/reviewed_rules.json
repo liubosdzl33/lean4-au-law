@@ -184767,6 +184767,586 @@
       "excerpt_sha256": "a025dae60b99c70ae75f9dfe1eaf7f457814ed9ceecda6069f3cf9d5df52dc13",
       "reviewed_on": "2026-12-18",
       "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 24 Constitution of House of Representatives."
+    },
+    {
+      "id": "constitution_31_state_elections",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "State laws for elections to the more numerous House apply as nearly as practicable until Parliament otherwise provides, subject to the Constitution.",
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "subjectToConstitution",
+        "practicable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "subjectToConstitution"
+          },
+          {
+            "var": "practicable"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "31",
+      "provision_key": "v3:69554069bd485cbeb160b925d4ad4e42150128ff34a181af6e420b91285425d2",
+      "extractor_version": 5,
+      "excerpt_sha256": "4b4876323d538487299d85d95b3128147269a42d45b38e64362aa1970247044a",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 31 Application of State laws."
+    },
+    {
+      "id": "constitution_32_writ_power",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Governor-General in Council may cause general-election writs to be issued.",
+      "boolean_inputs": [
+        "governorGeneralInCouncil"
+      ],
+      "formula": {
+        "var": "governorGeneralInCouncil"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "32",
+      "provision_key": "v3:c2b3c1f6b8661894c4f4dfffe7432092c2e76f9915d223838c58405a938edb62",
+      "extractor_version": 5,
+      "excerpt_sha256": "1f4be708a6a81bd83188fe74873ab38fce9cb24be9ce87a1eb92897621a5c0f8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 32 Writs for general election."
+    },
+    {
+      "id": "constitution_32_deadline",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "After the first general election, the writ deadline runs from expiry or proclamation of dissolution.",
+      "boolean_inputs": [
+        "afterFirst",
+        "expiry",
+        "dissolutionProclaimed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterFirst"
+          },
+          {
+            "or": [
+              {
+                "var": "expiry"
+              },
+              {
+                "var": "dissolutionProclaimed"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "32",
+      "provision_key": "v3:c2b3c1f6b8661894c4f4dfffe7432092c2e76f9915d223838c58405a938edb62",
+      "extractor_version": 5,
+      "excerpt_sha256": "1f4be708a6a81bd83188fe74873ab38fce9cb24be9ce87a1eb92897621a5c0f8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 32 Writs for general election."
+    },
+    {
+      "id": "constitution_32_days",
+      "kind": "reviewed_natural_constant",
+      "review_note": "General-election writs must issue within ten days of the applicable event.",
+      "unit": "days",
+      "value": 10,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "32",
+      "provision_key": "v3:c2b3c1f6b8661894c4f4dfffe7432092c2e76f9915d223838c58405a938edb62",
+      "extractor_version": 5,
+      "excerpt_sha256": "1f4be708a6a81bd83188fe74873ab38fce9cb24be9ce87a1eb92897621a5c0f8",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 32 Writs for general election."
+    },
+    {
+      "id": "constitution_33_speaker",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Speaker shall issue a writ for a House vacancy when available.",
+      "boolean_inputs": [
+        "vacancy",
+        "speakerAvailable"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "vacancy"
+          },
+          {
+            "var": "speakerAvailable"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "33",
+      "provision_key": "v3:552944cb389044f4e7e268633bbbb4369916dd4926bf1b33e9d592ea382aea30",
+      "extractor_version": 5,
+      "excerpt_sha256": "22879c87e1d559ad969a278dfbc5e70862fad485b4a44642349da81562788567",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 33 Writs for vacancies."
+    },
+    {
+      "id": "constitution_33_fallback",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Governor-General in Council may issue the writ if there is no Speaker or the Speaker is absent from the Commonwealth.",
+      "boolean_inputs": [
+        "vacancy",
+        "noSpeaker",
+        "speakerAbsentCommonwealth"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "vacancy"
+          },
+          {
+            "or": [
+              {
+                "var": "noSpeaker"
+              },
+              {
+                "var": "speakerAbsentCommonwealth"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "33",
+      "provision_key": "v3:552944cb389044f4e7e268633bbbb4369916dd4926bf1b33e9d592ea382aea30",
+      "extractor_version": 5,
+      "excerpt_sha256": "22879c87e1d559ad969a278dfbc5e70862fad485b4a44642349da81562788567",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 33 Writs for vacancies."
+    },
+    {
+      "id": "constitution_34_default",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The original default qualifications apply until Parliament otherwise provides.",
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "ageMet",
+        "electorOrQualified",
+        "residenceMet",
+        "subjectMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "ageMet"
+          },
+          {
+            "var": "electorOrQualified"
+          },
+          {
+            "var": "residenceMet"
+          },
+          {
+            "var": "subjectMet"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "34",
+      "provision_key": "v3:38005607c9cfaccfb244a98581d03934b0efbac4e63bc77d1b3c8570ca04f33c",
+      "extractor_version": 5,
+      "excerpt_sha256": "667cae0334a1466f6b05bf0a89a2d0cc3d925e27f978193ca6c407be7403101d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 34 Qualifications of members."
+    },
+    {
+      "id": "constitution_34_subject",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The historical subject qualification is natural-born status or the specified period of naturalisation under a listed law.",
+      "boolean_inputs": [
+        "naturalBornSubject",
+        "naturalisedUnderListedLaw",
+        "naturalisationPeriodMet"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "naturalBornSubject"
+          },
+          {
+            "and": [
+              {
+                "var": "naturalisedUnderListedLaw"
+              },
+              {
+                "var": "naturalisationPeriodMet"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "34",
+      "provision_key": "v3:38005607c9cfaccfb244a98581d03934b0efbac4e63bc77d1b3c8570ca04f33c",
+      "extractor_version": 5,
+      "excerpt_sha256": "667cae0334a1466f6b05bf0a89a2d0cc3d925e27f978193ca6c407be7403101d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 34 Qualifications of members."
+    },
+    {
+      "id": "constitution_34_age",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The historical default requires full age twenty-one.",
+      "unit": "years",
+      "value": 21,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "34",
+      "provision_key": "v3:38005607c9cfaccfb244a98581d03934b0efbac4e63bc77d1b3c8570ca04f33c",
+      "extractor_version": 5,
+      "excerpt_sha256": "667cae0334a1466f6b05bf0a89a2d0cc3d925e27f978193ca6c407be7403101d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 34 Qualifications of members."
+    },
+    {
+      "id": "constitution_34_residence",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The historical default requires at least three years of residence within the Commonwealth as existing when chosen.",
+      "unit": "years",
+      "value": 3,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "34",
+      "provision_key": "v3:38005607c9cfaccfb244a98581d03934b0efbac4e63bc77d1b3c8570ca04f33c",
+      "extractor_version": 5,
+      "excerpt_sha256": "667cae0334a1466f6b05bf0a89a2d0cc3d925e27f978193ca6c407be7403101d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 34 Qualifications of members."
+    },
+    {
+      "id": "constitution_34_naturalisation",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The historical naturalisation route requires at least five years.",
+      "unit": "years",
+      "value": 5,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "34",
+      "provision_key": "v3:38005607c9cfaccfb244a98581d03934b0efbac4e63bc77d1b3c8570ca04f33c",
+      "extractor_version": 5,
+      "excerpt_sha256": "667cae0334a1466f6b05bf0a89a2d0cc3d925e27f978193ca6c407be7403101d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 34 Qualifications of members."
+    },
+    {
+      "id": "constitution_35_elect",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The House chooses a member as Speaker before other business and whenever the office is vacant.",
+      "boolean_inputs": [
+        "beforeOtherBusiness",
+        "vacancyInOffice"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "beforeOtherBusiness"
+          },
+          {
+            "var": "vacancyInOffice"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "35",
+      "provision_key": "v3:b6c4123d565ef60fefa7c02e35a075af1d5e3fe6017dc17d09cca30b82dc3199",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a4cebe21437b9eb8372575c3917457ed7d5ed677cf56cdc7980ea686f46d1d6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 35 Election of Speaker."
+    },
+    {
+      "id": "constitution_35_cease",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Speaker ceases to hold office on ceasing to be a member.",
+      "boolean_inputs": [
+        "ceasedMember"
+      ],
+      "formula": {
+        "var": "ceasedMember"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "35",
+      "provision_key": "v3:b6c4123d565ef60fefa7c02e35a075af1d5e3fe6017dc17d09cca30b82dc3199",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a4cebe21437b9eb8372575c3917457ed7d5ed677cf56cdc7980ea686f46d1d6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 35 Election of Speaker."
+    },
+    {
+      "id": "constitution_35_remove",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The House may remove the Speaker by vote.",
+      "boolean_inputs": [
+        "houseVote"
+      ],
+      "formula": {
+        "var": "houseVote"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "35",
+      "provision_key": "v3:b6c4123d565ef60fefa7c02e35a075af1d5e3fe6017dc17d09cca30b82dc3199",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a4cebe21437b9eb8372575c3917457ed7d5ed677cf56cdc7980ea686f46d1d6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 35 Election of Speaker."
+    },
+    {
+      "id": "constitution_35_resign",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Speaker may resign office or seat in writing to the Governor-General.",
+      "boolean_inputs": [
+        "writing",
+        "addressedGovernorGeneral"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writing"
+          },
+          {
+            "var": "addressedGovernorGeneral"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "35",
+      "provision_key": "v3:b6c4123d565ef60fefa7c02e35a075af1d5e3fe6017dc17d09cca30b82dc3199",
+      "extractor_version": 5,
+      "excerpt_sha256": "1a4cebe21437b9eb8372575c3917457ed7d5ed677cf56cdc7980ea686f46d1d6",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 35 Election of Speaker."
+    },
+    {
+      "id": "constitution_36_acting",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Before or during absence the House may choose a member to perform the Speaker’s duties.",
+      "boolean_inputs": [
+        "beforeOrDuringAbsence",
+        "memberChosen"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "beforeOrDuringAbsence"
+          },
+          {
+            "var": "memberChosen"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "36",
+      "provision_key": "v3:eacb262123c72c934945c19e069ddfaeb868451e94409488b4e95ef9b9bed5d0",
+      "extractor_version": 5,
+      "excerpt_sha256": "a10399dba59ca62286a469a4d5d144c22e8c720e5dca70167a5f91f6c06fc15f",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 36 Absence of Speaker."
+    },
+    {
+      "id": "constitution_37_resign",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A member resigns in writing to the Speaker, or to the Governor-General if there is no Speaker or the Speaker is absent from the Commonwealth.",
+      "boolean_inputs": [
+        "writing",
+        "toSpeaker",
+        "noSpeaker",
+        "speakerAbsentCommonwealth",
+        "toGovernorGeneral"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writing"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": {
+                      "or": [
+                        {
+                          "var": "noSpeaker"
+                        },
+                        {
+                          "var": "speakerAbsentCommonwealth"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "var": "toSpeaker"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "or": [
+                      {
+                        "var": "noSpeaker"
+                      },
+                      {
+                        "var": "speakerAbsentCommonwealth"
+                      }
+                    ]
+                  },
+                  {
+                    "var": "toGovernorGeneral"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "37",
+      "provision_key": "v3:bea0e20593a67b3e6268e98efd6a51faf88404ab4185ef5ee3b5f244d07c211b",
+      "extractor_version": 5,
+      "excerpt_sha256": "2b9251e46166b4a4e81758d03d49946852269fed4f245f586d8f0604c3dcdda3",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 37 Resignation of member."
+    },
+    {
+      "id": "constitution_38_vacancy",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Failure to attend for two consecutive months of a session without House permission vacates the seat.",
+      "boolean_inputs": [
+        "failedTwoConsecutiveMonthsInSession",
+        "withoutPermission"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "failedTwoConsecutiveMonthsInSession"
+          },
+          {
+            "var": "withoutPermission"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "38",
+      "provision_key": "v3:160ead8d12eeff81279839c4e9cf53ee6f81fa3ec4483be8774bfea65372f963",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f89ee0081de4413aac75ee101422cc19d3e7a1ed61d51842e46a1ea8f0e8b36",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 38 Vacancy by absence."
+    },
+    {
+      "id": "constitution_38_months",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The absence period is two consecutive months of a session.",
+      "unit": "months",
+      "value": 2,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "38",
+      "provision_key": "v3:160ead8d12eeff81279839c4e9cf53ee6f81fa3ec4483be8774bfea65372f963",
+      "extractor_version": 5,
+      "excerpt_sha256": "3f89ee0081de4413aac75ee101422cc19d3e7a1ed61d51842e46a1ea8f0e8b36",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 38 Vacancy by absence."
+    },
+    {
+      "id": "constitution_39_default",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Until Parliament otherwise provides, at least one-third of the whole House is required for a meeting to exercise its powers.",
+      "boolean_inputs": [
+        "notOtherwiseProvided",
+        "quorumMet"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "notOtherwiseProvided"
+          },
+          {
+            "var": "quorumMet"
+          }
+        ]
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "39",
+      "provision_key": "v3:d1d54ac3e73f0b42089611a9aed21fe50539ce8a1d7a72b0ed685bb4e28ad8a8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f25211af9d9c9147c6e9b9f4a3e9032babbf7617fd551a306e1b48e4aeb8118d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 39 Quorum."
+    },
+    {
+      "id": "constitution_39_divisor",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The default quorum is at least one-third of the whole number of members.",
+      "unit": "parts",
+      "value": 3,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "39",
+      "provision_key": "v3:d1d54ac3e73f0b42089611a9aed21fe50539ce8a1d7a72b0ed685bb4e28ad8a8",
+      "extractor_version": 5,
+      "excerpt_sha256": "f25211af9d9c9147c6e9b9f4a3e9032babbf7617fd551a306e1b48e4aeb8118d",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 39 Quorum."
+    },
+    {
+      "id": "constitution_40_majority",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Questions are determined by a majority of votes other than that of the Speaker.",
+      "boolean_inputs": [
+        "majorityExcludingSpeaker"
+      ],
+      "formula": {
+        "var": "majorityExcludingSpeaker"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "40",
+      "provision_key": "v3:023c5f50211b36115a85e686d9899a68d50b8fde79cac2d7188fe26d426482be",
+      "extractor_version": 5,
+      "excerpt_sha256": "832f5ba8156ce56533efba6fe59b4e08479291ce3de347a54f9a9b3583c2fe71",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 40 Voting in House of Representatives."
+    },
+    {
+      "id": "constitution_40_casting",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The Speaker has a casting vote only when the numbers are equal.",
+      "boolean_inputs": [
+        "votesEqual"
+      ],
+      "formula": {
+        "var": "votesEqual"
+      },
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "40",
+      "provision_key": "v3:023c5f50211b36115a85e686d9899a68d50b8fde79cac2d7188fe26d426482be",
+      "extractor_version": 5,
+      "excerpt_sha256": "832f5ba8156ce56533efba6fe59b4e08479291ce3de347a54f9a9b3583c2fe71",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 40 Voting in House of Representatives."
+    },
+    {
+      "id": "constitution_40_casting_votes",
+      "kind": "reviewed_natural_constant",
+      "review_note": "The Speaker has a casting vote on equality.",
+      "unit": "votes",
+      "value": 1,
+      "source_key": "commonwealth-of-australia-constitution-act",
+      "provision": "40",
+      "provision_key": "v3:023c5f50211b36115a85e686d9899a68d50b8fde79cac2d7188fe26d426482be",
+      "extractor_version": 5,
+      "excerpt_sha256": "832f5ba8156ce56533efba6fe59b4e08479291ce3de347a54f9a9b3583c2fe71",
+      "reviewed_on": "2026-12-18",
+      "locator": "Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 40 Voting in House of Representatives."
     }
   ]
 }

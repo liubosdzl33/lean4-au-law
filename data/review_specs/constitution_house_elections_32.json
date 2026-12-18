@@ -1,0 +1,76 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "32",
+  "provision_key": "v3:c2b3c1f6b8661894c4f4dfffe7432092c2e76f9915d223838c58405a938edb62",
+  "provision_sha256": "1f4be708a6a81bd83188fe74873ab38fce9cb24be9ce87a1eb92897621a5c0f8",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "32": {
+      "start": 0,
+      "end": 331,
+      "sha256": "1f4be708a6a81bd83188fe74873ab38fce9cb24be9ce87a1eb92897621a5c0f8"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_32_writ_power",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "governorGeneralInCouncil"
+      ],
+      "formula": {
+        "var": "governorGeneralInCouncil"
+      },
+      "review_note": "The Governor-General in Council may cause general-election writs to be issued.",
+      "passage_ids": [
+        "32"
+      ]
+    },
+    {
+      "id": "constitution_32_deadline",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "afterFirst",
+        "expiry",
+        "dissolutionProclaimed"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "afterFirst"
+          },
+          {
+            "or": [
+              {
+                "var": "expiry"
+              },
+              {
+                "var": "dissolutionProclaimed"
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "After the first general election, the writ deadline runs from expiry or proclamation of dissolution.",
+      "passage_ids": [
+        "32"
+      ]
+    },
+    {
+      "id": "constitution_32_days",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 10,
+      "unit": "days",
+      "review_note": "General-election writs must issue within ten days of the applicable event.",
+      "passage_ids": [
+        "32"
+      ]
+    }
+  ]
+}

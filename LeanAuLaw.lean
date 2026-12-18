@@ -544,3 +544,5 @@ import LeanAuLaw.Commonwealth.ConstitutionSenateRotation
 import LeanAuLaw.Commonwealth.ConstitutionSenateMembers
 
 import LeanAuLaw.Commonwealth.ConstitutionHouse
+
+import LeanAuLaw.Commonwealth.ConstitutionHouseElections

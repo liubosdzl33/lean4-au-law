@@ -1750,6 +1750,390 @@ theorem constitution_24_proportion_depends_on_stateProportion :
 theorem constitution_24_proportion_rejecting_assignment :
     constitution_24_proportion false = false := rfl
 
+/- Reviewed on 2026-12-18. State laws for elections to the more numerous House apply as nearly as practicable until Parliament otherwise provides, subject to the Constitution.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 31 Application of State laws..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 4b4876323d538487299d85d95b3128147269a42d45b38e64362aa1970247044a. -/
+def constitution_31_state_elections (notOtherwiseProvided subjectToConstitution practicable : Bool) : Bool :=
+  (notOtherwiseProvided && subjectToConstitution && practicable)
+theorem constitution_31_state_elections_satisfying_assignment :
+    constitution_31_state_elections true true true = true := rfl
+theorem constitution_31_state_elections_depends_on_notOtherwiseProvided :
+    (constitution_31_state_elections false true true = false) ∧
+      constitution_31_state_elections true true true = true := by constructor <;> rfl
+theorem constitution_31_state_elections_depends_on_subjectToConstitution :
+    (constitution_31_state_elections true false true = false) ∧
+      constitution_31_state_elections true true true = true := by constructor <;> rfl
+theorem constitution_31_state_elections_depends_on_practicable :
+    (constitution_31_state_elections true true false = false) ∧
+      constitution_31_state_elections true true true = true := by constructor <;> rfl
+theorem constitution_31_state_elections_rejecting_assignment :
+    constitution_31_state_elections false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Governor-General in Council may cause general-election writs to be issued.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 32 Writs for general election..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 1f4be708a6a81bd83188fe74873ab38fce9cb24be9ce87a1eb92897621a5c0f8. -/
+def constitution_32_writ_power (governorGeneralInCouncil : Bool) : Bool :=
+  governorGeneralInCouncil
+theorem constitution_32_writ_power_satisfying_assignment :
+    constitution_32_writ_power true = true := rfl
+theorem constitution_32_writ_power_depends_on_governorGeneralInCouncil :
+    (constitution_32_writ_power false = false) ∧
+      constitution_32_writ_power true = true := by constructor <;> rfl
+theorem constitution_32_writ_power_rejecting_assignment :
+    constitution_32_writ_power false = false := rfl
+
+/- Reviewed on 2026-12-18. After the first general election, the writ deadline runs from expiry or proclamation of dissolution.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 32 Writs for general election..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 1f4be708a6a81bd83188fe74873ab38fce9cb24be9ce87a1eb92897621a5c0f8. -/
+def constitution_32_deadline (afterFirst expiry dissolutionProclaimed : Bool) : Bool :=
+  (afterFirst && (expiry || dissolutionProclaimed))
+theorem constitution_32_deadline_satisfying_assignment :
+    constitution_32_deadline true false true = true := rfl
+theorem constitution_32_deadline_depends_on_afterFirst :
+    (constitution_32_deadline false false true = false) ∧
+      constitution_32_deadline true false true = true := by constructor <;> rfl
+theorem constitution_32_deadline_depends_on_expiry :
+    (constitution_32_deadline true false false = false) ∧
+      constitution_32_deadline true true false = true := by constructor <;> rfl
+theorem constitution_32_deadline_depends_on_dissolutionProclaimed :
+    (constitution_32_deadline true false false = false) ∧
+      constitution_32_deadline true false true = true := by constructor <;> rfl
+theorem constitution_32_deadline_rejecting_assignment :
+    constitution_32_deadline false false false = false := rfl
+
+/- Reviewed on 2026-12-18. General-election writs must issue within ten days of the applicable event.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 32 Writs for general election..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 1f4be708a6a81bd83188fe74873ab38fce9cb24be9ce87a1eb92897621a5c0f8. -/
+/-- The source amount is expressed in days. -/
+def constitution_32_days : Nat := 10
+theorem constitution_32_days_equals_10 : constitution_32_days = 10 := rfl
+
+/- Reviewed on 2026-12-18. The Speaker shall issue a writ for a House vacancy when available.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 33 Writs for vacancies..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 22879c87e1d559ad969a278dfbc5e70862fad485b4a44642349da81562788567. -/
+def constitution_33_speaker (vacancy speakerAvailable : Bool) : Bool :=
+  (vacancy && speakerAvailable)
+theorem constitution_33_speaker_satisfying_assignment :
+    constitution_33_speaker true true = true := rfl
+theorem constitution_33_speaker_depends_on_vacancy :
+    (constitution_33_speaker false true = false) ∧
+      constitution_33_speaker true true = true := by constructor <;> rfl
+theorem constitution_33_speaker_depends_on_speakerAvailable :
+    (constitution_33_speaker true false = false) ∧
+      constitution_33_speaker true true = true := by constructor <;> rfl
+theorem constitution_33_speaker_rejecting_assignment :
+    constitution_33_speaker false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Governor-General in Council may issue the writ if there is no Speaker or the Speaker is absent from the Commonwealth.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 33 Writs for vacancies..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 22879c87e1d559ad969a278dfbc5e70862fad485b4a44642349da81562788567. -/
+def constitution_33_fallback (vacancy noSpeaker speakerAbsentCommonwealth : Bool) : Bool :=
+  (vacancy && (noSpeaker || speakerAbsentCommonwealth))
+theorem constitution_33_fallback_satisfying_assignment :
+    constitution_33_fallback true false true = true := rfl
+theorem constitution_33_fallback_depends_on_vacancy :
+    (constitution_33_fallback false false true = false) ∧
+      constitution_33_fallback true false true = true := by constructor <;> rfl
+theorem constitution_33_fallback_depends_on_noSpeaker :
+    (constitution_33_fallback true false false = false) ∧
+      constitution_33_fallback true true false = true := by constructor <;> rfl
+theorem constitution_33_fallback_depends_on_speakerAbsentCommonwealth :
+    (constitution_33_fallback true false false = false) ∧
+      constitution_33_fallback true false true = true := by constructor <;> rfl
+theorem constitution_33_fallback_rejecting_assignment :
+    constitution_33_fallback false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The original default qualifications apply until Parliament otherwise provides.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 34 Qualifications of members..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 667cae0334a1466f6b05bf0a89a2d0cc3d925e27f978193ca6c407be7403101d. -/
+def constitution_34_default (notOtherwiseProvided ageMet electorOrQualified residenceMet subjectMet : Bool) : Bool :=
+  (notOtherwiseProvided && ageMet && electorOrQualified && residenceMet && subjectMet)
+theorem constitution_34_default_satisfying_assignment :
+    constitution_34_default true true true true true = true := rfl
+theorem constitution_34_default_depends_on_notOtherwiseProvided :
+    (constitution_34_default false true true true true = false) ∧
+      constitution_34_default true true true true true = true := by constructor <;> rfl
+theorem constitution_34_default_depends_on_ageMet :
+    (constitution_34_default true false true true true = false) ∧
+      constitution_34_default true true true true true = true := by constructor <;> rfl
+theorem constitution_34_default_depends_on_electorOrQualified :
+    (constitution_34_default true true false true true = false) ∧
+      constitution_34_default true true true true true = true := by constructor <;> rfl
+theorem constitution_34_default_depends_on_residenceMet :
+    (constitution_34_default true true true false true = false) ∧
+      constitution_34_default true true true true true = true := by constructor <;> rfl
+theorem constitution_34_default_depends_on_subjectMet :
+    (constitution_34_default true true true true false = false) ∧
+      constitution_34_default true true true true true = true := by constructor <;> rfl
+theorem constitution_34_default_rejecting_assignment :
+    constitution_34_default false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The historical subject qualification is natural-born status or the specified period of naturalisation under a listed law.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 34 Qualifications of members..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 667cae0334a1466f6b05bf0a89a2d0cc3d925e27f978193ca6c407be7403101d. -/
+def constitution_34_subject (naturalBornSubject naturalisedUnderListedLaw naturalisationPeriodMet : Bool) : Bool :=
+  (naturalBornSubject || (naturalisedUnderListedLaw && naturalisationPeriodMet))
+theorem constitution_34_subject_satisfying_assignment :
+    constitution_34_subject false true true = true := rfl
+theorem constitution_34_subject_depends_on_naturalBornSubject :
+    (constitution_34_subject false false false = false) ∧
+      constitution_34_subject true false false = true := by constructor <;> rfl
+theorem constitution_34_subject_depends_on_naturalisedUnderListedLaw :
+    (constitution_34_subject false false true = false) ∧
+      constitution_34_subject false true true = true := by constructor <;> rfl
+theorem constitution_34_subject_depends_on_naturalisationPeriodMet :
+    (constitution_34_subject false true false = false) ∧
+      constitution_34_subject false true true = true := by constructor <;> rfl
+theorem constitution_34_subject_rejecting_assignment :
+    constitution_34_subject false false false = false := rfl
+
+/- Reviewed on 2026-12-18. The historical default requires full age twenty-one.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 34 Qualifications of members..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 667cae0334a1466f6b05bf0a89a2d0cc3d925e27f978193ca6c407be7403101d. -/
+/-- The source amount is expressed in years. -/
+def constitution_34_age : Nat := 21
+theorem constitution_34_age_equals_21 : constitution_34_age = 21 := rfl
+
+/- Reviewed on 2026-12-18. The historical default requires at least three years of residence within the Commonwealth as existing when chosen.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 34 Qualifications of members..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 667cae0334a1466f6b05bf0a89a2d0cc3d925e27f978193ca6c407be7403101d. -/
+/-- The source amount is expressed in years. -/
+def constitution_34_residence : Nat := 3
+theorem constitution_34_residence_equals_3 : constitution_34_residence = 3 := rfl
+
+/- Reviewed on 2026-12-18. The historical naturalisation route requires at least five years.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 34 Qualifications of members..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 667cae0334a1466f6b05bf0a89a2d0cc3d925e27f978193ca6c407be7403101d. -/
+/-- The source amount is expressed in years. -/
+def constitution_34_naturalisation : Nat := 5
+theorem constitution_34_naturalisation_equals_5 : constitution_34_naturalisation = 5 := rfl
+
+/- Reviewed on 2026-12-18. The House chooses a member as Speaker before other business and whenever the office is vacant.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 35 Election of Speaker..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 1a4cebe21437b9eb8372575c3917457ed7d5ed677cf56cdc7980ea686f46d1d6. -/
+def constitution_35_elect (beforeOtherBusiness vacancyInOffice : Bool) : Bool :=
+  (beforeOtherBusiness || vacancyInOffice)
+theorem constitution_35_elect_satisfying_assignment :
+    constitution_35_elect false true = true := rfl
+theorem constitution_35_elect_depends_on_beforeOtherBusiness :
+    (constitution_35_elect false false = false) ∧
+      constitution_35_elect true false = true := by constructor <;> rfl
+theorem constitution_35_elect_depends_on_vacancyInOffice :
+    (constitution_35_elect false false = false) ∧
+      constitution_35_elect false true = true := by constructor <;> rfl
+theorem constitution_35_elect_rejecting_assignment :
+    constitution_35_elect false false = false := rfl
+
+/- Reviewed on 2026-12-18. The Speaker ceases to hold office on ceasing to be a member.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 35 Election of Speaker..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 1a4cebe21437b9eb8372575c3917457ed7d5ed677cf56cdc7980ea686f46d1d6. -/
+def constitution_35_cease (ceasedMember : Bool) : Bool :=
+  ceasedMember
+theorem constitution_35_cease_satisfying_assignment :
+    constitution_35_cease true = true := rfl
+theorem constitution_35_cease_depends_on_ceasedMember :
+    (constitution_35_cease false = false) ∧
+      constitution_35_cease true = true := by constructor <;> rfl
+theorem constitution_35_cease_rejecting_assignment :
+    constitution_35_cease false = false := rfl
+
+/- Reviewed on 2026-12-18. The House may remove the Speaker by vote.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 35 Election of Speaker..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 1a4cebe21437b9eb8372575c3917457ed7d5ed677cf56cdc7980ea686f46d1d6. -/
+def constitution_35_remove (houseVote : Bool) : Bool :=
+  houseVote
+theorem constitution_35_remove_satisfying_assignment :
+    constitution_35_remove true = true := rfl
+theorem constitution_35_remove_depends_on_houseVote :
+    (constitution_35_remove false = false) ∧
+      constitution_35_remove true = true := by constructor <;> rfl
+theorem constitution_35_remove_rejecting_assignment :
+    constitution_35_remove false = false := rfl
+
+/- Reviewed on 2026-12-18. The Speaker may resign office or seat in writing to the Governor-General.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 35 Election of Speaker..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 1a4cebe21437b9eb8372575c3917457ed7d5ed677cf56cdc7980ea686f46d1d6. -/
+def constitution_35_resign (writing addressedGovernorGeneral : Bool) : Bool :=
+  (writing && addressedGovernorGeneral)
+theorem constitution_35_resign_satisfying_assignment :
+    constitution_35_resign true true = true := rfl
+theorem constitution_35_resign_depends_on_writing :
+    (constitution_35_resign false true = false) ∧
+      constitution_35_resign true true = true := by constructor <;> rfl
+theorem constitution_35_resign_depends_on_addressedGovernorGeneral :
+    (constitution_35_resign true false = false) ∧
+      constitution_35_resign true true = true := by constructor <;> rfl
+theorem constitution_35_resign_rejecting_assignment :
+    constitution_35_resign false false = false := rfl
+
+/- Reviewed on 2026-12-18. Before or during absence the House may choose a member to perform the Speaker’s duties.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 36 Absence of Speaker..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: a10399dba59ca62286a469a4d5d144c22e8c720e5dca70167a5f91f6c06fc15f. -/
+def constitution_36_acting (beforeOrDuringAbsence memberChosen : Bool) : Bool :=
+  (beforeOrDuringAbsence && memberChosen)
+theorem constitution_36_acting_satisfying_assignment :
+    constitution_36_acting true true = true := rfl
+theorem constitution_36_acting_depends_on_beforeOrDuringAbsence :
+    (constitution_36_acting false true = false) ∧
+      constitution_36_acting true true = true := by constructor <;> rfl
+theorem constitution_36_acting_depends_on_memberChosen :
+    (constitution_36_acting true false = false) ∧
+      constitution_36_acting true true = true := by constructor <;> rfl
+theorem constitution_36_acting_rejecting_assignment :
+    constitution_36_acting false false = false := rfl
+
+/- Reviewed on 2026-12-18. A member resigns in writing to the Speaker, or to the Governor-General if there is no Speaker or the Speaker is absent from the Commonwealth.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 37 Resignation of member..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 2b9251e46166b4a4e81758d03d49946852269fed4f245f586d8f0604c3dcdda3. -/
+def constitution_37_resign (writing toSpeaker noSpeaker speakerAbsentCommonwealth toGovernorGeneral : Bool) : Bool :=
+  (writing && (((!(noSpeaker || speakerAbsentCommonwealth)) && toSpeaker) || ((noSpeaker || speakerAbsentCommonwealth) && toGovernorGeneral)))
+theorem constitution_37_resign_satisfying_assignment :
+    constitution_37_resign true false false true true = true := rfl
+theorem constitution_37_resign_depends_on_writing :
+    (constitution_37_resign false false false true true = false) ∧
+      constitution_37_resign true false false true true = true := by constructor <;> rfl
+theorem constitution_37_resign_depends_on_toSpeaker :
+    (constitution_37_resign true false false false false = false) ∧
+      constitution_37_resign true true false false false = true := by constructor <;> rfl
+theorem constitution_37_resign_depends_on_noSpeaker :
+    (constitution_37_resign true false false false true = false) ∧
+      constitution_37_resign true false true false true = true := by constructor <;> rfl
+theorem constitution_37_resign_depends_on_speakerAbsentCommonwealth :
+    (constitution_37_resign true false false false true = false) ∧
+      constitution_37_resign true false false true true = true := by constructor <;> rfl
+theorem constitution_37_resign_depends_on_toGovernorGeneral :
+    (constitution_37_resign true false false true false = false) ∧
+      constitution_37_resign true false false true true = true := by constructor <;> rfl
+theorem constitution_37_resign_rejecting_assignment :
+    constitution_37_resign false false false false false = false := rfl
+
+/- Reviewed on 2026-12-18. Failure to attend for two consecutive months of a session without House permission vacates the seat.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 38 Vacancy by absence..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 3f89ee0081de4413aac75ee101422cc19d3e7a1ed61d51842e46a1ea8f0e8b36. -/
+def constitution_38_vacancy (failedTwoConsecutiveMonthsInSession withoutPermission : Bool) : Bool :=
+  (failedTwoConsecutiveMonthsInSession && withoutPermission)
+theorem constitution_38_vacancy_satisfying_assignment :
+    constitution_38_vacancy true true = true := rfl
+theorem constitution_38_vacancy_depends_on_failedTwoConsecutiveMonthsInSession :
+    (constitution_38_vacancy false true = false) ∧
+      constitution_38_vacancy true true = true := by constructor <;> rfl
+theorem constitution_38_vacancy_depends_on_withoutPermission :
+    (constitution_38_vacancy true false = false) ∧
+      constitution_38_vacancy true true = true := by constructor <;> rfl
+theorem constitution_38_vacancy_rejecting_assignment :
+    constitution_38_vacancy false false = false := rfl
+
+/- Reviewed on 2026-12-18. The absence period is two consecutive months of a session.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 38 Vacancy by absence..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 3f89ee0081de4413aac75ee101422cc19d3e7a1ed61d51842e46a1ea8f0e8b36. -/
+/-- The source amount is expressed in months. -/
+def constitution_38_months : Nat := 2
+theorem constitution_38_months_equals_2 : constitution_38_months = 2 := rfl
+
+/- Reviewed on 2026-12-18. Until Parliament otherwise provides, at least one-third of the whole House is required for a meeting to exercise its powers.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 39 Quorum..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: f25211af9d9c9147c6e9b9f4a3e9032babbf7617fd551a306e1b48e4aeb8118d. -/
+def constitution_39_default (notOtherwiseProvided quorumMet : Bool) : Bool :=
+  (notOtherwiseProvided && quorumMet)
+theorem constitution_39_default_satisfying_assignment :
+    constitution_39_default true true = true := rfl
+theorem constitution_39_default_depends_on_notOtherwiseProvided :
+    (constitution_39_default false true = false) ∧
+      constitution_39_default true true = true := by constructor <;> rfl
+theorem constitution_39_default_depends_on_quorumMet :
+    (constitution_39_default true false = false) ∧
+      constitution_39_default true true = true := by constructor <;> rfl
+theorem constitution_39_default_rejecting_assignment :
+    constitution_39_default false false = false := rfl
+
+/- Reviewed on 2026-12-18. The default quorum is at least one-third of the whole number of members.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 39 Quorum..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: f25211af9d9c9147c6e9b9f4a3e9032babbf7617fd551a306e1b48e4aeb8118d. -/
+/-- The source amount is expressed in parts. -/
+def constitution_39_divisor : Nat := 3
+theorem constitution_39_divisor_equals_3 : constitution_39_divisor = 3 := rfl
+
+/- Reviewed on 2026-12-18. Questions are determined by a majority of votes other than that of the Speaker.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 40 Voting in House of Representatives..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 832f5ba8156ce56533efba6fe59b4e08479291ce3de347a54f9a9b3583c2fe71. -/
+def constitution_40_majority (majorityExcludingSpeaker : Bool) : Bool :=
+  majorityExcludingSpeaker
+theorem constitution_40_majority_satisfying_assignment :
+    constitution_40_majority true = true := rfl
+theorem constitution_40_majority_depends_on_majorityExcludingSpeaker :
+    (constitution_40_majority false = false) ∧
+      constitution_40_majority true = true := by constructor <;> rfl
+theorem constitution_40_majority_rejecting_assignment :
+    constitution_40_majority false = false := rfl
+
+/- Reviewed on 2026-12-18. The Speaker has a casting vote only when the numbers are equal.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 40 Voting in House of Representatives..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 832f5ba8156ce56533efba6fe59b4e08479291ce3de347a54f9a9b3583c2fe71. -/
+def constitution_40_casting (votesEqual : Bool) : Bool :=
+  votesEqual
+theorem constitution_40_casting_satisfying_assignment :
+    constitution_40_casting true = true := rfl
+theorem constitution_40_casting_depends_on_votesEqual :
+    (constitution_40_casting false = false) ∧
+      constitution_40_casting true = true := by constructor <;> rfl
+theorem constitution_40_casting_rejecting_assignment :
+    constitution_40_casting false = false := rfl
+
+/- Reviewed on 2026-12-18. The Speaker has a casting vote on equality.
+   Source: Commonwealth of Australia Constitution Act, C2013Q00005, Chapter I. — The Parliament. / Part III. — The House of Representatives. / section 40 Voting in House of Representatives..
+   Source URL: https://www.legislation.gov.au/C2004Q00685/1977-07-29/1977-07-29/text/original/epub
+   Source SHA-256: 3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b
+   Extracted provision SHA-256: 832f5ba8156ce56533efba6fe59b4e08479291ce3de347a54f9a9b3583c2fe71. -/
+/-- The source amount is expressed in votes. -/
+def constitution_40_casting_votes : Nat := 1
+theorem constitution_40_casting_votes_equals_1 : constitution_40_casting_votes = 1 := rfl
+
 def constitution_legislative_power_truth_table : List Bool :=
   (booleanAssignments 1).map (fun inputs =>
     match inputs with
@@ -2709,5 +3093,209 @@ theorem constitution_24_proportion_input_assignments_are_distinct : (booleanAssi
 theorem constitution_24_proportion_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
 theorem constitution_24_proportion_truth_table_true_count : booleanTrueCount constitution_24_proportion_truth_table = 1 := by decide
 theorem constitution_24_proportion_truth_table_false_count : booleanFalseCount constitution_24_proportion_truth_table = 1 := by decide
+
+def constitution_31_state_elections_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [notOtherwiseProvided, subjectToConstitution, practicable] =>
+        constitution_31_state_elections notOtherwiseProvided subjectToConstitution practicable
+    | _ => false)
+theorem constitution_31_state_elections_truth_table_row_count : constitution_31_state_elections_truth_table.length = 8 := by simp [constitution_31_state_elections_truth_table, booleanAssignments_length]
+theorem constitution_31_state_elections_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_31_state_elections_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_31_state_elections_truth_table_true_count : booleanTrueCount constitution_31_state_elections_truth_table = 1 := by decide
+theorem constitution_31_state_elections_truth_table_false_count : booleanFalseCount constitution_31_state_elections_truth_table = 7 := by decide
+
+def constitution_32_writ_power_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [governorGeneralInCouncil] =>
+        constitution_32_writ_power governorGeneralInCouncil
+    | _ => false)
+theorem constitution_32_writ_power_truth_table_row_count : constitution_32_writ_power_truth_table.length = 2 := by simp [constitution_32_writ_power_truth_table, booleanAssignments_length]
+theorem constitution_32_writ_power_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_32_writ_power_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_32_writ_power_truth_table_true_count : booleanTrueCount constitution_32_writ_power_truth_table = 1 := by decide
+theorem constitution_32_writ_power_truth_table_false_count : booleanFalseCount constitution_32_writ_power_truth_table = 1 := by decide
+
+def constitution_32_deadline_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [afterFirst, expiry, dissolutionProclaimed] =>
+        constitution_32_deadline afterFirst expiry dissolutionProclaimed
+    | _ => false)
+theorem constitution_32_deadline_truth_table_row_count : constitution_32_deadline_truth_table.length = 8 := by simp [constitution_32_deadline_truth_table, booleanAssignments_length]
+theorem constitution_32_deadline_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_32_deadline_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_32_deadline_truth_table_true_count : booleanTrueCount constitution_32_deadline_truth_table = 3 := by decide
+theorem constitution_32_deadline_truth_table_false_count : booleanFalseCount constitution_32_deadline_truth_table = 5 := by decide
+
+def constitution_33_speaker_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [vacancy, speakerAvailable] =>
+        constitution_33_speaker vacancy speakerAvailable
+    | _ => false)
+theorem constitution_33_speaker_truth_table_row_count : constitution_33_speaker_truth_table.length = 4 := by simp [constitution_33_speaker_truth_table, booleanAssignments_length]
+theorem constitution_33_speaker_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_33_speaker_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_33_speaker_truth_table_true_count : booleanTrueCount constitution_33_speaker_truth_table = 1 := by decide
+theorem constitution_33_speaker_truth_table_false_count : booleanFalseCount constitution_33_speaker_truth_table = 3 := by decide
+
+def constitution_33_fallback_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [vacancy, noSpeaker, speakerAbsentCommonwealth] =>
+        constitution_33_fallback vacancy noSpeaker speakerAbsentCommonwealth
+    | _ => false)
+theorem constitution_33_fallback_truth_table_row_count : constitution_33_fallback_truth_table.length = 8 := by simp [constitution_33_fallback_truth_table, booleanAssignments_length]
+theorem constitution_33_fallback_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_33_fallback_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_33_fallback_truth_table_true_count : booleanTrueCount constitution_33_fallback_truth_table = 3 := by decide
+theorem constitution_33_fallback_truth_table_false_count : booleanFalseCount constitution_33_fallback_truth_table = 5 := by decide
+
+def constitution_34_default_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [notOtherwiseProvided, ageMet, electorOrQualified, residenceMet, subjectMet] =>
+        constitution_34_default notOtherwiseProvided ageMet electorOrQualified residenceMet subjectMet
+    | _ => false)
+theorem constitution_34_default_truth_table_row_count : constitution_34_default_truth_table.length = 32 := by simp [constitution_34_default_truth_table, booleanAssignments_length]
+theorem constitution_34_default_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem constitution_34_default_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem constitution_34_default_truth_table_true_count : booleanTrueCount constitution_34_default_truth_table = 1 := by decide
+theorem constitution_34_default_truth_table_false_count : booleanFalseCount constitution_34_default_truth_table = 31 := by decide
+
+def constitution_34_subject_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [naturalBornSubject, naturalisedUnderListedLaw, naturalisationPeriodMet] =>
+        constitution_34_subject naturalBornSubject naturalisedUnderListedLaw naturalisationPeriodMet
+    | _ => false)
+theorem constitution_34_subject_truth_table_row_count : constitution_34_subject_truth_table.length = 8 := by simp [constitution_34_subject_truth_table, booleanAssignments_length]
+theorem constitution_34_subject_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem constitution_34_subject_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem constitution_34_subject_truth_table_true_count : booleanTrueCount constitution_34_subject_truth_table = 5 := by decide
+theorem constitution_34_subject_truth_table_false_count : booleanFalseCount constitution_34_subject_truth_table = 3 := by decide
+
+def constitution_35_elect_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [beforeOtherBusiness, vacancyInOffice] =>
+        constitution_35_elect beforeOtherBusiness vacancyInOffice
+    | _ => false)
+theorem constitution_35_elect_truth_table_row_count : constitution_35_elect_truth_table.length = 4 := by simp [constitution_35_elect_truth_table, booleanAssignments_length]
+theorem constitution_35_elect_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_35_elect_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_35_elect_truth_table_true_count : booleanTrueCount constitution_35_elect_truth_table = 3 := by decide
+theorem constitution_35_elect_truth_table_false_count : booleanFalseCount constitution_35_elect_truth_table = 1 := by decide
+
+def constitution_35_cease_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [ceasedMember] =>
+        constitution_35_cease ceasedMember
+    | _ => false)
+theorem constitution_35_cease_truth_table_row_count : constitution_35_cease_truth_table.length = 2 := by simp [constitution_35_cease_truth_table, booleanAssignments_length]
+theorem constitution_35_cease_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_35_cease_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_35_cease_truth_table_true_count : booleanTrueCount constitution_35_cease_truth_table = 1 := by decide
+theorem constitution_35_cease_truth_table_false_count : booleanFalseCount constitution_35_cease_truth_table = 1 := by decide
+
+def constitution_35_remove_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [houseVote] =>
+        constitution_35_remove houseVote
+    | _ => false)
+theorem constitution_35_remove_truth_table_row_count : constitution_35_remove_truth_table.length = 2 := by simp [constitution_35_remove_truth_table, booleanAssignments_length]
+theorem constitution_35_remove_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_35_remove_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_35_remove_truth_table_true_count : booleanTrueCount constitution_35_remove_truth_table = 1 := by decide
+theorem constitution_35_remove_truth_table_false_count : booleanFalseCount constitution_35_remove_truth_table = 1 := by decide
+
+def constitution_35_resign_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [writing, addressedGovernorGeneral] =>
+        constitution_35_resign writing addressedGovernorGeneral
+    | _ => false)
+theorem constitution_35_resign_truth_table_row_count : constitution_35_resign_truth_table.length = 4 := by simp [constitution_35_resign_truth_table, booleanAssignments_length]
+theorem constitution_35_resign_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_35_resign_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_35_resign_truth_table_true_count : booleanTrueCount constitution_35_resign_truth_table = 1 := by decide
+theorem constitution_35_resign_truth_table_false_count : booleanFalseCount constitution_35_resign_truth_table = 3 := by decide
+
+def constitution_36_acting_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [beforeOrDuringAbsence, memberChosen] =>
+        constitution_36_acting beforeOrDuringAbsence memberChosen
+    | _ => false)
+theorem constitution_36_acting_truth_table_row_count : constitution_36_acting_truth_table.length = 4 := by simp [constitution_36_acting_truth_table, booleanAssignments_length]
+theorem constitution_36_acting_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_36_acting_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_36_acting_truth_table_true_count : booleanTrueCount constitution_36_acting_truth_table = 1 := by decide
+theorem constitution_36_acting_truth_table_false_count : booleanFalseCount constitution_36_acting_truth_table = 3 := by decide
+
+def constitution_37_resign_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [writing, toSpeaker, noSpeaker, speakerAbsentCommonwealth, toGovernorGeneral] =>
+        constitution_37_resign writing toSpeaker noSpeaker speakerAbsentCommonwealth toGovernorGeneral
+    | _ => false)
+theorem constitution_37_resign_truth_table_row_count : constitution_37_resign_truth_table.length = 32 := by simp [constitution_37_resign_truth_table, booleanAssignments_length]
+theorem constitution_37_resign_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem constitution_37_resign_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem constitution_37_resign_truth_table_true_count : booleanTrueCount constitution_37_resign_truth_table = 8 := by decide
+theorem constitution_37_resign_truth_table_false_count : booleanFalseCount constitution_37_resign_truth_table = 24 := by decide
+
+def constitution_38_vacancy_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [failedTwoConsecutiveMonthsInSession, withoutPermission] =>
+        constitution_38_vacancy failedTwoConsecutiveMonthsInSession withoutPermission
+    | _ => false)
+theorem constitution_38_vacancy_truth_table_row_count : constitution_38_vacancy_truth_table.length = 4 := by simp [constitution_38_vacancy_truth_table, booleanAssignments_length]
+theorem constitution_38_vacancy_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_38_vacancy_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_38_vacancy_truth_table_true_count : booleanTrueCount constitution_38_vacancy_truth_table = 1 := by decide
+theorem constitution_38_vacancy_truth_table_false_count : booleanFalseCount constitution_38_vacancy_truth_table = 3 := by decide
+
+def constitution_39_default_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [notOtherwiseProvided, quorumMet] =>
+        constitution_39_default notOtherwiseProvided quorumMet
+    | _ => false)
+theorem constitution_39_default_truth_table_row_count : constitution_39_default_truth_table.length = 4 := by simp [constitution_39_default_truth_table, booleanAssignments_length]
+theorem constitution_39_default_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem constitution_39_default_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem constitution_39_default_truth_table_true_count : booleanTrueCount constitution_39_default_truth_table = 1 := by decide
+theorem constitution_39_default_truth_table_false_count : booleanFalseCount constitution_39_default_truth_table = 3 := by decide
+
+def constitution_40_majority_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [majorityExcludingSpeaker] =>
+        constitution_40_majority majorityExcludingSpeaker
+    | _ => false)
+theorem constitution_40_majority_truth_table_row_count : constitution_40_majority_truth_table.length = 2 := by simp [constitution_40_majority_truth_table, booleanAssignments_length]
+theorem constitution_40_majority_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_40_majority_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_40_majority_truth_table_true_count : booleanTrueCount constitution_40_majority_truth_table = 1 := by decide
+theorem constitution_40_majority_truth_table_false_count : booleanFalseCount constitution_40_majority_truth_table = 1 := by decide
+
+def constitution_40_casting_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [votesEqual] =>
+        constitution_40_casting votesEqual
+    | _ => false)
+theorem constitution_40_casting_truth_table_row_count : constitution_40_casting_truth_table.length = 2 := by simp [constitution_40_casting_truth_table, booleanAssignments_length]
+theorem constitution_40_casting_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem constitution_40_casting_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem constitution_40_casting_truth_table_true_count : booleanTrueCount constitution_40_casting_truth_table = 1 := by decide
+theorem constitution_40_casting_truth_table_false_count : booleanFalseCount constitution_40_casting_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

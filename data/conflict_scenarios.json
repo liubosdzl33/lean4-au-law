@@ -39266,6 +39266,347 @@
       },
       "expect": "disjoint",
       "interpretation": "An elector may vote only once in choosing members."
+    },
+    {
+      "id": "constitution-house-state-law-limit",
+      "variables": [
+        "default",
+        "subject",
+        "practicable"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_31_state_elections",
+          "inputs": {
+            "notOtherwiseProvided": {
+              "var": "default"
+            },
+            "subjectToConstitution": {
+              "var": "subject"
+            },
+            "practicable": {
+              "var": "practicable"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "subject"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "State election law remains subject to the Constitution."
+    },
+    {
+      "id": "constitution-general-writ-event",
+      "variables": [
+        "after",
+        "expiry",
+        "proclaimed"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_32_deadline",
+          "inputs": {
+            "afterFirst": {
+              "var": "after"
+            },
+            "expiry": {
+              "var": "expiry"
+            },
+            "dissolutionProclaimed": {
+              "var": "proclaimed"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "expiry"
+            }
+          },
+          {
+            "not": {
+              "var": "proclaimed"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The deadline runs from expiry or proclaimed dissolution."
+    },
+    {
+      "id": "constitution-vacancy-writ-exclusivity",
+      "variables": [
+        "vacancy",
+        "noSpeaker",
+        "absent"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_33_speaker",
+          "inputs": {
+            "vacancy": {
+              "var": "vacancy"
+            },
+            "speakerAvailable": {
+              "not": {
+                "or": [
+                  {
+                    "var": "noSpeaker"
+                  },
+                  {
+                    "var": "absent"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "barred": {
+        "rule": {
+          "id": "constitution_33_fallback",
+          "inputs": {
+            "vacancy": {
+              "var": "vacancy"
+            },
+            "noSpeaker": {
+              "var": "noSpeaker"
+            },
+            "speakerAbsentCommonwealth": {
+              "var": "absent"
+            }
+          }
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The Speaker duty and Governor-General fallback have exclusive availability conditions."
+    },
+    {
+      "id": "constitution-member-default-age",
+      "variables": [
+        "default",
+        "age",
+        "elector",
+        "residence",
+        "subject"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_34_default",
+          "inputs": {
+            "notOtherwiseProvided": {
+              "var": "default"
+            },
+            "ageMet": {
+              "var": "age"
+            },
+            "electorOrQualified": {
+              "var": "elector"
+            },
+            "residenceMet": {
+              "var": "residence"
+            },
+            "subjectMet": {
+              "var": "subject"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "age"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The historical default requires the specified age."
+    },
+    {
+      "id": "constitution-subject-naturalisation",
+      "variables": [
+        "born",
+        "listed",
+        "period"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_34_subject",
+          "inputs": {
+            "naturalBornSubject": {
+              "var": "born"
+            },
+            "naturalisedUnderListedLaw": {
+              "var": "listed"
+            },
+            "naturalisationPeriodMet": {
+              "var": "period"
+            }
+          }
+        }
+      },
+      "barred": {
+        "and": [
+          {
+            "not": {
+              "var": "born"
+            }
+          },
+          {
+            "not": {
+              "var": "period"
+            }
+          }
+        ]
+      },
+      "expect": "disjoint",
+      "interpretation": "The naturalisation route requires the five-year period."
+    },
+    {
+      "id": "constitution-speaker-resign-writing",
+      "variables": [
+        "writing",
+        "gg"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_35_resign",
+          "inputs": {
+            "writing": {
+              "var": "writing"
+            },
+            "addressedGovernorGeneral": {
+              "var": "gg"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "writing"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Speaker resignation requires writing."
+    },
+    {
+      "id": "constitution-member-resign-writing",
+      "variables": [
+        "writing",
+        "speaker",
+        "noSpeaker",
+        "absent",
+        "gg"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_37_resign",
+          "inputs": {
+            "writing": {
+              "var": "writing"
+            },
+            "toSpeaker": {
+              "var": "speaker"
+            },
+            "noSpeaker": {
+              "var": "noSpeaker"
+            },
+            "speakerAbsentCommonwealth": {
+              "var": "absent"
+            },
+            "toGovernorGeneral": {
+              "var": "gg"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "writing"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Member resignation requires writing."
+    },
+    {
+      "id": "constitution-house-absence-permission",
+      "variables": [
+        "months",
+        "without"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_38_vacancy",
+          "inputs": {
+            "failedTwoConsecutiveMonthsInSession": {
+              "var": "months"
+            },
+            "withoutPermission": {
+              "var": "without"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "without"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "Absence with House permission does not trigger vacancy."
+    },
+    {
+      "id": "constitution-house-quorum-default",
+      "variables": [
+        "default",
+        "quorum"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_39_default",
+          "inputs": {
+            "notOtherwiseProvided": {
+              "var": "default"
+            },
+            "quorumMet": {
+              "var": "quorum"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "default"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The one-third quorum is the default until Parliament otherwise provides."
+    },
+    {
+      "id": "constitution-house-casting-tie",
+      "variables": [
+        "equal"
+      ],
+      "enabled": {
+        "rule": {
+          "id": "constitution_40_casting",
+          "inputs": {
+            "votesEqual": {
+              "var": "equal"
+            }
+          }
+        }
+      },
+      "barred": {
+        "not": {
+          "var": "equal"
+        }
+      },
+      "expect": "disjoint",
+      "interpretation": "The Speaker has a casting vote only on equality."
     }
   ]
 }

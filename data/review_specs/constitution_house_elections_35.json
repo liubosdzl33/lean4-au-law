@@ -1,0 +1,95 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "35",
+  "provision_key": "v3:b6c4123d565ef60fefa7c02e35a075af1d5e3fe6017dc17d09cca30b82dc3199",
+  "provision_sha256": "1a4cebe21437b9eb8372575c3917457ed7d5ed677cf56cdc7980ea686f46d1d6",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "35": {
+      "start": 0,
+      "end": 487,
+      "sha256": "1a4cebe21437b9eb8372575c3917457ed7d5ed677cf56cdc7980ea686f46d1d6"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_35_elect",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "beforeOtherBusiness",
+        "vacancyInOffice"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "beforeOtherBusiness"
+          },
+          {
+            "var": "vacancyInOffice"
+          }
+        ]
+      },
+      "review_note": "The House chooses a member as Speaker before other business and whenever the office is vacant.",
+      "passage_ids": [
+        "35"
+      ]
+    },
+    {
+      "id": "constitution_35_cease",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "ceasedMember"
+      ],
+      "formula": {
+        "var": "ceasedMember"
+      },
+      "review_note": "The Speaker ceases to hold office on ceasing to be a member.",
+      "passage_ids": [
+        "35"
+      ]
+    },
+    {
+      "id": "constitution_35_remove",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "houseVote"
+      ],
+      "formula": {
+        "var": "houseVote"
+      },
+      "review_note": "The House may remove the Speaker by vote.",
+      "passage_ids": [
+        "35"
+      ]
+    },
+    {
+      "id": "constitution_35_resign",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "writing",
+        "addressedGovernorGeneral"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writing"
+          },
+          {
+            "var": "addressedGovernorGeneral"
+          }
+        ]
+      },
+      "review_note": "The Speaker may resign office or seat in writing to the Governor-General.",
+      "passage_ids": [
+        "35"
+      ]
+    }
+  ]
+}

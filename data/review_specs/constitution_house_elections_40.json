@@ -1,0 +1,60 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "40",
+  "provision_key": "v3:023c5f50211b36115a85e686d9899a68d50b8fde79cac2d7188fe26d426482be",
+  "provision_sha256": "832f5ba8156ce56533efba6fe59b4e08479291ce3de347a54f9a9b3583c2fe71",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "40": {
+      "start": 0,
+      "end": 260,
+      "sha256": "832f5ba8156ce56533efba6fe59b4e08479291ce3de347a54f9a9b3583c2fe71"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_40_majority",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "majorityExcludingSpeaker"
+      ],
+      "formula": {
+        "var": "majorityExcludingSpeaker"
+      },
+      "review_note": "Questions are determined by a majority of votes other than that of the Speaker.",
+      "passage_ids": [
+        "40"
+      ]
+    },
+    {
+      "id": "constitution_40_casting",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "votesEqual"
+      ],
+      "formula": {
+        "var": "votesEqual"
+      },
+      "review_note": "The Speaker has a casting vote only when the numbers are equal.",
+      "passage_ids": [
+        "40"
+      ]
+    },
+    {
+      "id": "constitution_40_casting_votes",
+      "kind": "reviewed_natural_constant",
+      "subsection": null,
+      "value": 1,
+      "unit": "votes",
+      "review_note": "The Speaker has a casting vote on equality.",
+      "passage_ids": [
+        "40"
+      ]
+    }
+  ]
+}

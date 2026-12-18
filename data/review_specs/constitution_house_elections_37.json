@@ -1,0 +1,82 @@
+{
+  "source_key": "commonwealth-of-australia-constitution-act",
+  "version_id": "C2013Q00005",
+  "source_sha256": "3039cc7a6baf78869d4657f70d7ca29980f1595ebc487b2e45bd188cb90b159b",
+  "provision": "37",
+  "provision_key": "v3:bea0e20593a67b3e6268e98efd6a51faf88404ab4185ef5ee3b5f244d07c211b",
+  "provision_sha256": "2b9251e46166b4a4e81758d03d49946852269fed4f245f586d8f0604c3dcdda3",
+  "reviewed_on": "2026-12-18",
+  "extractor_version": 5,
+  "passages": {
+    "37": {
+      "start": 0,
+      "end": 232,
+      "sha256": "2b9251e46166b4a4e81758d03d49946852269fed4f245f586d8f0604c3dcdda3"
+    }
+  },
+  "rules": [
+    {
+      "id": "constitution_37_resign",
+      "kind": "reviewed_boolean_formula",
+      "subsection": null,
+      "boolean_inputs": [
+        "writing",
+        "toSpeaker",
+        "noSpeaker",
+        "speakerAbsentCommonwealth",
+        "toGovernorGeneral"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "writing"
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "not": {
+                      "or": [
+                        {
+                          "var": "noSpeaker"
+                        },
+                        {
+                          "var": "speakerAbsentCommonwealth"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "var": "toSpeaker"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "or": [
+                      {
+                        "var": "noSpeaker"
+                      },
+                      {
+                        "var": "speakerAbsentCommonwealth"
+                      }
+                    ]
+                  },
+                  {
+                    "var": "toGovernorGeneral"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "review_note": "A member resigns in writing to the Speaker, or to the Governor-General if there is no Speaker or the Speaker is absent from the Commonwealth.",
+      "passage_ids": [
+        "37"
+      ]
+    }
+  ]
+}

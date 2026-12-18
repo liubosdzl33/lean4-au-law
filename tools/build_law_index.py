@@ -30,6 +30,8 @@ def build():
     structural = {(s["key"], s["version_id"]):
                   f"LeanAuLaw/Commonwealth/Generated/Structure/{s['module_name']}.lean"
                   for s in read(ROOT / "data/manifest_structural_corpus.json")["sources"]}
+    for row in read(ROOT / "reports/sa_structural_corpus.json")["sources"]:
+        structural[(row["source_key"], row["version_id"])] = row["lean_module"]
     state_models = read(ROOT / "data/law_index_models.json")
     entries = {}
 
@@ -55,7 +57,7 @@ def build():
         elif key in state_models and state_models[key][0] == version:
             model = state_models[key][1]
             status = "Selected Lean model"
-        structure = structural.get(identity) if jurisdiction == "Commonwealth" else None
+        structure = structural.get(identity)
         if model is None and structure:
             model, status = structure, "Source structure only"
         if structure and not (ROOT / structure).is_file():
@@ -115,6 +117,8 @@ def markdown(entries):
             title = e["title"].replace("|", "\\|")
             official = f"[{e['version']}]({e['official_url']})"
             model = (f"[{e['status']}]({e['model_path']})" if e["model_path"] else "Not yet indexed")
+            if e["jurisdiction"] != "Commonwealth" and e["structure_path"] and e["structure_path"] != e["model_path"]:
+                model += f" · [Source structure]({e['structure_path']})"
             lines.append(f"| {title} | {official} | {model} |")
         lines.append("")
     return "\n".join(lines + [END])

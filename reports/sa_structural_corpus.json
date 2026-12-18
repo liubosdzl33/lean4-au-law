@@ -1,0 +1,32 @@
+{
+  "manifest_sha256": "75fadddd75aca3e115011e7b573c19a5b0c2e08822cb86ddfb9b1e0128ca4415",
+  "extractor_version": 1001,
+  "sources": [
+    {
+      "source_key": "sa-criminal-law-consolidation-act-1935",
+      "version_id": "3.12.2026",
+      "source_sha256": "5c9f069b1196379c6907c3fec5ce1db557df6cff735bf77d1d9cdcc06b2f3c80",
+      "heading_candidates": 335,
+      "lean_module": "LeanAuLaw/SouthAustralia/Generated/Structure/CriminalLawConsolidation.lean",
+      "lean_sha256": "d60fa3c6059b8ed4c8050a8ff9116702edcbe833e4892d42d0a1d25ea3710a0d"
+    },
+    {
+      "source_key": "sa-legislation-interpretation-act-2021",
+      "version_id": "20.11.2025",
+      "source_sha256": "d26c16a03beee01bdb01d125a0aff7f5518721154c6d92261c60cfbf54d93d44",
+      "heading_candidates": 60,
+      "lean_module": "LeanAuLaw/SouthAustralia/Generated/Structure/LegislationInterpretation.lean",
+      "lean_sha256": "c6cf45385a2cd1f94222ac44f56da221660fbb1f9ce0465de376fc894c3891a5"
+    },
+    {
+      "source_key": "sa-freedom-of-information-act-1991",
+      "version_id": "21.10.2021",
+      "source_sha256": "5d74807e85c271053bb2ab714f4521db473ef1efaaf91211d6d90a0bd58f3d73",
+      "heading_candidates": 55,
+      "lean_module": "LeanAuLaw/SouthAustralia/Generated/Structure/FreedomOfInformation.lean",
+      "lean_sha256": "5b95c71143faa5a5b7a3b211cac0d25ba9cb3d7017355fd8da712d34b9d43121"
+    }
+  ],
+  "heading_candidates": 450,
+  "limits": "Section heading candidates only. Schedules, regulations and legal rules are excluded."
+}

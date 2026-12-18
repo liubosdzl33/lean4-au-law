@@ -608,3 +608,5 @@ import LeanAuLaw.Commonwealth.ModernAwardPowers
 import LeanAuLaw.Commonwealth.StructuralCorpus
 
 import LeanAuLaw.Kernel.StructureLookup
+
+import LeanAuLaw.SouthAustralia.StructuralCorpus

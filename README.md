@@ -25,6 +25,7 @@ explains local development and deployment.
 | --- | --- |
 | Understand the workflow visually | [Project posters](docs/posters/README.md) |
 | Explore a worked model | [Civil hearsay guide](docs/CIVIL_HEARSAY.md) and [Lean file](LeanAuLaw/Commonwealth/CivilHearsay.lean) |
+| Explore South Australian source structure | [South Australian corpus guide](docs/SA_STRUCTURAL_CORPUS.md) |
 | Explore source structure and citation checks | [Structural corpus guide](docs/STRUCTURAL_CORPUS.md) |
 | See what is covered | [Coverage gap](docs/FORMALIZATION_GAP.md) and [source audit](reports/reviewed_source_audit.json) |
 | Track changes between compilations | [Corporations Act version review](docs/SOURCE_VERSION_DRIFT.md) |
@@ -107,12 +108,12 @@ to search and filter these entries.
 
 | Law | Official version | Lean version |
 | --- | --- | --- |
-| Criminal Law Consolidation Act 1935 | [3.12.2026](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/criminal-law-consolidation-act-1935/current/1935.2252.auth.pdf) | [Selected Lean model](LeanAuLaw/SouthAustralia/CriminalLawConsolidation.lean) |
+| Criminal Law Consolidation Act 1935 | [3.12.2026](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/criminal-law-consolidation-act-1935/current/1935.2252.auth.pdf) | [Selected Lean model](LeanAuLaw/SouthAustralia/CriminalLawConsolidation.lean) · [Source structure](LeanAuLaw/SouthAustralia/Generated/Structure/CriminalLawConsolidation.lean) |
 | Freedom of Information (Exempt Agency) Regulations 2023 | [9.7.2026](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/freedom-of-information-exempt-agency-regulations-2023/current/2023.80.auth.pdf) | [Selected Lean model](LeanAuLaw/SouthAustralia/FreedomOfInformationScope.lean) |
 | Freedom of Information (Fees and Charges) Regulations 2018 | [1.7.2020](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/freedom-of-information-fees-and-charges-regulations-2018/current/2018.192.auth.pdf) | [Selected Lean model](LeanAuLaw/SouthAustralia/FreedomOfInformationFees.lean) |
 | Freedom of Information (General) Regulations 2017 | [3.10.2024](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/r/freedom-of-information-general-regulations-2017/current/2017.253.auth.pdf) | [Selected Lean model](LeanAuLaw/SouthAustralia/FreedomOfInformationPublication.lean) |
-| Freedom of Information Act 1991 | [21.10.2021](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/freedom-of-information-act-1991/current/1991.20.auth.pdf) | [Selected Lean model](LeanAuLaw/SouthAustralia/FreedomOfInformation.lean) |
-| Legislation Interpretation Act 2021 | [20.11.2025](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/legislation-interpretation-act-2021/current/2021.36.auth.pdf) | [Selected Lean model](LeanAuLaw/SouthAustralia/LegislationInterpretation.lean) |
+| Freedom of Information Act 1991 | [21.10.2021](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/freedom-of-information-act-1991/current/1991.20.auth.pdf) | [Selected Lean model](LeanAuLaw/SouthAustralia/FreedomOfInformation.lean) · [Source structure](LeanAuLaw/SouthAustralia/Generated/Structure/FreedomOfInformation.lean) |
+| Legislation Interpretation Act 2021 | [20.11.2025](https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/legislation-interpretation-act-2021/current/2021.36.auth.pdf) | [Selected Lean model](LeanAuLaw/SouthAustralia/LegislationInterpretation.lean) · [Source structure](LeanAuLaw/SouthAustralia/Generated/Structure/LegislationInterpretation.lean) |
 
 ### Tasmania
 

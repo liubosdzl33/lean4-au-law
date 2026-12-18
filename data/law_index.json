@@ -476,7 +476,7 @@
     "official_url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/criminal-law-consolidation-act-1935/current/1935.2252.auth.pdf",
     "register_url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/criminal-law-consolidation-act-1935/current/1935.2252.auth.pdf",
     "model_path": "LeanAuLaw/SouthAustralia/CriminalLawConsolidation.lean",
-    "structure_path": null,
+    "structure_path": "LeanAuLaw/SouthAustralia/Generated/Structure/CriminalLawConsolidation.lean",
     "status": "Selected Lean model",
     "manifest": "data/manifest_south_australia.json"
   },
@@ -528,7 +528,7 @@
     "official_url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/freedom-of-information-act-1991/current/1991.20.auth.pdf",
     "register_url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/freedom-of-information-act-1991/current/1991.20.auth.pdf",
     "model_path": "LeanAuLaw/SouthAustralia/FreedomOfInformation.lean",
-    "structure_path": null,
+    "structure_path": "LeanAuLaw/SouthAustralia/Generated/Structure/FreedomOfInformation.lean",
     "status": "Selected Lean model",
     "manifest": "data/manifest_south_australia.json"
   },
@@ -541,7 +541,7 @@
     "official_url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/legislation-interpretation-act-2021/current/2021.36.auth.pdf",
     "register_url": "https://www.legislation.sa.gov.au/_legislation-documents/lz/c/a/legislation-interpretation-act-2021/current/2021.36.auth.pdf",
     "model_path": "LeanAuLaw/SouthAustralia/LegislationInterpretation.lean",
-    "structure_path": null,
+    "structure_path": "LeanAuLaw/SouthAustralia/Generated/Structure/LegislationInterpretation.lean",
     "status": "Selected Lean model",
     "manifest": "data/manifest_south_australia.json"
   },

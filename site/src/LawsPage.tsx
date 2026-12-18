@@ -37,7 +37,7 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
             {law.register_url !== law.official_url && <a className="text-link" href={law.register_url} target="_blank" rel="noreferrer">Publisher page ↗</a>}</div>
         </section>
         <section className="data-card"><span className="overline">02 · FORMAL MODEL</span><h2>Lean representation</h2>
-          <p>{law.status === 'Source structure only' ? 'This file records extracted headings and provisional local citation candidates.' : law.model_path ? 'Inspect the definitions and proofs for the selected provisions in this file.' : 'This version has no indexed Lean model yet.'}</p>
+          <p>{law.status === 'Source structure only' ? 'This file records extracted source headings. Some instruments also include provisional local citation candidates.' : law.model_path ? 'Inspect the definitions and proofs for the selected provisions in this file.' : 'This version has no indexed Lean model yet.'}</p>
           <div className="walk-links">
             {law.model_path && <a className="text-link" href={repo + '/blob/main/' + law.model_path} target="_blank" rel="noreferrer">View Lean source ↗</a>}
             {law.structure_path && law.structure_path !== law.model_path && <a className="text-link" href={repo + '/blob/main/' + law.structure_path} target="_blank" rel="noreferrer">View source structure ↗</a>}

@@ -6,6 +6,7 @@ const site = dirname(dirname(fileURLToPath(import.meta.url)));
 const root = dirname(site);
 const content = join(site, 'public/content');
 const curated = {
+  'docs/SA_STRUCTURAL_CORPUS.md': ['Methods & evidence', 'South Australian source structure', 'Inspect pinned Act heading records and extraction limits.'],
   'docs/STRUCTURAL_CORPUS.md': ['Methods & evidence', 'Source structure and reference candidates', 'Explore pinned heading records and lexical citation checks.'],
   'docs/MODERN_AWARD_POWERS.md': ['Legal models', 'Modern-award powers', 'Commission powers, application standing, coverage and commencement.'],
   'docs/MODERN_AWARD_TERMS.md': ['Legal models', 'Modern-award terms', 'Selected inclusion, coverage, flexibility and prohibited-term conditions.'],

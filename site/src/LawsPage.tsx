@@ -77,7 +77,7 @@ export default function LawsPage({ lawKey }: { lawKey?: string }) {
       <tbody>{filtered.map(law => <tr key={law.key + ':' + law.version}>
         <td><strong><a href={'#/laws/' + encodeURIComponent(law.key + ':' + law.version)}>{law.title}</a></strong><small>{law.jurisdiction} · <a href={repo + "/blob/main/" + law.manifest}>Manifest</a></small></td>
         <td><a href={law.official_url} target="_blank" rel="noreferrer">{law.version} <span aria-label="opens in a new tab">↗</span></a></td>
-        <td>{law.model_path ? <a href={repo + '/blob/main/' + law.model_path} target="_blank" rel="noreferrer">{law.status} <span aria-label="opens in a new tab">↗</span></a> : <span className="muted">{law.status}</span>}</td>
+        <td>{law.model_path ? <a href={'#/laws/' + encodeURIComponent(law.key + ':' + law.version)}>{law.status}</a> : <span className="muted">{law.status}</span>}</td>
       </tr>)}</tbody>
     </table></div> : <p className="empty-laws">No versions match these filters. Try a different title or clear the filters.</p>}
     <div className="notice"><p>Some publisher links resolve to the current edition. Check the version and source hash in the linked manifest. Models cover selected provisions and may include assumptions. The NSW entry is provisional and its source bytes remain unverified. The separate federal inventory contains metadata only and is outside this index.</p></div>

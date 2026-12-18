@@ -18,6 +18,10 @@ Search for Evidence Act 1995 and open its source record. Compare the official
 version with the selected model. Use **Read model in portal** to search the
 Lean file and share a link to a line.
 
+You can also use **Search** in the portal header to find indexed laws and
+documentation together. Law results show the recorded version and model
+status. Open a result to inspect its official source and available Lean files.
+
 ## How to
 
 To inspect a particular Act, search by title, jurisdiction or version in the

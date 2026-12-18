@@ -4,6 +4,7 @@ import matrix from '../../reports/local_matrix_summary.json';
 import comparison from '../../reports/luna_local_comparison.json';
 import manifest from '../../data/manifest_reviewed_rules.json';
 import supplementaryModels from './supplementary-models.json';
+import laws from '../../data/law_index.json';
 
 export type Doc = (typeof documents)[number];
 export const docs = documents;
@@ -71,4 +72,20 @@ export function searchDocs(query: string, fullText?: Record<string, string>): Do
     return { doc, score };
   }).filter(x => x.score).sort((a, b) => b.score - a.score || a.doc.title.localeCompare(b.doc.title))
     .map(x => x.doc);
+}
+
+// Search the pinned catalogue locally. Each version remains a separate result.
+export function searchLaws(query: string): typeof laws {
+  const q = query.trim().toLocaleLowerCase('en-AU');
+  if (!q) return [];
+  const words = q.split(/\s+/);
+  return laws.filter(law => {
+    const text = [law.title, law.key, law.version, law.jurisdiction].join(' ').toLocaleLowerCase('en-AU');
+    return words.every(word => text.includes(word));
+  }).sort((a, b) => {
+    const rank = (title: string) => title.toLocaleLowerCase('en-AU') === q ? 0 :
+      title.toLocaleLowerCase('en-AU').startsWith(q) ? 1 : 2;
+    return rank(a.title) - rank(b.title) || a.title.localeCompare(b.title, 'en-AU') ||
+      b.version.localeCompare(a.version);
+  });
 }

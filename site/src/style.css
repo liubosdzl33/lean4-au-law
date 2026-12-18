@@ -222,6 +222,8 @@ kbd { border: 1px solid var(--line); padding: 1px 5px; border-radius: 3px; backg
 .dialog-head input { flex: 1; min-width: 0; background: transparent; color: var(--ink); border: 0; outline: 0; font-size: 1.04rem; }
 .search-results { max-height: 52vh; overflow: auto; padding: 8px; }
 .search-results > p { padding: 12px; color: var(--muted); }
+.search-results h2 { padding: 10px 10px 4px; font: 700 .75rem var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--green); }
+.search-results section + section { margin-top: 8px; border-top: 1px solid var(--line); }
 .search-results a { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px; border-bottom: 1px solid var(--line); }
 .search-results a:hover { background: var(--accent-soft); }
 .dialog-foot { padding: 9px 15px; border-top: 1px solid var(--line); font-size: .8rem; color: var(--muted); }

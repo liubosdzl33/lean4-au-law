@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { asset, comparison, docById, docHref, docs, gap, matrix, repo, searchDocs, sourceHref, sourceTitles, type Doc } from './content';
+import { asset, comparison, docById, docHref, docs, gap, matrix, repo, searchDocs, searchLaws, sourceHref, sourceTitles, type Doc } from './content';
 import example from './generated-walkthrough.json';
 import './vendor/law-firm-bootstrap.css';
 import './vendor/law-firm-layout.css';
@@ -67,7 +67,7 @@ function Header({ path, onSearch, theme, onTheme }: { path: string; onSearch: ()
         })}
       </nav>
       <div className="header-actions">
-        <button className="search-trigger" onClick={onSearch} aria-label="Search documentation"><Icon name="search" size={18}/><span>Search</span><kbd>/</kbd></button>
+        <button className="search-trigger" onClick={onSearch} aria-label="Search portal"><Icon name="search" size={18}/><span>Search</span><kbd>/</kbd></button>
         <button className="icon-button" onClick={onTheme} aria-label={theme === 'dark' ? 'Use light theme' : 'Use dark theme'} title="Toggle theme"><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={19}/></button>
         <button className="icon-button menu-button" onClick={() => setMenu(!menu)} aria-label="Toggle navigation" aria-expanded={menu}><Icon name={menu ? 'close' : 'menu'}/></button>
       </div>
@@ -298,6 +298,7 @@ function SearchDialog({ open, close }: { open: boolean; close: () => void }) {
   const [query, setQuery] = useState('');
   const index = useSearchIndex(open);
   const results = useMemo(() => searchDocs(query, index).slice(0, 12), [query, index]);
+  const lawResults = useMemo(() => searchLaws(query).slice(0, 6), [query]);
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
@@ -305,11 +306,18 @@ function SearchDialog({ open, close }: { open: boolean; close: () => void }) {
     if (!open && dialog.open) dialog.close();
     if (!open) setQuery('');
   }, [open]);
-  return <dialog ref={ref} className="search-dialog" aria-label="Search project documentation" onClose={close} onClick={e => { if (e.target === e.currentTarget) close(); }}>
-    <div className="dialog-head"><Icon name="search"/><input autoFocus value={query} onChange={e => setQuery(e.target.value)} placeholder="Search project documentation…" aria-label="Search project documentation"/><button className="icon-button" onClick={close} aria-label="Close search"><Icon name="close"/></button></div>
+  return <dialog ref={ref} className="search-dialog" aria-label="Search portal" onClose={close} onClick={e => { if (e.target === e.currentTarget) close(); }}>
+    <div className="dialog-head"><Icon name="search"/><input autoFocus value={query} onChange={e => setQuery(e.target.value)} placeholder="Search laws and documentation…" aria-label="Search laws and documentation"/><button className="icon-button" onClick={close} aria-label="Close search"><Icon name="close"/></button></div>
     <div className="search-results">
-      {!query.trim() ? <p>Search by title, topic or source.</p> : results.length ? results.map(d =>
-        <a href={docHref(d.id)} onClick={close} key={d.id}><span><strong>{d.title}</strong><small>{d.group} · {d.path}</small></span><Icon name="arrow" size={16}/></a>) : <p>No matching documents.</p>}
+      {!query.trim() ? <p>Search indexed laws, versions and project documentation.</p> : <>
+        {!lawResults.length && !results.length && <p>No matching laws or documents.</p>}
+        {!!lawResults.length && <section aria-label="Law results"><h2>Law records</h2>{lawResults.map(law =>
+          <a href={'#/laws/' + encodeURIComponent(law.key + ':' + law.version)} onClick={close} key={law.key + ':' + law.version}>
+            <span><strong>{law.title}</strong><small>{law.jurisdiction} · {law.version} · {law.status}</small></span><Icon name="arrow" size={16}/>
+          </a>)}</section>}
+        {!!results.length && <section aria-label="Documentation results"><h2>Documentation</h2>{results.map(d =>
+          <a href={docHref(d.id)} onClick={close} key={d.id}><span><strong>{d.title}</strong><small>{d.group} · {d.path}</small></span><Icon name="arrow" size={16}/></a>)}</section>}
+      </>}
     </div>
     <div className="dialog-foot"><kbd>ESC</kbd> to close</div>
   </dialog>;

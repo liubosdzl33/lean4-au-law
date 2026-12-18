@@ -1,0 +1,75 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "108",
+  "provision_key": "v3:3b24c43da97659adb5b41b54cdbc46cea29015af7cfa663a205850379df3e122",
+  "provision_sha256": "0b083a8a6be55dbce268a23efc16c5e22c99cfaea44c463335fb58bc0ed55223",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "108": {
+      "start": 0,
+      "end": 620,
+      "sha256": "0b083a8a6be55dbce268a23efc16c5e22c99cfaea44c463335fb58bc0ed55223"
+    },
+    "108(1)": {
+      "start": 45,
+      "end": 138,
+      "sha256": "8a31052d2a005fd9ce167360db936b05dcbdb046f31d3bb2b9ec428e374d7be9"
+    },
+    "108(3)": {
+      "start": 139,
+      "end": 620,
+      "sha256": "3c8e5841b7513a0357aede51f42a807f74f370ac927edb903faa99966528d20e"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_credibility_reexamination",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "1",
+      "boolean_inputs": [
+        "adducedInReexamination"
+      ],
+      "formula": {
+        "var": "adducedInReexamination"
+      },
+      "review_note": "The credibility rule does not apply to evidence adduced in re-examination of a witness.",
+      "passage_ids": [
+        "108(1)"
+      ]
+    },
+    {
+      "id": "evidence_credibility_prior_consistent",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "priorInconsistentAdmitted",
+        "fabricationReconstructionOrSuggestion",
+        "leaveGranted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "priorInconsistentAdmitted"
+              },
+              {
+                "var": "fabricationReconstructionOrSuggestion"
+              }
+            ]
+          },
+          {
+            "var": "leaveGranted"
+          }
+        ]
+      },
+      "review_note": "A prior consistent statement requires leave and either admitted prior inconsistent evidence or an actual or prospective suggestion of fabrication, reconstruction or suggestion.",
+      "passage_ids": [
+        "108(3)"
+      ]
+    }
+  ]
+}

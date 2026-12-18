@@ -23,6 +23,14 @@ These are conditional interactions. The model takes court findings and
 legal classifications as inputs and does not determine other exceptions
 or ultimate admissibility.
 
+## Source-bound checks
+
+The [ledger checks](evidence_credibility_links_checks.json) exercise 304
+Boolean assignments. The [Lean links](../LeanAuLaw/Commonwealth/EvidenceCredibilityLinks.lean)
+prove agreement for selected screens, including the section 108A bar and
+the section 108C exception. The non-witness bar remains effective even
+when section 108B leave is available. These checks use supplied findings.
+
 ## Local drafting
 
 The [comparison](evidence_credibility_comparisons.json) found two differences
@@ -31,3 +39,11 @@ The source provides alternative triggers and requires leave. The section
 108C draft agreed on all 32 supplied combinations. The
 [draft record](evidence_credibility_drafts.json) includes retries and usage.
 The two tasks used 2,600 prompt tokens and 845 generated tokens.
+
+The [additional comparisons](evidence_credibility_extra_comparisons.json)
+found no differences in four section 103 cases, two in eight section 108A
+cases and six in eight section 108B topic cases. The section 108A draft
+used the substantial-effect finding in the wrong direction. The section
+108B draft joined alternative topics with AND. The three local responses
+used 1,208 prompt tokens and 571 generated tokens. See the
+[raw drafts](evidence_credibility_extra_drafts.json) for usage and evidence.

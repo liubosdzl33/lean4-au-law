@@ -1,0 +1,124 @@
+{
+  "drafts_sha256": "91f383972db5e097cde552d2a14f877b86a4a68076ec8f3fe0ca07e939b4a8c5",
+  "model_sha256": "e98684907cefc9e1c8eb3e60262a8871df01e39f96c8cb5c24619063992891e2",
+  "checks_sha256": "2684371b34e2af59a465b3d1f463ef06b0058fde0396ecc0d2ee2a1d8c25e9fa",
+  "comparisons": [
+    {
+      "section": "103",
+      "status": "compared",
+      "cases": 4,
+      "disagreements": 0,
+      "witnesses": [],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 356,
+        "generated_tokens": 169,
+        "elapsed_ms": 1881.99,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "108A",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 2,
+      "witnesses": [
+        {
+          "inputs": {
+            "representation_admitted": true,
+            "maker_not_called": true,
+            "could_substantially_affect": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "representation_admitted": true,
+            "maker_not_called": true,
+            "could_substantially_affect": true
+          },
+          "draft": true,
+          "model": false
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 426,
+        "generated_tokens": 200,
+        "elapsed_ms": 2546.48,
+        "attempts_without_usage": 0
+      }
+    },
+    {
+      "section": "108B",
+      "status": "compared",
+      "cases": 8,
+      "disagreements": 6,
+      "witnesses": [
+        {
+          "inputs": {
+            "bias_or_motive": false,
+            "unable_to_aware_or_recall": false,
+            "prior_inconsistent": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "bias_or_motive": false,
+            "unable_to_aware_or_recall": true,
+            "prior_inconsistent": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "bias_or_motive": false,
+            "unable_to_aware_or_recall": true,
+            "prior_inconsistent": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "bias_or_motive": true,
+            "unable_to_aware_or_recall": false,
+            "prior_inconsistent": false
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "bias_or_motive": true,
+            "unable_to_aware_or_recall": false,
+            "prior_inconsistent": true
+          },
+          "draft": false,
+          "model": true
+        },
+        {
+          "inputs": {
+            "bias_or_motive": true,
+            "unable_to_aware_or_recall": true,
+            "prior_inconsistent": false
+          },
+          "draft": false,
+          "model": true
+        }
+      ],
+      "usage": {
+        "attempts": 1,
+        "prompt_tokens": 426,
+        "generated_tokens": 202,
+        "elapsed_ms": 3067.12,
+        "attempts_without_usage": 0
+      }
+    }
+  ],
+  "limits": "Section 103 assumes the cross-examination route. Section 108A assumes the maker is not called and will not be called. Section 108B compares only the topic exception to leave. Drafts remain unreviewed."
+}

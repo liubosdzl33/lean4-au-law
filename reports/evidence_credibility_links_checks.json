@@ -1,0 +1,37 @@
+{
+  "specs_sha256": {
+    "evidence_credibility_102.json": "b598fe30de1a8bf553390df7dda0ace115e93b67b1ae331c6c3282ecf9712c38",
+    "evidence_credibility_103.json": "9ca1de799b62fab5c621dc1c6bad5bf77dc8dfcb87df0ceb32c841172a9f0af8",
+    "evidence_credibility_104.json": "d6a9fa6557e7d12facf5c6337225183481afeeabfac7a9d0a445959f181e28e3",
+    "evidence_credibility_106.json": "1bd2834b5c0420cf879e22c7d89eafa24e0fae93b16c53da130f85d7316b4c4a",
+    "evidence_credibility_108.json": "f106e1c66ea8650c175789845c92c2a4e9e38fa6db79dd3458ac3f272ec14a46",
+    "evidence_credibility_108A.json": "db5120b15c9b84e1df90202c8e73fd2485f5e5056f47f3f71d70591f0d42da9c",
+    "evidence_credibility_108B.json": "4b71710052a71744faeb50cadaa71fbd54eea109f322d7c8692764b4480b8ec9",
+    "evidence_credibility_108C.json": "d2e77bca5d8c097fb46f71cd6f8fe272bf5ed57fcac8ec582d3b90d724882d10"
+  },
+  "model_sha256": "ef64b146af1de640f951fdff2f5fe0305b20251375e9c18a26a7d07d26662a3f",
+  "generated_sha256": "d7bce39736f57f93d51718a8efcef9aa5b8f03d0dfeb779897f9dd467420df7f",
+  "cases": {
+    "default_bar": 2,
+    "cross_exception": 4,
+    "considerations": 4,
+    "cross_leave_bar": 32,
+    "prosecutor_topics": 16,
+    "prosecutor_eligible": 16,
+    "codefendant_eligible": 4,
+    "rebuttal": 64,
+    "leave_exception": 32,
+    "reexamination": 2,
+    "prior_consistent": 8,
+    "nonwitness_bar": 8,
+    "nonwitness_considerations": 4,
+    "nonwitness_leave_bar": 16,
+    "nonwitness_topics": 8,
+    "nonwitness_prosecution_eligible": 16,
+    "nonwitness_codefendant_eligible": 2,
+    "specialised_exception": 64,
+    "child_knowledge": 2
+  },
+  "assignments": 304,
+  "limits": "Selected source-bound screens with supplied judicial findings. Other exceptions and overall admissibility remain outside the checks."
+}

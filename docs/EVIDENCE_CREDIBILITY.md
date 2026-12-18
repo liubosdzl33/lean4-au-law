@@ -5,6 +5,13 @@ selected Evidence Act 1995 sections 102–104, 106, 108 and 108A–108C.
 The [pinned source](../data/evidence_credibility_evidence.json) is from
 [compilation C2025C00340](https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub).
 
+The [review specifications](../data/review_specs) bind 19 selected
+Boolean screens across eight headings to the source. The
+[link proofs](../LeanAuLaw/Commonwealth/EvidenceCredibilityLinks.lean)
+connect selected ledger screens to the earlier model. The
+[ledger checks](../reports/evidence_credibility_links_checks.json) record
+304 Boolean assignments.
+
 ## Witnesses
 
 Section 102 supplies the default credibility prohibition. Section 103
@@ -38,10 +45,23 @@ wholly or substantially based on that knowledge,
 potential substantial effect on credibility and court leave. Its
 non-exhaustive examples do not limit the general test.
 
+## Additional local drafts
+
+The [three extra drafts](../reports/evidence_credibility_extra_drafts.json)
+used Qwen3 8B, with 1,208 prompt tokens and 571 generated tokens across
+three successful responses. The [comparisons](../reports/evidence_credibility_extra_comparisons.json)
+found 0 of 4 disagreements for section 103, 2 of 8 for section 108A
+and 6 of 8 for section 108B. The 108A draft reversed the substantial-effect
+condition for the bar. The 108B draft required all three topics, while
+the provision lists alternatives. These drafts remain unreviewed.
+
 ## Reproduce
 
 ```sh
 lake build
+python3 -m tools.check_evidence_credibility_links --check --verify-lean
+python3 -m tools.draft_evidence_credibility_extra --check --verify-lean
+python3 -m tools.compare_evidence_credibility_extra_drafts --check --verify-lean
 python3 tools/verify_evidence_credibility.py --check --verify-lean
 python3 tools/draft_evidence_credibility.py --check --verify-lean
 python3 tools/compare_evidence_credibility_drafts.py --check --verify-lean

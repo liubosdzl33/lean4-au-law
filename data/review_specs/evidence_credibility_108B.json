@@ -1,0 +1,161 @@
+{
+  "source_key": "evidence-act-1995",
+  "version_id": "C2025C00340",
+  "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+  "provision": "108B",
+  "provision_key": "v3:3ae63badcba126664a5368e4d90ae6b3f2bd197a470dfc9f58f1c76ef294751a",
+  "provision_sha256": "05a37adb9891a458eeff33ac6a6945ee0654f3b41251fd69b852004704fbd217",
+  "extractor_version": 5,
+  "reviewed_on": "2026-12-19",
+  "passages": {
+    "108B": {
+      "start": 0,
+      "end": 1385,
+      "sha256": "05a37adb9891a458eeff33ac6a6945ee0654f3b41251fd69b852004704fbd217"
+    },
+    "108B(1)": {
+      "start": 86,
+      "end": 184,
+      "sha256": "2534b690f7a8c4541cc5d630ab8774e4e2c64512abb271ca4a5e0afd25a2cf3e"
+    },
+    "108B(2)": {
+      "start": 185,
+      "end": 319,
+      "sha256": "3aa17a237cb9a32908f39598473b7ed88b5445b03a61e49a193ac2cda0b96e7a"
+    },
+    "108B(3)": {
+      "start": 320,
+      "end": 625,
+      "sha256": "c60831de455d11d778101268bebeef799dd4278c07f57a9b4b3f2d58b13b373b"
+    },
+    "108B(4)": {
+      "start": 626,
+      "end": 915,
+      "sha256": "011233bad407de4c94bd46bd59f11e8ef8e306be394241f9dd9d964d04f53096"
+    },
+    "108B(5)": {
+      "start": 916,
+      "end": 1185,
+      "sha256": "1c8d81fb665d25ff9026033952274d79052e28231ebd8ef5de3f77650878fc8a"
+    },
+    "108B(6)": {
+      "start": 1186,
+      "end": 1385,
+      "sha256": "c3edbdcf0329c1de6a094d4f5bdf607d1358378ee96391987702b0883ab65079"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_credibility_nonwitness_leave_bar",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "2",
+      "boolean_inputs": [
+        "criminal",
+        "defendant",
+        "leaveGranted",
+        "topicException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "criminal"
+          },
+          {
+            "var": "defendant"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "leaveGranted"
+                },
+                {
+                  "var": "topicException"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "review_note": "For the defendant referred to in section 108A in criminal proceedings, leave is required unless subsection (3) applies. Inputs assume the section 108A scope.",
+      "passage_ids": [
+        "108B(2)"
+      ]
+    },
+    {
+      "id": "evidence_credibility_nonwitness_topics",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "3",
+      "boolean_inputs": [
+        "biasOrMotive",
+        "unableToBeAwareOrRecall",
+        "priorInconsistentStatement"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "biasOrMotive"
+          },
+          {
+            "var": "unableToBeAwareOrRecall"
+          },
+          {
+            "var": "priorInconsistentStatement"
+          }
+        ]
+      },
+      "review_note": "The three specified topics remove the section 108B(2) leave requirement. Section 108A remains applicable.",
+      "passage_ids": [
+        "108B(3)"
+      ]
+    },
+    {
+      "id": "evidence_credibility_nonwitness_prosecution_eligible",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "4",
+      "boolean_inputs": [
+        "defendantEvidenceAdmitted",
+        "tendsToProveUntruthfulTendency",
+        "solelyOrMainlyCredibility",
+        "excludedConduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "defendantEvidenceAdmitted"
+          },
+          {
+            "var": "tendsToProveUntruthfulTendency"
+          },
+          {
+            "var": "solelyOrMainlyCredibility"
+          },
+          {
+            "not": {
+              "var": "excludedConduct"
+            }
+          }
+        ]
+      },
+      "review_note": "Prosecution leave requires admitted defendant evidence of a prosecution witness\u2019s untruthful tendency relevant solely or mainly to credibility. Subsection (5) excludes conduct concerning the prosecuted events or investigation.",
+      "passage_ids": [
+        "108B(4)"
+      ]
+    },
+    {
+      "id": "evidence_credibility_nonwitness_codefendant_eligible",
+      "kind": "reviewed_boolean_formula",
+      "subsection": "6",
+      "boolean_inputs": [
+        "admittedRepresentationAdverseToApplicant"
+      ],
+      "formula": {
+        "var": "admittedRepresentationAdverseToApplicant"
+      },
+      "review_note": "Another defendant must not be given leave unless the admitted previous representation includes evidence adverse to that applicant.",
+      "passage_ids": [
+        "108B(6)"
+      ]
+    }
+  ]
+}

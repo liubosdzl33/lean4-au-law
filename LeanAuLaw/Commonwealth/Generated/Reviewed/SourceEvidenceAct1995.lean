@@ -6559,6 +6559,411 @@ theorem evidence_tendency_credibility_depends_on_otherPurposeBarredByParts32To36
 theorem evidence_tendency_credibility_rejecting_assignment :
     evidence_tendency_credibility false false false = false := rfl
 
+/- Reviewed on 2026-12-19. Credibility evidence about a witness is inadmissible under the default rule. Other exceptions must be assessed separately.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 102 The credibility rule.
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 6e04e8b618eafa12b9192b3aea89c8c151d353dbef320d22250774b4327c34c0. -/
+def evidence_credibility_default_bar (credibilityEvidenceAboutWitness : Bool) : Bool :=
+  credibilityEvidenceAboutWitness
+theorem evidence_credibility_default_bar_satisfying_assignment :
+    evidence_credibility_default_bar true = true := rfl
+theorem evidence_credibility_default_bar_depends_on_credibilityEvidenceAboutWitness :
+    (evidence_credibility_default_bar false = false) ∧
+      evidence_credibility_default_bar true = true := by constructor <;> rfl
+theorem evidence_credibility_default_bar_rejecting_assignment :
+    evidence_credibility_default_bar false = false := rfl
+
+/- Reviewed on 2026-12-19. The credibility rule does not apply to evidence adduced in cross-examination if it could substantially affect assessment of the witness’s credibility.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 103 Exception: cross ‑ examination as to credibility / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: dacfcf848bd35ad00395b278416b3709cf29c86f2f4935721301469ff2bf1c65. -/
+def evidence_credibility_cross_exception (adducedInCross couldSubstantiallyAffectCredibility : Bool) : Bool :=
+  (adducedInCross && couldSubstantiallyAffectCredibility)
+theorem evidence_credibility_cross_exception_satisfying_assignment :
+    evidence_credibility_cross_exception true true = true := rfl
+theorem evidence_credibility_cross_exception_depends_on_adducedInCross :
+    (evidence_credibility_cross_exception false true = false) ∧
+      evidence_credibility_cross_exception true true = true := by constructor <;> rfl
+theorem evidence_credibility_cross_exception_depends_on_couldSubstantiallyAffectCredibility :
+    (evidence_credibility_cross_exception true false = false) ∧
+      evidence_credibility_cross_exception true true = true := by constructor <;> rfl
+theorem evidence_credibility_cross_exception_rejecting_assignment :
+    evidence_credibility_cross_exception false false = false := rfl
+
+/- Reviewed on 2026-12-19. The court must have regard to the stated truth-obligation and elapsed-time matters, without limiting other matters. This records consideration only.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 103 Exception: cross ‑ examination as to credibility / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: dacfcf848bd35ad00395b278416b3709cf29c86f2f4935721301469ff2bf1c65. -/
+def evidence_credibility_considerations (truthObligationMatterConsidered elapsedTimeConsidered : Bool) : Bool :=
+  (truthObligationMatterConsidered && elapsedTimeConsidered)
+theorem evidence_credibility_considerations_satisfying_assignment :
+    evidence_credibility_considerations true true = true := rfl
+theorem evidence_credibility_considerations_depends_on_truthObligationMatterConsidered :
+    (evidence_credibility_considerations false true = false) ∧
+      evidence_credibility_considerations true true = true := by constructor <;> rfl
+theorem evidence_credibility_considerations_depends_on_elapsedTimeConsidered :
+    (evidence_credibility_considerations true false = false) ∧
+      evidence_credibility_considerations true true = true := by constructor <;> rfl
+theorem evidence_credibility_considerations_rejecting_assignment :
+    evidence_credibility_considerations false false = false := rfl
+
+/- Reviewed on 2026-12-19. For a defendant in criminal proceedings, credibility cross-examination requires leave unless the prosecutor’s specified topic exception applies. Section 103 remains applicable.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 104 Further protections: cross ‑ examination of accused / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 9761cec128d9e7c43b73fd7a7a380f432b4e9790efeb41fd795244446a1de3f9. -/
+def evidence_credibility_cross_leave_bar (criminal defendant credibilityMatter leaveGranted prosecutorTopicException : Bool) : Bool :=
+  (criminal && defendant && credibilityMatter && (!(leaveGranted || prosecutorTopicException)))
+theorem evidence_credibility_cross_leave_bar_satisfying_assignment :
+    evidence_credibility_cross_leave_bar true true true false false = true := rfl
+theorem evidence_credibility_cross_leave_bar_depends_on_criminal :
+    (evidence_credibility_cross_leave_bar false true true false false = false) ∧
+      evidence_credibility_cross_leave_bar true true true false false = true := by constructor <;> rfl
+theorem evidence_credibility_cross_leave_bar_depends_on_defendant :
+    (evidence_credibility_cross_leave_bar true false true false false = false) ∧
+      evidence_credibility_cross_leave_bar true true true false false = true := by constructor <;> rfl
+theorem evidence_credibility_cross_leave_bar_depends_on_credibilityMatter :
+    (evidence_credibility_cross_leave_bar true true false false false = false) ∧
+      evidence_credibility_cross_leave_bar true true true false false = true := by constructor <;> rfl
+theorem evidence_credibility_cross_leave_bar_depends_on_leaveGranted :
+    (evidence_credibility_cross_leave_bar true true true false false = true) ∧
+      evidence_credibility_cross_leave_bar true true true true false = false := by constructor <;> rfl
+theorem evidence_credibility_cross_leave_bar_depends_on_prosecutorTopicException :
+    (evidence_credibility_cross_leave_bar true true true false false = true) ∧
+      evidence_credibility_cross_leave_bar true true true false true = false := by constructor <;> rfl
+theorem evidence_credibility_cross_leave_bar_rejecting_assignment :
+    evidence_credibility_cross_leave_bar false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The prosecutor does not need leave for the three specified topics. This does not remove section 103.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 104 Further protections: cross ‑ examination of accused / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 9761cec128d9e7c43b73fd7a7a380f432b4e9790efeb41fd795244446a1de3f9. -/
+def evidence_credibility_prosecutor_topics (prosecutor biasOrMotive unableToBeAwareOrRecall priorInconsistentStatement : Bool) : Bool :=
+  (prosecutor && (biasOrMotive || unableToBeAwareOrRecall || priorInconsistentStatement))
+theorem evidence_credibility_prosecutor_topics_satisfying_assignment :
+    evidence_credibility_prosecutor_topics true false false true = true := rfl
+theorem evidence_credibility_prosecutor_topics_depends_on_prosecutor :
+    (evidence_credibility_prosecutor_topics false false false true = false) ∧
+      evidence_credibility_prosecutor_topics true false false true = true := by constructor <;> rfl
+theorem evidence_credibility_prosecutor_topics_depends_on_biasOrMotive :
+    (evidence_credibility_prosecutor_topics true false false false = false) ∧
+      evidence_credibility_prosecutor_topics true true false false = true := by constructor <;> rfl
+theorem evidence_credibility_prosecutor_topics_depends_on_unableToBeAwareOrRecall :
+    (evidence_credibility_prosecutor_topics true false false false = false) ∧
+      evidence_credibility_prosecutor_topics true false true false = true := by constructor <;> rfl
+theorem evidence_credibility_prosecutor_topics_depends_on_priorInconsistentStatement :
+    (evidence_credibility_prosecutor_topics true false false false = false) ∧
+      evidence_credibility_prosecutor_topics true false false true = true := by constructor <;> rfl
+theorem evidence_credibility_prosecutor_topics_rejecting_assignment :
+    evidence_credibility_prosecutor_topics false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Prosecutor leave requires admitted defendant evidence of a prosecution witness’s untruthful tendency, relevant solely or mainly to credibility. Section 104(5) excludes conduct concerning the prosecuted events or investigation.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 104 Further protections: cross ‑ examination of accused / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 9761cec128d9e7c43b73fd7a7a380f432b4e9790efeb41fd795244446a1de3f9. -/
+def evidence_credibility_prosecutor_eligible (defendantEvidenceAdmitted tendsToProveUntruthfulTendency solelyOrMainlyCredibility excludedConduct : Bool) : Bool :=
+  (defendantEvidenceAdmitted && tendsToProveUntruthfulTendency && solelyOrMainlyCredibility && (!excludedConduct))
+theorem evidence_credibility_prosecutor_eligible_satisfying_assignment :
+    evidence_credibility_prosecutor_eligible true true true false = true := rfl
+theorem evidence_credibility_prosecutor_eligible_depends_on_defendantEvidenceAdmitted :
+    (evidence_credibility_prosecutor_eligible false true true false = false) ∧
+      evidence_credibility_prosecutor_eligible true true true false = true := by constructor <;> rfl
+theorem evidence_credibility_prosecutor_eligible_depends_on_tendsToProveUntruthfulTendency :
+    (evidence_credibility_prosecutor_eligible true false true false = false) ∧
+      evidence_credibility_prosecutor_eligible true true true false = true := by constructor <;> rfl
+theorem evidence_credibility_prosecutor_eligible_depends_on_solelyOrMainlyCredibility :
+    (evidence_credibility_prosecutor_eligible true true false false = false) ∧
+      evidence_credibility_prosecutor_eligible true true true false = true := by constructor <;> rfl
+theorem evidence_credibility_prosecutor_eligible_depends_on_excludedConduct :
+    (evidence_credibility_prosecutor_eligible true true true false = true) ∧
+      evidence_credibility_prosecutor_eligible true true true true = false := by constructor <;> rfl
+theorem evidence_credibility_prosecutor_eligible_rejecting_assignment :
+    evidence_credibility_prosecutor_eligible false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Leave to another defendant requires admitted evidence given by the defendant to be cross-examined that is adverse to the applicant.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 104 Further protections: cross ‑ examination of accused / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 9761cec128d9e7c43b73fd7a7a380f432b4e9790efeb41fd795244446a1de3f9. -/
+def evidence_credibility_codefendant_eligible (adverseEvidenceGiven admitted : Bool) : Bool :=
+  (adverseEvidenceGiven && admitted)
+theorem evidence_credibility_codefendant_eligible_satisfying_assignment :
+    evidence_credibility_codefendant_eligible true true = true := rfl
+theorem evidence_credibility_codefendant_eligible_depends_on_adverseEvidenceGiven :
+    (evidence_credibility_codefendant_eligible false true = false) ∧
+      evidence_credibility_codefendant_eligible true true = true := by constructor <;> rfl
+theorem evidence_credibility_codefendant_eligible_depends_on_admitted :
+    (evidence_credibility_codefendant_eligible true false = false) ∧
+      evidence_credibility_codefendant_eligible true true = true := by constructor <;> rfl
+theorem evidence_credibility_codefendant_eligible_rejecting_assignment :
+    evidence_credibility_codefendant_eligible false false = false := rfl
+
+/- Reviewed on 2026-12-19. Evidence from another source relevant to credibility requires the substance to have been put and denied or not admitted or agreed to, plus leave unless subsection (2) applies.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 106 Exception: rebutting denials by other evidence / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 1746eb8238b66370586be8cd06d7fdce0dab791d2c1ee58a5daec64792101ba9. -/
+def evidence_credibility_rebuttal (relevantToCredibility adducedOtherwiseThanWitness substancePutInCross deniedOrNotAdmittedOrAgreed leaveGranted leaveException : Bool) : Bool :=
+  (relevantToCredibility && adducedOtherwiseThanWitness && substancePutInCross && deniedOrNotAdmittedOrAgreed && (leaveGranted || leaveException))
+theorem evidence_credibility_rebuttal_satisfying_assignment :
+    evidence_credibility_rebuttal true true true true false true = true := rfl
+theorem evidence_credibility_rebuttal_depends_on_relevantToCredibility :
+    (evidence_credibility_rebuttal false true true true false true = false) ∧
+      evidence_credibility_rebuttal true true true true false true = true := by constructor <;> rfl
+theorem evidence_credibility_rebuttal_depends_on_adducedOtherwiseThanWitness :
+    (evidence_credibility_rebuttal true false true true false true = false) ∧
+      evidence_credibility_rebuttal true true true true false true = true := by constructor <;> rfl
+theorem evidence_credibility_rebuttal_depends_on_substancePutInCross :
+    (evidence_credibility_rebuttal true true false true false true = false) ∧
+      evidence_credibility_rebuttal true true true true false true = true := by constructor <;> rfl
+theorem evidence_credibility_rebuttal_depends_on_deniedOrNotAdmittedOrAgreed :
+    (evidence_credibility_rebuttal true true true false false true = false) ∧
+      evidence_credibility_rebuttal true true true true false true = true := by constructor <;> rfl
+theorem evidence_credibility_rebuttal_depends_on_leaveGranted :
+    (evidence_credibility_rebuttal true true true true false false = false) ∧
+      evidence_credibility_rebuttal true true true true true false = true := by constructor <;> rfl
+theorem evidence_credibility_rebuttal_depends_on_leaveException :
+    (evidence_credibility_rebuttal true true true true false false = false) ∧
+      evidence_credibility_rebuttal true true true true false true = true := by constructor <;> rfl
+theorem evidence_credibility_rebuttal_rejecting_assignment :
+    evidence_credibility_rebuttal false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Leave is unnecessary for evidence tending to prove one of the five listed matters, including foreign convictions and the specified truth-obligation false representation.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 106 Exception: rebutting denials by other evidence / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 1746eb8238b66370586be8cd06d7fdce0dab791d2c1ee58a5daec64792101ba9. -/
+def evidence_credibility_leave_exception (biasOrMotive conviction priorInconsistent unableToBeAware knowingOrRecklessFalseUnderTruthObligation : Bool) : Bool :=
+  (biasOrMotive || conviction || priorInconsistent || unableToBeAware || knowingOrRecklessFalseUnderTruthObligation)
+theorem evidence_credibility_leave_exception_satisfying_assignment :
+    evidence_credibility_leave_exception false false false false true = true := rfl
+theorem evidence_credibility_leave_exception_depends_on_biasOrMotive :
+    (evidence_credibility_leave_exception false false false false false = false) ∧
+      evidence_credibility_leave_exception true false false false false = true := by constructor <;> rfl
+theorem evidence_credibility_leave_exception_depends_on_conviction :
+    (evidence_credibility_leave_exception false false false false false = false) ∧
+      evidence_credibility_leave_exception false true false false false = true := by constructor <;> rfl
+theorem evidence_credibility_leave_exception_depends_on_priorInconsistent :
+    (evidence_credibility_leave_exception false false false false false = false) ∧
+      evidence_credibility_leave_exception false false true false false = true := by constructor <;> rfl
+theorem evidence_credibility_leave_exception_depends_on_unableToBeAware :
+    (evidence_credibility_leave_exception false false false false false = false) ∧
+      evidence_credibility_leave_exception false false false true false = true := by constructor <;> rfl
+theorem evidence_credibility_leave_exception_depends_on_knowingOrRecklessFalseUnderTruthObligation :
+    (evidence_credibility_leave_exception false false false false false = false) ∧
+      evidence_credibility_leave_exception false false false false true = true := by constructor <;> rfl
+theorem evidence_credibility_leave_exception_rejecting_assignment :
+    evidence_credibility_leave_exception false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The credibility rule does not apply to evidence adduced in re-examination of a witness.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 108 Exception: re ‑ establishing credibility / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 0b083a8a6be55dbce268a23efc16c5e22c99cfaea44c463335fb58bc0ed55223. -/
+def evidence_credibility_reexamination (adducedInReexamination : Bool) : Bool :=
+  adducedInReexamination
+theorem evidence_credibility_reexamination_satisfying_assignment :
+    evidence_credibility_reexamination true = true := rfl
+theorem evidence_credibility_reexamination_depends_on_adducedInReexamination :
+    (evidence_credibility_reexamination false = false) ∧
+      evidence_credibility_reexamination true = true := by constructor <;> rfl
+theorem evidence_credibility_reexamination_rejecting_assignment :
+    evidence_credibility_reexamination false = false := rfl
+
+/- Reviewed on 2026-12-19. A prior consistent statement requires leave and either admitted prior inconsistent evidence or an actual or prospective suggestion of fabrication, reconstruction or suggestion.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 108 Exception: re ‑ establishing credibility / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 0b083a8a6be55dbce268a23efc16c5e22c99cfaea44c463335fb58bc0ed55223. -/
+def evidence_credibility_prior_consistent (priorInconsistentAdmitted fabricationReconstructionOrSuggestion leaveGranted : Bool) : Bool :=
+  ((priorInconsistentAdmitted || fabricationReconstructionOrSuggestion) && leaveGranted)
+theorem evidence_credibility_prior_consistent_satisfying_assignment :
+    evidence_credibility_prior_consistent false true true = true := rfl
+theorem evidence_credibility_prior_consistent_depends_on_priorInconsistentAdmitted :
+    (evidence_credibility_prior_consistent false false true = false) ∧
+      evidence_credibility_prior_consistent true false true = true := by constructor <;> rfl
+theorem evidence_credibility_prior_consistent_depends_on_fabricationReconstructionOrSuggestion :
+    (evidence_credibility_prior_consistent false false true = false) ∧
+      evidence_credibility_prior_consistent false true true = true := by constructor <;> rfl
+theorem evidence_credibility_prior_consistent_depends_on_leaveGranted :
+    (evidence_credibility_prior_consistent false true false = false) ∧
+      evidence_credibility_prior_consistent false true true = true := by constructor <;> rfl
+theorem evidence_credibility_prior_consistent_rejecting_assignment :
+    evidence_credibility_prior_consistent false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Credibility evidence about the maker of an admitted previous representation, not called and not to be called, is inadmissible unless it could substantially affect credibility.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 3 — Credibility of persons who are not witnesses / section 108A Admissibility of evidence of credibility of person who has made a previous representation / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 678799f354dbc16da2a1fd0e956bdbfe118cd0173c43a06dd42c66a6ab3b7b3e. -/
+def evidence_credibility_nonwitness_bar (representationAdmitted makerNotCalledAndWillNotBeCalled couldSubstantiallyAffect : Bool) : Bool :=
+  (representationAdmitted && makerNotCalledAndWillNotBeCalled && (!couldSubstantiallyAffect))
+theorem evidence_credibility_nonwitness_bar_satisfying_assignment :
+    evidence_credibility_nonwitness_bar true true false = true := rfl
+theorem evidence_credibility_nonwitness_bar_depends_on_representationAdmitted :
+    (evidence_credibility_nonwitness_bar false true false = false) ∧
+      evidence_credibility_nonwitness_bar true true false = true := by constructor <;> rfl
+theorem evidence_credibility_nonwitness_bar_depends_on_makerNotCalledAndWillNotBeCalled :
+    (evidence_credibility_nonwitness_bar true false false = false) ∧
+      evidence_credibility_nonwitness_bar true true false = true := by constructor <;> rfl
+theorem evidence_credibility_nonwitness_bar_depends_on_couldSubstantiallyAffect :
+    (evidence_credibility_nonwitness_bar true true false = true) ∧
+      evidence_credibility_nonwitness_bar true true true = false := by constructor <;> rfl
+theorem evidence_credibility_nonwitness_bar_rejecting_assignment :
+    evidence_credibility_nonwitness_bar false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The court is to consider the specified truth-obligation matter and the interval from the acts or events to the representation, among other matters.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 3 — Credibility of persons who are not witnesses / section 108A Admissibility of evidence of credibility of person who has made a previous representation / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 678799f354dbc16da2a1fd0e956bdbfe118cd0173c43a06dd42c66a6ab3b7b3e. -/
+def evidence_credibility_nonwitness_considerations (truthObligationMatterConsidered elapsedTimeToRepresentationConsidered : Bool) : Bool :=
+  (truthObligationMatterConsidered && elapsedTimeToRepresentationConsidered)
+theorem evidence_credibility_nonwitness_considerations_satisfying_assignment :
+    evidence_credibility_nonwitness_considerations true true = true := rfl
+theorem evidence_credibility_nonwitness_considerations_depends_on_truthObligationMatterConsidered :
+    (evidence_credibility_nonwitness_considerations false true = false) ∧
+      evidence_credibility_nonwitness_considerations true true = true := by constructor <;> rfl
+theorem evidence_credibility_nonwitness_considerations_depends_on_elapsedTimeToRepresentationConsidered :
+    (evidence_credibility_nonwitness_considerations true false = false) ∧
+      evidence_credibility_nonwitness_considerations true true = true := by constructor <;> rfl
+theorem evidence_credibility_nonwitness_considerations_rejecting_assignment :
+    evidence_credibility_nonwitness_considerations false false = false := rfl
+
+/- Reviewed on 2026-12-19. For the defendant referred to in section 108A in criminal proceedings, leave is required unless subsection (3) applies. Inputs assume the section 108A scope.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 3 — Credibility of persons who are not witnesses / section 108B Further protections: previous representations of an accused who is not a witness / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 05a37adb9891a458eeff33ac6a6945ee0654f3b41251fd69b852004704fbd217. -/
+def evidence_credibility_nonwitness_leave_bar (criminal defendant leaveGranted topicException : Bool) : Bool :=
+  (criminal && defendant && (!(leaveGranted || topicException)))
+theorem evidence_credibility_nonwitness_leave_bar_satisfying_assignment :
+    evidence_credibility_nonwitness_leave_bar true true false false = true := rfl
+theorem evidence_credibility_nonwitness_leave_bar_depends_on_criminal :
+    (evidence_credibility_nonwitness_leave_bar false true false false = false) ∧
+      evidence_credibility_nonwitness_leave_bar true true false false = true := by constructor <;> rfl
+theorem evidence_credibility_nonwitness_leave_bar_depends_on_defendant :
+    (evidence_credibility_nonwitness_leave_bar true false false false = false) ∧
+      evidence_credibility_nonwitness_leave_bar true true false false = true := by constructor <;> rfl
+theorem evidence_credibility_nonwitness_leave_bar_depends_on_leaveGranted :
+    (evidence_credibility_nonwitness_leave_bar true true false false = true) ∧
+      evidence_credibility_nonwitness_leave_bar true true true false = false := by constructor <;> rfl
+theorem evidence_credibility_nonwitness_leave_bar_depends_on_topicException :
+    (evidence_credibility_nonwitness_leave_bar true true false false = true) ∧
+      evidence_credibility_nonwitness_leave_bar true true false true = false := by constructor <;> rfl
+theorem evidence_credibility_nonwitness_leave_bar_rejecting_assignment :
+    evidence_credibility_nonwitness_leave_bar false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. The three specified topics remove the section 108B(2) leave requirement. Section 108A remains applicable.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 3 — Credibility of persons who are not witnesses / section 108B Further protections: previous representations of an accused who is not a witness / subsection (3).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 05a37adb9891a458eeff33ac6a6945ee0654f3b41251fd69b852004704fbd217. -/
+def evidence_credibility_nonwitness_topics (biasOrMotive unableToBeAwareOrRecall priorInconsistentStatement : Bool) : Bool :=
+  (biasOrMotive || unableToBeAwareOrRecall || priorInconsistentStatement)
+theorem evidence_credibility_nonwitness_topics_satisfying_assignment :
+    evidence_credibility_nonwitness_topics false false true = true := rfl
+theorem evidence_credibility_nonwitness_topics_depends_on_biasOrMotive :
+    (evidence_credibility_nonwitness_topics false false false = false) ∧
+      evidence_credibility_nonwitness_topics true false false = true := by constructor <;> rfl
+theorem evidence_credibility_nonwitness_topics_depends_on_unableToBeAwareOrRecall :
+    (evidence_credibility_nonwitness_topics false false false = false) ∧
+      evidence_credibility_nonwitness_topics false true false = true := by constructor <;> rfl
+theorem evidence_credibility_nonwitness_topics_depends_on_priorInconsistentStatement :
+    (evidence_credibility_nonwitness_topics false false false = false) ∧
+      evidence_credibility_nonwitness_topics false false true = true := by constructor <;> rfl
+theorem evidence_credibility_nonwitness_topics_rejecting_assignment :
+    evidence_credibility_nonwitness_topics false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Prosecution leave requires admitted defendant evidence of a prosecution witness’s untruthful tendency relevant solely or mainly to credibility. Subsection (5) excludes conduct concerning the prosecuted events or investigation.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 3 — Credibility of persons who are not witnesses / section 108B Further protections: previous representations of an accused who is not a witness / subsection (4).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 05a37adb9891a458eeff33ac6a6945ee0654f3b41251fd69b852004704fbd217. -/
+def evidence_credibility_nonwitness_prosecution_eligible (defendantEvidenceAdmitted tendsToProveUntruthfulTendency solelyOrMainlyCredibility excludedConduct : Bool) : Bool :=
+  (defendantEvidenceAdmitted && tendsToProveUntruthfulTendency && solelyOrMainlyCredibility && (!excludedConduct))
+theorem evidence_credibility_nonwitness_prosecution_eligible_satisfying_assignment :
+    evidence_credibility_nonwitness_prosecution_eligible true true true false = true := rfl
+theorem evidence_credibility_nonwitness_prosecution_eligible_depends_on_defendantEvidenceAdmitted :
+    (evidence_credibility_nonwitness_prosecution_eligible false true true false = false) ∧
+      evidence_credibility_nonwitness_prosecution_eligible true true true false = true := by constructor <;> rfl
+theorem evidence_credibility_nonwitness_prosecution_eligible_depends_on_tendsToProveUntruthfulTendency :
+    (evidence_credibility_nonwitness_prosecution_eligible true false true false = false) ∧
+      evidence_credibility_nonwitness_prosecution_eligible true true true false = true := by constructor <;> rfl
+theorem evidence_credibility_nonwitness_prosecution_eligible_depends_on_solelyOrMainlyCredibility :
+    (evidence_credibility_nonwitness_prosecution_eligible true true false false = false) ∧
+      evidence_credibility_nonwitness_prosecution_eligible true true true false = true := by constructor <;> rfl
+theorem evidence_credibility_nonwitness_prosecution_eligible_depends_on_excludedConduct :
+    (evidence_credibility_nonwitness_prosecution_eligible true true true false = true) ∧
+      evidence_credibility_nonwitness_prosecution_eligible true true true true = false := by constructor <;> rfl
+theorem evidence_credibility_nonwitness_prosecution_eligible_rejecting_assignment :
+    evidence_credibility_nonwitness_prosecution_eligible false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Another defendant must not be given leave unless the admitted previous representation includes evidence adverse to that applicant.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 3 — Credibility of persons who are not witnesses / section 108B Further protections: previous representations of an accused who is not a witness / subsection (6).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 05a37adb9891a458eeff33ac6a6945ee0654f3b41251fd69b852004704fbd217. -/
+def evidence_credibility_nonwitness_codefendant_eligible (admittedRepresentationAdverseToApplicant : Bool) : Bool :=
+  admittedRepresentationAdverseToApplicant
+theorem evidence_credibility_nonwitness_codefendant_eligible_satisfying_assignment :
+    evidence_credibility_nonwitness_codefendant_eligible true = true := rfl
+theorem evidence_credibility_nonwitness_codefendant_eligible_depends_on_admittedRepresentationAdverseToApplicant :
+    (evidence_credibility_nonwitness_codefendant_eligible false = false) ∧
+      evidence_credibility_nonwitness_codefendant_eligible true = true := by constructor <;> rfl
+theorem evidence_credibility_nonwitness_codefendant_eligible_rejecting_assignment :
+    evidence_credibility_nonwitness_codefendant_eligible false = false := rfl
+
+/- Reviewed on 2026-12-19. The exception requires an opinion concerning another witness, specialised knowledge from training, study or experience, a substantial knowledge basis, potential substantial effect on credibility and leave.
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 4 — Persons with specialised knowledge / section 108C Exception: evidence of persons with specialised knowledge / subsection (1).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 67c34b3bdf97d8c2f62a7d55f4665c8a7ad15509c7aa2295f892c46aa210ce8d. -/
+def evidence_credibility_specialised_exception (concerningAnotherWitness specialisedKnowledgeFromTrainingStudyOrExperience opinion whollyOrSubstantiallyBased couldSubstantiallyAffect leaveGranted : Bool) : Bool :=
+  (concerningAnotherWitness && specialisedKnowledgeFromTrainingStudyOrExperience && opinion && whollyOrSubstantiallyBased && couldSubstantiallyAffect && leaveGranted)
+theorem evidence_credibility_specialised_exception_satisfying_assignment :
+    evidence_credibility_specialised_exception true true true true true true = true := rfl
+theorem evidence_credibility_specialised_exception_depends_on_concerningAnotherWitness :
+    (evidence_credibility_specialised_exception false true true true true true = false) ∧
+      evidence_credibility_specialised_exception true true true true true true = true := by constructor <;> rfl
+theorem evidence_credibility_specialised_exception_depends_on_specialisedKnowledgeFromTrainingStudyOrExperience :
+    (evidence_credibility_specialised_exception true false true true true true = false) ∧
+      evidence_credibility_specialised_exception true true true true true true = true := by constructor <;> rfl
+theorem evidence_credibility_specialised_exception_depends_on_opinion :
+    (evidence_credibility_specialised_exception true true false true true true = false) ∧
+      evidence_credibility_specialised_exception true true true true true true = true := by constructor <;> rfl
+theorem evidence_credibility_specialised_exception_depends_on_whollyOrSubstantiallyBased :
+    (evidence_credibility_specialised_exception true true true false true true = false) ∧
+      evidence_credibility_specialised_exception true true true true true true = true := by constructor <;> rfl
+theorem evidence_credibility_specialised_exception_depends_on_couldSubstantiallyAffect :
+    (evidence_credibility_specialised_exception true true true true false true = false) ∧
+      evidence_credibility_specialised_exception true true true true true true = true := by constructor <;> rfl
+theorem evidence_credibility_specialised_exception_depends_on_leaveGranted :
+    (evidence_credibility_specialised_exception true true true true true false = false) ∧
+      evidence_credibility_specialised_exception true true true true true true = true := by constructor <;> rfl
+theorem evidence_credibility_specialised_exception_rejecting_assignment :
+    evidence_credibility_specialised_exception false false false false false false = false := rfl
+
+/- Reviewed on 2026-12-19. Specialised knowledge includes child development and behaviour, including effects of sexual abuse. This example does not limit subsection (1).
+   Source: Evidence Act 1995, C2025C00340, Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 4 — Persons with specialised knowledge / section 108C Exception: evidence of persons with specialised knowledge / subsection (2).
+   Source URL: https://www.legislation.gov.au/C2004A04858/2025-06-10/2025-06-10/text/original/epub
+   Source SHA-256: d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313
+   Extracted provision SHA-256: 67c34b3bdf97d8c2f62a7d55f4665c8a7ad15509c7aa2295f892c46aa210ce8d. -/
+def evidence_credibility_child_knowledge (specialisedChildDevelopmentOrBehaviour : Bool) : Bool :=
+  specialisedChildDevelopmentOrBehaviour
+theorem evidence_credibility_child_knowledge_satisfying_assignment :
+    evidence_credibility_child_knowledge true = true := rfl
+theorem evidence_credibility_child_knowledge_depends_on_specialisedChildDevelopmentOrBehaviour :
+    (evidence_credibility_child_knowledge false = false) ∧
+      evidence_credibility_child_knowledge true = true := by constructor <;> rfl
+theorem evidence_credibility_child_knowledge_rejecting_assignment :
+    evidence_credibility_child_knowledge false = false := rfl
+
 def evidence_act_1995_s135_discretionary_refusal_ground_truth_table : List Bool :=
   (booleanAssignments 3).map (fun inputs =>
     match inputs with
@@ -10062,5 +10467,233 @@ theorem evidence_tendency_credibility_input_assignments_are_distinct : (booleanA
 theorem evidence_tendency_credibility_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
 theorem evidence_tendency_credibility_truth_table_true_count : booleanTrueCount evidence_tendency_credibility_truth_table = 3 := by decide
 theorem evidence_tendency_credibility_truth_table_false_count : booleanFalseCount evidence_tendency_credibility_truth_table = 5 := by decide
+
+def evidence_credibility_default_bar_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [credibilityEvidenceAboutWitness] =>
+        evidence_credibility_default_bar credibilityEvidenceAboutWitness
+    | _ => false)
+theorem evidence_credibility_default_bar_truth_table_row_count : evidence_credibility_default_bar_truth_table.length = 2 := by simp [evidence_credibility_default_bar_truth_table, booleanAssignments_length]
+theorem evidence_credibility_default_bar_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem evidence_credibility_default_bar_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem evidence_credibility_default_bar_truth_table_true_count : booleanTrueCount evidence_credibility_default_bar_truth_table = 1 := by decide
+theorem evidence_credibility_default_bar_truth_table_false_count : booleanFalseCount evidence_credibility_default_bar_truth_table = 1 := by decide
+
+def evidence_credibility_cross_exception_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [adducedInCross, couldSubstantiallyAffectCredibility] =>
+        evidence_credibility_cross_exception adducedInCross couldSubstantiallyAffectCredibility
+    | _ => false)
+theorem evidence_credibility_cross_exception_truth_table_row_count : evidence_credibility_cross_exception_truth_table.length = 4 := by simp [evidence_credibility_cross_exception_truth_table, booleanAssignments_length]
+theorem evidence_credibility_cross_exception_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_credibility_cross_exception_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_credibility_cross_exception_truth_table_true_count : booleanTrueCount evidence_credibility_cross_exception_truth_table = 1 := by decide
+theorem evidence_credibility_cross_exception_truth_table_false_count : booleanFalseCount evidence_credibility_cross_exception_truth_table = 3 := by decide
+
+def evidence_credibility_considerations_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [truthObligationMatterConsidered, elapsedTimeConsidered] =>
+        evidence_credibility_considerations truthObligationMatterConsidered elapsedTimeConsidered
+    | _ => false)
+theorem evidence_credibility_considerations_truth_table_row_count : evidence_credibility_considerations_truth_table.length = 4 := by simp [evidence_credibility_considerations_truth_table, booleanAssignments_length]
+theorem evidence_credibility_considerations_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_credibility_considerations_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_credibility_considerations_truth_table_true_count : booleanTrueCount evidence_credibility_considerations_truth_table = 1 := by decide
+theorem evidence_credibility_considerations_truth_table_false_count : booleanFalseCount evidence_credibility_considerations_truth_table = 3 := by decide
+
+def evidence_credibility_cross_leave_bar_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [criminal, defendant, credibilityMatter, leaveGranted, prosecutorTopicException] =>
+        evidence_credibility_cross_leave_bar criminal defendant credibilityMatter leaveGranted prosecutorTopicException
+    | _ => false)
+theorem evidence_credibility_cross_leave_bar_truth_table_row_count : evidence_credibility_cross_leave_bar_truth_table.length = 32 := by simp [evidence_credibility_cross_leave_bar_truth_table, booleanAssignments_length]
+theorem evidence_credibility_cross_leave_bar_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem evidence_credibility_cross_leave_bar_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem evidence_credibility_cross_leave_bar_truth_table_true_count : booleanTrueCount evidence_credibility_cross_leave_bar_truth_table = 1 := by decide
+theorem evidence_credibility_cross_leave_bar_truth_table_false_count : booleanFalseCount evidence_credibility_cross_leave_bar_truth_table = 31 := by decide
+
+def evidence_credibility_prosecutor_topics_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [prosecutor, biasOrMotive, unableToBeAwareOrRecall, priorInconsistentStatement] =>
+        evidence_credibility_prosecutor_topics prosecutor biasOrMotive unableToBeAwareOrRecall priorInconsistentStatement
+    | _ => false)
+theorem evidence_credibility_prosecutor_topics_truth_table_row_count : evidence_credibility_prosecutor_topics_truth_table.length = 16 := by simp [evidence_credibility_prosecutor_topics_truth_table, booleanAssignments_length]
+theorem evidence_credibility_prosecutor_topics_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem evidence_credibility_prosecutor_topics_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem evidence_credibility_prosecutor_topics_truth_table_true_count : booleanTrueCount evidence_credibility_prosecutor_topics_truth_table = 7 := by decide
+theorem evidence_credibility_prosecutor_topics_truth_table_false_count : booleanFalseCount evidence_credibility_prosecutor_topics_truth_table = 9 := by decide
+
+def evidence_credibility_prosecutor_eligible_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [defendantEvidenceAdmitted, tendsToProveUntruthfulTendency, solelyOrMainlyCredibility, excludedConduct] =>
+        evidence_credibility_prosecutor_eligible defendantEvidenceAdmitted tendsToProveUntruthfulTendency solelyOrMainlyCredibility excludedConduct
+    | _ => false)
+theorem evidence_credibility_prosecutor_eligible_truth_table_row_count : evidence_credibility_prosecutor_eligible_truth_table.length = 16 := by simp [evidence_credibility_prosecutor_eligible_truth_table, booleanAssignments_length]
+theorem evidence_credibility_prosecutor_eligible_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem evidence_credibility_prosecutor_eligible_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem evidence_credibility_prosecutor_eligible_truth_table_true_count : booleanTrueCount evidence_credibility_prosecutor_eligible_truth_table = 1 := by decide
+theorem evidence_credibility_prosecutor_eligible_truth_table_false_count : booleanFalseCount evidence_credibility_prosecutor_eligible_truth_table = 15 := by decide
+
+def evidence_credibility_codefendant_eligible_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [adverseEvidenceGiven, admitted] =>
+        evidence_credibility_codefendant_eligible adverseEvidenceGiven admitted
+    | _ => false)
+theorem evidence_credibility_codefendant_eligible_truth_table_row_count : evidence_credibility_codefendant_eligible_truth_table.length = 4 := by simp [evidence_credibility_codefendant_eligible_truth_table, booleanAssignments_length]
+theorem evidence_credibility_codefendant_eligible_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_credibility_codefendant_eligible_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_credibility_codefendant_eligible_truth_table_true_count : booleanTrueCount evidence_credibility_codefendant_eligible_truth_table = 1 := by decide
+theorem evidence_credibility_codefendant_eligible_truth_table_false_count : booleanFalseCount evidence_credibility_codefendant_eligible_truth_table = 3 := by decide
+
+def evidence_credibility_rebuttal_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [relevantToCredibility, adducedOtherwiseThanWitness, substancePutInCross, deniedOrNotAdmittedOrAgreed, leaveGranted, leaveException] =>
+        evidence_credibility_rebuttal relevantToCredibility adducedOtherwiseThanWitness substancePutInCross deniedOrNotAdmittedOrAgreed leaveGranted leaveException
+    | _ => false)
+theorem evidence_credibility_rebuttal_truth_table_row_count : evidence_credibility_rebuttal_truth_table.length = 64 := by simp [evidence_credibility_rebuttal_truth_table, booleanAssignments_length]
+theorem evidence_credibility_rebuttal_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem evidence_credibility_rebuttal_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem evidence_credibility_rebuttal_truth_table_true_count : booleanTrueCount evidence_credibility_rebuttal_truth_table = 3 := by decide
+theorem evidence_credibility_rebuttal_truth_table_false_count : booleanFalseCount evidence_credibility_rebuttal_truth_table = 61 := by decide
+
+def evidence_credibility_leave_exception_truth_table : List Bool :=
+  (booleanAssignments 5).map (fun inputs =>
+    match inputs with
+    | [biasOrMotive, conviction, priorInconsistent, unableToBeAware, knowingOrRecklessFalseUnderTruthObligation] =>
+        evidence_credibility_leave_exception biasOrMotive conviction priorInconsistent unableToBeAware knowingOrRecklessFalseUnderTruthObligation
+    | _ => false)
+theorem evidence_credibility_leave_exception_truth_table_row_count : evidence_credibility_leave_exception_truth_table.length = 32 := by simp [evidence_credibility_leave_exception_truth_table, booleanAssignments_length]
+theorem evidence_credibility_leave_exception_input_assignments_are_distinct : (booleanAssignments 5).Nodup := booleanAssignments_nodup 5
+theorem evidence_credibility_leave_exception_input_rows_have_expected_width : (booleanAssignments 5).all (fun row => row.length == 5) = true := booleanAssignments_width_all 5
+theorem evidence_credibility_leave_exception_truth_table_true_count : booleanTrueCount evidence_credibility_leave_exception_truth_table = 31 := by decide
+theorem evidence_credibility_leave_exception_truth_table_false_count : booleanFalseCount evidence_credibility_leave_exception_truth_table = 1 := by decide
+
+def evidence_credibility_reexamination_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [adducedInReexamination] =>
+        evidence_credibility_reexamination adducedInReexamination
+    | _ => false)
+theorem evidence_credibility_reexamination_truth_table_row_count : evidence_credibility_reexamination_truth_table.length = 2 := by simp [evidence_credibility_reexamination_truth_table, booleanAssignments_length]
+theorem evidence_credibility_reexamination_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem evidence_credibility_reexamination_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem evidence_credibility_reexamination_truth_table_true_count : booleanTrueCount evidence_credibility_reexamination_truth_table = 1 := by decide
+theorem evidence_credibility_reexamination_truth_table_false_count : booleanFalseCount evidence_credibility_reexamination_truth_table = 1 := by decide
+
+def evidence_credibility_prior_consistent_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [priorInconsistentAdmitted, fabricationReconstructionOrSuggestion, leaveGranted] =>
+        evidence_credibility_prior_consistent priorInconsistentAdmitted fabricationReconstructionOrSuggestion leaveGranted
+    | _ => false)
+theorem evidence_credibility_prior_consistent_truth_table_row_count : evidence_credibility_prior_consistent_truth_table.length = 8 := by simp [evidence_credibility_prior_consistent_truth_table, booleanAssignments_length]
+theorem evidence_credibility_prior_consistent_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_credibility_prior_consistent_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_credibility_prior_consistent_truth_table_true_count : booleanTrueCount evidence_credibility_prior_consistent_truth_table = 3 := by decide
+theorem evidence_credibility_prior_consistent_truth_table_false_count : booleanFalseCount evidence_credibility_prior_consistent_truth_table = 5 := by decide
+
+def evidence_credibility_nonwitness_bar_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [representationAdmitted, makerNotCalledAndWillNotBeCalled, couldSubstantiallyAffect] =>
+        evidence_credibility_nonwitness_bar representationAdmitted makerNotCalledAndWillNotBeCalled couldSubstantiallyAffect
+    | _ => false)
+theorem evidence_credibility_nonwitness_bar_truth_table_row_count : evidence_credibility_nonwitness_bar_truth_table.length = 8 := by simp [evidence_credibility_nonwitness_bar_truth_table, booleanAssignments_length]
+theorem evidence_credibility_nonwitness_bar_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_credibility_nonwitness_bar_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_credibility_nonwitness_bar_truth_table_true_count : booleanTrueCount evidence_credibility_nonwitness_bar_truth_table = 1 := by decide
+theorem evidence_credibility_nonwitness_bar_truth_table_false_count : booleanFalseCount evidence_credibility_nonwitness_bar_truth_table = 7 := by decide
+
+def evidence_credibility_nonwitness_considerations_truth_table : List Bool :=
+  (booleanAssignments 2).map (fun inputs =>
+    match inputs with
+    | [truthObligationMatterConsidered, elapsedTimeToRepresentationConsidered] =>
+        evidence_credibility_nonwitness_considerations truthObligationMatterConsidered elapsedTimeToRepresentationConsidered
+    | _ => false)
+theorem evidence_credibility_nonwitness_considerations_truth_table_row_count : evidence_credibility_nonwitness_considerations_truth_table.length = 4 := by simp [evidence_credibility_nonwitness_considerations_truth_table, booleanAssignments_length]
+theorem evidence_credibility_nonwitness_considerations_input_assignments_are_distinct : (booleanAssignments 2).Nodup := booleanAssignments_nodup 2
+theorem evidence_credibility_nonwitness_considerations_input_rows_have_expected_width : (booleanAssignments 2).all (fun row => row.length == 2) = true := booleanAssignments_width_all 2
+theorem evidence_credibility_nonwitness_considerations_truth_table_true_count : booleanTrueCount evidence_credibility_nonwitness_considerations_truth_table = 1 := by decide
+theorem evidence_credibility_nonwitness_considerations_truth_table_false_count : booleanFalseCount evidence_credibility_nonwitness_considerations_truth_table = 3 := by decide
+
+def evidence_credibility_nonwitness_leave_bar_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [criminal, defendant, leaveGranted, topicException] =>
+        evidence_credibility_nonwitness_leave_bar criminal defendant leaveGranted topicException
+    | _ => false)
+theorem evidence_credibility_nonwitness_leave_bar_truth_table_row_count : evidence_credibility_nonwitness_leave_bar_truth_table.length = 16 := by simp [evidence_credibility_nonwitness_leave_bar_truth_table, booleanAssignments_length]
+theorem evidence_credibility_nonwitness_leave_bar_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem evidence_credibility_nonwitness_leave_bar_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem evidence_credibility_nonwitness_leave_bar_truth_table_true_count : booleanTrueCount evidence_credibility_nonwitness_leave_bar_truth_table = 1 := by decide
+theorem evidence_credibility_nonwitness_leave_bar_truth_table_false_count : booleanFalseCount evidence_credibility_nonwitness_leave_bar_truth_table = 15 := by decide
+
+def evidence_credibility_nonwitness_topics_truth_table : List Bool :=
+  (booleanAssignments 3).map (fun inputs =>
+    match inputs with
+    | [biasOrMotive, unableToBeAwareOrRecall, priorInconsistentStatement] =>
+        evidence_credibility_nonwitness_topics biasOrMotive unableToBeAwareOrRecall priorInconsistentStatement
+    | _ => false)
+theorem evidence_credibility_nonwitness_topics_truth_table_row_count : evidence_credibility_nonwitness_topics_truth_table.length = 8 := by simp [evidence_credibility_nonwitness_topics_truth_table, booleanAssignments_length]
+theorem evidence_credibility_nonwitness_topics_input_assignments_are_distinct : (booleanAssignments 3).Nodup := booleanAssignments_nodup 3
+theorem evidence_credibility_nonwitness_topics_input_rows_have_expected_width : (booleanAssignments 3).all (fun row => row.length == 3) = true := booleanAssignments_width_all 3
+theorem evidence_credibility_nonwitness_topics_truth_table_true_count : booleanTrueCount evidence_credibility_nonwitness_topics_truth_table = 7 := by decide
+theorem evidence_credibility_nonwitness_topics_truth_table_false_count : booleanFalseCount evidence_credibility_nonwitness_topics_truth_table = 1 := by decide
+
+def evidence_credibility_nonwitness_prosecution_eligible_truth_table : List Bool :=
+  (booleanAssignments 4).map (fun inputs =>
+    match inputs with
+    | [defendantEvidenceAdmitted, tendsToProveUntruthfulTendency, solelyOrMainlyCredibility, excludedConduct] =>
+        evidence_credibility_nonwitness_prosecution_eligible defendantEvidenceAdmitted tendsToProveUntruthfulTendency solelyOrMainlyCredibility excludedConduct
+    | _ => false)
+theorem evidence_credibility_nonwitness_prosecution_eligible_truth_table_row_count : evidence_credibility_nonwitness_prosecution_eligible_truth_table.length = 16 := by simp [evidence_credibility_nonwitness_prosecution_eligible_truth_table, booleanAssignments_length]
+theorem evidence_credibility_nonwitness_prosecution_eligible_input_assignments_are_distinct : (booleanAssignments 4).Nodup := booleanAssignments_nodup 4
+theorem evidence_credibility_nonwitness_prosecution_eligible_input_rows_have_expected_width : (booleanAssignments 4).all (fun row => row.length == 4) = true := booleanAssignments_width_all 4
+theorem evidence_credibility_nonwitness_prosecution_eligible_truth_table_true_count : booleanTrueCount evidence_credibility_nonwitness_prosecution_eligible_truth_table = 1 := by decide
+theorem evidence_credibility_nonwitness_prosecution_eligible_truth_table_false_count : booleanFalseCount evidence_credibility_nonwitness_prosecution_eligible_truth_table = 15 := by decide
+
+def evidence_credibility_nonwitness_codefendant_eligible_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [admittedRepresentationAdverseToApplicant] =>
+        evidence_credibility_nonwitness_codefendant_eligible admittedRepresentationAdverseToApplicant
+    | _ => false)
+theorem evidence_credibility_nonwitness_codefendant_eligible_truth_table_row_count : evidence_credibility_nonwitness_codefendant_eligible_truth_table.length = 2 := by simp [evidence_credibility_nonwitness_codefendant_eligible_truth_table, booleanAssignments_length]
+theorem evidence_credibility_nonwitness_codefendant_eligible_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem evidence_credibility_nonwitness_codefendant_eligible_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem evidence_credibility_nonwitness_codefendant_eligible_truth_table_true_count : booleanTrueCount evidence_credibility_nonwitness_codefendant_eligible_truth_table = 1 := by decide
+theorem evidence_credibility_nonwitness_codefendant_eligible_truth_table_false_count : booleanFalseCount evidence_credibility_nonwitness_codefendant_eligible_truth_table = 1 := by decide
+
+def evidence_credibility_specialised_exception_truth_table : List Bool :=
+  (booleanAssignments 6).map (fun inputs =>
+    match inputs with
+    | [concerningAnotherWitness, specialisedKnowledgeFromTrainingStudyOrExperience, opinion, whollyOrSubstantiallyBased, couldSubstantiallyAffect, leaveGranted] =>
+        evidence_credibility_specialised_exception concerningAnotherWitness specialisedKnowledgeFromTrainingStudyOrExperience opinion whollyOrSubstantiallyBased couldSubstantiallyAffect leaveGranted
+    | _ => false)
+theorem evidence_credibility_specialised_exception_truth_table_row_count : evidence_credibility_specialised_exception_truth_table.length = 64 := by simp [evidence_credibility_specialised_exception_truth_table, booleanAssignments_length]
+theorem evidence_credibility_specialised_exception_input_assignments_are_distinct : (booleanAssignments 6).Nodup := booleanAssignments_nodup 6
+theorem evidence_credibility_specialised_exception_input_rows_have_expected_width : (booleanAssignments 6).all (fun row => row.length == 6) = true := booleanAssignments_width_all 6
+theorem evidence_credibility_specialised_exception_truth_table_true_count : booleanTrueCount evidence_credibility_specialised_exception_truth_table = 1 := by decide
+theorem evidence_credibility_specialised_exception_truth_table_false_count : booleanFalseCount evidence_credibility_specialised_exception_truth_table = 63 := by decide
+
+def evidence_credibility_child_knowledge_truth_table : List Bool :=
+  (booleanAssignments 1).map (fun inputs =>
+    match inputs with
+    | [specialisedChildDevelopmentOrBehaviour] =>
+        evidence_credibility_child_knowledge specialisedChildDevelopmentOrBehaviour
+    | _ => false)
+theorem evidence_credibility_child_knowledge_truth_table_row_count : evidence_credibility_child_knowledge_truth_table.length = 2 := by simp [evidence_credibility_child_knowledge_truth_table, booleanAssignments_length]
+theorem evidence_credibility_child_knowledge_input_assignments_are_distinct : (booleanAssignments 1).Nodup := booleanAssignments_nodup 1
+theorem evidence_credibility_child_knowledge_input_rows_have_expected_width : (booleanAssignments 1).all (fun row => row.length == 1) = true := booleanAssignments_width_all 1
+theorem evidence_credibility_child_knowledge_truth_table_true_count : booleanTrueCount evidence_credibility_child_knowledge_truth_table = 1 := by decide
+theorem evidence_credibility_child_knowledge_truth_table_false_count : booleanFalseCount evidence_credibility_child_knowledge_truth_table = 1 := by decide
 
 end LeanAuLaw.Commonwealth.Generated.ReviewedRules

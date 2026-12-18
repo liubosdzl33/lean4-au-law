@@ -21,6 +21,11 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: false
+      - name: Check source-bound Evidence Act credibility links
+        run: |
+          python3 -m tools.check_evidence_credibility_links --check --verify-lean
+          python3 -m tools.draft_evidence_credibility_extra --check --verify-lean
+          python3 -m tools.compare_evidence_credibility_extra_drafts --check --verify-lean
       - name: Check source-bound Evidence Act tendency links
         run: python3 -m tools.check_evidence_tendency_links --check --verify-lean
       - name: Check Evidence Act judgments and convictions

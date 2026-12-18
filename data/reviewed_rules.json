@@ -214109,6 +214109,598 @@
       "excerpt_sha256": "876d0da09014eb39a03748598f61079a730d48c0393f24816eb40ab0da018007",
       "reviewed_on": "2026-12-19",
       "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 1 — Credibility evidence / section 101A Credibility evidence"
+    },
+    {
+      "id": "evidence_credibility_default_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Credibility evidence about a witness is inadmissible under the default rule. Other exceptions must be assessed separately.",
+      "boolean_inputs": [
+        "credibilityEvidenceAboutWitness"
+      ],
+      "formula": {
+        "var": "credibilityEvidenceAboutWitness"
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "102",
+      "provision_key": "v3:6f3c7757ef6f0e914d402e5877551c63645b721d2f4b3227ad392171ca6d5d1a",
+      "extractor_version": 5,
+      "excerpt_sha256": "6e04e8b618eafa12b9192b3aea89c8c151d353dbef320d22250774b4327c34c0",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 102 The credibility rule"
+    },
+    {
+      "id": "evidence_credibility_cross_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The credibility rule does not apply to evidence adduced in cross-examination if it could substantially affect assessment of the witness’s credibility.",
+      "boolean_inputs": [
+        "adducedInCross",
+        "couldSubstantiallyAffectCredibility"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adducedInCross"
+          },
+          {
+            "var": "couldSubstantiallyAffectCredibility"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "103",
+      "provision_key": "v3:cb030e80c430d5d8839c609a4fb0e2001f8862e57abc2da063d9ed1ad2fcb348",
+      "extractor_version": 5,
+      "excerpt_sha256": "dacfcf848bd35ad00395b278416b3709cf29c86f2f4935721301469ff2bf1c65",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 103 Exception: cross ‑ examination as to credibility / subsection (1)"
+    },
+    {
+      "id": "evidence_credibility_considerations",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court must have regard to the stated truth-obligation and elapsed-time matters, without limiting other matters. This records consideration only.",
+      "boolean_inputs": [
+        "truthObligationMatterConsidered",
+        "elapsedTimeConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "truthObligationMatterConsidered"
+          },
+          {
+            "var": "elapsedTimeConsidered"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "103",
+      "provision_key": "v3:cb030e80c430d5d8839c609a4fb0e2001f8862e57abc2da063d9ed1ad2fcb348",
+      "extractor_version": 5,
+      "excerpt_sha256": "dacfcf848bd35ad00395b278416b3709cf29c86f2f4935721301469ff2bf1c65",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 103 Exception: cross ‑ examination as to credibility / subsection (2)"
+    },
+    {
+      "id": "evidence_credibility_cross_leave_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For a defendant in criminal proceedings, credibility cross-examination requires leave unless the prosecutor’s specified topic exception applies. Section 103 remains applicable.",
+      "boolean_inputs": [
+        "criminal",
+        "defendant",
+        "credibilityMatter",
+        "leaveGranted",
+        "prosecutorTopicException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "criminal"
+          },
+          {
+            "var": "defendant"
+          },
+          {
+            "var": "credibilityMatter"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "leaveGranted"
+                },
+                {
+                  "var": "prosecutorTopicException"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "104",
+      "provision_key": "v3:d2cdc35086b89b212a0f11394d9406ad45d9dd1a14654ea3abb55dedf4ff101f",
+      "extractor_version": 5,
+      "excerpt_sha256": "9761cec128d9e7c43b73fd7a7a380f432b4e9790efeb41fd795244446a1de3f9",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 104 Further protections: cross ‑ examination of accused / subsection (2)"
+    },
+    {
+      "id": "evidence_credibility_prosecutor_topics",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The prosecutor does not need leave for the three specified topics. This does not remove section 103.",
+      "boolean_inputs": [
+        "prosecutor",
+        "biasOrMotive",
+        "unableToBeAwareOrRecall",
+        "priorInconsistentStatement"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "prosecutor"
+          },
+          {
+            "or": [
+              {
+                "var": "biasOrMotive"
+              },
+              {
+                "var": "unableToBeAwareOrRecall"
+              },
+              {
+                "var": "priorInconsistentStatement"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "104",
+      "provision_key": "v3:d2cdc35086b89b212a0f11394d9406ad45d9dd1a14654ea3abb55dedf4ff101f",
+      "extractor_version": 5,
+      "excerpt_sha256": "9761cec128d9e7c43b73fd7a7a380f432b4e9790efeb41fd795244446a1de3f9",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 104 Further protections: cross ‑ examination of accused / subsection (3)"
+    },
+    {
+      "id": "evidence_credibility_prosecutor_eligible",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Prosecutor leave requires admitted defendant evidence of a prosecution witness’s untruthful tendency, relevant solely or mainly to credibility. Section 104(5) excludes conduct concerning the prosecuted events or investigation.",
+      "boolean_inputs": [
+        "defendantEvidenceAdmitted",
+        "tendsToProveUntruthfulTendency",
+        "solelyOrMainlyCredibility",
+        "excludedConduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "defendantEvidenceAdmitted"
+          },
+          {
+            "var": "tendsToProveUntruthfulTendency"
+          },
+          {
+            "var": "solelyOrMainlyCredibility"
+          },
+          {
+            "not": {
+              "var": "excludedConduct"
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "104",
+      "provision_key": "v3:d2cdc35086b89b212a0f11394d9406ad45d9dd1a14654ea3abb55dedf4ff101f",
+      "extractor_version": 5,
+      "excerpt_sha256": "9761cec128d9e7c43b73fd7a7a380f432b4e9790efeb41fd795244446a1de3f9",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 104 Further protections: cross ‑ examination of accused / subsection (4)"
+    },
+    {
+      "id": "evidence_credibility_codefendant_eligible",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Leave to another defendant requires admitted evidence given by the defendant to be cross-examined that is adverse to the applicant.",
+      "boolean_inputs": [
+        "adverseEvidenceGiven",
+        "admitted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "adverseEvidenceGiven"
+          },
+          {
+            "var": "admitted"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "104",
+      "provision_key": "v3:d2cdc35086b89b212a0f11394d9406ad45d9dd1a14654ea3abb55dedf4ff101f",
+      "extractor_version": 5,
+      "excerpt_sha256": "9761cec128d9e7c43b73fd7a7a380f432b4e9790efeb41fd795244446a1de3f9",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 104 Further protections: cross ‑ examination of accused / subsection (6)"
+    },
+    {
+      "id": "evidence_credibility_rebuttal",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Evidence from another source relevant to credibility requires the substance to have been put and denied or not admitted or agreed to, plus leave unless subsection (2) applies.",
+      "boolean_inputs": [
+        "relevantToCredibility",
+        "adducedOtherwiseThanWitness",
+        "substancePutInCross",
+        "deniedOrNotAdmittedOrAgreed",
+        "leaveGranted",
+        "leaveException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "relevantToCredibility"
+          },
+          {
+            "var": "adducedOtherwiseThanWitness"
+          },
+          {
+            "var": "substancePutInCross"
+          },
+          {
+            "var": "deniedOrNotAdmittedOrAgreed"
+          },
+          {
+            "or": [
+              {
+                "var": "leaveGranted"
+              },
+              {
+                "var": "leaveException"
+              }
+            ]
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "106",
+      "provision_key": "v3:8c04290346f60398d061400631181972e8448fca4466d66781ff7eef34e683b1",
+      "extractor_version": 5,
+      "excerpt_sha256": "1746eb8238b66370586be8cd06d7fdce0dab791d2c1ee58a5daec64792101ba9",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 106 Exception: rebutting denials by other evidence / subsection (1)"
+    },
+    {
+      "id": "evidence_credibility_leave_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Leave is unnecessary for evidence tending to prove one of the five listed matters, including foreign convictions and the specified truth-obligation false representation.",
+      "boolean_inputs": [
+        "biasOrMotive",
+        "conviction",
+        "priorInconsistent",
+        "unableToBeAware",
+        "knowingOrRecklessFalseUnderTruthObligation"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "biasOrMotive"
+          },
+          {
+            "var": "conviction"
+          },
+          {
+            "var": "priorInconsistent"
+          },
+          {
+            "var": "unableToBeAware"
+          },
+          {
+            "var": "knowingOrRecklessFalseUnderTruthObligation"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "106",
+      "provision_key": "v3:8c04290346f60398d061400631181972e8448fca4466d66781ff7eef34e683b1",
+      "extractor_version": 5,
+      "excerpt_sha256": "1746eb8238b66370586be8cd06d7fdce0dab791d2c1ee58a5daec64792101ba9",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 106 Exception: rebutting denials by other evidence / subsection (2)"
+    },
+    {
+      "id": "evidence_credibility_reexamination",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The credibility rule does not apply to evidence adduced in re-examination of a witness.",
+      "boolean_inputs": [
+        "adducedInReexamination"
+      ],
+      "formula": {
+        "var": "adducedInReexamination"
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "108",
+      "provision_key": "v3:3b24c43da97659adb5b41b54cdbc46cea29015af7cfa663a205850379df3e122",
+      "extractor_version": 5,
+      "excerpt_sha256": "0b083a8a6be55dbce268a23efc16c5e22c99cfaea44c463335fb58bc0ed55223",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 108 Exception: re ‑ establishing credibility / subsection (1)"
+    },
+    {
+      "id": "evidence_credibility_prior_consistent",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "A prior consistent statement requires leave and either admitted prior inconsistent evidence or an actual or prospective suggestion of fabrication, reconstruction or suggestion.",
+      "boolean_inputs": [
+        "priorInconsistentAdmitted",
+        "fabricationReconstructionOrSuggestion",
+        "leaveGranted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "or": [
+              {
+                "var": "priorInconsistentAdmitted"
+              },
+              {
+                "var": "fabricationReconstructionOrSuggestion"
+              }
+            ]
+          },
+          {
+            "var": "leaveGranted"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "108",
+      "provision_key": "v3:3b24c43da97659adb5b41b54cdbc46cea29015af7cfa663a205850379df3e122",
+      "extractor_version": 5,
+      "excerpt_sha256": "0b083a8a6be55dbce268a23efc16c5e22c99cfaea44c463335fb58bc0ed55223",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 2 — Credibility of witnesses / section 108 Exception: re ‑ establishing credibility / subsection (3)"
+    },
+    {
+      "id": "evidence_credibility_nonwitness_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Credibility evidence about the maker of an admitted previous representation, not called and not to be called, is inadmissible unless it could substantially affect credibility.",
+      "boolean_inputs": [
+        "representationAdmitted",
+        "makerNotCalledAndWillNotBeCalled",
+        "couldSubstantiallyAffect"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "representationAdmitted"
+          },
+          {
+            "var": "makerNotCalledAndWillNotBeCalled"
+          },
+          {
+            "not": {
+              "var": "couldSubstantiallyAffect"
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "108A",
+      "provision_key": "v3:e50958d62b3def936ce6c3ebe04b6fbcb7c969c7e8b90b232362676dcaa500d8",
+      "extractor_version": 5,
+      "excerpt_sha256": "678799f354dbc16da2a1fd0e956bdbfe118cd0173c43a06dd42c66a6ab3b7b3e",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 3 — Credibility of persons who are not witnesses / section 108A Admissibility of evidence of credibility of person who has made a previous representation / subsection (1)"
+    },
+    {
+      "id": "evidence_credibility_nonwitness_considerations",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The court is to consider the specified truth-obligation matter and the interval from the acts or events to the representation, among other matters.",
+      "boolean_inputs": [
+        "truthObligationMatterConsidered",
+        "elapsedTimeToRepresentationConsidered"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "truthObligationMatterConsidered"
+          },
+          {
+            "var": "elapsedTimeToRepresentationConsidered"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "108A",
+      "provision_key": "v3:e50958d62b3def936ce6c3ebe04b6fbcb7c969c7e8b90b232362676dcaa500d8",
+      "extractor_version": 5,
+      "excerpt_sha256": "678799f354dbc16da2a1fd0e956bdbfe118cd0173c43a06dd42c66a6ab3b7b3e",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 3 — Credibility of persons who are not witnesses / section 108A Admissibility of evidence of credibility of person who has made a previous representation / subsection (2)"
+    },
+    {
+      "id": "evidence_credibility_nonwitness_leave_bar",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "For the defendant referred to in section 108A in criminal proceedings, leave is required unless subsection (3) applies. Inputs assume the section 108A scope.",
+      "boolean_inputs": [
+        "criminal",
+        "defendant",
+        "leaveGranted",
+        "topicException"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "criminal"
+          },
+          {
+            "var": "defendant"
+          },
+          {
+            "not": {
+              "or": [
+                {
+                  "var": "leaveGranted"
+                },
+                {
+                  "var": "topicException"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "108B",
+      "provision_key": "v3:3ae63badcba126664a5368e4d90ae6b3f2bd197a470dfc9f58f1c76ef294751a",
+      "extractor_version": 5,
+      "excerpt_sha256": "05a37adb9891a458eeff33ac6a6945ee0654f3b41251fd69b852004704fbd217",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 3 — Credibility of persons who are not witnesses / section 108B Further protections: previous representations of an accused who is not a witness / subsection (2)"
+    },
+    {
+      "id": "evidence_credibility_nonwitness_topics",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The three specified topics remove the section 108B(2) leave requirement. Section 108A remains applicable.",
+      "boolean_inputs": [
+        "biasOrMotive",
+        "unableToBeAwareOrRecall",
+        "priorInconsistentStatement"
+      ],
+      "formula": {
+        "or": [
+          {
+            "var": "biasOrMotive"
+          },
+          {
+            "var": "unableToBeAwareOrRecall"
+          },
+          {
+            "var": "priorInconsistentStatement"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "108B",
+      "provision_key": "v3:3ae63badcba126664a5368e4d90ae6b3f2bd197a470dfc9f58f1c76ef294751a",
+      "extractor_version": 5,
+      "excerpt_sha256": "05a37adb9891a458eeff33ac6a6945ee0654f3b41251fd69b852004704fbd217",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 3 — Credibility of persons who are not witnesses / section 108B Further protections: previous representations of an accused who is not a witness / subsection (3)"
+    },
+    {
+      "id": "evidence_credibility_nonwitness_prosecution_eligible",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Prosecution leave requires admitted defendant evidence of a prosecution witness’s untruthful tendency relevant solely or mainly to credibility. Subsection (5) excludes conduct concerning the prosecuted events or investigation.",
+      "boolean_inputs": [
+        "defendantEvidenceAdmitted",
+        "tendsToProveUntruthfulTendency",
+        "solelyOrMainlyCredibility",
+        "excludedConduct"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "defendantEvidenceAdmitted"
+          },
+          {
+            "var": "tendsToProveUntruthfulTendency"
+          },
+          {
+            "var": "solelyOrMainlyCredibility"
+          },
+          {
+            "not": {
+              "var": "excludedConduct"
+            }
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "108B",
+      "provision_key": "v3:3ae63badcba126664a5368e4d90ae6b3f2bd197a470dfc9f58f1c76ef294751a",
+      "extractor_version": 5,
+      "excerpt_sha256": "05a37adb9891a458eeff33ac6a6945ee0654f3b41251fd69b852004704fbd217",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 3 — Credibility of persons who are not witnesses / section 108B Further protections: previous representations of an accused who is not a witness / subsection (4)"
+    },
+    {
+      "id": "evidence_credibility_nonwitness_codefendant_eligible",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Another defendant must not be given leave unless the admitted previous representation includes evidence adverse to that applicant.",
+      "boolean_inputs": [
+        "admittedRepresentationAdverseToApplicant"
+      ],
+      "formula": {
+        "var": "admittedRepresentationAdverseToApplicant"
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "108B",
+      "provision_key": "v3:3ae63badcba126664a5368e4d90ae6b3f2bd197a470dfc9f58f1c76ef294751a",
+      "extractor_version": 5,
+      "excerpt_sha256": "05a37adb9891a458eeff33ac6a6945ee0654f3b41251fd69b852004704fbd217",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 3 — Credibility of persons who are not witnesses / section 108B Further protections: previous representations of an accused who is not a witness / subsection (6)"
+    },
+    {
+      "id": "evidence_credibility_specialised_exception",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "The exception requires an opinion concerning another witness, specialised knowledge from training, study or experience, a substantial knowledge basis, potential substantial effect on credibility and leave.",
+      "boolean_inputs": [
+        "concerningAnotherWitness",
+        "specialisedKnowledgeFromTrainingStudyOrExperience",
+        "opinion",
+        "whollyOrSubstantiallyBased",
+        "couldSubstantiallyAffect",
+        "leaveGranted"
+      ],
+      "formula": {
+        "and": [
+          {
+            "var": "concerningAnotherWitness"
+          },
+          {
+            "var": "specialisedKnowledgeFromTrainingStudyOrExperience"
+          },
+          {
+            "var": "opinion"
+          },
+          {
+            "var": "whollyOrSubstantiallyBased"
+          },
+          {
+            "var": "couldSubstantiallyAffect"
+          },
+          {
+            "var": "leaveGranted"
+          }
+        ]
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "108C",
+      "provision_key": "v3:704bf8c8bf77218dedfd3a49c2af002bee50206f40682bc2f98e6734a1ac7328",
+      "extractor_version": 5,
+      "excerpt_sha256": "67c34b3bdf97d8c2f62a7d55f4665c8a7ad15509c7aa2295f892c46aa210ce8d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 4 — Persons with specialised knowledge / section 108C Exception: evidence of persons with specialised knowledge / subsection (1)"
+    },
+    {
+      "id": "evidence_credibility_child_knowledge",
+      "kind": "reviewed_boolean_formula",
+      "review_note": "Specialised knowledge includes child development and behaviour, including effects of sexual abuse. This example does not limit subsection (1).",
+      "boolean_inputs": [
+        "specialisedChildDevelopmentOrBehaviour"
+      ],
+      "formula": {
+        "var": "specialisedChildDevelopmentOrBehaviour"
+      },
+      "source_key": "evidence-act-1995",
+      "provision": "108C",
+      "provision_key": "v3:704bf8c8bf77218dedfd3a49c2af002bee50206f40682bc2f98e6734a1ac7328",
+      "extractor_version": 5,
+      "excerpt_sha256": "67c34b3bdf97d8c2f62a7d55f4665c8a7ad15509c7aa2295f892c46aa210ce8d",
+      "reviewed_on": "2026-12-19",
+      "locator": "Chapter 3 — Admissibility of evidence / Part 3.7 — Credibility / Division 4 — Persons with specialised knowledge / section 108C Exception: evidence of persons with specialised knowledge / subsection (2)"
     }
   ]
 }

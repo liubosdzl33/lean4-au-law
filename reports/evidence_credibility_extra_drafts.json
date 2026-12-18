@@ -1,0 +1,281 @@
+{
+  "config": {
+    "source_key": "evidence-act-1995",
+    "version_id": "C2025C00340",
+    "source_sha256": "d1a3dffe5a4825702b4527daf9b44c2bc91d385e83dfe090977d5026ce695313",
+    "model": "qwen3:8b",
+    "jobs": {
+      "103": {
+        "task": "When does cross-examination evidence escape the credibility rule?",
+        "inputs": [
+          "adduced_in_cross",
+          "could_substantially_affect"
+        ]
+      },
+      "108A": {
+        "task": "When does section 108A bar credibility evidence about a non-witness?",
+        "inputs": [
+          "representation_admitted",
+          "maker_not_called",
+          "could_substantially_affect"
+        ]
+      },
+      "108B": {
+        "task": "When is leave under section 108B(2) unnecessary for the stated topics?",
+        "inputs": [
+          "bias_or_motive",
+          "unable_to_aware_or_recall",
+          "prior_inconsistent"
+        ]
+      }
+    }
+  },
+  "drafts": {
+    "103": {
+      "binding": {
+        "section": "103",
+        "focus": "1",
+        "start": 53,
+        "end": 242,
+        "sha256": "ccfc24a225cd562ac19b2de8eb224fe4f0f1d32ba62be3cb42e5532b4516b783"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 1881.99,
+            "prompt_sha256": "2fcfba3404183a5f18f5698cfc08452c7216c648afa6b241682d79247aade27e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 356,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 169,
+            "load_duration_ns": 128632663,
+            "input_vocabulary": [
+              "adduced_in_cross",
+              "could_substantially_affect"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "cross_examination_escape_credibility_rule",
+        "meaning": "true means the evidence adduced in cross-examination could substantially affect the assessment of the credibility of the witness",
+        "inputs": [
+          "adduced_in_cross",
+          "could_substantially_affect"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "adduced_in_cross",
+              "value": true
+            },
+            {
+              "input": "could_substantially_affect",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1",
+        "limitations": [
+          "the credibility rule's application is not explicitly defined beyond the exception in this subsection",
+          "the determination of whether evidence 'could substantially affect' is not quantified or standardized in the source text"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "adduced_in_cross"
+          },
+          {
+            "var": "could_substantially_affect"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 188,
+        "sha256": "8c2a065e3c899b183fbc8de06cf0c489006b939f2c9351a30258db03f0fc0b23",
+        "truth_table_rows": 4,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_cross_examination_escape_credibility_rule (arg_adduced_in_cross arg_could_substantially_affect : Bool) : Bool :=\n  (arg_adduced_in_cross && arg_could_substantially_affect)\ntheorem candidate_cross_examination_escape_credibility_rule_has_true_case : candidate_cross_examination_escape_credibility_rule true true = true := by decide\ntheorem candidate_cross_examination_escape_credibility_rule_has_false_case : candidate_cross_examination_escape_credibility_rule false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "108A": {
+      "binding": {
+        "section": "108A",
+        "focus": "1",
+        "start": 95,
+        "end": 483,
+        "sha256": "2a84450becc26fb5814cc004c6c38ada43d2195191f6c0b6603361e9c35413e5"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 2546.48,
+            "prompt_sha256": "f9dac26eab78eae2599eaebfc181c154f105ee45863e94c23949e26a159d565e",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 426,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 200,
+            "load_duration_ns": 126515222,
+            "input_vocabulary": [
+              "representation_admitted",
+              "maker_not_called",
+              "could_substantially_affect"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "credibility_evidence_admissible",
+        "meaning": "true means the credibility evidence about the person who made the representation is admissible",
+        "inputs": [
+          "representation_admitted",
+          "maker_not_called",
+          "could_substantially_affect"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "representation_admitted",
+              "value": true
+            },
+            {
+              "input": "maker_not_called",
+              "value": true
+            },
+            {
+              "input": "could_substantially_affect",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L4",
+        "limitations": [
+          "the condition that the person who made the representation has not been called, and will not be called, to give evidence in the proceeding is not modeled as a single input",
+          "the phrase 'could substantially affect the assessment of the person’s credibility' is not fully modeled as a Boolean literal"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "representation_admitted"
+          },
+          {
+            "var": "maker_not_called"
+          },
+          {
+            "var": "could_substantially_affect"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 213,
+        "end": 387,
+        "sha256": "f23b9bdf3af6c630c37dd88502bf0f3c617e224a1d8f3dac9977ac63707f90bc",
+        "truth_table_rows": 8,
+        "true_rows": 1
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_credibility_evidence_admissible (arg_representation_admitted arg_maker_not_called arg_could_substantially_affect : Bool) : Bool :=\n  (arg_representation_admitted && arg_maker_not_called && arg_could_substantially_affect)\ntheorem candidate_credibility_evidence_admissible_has_true_case : candidate_credibility_evidence_admissible true true true = true := by decide\ntheorem candidate_credibility_evidence_admissible_has_false_case : candidate_credibility_evidence_admissible false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    },
+    "108B": {
+      "binding": {
+        "section": "108B",
+        "focus": "3",
+        "start": 320,
+        "end": 626,
+        "sha256": "166c8b5144c45075a78a21927da73bcd5833e9a19749741a4791158587ce1276"
+      },
+      "status": "unreviewed",
+      "attempts": [
+        {
+          "usage": {
+            "elapsed_ms": 3067.12,
+            "prompt_sha256": "adf3ede880f409bb8ee895e2e6b669e3243ce305e9c84f53ed71073738a49415",
+            "prompt_variant": "boolean-line-enum-v1",
+            "prompt_tokens": 426,
+            "prompt_cached_tokens": null,
+            "generated_tokens": 202,
+            "load_duration_ns": 128772556,
+            "input_vocabulary": [
+              "bias_or_motive",
+              "unable_to_aware_or_recall",
+              "prior_inconsistent"
+            ]
+          }
+        }
+      ],
+      "candidate": {
+        "name": "leave_unnecessary",
+        "meaning": "true means leave is not required under section 108B(2) for the stated topics",
+        "inputs": [
+          "bias_or_motive",
+          "unable_to_aware_or_recall",
+          "prior_inconsistent"
+        ],
+        "any_of": [
+          [
+            {
+              "input": "bias_or_motive",
+              "value": true
+            },
+            {
+              "input": "unable_to_aware_or_recall",
+              "value": true
+            },
+            {
+              "input": "prior_inconsistent",
+              "value": true
+            }
+          ]
+        ],
+        "evidence": "L1, L2, L3",
+        "limitations": [
+          "does not model the interaction between subsections (2) and (3)",
+          "does not model the requirement that the evidence must be about the defendant",
+          "does not model the legal threshold for 'bias or motive' or 'inconsistent statement'"
+        ]
+      },
+      "formula": {
+        "and": [
+          {
+            "var": "bias_or_motive"
+          },
+          {
+            "var": "unable_to_aware_or_recall"
+          },
+          {
+            "var": "prior_inconsistent"
+          }
+        ]
+      },
+      "evidence": {
+        "start": 0,
+        "end": 260,
+        "sha256": "d2eae30f6a90574fc1ae79536381c895ae3308467d3c7c77e5e0c912319c25d5",
+        "truth_table_rows": 8,
+        "true_rows": 1,
+        "line_ids": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "lean": "-- Unreviewed candidate. This proves properties of the encoded formula only.\nnamespace LeanAuLawCandidate\ndef candidate_leave_unnecessary (arg_bias_or_motive arg_unable_to_aware_or_recall arg_prior_inconsistent : Bool) : Bool :=\n  (arg_bias_or_motive && arg_unable_to_aware_or_recall && arg_prior_inconsistent)\ntheorem candidate_leave_unnecessary_has_true_case : candidate_leave_unnecessary true true true = true := by decide\ntheorem candidate_leave_unnecessary_has_false_case : candidate_leave_unnecessary false false false = false := by decide\nend LeanAuLawCandidate\n",
+      "lean_check": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  }
+}
